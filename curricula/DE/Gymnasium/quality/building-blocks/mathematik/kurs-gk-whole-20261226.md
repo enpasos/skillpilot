@@ -44,6 +44,10 @@ Not accepted as findings:
 - Volumes of solids and estimating a proportion do not appear in the final tasks, and transition matrices appear only in an optional one.
 - The English wording varies between trolley and cart, gradient and slope, and tank and cistern.
 
-Map reviewed `sha256:2dfc6101bb66858c3bbccc40c8155782ceddf05598b5f99c4693e21931033742`.
+Map reviewed `sha256:db3f4b903225bdeba190a6c65c515d2c30885ea1e66bafbba84cb33c519c067a`.
 
 Result: confirmed
+
+## The same day
+
+After this reading one closing task lost a prerequisite that another prerequisite of it already contains. No text and no place in the course changed. The new edition of the map is sha256:db3f4b903225bdeba190a6c65c515d2c30885ea1e66bafbba84cb33c519c067a.

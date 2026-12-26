@@ -1,5 +1,6 @@
 Verdict: confirmed
-Edition: sha256:8da126df016a6807a02ad2c86876bbbae8bb69885a2359a2fe1831e30a8eee0a
+Edition: sha256:798a06adb028d2e0c78577f4a8bc09abe5e3893ef2aa851d88660822626c5f38
+Same reading as for edition sha256:8da126df016a6807a02ad2c86876bbbae8bb69885a2359a2fe1831e30a8eee0a: since then only the name of the source file of the closing task was corrected and a prerequisite of the task removed that another one already contains. The packets for the reader are identical in both languages apart from the number of the edition.
 Closing task: What does the second scale show? (b724ef8f-397c-578d-a944-f3becdc07d44)
 Two readings by independent models: the first read the complete former edition sha256:11d0381b948644e36ebd7403312bd51a0ac3204ff9eaba742911c6bfe03937a2, the second the corrections made after it and the complete present edition.
 Corrections: After the first reading the rule on small slips was changed from at most $0.5$ points in total to at most the detail within a step, in both languages. I checked that all cores without details, even with slips, now give $12.5$, and that the ceiling of $12$ for an omitted part is unchanged. In E a derivative with recognisably separate factors now counts as identifying the functions; the form $5e^{(t^2-8t)/16}\cdot(t-4)/8$ meets this, so for such an answer the detail depends on $t=8$. In the prior goal 'Ableitung als Steigung im Punkt deuten' the tangent slope is now named as the derivative before the notation $p'(6)=-3$ is used, which is correct and fits the text that follows.

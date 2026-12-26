@@ -1,5 +1,6 @@
 Verdict: confirmed
-Edition: sha256:682aff46f340fdde1bf7cd01077d5d0d0630e9d7845622dccff72464a3d5e4c3
+Edition: sha256:82759141f0d686854c23e6228000915d5da98bd8838e8f6104e6fa20483eb607
+Same reading as for edition sha256:682aff46f340fdde1bf7cd01077d5d0d0630e9d7845622dccff72464a3d5e4c3: since then only the name of the source file of the closing task was corrected. The packets for the reader are identical in both languages apart from the number of the edition.
 Closing task: The compost weighing log (b737e35b-be7c-5c62-a91c-43aee106c9a1)
 Two readings by independent models: the first read the complete former edition sha256:27337d44dcbfcada2770af1519fcf4a3314e35b7e25513572151c398cbd65958, the second the corrections made after it and the complete present edition.
 Corrections: After the first reading, lesson 1 received a numerical case for two transfers, task A now also asks for the initial split of the possible load, the scoring of A names two shorter ways and the masses $121$ and $121$, and the German solution says “Eintrag” instead of “Zettel”. I recomputed $28\to24\to16$, $104\to110\to121$, $176\to242\to363$, the two-run range $68$ to $140$ and the one-run maximum $176$; all are correct and the same in both languages. The changes settle the remarks on equivalent ways, on the missing initial distribution and on the word “Zettel”. The remark on the untaught numerical return is settled by the possible case; the impossible case stays out of the lesson, which keeps the decisive step of A new. I found no new error or contradiction in the changed passages.

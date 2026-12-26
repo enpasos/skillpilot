@@ -1,5 +1,6 @@
 Verdict: confirmed
-Edition: sha256:69ac39e3c4c87593a05763b734ea2e205e8df301861042e65684aeeda610a5ce
+Edition: sha256:fb6370f95b8691da1815c61b4fe94ea78171bc0880403b77870b69382c5546d3
+Same reading as for edition sha256:69ac39e3c4c87593a05763b734ea2e205e8df301861042e65684aeeda610a5ce: since then only the name of the source file of the closing task was corrected. The packets for the reader are identical in both languages apart from the number of the edition.
 Closing task: Two beads on a straight guide (f4f4507c-4839-59e4-b9de-526167eb6bdc)
 Read with its idea comics: q1-geo-03-gerade-strecke-parameter, q1-geo-04-kollinearitaet-punktprobe
 The texts of the block are unchanged since the former reading (lines-and-travel-time-in-space-acceptance-2026-12-26.md); the comics are new or changed.

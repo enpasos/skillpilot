@@ -60,6 +60,10 @@ Notes, none of which keeps a learner from reading or following the map:
 - The arrow from the introduction to 'Flashcards - Functions and Equations' is thinner and paler than the others, but the legend explains only the dark arrow as 'order'. The learner is not told what the pale arrow means.
 - The level is longer than the screen, but no overview picture was supplied, so the last box and the ends of two side arrows cannot be checked. The same applies to phone-59.
 
-Map reviewed `sha256:2dfc6101bb66858c3bbccc40c8155782ceddf05598b5f99c4693e21931033742`.
+Map reviewed `sha256:db3f4b903225bdeba190a6c65c515d2c30885ea1e66bafbba84cb33c519c067a`.
 
 Result: confirmed
+
+## The same day
+
+The map was measured again on the same day after one closing task lost a prerequisite that another prerequisite of it already contains. All pictures of the levels show the same titles, places and arrows. The new edition of the map is sha256:db3f4b903225bdeba190a6c65c515d2c30885ea1e66bafbba84cb33c519c067a.

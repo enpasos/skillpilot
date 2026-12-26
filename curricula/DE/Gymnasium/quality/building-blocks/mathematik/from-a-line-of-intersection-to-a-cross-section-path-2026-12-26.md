@@ -1,5 +1,6 @@
 Verdict: confirmed
-Edition: sha256:8b1a55787395aa1d7a994822d4e42f9ae58d08249b4a08ceef5d150585d222ad
+Edition: sha256:71d9a402a8f8aa8a80ef5ceb5a2959f4aeebe81143adfe0527678e1667fdb566
+Same reading as for edition sha256:8b1a55787395aa1d7a994822d4e42f9ae58d08249b4a08ceef5d150585d222ad: since then only the name of the source file of the closing task was corrected. The packets for the reader are identical in both languages apart from the number of the edition.
 Closing task: The cut edge of a model dormer (ed99151c-9f26-5b20-a582-cb106d819792)
 Two readings by independent models: the first read the complete former edition sha256:5e953d1d8e82eab384b756f98c9c763831fb006078bd397132919b17bcb1c86e, the second the corrections made after it and the complete present edition.
 Corrections: In part E the helper now expects the same number of vertices as in the first cut, so the task no longer reveals that the section in D is a hexagon; the sentence is clear and says the same in both languages. The model solution of E now states that the expectation is wrong and names which sides are parallel; I checked this with the direction vectors of both triangles and of all six hexagon sides, and it is correct. In the prior goal on line-plane and plane-plane distances the opening of the calculation was reworded; $2\cdot5-5\cdot2+14\cdot0=0$, the value $118$ at $A$, the distance $3$ and the right-hand sides $103$ and $43$ are correct. No numbers of the closing task changed, and the changes bring no new error, contradiction or gap.

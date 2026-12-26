@@ -173,6 +173,8 @@ def main():
     for _, path, task, block in sorted(tasks, key=lambda row: row[0]):
         target = ROOT / GYM / "assessments" / args.subject / path.parent.name / path.name
         target.parent.mkdir(parents=True, exist_ok=True)
+        # A new edition starts as a copy of the former one. It names its own file, not the file it was copied from.
+        task["examData"]["sourceArtifactPath"] = target.relative_to(ROOT).as_posix()
         target.write_text(encode(task), encoding="utf8")
         task["examData"].update(reviewStatus="released", reviewNote=note)
         if task["id"] in goals:

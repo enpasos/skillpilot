@@ -1,5 +1,6 @@
 Verdict: confirmed
-Edition: sha256:da500c95efbf9523baf255b7c4f49127463d0a3b01c13ca63148b27c5226888a
+Edition: sha256:b1db4fa6f284431622f9d28a183902d494a95f61158b50e807ad4bc8ca22043e
+Same reading as for edition sha256:da500c95efbf9523baf255b7c4f49127463d0a3b01c13ca63148b27c5226888a: since then only the name of the source file of the closing task was corrected. The packets for the reader are identical in both languages apart from the number of the edition.
 Closing task: Angles on a lectern (6fa0845f-6126-5f45-905f-1b4c86ec67e5)
 Two readings by independent models: the first read the complete former edition sha256:93f13412ff5d311a0bd5b81100fde9d3cabbbcd3f09891847ef87bcd0ceb62a9, the second the corrections made after it and the complete present edition.
 Corrections: After the first reading only the scoring was corrected. In C the obtuse angle is now described as the angle between two normal arrows instead of the recorded arrows; this fits the task, in which only the second normal is given and the first is calculated, and it holds for both $(4,-1,4)$ and $(-4,1,-4)$. The detail of C now says that the plane equation and the effect of reversing one normal are both needed, which settles how an answer with only one of them is scored, and the pass decision is unaffected. In the English scoring A, B and D now use the label 'Core' like C and the general rule. I compared all changed passages in both languages, solved C again and found no new error or contradiction.
