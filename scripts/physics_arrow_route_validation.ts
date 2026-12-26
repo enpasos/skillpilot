@@ -14,6 +14,7 @@ import {goalMatchesFilters} from '../app/src/utils/goalFilters'
 import {deriveLearnerUnitMapPreview} from '../app/src/utils/learnerNavigation/learnerUnitMapPreview'
 import {buildLearnerUnitMapProjection} from '../app/src/utils/learnerNavigation/learnerUnitMapProjection'
 import {createLearnerRequirementResolver} from '../app/src/utils/learnerNavigation/learnerMapProjection'
+import {isNationalCourseView, withdrawnNationalTasks} from '../app/scripts/lib/nationalCourseEndpoints'
 
 export const arrowId = 'b77a7e93-22f9-5722-a4cc-f18a149ab030'
 export const k4Id = '2569d84a-5bf1-542b-bc43-6ade1df971c4'
@@ -145,6 +146,9 @@ export function measurePhysicsArrowRoutes(root: string, options: {
   const catalogDirectory = 'curricula/DE/Gymnasium/canonical'
   let catalog = readdirSync(resolve(root, catalogDirectory)).filter(n => n.endsWith('.json')).sort().map(n => read(`${catalogDirectory}/${n}`))
   if (options.mutateCatalog) catalog = options.mutateCatalog(structuredClone(catalog))
+  // K4 left the course without a Land on 26 December 2026. The closing task of the block that teaches the arrows examines them there.
+  const closingTask: string = read('scripts/config/canonical-course-physik.json').blocks
+    .find((block: any) => block.goalIds.includes(arrowId)).taskId
   const source = prepareLandscapeEntries(catalog)
   const goals = new Map<string, any>(source.flatMap(e => e.goals.map(g => [g.id, g] as const)))
   const roots = new Map(catalog.map(d => [d.landscapeId, d.goals.find((g: any) => (g.tags ?? []).includes('root'))?.id]))
@@ -210,8 +214,11 @@ export function measurePhysicsArrowRoutes(root: string, options: {
       pathToArrow: prerequisitePaths(new Set([goalId])).get(arrowId) ?? null,
       nativeUnitPath: timing(goalId), calendar: compareNativeUnitPaths(arrowTiming!, timing(goalId)!, edges)}))
     const arrowRole = roles.targetGoalIds.has(arrowId) ? 'target' : roles.prerequisiteOnlyGoalIds.has(arrowId) ? 'prerequisiteOnly' : 'absent'
-    const k4Role = roles.targetGoalIds.has(k4Id) ? 'target' : roles.prerequisiteOnlyGoalIds.has(k4Id) ? 'prerequisiteOnly' : 'absent'
+    const roleOf = (id: string) => roles.targetGoalIds.has(id) ? 'target' : roles.prerequisiteOnlyGoalIds.has(id) ? 'prerequisiteOnly' : 'absent'
+    const k4Role = roleOf(k4Id)
+    const withoutK4 = isNationalCourseView(view) && withdrawnNationalTasks.has(k4Id)
     return {file, viewId: view.viewId, scope: view.scope, expectedRole: expected.projectionRole, arrowRole, k4Role,
+      ...(withoutK4 ? {closingTaskIsOffered: roleOf(closingTask) === 'target' && seed.has(closingTask) && !!timing(closingTask)} : {}),
       arrowInLearningBasis: paths.has(arrowId), arrowVisible: !!arrowTiming, arrowFrontier: frontier.get(arrowId), nativeRequirementResolver: true,
       k4Visible: !!timing(k4Id), k4OperationalTarget: seed.has(k4Id),
       arrowNativeUnitPath: arrowTiming, k4NativeUnitPath: timing(k4Id), consumers: uses,
@@ -222,7 +229,10 @@ export function measurePhysicsArrowRoutes(root: string, options: {
   const violations = rows.flatMap(row => [
     ...(row.arrowRole !== row.expectedRole ? [{viewId: row.viewId, kind: 'wrong-role'}] : []),
     ...(!row.arrowVisible || !row.arrowInLearningBasis ? [{viewId: row.viewId, kind: 'missing-arrow-acquisition'}] : []),
-    ...((row.expectedRole === 'target') !== (row.k4Role === 'target' && row.k4OperationalTarget && row.k4Visible) || (row.expectedRole !== 'target' && (row.k4Role !== 'absent' || row.k4Visible)) ? [{viewId: row.viewId, kind: 'wrong-k4-exposure'}] : []),
+    ...(row.closingTaskIsOffered === undefined
+      ? ((row.expectedRole === 'target') !== (row.k4Role === 'target' && row.k4OperationalTarget && row.k4Visible) || (row.expectedRole !== 'target' && (row.k4Role !== 'absent' || row.k4Visible)) ? [{viewId: row.viewId, kind: 'wrong-k4-exposure'}] : [])
+      : [...(row.k4Role !== 'absent' || row.k4Visible ? [{viewId: row.viewId, kind: 'wrong-k4-exposure'}] : []),
+        ...((row.expectedRole === 'target') !== row.closingTaskIsOffered ? [{viewId: row.viewId, kind: 'missing-closing-task'}] : [])]),
     ...row.consumers.filter(r => r.pathToArrow && !(row.arrowFrontier! < r.frontier!)).map(r => ({viewId: row.viewId, goalId: r.goalId, kind: 'unguarded-native-frontier'})),
     ...row.consumers.filter(r => !r.pathToArrow).map(r => ({viewId: row.viewId, goalId: r.goalId, kind: 'broken-arrow-path'})),
     ...row.consumers.filter(r => ['later-unit', 'not-visible'].includes(r.calendar)).map(r => ({viewId: row.viewId, goalId: r.goalId, kind: 'late-arrow-place'})),

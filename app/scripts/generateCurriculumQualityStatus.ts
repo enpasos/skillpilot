@@ -2566,7 +2566,7 @@ function evaluateRouteEndpointCompositionVisibility(
         // An explicit prerequisite-only exam is support, not a route endpoint.
         // A wholly missing exam still fails unless CPV-211's exact prerequisite
         // condition makes it inapplicable in this target projection.
-        // Older tasks of the introductory phase stay in the Länder. Without a Land the
+        // Older tasks of the withdrawn list stay in the Länder. Without a Land the
         // independent national check above requires the closing task of each block instead.
         .filter(goal => !(withdrawnNationalTasks.has(goal.id) && isNationalCourseView(view)
           && !visibleTargetAtomicGoalIds.has(goal.id)))

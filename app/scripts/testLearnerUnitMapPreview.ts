@@ -169,10 +169,10 @@ for (const file of ['de-he-gk-g8', 'de-he-sekii-gk', 'de-de-gym-sekii-physics-gk
 }
 // The courses without a Land keep what is left of their older tasks in practice sections. Several tasks share one unit, which
 // holds the declared predecessors instead of repeating them on its leaves. A single task stands on the board itself and
-// takes over the order of its section. The tasks that left these courses on 25 December 2026 are not on the map.
+// takes over the order of its section. The tasks that have left these courses since 25 December 2026 are not on the map.
 for (const [profile, single, several] of [
   ['gk', ['physics-q3'], []],
-  ['lk', ['physics-q1', 'physics-q3'], ['physics-extensions']],
+  ['lk', ['physics-q3'], ['physics-extensions']],
 ] as [string, string[], string[]][]) {
   const view = await read(`composition-views/physik/de-de-gym-sekii-physics-${profile}.view.json`) as CompositionView
   const real = learnerTree(projectedPhysics, [view])
@@ -183,7 +183,7 @@ for (const [profile, single, several] of [
   const stage = outer.children[0]
   assert(stage.kind === 'structure' && stage.id === `physics-sekii-${profile}`)
   for (const leaf of ['716acf20-d882-5152-9735-099876d631b4', 'e0932fef-9e1c-5c95-b00c-7589e76d0e83',
-    ...(profile === 'gk' ? ['b4175564-4397-5c08-90ba-4f13231a75ec'] : [])]) {
+    'b4175564-4397-5c08-90ba-4f13231a75ec']) {
     assert(!real.visibleGoalIds.has(leaf))
     assert.equal(map.entries[leaf], undefined)
   }

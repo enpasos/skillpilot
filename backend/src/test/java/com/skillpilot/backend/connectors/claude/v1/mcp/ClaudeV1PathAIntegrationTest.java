@@ -57,8 +57,8 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
             new Stage("MA2.18b Trail", "0404f20e 31be24f0 21676dae 85eda551", "07991822", 12, 10, 4),
             new Stage("MA2.18b Snow", "24f21c0c 90662398 8675a3d8 b9bbd2a8 649b673c a9ed219d", "89d5798e", 15, 12.5, 5),
             new Stage("MA2.18b Bicycles", "5042fd2b 9441bb35 e9114fc2 34604a97 23c8b5f9 647888d2", "bfa19370", 15, 12.5, 5),
-            new Stage("S3.02 Meters", "f1a078ae 28237994", "a3c513d0", 16, 10, 3),
-            new Stage("S3.02 Resistance", "53196a71 14fc5a25", "af4ed192", 32, 26, 4),
+            new Stage("S3.02 Meters", "28237994 f1a078ae 53196a71", "88542cf3", 12, 10, 4),
+            new Stage("S3.02 Resistance", "14fc5a25 66256e22", "f20874c8", 12, 10, 4),
             new Stage("S3.09 Capacitor",
                     "31a2ef52 a94cfe1c 5f289cdc c1c71daa bbee4c52 1730c01d 9f59a088 0b4f2020 6d9cfc4f",
                     "a0f09cc1", 15, 12.5, 5),
@@ -365,11 +365,8 @@ class ClaudeV1PathAIntegrationTest extends ClaudeV1SectionWalkSupport {
             int points = part.required("points").asInt();
             assertThat(points).isPositive();
             sum += points;
-            // Keep the earlier laboratory rubric unchanged.
-            if (!"a3c513d0".equals(stage.task())) {
-                assertThat((double) stage.maximum() - points).as("%s without %s", stage.name(), part.get("id"))
-                        .isLessThan(stage.pass());
-            }
+            assertThat((double) stage.maximum() - points).as("%s without %s", stage.name(), part.get("id"))
+                    .isLessThan(stage.pass());
         }
         assertThat(sum).isEqualTo(stage.maximum());
         int omitted = stage.maximum() - steps.get(0).required("points").asInt();

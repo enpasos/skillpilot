@@ -835,6 +835,7 @@ const ACCELERATION_OCCURRENCES_PER_LAND = 6
 // Only that skill enters the route count. Its exam is an endpoint, the deck is practice.
 const RESISTANCE_ROUTE_OCCURRENCES = 106
 const RESISTANCE_TERMINAL = 'af4ed192-0202-509a-8e01-8c23844aa54c'
+const RESISTANCE_CLOSING_TASK = 'f20874c8-c367-5db2-ba26-c832350dcce3'
 const DISCHARGE_TERMINALS = [
   'bba51b09-e00f-5ee2-ad45-64b88327d54e',
   '940f7db8-a810-5aca-9a11-a612c8ba00b7',
@@ -7128,9 +7129,10 @@ assert(landsNamingGraphicalWeight?.length === 5)
 const widenedExclusions = 3 * activeDurationPolicy.decisions
   .filter(row => row.jurisdiction && !landsNamingGraphicalWeight.includes(row.jurisdiction)).length
 assert.equal(widenedExclusions, 36)
-// The older tasks from E1 to Q3 left the national GK and LK, and the Länder keep them. A lower stage
-// that holds one now takes it from the full exposure. The others no longer have to leave it out.
-// Nine of them carry both course tags but stood in the national LK only. Eight examine a goal of an LK block, and the
+// The older tasks from E1 to Q3 left the national GK and LK, and the Länder keep them. Those of grades 5 to 10 left the
+// national lower stage as well. A lower stage of a Land that holds one now takes it from the full exposure. The others
+// no longer have to leave it out.
+// Ten of them carry both course tags but stood in the national LK only. Nine examine a goal of an LK block, and the
 // collection "Photonenmodell und Fotoeffekt" belonged to the exercises of the LK.
 const photonCollection = '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'
 const advancedCourseGoals = new Set(physicsCourse.blocks.filter(({ level }) => level === 'L').flatMap(({ goalIds }) => goalIds))
@@ -7139,16 +7141,23 @@ const withdrawnInCourses = [['GK', 'LK'], ['LK', 'GK']].flatMap(([course, other]
   if (!task || (task.tags?.includes(other) && !task.tags.includes(course))) return false
   return course === 'LK' || (id !== photonCollection && !task.requires?.some(goalId => advancedCourseGoals.has(goalId)))
 }))
+const lowerCourseGoals = new Set(physicsCourse.blocks.filter(({ level }) => level === 'I').flatMap(({ goalIds }) => goalIds))
+const upperCourseGoals = new Set(physicsCourse.blocks.filter(({ level }) => level !== 'I').flatMap(({ goalIds }) => goalIds))
+const withdrawnInLowerStage = [...withdrawnNationalTasks].filter(id => {
+  const requires = goalById.get(id)?.requires ?? []
+  return requires.some(goalId => lowerCourseGoals.has(goalId)) && !requires.some(goalId => upperCourseGoals.has(goalId))
+})
+assert.equal(withdrawnInLowerStage.length, 72)
 const withdrawnOccurrences = { held: 0, leftOut: 0 }
 for (const path of lowerAuthorities) {
   const view = normalizeCompositionView(readJson(path))
   const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, physicsAndMathGoalById)
-  for (const id of withdrawnInCourses) {
+  for (const id of [...withdrawnInCourses, ...withdrawnInLowerStage]) {
     const lands = physicsApplicabilityReport.goals.find(row => row.goalId === id)!.compiledApplicability.jurisdiction
     if (lands?.includes(view.scope.jurisdiction!)) withdrawnOccurrences[targetGoalIds.has(id) ? 'held' : 'leftOut'] += 1
   }
 }
-assert.deepEqual(withdrawnOccurrences, { held: 112, leftOut: 1521 })
+assert.deepEqual(withdrawnOccurrences, { held: 2391, leftOut: 2310 })
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -7319,7 +7328,11 @@ const currentPhysics = rawLandscape as unknown as SkillLandscape
   ] as const) {
     const view = normalizeCompositionView(readJson(file))
     const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, physicsAndMathGoalById)
-    assert(targetGoalIds.has(RESISTANCE_ATLAS_TARGET) && targetGoalIds.has(RESISTANCE_TERMINAL), file)
+    // Without a Land the closing task of its block examines this goal; the older task has left the course there.
+    const national = file.includes('/de-de-gym-')
+    assert(targetGoalIds.has(RESISTANCE_ATLAS_TARGET), file)
+    assert.equal(targetGoalIds.has(RESISTANCE_CLOSING_TASK), national, file)
+    assert.equal(targetGoalIds.has(RESISTANCE_TERMINAL), !national, file)
     assert.deepEqual(upperCircuitLk.filter(id => targetGoalIds.has(id)),
       expected.filter(id => !withdrawnNationalTasks.has(id)), file)
   }
@@ -7749,15 +7762,16 @@ const w1PreparedGoals = new Map(w1Prepared.flatMap(entry => entry.goals.map(goal
 const w1PhysicsViewSources = readdirSync(resolve(repoRoot, COMPOSITION_VIEW_DIRECTORY)).filter(name => name.endsWith('.view.json')).sort()
   .map(name => readJson<CompositionViewDocument>(`${COMPOSITION_VIEW_DIRECTORY}/${name}`))
 const w1OfferFlagsByView = new Map(w1PhysicsViewSources.map(view => [view.viewId, w1WarningOfferFlags(w1Prepared, w1PreparedGoals, view)]))
-// The common lower stage adds three KB and three KG offers. Preserve
-// the sealed source decisions and their APV-201 registry rows against
-// the earlier national views and test the new offers in the live ones.
+// The sealed source decisions and their APV-201 registry rows are tested
+// against the earlier national views, which offered neither task. The live
+// ones offer neither since 26 December 2026: each block of the common lower
+// stage closes with its own task.
 const w1ReviewedFlags = new Map(w1OfferFlagsByView)
 for (const path of allPhysicsViewPaths.filter(p => p.includes('/de-de-gym-'))) {
   const before = reviewedPhysicsView(path) as CompositionViewDocument
   const flags = w1WarningOfferFlags(w1Prepared, w1PreparedGoals, before)
   assert.deepEqual(flags, { KB: false, KG: false }, path)
-  assert.deepEqual(w1OfferFlagsByView.get(before.viewId), { KB: !path.includes('-sekii-'), KG: !path.includes('-sekii-') }, path)
+  assert.deepEqual(w1OfferFlagsByView.get(before.viewId), { KB: false, KG: false }, path)
   w1ReviewedFlags.set(before.viewId, flags)
 }
 const w1Offers = (label: W1WarningLabel) => [...w1ReviewedFlags].filter(([viewId, flags]) =>

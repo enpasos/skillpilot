@@ -215,15 +215,17 @@ for (const path of viewPaths) {
   const live = readJson<PhysicsPlacementView>(path)
   const national = path.includes('/de-de-gym-')
   if (national) {
-    // The common course keeps both experiments in year ten, in a block of their own. The task
-    // must follow its experiment, even across a block boundary.
+    // The common course keeps both experiments in year ten, in a block of their own with one closing task.
+    // The two older tasks left the course without a Land on 26 December 2026.
     const block = '6c89c751-da3a-5226-8162-7e2fe8584f1a'
-    for (const [goal, task] of [
+    const closing = 'f2cd298b-5d35-5132-8958-7f67f8f4f710'
+    for (const [goal, older] of [
       ['77ab31a9-8961-511c-8637-06e98023d869', '2cfd5c6a-a16a-5f90-aab7-b27b29271f72'],
       [ownAmplifier, amplifierAssessment],
     ]) {
       const expected = live.scope.stage !== 'SekII'
-      for (const id of [goal, task]) {
+      assert.equal(referenceContexts(live.rootNodes, older).length, 0, path)
+      for (const id of [goal, closing]) {
         const refs = referenceContexts(live.rootNodes, id)
         assert.equal(refs.length, expected ? 1 : 0, path)
         for (const { node, ancestors } of refs) {
@@ -232,7 +234,7 @@ for (const path of viewPaths) {
           assert(ancestors.some(parent => parent.id === 'physics-j10'), path)
         }
       }
-      if (expected) assertLowerExperimentPlaces(live, goal, task, block)
+      if (expected) assertLowerExperimentPlaces(live, goal, closing, block)
     }
   }
   // The earlier generator must still restore the exact reviewed placements.

@@ -912,9 +912,10 @@ for (const view of [genericMathSekIView, bavariaMathGkView]) {
     const focusAtoms = [...focus].filter((id) => paths.has(id) && canonicalMathGoalById.get(id)?.type === 'atomic').sort()
     const expectedAtoms = [...genericJ8ScopeGoalIds]
       .filter((id) => paths.has(id) && canonicalMathGoalById.get(id)?.type === 'atomic').sort()
-    assert.equal(expectedAtoms.length, 40)
+    // The nine older tasks of year 8 left the course without a Land on 26 December 2026. Bavaria keeps them.
+    assert.equal(expectedAtoms.length, view === genericMathSekIView ? 31 : 40)
     assert.deepEqual(focusAtoms, expectedAtoms,
-      `${view.viewId}/${routeId ?? 'no route'}: retain all 40 canonical J8 atoms in the current learning basis.`)
+      `${view.viewId}/${routeId ?? 'no route'}: retain every canonical J8 atom of the current learning basis.`)
     const markers = buildRenderedScopeMarkerGoalIds(presentedGoals, children, focus, [canonicalMathJ8GoalId])
     assertCompleteScopeMarkers(markers, focus, children)
     assertExactRenderedScopeCoverage(markers, focus, root.id, children)

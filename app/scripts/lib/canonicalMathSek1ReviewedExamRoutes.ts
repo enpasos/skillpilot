@@ -54,6 +54,10 @@ export const collectCanonicalMathSek1AssessmentCollectionFindings = (
   const findings: CompositionViewFinding[] = []
   for (const [year, folderId] of Object.entries(foldersByYear)) {
     const folder = byId.get(folderId)
+    // Without a Land every block closes with a task of its own, and CQR-104 requires each of these tasks. The older tasks of
+    // the collections stay in the Länder. A collection without a remaining task needs no place in the course without a Land.
+    const withdrawn = (id: string): boolean => withdrawnNationalTasks.has(id) && isNationalCourseView(view)
+    if (folder?.contains.length && folder.contains.every(withdrawn)) continue
     if (!folder || (!visible.has(folderId) && !hasVisibleMaterializedAssessmentCollection(
       view, roots, folderId, new Set(folder.contains),
     ))) {
@@ -61,12 +65,7 @@ export const collectCanonicalMathSek1AssessmentCollectionFindings = (
         message: `Sek-I-Route ist learner-facing nicht vollständig: Prüfungsordner für Jahrgangsstufe ${year} fehlt in der Composition View.` })
       continue
     }
-    const missingTasks = folder.contains.filter((id) => !visible.has(id))
-      // The older tasks of the introductory phase stay in the Länder. Without a Land each block of that phase closes
-      // with a task of its own, and CQR-104 checks those places in each full and isolated upper course. A lower
-      // stage that shows a goal of such a task still needs the task.
-      .filter((id) => !(withdrawnNationalTasks.has(id) && isNationalCourseView(view)
-        && (view.scope.stage !== 'SekI' || !byId.get(id)?.requires?.some((goalId) => visible.has(goalId)))))
+    const missingTasks = folder.contains.filter((id) => !visible.has(id) && !withdrawn(id))
       .filter((id) => !isAssessmentExplicitlyOutsideJurisdiction(byId.get(id), view.scope.jurisdiction))
       .filter((id) => !hasUnavailableCurricularAtomicAssessmentPrerequisite(byId.get(id), curricularAtoms, visible))
     if (missingTasks.length > 0) {

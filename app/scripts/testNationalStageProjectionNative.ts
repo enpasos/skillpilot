@@ -29,17 +29,19 @@ try {
   const nationalFile = resolve(fixture, 'national.view.json'), bwFile = resolve(fixture, 'bw.view.json')
   const stageFile = resolve(fixture, 'bw-stage.view.json')
   const advancedFile = resolve(viewDir, 'de-de-gym-physics-lk.view.json')
-  writeFileSync(bwFile, JSON.stringify(bw))
   writeFileSync(stageFile, JSON.stringify(bwStage))
-  const invoke = (candidate: CompositionView) => {
+  const invoke = (candidate: CompositionView, land: CompositionView = bw) => {
     writeFileSync(nationalFile, JSON.stringify(candidate))
+    writeFileSync(bwFile, JSON.stringify(land))
     return evaluateRouteProfile(landscape, profile, scopedApplicability, catalog, [nationalFile, advancedFile, bwFile, stageFile])
       .rules.find(rule => rule.id === 'CQR-104')!
   }
   const baseline = invoke(national)
   assert.equal(baseline.status, 'pass', `The real native BW fixture must initially pass: ${JSON.stringify(baseline.details)}`)
-  // A task that both the course without a Land and Baden-Württemberg offer in the lower stage.
-  const terminal = '4996346f-ab5d-4d09-9b9e-b9e559af153d'
+  // The closing task of a block of year 9 without a Land, and the older task on the same subject that Baden-Württemberg keeps.
+  const terminal = '01e65135-cbef-5efc-ad9a-dce0f1077908'
+  const landTask = '4996346f-ab5d-4d09-9b9e-b9e559af153d'
+  assert(withdrawnNationalTasks.has(landTask))
   const prerequisite = 'cbb26ed2-6979-46f6-a4ae-128f5c5d9d76'
   const without = (source: CompositionView, goalId: string, removeContainingSubtrees = false) => {
     const candidate = structuredClone(source)
@@ -60,10 +62,13 @@ try {
   assert.equal(missingTerminal.status, 'fail')
   assert.equal(missingTerminal.metrics?.minimumRequiredTerminalAutonomyGoals, baseline.metrics?.minimumRequiredTerminalAutonomyGoals)
   assert.equal(missingTerminal.metrics?.requiredTerminalAutonomyGoals, baseline.metrics?.requiredTerminalAutonomyGoals)
-  assert(missingTerminal.details?.some(detail => detail.startsWith('Missing terminal autonomy goal(s):') && detail.includes(terminal)),
-    'The actual CQR-104 invocation must reject a missing national full-space terminal despite the unchanged BW target')
-  assert(missingTerminal.details?.some(detail => detail.includes('Missing national target: ' + terminal)),
-    'The intact LK view cannot replace a missing GK task.')
+  assert(missingTerminal.details?.some(detail => detail.includes('de-de-gym-physics-gk: Missing national target: ' + terminal)),
+    'The actual CQR-104 invocation must reject a missing closing task of the course despite the unchanged BW and LK views')
+  const missingLandTask = invoke(national, without(bw, landTask))
+  assert.equal(missingLandTask.status, 'fail')
+  assert(missingLandTask.details?.some(detail => detail.startsWith('Missing terminal autonomy goal(s):')
+    && detail.includes('bw.view.json') && detail.includes(landTask)),
+  'The Land still owes the older task that left the course without a Land')
   const early = without(national, terminal)
   const moveToStart = (nodes: CompositionViewNode[]): boolean => nodes.some(node => {
     if (node.kind !== 'structure') return false
@@ -79,7 +84,7 @@ try {
   const missingPreparation = invoke(without(national, prerequisite, true))
   assert.equal(missingPreparation.status, 'fail')
   assert(missingPreparation.details?.some(detail => detail.startsWith('Explicitly scoped terminal prerequisite(s) missing from projection:')
-    && detail.includes(`${terminal}->${prerequisite}`)),
+    && detail.includes(`${landTask}->${prerequisite}`)),
   'The actual CQR-104 invocation must reject missing whole-task preparation despite an intact Land route')
   // An older task that left the course is no obligation there. Offered again, it is an error although Baden-Württemberg keeps it.
   const older = 'dfd2628f-b44e-51b3-86e8-99158861be8c'
@@ -99,7 +104,7 @@ try {
   assert.deepEqual(JSON.parse(readFileSync(resolve(viewDir, 'de-de-gym-physics-gk.view.json'), 'utf8')), national)
   assert.deepEqual(JSON.parse(readFileSync(resolve(viewDir, 'de-bw-gk.view.json'), 'utf8')), bw)
   assert.deepEqual(JSON.parse(readFileSync(resolve(viewDir, 'de-bw-seki.view.json'), 'utf8')), bwStage)
-  console.log('Native CQR-104: real BW baseline PASS; missing national terminal FAIL with identical expected counts; missing whole-task preparation FAIL. Active views unchanged.')
+  console.log('Native CQR-104: real BW baseline PASS; missing closing task FAIL with identical expected counts; missing BW task FAIL; missing whole-task preparation FAIL. Active views unchanged.')
 } finally {
   rmSync(fixture, { recursive: true, force: true })
 }

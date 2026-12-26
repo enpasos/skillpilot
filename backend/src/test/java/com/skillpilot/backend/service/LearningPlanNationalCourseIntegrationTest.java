@@ -544,6 +544,12 @@ class LearningPlanNationalCourseIntegrationTest {
     static Stream<OlderTask> olderTasks() {
         return Stream.of(
                 new OlderTask("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
+                        "j9", "j9-practice", "3a69dab2-3fe8-5076-a980-5b7ac1bd1127",
+                        "e086671c-9f55-5d8b-8467-b6390dc6a879", "8a360e18-c40f-5e77-a445-1311a8f8430e"),
+                new OlderTask("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
+                        "physics-j9", "physics-j9-practice", "dc55adac-91a5-5cc3-ab47-be008480616f",
+                        "8670cff6-fe9c-5f7e-8cba-d170134965a6", "def74475-7126-5e55-8517-498951118f26"),
+                new OlderTask("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
                         "math-e2", "math-e2-practice", "6517427b-cf4e-5ebf-9a76-e1035617687c",
                         "bbb340ed-1009-4966-ae96-bfea4437505a", "296fdd9f-59a4-5d3d-9512-cfc78c8ac3e0"),
                 new OlderTask("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
@@ -561,7 +567,7 @@ class LearningPlanNationalCourseIntegrationTest {
         return olderTasks().flatMap(example -> Stream.of(Arguments.of(example, true), Arguments.of(example, false)));
     }
 
-    /** Since 25 December 2026 the older tasks of a finished half-year leave the course without a Land. */
+    /** Since 25 December 2026 the older tasks of a finished half-year or grade leave the course without a Land. */
     @ParameterizedTest
     @MethodSource("plansWithOlderTasks")
     void aSavedPlanContinuesWithoutTheTasksThatLeftTheCourse(OlderTask example, boolean beforeTheCut,
@@ -800,7 +806,7 @@ class LearningPlanNationalCourseIntegrationTest {
         return course(subject, previousViews(subject), directory);
     }
 
-    /** The current course with the collection of older tasks that closed the term until 24 December 2026. */
+    /** The current course with the collection of older tasks that closed the term until late December 2026. */
     private CompositionViewService courseWithOlderTasks(OlderTask example, Path directory) throws Exception {
         Path current = Path.of(curriculum.getDirectory()).resolve("DE/Gymnasium/composition-views").resolve(example.subject());
         var files = new LinkedHashMap<String, String>();
