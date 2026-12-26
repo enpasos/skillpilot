@@ -5,14 +5,21 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { chromium, type Locator } from 'playwright'
+import { chromium, type Locator, type Page } from 'playwright'
 
 // Start serveQuickstartCapture.ts first. The optional port must point to that
-// loopback fixture server. ffmpeg converts the unretouched pixels to WebP.
+// loopback fixture server, the optional second argument captures one language
+// only: npx tsx scripts/captureQuickstartImages.ts 4177 en. ffmpeg converts the
+// unretouched pixels to WebP.
 const origin = `http://127.0.0.1:${process.argv[2] ?? '4177'}`
 const gymnasium = 'a0e13c56-c25f-4742-9272-3a1a603ee52e'
+const linearAlgebra = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
+// Linux has neither Inter nor Segoe UI. Lato (Debian and Ubuntu: fonts-lato) is
+// closer to what visitors see than the fallback of the system.
+const typeface = 'html, body, button, input, select, textarea { font-family: Lato, sans-serif }'
 const chatSource = new URL('../../tools/demo-video/assets/quickstart/learning-cards.html', import.meta.url)
-const languages = ['de', 'en'] as const
+const languages = (['de', 'en'] as const).filter((language) => (process.argv[3] ?? language) === language)
+assert(languages.length > 0, 'The second argument is de or en')
 // Previously published and privacy-reviewed Claude Web recordings, 13 Sep 2026.
 // Each setting records a source timestamp and an unaltered 1920×1080 crop
 // (width:height:x:y). The connector crop isolates the relevant tab and status.
@@ -44,10 +51,10 @@ const copy = {
     locale: 'en-GB', start: 'Learn now', acceptance: /I accept the Terms of Use/u,
     accept: 'Accept & Continue', newId: 'Create a new SkillPilot ID',
     idStep: 'Step 1: Set your SkillPilot ID', next: 'Continue to step 2: Choose curriculum',
+    choice: 'Step 2: Choose curriculum', category: 'University & Higher Ed',
     curriculum: 'Step 3: Set your personal curriculum',
-    state: 'Hesse', level: 'Sekundarstufe I', subject: 'Mathematik', finish: 'Finish this selection',
     completed: 'Your personal curriculum is configured.',
-    coachStart: 'Start learning with Claude', cockpit: 'Open Cockpit', chat: 'Example chat',
+    coachStart: 'Start learning with Claude', cockpit: 'Open Cockpit',
   },
 }
 
@@ -68,11 +75,35 @@ function encodeWebp(name: string, inputArgs: string[], input?: Buffer) {
   images.set(name, image)
 }
 
-async function capture(target: Locator, name: string, privacyStyle?: string) {
+async function capture(target: Locator, name: string, privacyStyle = '') {
   await target.page().evaluate(() => document.fonts.ready)
-  const png = await target.screenshot({ animations: 'disabled', caret: 'hide', style: privacyStyle })
+  const png = await target.screenshot({ animations: 'disabled', caret: 'hide', style: typeface + privacyStyle })
   encodeWebp(name, ['-f', 'image2pipe', '-i', 'pipe:0'], png)
   console.log(`Captured ${name}`)
+}
+
+/** Photographs neighbouring regions as one picture with a small margin. */
+async function captureRegions(page: Page, names: string[], target: string) {
+  await page.addStyleTag({ content: typeface })
+  await page.evaluate(() => document.fonts.ready)
+  // The regions still move while their transitions run.
+  await page.waitForFunction(() => document.getAnimations().length === 0)
+  const boxes = await Promise.all(names.map((name) => page.getByRole('region', { name }).evaluate((region) => {
+    const { left, top, right, bottom } = region.getBoundingClientRect()
+    return { left, right, top: top + scrollY, bottom: bottom + scrollY }
+  })))
+  const x = Math.min(...boxes.map((box) => box.left)) - 6
+  const y = Math.min(...boxes.map((box) => box.top)) - 6
+  const png = await page.screenshot({
+    animations: 'disabled', caret: 'hide', fullPage: true,
+    clip: {
+      x, y,
+      width: Math.max(...boxes.map((box) => box.right)) + 6 - x,
+      height: Math.max(...boxes.map((box) => box.bottom)) + 6 - y,
+    },
+  })
+  encodeWebp(target, ['-f', 'image2pipe', '-i', 'pipe:0'], png)
+  console.log(`Captured ${target}`)
 }
 
 function captureClaudeFrames(language: typeof languages[number]) {
@@ -129,12 +160,20 @@ try {
     await captureForLanguage(page.getByRole('region', { name: labels.idStep }), 'start',
       '#skillpilotIdInput { -webkit-text-security: disc; }')
     await page.getByRole('button', { name: labels.next, exact: true }).click()
-    await page.locator('#sessionCurriculumSelect').selectOption(gymnasium)
-    for (const name of [labels.state, 'G9', labels.level, labels.subject, labels.finish]) {
-      await page.getByRole('button', { name, exact: true }).click()
+    if ('category' in labels) {
+      await page.getByRole('button', { name: labels.category, exact: true }).click()
+      await page.locator('#sessionCurriculumSelect').selectOption(linearAlgebra)
+      await page.getByText(labels.completed, { exact: true }).waitFor()
+      // One choice is enough, so steps 2 and 3 share a picture.
+      await captureRegions(page, [labels.choice, labels.curriculum], `quickstart-curriculum.${language}.webp`)
+    } else {
+      await page.locator('#sessionCurriculumSelect').selectOption(gymnasium)
+      for (const name of [labels.state, 'G9', labels.level, labels.subject, labels.finish]) {
+        await page.getByRole('button', { name, exact: true }).click()
+      }
+      await page.getByText(labels.completed, { exact: true }).waitFor()
+      await captureForLanguage(page.getByRole('region', { name: labels.curriculum }), 'curriculum')
     }
-    await page.getByText(labels.completed, { exact: true }).waitFor()
-    await captureForLanguage(page.getByRole('region', { name: labels.curriculum }), 'curriculum')
 
     const provider = page.getByTestId('coach-provider-choice')
     assert.equal(await provider.getByRole('radio').count(), 3)
@@ -146,13 +185,16 @@ try {
 
     captureClaudeFrames(language)
 
-    const chat = new URL(chatSource)
-    chat.searchParams.set('lang', language)
-    chat.hash = 'goal-choice'
-    await page.setViewportSize({ width: 1280, height: 720 })
-    await page.goto(chat.href)
-    await page.getByText(labels.chat, { exact: false }).waitFor()
-    await captureForLanguage(page.locator('main'), 'chat')
+    // The English chat picture comes from renderLinearAlgebraSession.ts.
+    if ('chat' in labels) {
+      const chat = new URL(chatSource)
+      chat.searchParams.set('lang', language)
+      chat.hash = 'goal-choice'
+      await page.setViewportSize({ width: 1280, height: 720 })
+      await page.goto(chat.href)
+      await page.getByText(labels.chat, { exact: false }).waitFor()
+      await captureForLanguage(page.locator('main'), 'chat')
+    }
     await context.close()
   }
 

@@ -43,7 +43,7 @@ export const getMarkdownDocumentViewCopy = (
         en: {
           eyebrow: 'Quickstart video',
           title: 'Watch how to start learning',
-          description: 'About 3 min · SkillPilot screens, demo data and a sample chat. AI voice and English captions.',
+          description: 'About 1½ min, no sound · From the home page to your first linear algebra problem. The lesson is an excerpt from a real session with a test learner.',
         },
         de: {
           eyebrow: 'Quickstart-Video',
