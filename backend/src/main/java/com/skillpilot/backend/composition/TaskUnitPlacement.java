@@ -66,20 +66,19 @@ import java.util.function.Predicate;
 public final class TaskUnitPlacement {
     private TaskUnitPlacement() {}
 
+    /** The subjects whose course without a Land is compiled, as they stand in its section and view IDs. */
+    private static final Set<String> NATIONAL_SUBJECTS = Set.of("math", "physics", "chemistry", "biology");
+
     /**
      * In the national courses the Q4 review and Abitur collections revisit earlier work by design.
      * Match both levels of the generated course structure and every participating profile. A task in a
      * Land or a free extension can have identical prerequisites without having this scheduled place.
      */
     private static boolean scheduledReview(Object viewId, List<String> chain) {
-        if (chain.size() < 2 || !(viewId instanceof String id)) return false;
-        String subject = switch (chain.get(1)) {
-            case "math-q4" -> "math";
-            case "physics-q4" -> "physics";
-            default -> null;
-        };
-        if (subject == null || !(chain.getFirst().equals(subject + "-q4-review")
-                || ("math".equals(subject) && "math-abitur".equals(chain.getFirst())))) return false;
+        if (chain.size() < 2 || !(viewId instanceof String id) || !chain.get(1).endsWith("-q4")) return false;
+        String subject = chain.get(1).substring(0, chain.get(1).length() - "-q4".length());
+        if (!NATIONAL_SUBJECTS.contains(subject)
+                || !List.of(subject + "-q4-review", subject + "-abitur").contains(chain.getFirst())) return false;
         String[] profiles = id.startsWith("merged:") ? id.substring(7).split("\\+", -1) : new String[]{id};
         for (String profile : profiles) {
             if (!profile.matches("de-de-gym-(?:sekii-)?" + subject + "-(?:gk|lk)")) return false;

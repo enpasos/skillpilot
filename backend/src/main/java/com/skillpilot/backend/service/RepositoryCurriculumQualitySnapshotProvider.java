@@ -11,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +38,9 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
     private static final List<Path> DEFAULT_STATUS_PATHS = List.of(
             Path.of("docs", "qa-ci", "status", "curriculum-quality-status.json"),
             Path.of("..", "docs", "qa-ci", "status", "curriculum-quality-status.json"));
+
+    private static final Set<String> SCHOOL_COURSES = Set.of("seki", "gk", "lk");
+    private static final Set<String> COURSE_LEVELS = Set.of("M8", "M9");
 
     private final ObjectMapper objectMapper;
     private final List<Path> statusPaths;
@@ -100,7 +104,7 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
                 String subject = text(curriculum, "subject");
                 String maturity = text(curriculum, "maturity");
                 if (landscapeId == null || subject == null || maturity == null
-                        || !java.util.Set.of("M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7").contains(maturity)
+                        || !Set.of("M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7").contains(maturity)
                         || ("M7".equals(maturity) && !currentRules)) {
                     continue;
                 }
@@ -117,7 +121,8 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
                         countTrialBlockingRuleFailures(curriculum),
                         currentRules && curriculum.path("humanTrialBlockingFindings").isIntegralNumber()
                                 && curriculum.path("humanTrialBlockingFindings").canConvertToInt()
-                                && curriculum.path("humanTrialBlockingFindings").intValue() >= 0);
+                                && curriculum.path("humanTrialBlockingFindings").intValue() >= 0,
+                        currentRules ? courseLevels(curriculum, maturity) : Map.of());
                 byLandscapeId.put(landscapeId, entry);
 
                 String frameworkId = text(curriculum, "frameworkId");
@@ -135,6 +140,24 @@ public final class RepositoryCurriculumQualitySnapshotProvider implements Curric
             log.warn("Failed to load curriculum quality status from {}", statusPath, e);
             return CurriculumQualitySnapshot.empty();
         }
+    }
+
+    /**
+     * The level of each course of a school subject. A course starts from the level of its subject. Only a subject on M7
+     * has courses on M8 "The map stands" or M9 "The learning holds".
+     */
+    private Map<String, String> courseLevels(JsonNode curriculum, String maturity) {
+        Map<String, String> result = new LinkedHashMap<>();
+        for (JsonNode row : curriculum.path("courses")) {
+            String course = text(row, "course");
+            String level = text(row, "level");
+            if (course == null || !SCHOOL_COURSES.contains(course) || level == null
+                    || !(level.equals(maturity) || "M7".equals(maturity) && COURSE_LEVELS.contains(level))) {
+                return Map.of();
+            }
+            result.put(course, level);
+        }
+        return Collections.unmodifiableMap(result);
     }
 
     private int countTrialBlockingRuleFailures(JsonNode curriculum) {

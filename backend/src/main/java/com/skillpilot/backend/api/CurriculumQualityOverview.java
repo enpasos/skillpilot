@@ -1,5 +1,7 @@
 package com.skillpilot.backend.api;
 
+import java.util.List;
+
 public record CurriculumQualityOverview(
                 String landscapeId,
                 String subject,
@@ -10,5 +12,6 @@ public record CurriculumQualityOverview(
                 int failures,
                 String qualityStatus,
                 HumanTrialSummary humanTrial,
-                BuildingBlockProgress buildingBlocks) {
+                BuildingBlockProgress buildingBlocks,
+                List<SchoolCourseQuality> courses) {
 }

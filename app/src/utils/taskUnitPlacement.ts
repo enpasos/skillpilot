@@ -112,10 +112,10 @@ export function materialBindsUnit(materials: readonly MapPracticeMaterial[], lan
   return materials.some(material => isUnitMaterialSource(material, section))
 }
 
-/** As in TaskUnitPlacement.java: Q4 explicitly revisits earlier work in the national course. */
+/** As in TaskUnitPlacement.java: Q4 explicitly revisits earlier work in the national course of every subject. */
 function scheduledReview(viewId: string | undefined, chain: readonly string[]): boolean {
-  const subject = chain[1] === 'math-q4' ? 'math' : chain[1] === 'physics-q4' ? 'physics' : undefined
-  if (!viewId || !subject || !(chain[0] === `${subject}-q4-review` || (subject === 'math' && chain[0] === 'math-abitur'))) return false
+  const subject = ['math', 'physics', 'chemistry', 'biology'].find(name => chain[1] === `${name}-q4`)
+  if (!viewId || !subject || ![`${subject}-q4-review`, `${subject}-abitur`].includes(chain[0])) return false
   const profiles = viewId.startsWith('merged:') ? viewId.slice(7).split('+') : [viewId]
   const national = new RegExp(`^de-de-gym-(?:sekii-)?${subject}-(?:gk|lk)$`)
   return profiles.every(profile => national.test(profile))

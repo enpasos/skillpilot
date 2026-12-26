@@ -1398,6 +1398,49 @@ class ProjectionRoleLearnerServiceTest {
                 .contains(GLOBAL_ASSESSMENT_EXAM_ID);
     }
 
+    /**
+     * Q4 of a school course (26 December 2026): the section holds only exams, so choosing it chooses its Abitur papers. The
+     * exam it starts stays active, and the same exam in a section with learning goals waits for an explicit choice.
+     */
+    @Test
+    void sectionThatHoldsOnlyExamsOffersItsFinalExams() {
+        Fixture fixture = fixtureWithFinalExamSection(List.of(GLOBAL_ASSESSMENT_EXAM_ID));
+
+        assertThat(fixture.service().getFrontier(LEARNER_ID)).containsExactly(GLOBAL_ASSESSMENT_EXAM_ID);
+        assertThat(fixture.service().getRichFrontier(LEARNER_ID)).extracting(FrontierGoal::id)
+                .containsExactly(GLOBAL_ASSESSMENT_EXAM_ID);
+
+        fixture.learner().setActiveGoalId(GLOBAL_ASSESSMENT_EXAM_ID);
+        fixture.service().setPlannedGoals(LEARNER_ID, Set.of(SYNTHETIC_STRUCTURE_ID));
+        assertThat(fixture.learner().getActiveGoalId()).isEqualTo(GLOBAL_ASSESSMENT_EXAM_ID);
+    }
+
+    @Test
+    void sectionWithLearningGoalsDoesNotOfferItsFinalExams() {
+        Fixture fixture = fixtureWithFinalExamSection(List.of(PREREQUISITE_ID, GLOBAL_ASSESSMENT_EXAM_ID));
+
+        assertThat(fixture.service().getFrontier(LEARNER_ID)).doesNotContain(GLOBAL_ASSESSMENT_EXAM_ID);
+        assertThat(fixture.service().getRichFrontier(LEARNER_ID)).extracting(FrontierGoal::id)
+                .doesNotContain(GLOBAL_ASSESSMENT_EXAM_ID);
+    }
+
+    /** A view whose chosen section holds exactly these goals, among them an exam of the final examination. */
+    private Fixture fixtureWithFinalExamSection(List<String> sectionGoalIds) {
+        Map<String, Object> definition = view(
+                canonicalSubtree(ROOT_CLUSTER_ID),
+                Map.of("kind", "structure", "id", "sek2", "label", "Q4",
+                        "children", List.of(goalEntry(GLOBAL_ASSESSMENT_EXAM_ID))));
+        Fixture fixture = fixture(definition);
+        addGlobalAssessmentBranch(fixture, List.of());
+        when(fixture.compositionViewService().findViewById("projection-role-test")).thenReturn(definition);
+        when(fixture.compositionViewService().resolveStructureReference(SYNTHETIC_STRUCTURE_ID))
+                .thenReturn(new CompositionViewService.CompositionStructureResolution(
+                        SYNTHETIC_STRUCTURE_ID, "projection-role-test", "sek2", "Q4", sectionGoalIds));
+        when(fixture.plannedGoalRepository().findByLearner_SkillpilotId(LEARNER_ID))
+                .thenReturn(List.of(new PlannedGoal(fixture.learner(), SYNTHETIC_STRUCTURE_ID)));
+        return fixture;
+    }
+
     @Test
     void switchingFromExplicitAssessmentFocusToBroadSyntheticScopeClearsActiveExam() {
         Fixture fixture = fixture(view(

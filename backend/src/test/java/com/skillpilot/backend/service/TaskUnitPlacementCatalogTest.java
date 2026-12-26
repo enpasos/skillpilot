@@ -199,6 +199,30 @@ class TaskUnitPlacementCatalogTest {
                 "physics-q4", "physics-q4-review", "physics-q3");
     }
 
+    /** A paper of Q4 stays together, also where a problem examines goals of one earlier half-year only. */
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({
+            "SekII,GK", "SekII,LK", "SekII,GK+LK",
+            "CrossStage,GK", "CrossStage,LK", "CrossStage,GK+LK"
+    })
+    void theAbiturProblemsOfEveryNationalCourseStayInQ4(String stage, String course) throws Exception {
+        Map<String, String> landscapes = Map.of("math", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "physics", PHYSICS,
+                "chemistry", "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0", "biology", "08a43a1b-d97e-522c-9dfa-c950a493364e");
+        for (var subject : landscapes.entrySet()) {
+            var result = nationalPlacement(stage, course, subject.getValue(), subject.getKey());
+            String group = subject.getKey() + "-abitur";
+            // The Physics LK keeps its older papers among the extensions, outside Q4.
+            if (!(subject.getKey() + "-q4").equals(parents(result.view()).get(group))) {
+                assertThat(subject.getKey()).as("Abitur problems outside Q4").isEqualTo("physics");
+                continue;
+            }
+            assertThat(in(result, group)).as("%s %s %s", subject.getKey(), stage, course).isNotEmpty()
+                    .noneMatch(placement -> placement.outcome() == TaskUnitPlacement.Outcome.MOVES);
+            assertThat(childIds(result.view()).get(group)).as("%s %s %s", subject.getKey(), stage, course)
+                    .containsAll(in(result, group).stream().map(TaskUnitPlacement.Placement::taskId).toList());
+        }
+    }
+
     private TaskUnitPlacement.Result nationalPlacement(String stage, String course, String landscapeId, String subject)
             throws Exception {
         Object projection = projection(Map.of("stage", stage), landscapeId, course);

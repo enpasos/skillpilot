@@ -14,6 +14,7 @@ import { learnerMapSubjectFilter, learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAP
 import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerUnitFixture'
 import type { LearningEntryProgress, LearningMapFixture } from './types'
 import { courseClassification } from '../../utils/curriculumCategory'
+import { publicMapNote } from '../../utils/publicLearningMap'
 import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
 import { buildUnitAssessmentActions, buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
   placeUnitLearningResources, unitResourcePlacements, unitStudyScopeGoalId } from './unitLearningMaterialActions'
@@ -192,9 +193,9 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
   // „Lernkarte erkunden“ starts above the course: there the selected course is its box, which has no goal ID of its own.
   const { startScopeId } = fixture
   const selectedEntryId = props.guest && startScopeId && !fixture.entries[props.selectedGoalId]
-    && fixture.entryPaths?.[props.selectedGoalId]?.at(-2) === startScopeId ? startScopeId : props.selectedGoalId
+    && (!props.selectedGoalId || fixture.entryPaths?.[props.selectedGoalId]?.at(-2) === startScopeId) ? startScopeId : props.selectedGoalId
   // With only the course itself selected, the map of a learner opens on its own level.
-  const command = useMemo(() => !props.guest && selectedEntryId === startScopeId && !props.revealRequest ? null : ({ entryId: selectedEntryId,
+  const command = useMemo(() => (!selectedEntryId || (!props.guest && selectedEntryId === startScopeId)) && !props.revealRequest ? null : ({ entryId: selectedEntryId,
     // This is the global reveal sequence, independent of ordinary selection.
     nonce: props.revealRequest?.nonce ?? 0,
     revealEntryId: props.revealRequest?.entryId,
@@ -233,8 +234,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     <LearningUnitMap fixture={fixture} embedded active={props.active} headingMode="context"
       rootLabel={props.guest ? english ? 'Learning goals' : 'Lernziele' : english ? 'My learning goals' : 'Meine Lernziele'}
       // Looking around without signing in shows only courses whose map is finished; the visitor learns why there are few.
-      rootNote={props.guest ? english ? 'These are the courses whose learning map is finished. More will follow.'
-        : 'Hier stehen die Kurse, deren Lernkarte schon fertig ist. Weitere folgen.' : undefined}
+      rootNote={props.guest ? publicMapNote(location.search, english ? 'en' : 'de') : undefined}
       language={props.language} learnerProgress={props.guest ? undefined : progress} activeGoalId={props.activeGoalId}
       getFocusRegion={getFocusRegion}
       initialScopeId={props.guest ? fixture.rootId : undefined}

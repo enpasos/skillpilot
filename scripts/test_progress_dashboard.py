@@ -18,6 +18,7 @@ from unittest.mock import patch
 import progress_dashboard as dashboard
 
 APP = dashboard.ROOT / "app/src/utils/curriculumQualityPresentation.ts"
+COURSES = dashboard.ROOT / "app/scripts/lib/schoolCourseQuality.ts"
 
 
 class Measurement(unittest.TestCase):
@@ -39,8 +40,11 @@ class Measurement(unittest.TestCase):
             (Path(folder) / "a.json").write_text('"the checkout"')
             with patch.object(dashboard, "report", lambda now, before, _: [now("a.json"), before("a.json"), now("b.json")]):
                 data = dashboard.measure(fetch=False)
+                preview = dashboard.measure(ref="HEAD")
             self.assertEqual(data["subjects"], ["main", "a week ago", None])
-            self.assertEqual((data["commit"], data["current"]), (dashboard.git("rev-parse", "HEAD~1"), False))
+            self.assertEqual((data["commit"], data["current"], data["preview"]), (dashboard.git("rev-parse", "HEAD~1"), False, None))
+            # A branch before its merge says that it is one, and is measured without asking GitHub.
+            self.assertEqual((preview["subjects"][0], preview["preview"], preview["current"]), ("a branch", "HEAD", True))
 
     def test_an_unreachable_github_is_no_failure(self):
         with patch.object(dashboard, "git", side_effect=subprocess.TimeoutExpired("git", 60)), patch("builtins.print"):
@@ -72,7 +76,7 @@ class Server(unittest.TestCase):
         with patch.object(dashboard, "measure", return_value={"subjects": []}) as measure:
             for _ in range(3):
                 self.get("/data.json")
-            measure.assert_called_once_with(False)
+            measure.assert_called_once_with(False, None)
 
     def test_only_the_page_its_data_and_katex_are_served(self):
         self.assertEqual(self.get("/?kurs=physik"), (200, dashboard.PAGE.read_bytes()))
@@ -100,6 +104,13 @@ class Page(unittest.TestCase):
         for level, (title, question) in enumerate(levels[1:], start=1):
             self.assertEqual((title, question), (titles[str(level)], questions[str(level)]))
         self.assertIn(f"M0: '{levels[0][1]}'", self.app)
+
+    def test_every_open_point_of_the_report_has_words(self):
+        said = set(re.findall(r"^  (\w+): \['", self.page.split("const POINTS = {")[1].split("\n}\n")[0], re.M))
+        reported = set(re.findall(r"(?:code: |names\(map\.\w+, |miss\(|\), )'(\w+)'", COURSES.read_text(encoding="utf-8")))
+        self.assertGreater(len(reported), 20)
+        # Three more come with a record that no longer holds, and three the page says itself.
+        self.assertEqual(said, reported | {"changedRecord", "contentChanged", "notConfirmed"} | {"goalsOpen", "mapOpen", "open"})
 
     def test_colours(self):
         light, dark = self.page.split("@media (prefers-color-scheme:dark) {", 1)

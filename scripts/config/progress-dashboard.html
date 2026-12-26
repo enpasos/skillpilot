@@ -12,7 +12,7 @@
   color-scheme:light;
   --bg:#f4f6f9; --paper:#fff; --subtle:#f7f9fc; --line:#dce2eb; --track:#e5eaf1;
   --ink:#14243b; --body:#31435a; --muted:#55677f; --blue:#335dbe; --amber:#875007; --sand:#fff1cf;
-  --s0:#fff; --s1:#87daa1; --s2:#168549; --s3:#084222; --rim:#b5c2d3;
+  --s0:#fff; --s1:#87daa1; --s2:#168549; --s3:#084222; --rim:#b5c2d3; --done:#168549;
 }
 /* The levels run from white (M0) to dark green (M9), as in the application
    (app/src/utils/curriculumQualityPresentation.ts). */
@@ -31,7 +31,7 @@
     color-scheme:dark;
     --bg:#0e1623; --paper:#172334; --subtle:#1d2b3f; --line:#344256; --track:#36495d;
     --ink:#f2f6ff; --body:#d1ddee; --muted:#adbed6; --blue:#a6c1ff; --amber:#ffcf77; --sand:#49361d;
-    --s0:#172334; --rim:#6d829c; --rim3:#8fd0a8;
+    --s0:#172334; --rim:#6d829c; --rim3:#8fd0a8; --done:#5ec783;
   }
   .m6 {--edge:#70be8e}
   .m7 {--edge:#60ac7e}
@@ -81,6 +81,25 @@ th[scope=row] a {color:inherit}
 td .bar {margin-bottom:3px}
 td small {display:block}
 .phone {display:none}
+/* What a level asks of a course: one row per condition, one column per course, the open points by name inside. */
+.check {display:grid; grid-template-columns:minmax(9em,1.1fr) repeat(var(--courses),minmax(0,1fr)); gap:3px 16px; padding:9px 0}
+.checks .check {margin-top:0}
+.checks>.check {padding-bottom:6px; color:var(--muted); font-size:13px}
+.checks>.check b {font-weight:600}
+.checks details {margin-top:0; border-top:1px solid var(--line)}
+.checks summary {list-style:none; color:inherit}
+.checks summary::-webkit-details-marker {display:none}
+.checks summary>strong {font-weight:650}
+.checks summary>strong::before {content:'▸'; display:inline-block; width:1.1em; color:var(--blue)}
+.checks details[open] summary>strong::before {transform:rotate(90deg); transform-origin:35% 55%}
+.checks summary:hover>strong {color:var(--blue)}
+.checks .met {color:var(--muted)}
+.checks .met::before {content:'✓'; margin-right:5px; color:var(--done); font-weight:700}
+.checks .left {display:block; color:var(--amber)}
+.checks .names {padding:0 0 12px 1.1em; font-size:14px}
+.checks .names>*+* {margin-top:8px}
+.checks ul {margin:3px 0 0; padding-left:1.2em; columns:19em 2; column-gap:26px}
+.checks li {break-inside:avoid}
 dl {display:grid; grid-template-columns:auto 1fr; gap:9px 12px; margin-top:12px}
 #block {position:sticky; top:0; z-index:1; min-height:92px; max-height:40vh; overflow:auto; padding:10px 14px; background:var(--subtle); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:4px; font-size:14px}
 .part {display:grid; grid-template-columns:11em 5.5em 1fr; gap:4px 12px; align-items:start; padding-top:10px; border-top:1px solid var(--line)}
@@ -102,6 +121,10 @@ footer {padding:4px 0 28px}
   .ladder {flex-wrap:nowrap; gap:3px}
   .ladder .level {flex:1; padding:1px 0; font-size:12px}
   .part {grid-template-columns:1fr auto}
+  .checks>.check {display:none}
+  .check {grid-template-columns:repeat(var(--courses),minmax(0,1fr)); gap:3px 10px; font-size:14px}
+  .check>strong {grid-column:1/-1}
+  .check .phone {display:block; color:var(--muted); font-size:13px}
   .tiles {grid-column:1/-1}
 }
 </style>
@@ -133,6 +156,60 @@ const LEVELS = [
 const STATES = ['noch nicht gebaut', 'teilweise gebaut', 'nur Chat offen', 'M9']
 const PIECES = {goal:'Lernziele im Katalog', lesson:'Lerntext', exercise:'Übung', closingTask:'Abschlussaufgabe'}
 const CRITERIA = {path:'Lernweg', closing:'Abschlussaufgabe', level:'Niveau', chat:'Durchlauf im Chat', acceptance:'unabhängige Abnahme'}
+// What M8 and M9 ask of a whole course (docs/concept/curriculum-quality-and-human-trial.md, sections 1.5 and 1.6).
+const CHECKS = {
+  map: {
+    goals: ['Lernziele', 'Alle fachlichen Lernziele haben M7.'],
+    complete: ['Umfang', 'Alles Verlangte steht im Kurs oder hat einen notierten Grund. Jedes Lernziel hat genau einen Platz.'],
+    buildingBlocks: ['Bausteine', 'Jeder Baustein hat eine Idee, eine Leitfrage, höchstens acht Lernziele und eine eigene Abschlussaufgabe.'],
+    folders: ['Ordner', 'Jeder Ordner hat eine größere Frage. Sein letzter Baustein verbindet mindestens zwei andere.'],
+    order: ['Reihenfolge', 'Alles Nötige kommt vorher dran, auch das aus anderen Fächern.'],
+    readable: ['Lesbarkeit', 'Die Lernkarte ist auf Laptop und Telefon gut lesbar, auf Deutsch und auf Englisch.'],
+    whole: ['Das Ganze', 'Ein unbeteiligter Leser hat den ganzen Kurs gelesen und bestätigt.'],
+  },
+  learning: {
+    map: ['Karte', 'Die Karte des Kurses steht, er hat also M8.'],
+    buildingBlocks: ['Bausteine', 'Alle Bausteine haben M9.'],
+    papers: ['Vollständige Arbeit', 'Der Kurs enthält eine vollständige Abschlussarbeit, in der Oberstufe eine Abiturarbeit. Sie ist unabhängig nachgerechnet.'],
+    walk: ['Weg im Chat', 'Der ganze Kurs ist im Chat durchgespielt, einmal ohne und einmal mit AutoPilot.'],
+  },
+}
+// The open points by their code in the reports: short beside the condition, as a sentence above the names.
+const POINTS = {
+  goalsOpen: ['M7 fehlt', 'Noch haben nicht alle Lernziele M7.'],
+  noRequirements: ['Liste fehlt', 'Es fehlt die Liste, was die Bildungsstandards verlangen und welches Lernziel es trägt.'],
+  notCompared: ['Vergleich fehlt', 'Die Liste der Anforderungen ist noch nicht unabhängig mit den Bildungsstandards verglichen.'],
+  notCovered: ['ohne Lernziel', 'Für diese Anforderungen fehlt ein Lernziel oder ein Grund:'],
+  unknownGoal: ['mit falschem Lernziel', 'Diese Anforderungen nennen ein Lernziel, das der Kurs nicht kennt:'],
+  twoPlaces: ['doppelt', 'Diese Lernziele stehen an zwei Stellen:'],
+  withoutPlace: ['ohne Platz', 'Diese Lernziele haben noch keinen Platz:'],
+  noIdea: ['ohne Idee', 'Diesen Bausteinen fehlt die Idee:'],
+  noQuestion: ['ohne Leitfrage', 'Hier fehlt die Leitfrage auf Deutsch oder auf Englisch:'],
+  goalCount: ['falsch geschnitten', 'Diese Bausteine haben kein Lernziel oder mehr als acht:'],
+  noClosingTask: ['ohne Abschlussaufgabe', 'Diesen Bausteinen fehlt die Abschlussaufgabe:'],
+  taskNotReady: ['mit unfertiger Aufgabe', 'Diese Aufgaben sind noch nicht fertig:'],
+  noEnglishQuestion: ['ohne englische Frage', 'Diesen Ordnern fehlt die Frage auf Englisch:'],
+  notConnected: ['nicht verbunden', 'Der letzte Baustein dieser Ordner verbindet die anderen noch nicht. Ohne Verbindung sind:'],
+  neededLater: ['zu früh', 'Diese Bausteine brauchen etwas, das erst später kommt:'],
+  higherCourse: ['brauchen den höheren Kurs', 'Diese Bausteine brauchen etwas aus dem höheren Kurs:'],
+  needsUnplaced: ['ohne Vorwissen', 'Diese Bausteine brauchen ein Lernziel, das kein Baustein lehrt:'],
+  circle: ['im Kreis', 'Diese Bausteine brauchen einander im Kreis:'],
+  beforePrerequisite: ['zu früh', 'Diese Lernziele stehen auf der Karte vor ihrem Vorwissen:'],
+  notOnMap: ['nicht auf der Karte', 'Diese Bausteine fehlen auf der Karte:'],
+  notRead: ['noch nicht geprüft', 'Diese Prüfung steht noch aus.'],
+  mapOpen: ['M8 fehlt', 'Der Kurs hat M8 noch nicht.'],
+  blocksOpen: ['offen', 'Einige Bausteine haben M9 noch nicht. Was ihnen fehlt, steht unten bei „Alle Bausteine“.'],
+  noPaper: ['fehlt', 'Eine vollständige Arbeit fehlt noch.'],
+  taskNotInCourse: ['mit fremder Aufgabe', 'Diese Arbeiten enthalten Aufgaben, die nicht im Kurs stehen:'],
+  needsExtension: ['braucht Erweiterung', 'Diese Aufgaben brauchen eine Erweiterung, die nicht jeder lernt:'],
+  unevenPaper: ['unausgewogen', 'Zeit, Bestehensgrenze oder Punkte dieser Arbeiten passen nicht zusammen:'],
+  paperNotRead: ['noch nicht geprüft', 'Diese Arbeiten sind noch nicht unabhängig geprüft:'],
+  notWalked: ['Läufe offen', ''],
+  changedRecord: ['Beleg verändert', 'Ein Beleg wurde nach der Prüfung verändert.'],
+  contentChanged: ['neu zu prüfen', 'Der Kurs hat sich seit der Prüfung geändert.'],
+  notConfirmed: ['nicht bestätigt', 'Die Prüfung hat noch Mängel gefunden.'],
+  open: ['offen', 'Dieser Punkt ist noch offen.'],
+}
 const wanted = new URLSearchParams(location.search).get('kurs')
 const $ = id => document.getElementById(id)
 const html = text => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
@@ -160,15 +237,20 @@ function overview(data) {
   const finish = s => m9(s.blocks) === s.blocks.length ? '<td class="wide">erreicht</td>'
     : `<td>${s.eta ? `<span class="phone">fertig</span> etwa ${day(s.eta, {day:'numeric', month:'long'})}` : 'noch nicht abschätzbar'}
         <small>+${num(s.recent)} in ${data.days} Tagen</small></td>`
+  const open = s => {
+    const [m8, m9] = [openChecks(s, 'map').length, openChecks(s, 'learning').length]
+    return m8 + m9 ? `<td><span class="phone">offen:</span> ${m8 ? `${m8} ${m8 === 1 ? 'Punkt' : 'Punkte'} bis M8` : ''}${m8 && m9 ? ', dann ' : ''}${
+      m9 ? `${m9}${m8 ? '' : m9 === 1 ? ' Punkt' : ' Punkte'} bis M9` : ''}</td>` : '<td class="wide">nichts</td>'
+  }
   return `<div class="title"><h1>Stand der Fächer</h1></div>
     <section class="panel">${summary(data.subjects.flatMap(s => s.blocks))}</section>
     <section class="panel"><table>
-      <thead><tr><th>Fach</th><th>Stufe</th><th>Bausteine auf M9</th><th>Fertig bei diesem Tempo</th></tr></thead>
+      <thead><tr><th>Fach</th><th>Stufe</th><th>Bausteine auf M9</th><th>Fertig bei diesem Tempo</th><th>Für die ganzen Kurse offen</th></tr></thead>
       <tbody>${data.subjects.map(s => `<tr><th scope="row"><a href="${address(s)}">${html(s.name)}</a></th>
         <td>${badge(s.level)} <span class="small wide">${LEVELS[s.level[1]][0]}</span></td>
         ${s.blocks.length ? `<td>${bar(s.blocks)}${num(m9(s.blocks))} von ${num(s.blocks.length)}
-          <span class="phone">Bausteinen auf M9</span></td>${finish(s)}`
-          : '<td class="wide">–</td><td class="wide"></td>'}</tr>`).join('')}</tbody></table>
+          <span class="phone">Bausteinen auf M9</span></td>${finish(s)}${open(s)}`
+          : '<td class="wide">–</td><td class="wide"></td><td class="wide"></td>'}</tr>`).join('')}</tbody></table>
       <p class="small">Fächer ohne Zahl sind noch nicht in Bausteine geteilt.</p>
       <details><summary>Was bedeuten M0–M9?</summary><dl>${LEVELS.map(([title,question],i) =>
         `<dt>${badge('M'+i)}</dt><dd><strong>${title}</strong><br>${question}</dd>`).join('')}</dl></details></section>`
@@ -180,6 +262,55 @@ function pace(s, days) {
   return `In den letzten ${days} Tagen ${came} dazu. ` + (s.eta ? `Bei diesem Tempo sind alle etwa am ${day(s.eta)} fertig.`
     : 'Das reicht noch nicht, um ein Datum zu nennen.')
 }
+// Every open point of a course, grouped as the page shows it: the levels below are conditions of their own.
+function points(s, course, kind, key) {
+  if (key === 'goals') return +s.level[1] >= 7 ? [] : [{code:'goalsOpen'}]
+  if (key === 'map') return +course.level[1] >= 8 ? [] : [{code:'mapOpen'}]
+  return course[kind][key]
+}
+const openChecks = (s, kind) => Object.keys(CHECKS[kind]).filter(key => key !== 'map' && s.courses.some(c => points(s, c, kind, key)?.length))
+function cell(course, open) {
+  if (!open) return '<span class="met">entfällt</span>'
+  if (!open.length) return '<span class="met">erfüllt</span>'
+  const amounts = new Map()
+  for (const {code, title, items} of open) amounts.set(code, (amounts.get(code) ?? 0) + (title ? 1 : items?.length ?? 0))
+  return [...amounts].map(([code, n]) => {
+    const text = POINTS[code]?.[0] ?? code
+    const all = {notConnected:course.folders, noEnglishQuestion:course.folders, notWalked:course.walks}[code]
+    if (code === 'blocksOpen') return `${num(course.blocks - course.done)} von ${num(course.blocks)} ${text}`
+    return n ? `${num(n)}${all ? ' von ' + num(all) : ''} ${text}` : text
+  }).map(text => `<span class="left">${text}</span>`).join('')
+}
+const walkPart = part => part === 'route' ? 'der ganze Kurs am Stück' : part.split('-').map(term =>
+  ({exam:'Abschlussarbeit', frei:'Erweiterungen'})[term] ?? (/^\d/.test(term) ? 'Klasse ' + term : term)).join(' → ')
+// One sentence per kind of open point. A name that is open in several courses stands once, with these courses behind it.
+function names(s, open) {
+  const groups = new Map()
+  s.courses.forEach((course, i) => {
+    for (const {code, title, items, autoPilot} of open[i] ?? []) {
+      const sentence = code === 'notWalked' ? `${autoPilot ? 'Mit' : 'Ohne'} AutoPilot fehlt noch:` : POINTS[code]?.[1] ?? code
+      const group = groups.get(sentence) ?? groups.set(sentence, new Map()).get(sentence)
+      const entries = title ? [`<strong>${mathText(title)}</strong>${items?.length ? ': ' + items.map(mathText).join(', ') : ''}`]
+        : (items ?? ['']).map(item => code === 'notWalked' ? walkPart(item) : mathText(item))
+      for (const entry of entries) group.set(entry, [...group.get(entry) ?? [], course.short])
+    }
+  })
+  const where = courses => s.courses.length > 1 ? ` <small>${courses.join(', ')}</small>` : ''
+  return [...groups].map(([sentence, group]) => group.has('') ? `<p>${sentence}${where(group.get(''))}</p>`
+    : `<div>${sentence}<ul>${[...group].map(([entry, courses]) => `<li>${entry}${where(courses)}</li>`).join('')}</ul></div>`).join('')
+}
+function checks(s, kind, level) {
+  const left = Object.keys(CHECKS[kind]).some(key => s.courses.some(c => points(s, c, kind, key)?.length))
+  return `<section class="panel checks" style="--courses:${s.courses.length}">
+    <h2>${left ? `Was für M${level} noch zu tun ist` : `Für M${level} ist nichts mehr zu tun`}</h2>
+    <div class="check"><span></span>${s.courses.map(c => `<b>${html(c.name)}</b>`).join('')}</div>
+    ${Object.entries(CHECKS[kind]).map(([key, [name, rule]]) => {
+      const open = s.courses.map(c => points(s, c, kind, key))
+      return `<details><summary class="check"><strong>${name}</strong>${s.courses.map((c,i) =>
+        `<span><span class="phone">${html(c.short)}</span>${cell(c, open[i])}</span>`).join('')}</summary>
+        <div class="names"><p><strong>Verlangt:</strong> ${rule}</p>${names(s, open)}</div></details>`
+    }).join('')}</section>`
+}
 function subject(s, days) {
   const level = +s.level[1], [title,question] = LEVELS[Math.min(level + 1, 9)]
   const parts = [...new Set(s.blocks.map(b => b.part))].map(part => [part, s.blocks.filter(b => b.part === part)])
@@ -188,9 +319,9 @@ function subject(s, days) {
       `<li class="level m${i}" title="${name}"${i === level ? ' aria-current="step"' : ''}>M${i}</li>`).join('')}</ol>
       <p>${level === 9 ? 'Die höchste Stufe ist erreicht. Mehr lässt sich ohne echte Lernende nicht prüfen.'
         : `<strong>Nächste Stufe: M${level+1} · ${title}.</strong> ${question}`}</p>
-      ${level === 7 && s.school ? '<p class="small">M8 wird bisher nur für Lineare Algebra geprüft.'
-        + (s.blocks.length ? ' Deshalb steht das Fach bei M7, auch wenn einzelne Bausteine schon M9 haben.' : '') + '</p>' : ''}</section>
-    ${s.blocks.length ? `<section class="panel">${summary(s.blocks)}<p>${pace(s,days)}</p>
+      ${s.courses.length > 1 ? `<p class="small">Das Fach steht auf der niedrigsten Stufe seiner Kurse:
+        ${s.courses.map(c => `${html(c.name)} ${badge(c.level)}`).join(' · ')}</p>` : ''}</section>
+    ${s.blocks.length ? `${checks(s, 'map', 8)}${checks(s, 'learning', 9)}<section class="panel">${summary(s.blocks)}<p>${pace(s,days)}</p>
       <details><summary>Wann hat ein Baustein M9?</summary><p>Wenn fünf Punkte belegt sind: ${list(Object.values(CRITERIA))}.
         Ändert sich der Baustein, müssen die betroffenen Punkte neu belegt werden.</p></details></section>
     <section class="panel" id="blocks"><h2>Alle Bausteine</h2>
@@ -199,7 +330,7 @@ function subject(s, days) {
         <small>${html(part.split(' · ')[1])}</small></div><span>${num(m9(blocks))} von ${num(blocks.length)}</span>
         <div class="tiles">${blocks.map(b => `<button type="button" class="s${b.state}" data-id="${html(b.id)}" tabindex="-1" aria-pressed="false"
           aria-label="${html(b.part)}: ${html(b.name)}, ${STATES[b.state]}"></button>`).join('')}</div></div>`).join('')}</section>`
-    : '<section class="panel"><p>Dieses Fach ist noch nicht in Bausteine geteilt.</p></section>'}`
+    : '<section class="panel"><p>Dieses Fach ist noch nicht in Bausteine geteilt. M8 und M9 brauchen diese Teilung.</p></section>'}`
 }
 function openPoints(b) {
   if (b.state === 3) return 'Alle fünf Punkte sind belegt.'
@@ -237,7 +368,7 @@ function render(data) {
     `<a href="${entry.key ? address(entry) : './'}"${entry.key === s?.key ? ' aria-current="page"' : ''}>${html(entry.name)}</a>`).join('')
   $('view').innerHTML = s ? subject(s, data.days) : overview(data)
   if (s?.blocks.length) wire(s.blocks)
-  $('foot').innerHTML = `Stand von main vom ${day(data.committedAt, {dateStyle:'long', timeStyle:'short'})} Uhr ·
+  $('foot').innerHTML = `Stand von ${html(data.preview ?? 'main')} vom ${day(data.committedAt, {dateStyle:'long', timeStyle:'short'})} Uhr ·
     <a href="https://github.com/enpasos/skillpilot/actions/workflows/ci.yml?query=branch%3Amain">Prüfläufe von main auf GitHub</a>`
 }
 async function refresh() {
@@ -252,6 +383,7 @@ async function refresh() {
       shown = state
     }
     if (data.error) note = 'Die Messung ist fehlgeschlagen. Der Grund steht im Terminal, in dem das Dashboard läuft.'
+    else if (data.preview) note = `Vorschau: Zu sehen ist der Zweig ${data.preview}. Er ist noch nicht auf main.`
     else if (!data.current) note = 'GitHub war nicht erreichbar. Zu sehen ist der zuletzt geholte Stand von main.'
   } catch {
     note = 'Das Dashboard antwortet nicht.'

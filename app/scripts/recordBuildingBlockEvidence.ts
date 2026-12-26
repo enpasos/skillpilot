@@ -6,17 +6,21 @@
  *   tsx scripts/recordBuildingBlockEvidence.ts --unit <unitId> --criterion <path|level|chat|acceptance|walk>
  *     --file <name in reviews/building-blocks/> --result <confirmed|not confirmed> --reader <who read or ran it>
  *     --date <YYYY-MM-DD> [--auto-pilot <true|false>] [--course <landscapeId>] [--dry-run]
+ *   tsx scripts/recordBuildingBlockEvidence.ts --course <landscapeId> --unit <seki|gk|lk>
+ *     --criterion <requirements|readable|whole|paper|walk> [--part <paper or part of the way>] … as above
  *   tsx scripts/recordBuildingBlockEvidence.ts --records <file.json> [--course <landscapeId>] [--dry-run]
  *
  * `--records` takes a list of records another program prepared, such as the confirmed blocks of one chat walk
  * (scripts/claude_course_walk.mjs record): all of them are entered or none. A record may name the `sha256` of its file and the
  * `contentSha256` of its block; one that no longer holds refuses the list.
- * A block of a canonical school course needs `--course` with the subject's landscape ID.
+ * A block of a canonical school course needs `--course` with the subject's landscape ID. A whole school course is recorded
+ * under `seki`, `gk` or `lk` (lib/schoolCourseQuality.ts): the comparison of its requirements, the two readings of its map,
+ * each complete paper and each part of its way in chat (`walkParts`), which `--part` names.
  * `--auto-pilot` is required for chat runs and the whole walk and refused otherwise. The whole walk is recorded on the
  * course's own unit. The record binds the file's SHA-256 and the digests the central report computes now
  * (generateBuildingBlockQualityStatus): the block's contentSha256, for the path also its priorKnowledgeSha256, for the
  * path and the acceptance also the comicsSha256 of a block with idea comics, for the walk the courseSha256. It replaces
- * a record with the same unit, criterion, mode and file; a file already bound to another unit, criterion or mode is
+ * a record with the same unit, criterion, part, mode and file; a file already bound to another of them is
  * refused. Records stay sorted, so the register's JSON is stable. Afterwards `npm run report:building-block-quality`
  * writes the report.
  */
@@ -29,12 +33,13 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import { projectCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
 import { courses, evidenceDirectory, generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
 import { evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
-import type { BuildingBlockResult, EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
+import { wholeCourseReadings, type BuildingBlockResult, type EvidenceRecord, type EvidenceRegister } from './lib/buildingBlockQuality'
+import type { WholeCourseResult } from './lib/schoolCourseQuality'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
 /** The criteria a register records, in the order of the concept; the whole walk last. */
-export const recordedCriteria = ['path', 'level', 'chat', 'acceptance', 'walk'] as const
+export const recordedCriteria = ['path', 'level', 'chat', 'acceptance', ...wholeCourseReadings, 'walk'] as const
 /** Results a reader can give. Only `confirmed` counts for M9. */
 export const evidenceResults = ['confirmed', 'not confirmed'] as const
 /** The file names the evaluator reads beside the register. */
@@ -44,6 +49,8 @@ const withMode = new Set<string>(['chat', 'walk'])
 export interface EvidenceInput {
   unitId: string
   criterion: string
+  /** Of a whole school course: the paper, or the part of the way. */
+  part?: string
   file: string
   /** The bytes of the recorded file; null when it is missing. */
   bytes: Buffer | null
@@ -60,12 +67,28 @@ export interface CurrentCourse {
   /** The course's own unit, which carries the whole walk. */
   rootUnitId: string
   buildingBlocks: { unitId: string; contentSha256: string; priorKnowledgeSha256: string; comicsSha256: string | null }[]
+  /** The three courses of a school subject with what their records bind. */
+  wholeCourses?: Pick<WholeCourseResult, 'course' | 'digests'>[]
 }
 
 /** A record another program prepared, with the digests it was made for. */
 export type PreparedRecord = Omit<EvidenceInput, 'bytes'> & Partial<Pick<EvidenceRecord, 'sha256' | 'contentSha256'>>
 
 const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
+
+/** What a record of a whole school course binds, or an error that names the parts there are. */
+function wholeCourseDigest({ course, digests }: Pick<WholeCourseResult, 'course' | 'digests'>, criterion: EvidenceRecord['criterion'], part?: string) {
+  const parts = criterion === 'paper' ? digests.papers : criterion === 'walk' ? digests.walk : null
+  if (parts) {
+    if (!part || !(part in parts)) throw new Error(`${criterion} of ${course} needs --part: ${Object.keys(parts).join(', ') || 'the course has none yet'}`)
+    return parts[part]
+  }
+  if (part !== undefined) throw new Error(`${criterion} takes no --part`)
+  if (criterion === 'readable' || criterion === 'whole') return digests.map
+  if (criterion !== 'requirements') throw new Error(`${criterion} belongs to a building block, not to the whole course ${course}`)
+  if (!digests.requirements) throw new Error(`The course ${course} has no list of requirements yet`)
+  return digests.requirements
+}
 
 /** A record for the current course, or an error that names what is wrong with the input. */
 export function evidenceRecord(course: CurrentCourse, input: EvidenceInput): EvidenceRecord {
@@ -92,7 +115,12 @@ export function evidenceRecord(course: CurrentCourse, input: EvidenceInput): Evi
   let contentSha256: string
   let priorKnowledgeSha256: string | undefined
   let comicsSha256: string | null = null
-  if (criterion === 'walk') {
+  const whole = course.wholeCourses?.find(entry => entry.course === input.unitId)
+  if (whole) {
+    contentSha256 = wholeCourseDigest(whole, criterion, input.part)
+  } else if (input.part !== undefined || (wholeCourseReadings as readonly string[]).includes(criterion) || (criterion === 'walk' && course.wholeCourses)) {
+    throw new Error(`${input.part === undefined ? criterion : '--part'} belongs to a whole school course: give --unit seki, gk or lk`)
+  } else if (criterion === 'walk') {
     if (input.unitId !== course.rootUnitId) throw new Error(`The whole walk is recorded on the course's own unit ${course.rootUnitId}`)
     contentSha256 = course.courseSha256
   } else {
@@ -105,6 +133,7 @@ export function evidenceRecord(course: CurrentCourse, input: EvidenceInput): Evi
   // The field order of EvidenceRecord, so that the register reads the same however it was written.
   return {
     unitId: input.unitId, criterion,
+    ...(input.part === undefined ? {} : { part: input.part }),
     ...(input.autoPilot === undefined ? {} : { autoPilot: input.autoPilot }),
     file: input.file, sha256: sha(input.bytes), contentSha256,
     ...(priorKnowledgeSha256 ? { priorKnowledgeSha256 } : {}),
@@ -115,17 +144,17 @@ export function evidenceRecord(course: CurrentCourse, input: EvidenceInput): Evi
 
 const modeRank = (autoPilot: boolean | undefined) => autoPilot === undefined ? 0 : autoPilot ? 2 : 1
 const byCodeUnit = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0
-const sameKey = (a: EvidenceRecord, b: EvidenceRecord) => a.unitId === b.unitId && a.criterion === b.criterion && a.autoPilot === b.autoPilot
+const sameKey = (a: EvidenceRecord, b: EvidenceRecord) => a.unitId === b.unitId && a.criterion === b.criterion && a.part === b.part && a.autoPilot === b.autoPilot
 
-/** The register with the record in place of one with the same unit, criterion, mode and file, sorted. */
+/** The register with the record in place of one with the same unit, criterion, part, mode and file, sorted. */
 export function upsertEvidence(register: EvidenceRegister, record: EvidenceRecord): EvidenceRegister {
   const elsewhere = register.records.find(entry => entry.file === record.file && !sameKey(entry, record))
   if (elsewhere) {
-    throw new Error(`${record.file} already records ${elsewhere.criterion}${elsewhere.autoPilot === undefined ? '' : elsewhere.autoPilot ? ' with AutoPilot' : ' without AutoPilot'} of ${elsewhere.unitId}`)
+    throw new Error(`${record.file} already records ${elsewhere.criterion}${elsewhere.part ? ` ${elsewhere.part}` : ''}${elsewhere.autoPilot === undefined ? '' : elsewhere.autoPilot ? ' with AutoPilot' : ' without AutoPilot'} of ${elsewhere.unitId}`)
   }
   const records = [...register.records.filter(entry => !(sameKey(entry, record) && entry.file === record.file)), record]
     .sort((a, b) => byCodeUnit(a.unitId, b.unitId)
-      || recordedCriteria.indexOf(a.criterion) - recordedCriteria.indexOf(b.criterion)
+      || recordedCriteria.indexOf(a.criterion) - recordedCriteria.indexOf(b.criterion) || byCodeUnit(a.part ?? '', b.part ?? '')
       || modeRank(a.autoPilot) - modeRank(b.autoPilot) || byCodeUnit(a.file, b.file))
   return { schemaVersion: 1, landscapeId: register.landscapeId, records }
 }
@@ -147,7 +176,7 @@ export function preparedRecords(course: CurrentCourse, prepared: PreparedRecord[
 function parseArgs(args: string[]) {
   const options: Record<string, string> = {}
   let dryRun = false
-  const known = new Set(['--unit', '--criterion', '--file', '--result', '--reader', '--date', '--auto-pilot', '--course', '--records'])
+  const known = new Set(['--unit', '--criterion', '--file', '--result', '--reader', '--date', '--auto-pilot', '--part', '--course', '--records'])
   for (let index = 0; index < args.length; index++) {
     const flag = args[index]
     if (flag === '--dry-run') { dryRun = true; continue }
@@ -158,7 +187,7 @@ function parseArgs(args: string[]) {
     options[flag] = value
   }
   const ofOneRecord = ['--unit', '--criterion', '--file', '--result', '--reader', '--date']
-  const mixed = options['--records'] && [...ofOneRecord, '--auto-pilot'].find(flag => options[flag])
+  const mixed = options['--records'] && [...ofOneRecord, '--auto-pilot', '--part'].find(flag => options[flag])
   if (mixed) throw new Error(`--records takes no ${mixed}`)
   const missing = !options['--records'] && ofOneRecord.find(flag => !options[flag])
   if (missing) throw new Error(`Give ${missing}`)
@@ -170,7 +199,7 @@ function parseArgs(args: string[]) {
 interface CourseTarget {
   directory: string
   rootUnitId: string
-  row: Omit<CurrentCourse, 'buildingBlocks'> & Pick<ReturnType<typeof generateBuildingBlockQualityStatus>['courses'][number], 'walk' | 'awardedBlocks' | 'blocks'>
+  row: Omit<CurrentCourse, 'buildingBlocks' | 'wholeCourses'> & { wholeCourses?: WholeCourseResult[] } & Pick<ReturnType<typeof generateBuildingBlockQualityStatus>['courses'][number], 'walk' | 'awardedBlocks' | 'blocks'>
     & { metPerCriterion: Record<string, number>; buildingBlocks: BuildingBlockResult[] }
 }
 
@@ -179,7 +208,7 @@ function courseTarget(wanted: string | undefined): CourseTarget {
   const schools = wanted ? evaluateSchoolCourses() : []
   const school = schools.findIndex(row => row.landscapeId === wanted)
   if (school >= 0) {
-    // The walk of a school course belongs to a grade, GK or LK. Its record follows with the course award.
+    // The walk of a school course belongs to its lower stage, GK or LK and is recorded there, part by part.
     const row = schools[school]
     return { directory: schoolCourses[school].directory, rootUnitId: '',
       row: { ...row, rootUnitId: '', courseSha256: '', walk: { met: false, findings: [] } } }
@@ -204,7 +233,7 @@ function main() {
   const directory = join(root, target.directory)
   const prepared: PreparedRecord[] = options['--records'] ? JSON.parse(readFileSync(resolve(options['--records']), 'utf8')) : [{
     unitId: options['--unit'], criterion: options['--criterion'], file: options['--file'],
-    result: options['--result'], reader: options['--reader'], date: options['--date'], autoPilot,
+    result: options['--result'], reader: options['--reader'], date: options['--date'], autoPilot, part: options['--part'],
   }]
   const records = preparedRecords({ ...row, rootUnitId: target.rootUnitId }, prepared,
     file => existsSync(join(directory, file)) ? readFileSync(join(directory, file)) : null)
@@ -218,8 +247,15 @@ function main() {
   writeFileSync(registerPath, JSON.stringify(next, null, 2) + '\n')
   // The effect as the report reads it.
   const after = courseTarget(wanted).row
-  for (const { unitId, criterion } of records) {
-    const result = criterion === 'walk' ? after.walk : after.buildingBlocks.find(block => block.unitId === unitId)!.criteria[criterion]
+  for (const { unitId, criterion, part } of records) {
+    const whole = after.wholeCourses?.find(entry => entry.course === unitId)
+    if (whole) {
+      const open = [...Object.values(whole.map), ...Object.values(whole.learning)].flat()
+      console.log(`${criterion}${part ? ` ${part}` : ''} of ${unitId}: recorded · still open: ${open.map(point => point.code).join(', ') || 'nothing'}`)
+      continue
+    }
+    const result = criterion === 'walk' ? after.walk
+      : after.buildingBlocks.find(block => block.unitId === unitId)!.criteria[criterion as keyof BuildingBlockResult['criteria']]
     console.log(`${criterion} of ${unitId}: ${result.met ? 'met' : 'not met'}${result.findings.length ? ' · ' + JSON.stringify(result.findings) : ''}`)
   }
   console.log(`${after.awardedBlocks} of ${after.blocks} building blocks on M9 · `

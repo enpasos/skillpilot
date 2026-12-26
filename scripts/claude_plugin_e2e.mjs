@@ -765,6 +765,8 @@ async function backendStart(config) {
     [`${prefix}.signing-secret`]: token(),
     [`${prefix}.capability-secret`]: token(),
     [`${prefix}.max-oauth-requests-per-caller-per-minute`]: 300,
+    // The way through a whole course (scripts/claude_course_route.mjs) asks for a few hundred calls per minute without a model.
+    [`${prefix}.max-tool-calls-per-connection-per-minute`]: 600,
     [`${prefix}.oauth.client-authentication-mode`]: 'claude-custom-confidential',
     [`${prefix}.oauth.client-id`]: state.clientId,
     [`${prefix}.oauth.client-secret`]: state.clientSecret,

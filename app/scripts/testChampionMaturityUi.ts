@@ -121,7 +121,7 @@ try {
         assert.equal(await page.locator(`[data-course-maturity="${level}"], [data-maturity="${level}"]`).count(), 0, `${level} is never awarded without its central proof`)
         const target = overview.locator(`[data-maturity-target="${level}"]`)
         assert.equal(await target.count(), 1)
-        assert((await target.innerText()).includes(level === 'M8' ? language === 'de' ? 'Geplant' : 'Planned'
+        assert((await target.innerText()).includes(level === 'M8' ? language === 'de' ? 'Je Kurs' : 'Per course'
           : language === 'de' ? 'Je Baustein' : 'Per building block'))
       }
       assert((await overview.innerText()).includes('M0–M9'))

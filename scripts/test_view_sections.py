@@ -121,7 +121,7 @@ class ViewSections(unittest.TestCase):
     def test_review_in_the_national_course_keeps_its_place_in_q4(self):
         goals = catalog(g="goal", exam=[])
         goals["exam"]["requires"] = ["g"]
-        for subject, group in (("math", "math-abitur"), ("physics", "physics-q4-review")):
+        for subject, group in (("math", "math-abitur"), ("physics", "physics-q4-review"), ("chemistry", "chemistry-abitur"), ("biology", "biology-abitur")):
             def place(view_id, term):
                 roots = structure("root", structure("block", *entries("g")),
                                   structure(term, structure(group, *entries("exam"))))

@@ -9095,7 +9095,7 @@ public class LearnerService {
         }
 
         GlobalAssessmentFocus globalAssessmentFocus = resolveGlobalAssessmentFocus(
-                projection.structuralGoals(),
+                projection,
                 assessmentFocusChoices == null ? Collections.emptyList() : assessmentFocusChoices);
         if (!preservesDirectAssessment(learner, projectedActiveGoalId) && isGlobalAssessmentGoalWithoutExplicitFocus(
                 projectedActiveGoalId,
@@ -9715,7 +9715,7 @@ public class LearnerService {
             }
         }
         GlobalAssessmentFocus globalAssessmentFocus = resolveGlobalAssessmentFocus(
-                projection.structuralGoals(),
+                projection,
                 projectedFocusIds);
         FrontierPrerequisites prerequisites = frontierPrerequisites(
                 learner, projection, masteryMap, plannedIds.isEmpty() ? null : scope, frontierCompletion);
@@ -9869,7 +9869,7 @@ public class LearnerService {
                 projectedFocusIds,
                 projection);
         GlobalAssessmentFocus globalAssessmentFocus = resolveGlobalAssessmentFocus(
-                allStructuralGoals,
+                projection,
                 projectedFocusIds);
 
         // CRITICAL FIX: Use Structural (Unfiltered) Goals for Scope!
@@ -12011,7 +12011,7 @@ public class LearnerService {
                 && isGoalOutOfPlannedScope(activeGoalId, plannedScopeIds, structuralGoals, scope)
                 && !activeGoalId.equals(regroupedGoalInProgress(learner, goalProjection, plannedIds));
         GlobalAssessmentFocus globalAssessmentFocus = resolveGlobalAssessmentFocus(
-                structuralGoals,
+                goalProjection,
                 assessmentFocusChoices(learner, goalProjection, plannedIds));
         boolean activeGoalOutOfCompletionContext = completionOwnsNavigation && completion != null
                 && completion.compiled() != null && activeGoalId != null
@@ -14168,10 +14168,15 @@ public class LearnerService {
      * that offer branch is enabled. This keeps ordinary learning routes free of
      * global final exams while preserving explicit exam campaigns whose concrete
      * released tasks intentionally have no direct didactic prerequisites.</p>
+     *
+     * <p>A section of a view that holds nothing but exams is such a choice as well: Q4 of a school course with its
+     * Abitur papers. Choosing it enables the final exams it holds. Before, that section offered nothing at all, and the
+     * way through the course ended in front of its last half-year (26 December 2026).</p>
      */
     private GlobalAssessmentFocus resolveGlobalAssessmentFocus(
-            Map<String, LearningGoal> structuralGoals,
+            GoalProjection projection,
             List<String> projectedFocusIds) {
+        Map<String, LearningGoal> structuralGoals = projection == null ? null : projection.structuralGoals();
         if (structuralGoals == null || structuralGoals.isEmpty()) {
             return new GlobalAssessmentFocus(Collections.emptySet(), Collections.emptySet());
         }
@@ -14199,9 +14204,14 @@ public class LearnerService {
         Set<String> explicitlyFocusedGoalIds = new LinkedHashSet<>();
         if (projectedFocusIds != null) {
             for (String focusId : projectedFocusIds) {
-                if (focusId == null
-                        || focusId.isBlank()
-                        || isCompositionStructureGoalId(focusId)) {
+                if (focusId == null || focusId.isBlank()) {
+                    continue;
+                }
+                if (isCompositionStructureGoalId(focusId)) {
+                    Set<String> section = projectedAtomicTargetIds(List.of(focusId), projection);
+                    if (section.stream().allMatch(id -> isExamGoal(structuralGoals.get(id)))) {
+                        section.stream().filter(allGlobalAssessmentGoalIds::contains).forEach(explicitlyFocusedGoalIds::add);
+                    }
                     continue;
                 }
                 String resolvedFocusId = resolveGoalRef(focusId, structuralGoals);

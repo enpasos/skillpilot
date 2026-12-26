@@ -11,14 +11,16 @@ export interface MaturityRule { id?: string; status?: string }
 export interface ScopeStatus { scopeId?: string; maturity?: string; rules?: MaturityRule[] }
 export interface CurriculumStatus {
   landscapeId?: string; frameworkId?: string; subject?: string; maturity?: string
-  rules?: MaturityRule[]; scopes?: ScopeStatus[]
+  rules?: MaturityRule[]; scopes?: ScopeStatus[]; courses?: { course?: string; level?: string }[]
 }
 interface Pin { landscapeId: string; minimumMaturity: string; reason: string }
 export interface CurriculumPin extends Pin { frameworkId: string; subject: string }
 export interface ScopePin extends Pin { scopeId: string; compositionVisibilityRequired: boolean }
+/** A school course without a Land that has reached M8 keeps it. Its M9 stands in the report only. */
+export interface CoursePin { landscapeId: string; course: string; minimumLevel: string; reason: string }
 export interface FloorPolicy {
   schemaVersion: number; policyId: string; exceptions: unknown[]
-  floors: CurriculumPin[]; scopeFloors: ScopePin[]; catalogInvariantRules: string[]
+  floors: CurriculumPin[]; scopeFloors: ScopePin[]; courseFloors?: CoursePin[]; catalogInvariantRules: string[]
 }
 export interface GateInventory { landscapeIds: readonly string[]; scopes: readonly { landscapeId: string; scopeId: string; compositionVisibilityRequired: boolean }[] }
 const invariants = ['CQR-001', 'CQR-002', 'CQR-501']
@@ -39,6 +41,7 @@ function rank(value: unknown, label: string): number {
   return Number(value[1])
 }
 const scopeKey = (entry: { landscapeId: string; scopeId: string }) => `${entry.landscapeId}/${entry.scopeId}`
+const courseKey = (entry: { landscapeId: string; course: string }) => `${entry.landscapeId}/${entry.course}`
 function unique<T>(values: readonly T[], key: (entry: T) => string, label: string): Map<string, T> {
   const result = new Map<string, T>()
   for (const value of values) {
@@ -67,6 +70,8 @@ function validatePolicy(policy: FloorPolicy): void {
   checkPins(policy.scopeFloors, 'scope pin')
   for (const pin of policy.floors) ensure(nonempty(pin.frameworkId) && nonempty(pin.subject), `malformed curriculum identity ${pin.landscapeId}`)
   for (const pin of policy.scopeFloors) ensure(nonempty(pin.scopeId) && typeof pin.compositionVisibilityRequired === 'boolean' && rank(pin.minimumMaturity, pin.scopeId) <= 4, `malformed scope pin ${pin.landscapeId}`)
+  for (const pin of policy.courseFloors ?? []) ensure(pin && nonempty(pin.landscapeId) && nonempty(pin.course) && nonempty(pin.reason)
+    && pin.minimumLevel === 'M8', `malformed course pin ${pin?.landscapeId}`)
   const configured = unique(policy.catalogInvariantRules, value => value, 'catalog invariant rule')
   sameKeys(configured, new Map(invariants.map(id => [id, id])), 'catalog invariant rule')
 }
@@ -118,6 +123,19 @@ export function checkCurriculumMaturityPolicy(
     }
   }
   sameKeys(actualScopes, expectedScopes, 'registered scope status')
+  checkCourseFloors(curricula, policy.courseFloors ?? [])
+}
+
+/** The pins and the school courses with M8 are the same: a course that reaches it is pinned in the same change, and a pinned one keeps it. */
+function checkCourseFloors(curricula: Map<string, CurriculumStatus>, floors: readonly CoursePin[]): void {
+  const pins = unique(floors, courseKey, 'course pin')
+  const reached = unique([...curricula].flatMap(([landscapeId, row]) => (row.courses ?? []).map(({ course, level }) => {
+    ensure(nonempty(course) && /^M[0-9]$/.test(level ?? ''), `malformed course ${landscapeId}/${course}: ${level}`)
+    return { landscapeId, course, level: level! }
+  })), courseKey, 'course')
+  for (const [key] of pins) ensure(['M8', 'M9'].includes(reached.get(key)?.level ?? ''), `${key}: the course lost M8 (now ${reached.get(key)?.level ?? 'missing'}). `
+    + 'What its map needs stands under "wholeCourses" in docs/qa-ci/status/school-building-block-quality-status.json')
+  for (const [key, { level }] of reached) ensure(pins.has(key) || !['M8', 'M9'].includes(level), `${key}: ${level} has no course pin yet`)
 }
 
 /** v1 is accepted only as migration input; the current policy is always v2. */
@@ -143,6 +161,8 @@ export function checkPolicyMonotonicity(policy: FloorPolicy, base: FloorPolicy):
     const next = policy.floors.find(pin => pin.landscapeId === previous.landscapeId)!
     ensure(next.frameworkId === previous.frameworkId && next.subject === previous.subject, `base curriculum identity changed: ${previous.landscapeId}`)
   }
+  const coursePins = unique(policy.courseFloors ?? [], courseKey, 'course pin')
+  for (const pin of base.courseFloors ?? []) ensure(coursePins.has(courseKey(pin)), `base pin removed: ${courseKey(pin)}`)
   if (base.schemaVersion === 2) {
     compare(policy.scopeFloors, base.scopeFloors, scopeKey)
     for (const previous of base.scopeFloors) ensure(!previous.compositionVisibilityRequired
@@ -167,6 +187,6 @@ function main(): void {
     landscapeIds: entries.map(entry => entry.landscape.landscapeId),
     scopes: routeProfileDefinitions.map(profile => ({ landscapeId: profile.landscapeId, scopeId: profile.profileId, compositionVisibilityRequired: profile.compositionViewStage !== undefined })),
   })
-  console.log(`curriculum maturity gates passed: ${policy.floors.length} curricula, ${policy.scopeFloors.length} scopes; base ${baseRef}`)
+  console.log(`curriculum maturity gates passed: ${policy.floors.length} curricula, ${policy.scopeFloors.length} scopes, ${policy.courseFloors?.length ?? 0} courses at M8; base ${baseRef}`)
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()

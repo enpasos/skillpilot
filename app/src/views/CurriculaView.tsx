@@ -11,11 +11,11 @@ import { useLanguage } from '../contexts/LanguageContext'
 import { BadgeCheck, BookOpen } from 'lucide-react'
 import { comicCoursePathForLandscape } from '../utils/comicLinks'
 import {
-  QualityStatusBadge, MaturityBadge, QualityLegend, CourseQualityLadder, BuildingBlockProgressLine,
+  QualityStatusBadge, MaturityBadge, QualityLegend, CourseQualityLadder, BuildingBlockProgressLine, SchoolCourseLines,
 } from '../components/CurriculumQualityBadge'
 import { CurriculumQualityFilter as QualityFilterControls } from '../components/CurriculumQualityFilter'
 import { ChampionRoleManager, type ChampionRole } from '../components/ChampionRoleManager'
-import { maturityOrder, maturityClass, maturityCopy, type MaturityLevel } from '../utils/curriculumQualityPresentation'
+import { levelOrder, maturityOrder, maturityClass, maturityCopy, type MaturityLevel } from '../utils/curriculumQualityPresentation'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../utils/curriculumDisplay'
 import { getCurriculaChampionCopy } from '../utils/curriculaChampionCopy'
 import { getCurriculaViewCopy } from '../utils/curriculaViewCopy'
@@ -24,6 +24,8 @@ import {
   buildGymnasiumSubjectQualityRows,
   CURRICULUM_QUALITY_FILTER_AVAILABLE,
   getBuildingBlockProgress,
+  getSchoolCourseQualities,
+  getSubjectLevel,
   getCurriculumQualityStatus,
   getCourseQualityProfile,
   getGymnasiumSubjectQualityStatus,
@@ -32,6 +34,7 @@ import {
   type CurriculumQualityStatus,
   type CurriculumHumanTrial,
   type BuildingBlockProgress,
+  type SchoolCourseQuality,
   type CourseQualityProfile,
 } from '../utils/curriculumQualityTrafficLight'
 
@@ -48,6 +51,7 @@ interface CurriculumSubjectQuality {
   warnings: number
   failures: number
   buildingBlocks?: BuildingBlockProgress | null
+  courses?: SchoolCourseQuality[] | null
 }
 
 interface CurriculumEntry {
@@ -631,9 +635,12 @@ export const CurriculaView: React.FC = () => {
                       curriculum.topLevelTopicsEn,
                       curriculum.subjectQuality,
                       localizedLanguage,
-                    ).sort((left, right) => (
-                      maturityOrder.findIndex((level) => level === right.quality?.maturity)
-                      - maturityOrder.findIndex((level) => level === left.quality?.maturity)
+                    ).map((row) => {
+                      const courses = getSchoolCourseQualities(row.quality?.courses)
+                      return { ...row, courses, level: getSubjectLevel(row.quality?.maturity, courses) }
+                    }).sort((left, right) => (
+                      levelOrder.findIndex((level) => level === right.level)
+                      - levelOrder.findIndex((level) => level === left.level)
                       || left.subject.localeCompare(right.subject, localizedLanguage)
                     ))
                     if (qualityRows.length === 0) return null
@@ -652,10 +659,10 @@ export const CurriculaView: React.FC = () => {
                           className="mt-3 grid gap-2 [grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))]"
                           data-testid="curriculum-quality-grid"
                         >
-                          {qualityRows.map(({ subject, quality }) => {
+                          {qualityRows.map(({ subject, quality, courses, level }) => {
                             const qualityStatus = getGymnasiumSubjectQualityStatus(quality)
                             const statusTitle = qualityStatus ? curriculaViewCopy.qualityStatusTitle(qualityStatus) : (localizedLanguage === 'en' ? 'Quality status unavailable' : 'Prüfstand nicht verfügbar')
-                            const blockProgress = getBuildingBlockProgress(quality?.buildingBlocks)
+                            const blockProgress = courses.length ? null : getBuildingBlockProgress(quality?.buildingBlocks)
                             const trialScope = quality?.humanTrial?.state === 'in_progress' && quality.humanTrial.scopeCoverage === 'partial'
                               ? quality.humanTrial.scopeLabel : null
                             return (
@@ -670,8 +677,9 @@ export const CurriculaView: React.FC = () => {
                                 <span lang={localizedLanguage} className="min-w-0 hyphens-auto break-words font-medium text-text-primary">{subject}</span>
                                 <span className="flex max-w-full flex-wrap items-center gap-1.5 sm:justify-end">
                                   <QualityStatusBadge status={qualityStatus} language={localizedLanguage} />
-                                  <MaturityBadge level={quality?.maturity} language={localizedLanguage} />
+                                  <MaturityBadge level={level} language={localizedLanguage} />
                                 </span>
+                                {courses.length > 0 && <SchoolCourseLines courses={courses} language={localizedLanguage} />}
                                 {(blockProgress || trialScope) && <span className="col-span-full flex min-w-0 flex-wrap gap-x-3 gap-y-1 break-words text-text-secondary">
                                   {blockProgress && <BuildingBlockProgressLine progress={blockProgress} language={localizedLanguage} />}
                                   {trialScope && <span>{localizedLanguage === 'en' ? 'Trial scope: ' : 'Erprobungsumfang: '}{trialScope}</span>}

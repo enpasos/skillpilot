@@ -68,7 +68,7 @@ class CurriculaChampionTrialIntegrationTest {
         when(learnerService.getFilteredAtomicGoalIds(eq("test-curriculum"), anyString(), isNull(), eq(false)))
                 .thenReturn(Set.of("a", "b"));
         var quality = new CurriculumQualitySnapshotProvider.CurriculumQualityEntry(
-                "test-curriculum", "Mathematik", "M5", 2, 2, 0, 0, 0, 0, true);
+                "test-curriculum", "Mathematik", "M5", 2, 2, 0, 0, 0, 0, true, Map.of());
         CurriculumQualitySnapshotProvider qualityProvider = () -> new CurriculumQualitySnapshotProvider.CurriculumQualitySnapshot(
                 Map.of("test-curriculum", quality), Map.of("mathematik", quality));
         GitHubStatsService github = mock(GitHubStatsService.class);
@@ -196,7 +196,7 @@ class CurriculaChampionTrialIntegrationTest {
         when(learnerService.getMasteryProjectedToGoalIds(eq(learner.getSkillpilotId()), anySet()))
                 .thenReturn(Map.of("a", new MasteryEntryDTO(1, Instant.parse("2021-01-01T00:00:00Z"))));
         var quality = new CurriculumQualitySnapshotProvider.CurriculumQualityEntry(
-                "physics-landscape", "Physik", "M7", 3, 2, 0, 0, 0, 0, true);
+                "physics-landscape", "Physik", "M7", 3, 2, 0, 0, 0, 0, true, Map.of());
         CurriculumQualitySnapshotProvider qualityProvider = () -> new CurriculumQualitySnapshotProvider.CurriculumQualitySnapshot(
                 Map.of("physics-landscape", quality), Map.of("physik", quality));
         GitHubStatsService github = mock(GitHubStatsService.class);
@@ -219,7 +219,7 @@ class CurriculaChampionTrialIntegrationTest {
         champion.setCurriculumId("course"); champions.saveAndFlush(champion);
         CurriculaService service = serviceOutsideTheLadder(Map.of("covered-elsewhere",
                 new CurriculumQualitySnapshotProvider.CurriculumQualityEntry(
-                        "covered-elsewhere", "Physik", "M7", 2, 2, 0, 0, 0, 0, true)));
+                        "covered-elsewhere", "Physik", "M7", 2, 2, 0, 0, 0, 0, true, Map.of())));
 
         assertThat(statusOf(service, "course")).isEqualTo("machine_qa");
         assertThat(statusOf(service, "plain")).isEqualTo("experimental");

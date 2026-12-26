@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The quality level M0 to M9 of every subject and the state of every building block.
+"""The quality level M0 to M9 of every subject, what its courses still lack, and the state of every building block.
 
 Nothing is judged here. Levels and awards come from the central reports under docs/qa-ci/status, so the dashboard says
 the same as the application. `read(path)` returns the parsed JSON file as it is at one commit, or None.
@@ -8,13 +8,14 @@ from datetime import timedelta
 import math
 
 STATUS = "docs/qa-ci/status/"
-SUBJECTS = STATUS + "curriculum-quality-status.json"  # M0 to M7 of every Gymnasium subject
-SCHOOL = STATUS + "school-building-block-quality-status.json"  # M9 of the blocks of their courses
+SUBJECTS = STATUS + "curriculum-quality-status.json"  # the level of every Gymnasium subject and of its courses
+SCHOOL = STATUS + "school-building-block-quality-status.json"  # what their courses and blocks lack for M8 and M9
 COURSE = STATUS + "learning-unit-quality-status.json"  # M7 and M8 of a course of its own
 COURSE_BLOCKS = STATUS + "building-block-quality-status.json"  # M9 of its blocks and of the course
 COURSE_CATALOG = "curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json"
 COURSE_KEY = "lineare-algebra"
 CRITERIA = ("path", "closing", "level", "chat", "acceptance")
+CONDITIONS = ("complete", "buildingBlocks", "folders", "order", "readable", "whole")  # of M8, as in the reports
 PIECES = {"lesson", "exercise", "closingTask"}
 EMPTY, STARTED, CHAT, M9 = range(4)
 # A date rests on the blocks that reached M9 within the last days. It needs a few of them and reaches at most ten times
@@ -52,6 +53,17 @@ def school_blocks(row, read):
             for key, b in course.items()]
 
 
+def school_courses(row, subject, blocks):
+    """The three courses of a subject with what each still lacks for M8 and M9, as the report names it."""
+    levels = {course["course"]: course["level"] for course in subject["courses"]}
+    grades = [int(b["part"].split()[1]) for b in blocks if b["part"].startswith("Klasse ")]
+    names = {"seki": (f"Klassen {min(grades)} bis {max(grades)}", f"{min(grades)}–{max(grades)}"),
+             "gk": ("Grundkurs", "GK"), "lk": ("Leistungskurs", "LK")}
+    return [dict(name=names[c["course"]][0], short=names[c["course"]][1], level=levels[c["course"]], blocks=c["blocks"],
+                 done=c["awardedBlocks"], folders=c["folders"], walks=c["walks"], map=c["map"], learning=c["learning"])
+            for c in row["wholeCourses"]]
+
+
 def own_course(read):
     """Linear Algebra stands beside the school subjects. M8 and M9 need the award of the central reports."""
     catalog = read(COURSE_CATALOG)
@@ -66,7 +78,13 @@ def own_course(read):
         part = titles[row["partId"]]
         blocks.append(block(row, row["promise"], "Auffrischung" if part == name else part, None,
                             [c for c in CRITERIA if row["criteria"][c]["met"]], []))
-    return name, level, blocks
+    done = sum(b["state"] == M9 for b in blocks)
+    course = dict(name="Ganzer Kurs", short="Kurs", level=level, blocks=len(blocks), done=done, folders=chart["folders"], walks=2,
+                  map={c: [{"code": "open"}] if c in chart["openConditions"] else [] for c in CONDITIONS},
+                  # A course without an Abitur needs no complete paper.
+                  learning={"buildingBlocks": [] if done == len(blocks) else [{"code": "blocksOpen"}], "papers": None,
+                            "walk": [] if learning["walk"]["met"] else [{"code": "open"}]})
+    return name, level, blocks, [course]
 
 
 def awarded(read):
@@ -91,14 +109,14 @@ def report(read, earlier, today):
     before = awarded(earlier)
     courses = []
     for row in read(SCHOOL)["courses"]:
-        subject = levels.pop(row["subject"])
-        courses.append((row["subject"], subject["subject"], subject["maturity"], school_blocks(row, read)))
+        subject, blocks = levels.pop(row["subject"]), school_blocks(row, read)
+        courses.append((row["subject"], subject["subject"], subject["level"], blocks, school_courses(row, subject, blocks)))
     courses.append((COURSE_KEY, *own_course(read)))
     result = []
-    for key, name, level, blocks in courses:
+    for key, name, level, blocks, whole in courses:
         done = sum(b["state"] == M9 for b in blocks)
-        result.append(dict(key=key, name=name, level=level, school=key != COURSE_KEY, blocks=blocks,
+        result.append(dict(key=key, name=name, level=level, school=key != COURSE_KEY, blocks=blocks, courses=whole,
                            **outlook(done, before.get(key, 0), len(blocks), today)))
     others = sorted(levels.items(), key=lambda item: (-int(item[1]["maturity"][1:]), item[0]))
-    return result + [dict(key=key, name=row["subject"], level=row["maturity"], school=True, blocks=[])
+    return result + [dict(key=key, name=row["subject"], level=row["maturity"], school=True, blocks=[], courses=[])
                      for key, row in others]

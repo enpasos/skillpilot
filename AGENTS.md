@@ -493,6 +493,17 @@ complete the assignment and, if desired, start eligible voluntary study.
 A required Cockpit handoff is a product gap even if it occurs only once.
 See the [learning workflow](docs/concept/runtime-workflows/learning-workflow.md#sec-learning-workflow).
 
+**Q4 offers its Abitur papers in chat (26 December 2026, decided by Claude
+under issue #668 and reported to the Product Owner).** An Abitur task under a
+catalog cluster with `release.kind = "offer"` is an individual offer: the
+backend offers it only when the learner explicitly chooses it. A section of
+the view that holds nothing but exams counts as this choice. Whoever chooses
+"Q4 · Wiederholung und Abitur" or "Abituraufgaben" in chat gets its final
+exams on offer, with AutoPilot on and off
+(`LearnerService.resolveGlobalAssessmentFocus`). A section that also holds
+learning goals keeps offering those alone. Before this rule a learner who had
+finished Q3 found an empty offer in Q4.
+
 **The coach starts the goal AutoPilot chose (4 December 2026, decided by
 Claude under the Product Owner's standing approval and reported to him;
 qualified after the independent review of the same day).** A coach read writes
@@ -1189,8 +1200,9 @@ For example, the task on a bend in the road needs centripetal force. It
 stays in Sek II even when the introduction to forces belongs to Sek I.
 The preparation confers no additional assessment credit.
 
-In the national Mathematics and Physics courses, the Q4 review and Abitur
-collections revisit earlier work by design (16 December decision). Keep
+In the national courses of Mathematics, Physics, Chemistry and Biology, the Q4
+review and Abitur collections revisit earlier work by design (16 December
+decision; Chemistry and Biology since 26 December 2026). Keep
 those tasks at their scheduled place even when their direct requirements
 point to a single earlier unit. Use the former placement only to resume
 work in progress. Existing plans keep their captured targets. Land views

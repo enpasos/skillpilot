@@ -123,6 +123,31 @@ class RepositoryCurriculumQualitySnapshotProviderTest {
     }
 
     @Test
+    void coursesOfASchoolSubjectCarryTheirOwnLevelOnlyFromM7On() throws Exception {
+        Path status = tempDir.resolve("courses.json");
+        String courses = "[{\"course\":\"seki\",\"level\":\"M8\"},{\"course\":\"gk\",\"level\":\"%s\"}]";
+        for (var expected : List.of(
+                new String[] {"M7", courses.formatted("M7"), "{seki=M8, gk=M7}"},
+                new String[] {"M7", courses.formatted("M9"), "{seki=M8, gk=M9}"},
+                new String[] {"M7", courses.formatted("M10"), "{}"},
+                new String[] {"M7", courses.formatted("M6"), "{}"},
+                new String[] {"M6", courses.formatted("M6"), "{}"},
+                new String[] {"M6", courses.formatted("M6").replace("M8", "M6"), "{seki=M6, gk=M6}"},
+                new String[] {"M7", courses.formatted("M7").replace("seki", "sek1"), "{}"},
+                new String[] {"M7", "null", "{}"})) {
+            Files.writeString(status, """
+                    {"schemaVersion":1,"rulesVersion":"curriculum-quality-v6","curricula":[
+                      {"landscapeId":"math","subject":"Math","maturity":"%s","courses":%s}
+                    ]}
+                    """.formatted(expected[0], expected[1]));
+            var entry = new RepositoryCurriculumQualitySnapshotProvider(new ObjectMapper(), List.of(status)).load()
+                    .byLandscapeId().get("math");
+            assertThat(entry.courseLevels()).as(expected[1]).hasToString(expected[2]);
+            assertThat(entry.maturity()).isEqualTo(expected[0]);
+        }
+    }
+
+    @Test
     void invalidFindingsNeverBecomeAnAvailableZeroCount() throws Exception {
         Path status = tempDir.resolve("counts.json");
         for (String value : List.of("-1", "1.5", "2147483648", "4294967296", "\"0\"", "null")) {

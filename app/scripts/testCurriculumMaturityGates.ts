@@ -10,8 +10,10 @@ const globalIds = ['CQR-000', 'CQR-001', 'CQR-002', 'CQR-003', 'CQR-004', 'CQR-0
 const scopeIds = ['CQR-101', 'CQR-102', 'CQR-103', 'CQR-104', 'CQR-201', 'CQR-202', 'CQR-203']
 const rules = (ids: string[]) => ids.map(id => ({ id, status: 'pass' as const, summary: 'fixture' }))
 function fixture() {
-  const artifact: { curricula: CurriculumStatus[] } = { curricula: [{ landscapeId: 'L', frameworkId: 'F', subject: 'Subject', maturity: 'M7', rules: rules(globalIds), scopes: [{ scopeId: 'S', maturity: 'M4', rules: rules(scopeIds) }] }] }
-  const policy: FloorPolicy = { schemaVersion: 2, policyId: 'fixture', exceptions: [], floors: [{ landscapeId: 'L', frameworkId: 'F', subject: 'Subject', minimumMaturity: 'M7', reason: 'fixture' }], scopeFloors: [{ landscapeId: 'L', scopeId: 'S', compositionVisibilityRequired: true, minimumMaturity: 'M4', reason: 'fixture' }], catalogInvariantRules: ['CQR-001', 'CQR-002', 'CQR-501'] }
+  const artifact: { curricula: CurriculumStatus[] } = { curricula: [{ landscapeId: 'L', frameworkId: 'F', subject: 'Subject', maturity: 'M7', rules: rules(globalIds), scopes: [{ scopeId: 'S', maturity: 'M4', rules: rules(scopeIds) }],
+    courses: [{ course: 'seki', level: 'M7' }, { course: 'gk', level: 'M8' }, { course: 'lk', level: 'M9' }] }] }
+  const policy: FloorPolicy = { schemaVersion: 2, policyId: 'fixture', exceptions: [], floors: [{ landscapeId: 'L', frameworkId: 'F', subject: 'Subject', minimumMaturity: 'M7', reason: 'fixture' }], scopeFloors: [{ landscapeId: 'L', scopeId: 'S', compositionVisibilityRequired: true, minimumMaturity: 'M4', reason: 'fixture' }],
+    courseFloors: ['gk', 'lk'].map(course => ({ landscapeId: 'L', course, minimumLevel: 'M8', reason: 'fixture' })), catalogInvariantRules: ['CQR-001', 'CQR-002', 'CQR-501'] }
   const inventory = { landscapeIds: ['L'], scopes: [{ landscapeId: 'L', scopeId: 'S', compositionVisibilityRequired: true }] }
   return { artifact, policy, inventory }
 }
@@ -51,6 +53,14 @@ const negativeCases: Array<[string, (f: ReturnType<typeof fixture>) => void]> = 
   ['foreign independent scope', f => f.inventory.scopes[0].landscapeId = 'other'],
   ['empty independent identity', f => f.inventory.landscapeIds[0] = ''],
   ['unsupported exception', f => f.policy.exceptions.push({})],
+  ['course loses M8', f => { f.artifact.curricula[0].courses![1].level = 'M7' }],
+  ['pinned course disappears', f => { f.artifact.curricula[0].courses!.pop() }],
+  ['gained M8 without a pin', f => { f.artifact.curricula[0].courses![0].level = 'M8' }],
+  ['duplicate course', f => f.artifact.curricula[0].courses!.push(f.artifact.curricula[0].courses![0])],
+  ['invalid course level', f => { f.artifact.curricula[0].courses![0].level = 'open' }],
+  ['duplicate course pin', f => f.policy.courseFloors!.push(f.policy.courseFloors![0])],
+  ['a course pin for M9', f => { f.policy.courseFloors![1].minimumLevel = 'M9' }],
+  ['course pin without a reason', f => { f.policy.courseFloors![1].reason = '' }],
 ]
 for (const [label, mutate] of negativeCases) test(label, () => { const f = fixture(); mutate(f); assert.throws(() => check(f.artifact, f.policy, f.inventory)) })
 test('M0 still enforces the complete catalog invariants without demanding higher milestones', () => {
@@ -63,6 +73,15 @@ for (const kind of ['curriculum', 'scope']) for (const change of ['remove', 'low
   const pins = kind === 'scope' ? f.policy.scopeFloors : f.policy.floors
   if (change === 'remove') pins.pop(); else pins[0].minimumMaturity = 'M0'
   assert.throws(() => checkPolicyMonotonicity(f.policy, base))
+})
+test('a course may lose M9, and its pin stays', () => {
+  const f = fixture(); const base = structuredClone(f.policy)
+  f.artifact.curricula[0].courses![2].level = 'M8'
+  check(f.artifact, f.policy, f.inventory)
+  f.policy.courseFloors!.pop()
+  assert.throws(() => checkPolicyMonotonicity(f.policy, base), /base pin removed: L\/lk/)
+  delete base.courseFloors
+  checkPolicyMonotonicity(f.policy, base)
 })
 test('v1 transition preserves existing pins and v2 additions are allowed', () => {
   const f = fixture(); const base = { ...structuredClone(f.policy), schemaVersion: 1 }

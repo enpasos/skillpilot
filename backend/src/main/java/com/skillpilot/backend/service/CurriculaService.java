@@ -12,6 +12,7 @@ import com.skillpilot.backend.api.CurriculumChampionProfile;
 import com.skillpilot.backend.api.CurriculumOverview;
 import com.skillpilot.backend.api.CurriculumQualityOverview;
 import com.skillpilot.backend.api.MasteryEntryDTO;
+import com.skillpilot.backend.api.SchoolCourseQuality;
 import com.skillpilot.backend.api.TopicSummary;
 import com.skillpilot.backend.domain.CurriculumChampion;
 import com.skillpilot.backend.domain.Learner;
@@ -283,7 +284,9 @@ public class CurriculaService {
                 entry.failures(),
                 qualityStatus(coreReady(entry), champions),
                 summarizeTrial(champions),
-                blocks == null ? null : blocks.progress());
+                blocks == null ? null : blocks.progress(),
+                entry.courseLevels().entrySet().stream().map(course -> new SchoolCourseQuality(course.getKey(), course.getValue(),
+                        blocks == null ? null : blocks.courses().get(course.getKey()))).toList());
     }
 
     private String normalizeSubject(String value) {

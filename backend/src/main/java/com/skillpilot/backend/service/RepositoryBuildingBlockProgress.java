@@ -8,7 +8,9 @@ import com.skillpilot.backend.service.RepositoryLearningUnitQualityAwards.Stamp;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -67,11 +69,22 @@ final class RepositoryBuildingBlockProgress {
                         || row.path("awardedBlocks").asInt(-1) != awarded) continue;
                 boolean whole = row.path("awardedM9").asBoolean() && awarded == blocks.size()
                         && row.path("walk").path("met").asBoolean() && computedFromCurrentMap(row);
-                result.put(id, new BuildingBlockQuality(new BuildingBlockProgress(blocks.size(), awarded), whole));
+                result.put(id, new BuildingBlockQuality(new BuildingBlockProgress(blocks.size(), awarded), whole, courses(row)));
             }
         } catch (IOException | RuntimeException unreadable) {
             // A missing or malformed report leaves the count open, as a missing award leaves M8 open.
         }
+    }
+
+    private static Map<String, BuildingBlockProgress> courses(JsonNode row) {
+        var result = new LinkedHashMap<String, BuildingBlockProgress>();
+        for (JsonNode course : row.path("wholeCourses")) {
+            int blocks = course.path("blocks").asInt(), awarded = course.path("awardedBlocks").asInt(-1);
+            if (blocks > 0 && awarded >= 0 && awarded <= blocks) {
+                result.put(course.path("course").asText(), new BuildingBlockProgress(blocks, awarded));
+            }
+        }
+        return Collections.unmodifiableMap(result);
     }
 
     private boolean computedFromCurrentMap(JsonNode row) throws IOException {

@@ -149,6 +149,50 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
         direct = [row['goalId'] for row, path in leaves(root) if path[-1] == folder['id']]
         self.assertEqual(direct[-2:], [deck, folder['closingTaskId']])
 
+    def test_extensions_stand_after_the_half_year_they_build_on(self):
+        sections = [{'id': 'early', 'title': 'Nach E2', 'titleEn': 'After E2', 'after': 'E2'},
+                    {'id': 'late', 'title': 'Nach Q2', 'titleEn': 'After Q2', 'after': 'Q2'},
+                    {'id': 'advanced', 'title': 'Nach Q2 im LK', 'titleEn': 'After Q2, advanced', 'after': 'Q2', 'advanced': True}]
+        for subject in ('chemie', 'biologie'):
+            source = course(subject)
+            view = views(subject)['SekII', 'LK']
+            data = deepcopy(source.data)
+            data['extensionSections'] = sections
+            blocks = source.blocks
+
+            def latest(block):
+                """The last half-year of the course among everything the goals of a block need, counted from the goals."""
+                seen, todo = set(), list(blocks[block]['goalIds'])
+                while todo:
+                    fresh = source.requires[todo.pop()] - seen
+                    seen |= fresh
+                    todo.extend(fresh)
+                core = [blocks[source.owner[g]] for g in seen if g in source.owner and blocks[source.owner[g]]['term'] in UPPER[:-1]]
+                return max(((UPPER.index(b['term']), b['level'] == 'L') for b in core), default=(0, False))
+
+            def places(current):
+                root, = Course(current, source.goals).project(view)['rootNodes']
+                return {source.owner[row['goalId']]: path for row, path in leaves(root)
+                        if source.owner.get(row['goalId']) and blocks[source.owner[row['goalId']]]['term'] == 'frei'
+                        and row.get('projectionRole') != 'prerequisiteOnly'}
+
+            before, after = places({k: v for k, v in data.items() if k != 'extensionSections'}), places(data)
+            self.assertEqual(before.keys(), after.keys())
+            self.assertTrue(after)
+            starts = [(UPPER.index('E2'), False), (UPPER.index('Q2'), False), (UPPER.index('Q2'), True)]
+            together = {}
+            for block, path in before.items():
+                # Everything below "extensions" belongs together: a folder with its blocks, or the block alone.
+                together.setdefault(path[3] if len(path) > 3 else block, []).append(block)
+            for group in together.values():
+                last = max(map(latest, group))
+                expected = sections[max(0, sum(s <= last for s in starts) - 1)]['id']
+                for block in group:
+                    with self.subTest(subject=subject, block=blocks[block]['title']):
+                        self.assertEqual(after[block], (*before[block][:3], expected, *before[block][3:]))
+            with self.assertRaisesRegex(ValueError, 'ascending'):
+                places({**data, 'extensionSections': sections[::-1]})
+
     def test_an_incomplete_deck_has_no_local_home(self):
         section = {'kind': 'structure', 'children': [{'kind': 'goalEntry', 'goalId': 'a'}]}
         self.assertIs(deck_container([section], {'a'}), section)

@@ -9,6 +9,8 @@ import { singleColumnLayout } from './singleColumnLayout'
 
 /** Up to this many columns stay readable side by side on a laptop; a longer board continues in further rows. */
 const MAX_COLUMNS_PER_ROW = 6
+/** Up to this many boxes stay readable below each other on a laptop; more groups without an arrow between them stand side by side. */
+const MAX_GROUPS_PER_COLUMN = 5
 
 type EdgeDefinition = Omit<LearningLayoutEdge, 'points'>
 
@@ -55,6 +57,14 @@ function layersBehindPredecessors(ids: readonly string[], relations: readonly { 
     return layer
   }
   return ids.every(id => layerOf(id) !== null) ? layers : null
+}
+
+/** How many groups of boxes a board has when an arrow joins two of them to one. */
+function groupCount(ids: readonly string[], edges: readonly { source: string; target: string }[]): number {
+  const group = new Map(ids.map(id => [id, id]))
+  const top = (id: string): string => group.get(id) === id ? id : top(group.get(id)!)
+  for (const { source, target } of edges) group.set(top(source), top(target))
+  return new Set(ids.map(top)).size
 }
 
 /** Pure graph/route boundary shared by the real Worker and geometry checks. */
@@ -156,6 +166,9 @@ export async function computeLearningScopeLayout(
   const wrappable = direction === 'RIGHT' && columns > MAX_COLUMNS_PER_ROW
     && (modelledOrder || ids.length <= OVERVIEW_BOX_LIMIT)
   const wrapped = wrappable && options.wrap !== false
+  // Boxes that nothing connects would all stand in the first column. Groups without an opening before them or a deck
+  // behind them fill the width of the screen instead, in learning order.
+  const spread = direction === 'RIGHT' && modelledOrder && opening === undefined && !trailing.size && groupCount(ids, edges) > MAX_GROUPS_PER_COLUMN
   const sourceSide: LayoutPortSide = direction === 'RIGHT' ? 'EAST' : 'SOUTH'
   const targetSide: LayoutPortSide = direction === 'RIGHT' ? 'WEST' : 'NORTH'
   const portSides = new Map<string, LayoutPortSide>()
@@ -180,7 +193,8 @@ export async function computeLearningScopeLayout(
       'elk.layered.mergeEdges': 'false',
       // A unit entry needs one leading layer across the board, including its
       // disconnected resources and assessments that can be attempted directly.
-      'elk.separateConnectedComponents': scope.orientationGoalId || scope.declaredChildOrder ? 'false' : 'true',
+      'elk.separateConnectedComponents': (scope.orientationGoalId || scope.declaredChildOrder) && !spread ? 'false' : 'true',
+      ...(spread && { 'elk.aspectRatio': '1.8', 'elk.spacing.componentComponent': '34', 'elk.layered.considerModelOrder.components': 'MODEL_ORDER' }),
       ...(scope.declaredChildOrder && { 'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
         ...(modelledOrder ? { 'elk.layered.layering.strategy': 'LONGEST_PATH_SOURCE' }
           : { 'elk.layered.crossingMinimization.forceNodeModelOrder': 'true' }) }),

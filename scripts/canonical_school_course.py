@@ -225,6 +225,33 @@ class Course:
             order, edges = ordered(keys, deps, parent)
             return [entries[i] for i in order], edges
 
+        def by_latest_core(tops):
+            """Put every extension into the declared section of the latest core half-year it builds on, its folder as a whole."""
+            sections = self.data.get('extensionSections')
+            if not sections:
+                return tops
+            def core(bid):
+                seen, todo, latest = set(), [bid], (0, False)
+                while todo:
+                    for k in needs[todo.pop()] - seen:
+                        seen.add(k)
+                        todo.append(k)
+                        if blocks[k]['term'] in UPPER[:-1]:
+                            latest = max(latest, (UPPER.index(blocks[k]['term']), blocks[k]['level'] == 'L'))
+                return latest
+            start = [(UPPER.index(s['after']), s.get('advanced', False)) for s in sections]
+            if start != sorted(set(start)):
+                raise ValueError('Extension sections need ascending half-years')
+            content = {s['id']: [] for s in sections}
+            for k in tops:
+                latest = max(map(core, subtrees[k]))
+                content[sections[max(0, sum(i <= latest for i in start) - 1)]['id']].append(k)
+            for s in sections:
+                if content[s['id']]:
+                    subtrees[s['id']] = [bid for k in content[s['id']] for bid in subtrees[k]]
+                    entries[s['id']] = section(s['id'], s['title'], s['titleEn'], *siblings(content[s['id']], s['id']))
+            return [s['id'] for s in sections if content[s['id']]]
+
         def semester(term, folders):
             children = [k for k, b in blocks.items() if k in entries and b['term'] == term]
             def group(k):
@@ -256,6 +283,8 @@ class Course:
             tops = list(dict.fromkeys(outer(i) for i in children))
             if {b for i in tops for b in subtrees[i]} != set(children):
                 raise ValueError(f'{term}: a folder crosses semester boundaries')
+            if term == 'frei':
+                tops = by_latest_core(tops)
             nodes, edges = siblings(tops, term)
             lower = term in LOWER
             key = self.subject + '-' + ('j' + term if lower else term.lower())

@@ -35,7 +35,7 @@ import {
 } from './utils/learnerProfile'
 
 type Role = 'learner' | 'trainer' | 'explorer'
-import { hasPublicLearningMap } from './utils/publicLearningMap'
+import { hasPublicLearningMap, publicMapCurriculum } from './utils/publicLearningMap'
 
 const IS_PACKAGE_CONSUMER_BUILD = import.meta.env.MODE === 'package-consumer'
 const VIDEO_ROUTES = IS_PACKAGE_CONSUMER_BUILD ? ['/presentation'] as const : publicVideoRoutes
@@ -306,6 +306,7 @@ const App: React.FC = () => {
     role: isGuestCockpit ? 'explorer' : role || 'explorer',
     setLearnerMeta,
     skillpilotId: isGuestCockpit ? '' : sanitizedSkillpilotId,
+    guestCurriculum: isGuestCockpit ? publicMapCurriculum(location.search) : null,
     enabled: shouldRunApplicationCore(normalizedPath),
   })
   const { currentLandscapeEntry, landscapeEntries } = core

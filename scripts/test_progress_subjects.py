@@ -19,27 +19,41 @@ def row(key, met=(), missing=(), awarded=False):
     return {"unitId": key, "title": f"Titel {key}", "met": list(met), "missing": list(missing), "awardedM9": awarded}
 
 
+def whole(course, blocks, done, **open_points):
+    """One course of a subject in the school report. What is not named is fulfilled."""
+    points = {**{key: [] for key in (*progress.CONDITIONS, "papers", "walk")}, **open_points}
+    learning = {"buildingBlocks": [{"code": "blocksOpen"}] if done < blocks else [], "papers": points.pop("papers"), "walk": points.pop("walk")}
+    return {"course": course, "blocks": blocks, "awardedBlocks": done, "folders": 2, "walks": 8, "map": points, "learning": learning}
+
+
 def fixture():
     """Physics in two parts, a finished Chemistry, a course of its own and two subjects without building blocks."""
     physics = [row("p1", ALL, awarded=True), row("p2", [c for c in ALL if c != "chat"]), row("p3", missing=["lesson"]),
                row("p4", missing=["exercise", "lesson", "goal", "closingTask"])]
     levels = [("Musik", "M0", 9), ("Physik", "M7", 9), ("Gymnasium (Deutschland)", "M7", 0), ("Deutsch", "M6", 9),
               ("Chemie", "M7", 9), ("Politik und Wirtschaft", "M6", 9)]
+    levels_of = {"Physik": {"level": "M7", "courses": [{"course": "seki", "level": "M8"}, {"course": "gk", "level": "M7"}, {"course": "lk", "level": "M7"}]},
+                 "Chemie": {"level": "M9", "courses": [{"course": key, "level": "M9"} for key in ("seki", "gk", "lk")]}}
     course = {"id": "course", "title": "Eigener Kurs · angelehnt an eine Vorlesung"}
     return {
-        progress.SUBJECTS: {"curricula": [{"subject": name, "maturity": level, "atomicGoals": goals}
+        progress.SUBJECTS: {"curricula": [{"subject": name, "maturity": level, "atomicGoals": goals, **levels_of.get(name, {})}
                                           for name, level, goals in levels]},
         progress.SCHOOL: {"courses": [
-            {"subject": "physik", "awardedBlocks": 1, "buildingBlocks": physics},
-            {"subject": "chemie", "awardedBlocks": 1, "buildingBlocks": [row("c1", ALL, awarded=True)]}]},
+            {"subject": "physik", "awardedBlocks": 1, "buildingBlocks": physics, "wholeCourses": [
+                whole("seki", 1, 0, folders=[{"code": "notConnected", "title": "Ordner", "items": ["Titel p2"]}]),
+                whole("gk", 2, 1, complete=[{"code": "noRequirements"}]),
+                whole("lk", 3, 1, walk=[{"code": "notWalked", "autoPilot": True, "items": ["route"]}])]},
+            {"subject": "chemie", "awardedBlocks": 1, "buildingBlocks": [row("c1", ALL, awarded=True)],
+             "wholeCourses": [whole(course, 1, 1) for course in ("seki", "gk", "lk")]}]},
         "scripts/config/canonical-course-physik.json": {"blocks": [
             {"id": "p2", "term": "5", "level": "S", "question": "Warum?"}, {"id": "p1", "term": "E1", "level": "S", "question": "Wie?"},
             {"id": "p3", "term": "Q1", "level": "L", "question": "Wozu?"}, {"id": "p4", "term": "frei", "level": "G", "question": "Was?"}]},
         "scripts/config/canonical-course-chemie.json": {"blocks": [{"id": "c1", "term": "8", "level": "S", "question": "Wer?"}]},
         progress.COURSE_CATALOG: {"landscapeId": "own", "title": course["title"], "goals": [
             {"id": "course", "title": "Eigener Kurs"}, {"id": "part", "title": "Teil I · Anfang"}]},
-        progress.COURSE: {"courses": [{"landscapeId": "own", "awardedM8": True, "verifiedGoals": 3, "expectedGoals": 3}]},
-        progress.COURSE_BLOCKS: {"courses": [{"landscapeId": "own", "awardedM9": True, "awardedBlocks": 2, "buildingBlocks": [
+        progress.COURSE: {"courses": [{"landscapeId": "own", "awardedM8": True, "verifiedGoals": 3, "expectedGoals": 3,
+                                       "openConditions": [], "folders": 1}]},
+        progress.COURSE_BLOCKS: {"courses": [{"landscapeId": "own", "awardedM9": True, "awardedBlocks": 2, "walk": {"met": True}, "buildingBlocks": [
             {"unitId": key, "title": key, "promise": "Wohin?", "partId": part, "awardedM9": True,
              "criteria": {c: {"met": True} for c in ALL}} for key, part in (("u0", "course"), ("u1", "part"))]}]},
     }
@@ -54,7 +68,7 @@ class Subjects(unittest.TestCase):
         subjects = report(fixture())
         # First the courses with building blocks, then the others by level and name. The frame of all subjects is none.
         self.assertEqual([(key, s["name"], s["level"]) for key, s in subjects.items()], [
-            ("physik", "Physik", "M7"), ("chemie", "Chemie", "M7"), ("lineare-algebra", "Eigener Kurs", "M9"),
+            ("physik", "Physik", "M7"), ("chemie", "Chemie", "M9"), ("lineare-algebra", "Eigener Kurs", "M9"),
             ("deutsch", "Deutsch", "M6"), ("politik-und-wirtschaft", "Politik und Wirtschaft", "M6"), ("musik", "Musik", "M0")])
         self.assertEqual([len(s["blocks"]) for s in subjects.values()], [4, 1, 2, 0, 0, 0])
         self.assertEqual([key for key, s in subjects.items() if not s["school"]], ["lineare-algebra"])
@@ -66,6 +80,28 @@ class Subjects(unittest.TestCase):
             files[progress.COURSE]["courses"][0].update(awardedM8=map_stands, verifiedGoals=verified)
             files[progress.COURSE_BLOCKS]["courses"][0]["awardedM9"] = learning_holds
             self.assertEqual(report(files)["lineare-algebra"]["level"], level)
+
+    def test_every_course_says_what_it_still_lacks(self):
+        subjects = report(fixture())
+        seki, gk, lk = subjects["physik"]["courses"]
+        self.assertEqual([(c["name"], c["short"], c["level"], c["blocks"], c["done"]) for c in (seki, gk, lk)], [
+            ("Klassen 5 bis 5", "5–5", "M8", 1, 0), ("Grundkurs", "GK", "M7", 2, 1), ("Leistungskurs", "LK", "M7", 3, 1)])
+        self.assertEqual(seki["map"]["folders"], [{"code": "notConnected", "title": "Ordner", "items": ["Titel p2"]}])
+        self.assertEqual((gk["map"]["complete"], gk["learning"]["buildingBlocks"]), ([{"code": "noRequirements"}], [{"code": "blocksOpen"}]))
+        self.assertEqual((lk["learning"]["walk"][0]["items"], lk["walks"]), (["route"], 8))
+        self.assertEqual([subjects["deutsch"]["courses"], len(subjects["chemie"]["courses"])], [[], 3])
+
+    def test_the_own_course_speaks_the_same_words(self):
+        for closed in (True, False):
+            files = fixture()
+            files[progress.COURSE]["courses"][0]["openConditions"] = [] if closed else ["folders", "whole"]
+            files[progress.COURSE_BLOCKS]["courses"][0]["walk"]["met"] = closed
+            if not closed:
+                files[progress.COURSE_BLOCKS]["courses"][0]["buildingBlocks"][0]["awardedM9"] = False
+            [course] = report(files)["lineare-algebra"]["courses"]
+            self.assertEqual([key for key, points in course["map"].items() if points], [] if closed else ["folders", "whole"])
+            self.assertEqual([key for key, points in course["learning"].items() if points], [] if closed else ["buildingBlocks", "walk"])
+            self.assertIsNone(course["learning"]["papers"])  # a course without an Abitur
 
     def test_blocks_follow_the_course_and_name_what_is_open(self):
         blocks = report(fixture())["physik"]["blocks"]
@@ -122,11 +158,16 @@ class CurrentReports(unittest.TestCase):
         subjects = progress.report(read, read, TODAY)
         self.assertEqual([key for key, count in Counter(s["key"] for s in subjects).items() if count > 1], [])
         levels = {s["name"]: s["level"] for s in subjects if s["school"]}
-        self.assertEqual(levels, {c["subject"]: c["maturity"] for c in read(progress.SUBJECTS)["curricula"] if c["atomicGoals"]})
+        self.assertEqual(levels, {c["subject"]: c.get("level", c["maturity"]) for c in read(progress.SUBJECTS)["curricula"] if c["atomicGoals"]})
         self.assertTrue(all(level in {f"M{i}" for i in range(10)} for level in [s["level"] for s in subjects]))
         done = {s["key"]: sum(b["state"] == M9 for b in s["blocks"]) for s in subjects if s["blocks"]}
         self.assertEqual(done, progress.awarded(read))
         for subject in subjects:
+            self.assertEqual(len(subject["courses"]), 0 if not subject["blocks"] else 3 if subject["school"] else 1)
+            for course in subject["courses"]:
+                self.assertEqual(tuple(course["map"]), progress.CONDITIONS)
+                # The level and the open points come from two reports of the same state.
+                self.assertEqual(int(course["level"][1]) >= 8, not any(course["map"].values()) and int(subject["level"][1]) >= 7)
             for block in subject["blocks"]:
                 self.assertTrue(block["name"] and block["question"] and block["part"], block)
 
