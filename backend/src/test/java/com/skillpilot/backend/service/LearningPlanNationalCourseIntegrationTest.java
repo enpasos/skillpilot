@@ -545,10 +545,10 @@ class LearningPlanNationalCourseIntegrationTest {
         return Stream.of(
                 new OlderTask("biologie", BIOLOGY, "de-de-gym-biology-gk", "biology-e1", "biology-e1-practice",
                         "11e90f71-a9a4-5a57-b619-ad5d81e81f96", "1b566274-a107-5ade-aee7-602e7413f562",
-                        "bbbc9609-ee7e-5849-956e-047b7a753ce9"),
+                        "21bca0dc-27b0-5fe7-8c33-0e1859174f90"),
                 new OlderTask("biologie", BIOLOGY, "de-de-gym-biology-gk", "biology-q3", "biology-q3-practice",
                         "a227c96d-182d-5058-8764-30c027b536b6", "3368ad5a-1f5e-534c-aa25-b3b5d1fdceac",
-                        "540f13dd-9876-552f-ac12-22d4a62cdd60"),
+                        "ea940ef2-de7c-5ffd-b43e-70e5c1f3c39a"),
                 new OlderTask("mathematik", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "de-de-gym-math-gk",
                         "j9", "j9-practice", "3a69dab2-3fe8-5076-a980-5b7ac1bd1127",
                         "e086671c-9f55-5d8b-8467-b6390dc6a879", "8a360e18-c40f-5e77-a445-1311a8f8430e"),
@@ -671,7 +671,7 @@ class LearningPlanNationalCourseIntegrationTest {
 
     /** A folder of the course without a Land that was dissolved. Its blocks stand on their own in the same section. */
     record DissolvedFolder(String subject, String landscape, String view, String course, String folder,
-            String firstUnit, String secondUnit, String done, String next) {
+            List<String> units, String done, String next) {
         String section(String node) { return "composition:" + view + ":structure:" + node; }
     }
 
@@ -679,29 +679,32 @@ class LearningPlanNationalCourseIntegrationTest {
         return Stream.of(
                 // The success rates of clinics do not need the beginning of development.
                 new DissolvedFolder("biologie", BIOLOGY, "de-de-gym-biology-gk", "GK",
-                        "cb81dc58-a0f9-5891-b693-e2c69f1ad347", "cd014d61-f7a4-5a8c-a2cb-69a566ec1169",
-                        "6794b54a-10f3-5723-b21f-702361052e8e", "2517be3f-e42f-5e41-889d-70f00dc24686",
-                        "38c0259a-cba2-5305-a352-20023afc2dfc"));
+                        "cb81dc58-a0f9-5891-b693-e2c69f1ad347", List.of("cd014d61-f7a4-5a8c-a2cb-69a566ec1169",
+                                "6794b54a-10f3-5723-b21f-702361052e8e", "7ad1091a-f1da-5583-a4f8-beecde0c63a5"),
+                        "2517be3f-e42f-5e41-889d-70f00dc24686", "38c0259a-cba2-5305-a352-20023afc2dfc"));
     }
 
-    /** A folder goes, its goals stay: the captured goals remain planned, and only the folder is read away. */
+    /** A folder goes, its sections stay: a plan, a date, a focus and a backup that name the folder read it as them. */
     @ParameterizedTest
     @MethodSource("dissolvedFolders")
-    void aSavedPlanContinuesWithTheGoalsOfADissolvedFolder(DissolvedFolder example, @TempDir Path directory)
-            throws Exception {
+    void aSavedPlanReadsADissolvedFolderAsItsSections(DissolvedFolder example, @TempDir Path directory) throws Exception {
         String subject = example.landscape();
         String folder = example.section(example.folder());
+        List<String> sections = example.units().stream().map(example::section).toList();
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
         var topic = new LearnerLearningPlanApi.Block("ordner", "learning", folder, "Ordner", day.minusDays(6), day, null,
                 List.of(example.done(), example.next()), List.of(folder), true);
         var target = new LearnerLearningPlanApi.Block("fokus", "milestone", null, "Lernfokus", null, null,
                 day.plusDays(9), null, List.of(example.next(), folder), true);
-        var request = new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(topic, target));
+        var date = new LearnerLearningPlanApi.Block("termin", "milestone", null, "Termin", null, null,
+                day.plusDays(12), null, List.of(folder), true);
+        var request = new LearnerLearningPlanApi.UpsertRequest(0L, "Plan", List.of(topic, target, date));
         String id = createLearner(subject, false);
         String other = createLearner(subject, false);
         for (String learner : List.of(id, other)) selectCourse(learner, config(subject, "CrossStage", example.course()));
+        var earlier = courseWithFolder(example, directory);
         var before = new LearnerService(owners, clientState, masteries, focus, catalog, mapping, decks,
-                courseWithFolder(example, directory), json, event -> {}, transactions, storedPlans);
+                earlier, json, event -> {}, transactions, storedPlans);
         var oldPlans = new LearnerLearningPlanService(storedPlans, before, json, event -> {}, catalog);
         new TransactionTemplate(transactions).executeWithoutResult(status -> {
             assertThat(oldPlans.upsert(id, subject, request, day).stale()).isFalse();
@@ -711,21 +714,43 @@ class LearningPlanNationalCourseIntegrationTest {
         String stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, subject).orElseThrow().getBlocksJson();
         assertThat(stored).contains(folder);
 
+        // The tree no longer shows the folder. Its address names the same goals as before.
+        assertThat(earlier.findChildScopeOptions(folder, Map.of())).hasSameSizeAs(sections);
+        assertThat(views.findChildScopeOptions(folder, Map.of())).isEmpty();
+        assertThat(views.resolveStructureReference(folder).referencedGoalIds())
+                .containsExactlyInAnyOrderElementsOf(earlier.resolveStructureReference(folder).referencedGoalIds());
+        var state = mock(PackageCompositionViewState.class);
+        when(state.findViewDocumentById(example.view())).thenReturn(views.findViewById(example.view()));
+        assertThat(new CompositionViewService(state).resolveStructureReference(folder)).isNull();
+
         learners.importLearner(other, backupRoundTrip(id, true));
         for (String learner : List.of(id, other)) {
             var read = plans.getPlan(learner, subject, day);
             assertThat(read.stale()).isFalse();
-            assertThat(read.blocks()).extracting(LearnerLearningPlanApi.Block::id).containsExactly("ordner", "fokus");
-            assertThat(read.blocks().getFirst().atomicGoalIds()).containsExactly(example.done(), example.next());
-            assertThat(read.blocks().getFirst().focusGoalIds()).isEmpty();
-            assertThat(read.blocks().getLast().goalIds()).containsExactly(example.next());
+            assertThat(read.blocks()).containsExactly(topic, target, date);
             assertThat(read.nextEligibleGoal()).isEqualTo(new LearnerLearningPlanApi.NextEligibleGoal(example.next()));
             assertThat(plans.resumeExplicitly(learner, new LearnerLearningPlanApi.ReconcileRequest(day)).state()
                     .activeGoal().id()).isEqualTo(example.next());
         }
-        // Reading writes nothing.
+        // Reading writes nothing. The next edit and both courses at once keep the plan.
         assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(id, subject).orElseThrow().getBlocksJson())
                 .isEqualTo(stored);
+        var edit = plans.upsert(id, subject, new LearnerLearningPlanApi.UpsertRequest(
+                plans.getPlan(id, subject, day).revision(), "Umbenannt", List.of(topic, target, date)), day);
+        assertThat(edit.stale()).isFalse();
+        assertThat(edit.blocks()).containsExactly(topic, target, date);
+        selectCourse(id, config(subject, "CrossStage", "GK+LK"));
+        assertThat(plans.getPlan(id, subject, day).stale()).isFalse();
+        selectCourse(id, config(subject, "CrossStage", example.course()));
+        // A stored focus stays as well, and the learner sees the sections.
+        var learner = owners.findById(id).orElseThrow();
+        learner.setFollowLearningPlans(false);
+        owners.saveAndFlush(learner);
+        focus.deleteAll(focus.findByLearner_SkillpilotId(id));
+        focus.saveAndFlush(new PlannedGoal(learner, folder));
+        assertThat(learners.getLearnerState(id).frontier()).isNotEmpty();
+        assertThat(learners.getPlannedGoals(id)).containsExactlyInAnyOrderElementsOf(sections);
+        assertThat(focus.findByLearner_SkillpilotId(id)).extracting(PlannedGoal::getGoalId).containsExactly(folder);
     }
 
     record Topic(String stage, String section, int size, String cluster, int clusterSize) { }
@@ -896,9 +921,9 @@ class LearningPlanNationalCourseIntegrationTest {
         if (node.path("children") instanceof ArrayNode children) {
             var held = new java.util.ArrayList<JsonNode>();
             for (var child : children) {
-                if (List.of(example.firstUnit(), example.secondUnit()).contains(child.path("id").asText())) held.add(child);
+                if (example.units().contains(child.path("id").asText())) held.add(child);
             }
-            if (held.size() == 2) {
+            if (held.size() == example.units().size()) {
                 int at = 0;
                 while (children.get(at) != held.getFirst()) at++;
                 children.insertObject(at).put("kind", "structure").put("id", example.folder()).put("label", "Ordner")
