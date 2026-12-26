@@ -1,0 +1,879 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "53be2eb8-bf55-5b86-925f-5d328e2513cd",
+ "label": "planning-a-survey",
+ "title": "Eine Umfrage planen",
+ "taskId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+ "contentSha256": "sha256:770f093b13580f182bb3bd64d46e53b97a807a9fc03a37a7c6ed9058a03c49be",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendBuild": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cae4aa45ea4d46228c961f4477c60ae5f49e6cd1e202c2d9672f467e08bb4619"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  },
+  {
+   "fromConversation": 45,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:25ad025aafa70c3e4e236b269b36349d869b38e209c891577f26aae3d3e9cf6a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-95118b49",
+  "focus": "the selected building blocks",
+  "blocks": 22,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "spotting-divisors-and-finding-prime-factors",
+   "estimating-and-measuring-with-familiar-units",
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "number-sets-and-the-density-of-rational-numbers",
+   "spotting-misleading-bars-in-charts",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "constructing-tangents-to-a-circle",
+   "one-spreadsheet-for-many-cases",
+   "drag-conjecture-justify",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "inverse-proportion-and-hyperbolas",
+   "relative-frequency-and-probability",
+   "settling-a-question-about-chance-with-a-simulation",
+   "planning-a-survey",
+   "testing-the-converse-of-the-second-intercept-theorem",
+   "try-draw-calculate-or-type",
+   "nets-of-pyramids-and-cones",
+   "half-life-and-doubling-time",
+   "finding-a-situation-that-fits-a-function",
+   "describing-oscillations-with-a-sine-function"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 310,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-95118b49/autopilot/walk-autopilot-transcript-310.json",
+   "finalSha256": "sha256:08baf20b769616e81e4d0d639d87d0029365f4f5346380b3c93a52e6bd1ff0cd",
+   "sha256": "sha256:28f06cfcf697d83d9bbb23156a60ca1b57616cfd217ba12319258ed792bb9300",
+   "bytes": 957853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 142,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 237,
+   "firstGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+   "chosenBy": "backend",
+   "startedInTurn": 236
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+     "completed": true,
+     "turn": 242,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 239,
+   "conversation": 31,
+   "stoppedAtGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 240,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a005c1f02f521826d5581cb6423be66848209a9f755f811188b5e9129e74eeb1",
+    "rubricRevision": "sha256:ca3c13a6005fb5885950d211be9acd6cdd91d4aba1190e56916a496e4cc9cbb1",
+    "fingerprint": "sha256:cec5e54550cfe9dbc75f062e910133bf00af5eab9f1041affe46d1ed17993a7b",
+    "passedAt": "2026-12-26T16:52:26.097096Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 244,
+   "taskCoverage": 0.974,
+   "handedInTurn": 245,
+   "evaluatedInTurn": 245,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 245,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 245,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a005c1f02f521826d5581cb6423be66848209a9f755f811188b5e9129e74eeb1",
+    "rubricRevision": "sha256:ca3c13a6005fb5885950d211be9acd6cdd91d4aba1190e56916a496e4cc9cbb1",
+    "fingerprint": "sha256:cec5e54550cfe9dbc75f062e910133bf00af5eab9f1041affe46d1ed17993a7b",
+    "passedAt": "2026-12-26T16:52:26.097096Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e2d56885-a204-54b4-8717-a46d029ef416",
+   "toTitle": "Gegenbeispiele konstruieren",
+   "to": {
+    "block": "testing-the-converse-of-the-second-intercept-theorem",
+    "unitId": "b7bffa4b-413e-5844-aaae-46421a2377ef"
+   },
+   "turn": 245,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 236,
+   "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 244,
+   "goalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 245,
+   "goalId": "e2d56885-a204-54b4-8717-a46d029ef416",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T16:50:28.709Z",
+   "endedAt": "2026-12-26T16:50:52.940Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T16:50:53.644Z",
+   "endedAt": "2026-12-26T16:52:31.386Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8965dbd2-ec7f-5f29-b10b-373f973c2446": "Eine statistische Erhebung planen",
+  "fe728f7d-7dc5-561f-a333-6f680b00411f": "Die Halle am Sonntag",
+  "e2d56885-a204-54b4-8717-a46d029ef416": "Gegenbeispiele konstruieren",
+  "42728285-b270-5c78-9c61-e7743f1a330c": "Raten beim Quiz",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.599,
+  "learnerUsd": 0.0776,
+  "totalUsd": 0.6766
+ },
+ "startedAt": "2026-12-26T16:50:28.709Z",
+ "finishedAt": "2026-12-26T16:52:31.386Z",
+ "transcript": [
+  {
+   "index": 236,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Simulation mit dem Würfel**\n\n- **Ein Wurf** steht für das Raten bei einer Frage. 1 und 2 bedeuten „richtig“, 3, 4, 5 und 6 bedeuten „falsch“.\n- **Ein Durchgang** sind 6 Würfe, für jede Frage einer.\n- **Gewinn:** Der Durchgang zählt, wenn mindestens viermal eine 1 oder 2 fällt.\n- **Auswertung:** viele Durchgänge machen und Gewinne durch Durchgänge teilen.\n\nDas passt zum Raten, weil man eine von drei Antworten mit der Wahrscheinlichkeit 1/3 trifft. Beim Würfel ist „1 oder 2“ 2 von 6, also auch 1/3. Außerdem beeinflussen sich die Würfe nicht, so wie das Raten bei einer Frage nichts an der nächsten ändert.\n\n**Teil B: Ergebnisse auswerten**\n\n515 : 5000 = 0,103, also **gewinnt man beim Raten in etwa 10 % der Fälle** (ungefähr jedes zehnte Mal). Ich nehme die 5000 Durchgänge, weil der Anteil bei vielen Durchgängen weniger vom Zufall schwankt als bei 20 (15 %) oder 500 (12 %).\n\nZum Bruder: 490 : 5000 = 0,098, also 9,8 %. Keines der Ergebnisse muss falsch sein. Das Programm arbeitet mit Zufall, deshalb kommt bei jedem Start etwas anderes heraus. Beide liegen nahe bei 10 %.\n\n**Teil C: Das andere Quiz**\n\n- Es hat **8 Fragen**.\n- Zu jeder gibt es **5 Antworten**, genau eine ist richtig (die Zufallszahl 5 steht für „richtig geraten“).\n- **Gewinnregel:** Man gewinnt mit mindestens 4 richtigen Antworten.\n\n580 : 10 000 = 0,058, also **5,8 %**. Wer nur rät, gewinnt selten, ungefähr in 6 von 100 Fällen.\n\n**Teil D: Kemals Simulation**\n\nBei Kemals Würfel sind alle Anzahlen von 0 bis 5 gleich wahrscheinlich, jede hat 1/6. Beim Raten ist das nicht so.\n\nBeispiel: Für 5 Richtige gibt es nur eine Möglichkeit, nämlich RRRRR. Für 4 Richtige gibt es fünf Möglichkeiten (FRRRR, RFRRR, RRFRR, RRRFR, RRRRF). Insgesamt gibt es 2 · 2 · 2 · 2 · 2 = 32 gleich wahrscheinliche Folgen. 5 Richtige haben also nur 1/32, 4 Richtige 5/32. Kemal gibt beiden 1/6.\n\n**Passende Simulation:** Ein Wurf einer fairen Münze steht für eine Frage, Kopf heißt „richtig“ und Zahl „falsch“. Ein Durchgang sind 5 Würfe, und ich notiere, wie oft Kopf kam. Nach vielen Durchgängen sehe ich, welcher Anteil auf 0, 1, 2, 3, 4 und 5 Richtige entfällt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (ab 10 wäre es bestanden gewesen). Die Prüfung „Raten beim Quiz“ ist damit geschafft und gespeichert. Sehr stark!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** | 3 / 3 | Du hast 1 und 2 als „richtig“ festgelegt, sechs Würfe als Durchgang und den Gewinn ab vier Richtigen. Die Passung hast du mit 2/6 = 1/3 und der Unabhängigkeit begründet. |\n| **B** | 3 / 3 | Du hast etwa 10 % aus den 5 000 Durchgängen genommen, die Wahl begründet und dem Bruder die Zufallsschwankung erklärt. |\n| **C** | 3 / 3 | Du hast aus dem Programm richtig auf 8 Fragen, 5 Antworten und „Gewinn ab 4 Richtigen“ geschlossen und 5,8 % angegeben. |\n| **D** | 3 / 3 | Du hast gezeigt, dass die Anzahlen nicht gleich wahrscheinlich sind, und eine passende Münzsimulation beschrieben. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr. In D argumentiert sie, dass es für fünf Richtige nur eine Möglichkeit gibt, für zwei oder drei Richtige aber viele. Du hast das mit 1/32 und 5/32 sogar genau ausgerechnet.\n\nAls Nächstes käme **„Eine statistische Erhebung planen“**: Wie befragt man Leute so, dass das Ergebnis wirklich etwas aussagt?\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+      "expectedStateVersion": 128,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42728285-b270-5c78-9c61-e7743f1a330c",
+      "savedMastery": 1,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 237,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine statistische Erhebung planen\n\nStell dir vor: Eine Schule hat 800 Schülerinnen und Schüler und überlegt im Juni, neue Fahrradständer zu kaufen. Die Schülervertretung will herausfinden, wie viele regelmäßig mit dem Rad kommen. Alle zu fragen, dauert zu lange.\n\nJemand schlägt vor: „Wir stellen uns morgens an die Fahrradständer und fragen: *Fährst du oft Rad?*“\n\n**Was würdest du an diesem Plan ändern, und warum?** Denk an zwei Dinge: *wen* man fragt und *was* man fragt.\n\nEine erste Idee reicht, sie muss nicht perfekt sein. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2d56885-a204-54b4-8717-a46d029ef416"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 238,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Am Fragen würde ich ändern, *wen* man fragt: An den Fahrradständern trifft man fast nur Leute, die mit dem Rad kommen, also wäre der Anteil viel zu hoch. Besser wäre, zufällig Leute aus allen Klassen zu fragen, und statt „oft“ genau zu fragen, z. B. „An wie vielen Tagen in einer normalen Schulwoche kommst du mit dem Rad zur Schule?“, weil jeder unter „oft“ etwas anderes versteht.",
+   "coach": [
+    "Sehr gut, beide Punkte treffen den Kern. Am Fahrradständer wäre der Anteil viel zu hoch, und deine Frage nach der Anzahl der Tage ist viel eindeutiger als „oft“. Beim Auslosen kannst du noch präziser werden: Zieht man die Namen aus einer Liste der *ganzen* Schule, hat jede Person dieselbe Chance, gefragt zu werden.\n\nJetzt kommt ein neuer Fall, in dem du selbst eine Umfrage planst:\n\n**Zettel in der Bücherei**\n\nEine Stadtbücherei hat 3 000 Mitglieder. Sie will wissen, ob sie ihre Öffnungszeiten ändern soll. Jemand schlägt vor, am Dienstagvormittag Zettel an die Ausleihe zu legen. Darauf steht: „Sind Sie mit unseren guten Öffnungszeiten zufrieden?“ Zum Ankreuzen gibt es „ja“, „meistens“ und „geht so“.\n\n**a)** Wen erreicht diese Umfrage nicht? Warum ist das gerade bei dieser Frage schlimm?\n\n**b)** Was stört an der Frage und an den Antworten? Schreibe eine Frage mit Antworten, mit der die Bücherei wirklich etwas anfangen kann.\n\n**c)** Die Bücherei will 150 Mitglieder fragen. Wie soll sie diese auswählen? Wie viel Prozent aller Mitglieder sind das?\n\n**d)** Von 150 ausgelosten Mitgliedern wünschen sich 60, dass samstags geöffnet ist. Was darf die Bücherei daraus schließen, und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 239,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine erste Antwort war schon gut: Du hast erkannt, warum es darauf ankommt, *wen* man fragt und *wie genau* man fragt.\n\nDas Lernziel ist noch nicht abgeschlossen. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Die Bücherei-Aufgabe kannst du dir bis dahin kopieren, falls du genau damit weiterarbeiten willst.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 240,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Eine statistische Erhebung planen**\n\nEs geht darum, eine Umfrage so zu planen, dass man dem Ergebnis trauen kann.\n\n**Ein Beispiel:** Eine Schule mit 800 Schülerinnen und Schülern überlegt, neue Fahrradständer zu kaufen. Die Schülervertretung will wissen, wie viele regelmäßig mit dem Rad kommen. Alle zu fragen, dauert zu lange.\n\nJemand schlägt vor: „Wir stellen uns morgens an den Fahrradständer und fragen dort 200 Leute: *Fährst du oft Rad?*“\n\n**Was würdest du an diesem Plan ändern, und warum?** Schreib einfach deine erste Idee auf, sie muss nicht vollständig sein. Du kannst dabei auf zwei Dinge schauen:\n\n- **wen** man fragt\n- **was** man fragt\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon früher an diesem Ziel gearbeitet hast, schreib mir kurz, was du dabei gelöst hast, denn das sehe ich hier nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2d56885-a204-54b4-8717-a46d029ef416"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 241,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde nicht nur am Fahrradständer fragen, weil dort fast nur Leute sind, die mit dem Rad kommen. Besser wäre eine zufällige Auswahl aus allen Klassen, und statt „oft“ würde ich genau fragen: „An wie vielen Tagen in der letzten Woche bist du mit dem Rad zur Schule gekommen?“, weil jeder unter „oft“ etwas anderes versteht.",
+   "coach": [
+    "**Das passt gut.** Du hast zwei wichtige Fehler erkannt:\n\n- **Wen:** Am Fahrradständer fehlen die, die nicht mit dem Rad kommen. Deshalb sähe das Ergebnis viel zu hoch aus. Eine Zufallsauswahl aus der ganzen Schule gibt allen die Chance, gefragt zu werden. Am fairsten ist es, wenn jede Person dieselbe Chance hat, etwa beim Losen aus der Liste aller 800.\n- **Was:** „An wie vielen Tagen“ ist eindeutig und lässt sich zählen. Diese Eigenschaft, die man bei jeder Person erfasst, heißt **Merkmal**. „In den letzten fünf Schultagen“ wäre noch etwas genauer als „in der letzten Woche“.\n\nZu einem guten Plan gehören außerdem die Antwortmöglichkeiten, eine neutrale Frage und die Überlegung, für wen das Ergebnis gilt. Probier das an einem neuen Fall:\n\n### Zettel in der Bücherei\n\nEine Stadtbücherei hat 3000 Mitglieder. Sie will wissen, ob sie ihre Öffnungszeiten ändern soll. Jemand schlägt vor, am Dienstagvormittag Zettel an die Ausleihe zu legen. Darauf steht: „Sind Sie mit unseren guten Öffnungszeiten zufrieden?“ Zum Ankreuzen gibt es „ja“, „meistens“ und „geht so“.\n\n**a)** Wen erreicht diese Umfrage nicht? Warum ist das gerade bei dieser Frage schlimm?\n\n**b)** Was stört an der Frage und an den Antworten? Schreibe eine Frage mit Antworten, mit der die Bücherei wirklich etwas anfangen kann.\n\n**c)** Die Bücherei will 150 Mitglieder fragen. Wie soll sie diese auswählen? Wie viel Prozent aller Mitglieder sind das?\n\n**d)** Von 150 ausgelosten Mitgliedern wünschen sich 60, dass samstags geöffnet ist. Was darf die Bücherei daraus schließen, und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 242,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wen erreicht man nicht?**\nAm Dienstagvormittag sind viele in der Schule, bei der Arbeit oder in der Uni. Auch Mitglieder, die gerade nicht ausleihen, sehen den Zettel nicht. Das ist hier besonders schlimm, weil gerade die Leute fehlen, denen die jetzigen Öffnungszeiten vielleicht nicht passen. Wer dienstagvormittags da ist, kommt mit den Zeiten eher gut zurecht, also sähe das Ergebnis zu gut aus.\n\n**b) Was stört?**\n- In der Frage steht schon „guten“. Das drängt zu einer positiven Antwort.\n- Bei den Antworten kann man nicht „nein“ oder „unzufrieden“ ankreuzen.\n- Man erfährt auch nicht, *welche* Zeiten sich jemand wünscht.\n\nMeine Frage: **„Wann möchten Sie die Bücherei am liebsten besuchen? Kreuzen Sie höchstens zwei Zeiten an.“**\n- ☐ Montag bis Freitag vormittags\n- ☐ Montag bis Freitag nachmittags (bis 18 Uhr)\n- ☐ Montag bis Freitag abends (nach 18 Uhr)\n- ☐ samstags\n- ☐ sonntags\n- ☐ ist mir egal\n\n**c) Auswahl**\nMan nimmt die Liste aller 3000 Mitglieder und lost 150 aus, zum Beispiel mit Zufallszahlen. Dann hat jedes Mitglied dieselbe Chance. Die Ausgelosten schreibt man per Mail oder Brief an, damit auch die erreicht werden, die selten kommen.\n\nAnteil: 150 : 3000 = 0,05 = **5 %**\n\n**d) Schlussfolgerung**\n60 : 150 = 0,4 = 40 %\n\n- **Darf man schließen:** Ungefähr 40 % aller Mitglieder wünschen sich eine Öffnung am Samstag, das wären etwa 0,4 · 3000 = 1200. Das gilt aber nur ungefähr und nur, wenn auch wirklich (fast) alle 150 geantwortet haben.\n- **Darf man nicht schließen:**\n  - dass es genau 1200 sind, denn eine andere Losung kann etwas anderes ergeben\n  - dass die Mehrheit den Samstag will, denn 40 % sind weniger als die Hälfte\n  - dass alle diese Leute samstags dann wirklich kommen\n  - etwas darüber, was Leute wollen, die keine Mitglieder sind\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Eine statistische Erhebung planen“ hast du gemeistert, und es ist gespeichert.**\n\n- **a)** Du hast erklärt, wer fehlt und warum das Ergebnis dadurch zu gut ausfällt.\n- **b)** Die suggestive Frage und die einseitigen Antworten hast du erkannt. Deine neue Frage ist neutral und liefert etwas, womit die Bücherei planen kann.\n- **c)** Das Losen aus der Mitgliederliste ist richtig begründet, und 5 % stimmt.\n- **d)** Du hast sauber getrennt, was man schließen darf und was nicht. Besonders gut ist dein Hinweis, dass fast alle Ausgelosten antworten müssen.\n\nZwei kleine Verbesserungen für b): Schreib dazu, wann „vormittags“ endet, etwa um 12 Uhr. Und weil man zwei Kreuze setzen darf, können die Prozentwerte zusammen mehr als 100 % ergeben.\n\nAls Nächstes sind **4 Karteikarten** aus dieser Einheit fällig. Danach kannst du dir das nächste Thema aussuchen.\n\n**Wollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Umfrage?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+      "savedMastery": 1,
+      "stateVersion": 130,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fe728f7d-7dc5-561f-a333-6f680b00411f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 243,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die **4 fälligen Karteikarten** aus der Einheit „Eine Umfrage planen“ sind jetzt im Kartenbereich bereit. Übe sie dort in Ruhe.\n\nSchreib mir „weiter“, wenn du fertig bist, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "53be2eb8-bf55-5b86-925f-5d328e2513cd",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 130,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 244,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten für heute sind erledigt. Ich habe das nächste Thema geladen: eine Prüfungsaufgabe zu dem, was du gerade geübt hast.\n\n**Dein aktives Lernziel: Die Halle am Sonntag**\n\nDas funktioniert wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst **einmal alles zusammen** ab. Hinweise und Rückmeldungen gibt es erst danach. Stichworte genügen. Es sind höchstens **12 Punkte** zu erreichen.\n\n---\n\nEin Sportverein hat \\(1\\,200\\) Mitglieder, von Kindern bis zu alten Leuten. Der Vorstand überlegt, die Halle auch sonntags zu öffnen. Vorher will er wissen, wie viele Mitglieder dann kommen würden.\n\n**A.** Plane dazu eine Umfrage, bei der \\(60\\) Menschen gefragt werden. Wie wählst du sie aus, und warum gerade so? Wie lautet deine wichtigste Frage, und welche Antworten gibst du zum Ankreuzen vor?\n\n**B.** Der Vorstand hat schon zwei Fragen entworfen:\n\n1. „Am Wochenende bewegen sich viele zu wenig. Sind Sie dafür, dass die Halle sonntags öffnet?“ Antworten: „ja“, „nein“\n2. „Wie oft trainieren Sie?“ Antworten: „selten“, „\\(1\\)- bis \\(2\\)-mal“, „\\(2\\)- bis \\(4\\)-mal“\n\nNenne bei jeder der beiden Fragen alles, was ungünstig ist. Schreibe beide so um, dass sie taugen.\n\n**C.** Am Ende gibt es zwei Ergebnisse.\n- Bei **Ergebnis I** stand der Link zur Umfrage in der Chatgruppe der Basketballabteilung. \\(240\\) Mitglieder haben geantwortet, \\(180\\) von ihnen würden sonntags kommen.\n- Bei **Ergebnis II** wurden \\(60\\) Mitglieder aus dem ganzen Verein ausgelost, und \\(27\\) von ihnen würden sonntags kommen.\n\nHerr Krause sagt: „Wir nehmen Ergebnis I, denn \\(240\\) Antworten sind viel mehr als \\(60\\).“ Was meinst du? Begründe. Wie viele der \\(1\\,200\\) Mitglieder würden nach deiner Schätzung sonntags kommen?\n\n**D.** Für eine andere Umfrage sortiert Frau Demir die Liste aller Mitglieder nach dem Alter, die jüngsten zuerst. Dann lost sie eine Zahl von \\(1\\) bis \\(20\\) aus, es ist die \\(7\\). Sie fragt die Mitglieder mit den Nummern \\(7\\), \\(27\\), \\(47\\) und so weiter bis zum Ende der Liste.\n- Wie viele Menschen fragt sie?\n- Welchen Vorteil hat das gegenüber gleich vielen Namen vom Anfang der Liste?\n- Später steht in der Zeitung: „Umfrage zeigt: Vier von zehn Menschen in unserer Stadt machen mindestens zweimal in der Woche Sport.“ Warum darf man das aus Frau Demirs Umfrage nicht schließen, und wen hätte sie dafür auslosen müssen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 134,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe728f7d-7dc5-561f-a333-6f680b00411f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 134,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 134,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe728f7d-7dc5-561f-a333-6f680b00411f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+      "expectedStateVersion": 134,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 135
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 135,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e2d56885-a204-54b4-8717-a46d029ef416"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 245,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Planung**\n\n- **Auswahl:** Ich nehme die Liste aller 1200 Mitglieder und lose 60 aus, zum Beispiel mit Zufallszahlen (60 : 1200 = 5 %). So hat jedes Mitglied dieselbe Chance, egal wie alt es ist, welchen Sport es macht oder wie oft es da ist. Die Ausgelosten schreibe ich direkt an (Brief oder Mail), bei kleinen Kindern antworten die Eltern zusammen mit dem Kind. Wer nicht antwortet, wird noch einmal erinnert.\n- **Frage:** „Wie oft würdest du in einem normalen Monat sonntags zum Sport in die Halle kommen?“\n- **Antworten:** ☐ gar nicht ☐ 1-mal ☐ 2-mal ☐ 3-mal oder öfter ☐ weiß ich noch nicht\n\n**B. Die Fragen des Vorstands**\n\n*Frage 1, ungünstig:*\n- Der erste Satz lenkt zu einem „ja“.\n- Es wird nur gefragt, ob man dafür ist, nicht ob man selbst kommen würde.\n- Es gibt nur „ja“ und „nein“, nichts für Unentschlossene.\n\n*Besser:* „Würdest du sonntags zum Sport in die Halle kommen, wenn sie geöffnet wäre?“ ☐ ja, meistens ☐ ab und zu ☐ nein ☐ weiß ich noch nicht\n\n*Frage 2, ungünstig:*\n- Es fehlt der Zeitraum (pro Woche? pro Monat?).\n- „selten“ versteht jeder anders.\n- Die 2 passt in zwei Antworten.\n- Für „nie“ und für mehr als 4-mal gibt es kein passendes Kästchen.\n\n*Besser:* „Wie oft trainierst du in einer normalen Woche im Verein?“ ☐ gar nicht ☐ 1-mal ☐ 2-mal ☐ 3-mal ☐ 4-mal oder öfter\n\n**C. Die zwei Ergebnisse**\n\nIch nehme **Ergebnis II**. Bei I wurde nur die Chatgruppe der Basketballer erreicht, also keine anderen Abteilungen und niemand ohne diesen Chat. Außerdem antworten eher die, die Interesse haben. Mehr Antworten helfen nicht, wenn die falsche Gruppe gefragt wird. Bei II hatte jedes Mitglied die gleiche Chance.\n\n- I: 180 : 240 = 75 %\n- II: 27 : 60 = 45 %\n- Schätzung: 0,45 · 1200 = **ungefähr 540 Mitglieder**\n\nDas ist nur ein Schätzwert, und „würde kommen“ heißt noch nicht, dass die Leute dann wirklich kommen.\n\n**D. Frau Demir**\n\n- **Anzahl:** Die Nummern sind 7, 27, 47, …, 1187 (die nächste wäre 1207, die gibt es nicht). (1187 − 7) : 20 + 1 = 59 + 1 = **60 Menschen**.\n- **Vorteil:** Die Ausgewählten verteilen sich über die ganze Liste, also über alle Altersgruppen. Die ersten 60 Namen wären nur die Jüngsten.\n- **Zeitung:** Frau Demir hat nur Vereinsmitglieder gefragt. Die machen wahrscheinlich viel öfter Sport als die Leute in der Stadt insgesamt, und wer in keinem Verein ist, konnte gar nicht ausgewählt werden. Für die Aussage hätte sie aus **allen Einwohnern der Stadt** auslosen müssen, zum Beispiel aus einer Einwohnerliste.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden!\n\nDie Prüfung „Die Halle am Sonntag“ ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Planung** | 3 / 3 | Losen aus allen Mitgliedern mit gleicher Chance, klare und neutrale Frage, Antworten ohne Lücken und Überschneidungen |\n| **B. Fragen verbessern** | 3 / 3 | Beeinflussung und Meinung statt Verhalten erkannt, alle Mängel bei Frage 2 gefunden, beide Fragen brauchbar umgeschrieben |\n| **C. Ergebnisse** | 3 / 3 | Ergebnis II richtig begründet, auf ungefähr 540 Mitglieder hochgerechnet |\n| **D. Frau Demir** | 3 / 3 | 60 richtig berechnet, Vorteil erklärt und gezeigt, warum der Zeitungssatz nicht folgt |\n\n**Zum Vergleich mit der Musterlösung:** Du bist im Wesentlichen denselben Weg gegangen. Zwei Feinheiten kosten keine Punkte:\n- **Bei A** beschreibt die Musterlösung zuerst die Situation („Die Halle wäre sonntags den ganzen Tag offen“). Dann stellen sich alle dasselbe vor.\n- **Bei B, Frage 1,** sind „ja, meistens“ und „ab und zu“ noch etwas unscharf, ähnlich wie „selten“. Mit „an keinem, an einem, an zwei oder mehr Sonntagen im Monat“ wäre es eindeutig.\n\nAls Nächstes sind **22 Karteikarten** fällig. Danach folgt das Thema **„Gegenbeispiele konstruieren“**.\n\n**Wollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+      "expectedStateVersion": 135,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe728f7d-7dc5-561f-a333-6f680b00411f",
+      "savedMastery": 1,
+      "stateVersion": 136,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2d56885-a204-54b4-8717-a46d029ef416",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 22,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2d56885-a204-54b4-8717-a46d029ef416",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 12.2
+   }
+  }
+ ]
+}

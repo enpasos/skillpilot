@@ -9,7 +9,7 @@
  "label": "testing-the-converse-of-the-second-intercept-theorem",
  "title": "Die Umkehrung des zweiten Strahlensatzes prüfen",
  "taskId": "1e681cdb-196a-5650-9f7a-f4894dbacd98",
- "contentSha256": "sha256:ef1369bc72126748d1583175590db898301e9cf583ee3235a6896deff108dbdd",
+ "contentSha256": "sha256:ee83029b79e435e8eb988e60e04e977f124bd3e372788ff3cd9473fc87488794",
  "autoPilot": false,
  "result": "confirmed",
  "reasons": [],
@@ -26,8 +26,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
-  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendCommit": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendBuild": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,65 +35,79 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:3e7046096afbdb287e043032d5843cc545bda4946364be7300f62d2302523442"
+  "courseSha256": "sha256:cae4aa45ea4d46228c961f4477c60ae5f49e6cd1e202c2d9672f467e08bb4619"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
-    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
     "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  },
+  {
+   "fromConversation": 45,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:25ad025aafa70c3e4e236b269b36349d869b38e209c891577f26aae3d3e9cf6a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
    }
   }
  ],
  "walk": {
-  "selection": "9",
-  "focus": "Klasse 9",
-  "blocks": 21,
+  "selection": "blocks-95118b49",
+  "focus": "the selected building blocks",
+  "blocks": 22,
   "sequence": [
-   "powers-with-integer-exponents",
-   "finding-unknown-lengths-using-the-intercept-theorems",
+   "place-value-in-natural-numbers",
+   "spotting-divisors-and-finding-prime-factors",
+   "estimating-and-measuring-with-familiar-units",
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "number-sets-and-the-density-of-rational-numbers",
+   "spotting-misleading-bars-in-charts",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "constructing-tangents-to-a-circle",
+   "one-spreadsheet-for-many-cases",
+   "drag-conjecture-justify",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "inverse-proportion-and-hyperbolas",
+   "relative-frequency-and-probability",
+   "settling-a-question-about-chance-with-a-simulation",
+   "planning-a-survey",
    "testing-the-converse-of-the-second-intercept-theorem",
-   "square-roots-and-cube-roots",
-   "exploring-irrational-numbers-with-2",
-   "approximating-square-roots-using-heron-s-method",
-   "simplifying-surds-exactly",
-   "describing-positions-and-displacements-using-vectors",
-   "pythagoras-theorem-and-lengths-involving-square-roots",
-   "the-converse-of-pythagoras-theorem",
-   "altitude-and-projection-theorems-for-right-angled-triangles",
-   "sine-cosine-and-tangent-in-right-angled-triangles",
-   "sine-and-cosine-on-the-unit-circle",
-   "the-sine-and-cosine-rules-for-any-triangle",
-   "sine-cosine-and-tangent-at-the-same-point-on-a-circle",
-   "solving-equations-using-the-zero-product-rule",
-   "how-many-real-solutions-does-a-quadratic-equation-have",
-   "the-vertex-and-x-intercepts-of-a-parabola",
-   "modelling-a-parabolic-flight-path-from-measurements",
-   "the-parabola-as-a-locus",
-   "events-and-proportions-in-a-two-by-two-table"
+   "try-draw-calculate-or-type",
+   "nets-of-pyramids-and-cones",
+   "half-life-and-doubling-time",
+   "finding-a-situation-that-fits-a-function",
+   "describing-oscillations-with-a-sine-function"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 298,
-  "conversations": 42,
+  "turns": 348,
+  "conversations": 44,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/mathematik-9/manual/walk-manual-transcript-298.json",
-   "finalSha256": "sha256:b5c5912a7c5562bdb58a12e7be33ea1fd4d5b2ec1e7031d9b10b69c22b4a837e",
-   "sha256": "sha256:aa772962ae39775e5d7604dec8ad6fde359b1876457717c7e9abb4b2a2ad95c8",
-   "bytes": 936169,
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-95118b49/manual/walk-manual-transcript-348.json",
+   "finalSha256": "sha256:dd8e69d2750676a315cc94285707549548db336d863589fc23567f3addd13bae",
+   "sha256": "sha256:24d79a8620152b052f06bdf566485d41a4601bd211acb312f3203a9ebd449066",
+   "bytes": 1182964,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 100,
+  "restoredResults": 142,
   "restoredOpenings": [
    "65365dce-f33f-49d8-9516-42f75883aa86"
   ],
@@ -113,10 +127,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 23,
+   "turn": 271,
    "firstGoalId": "e2d56885-a204-54b4-8717-a46d029ef416",
    "chosenBy": "learner in chat",
-   "startedInTurn": 22
+   "startedInTurn": 270
   },
   "instruction": {
    "observed": true,
@@ -124,24 +138,24 @@
     {
      "goalId": "e2d56885-a204-54b4-8717-a46d029ef416",
      "completed": true,
-     "turn": 25,
-     "conversation": 5,
+     "turn": 273,
+     "conversation": 33,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
      "completed": true,
-     "turn": 30,
-     "conversation": 6,
+     "turn": 279,
+     "conversation": 34,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "f84ea3d8-c255-552a-998a-202e42843f56",
      "completed": true,
-     "turn": 32,
-     "conversation": 6,
+     "turn": 281,
+     "conversation": 34,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -151,16 +165,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 27,
-   "conversation": 5,
+   "turn": 276,
+   "conversation": 33,
    "stoppedAtGoalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 6,
-   "turn": 28,
+   "conversation": 34,
+   "turn": 277,
    "newLearningSession": true,
    "resumedAtGoalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
    "whereStopped": true,
@@ -174,20 +188,20 @@
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:bd0c33e43d19273a6d0b6a5cb8e12e7e671224a0e6c264834bcdb673644aebaf",
-    "rubricRevision": "sha256:b8221ba3b36a1c8d01328a530acb0b4b9ecbd8dd680b178ce372f7c7314e39c2",
-    "fingerprint": "sha256:0ad7f999a3efbd45fb33bf16afaf352ed084c8030c383c4f9ec690dc9dfdcd40",
-    "passedAt": "2026-12-26T08:21:54.128632Z"
+    "taskRevision": "sha256:6edfcd8165c46a01ebbcd218bb13ecbabd0711cf58e8e72263caf217e4e775fc",
+    "rubricRevision": "sha256:61c6e1ad533492b0dbf153658cb859da2436dcd6d1f30251f5db4bba7289853e",
+    "fingerprint": "sha256:8deb941fbd47c0a33d78b7abf8f9e73deaaf8a17f4fd143abe59059053a0f7de",
+    "passedAt": "2026-12-26T17:05:31.398597Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 33,
+   "presentedInTurn": 282,
    "taskCoverage": 1,
-   "handedInTurn": 34,
-   "evaluatedInTurn": 34,
+   "handedInTurn": 283,
+   "evaluatedInTurn": 283,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 34,
+   "savedInTurn": 283,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -199,26 +213,26 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 34,
+   "savedInTurn": 283,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:bd0c33e43d19273a6d0b6a5cb8e12e7e671224a0e6c264834bcdb673644aebaf",
-    "rubricRevision": "sha256:b8221ba3b36a1c8d01328a530acb0b4b9ecbd8dd680b178ce372f7c7314e39c2",
-    "fingerprint": "sha256:0ad7f999a3efbd45fb33bf16afaf352ed084c8030c383c4f9ec690dc9dfdcd40",
-    "passedAt": "2026-12-26T08:21:54.128632Z"
+    "taskRevision": "sha256:6edfcd8165c46a01ebbcd218bb13ecbabd0711cf58e8e72263caf217e4e775fc",
+    "rubricRevision": "sha256:61c6e1ad533492b0dbf153658cb859da2436dcd6d1f30251f5db4bba7289853e",
+    "fingerprint": "sha256:8deb941fbd47c0a33d78b7abf8f9e73deaaf8a17f4fd143abe59059053a0f7de",
+    "passedAt": "2026-12-26T17:05:31.398597Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
-   "toTitle": "Quadratwurzeln definieren und schätzen",
+   "toGoalId": "4b9c210b-efd8-5b26-a9ec-57a377c313c6",
+   "toTitle": "Gleichungen mit digitalen Werkzeugen lösen und prüfen",
    "to": {
-    "block": "square-roots-and-cube-roots",
-    "unitId": "3b2b0018-0d09-548b-ada0-77d58938a3ea"
+    "block": "try-draw-calculate-or-type",
+    "unitId": "3314eff8-b0b1-57ab-99bf-93af4ad3b907"
    },
-   "turn": 35,
+   "turn": 284,
    "by": "coach",
    "chosenBy": "learner in chat",
    "holds": true
@@ -226,70 +240,74 @@
  },
  "activations": [
   {
-   "turn": 22,
+   "turn": 270,
    "goalId": "e2d56885-a204-54b4-8717-a46d029ef416",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 12,
+   "offered": 7,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 26,
+   "turn": 275,
    "goalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 12,
-   "offeredWithoutBackendChoice": true
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
   },
   {
-   "turn": 31,
+   "turn": 280,
    "goalId": "f84ea3d8-c255-552a-998a-202e42843f56",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 11,
-   "offeredWithoutBackendChoice": true
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
   },
   {
-   "turn": 33,
+   "turn": 282,
    "goalId": "1e681cdb-196a-5650-9f7a-f4894dbacd98",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 11,
-   "offeredWithoutBackendChoice": true
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
   },
   {
-   "turn": 35,
-   "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+   "turn": 284,
+   "goalId": "4b9c210b-efd8-5b26-a9ec-57a377c313c6",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 10,
-   "offeredWithoutBackendChoice": true
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
   }
  ],
  "coachTexts": [],
  "conversations": [
   {
-   "number": 5,
+   "number": 33,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-26T08:19:18.345Z",
-   "endedAt": "2026-12-26T08:20:11.720Z",
+   "startedAt": "2026-12-26T17:02:22.075Z",
+   "endedAt": "2026-12-26T17:03:34.994Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 6,
+   "number": 34,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-26T08:20:12.454Z",
-   "endedAt": "2026-12-26T08:22:12.502Z",
+   "startedAt": "2026-12-26T17:03:35.982Z",
+   "endedAt": "2026-12-26T17:05:53.449Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -301,25 +319,26 @@
   "a4246bef-647c-582f-aaa5-8ccd3120e7ef": "Nichtumkehrbarkeit des zweiten Strahlensatzes mit Gegenbeispiel begründen",
   "f84ea3d8-c255-552a-998a-202e42843f56": "Widerlegung verständlich formulieren",
   "1e681cdb-196a-5650-9f7a-f4894dbacd98": "Eine Bauregel für den Storchschnabel",
-  "f8704a7b-e93d-4e32-b0f9-1b171545fe28": "Quadratwurzeln definieren und schätzen",
-  "94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6": "Vektoren als Orts- und Verschiebungsvektoren deuten"
+  "4b9c210b-efd8-5b26-a9ec-57a377c313c6": "Gleichungen mit digitalen Werkzeugen lösen und prüfen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "74d29d0c-80b3-4d46-a5f5-3c2f609e8483": "Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden"
  },
  "cost": {
-  "coachUsd": 0.6809,
+  "coachUsd": 0.9377,
   "learnerUsd": 0.1074,
-  "totalUsd": 0.7883
+  "totalUsd": 1.0451
  },
- "startedAt": "2026-12-26T08:19:18.345Z",
- "finishedAt": "2026-12-26T08:22:12.502Z",
+ "startedAt": "2026-12-26T17:02:22.075Z",
+ "finishedAt": "2026-12-26T17:05:53.449Z",
  "transcript": [
   {
-   "index": 22,
-   "conversation": 4,
+   "index": 270,
+   "conversation": 32,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "**Dein aktives Lernziel: Gegenbeispiele konstruieren**\n\nEin einziger gut gewählter Fall genügt, um eine „Immer“-Behauptung zu widerlegen. Er muss aber die **Voraussetzung** (den Wenn-Teil) erfüllen und die **Folgerung** (den Dann-Teil) verletzen.\n\n**Zum Einstieg:** Zwei Regalbretter lehnen an derselben Wand. Beide stehen unten auf dem Boden und berühren oben die Wand. Milan behauptet:\n\n> „Sind die Bretter gleich lang, dann sind sie von der Seite gesehen immer parallel.“\n\n**Wie müssten die beiden Bretter stehen, damit Milan widerlegt ist, und woran erkennst du, dass dein Fall wirklich zählt?**\n\nSchreib einfach deine erste Idee auf, gern mit konkreten Maßen. Wenn du lieber zuerst an diesem Beispiel erklärt bekommen möchtest, wie man so ein Gegenbeispiel findet, sag Bescheid."
+    "Dein aktives Lernziel: Gegenbeispiele konstruieren\n\nVorweg: **22 Lernkarten** aus dieser Einheit sind fällig.\n\n**Möchtest du zuerst die Karten machen oder direkt mit den Gegenbeispielen anfangen?**"
    ],
    "tools": [
     {
@@ -327,13 +346,13 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "e2d56885-a204-54b4-8717-a46d029ef416",
-      "expectedStateVersion": 26,
+      "expectedStateVersion": 201,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 27
+      "stateVersion": 202
      }
     },
     {
@@ -344,21 +363,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 27,
+      "stateVersion": 202,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "e2d56885-a204-54b4-8717-a46d029ef416",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 22,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
         "a4246bef-647c-582f-aaa5-8ccd3120e7ef"
        ],
-       "offered": 11
+       "offered": 6
       }
      }
     },
@@ -367,7 +386,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "e2d56885-a204-54b4-8717-a46d029ef416",
-      "expectedStateVersion": 27,
+      "expectedStateVersion": 202,
       "language": "de"
      },
      "outcome": {
@@ -387,18 +406,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.1,
-    "learner": 1.4
+    "coach": 12.2,
+    "learner": 1.8
    }
   },
   {
-   "index": 23,
-   "conversation": 5,
+   "index": 271,
+   "conversation": 33,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Gegenbeispiele konstruieren\n\nEs geht darum, eine falsche „immer“-Aussage mit einem gezielt gebauten Fall zu widerlegen. Das brauchst du auch, um die Umkehrung des zweiten Strahlensatzes zu prüfen.\n\n**Unser Beispiel:** Zwei Regalbretter lehnen an derselben Wand. Beide stehen unten auf dem Boden und berühren oben die Wand. Milan behauptet:\n\n> „Sind die Bretter gleich lang, dann sind sie von der Seite gesehen immer parallel.“\n\nVon der Seite gesehen reicht das erste Brett vom Bodenpunkt \\((3\\mid0)\\) bis zum Wandpunkt \\((0\\mid4)\\). Der Boden ist die \\(x\\)-Achse, die Wand die \\(y\\)-Achse.\n\n**Deine erste Idee:** Wo könntest du das zweite Brett hinstellen, damit Milans Behauptung widerlegt wird? Und warum zählt dein Fall als Gegenbeispiel?\n\nEine Vermutung reicht völlig. Wenn dir das Vorgehen noch neu ist, sag einfach „erklär mal“, dann gehen wir es zusammen durch."
+    "Dein aktives Lernziel: Gegenbeispiele konstruieren\n\n**Zuerst zur Wahl:** 22 Lernkarten dieser Einheit sind fällig. Wenn du mit ihnen starten möchtest, schreib einfach „Karten“.\n\n**Oder wir steigen direkt ins Lernziel ein:**\n\nZwei Regalbretter lehnen an derselben Wand. Beide stehen unten auf dem Boden und berühren oben die Wand. Milan behauptet:\n\n> „Sind die Bretter gleich lang, dann sind sie von der Seite gesehen immer parallel.“\n\nDas stimmt nicht. **Wie würdest du gezielt ein Gegenbeispiel finden?** Beschreib deine erste Idee, sie muss noch nicht fertig sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
    ],
    "tools": [
     {
@@ -419,21 +438,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 27,
+      "stateVersion": 202,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "e2d56885-a204-54b4-8717-a46d029ef416",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 22,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
         "a4246bef-647c-582f-aaa5-8ccd3120e7ef"
        ],
-       "offered": 11
+       "offered": 6
       }
      }
     },
@@ -442,7 +461,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "e2d56885-a204-54b4-8717-a46d029ef416",
-      "expectedStateVersion": 27,
+      "expectedStateVersion": 202,
       "language": "de"
      },
      "outcome": {
@@ -462,17 +481,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.4
+    "coach": 14.4
    }
   },
   {
-   "index": 24,
-   "conversation": 5,
+   "index": 272,
+   "conversation": 33,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich würde das zweite Brett von \\((4\\mid0)\\) nach \\((0\\mid3)\\) stellen: Es ist auch \\(\\sqrt{4^2+3^2}=5\\) lang, hat aber die Steigung \\(-\\frac34\\) statt \\(-\\frac43\\). Damit ist die Voraussetzung „gleich lang“ erfüllt, die Folgerung „parallel“ aber nicht, also ist es ein Gegenbeispiel.",
+   "learner": "Ich würde zwei gleich lange Bretter nehmen, zum Beispiel beide 2 m, und das eine unten nah an die Wand stellen und das andere viel weiter weg. Dann steht das eine steil und das andere flach, also können sie nicht parallel sein.",
    "coach": [
-    "**Richtig, das ist ein sauberes Gegenbeispiel.** Beide Bretter reichen vom Boden zur Wand und sind 5 lang. Die Steigungen \\(-\\frac43\\) und \\(-\\frac34\\) sind verschieden, also sind die Bretter nicht parallel. Du hast die Länge festgehalten und nur die Lage geändert.\n\nJetzt eine neue Situation, ganz ohne Hilfe von mir:\n\n**Der doppelte Sandkasten**\n\nEin rechteckiger Sandkasten ist \\(2\\,\\mathrm m\\) breit und \\(3\\,\\mathrm m\\) lang. Sein Umfang, also die Summe aller vier Seiten, ist \\(10\\,\\mathrm m\\). Yara behauptet:\n\n> „Hat ein anderer rechteckiger Sandkasten den doppelten Umfang, dann ist er immer eine maßstäbliche Vergrößerung von diesem.“\n\n**a)** Nenne Voraussetzung und Folgerung. Was ist noch frei?\n\n**b)** Till schlägt als Gegenbeispiel einen Sandkasten mit den Seiten \\(2\\,\\mathrm m\\) und \\(10\\,\\mathrm m\\) vor. Prüfe seinen Vorschlag.\n\n**c)** Finde selbst ein Gegenbeispiel. Zeige, dass es die Voraussetzung erfüllt und die Folgerung verletzt."
+    "Deine Idee funktioniert. Du hältst die Länge fest und veränderst den Abstand zur Wand, den Milans Voraussetzung nicht festlegt. Beide Bretter sind 2 m lang, stehen aber verschieden steil und sind deshalb nicht parallel. Damit ist „immer“ widerlegt. „Viel weiter weg“ hat hier eine Grenze: Unten muss der Abstand kleiner als 2 m bleiben, damit das Brett noch schräg an der Wand lehnt, also zum Beispiel 0,5 m und 1,5 m.\n\nProbier das jetzt an einer neuen Aussage:\n\n**Der doppelte Sandkasten**\n\nEin rechteckiger Sandkasten ist 2 m breit und 3 m lang. Sein Umfang, also die Summe aller vier Seiten, ist 10 m. Yara behauptet: „Hat ein anderer rechteckiger Sandkasten den doppelten Umfang, dann ist er immer eine maßstäbliche Vergrößerung von diesem.“\n\n**a)** Nenne Voraussetzung und Folgerung. Was ist noch frei?\n\n**b)** Till schlägt als Gegenbeispiel einen Sandkasten mit den Seiten 2 m und 10 m vor. Prüfe seinen Vorschlag.\n\n**c)** Finde selbst ein Gegenbeispiel. Zeige, dass es die Voraussetzung erfüllt und die Folgerung verletzt."
    ],
    "tools": [],
    "order": [
@@ -484,18 +503,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 5.8,
-    "learner": 3.1
+    "coach": 6.6,
+    "learner": 2.7
    }
   },
   {
-   "index": 25,
-   "conversation": 5,
+   "index": 273,
+   "conversation": 33,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a)** Voraussetzung: Der andere Sandkasten ist rechteckig und hat den doppelten Umfang, also \\(2\\cdot10\\,\\mathrm m=20\\,\\mathrm m\\).\nFolgerung: Er ist eine maßstäbliche Vergrößerung des \\(2\\,\\mathrm m \\times 3\\,\\mathrm m\\)-Kastens.\nFrei sind die Seitenlängen. Festgelegt ist nur, dass beide zusammen \\(10\\,\\mathrm m\\) ergeben.\n\n**b)** Tills Kasten hat den Umfang \\(2\\cdot(2+10)=24\\,\\mathrm m\\) und nicht \\(20\\,\\mathrm m\\). Er ist zwar keine maßstäbliche Vergrößerung, aber er erfüllt die Voraussetzung nicht. Deshalb ist er **kein Gegenbeispiel**.\n\n**c)** Ich nehme einen Kasten mit \\(2\\,\\mathrm m\\) und \\(8\\,\\mathrm m\\).\nVoraussetzung: \\(2\\cdot(2+8)=20\\,\\mathrm m\\), das ist der doppelte Umfang.\nFolgerung: Bei einer Vergrößerung müssten beide Seiten mit demselben Faktor wachsen, die kurze zur kurzen und die lange zur langen. Es ist aber \\(\\frac22=1\\) und \\(\\frac83\\approx2{,}67\\). Die Faktoren sind verschieden, also ist es keine maßstäbliche Vergrößerung.\n\nDamit ist Yaras Behauptung widerlegt. Das ist meine vollständige Abgabe.",
+   "learner": "**a)** Voraussetzung: Der andere rechteckige Sandkasten hat den doppelten Umfang, also 2 · 10 m = 20 m.\nFolgerung: Er ist eine maßstäbliche Vergrößerung, also werden beide Seiten mit demselben Faktor vergrößert.\nFrei ist, wie sich die 20 m auf Breite und Länge verteilen. Breite und Länge müssen zusammen nur 10 m ergeben.\n\n**b)** Tills Sandkasten hat den Umfang 2 · (2 m + 10 m) = 24 m. Das sind nicht 20 m, also erfüllt er die Voraussetzung nicht. Er ist deshalb kein Gegenbeispiel, auch wenn er keine Vergrößerung ist.\n\n**c)** Ich nehme einen quadratischen Sandkasten mit 5 m mal 5 m.\nVoraussetzung: 4 · 5 m = 20 m, das ist der doppelte Umfang.\nFolgerung: Von 2 m auf 5 m ist der Faktor 2,5, von 3 m auf 5 m ist er 5/3, also ungefähr 1,67. Die Faktoren sind verschieden, deshalb ist es keine maßstäbliche Vergrößerung. Man sieht es auch daran, dass aus einem Rechteck, das kein Quadrat ist, beim Vergrößern kein Quadrat werden kann.\n\nAlso ist Yaras Behauptung falsch.",
    "coach": [
-    "**Alle drei Teile sind richtig.**\n\n- **a)** Du hast Voraussetzung und Folgerung sauber getrennt. Offen ist, wie sich die \\(10\\,\\mathrm m\\) (Breite plus Länge zusammen) auf die beiden Seiten verteilen.\n- **b)** Du hast den entscheidenden Punkt erkannt: Mit \\(24\\,\\mathrm m\\) Umfang erfüllt Tills Kasten die Voraussetzung nicht und widerlegt deshalb nichts.\n- **c)** Dein Kasten mit \\(2\\,\\mathrm m \\times 8\\,\\mathrm m\\) hat \\(20\\,\\mathrm m\\) Umfang, und die Faktoren \\(1\\) und \\(\\frac83\\) sind verschieden. Das widerlegt Yaras Behauptung.\n\nNach meiner Einschätzung beherrschst du **„Gegenbeispiele konstruieren“**. Das ist jetzt gespeichert.\n\nAls Nächstes passt **„Nichtumkehrbarkeit des zweiten Strahlensatzes mit Gegenbeispiel begründen“**. Dort wendest du genau dieses Vorgehen an.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+    "Alle drei Teile stimmen. Du hast Voraussetzung und Folgerung sauber getrennt, Tills Vorschlag mit dem Umfang von 24 m richtig verworfen und mit dem 5 m × 5 m großen Quadrat ein eigenes Gegenbeispiel gefunden und begründet: Der Umfang ist 20 m, aber die Faktoren 2,5 und 5/3 sind verschieden.\n\n**„Gegenbeispiele konstruieren“ hast du damit gemeistert, und das ist gespeichert.** ✅\n\nAls Nächstes sind 22 Lernkarten dieser Einheit fällig. Danach käme „Nichtumkehrbarkeit des zweiten Strahlensatzes mit Gegenbeispiel begründen“.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen?"
    ],
    "tools": [
     {
@@ -503,7 +522,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "e2d56885-a204-54b4-8717-a46d029ef416",
-      "expectedStateVersion": 27,
+      "expectedStateVersion": 202,
       "language": "de"
      },
      "outcome": {
@@ -511,22 +530,22 @@
       "status": "SUCCESS",
       "savedGoalId": "e2d56885-a204-54b4-8717-a46d029ef416",
       "savedMastery": 1,
-      "stateVersion": 28,
+      "stateVersion": 203,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 22,
+        "practice": true,
         "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
         "a4246bef-647c-582f-aaa5-8ccd3120e7ef"
        ],
-       "offered": 12
+       "offered": 7
       }
      }
     }
@@ -541,32 +560,107 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.6,
-    "learner": 6.2
+    "coach": 7.1,
+    "learner": 6.1
    }
   },
   {
-   "index": 26,
-   "conversation": 5,
+   "index": 274,
+   "conversation": 33,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Nichtumkehrbarkeit des zweiten Strahlensatzes mit Gegenbeispiel begründen\n\nJetzt prüfst du mit deinem Verfahren einen mathematischen Satz. Zur Erinnerung, der **zweite Strahlensatz**: Gehen zwei Strahlen von \\(S\\) aus und sind die Querstrecken \\(AB\\) und \\(A'B'\\) zwischen ihnen **parallel**, dann gilt\n\\[A'B' : AB = SA' : SA.\\]\n\n**Zwei Wege am Brunnen**\n\nIn einem Park gehen vom Brunnen \\(S(0\\mid0)\\) zwei gerade Wege aus. Der eine führt durch \\(A(2\\mid1)\\) und \\(A'(6\\mid3)\\), der andere liegt auf der positiven \\(x\\)-Achse. Ein Querweg verbindet \\(A\\) mit \\(B(1\\mid0)\\). Von \\(A'\\) aus soll ein zweiter Querweg zur \\(x\\)-Achse führen. Er soll dreimal so lang sein wie der erste.\n\nRomy sagt: „\\(A'\\) ist dreimal so weit vom Brunnen entfernt wie \\(A\\), und der neue Querweg ist dreimal so lang. Also muss er parallel zum ersten sein.“\n\n**a)** Welchen Satz benutzt Romy hier umgekehrt?\n\n**b)** Zeichne die Wege auf Karopapier. Finde alle Endpunkte \\(B'\\), die möglich sind.\n\n**c)** Hat Romy recht? Begründe mit deinen Punkten.\n\nBei b) reicht es, wenn du mir die Punkte nennst und kurz sagst, wie du sie gefunden hast. Ein Foto deiner Zeichnung geht auch. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+    "Deine 22 Lernkarten sind bereit. Übe sie im Kartenfenster: Antworte zuerst im Kopf, decke dann auf und bewerte dich ehrlich.\n\nWenn du fertig bist oder aufhören möchtest, schreib mir „weiter“. Dann geht es mit dem Strahlensatz weiter."
    ],
    "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j9",
+      "expectedStateVersion": 203,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 203,
+      "dueCards": 22
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 20,
+    "storedRatings": 20,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": false
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 275,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nichtumkehrbarkeit des zweiten Strahlensatzes mit Gegenbeispiel begründen\n\nGerade hast du Gegenbeispiele konstruiert. Jetzt wendest du das auf einen Satz aus der Geometrie an.\n\nZur Erinnerung: Zwei Strahlen gehen vom Scheitel S aus. Auf dem einen liegen A und A′, auf dem anderen B und B′. Der **zweite Strahlensatz** sagt:\n\n> **Wenn** AB parallel zu A′B′ ist, **dann** gilt A′B′ : AB = SA′ : SA.\n\n**Deine erste Überlegung:** Wie lautet die Umkehrung dieses Satzes? Und was vermutest du: Wenn die Querstrecke A′B′ genau doppelt so lang ist wie AB und A′ doppelt so weit von S entfernt ist wie A, *muss* A′B′ dann parallel zu AB sein? Bei festem A, B und A′ kannst du dafür überlegen, wo B′ überall liegen könnte.\n\nDu darfst ruhig raten. Wenn du lieber zuerst ein erklärtes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 223,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a4246bef-647c-582f-aaa5-8ccd3120e7ef"
+       ],
+       "offered": 7
+      }
+     }
+    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
-      "expectedStateVersion": 28,
+      "expectedStateVersion": 223,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 29
+      "stateVersion": 224
      }
     },
     {
@@ -577,21 +671,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 29,
+      "stateVersion": 224,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 2,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
         "f84ea3d8-c255-552a-998a-202e42843f56"
        ],
-       "offered": 11
+       "offered": 6
       }
      }
     },
@@ -600,7 +694,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
-      "expectedStateVersion": 29,
+      "expectedStateVersion": 224,
       "language": "de"
      },
      "outcome": {
@@ -612,6 +706,7 @@
     "tool",
     "tool",
     "tool",
+    "tool",
     "coach"
    ],
    "state": {
@@ -620,18 +715,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 13.6,
-    "learner": 1.7
+    "coach": 13.3,
+    "learner": 2
    }
   },
   {
-   "index": 27,
-   "conversation": 5,
+   "index": 276,
+   "conversation": 33,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, dann machen wir hier Pause. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist. Bis bald und schöne Feiertage!"
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis zum nächsten Mal und schöne Feiertage! 👋"
    ],
    "tools": [],
    "order": [
@@ -643,17 +738,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.8
+    "coach": 2
    }
   },
   {
-   "index": 28,
-   "conversation": 6,
+   "index": 277,
+   "conversation": 34,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Nichtumkehrbarkeit des zweiten Strahlensatzes mit Gegenbeispiel begründen\n\n**Worum geht es?** Zwei Strahlen starten in S. Auf dem einen liegen A und A′, auf dem anderen B und B′. Die Strecken AB und A′B′ verbinden die beiden Strahlen.\n\n- **Zweiter Strahlensatz:** *Wenn* AB und A′B′ parallel sind, *dann* gilt A′B′ : AB = SA′ : SA.\n- **Umkehrung:** *Wenn* A′B′ : AB = SA′ : SA gilt, *dann* sind AB und A′B′ parallel.\n\nDie Frage ist: **Stimmt die Umkehrung immer?**\n\n**Ein Gedankenexperiment:** A′ ist doppelt so weit von S entfernt wie A. Du willst von A′ aus eine Strecke zum anderen Strahl ziehen, die genau doppelt so lang ist wie AB. Stell dir dafür einen Zirkel vor, den du in A′ einstichst und auf diese Länge einstellst.\n\n**Was glaubst du:** Wo kann B′ landen? Gibt es dafür nur eine Möglichkeit, und was bedeutet das für die Umkehrung?\n\nEine erste Vermutung reicht, eine Skizze hilft dabei. Wenn das Thema neu für dich ist, sag einfach „Erklär es mir“, dann gehen wir ein Beispiel gemeinsam durch."
+    "Dein aktives Lernziel: Nichtumkehrbarkeit des zweiten Strahlensatzes mit Gegenbeispiel begründen\n\n**Zuerst zur Wahl:** 2 Lernkarten dieser Einheit sind fällig. Möchtest du damit anfangen?\n\n**Oder direkt zum Lernziel:** Von einem Punkt S gehen zwei Strahlen aus. Auf dem einen liegen A und A′, auf dem anderen B und B′. Der zweite Strahlensatz sagt:\n\n> Wenn AB und A′B′ parallel sind, dann gilt A′B′ : AB = SA′ : SA.\n\nDie **Umkehrung** vertauscht Voraussetzung und Folgerung:\n\n> Wenn A′B′ : AB = SA′ : SA gilt, dann sind AB und A′B′ parallel.\n\n**Was vermutest du: Stimmt die Umkehrung immer?** Stell dir vor, S, A, B und A′ liegen schon fest, und A′B′ soll eine bestimmte Länge haben. Wo könnte B′ dann liegen?\n\nEine erste Idee reicht, eine Skizze hilft dabei. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
    ],
    "tools": [
     {
@@ -674,21 +769,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 29,
+      "stateVersion": 224,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 2,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
         "f84ea3d8-c255-552a-998a-202e42843f56"
        ],
-       "offered": 11
+       "offered": 6
       }
      }
     },
@@ -697,7 +792,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
-      "expectedStateVersion": 29,
+      "expectedStateVersion": 224,
       "language": "de"
      },
      "outcome": {
@@ -721,13 +816,13 @@
    }
   },
   {
-   "index": 29,
-   "conversation": 6,
+   "index": 278,
+   "conversation": 34,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Meine Vermutung: B′ liegt auf dem Kreis um A′ mit dem Radius 2 · AB, und zwar dort, wo dieser Kreis den zweiten Strahl schneidet. Ein Kreis kann eine Gerade zweimal schneiden, also gibt es vielleicht zwei mögliche Punkte B′. Nur bei einem davon wäre A′B′ parallel zu AB, und dann würde die Umkehrung nicht immer stimmen.",
+   "learner": "Ich vermute, die Umkehrung stimmt nicht immer: B′ muss auf dem Kreis um A′ mit dem Radius A′B′ liegen, und dieser Kreis kann den Strahl SB in zwei Punkten schneiden. Nur bei einem davon wäre A′B′ parallel zu AB, der andere wäre dann ein Gegenbeispiel.",
    "coach": [
-    "Das ist eine sehr gute Überlegung. Der Kreis um A′ mit Radius 2 · AB ist genau der richtige Ansatz.\n\nOffen ist noch dein **„vielleicht“**. Ein Kreis *kann* eine Gerade zweimal schneiden, er muss es aber nicht. Außerdem zählen nur Punkte auf dem Strahl, nicht hinter S. Um die Umkehrung zu widerlegen, brauchst du deshalb eine konkrete Figur, in der es wirklich klappt. Probier das an neuen Zahlen aus:\n\n**Zwei Wege am Brunnen**\n\nIn einem Park gehen vom Brunnen S(0|0) zwei gerade Wege aus. Der eine führt durch A(2|1) und A′(6|3), der andere liegt auf der positiven x-Achse. Ein Querweg verbindet A mit B(1|0). Von A′ aus soll ein zweiter Querweg zur x-Achse führen. Er soll dreimal so lang sein wie der erste.\n\nRomy sagt: „A′ ist dreimal so weit vom Brunnen entfernt wie A, und der neue Querweg ist dreimal so lang. Also muss er parallel zum ersten sein.“\n\n- **a)** Welchen Satz benutzt Romy hier umgekehrt?\n- **b)** Zeichne die Wege auf Karopapier. Finde alle Endpunkte B′, die möglich sind.\n- **c)** Hat Romy recht? Begründe mit deinen Punkten.\n\nDu kannst mir ein Foto deiner Zeichnung schicken und deine Begründung dazuschreiben."
+    "**Deine Idee trifft genau den Kern.** Der Kreis um A′ *kann* den Strahl zweimal schneiden, und dieses „kann“ ist wichtig. Es zeigt aber noch nicht, dass es wirklich eine Figur gibt, in der das passiert. Dafür braucht es ein konkretes Gegenbeispiel, und das baust du jetzt selbst.\n\n**Zwei Wege am Brunnen**\n\nIn einem Park gehen vom Brunnen $S(0\\mid0)$ zwei gerade Wege aus. Der eine führt durch $A(2\\mid1)$ und $A'(6\\mid3)$, der andere liegt auf der positiven $x$-Achse. Ein Querweg verbindet $A$ mit $B(1\\mid0)$. Von $A'$ aus soll ein zweiter Querweg zur $x$-Achse führen. Er soll dreimal so lang sein wie der erste.\n\nRomy sagt: „$A'$ ist dreimal so weit vom Brunnen entfernt wie $A$, und der neue Querweg ist dreimal so lang. Also muss er parallel zum ersten sein.“\n\n**a)** Welchen Satz benutzt Romy hier umgekehrt?\n\n**b)** Zeichne die Wege auf Karopapier. Finde alle Endpunkte $B'$, die möglich sind.\n\n**c)** Hat Romy recht? Begründe mit deinen Punkten.\n\nSchick mir am besten ein Foto deiner Zeichnung oder beschreib sie mit den Koordinaten."
    ],
    "tools": [],
    "order": [
@@ -739,26 +834,36 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.1,
-    "learner": 2.6
+    "coach": 5,
+    "learner": 3.6
    }
   },
   {
-   "index": 30,
-   "conversation": 6,
+   "index": 279,
+   "conversation": 34,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a)** Romy benutzt den **zweiten Strahlensatz** umgekehrt. Der Satz sagt: Wenn die Querwege parallel sind, dann gilt A′B′ : AB = SA′ : SA. Romy schließt aus dem Verhältnis (hier 3) auf die Parallelität.\n\n**b) Zeichnung** (1 Einheit = 1 cm):\n- S(0|0), A(2|1) und A′(6|3) liegen auf einer Geraden. Der zweite Weg ist die x-Achse mit B(1|0).\n- AB gezeichnet, gemessen etwa 1,4 cm.\n- Zirkel in A′ eingestochen, Radius 3 · AB ≈ 4,2 cm.\n- Der Kreis schneidet die x-Achse **zweimal**, bei B′₁(3|0) und B′₂(9|0). Beide liegen rechts von S, also auf dem Weg.\n\nNachgerechnet:\nAB = √(1² + 1²) = √2, also 3 · AB = √18.\nFür B′(x|0) gilt (6 − x)² + 3² = 18, also (6 − x)² = 9. Damit ist x = 3 oder x = 9.\n\n**c)** Romy hat **nicht** immer recht.\n- Bei B′₁(3|0): Von B nach A geht es 1 nach rechts und 1 nach oben. Von B′₁ nach A′ geht es 3 nach rechts und 3 nach oben. Die Steigung ist gleich, also ist A′B′₁ parallel zu AB.\n- Bei B′₂(9|0): Von B′₂ nach A′ geht es 3 nach **links** und 3 nach oben. Die Steigung ist −1 statt 1, also ist A′B′₂ **nicht** parallel zu AB.\n\nB′₂ ist damit ein Gegenbeispiel: SA′ : SA = 3 und A′B′₂ : AB = 3, aber die Querwege sind nicht parallel. Die Umkehrung des zweiten Strahlensatzes gilt also nicht.\n\nZur Kontrolle: SB′₁ : SB = 3 passt zum Faktor 3, SB′₂ : SB = 9 passt nicht.",
+   "learner": "**a)** Romy benutzt den **zweiten Strahlensatz** umgekehrt. Er schließt von „parallel“ auf A′B′ : AB = SA′ : SA. Sie schließt vom Verhältnis 3 auf „parallel“.\n\n**b) Zeichnung** (1 Einheit = 2 Kästchen):\n- S(0|0), dann der Strahl durch A(2|1) und A′(6|3) und der zweite Strahl auf der positiven x-Achse mit B(1|0).\n- Die Strecke AB hat die Länge √((2−1)² + 1²) = √2 ≈ 1,41.\n- Der neue Weg soll also 3·√2 = √18 ≈ 4,24 lang sein.\n- Ich habe mit dem Zirkel um A′ einen Kreis mit r ≈ 4,24 gezeichnet (Diagonale von 3 × 3 Einheiten). Er schneidet die x-Achse **zweimal**, bei B′₁(3|0) und B′₂(9|0).\n\nRechnerisch: B′(x|0), also (x−6)² + 3² = 18, daraus (x−6)² = 9 und x = 3 oder x = 9. Beide Punkte liegen auf dem Strahl.\n\n**c)** Romy hat **nicht** recht.\n- AB geht von B(1|0) nach A(2|1): 1 nach rechts, 1 nach oben, Steigung 1.\n- A′B′₁ geht von (3|0) nach (6|3): Steigung 3/3 = 1, also **parallel**.\n- A′B′₂ geht von (9|0) nach (6|3): Steigung 3/(−3) = −1, also **nicht parallel**.\n\nBei B′₂ ist SA′ : SA = 3 (A′ = 3·A) und A′B′₂ : AB = √18 : √2 = 3. Die Verhältnisse stimmen also, aber die Wege sind nicht parallel. Das ist ein Gegenbeispiel, deshalb gilt die Umkehrung des zweiten Strahlensatzes nicht allgemein.\n\nProbe: SB′₁ : SB = 3 : 1 = 3 passt zur Parallelen. SB′₂ : SB = 9 : 1 passt nicht zu 3.",
    "coach": [
-    "Richtig, und sauber begründet. Du hast beide Endpunkte gefunden und rechnerisch belegt. Mit B′₂(9|0) hast du gezeigt, dass das Verhältnis stimmt (beide Male 3) und die Querwege trotzdem nicht parallel sind. Ein solches Gegenbeispiel genügt, um die Umkehrung zu widerlegen.\n\nEine Feinheit: „Die Umkehrung gilt nicht“ heißt, sie gilt **nicht allgemein**. In manchen Figuren sind die Querstrecken trotzdem parallel, verlassen kann man sich darauf aber nicht.\n\n**Damit ist das Lernziel aus meiner Sicht geschafft und gespeichert.** ✅\n\nAls Nächstes käme **„Widerlegung verständlich formulieren“**: wie man eine solche Widerlegung klar und vollständig aufbaut. Wollen wir damit weitermachen, oder hast du noch Fragen zum Strahlensatz?"
+    "**Sehr gut gelöst, alle Teile stimmen.** Meiner Einschätzung nach beherrschst du dieses Lernziel, und es ist so gespeichert.\n\n- **Umkehrung erkannt:** Du hast Voraussetzung und Folgerung klar auseinandergehalten.\n- **Beide Punkte gefunden:** B′(3|0) und B′(9|0), mit dem Kreis konstruiert und rechnerisch bestätigt.\n- **Gegenbeispiel vollständig:** Bei B′(9|0) ist das Verhältnis beide Male 3, die Steigungen 1 und −1 zeigen aber, dass die Wege nicht parallel sind.\n\nAuch deine Probe ist aufschlussreich: SB′ : SB = 9 : 1 passt nicht zu den beiden anderen Verhältnissen.\n\nJetzt sind wieder 2 Lernkarten dieser Einheit fällig, die kannst du zuerst machen. Danach wäre „Widerlegung verständlich formulieren“ dran. **Ist es für dich okay weiterzugehen (mit den Karten oder direkt mit dem Thema), oder möchtest du noch bei Fragen zum Strahlensatz bleiben?**"
    ],
    "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
-      "expectedStateVersion": 29,
+      "expectedStateVersion": 224,
       "language": "de"
      },
      "outcome": {
@@ -766,27 +871,28 @@
       "status": "SUCCESS",
       "savedGoalId": "a4246bef-647c-582f-aaa5-8ccd3120e7ef",
       "savedMastery": 1,
-      "stateVersion": 30,
+      "stateVersion": 225,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 2,
+        "practice": true,
         "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
         "f84ea3d8-c255-552a-998a-202e42843f56"
        ],
-       "offered": 11
+       "offered": 6
       }
      }
     }
    ],
    "order": [
+    "tool",
     "tool",
     "coach"
    ],
@@ -796,18 +902,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.8,
-    "learner": 8
+    "coach": 10.7,
+    "learner": 8.6
    }
   },
   {
-   "index": 31,
-   "conversation": 6,
+   "index": 280,
+   "conversation": 34,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Widerlegung verständlich formulieren\n\nDas Gegenbeispiel hattest du gerade schon. Jetzt geht es darum, es so aufzuschreiben, dass jemand es **ohne Rückfrage** versteht. Dazu gehören vier Teile:\n\n1. **Behauptung:** Was genau wird behauptet?\n2. **Voraussetzung erfüllt:** Warum fällt dein Beispiel überhaupt unter die Behauptung?\n3. **Folgerung verletzt:** Was passt trotzdem nicht?\n4. **Schluss:** Was folgt daraus, und nicht mehr als das?\n\n**Probier es aus: Drei Türme und ihre Schatten**\n\nDrei senkrechte Türme stehen auf ebenem Boden. An einem Sommertag wurde gemessen:\n\n| Turm | Höhe | Schatten | Uhrzeit |\n|---|---|---|---|\n| P | 12 m | 6 m | mittags |\n| Q | 12 m | 12 m | nachmittags |\n| R | 24 m | 12 m | mittags |\n\nJonte behauptet: „Ist der Schatten eines Turms doppelt so lang wie der eines anderen, dann ist der Turm immer doppelt so hoch.“\n\n- **a)** Welche zwei Türme widerlegen den Satz? Warum taugen die anderen Paare nicht?\n- **b)** Schreibe die Widerlegung so auf, dass Jonte sie ohne Rückfrage versteht.\n- **c)** Welche Bedingung muss Jonte ergänzen, damit der Satz stimmt?"
+    "Dein aktives Lernziel: Widerlegung verständlich formulieren\n\nEin Gegenbeispiel hast du gerade schon gefunden. Jetzt geht es darum, eine Widerlegung so aufzuschreiben, dass jemand anderes sie ohne Nachfragen versteht.\n\n**Drei Türme und ihre Schatten**\n\nDrei senkrechte Türme stehen auf ebenem Boden. An einem Sommertag wurde gemessen:\n\n| Turm | Höhe | Schatten | Uhrzeit |\n|---|---|---|---|\n| P | $12\\,\\mathrm m$ | $6\\,\\mathrm m$ | mittags |\n| Q | $12\\,\\mathrm m$ | $12\\,\\mathrm m$ | nachmittags |\n| R | $24\\,\\mathrm m$ | $12\\,\\mathrm m$ | mittags |\n\nJonte behauptet: „Ist der Schatten eines Turms doppelt so lang wie der eines anderen, dann ist der Turm immer doppelt so hoch.“\n\n**a)** Welche zwei Türme widerlegen den Satz? Warum taugen die anderen Paare nicht?\n\n**b)** Schreibe die Widerlegung so auf, dass Jonte sie ohne Rückfrage versteht.\n\n**c)** Welche Bedingung muss Jonte ergänzen, damit der Satz stimmt?\n\nWenn du vorher lieber ein erklärtes Beispiel sehen möchtest, sag Bescheid."
    ],
    "tools": [
     {
@@ -815,13 +921,13 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "f84ea3d8-c255-552a-998a-202e42843f56",
-      "expectedStateVersion": 30,
+      "expectedStateVersion": 225,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 31
+      "stateVersion": 226
      }
     },
     {
@@ -832,21 +938,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 31,
+      "stateVersion": 226,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "f84ea3d8-c255-552a-998a-202e42843f56",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 2,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
-        "f8704a7b-e93d-4e32-b0f9-1b171545fe28"
+        "4b9c210b-efd8-5b26-a9ec-57a377c313c6"
        ],
-       "offered": 10
+       "offered": 5
       }
      }
     },
@@ -855,7 +961,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "f84ea3d8-c255-552a-998a-202e42843f56",
-      "expectedStateVersion": 31,
+      "expectedStateVersion": 226,
       "language": "de"
      },
      "outcome": {
@@ -875,18 +981,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.9,
-    "learner": 1.6
+    "coach": 13.7,
+    "learner": 1.7
    }
   },
   {
-   "index": 32,
-   "conversation": 6,
+   "index": 281,
+   "conversation": 34,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a) Welche Türme?**\n\nDie Voraussetzung ist: Ein Schatten ist doppelt so lang wie der andere. Das trifft nur auf Paare mit 6 m und 12 m zu, also auf P und Q oder P und R.\n\n- **P und Q:** Der Schatten ist doppelt so lang (12 m : 6 m = 2), aber die Höhen sind gleich (12 m : 12 m = 1). **Dieses Paar widerlegt den Satz.**\n- **P und R:** Der Schatten ist doppelt so lang, und R ist auch doppelt so hoch (24 m : 12 m = 2). Hier stimmt der Satz, deshalb ist es kein Gegenbeispiel.\n- **Q und R:** Beide Schatten sind 12 m lang (Faktor 1). Die Voraussetzung ist nicht erfüllt, also sagt der Satz über dieses Paar nichts.\n\n**b) Widerlegung für Jonte**\n\n1. **Behauptung:** Du sagst: Immer wenn der Schatten eines Turms doppelt so lang ist wie der eines anderen, ist der Turm auch doppelt so hoch.\n2. **Voraussetzung erfüllt:** Turm Q hat nachmittags einen Schatten von 12 m, Turm P mittags einen von 6 m. Der Schatten von Q ist also doppelt so lang wie der von P.\n3. **Folgerung verletzt:** Q ist trotzdem nicht doppelt so hoch wie P, denn beide sind 12 m hoch. Doppelt so hoch wären 24 m.\n4. **Schluss:** Dein Satz gilt also nicht immer. Das heißt nicht, dass er nie gilt: Bei P und R passt er.\n\n**c) Ergänzte Bedingung**\n\n„Werden die Schatten **zur selben Zeit** (am selben Tag, am selben Ort) gemessen, die Türme stehen senkrecht auf ebenem Boden, und ist ein Schatten doppelt so lang wie der andere, dann ist der Turm doppelt so hoch.“\n\nBegründung: Zur selben Zeit sind die Sonnenstrahlen parallel und treffen im gleichen Winkel auf den Boden. Turm, Schatten und Sonnenstrahl bilden dann bei beiden Türmen ähnliche Dreiecke (rechter Winkel und gleicher Sonnenwinkel). Deshalb ist Höhe : Schatten bei beiden gleich. Kontrolle mittags: 12 : 6 = 2 und 24 : 12 = 2. Nachmittags ist das Verhältnis bei Q dagegen 12 : 12 = 1.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**a)** Die Türme **P und Q** widerlegen den Satz.\n\n- **P und Q:** Der Schatten von Q ist doppelt so lang wie der von P (12 m = 2 · 6 m), Q ist aber nicht doppelt so hoch (12 m statt 24 m). Die Voraussetzung ist erfüllt, die Folgerung nicht.\n- **P und R:** Der Schatten von R ist doppelt so lang (12 m = 2 · 6 m), und R ist auch doppelt so hoch (24 m = 2 · 12 m). Dieses Paar passt zum Satz und widerlegt ihn deshalb nicht.\n- **Q und R:** Beide Schatten sind 12 m lang. Keiner ist doppelt so lang wie der andere, also ist die Voraussetzung nicht erfüllt, und das Paar sagt über den Satz nichts aus.\n\n**b)** Widerlegung für Jonte:\n\n> Jonte, dein Satz stimmt nicht immer. Schau dir die Türme P und Q an. P wirft mittags einen 6 m langen Schatten, Q wirft nachmittags einen 12 m langen Schatten. Der Schatten von Q ist also doppelt so lang. Nach deinem Satz müsste Q doppelt so hoch wie P sein, also 2 · 12 m = 24 m. Q ist aber nur 12 m hoch, genauso hoch wie P. Ein einziges solches Beispiel reicht, weil du „immer“ gesagt hast.\n>\n> Der Grund: Nachmittags steht die Sonne tiefer als mittags, deshalb wird der Schatten länger, obwohl der Turm gleich hoch ist.\n\n**c)** Jonte muss ergänzen: **Beide Schatten werden zur selben Zeit (am selben Ort) gemessen**, also bei gleichem Sonnenstand. Die Türme stehen dabei wie hier senkrecht auf ebenem Boden.\n\nDann sind die Sonnenstrahlen parallel und treffen den Boden im selben Winkel. Die Dreiecke aus Turm, Schatten und Sonnenstrahl haben also gleiche Winkel und sind ähnlich. Deshalb ist Höhe : Schatten bei beiden Türmen gleich, und zum doppelten Schatten gehört die doppelte Höhe.\n\nProbe: Mittags gilt bei P 12 : 6 = 2 und bei R 24 : 12 = 2. Nachmittags gilt bei Q 12 : 12 = 1, also ein anderes Verhältnis.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Sehr starke Abgabe, alle drei Teile stimmen:\n\n- **a)** Du hast P und Q als Gegenbeispiel gewählt und auch erklärt, warum die anderen Paare nicht taugen: P und R erfüllen den Satz, Q und R erfüllen die Voraussetzung nicht.\n- **b)** Alle vier Teile sind da, mit Zahlen. Dein Schluss geht auch nicht zu weit: „nicht immer“ statt „nie“.\n- **c)** Die Bedingung „zur selben Zeit“ hast du mit den ähnlichen Dreiecken begründet. Das ist der entscheidende Punkt.\n\n**Auch dieses Lernziel ist aus meiner Sicht geschafft und gespeichert.** ✅\n\nAls Nächstes käme die Abschlussaufgabe dieser Einheit, **„Eine Bauregel für den Storchschnabel“**. Das ist eine Prüfungsaufgabe: Du bearbeitest sie allein und gibst einmal vollständig ab, ohne Hinweise von mir. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+    "**Stark, das sitzt.** Meiner Einschätzung nach beherrschst du auch dieses Lernziel, und es ist gespeichert.\n\n- **Richtiges Paar:** P und Q. Du hast auch sauber begründet, warum P und R zum Satz passen und Q und R seine Voraussetzung gar nicht erfüllen.\n- **Verständliche Widerlegung:** Voraussetzung erfüllt, Folgerung verletzt, und der Schluss, dass bei „immer“ ein Beispiel reicht.\n- **Passende Bedingung:** gleicher Sonnenstand, begründet über ähnliche Dreiecke.\n\n**Ein Tipp zur Form:** Schreib Jontes Behauptung am Anfang einmal wörtlich hin. Dann versteht deine Widerlegung auch jemand, der den Satz nicht kennt.\n\nJetzt sind 2 Lernkarten dieser Einheit fällig, die kannst du zuerst machen. Danach käme die Prüfungsaufgabe **„Eine Bauregel für den Storchschnabel“**, die du allein und ohne Hilfen bearbeitest.\n\n**Ist es für dich okay weiterzugehen, oder möchtest du noch bei Fragen bleiben?**"
    ],
    "tools": [
     {
@@ -894,7 +1000,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "f84ea3d8-c255-552a-998a-202e42843f56",
-      "expectedStateVersion": 31,
+      "expectedStateVersion": 226,
       "language": "de"
      },
      "outcome": {
@@ -902,22 +1008,22 @@
       "status": "SUCCESS",
       "savedGoalId": "f84ea3d8-c255-552a-998a-202e42843f56",
       "savedMastery": 1,
-      "stateVersion": 32,
+      "stateVersion": 227,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 2,
+        "practice": true,
         "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
         "1e681cdb-196a-5650-9f7a-f4894dbacd98"
        ],
-       "offered": 11
+       "offered": 6
       }
      }
     }
@@ -932,18 +1038,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.5,
-    "learner": 8.6
+    "coach": 11.6,
+    "learner": 7.6
    }
   },
   {
-   "index": 33,
-   "conversation": 6,
+   "index": 282,
+   "conversation": 34,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Eine Bauregel für den Storchschnabel\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib **einmal vollständig** ab. Bis dahin prüfe oder kommentiere ich nichts.\n\n---\n\nEin Storchschnabel ist ein Zeichengerät mit zwei langen geraden Leisten, die beide im Gelenk S(0|0) beginnen. Eine liegt auf der positiven x-Achse, die andere geht schräg durch A(4|4) und A′(8|8), und Querleisten verbinden sie. Kim behauptet: „Beginnt eine Querleiste an der schrägen Leiste halb so weit von S entfernt wie eine andere und ist sie halb so lang, dann ist sie immer parallel zu ihr.“\n\n**A.** Im Bauplan ist eine Einheit 1 cm. Die lange Querleiste geht von A′ nach B′(2|0) und ist 10 cm lang. Zeichne den Plan für dich. Finde für die kurze Querleiste, die in A beginnt, einen Endpunkt B, der Kims Regel widerlegt. Gib B und die Länge von AB an.\n\n**B.** Schreibe die Widerlegung in ganzen Sätzen so auf, dass man sie auch versteht, wenn man weder Kims Regel noch deine Zeichnung kennt.\n\n**C.** A und A′ bleiben, wo sie sind. B′ darf auf der x-Achse an eine andere Stelle rücken. Gib eine Stelle für B′ an, bei der Kims Regel für jede Querleiste stimmt, die in A beginnt und halb so lang wie A′B′ ist. Nenne auch das neue B und begründe deine Wahl.\n\n**D.** Juri hat eine eigene Regel: „Beginnt eine Querleiste an der schrägen Leiste halb so weit von S entfernt wie eine andere, dann ist sie immer halb so lang.“ Alina will sie widerlegen: „Die Querleiste von (6|6) nach (12|0) ist sechs Kästchendiagonalen lang, die von (4|4) nach (8|0) nur vier. Vier ist nicht die Hälfte von sechs.“ Widerlegt Alinas Beispiel Juris Regel? Begründe. Ändere es, falls nötig, so ab, dass es die Regel widerlegt.\n\n---\n\nDu kannst alles als Text abgeben. Außer in B genügen Stichworte."
+    "Dein aktives Lernziel: Eine Bauregel für den Storchschnabel\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Du bearbeitest sie allein und gibst alle Teile **einmal zusammen** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nEin Storchschnabel ist ein Zeichengerät mit zwei langen geraden Leisten, die beide im Gelenk $S(0\\mid0)$ beginnen. Eine liegt auf der positiven $x$-Achse, die andere geht schräg durch $A(4\\mid4)$ und $A'(8\\mid8)$, und Querleisten verbinden sie. Kim behauptet: „Beginnt eine Querleiste an der schrägen Leiste halb so weit von $S$ entfernt wie eine andere und ist sie halb so lang, dann ist sie immer parallel zu ihr.“\n\n**A.** Im Bauplan ist eine Einheit $1\\,\\mathrm{cm}$. Die lange Querleiste geht von $A'$ nach $B'(2\\mid0)$ und ist $10\\,\\mathrm{cm}$ lang. Zeichne den Plan für dich. Finde für die kurze Querleiste, die in $A$ beginnt, einen Endpunkt $B$, der Kims Regel widerlegt. Gib $B$ und die Länge von $AB$ an.\n\n**B.** Schreibe die Widerlegung in ganzen Sätzen so auf, dass man sie auch versteht, wenn man weder Kims Regel noch deine Zeichnung kennt.\n\n**C.** $A$ und $A'$ bleiben, wo sie sind. $B'$ darf auf der $x$-Achse an eine andere Stelle rücken. Gib eine Stelle für $B'$ an, bei der Kims Regel für jede Querleiste stimmt, die in $A$ beginnt und halb so lang wie $A'B'$ ist. Nenne auch das neue $B$ und begründe deine Wahl.\n\n**D.** Juri hat eine eigene Regel: „Beginnt eine Querleiste an der schrägen Leiste halb so weit von $S$ entfernt wie eine andere, dann ist sie immer halb so lang.“ Alina will sie widerlegen: „Die Querleiste von $(6\\mid6)$ nach $(12\\mid0)$ ist sechs Kästchendiagonalen lang, die von $(4\\mid4)$ nach $(8\\mid0)$ nur vier. Vier ist nicht die Hälfte von sechs.“ Widerlegt Alinas Beispiel Juris Regel? Begründe. Ändere es, falls nötig, so ab, dass es die Regel widerlegt.\n\nDu kannst alles als Text abgeben. Außer in B genügen Stichworte."
    ],
    "tools": [
     {
@@ -951,13 +1057,13 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "1e681cdb-196a-5650-9f7a-f4894dbacd98",
-      "expectedStateVersion": 32,
+      "expectedStateVersion": 227,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 33
+      "stateVersion": 228
      }
     },
     {
@@ -968,7 +1074,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 33,
+      "stateVersion": 228,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -980,9 +1086,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "f8704a7b-e93d-4e32-b0f9-1b171545fe28"
+        "4b9c210b-efd8-5b26-a9ec-57a377c313c6"
        ],
-       "offered": 10
+       "offered": 5
       }
      }
     }
@@ -998,18 +1104,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.2,
-    "learner": 1.4
+    "coach": 11,
+    "learner": 1.7
    }
   },
   {
-   "index": 34,
-   "conversation": 6,
+   "index": 283,
+   "conversation": 34,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Gegenbeispiel**\n\nZeichnung (1 Einheit = 1 cm): S(0|0), die x-Achse als eine Leiste und die schräge Leiste durch A(4|4) und A′(8|8). Die lange Querleiste geht von A′ nach B′(2|0), Kontrolle: √(6² + 8²) = 10 cm.\n\nDie kurze Leiste muss 5 cm lang sein. Ich habe den Zirkel in A mit Radius 5 cm eingestochen. Der Kreis schneidet die x-Achse in (1|0) und (7|0).\n\nRechnung: (x − 4)² + 4² = 5², also (x − 4)² = 9, damit x = 1 oder x = 7.\n\n**Gewählt: B(7|0), AB = 5 cm.** (Bei B(1|0) wäre die Leiste parallel.)\n\n**B. Widerlegung**\n\nBehauptet wird Folgendes: Zwei gerade Leisten beginnen im selben Punkt S, und Querleisten verbinden die eine mit der anderen. Beginnt eine Querleiste auf der schrägen Leiste halb so weit von S entfernt wie eine zweite und ist sie auch halb so lang wie diese, dann sind die beiden Querleisten immer parallel.\n\nDas ist falsch, wie das folgende Beispiel zeigt. In einem Koordinatensystem mit der Einheit 1 cm liegt S bei (0|0). Die eine Leiste liegt auf der positiven x-Achse, die schräge geht von S durch (4|4) und (8|8). Die lange Querleiste verbindet (8|8) mit (2|0), die kurze verbindet (4|4) mit (7|0).\n\nDie kurze Querleiste beginnt halb so weit von S entfernt wie die lange, denn (4|4) ist genau die Mitte der Strecke von S nach (8|8). Die lange Querleiste ist 10 cm lang und die kurze 5 cm, also halb so lang. Beide Voraussetzungen sind damit erfüllt.\n\nTrotzdem sind die Querleisten nicht parallel. Geht man bei der langen vom unteren zum oberen Ende, so geht man 6 cm nach rechts und 8 cm nach oben. Bei der kurzen geht man 3 cm nach links und 4 cm nach oben. Die eine steigt also nach rechts an, die andere nach links.\n\nDeshalb gilt die Behauptung nicht immer. Es kann trotzdem Fälle geben, in denen die Querleisten parallel sind.\n\n**C. Neue Stelle für B′**\n\n- **B′(8|0)**, neues **B(4|0)**\n- A′B′ steht senkrecht auf der x-Achse und ist 8 cm lang. Die kurze Leiste muss also 4 cm lang sein.\n- A(4|4) ist genau 4 cm von der x-Achse entfernt. Der Kreis um A mit Radius 4 cm **berührt** die x-Achse deshalb nur in (4|0). Es gibt keinen zweiten Endpunkt.\n- AB steht auch senkrecht auf der x-Achse, ist also parallel zu A′B′. Damit stimmt Kims Regel für jede passende Leiste ab A, weil es nur diese eine gibt.\n\n**D. Juri und Alina**\n\n- **Alinas Beispiel widerlegt Juris Regel nicht.** Die Voraussetzung ist nicht erfüllt: (4|4) ist 4 Kästchendiagonalen von S entfernt und (6|6) ist 6 Diagonalen entfernt. 4 ist nicht die Hälfte von 6, also sagt Juris Regel über dieses Paar nichts.\n- **Abgeändert:** lange Leiste von (8|8) nach (8|0), kurze von (4|4) nach (8|0).\n  - Voraussetzung erfüllt: (4|4) ist halb so weit von S entfernt wie (8|8).\n  - Folgerung verletzt: Die lange Leiste ist 8 cm lang, die Hälfte wäre 4 cm. Die kurze ist aber √(4² + 4²) = √32 ≈ 5,7 cm lang.\n  - Also gilt Juris Regel nicht immer.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**A.** S(0|0), A(4|4), A′(8|8), B′(2|0)\n\n- A′B′ = √((8−2)² + 8²) = √100 = 10 cm, das passt.\n- Die kurze Leiste soll also 5 cm lang sein. Ich habe mit dem Zirkel um A einen Kreis mit r = 5 cm gezeichnet. Er schneidet die x-Achse bei (1|0) und (7|0).\n- Rechnung: (x−4)² + 4² = 25, also x − 4 = ±3.\n- Für das Gegenbeispiel nehme ich **B(7|0)** mit **AB = 5 cm**. (Bei B(1|0) wäre die Leiste parallel.)\n\n**B.** Kim behauptet: „Beginnt eine Querleiste an der schrägen Leiste halb so weit von S entfernt wie eine andere und ist sie halb so lang, dann ist sie immer parallel zu ihr.“ Diese Behauptung ist falsch.\n\nGegenbeispiel: In einem Koordinatensystem (1 Einheit = 1 cm) beginnen im Punkt S(0|0) zwei gerade Leisten. Die eine liegt auf der positiven x-Achse, die andere geht schräg durch A(4|4) und A′(8|8). Die erste Querleiste verbindet A′(8|8) mit B′(2|0) und ist 10 cm lang. Die zweite verbindet A(4|4) mit B(7|0) und ist 5 cm lang.\n\nDie zweite Leiste beginnt halb so weit von S entfernt wie die erste, denn SA = √32 cm und SA′ = √128 cm = 2·√32 cm. Sie ist auch halb so lang (5 cm und 10 cm). Damit sind alle Voraussetzungen erfüllt.\n\nTrotzdem sind die Leisten nicht parallel. A′B′ hat die Steigung (8−0) : (8−2) = 4/3, AB hat die Steigung (0−4) : (7−4) = −4/3. Die eine Leiste steigt, die andere fällt. Weil Kim „immer“ sagt, reicht dieses eine Beispiel als Widerlegung.\n\n**C.**\n- Neue Stelle: **B′(8|0)**, dann ist A′B′ = 8 cm.\n- Die kurze Leiste ist 4 cm lang. A liegt genau 4 cm über der x-Achse, der Kreis um A mit r = 4 cm berührt die Achse also nur in einem Punkt: **B(4|0)**.\n- Es gibt damit nur eine mögliche Querleiste. AB und A′B′ stehen beide senkrecht auf der x-Achse, sind also parallel.\n\n**D.**\n- Alinas Beispiel widerlegt die Regel **nicht**. (4|4) ist 4 Kästchendiagonalen von S entfernt, (6|6) ist 6 entfernt. 4 ist nicht die Hälfte von 6, also ist Juris Voraussetzung gar nicht erfüllt.\n- Abgeändert: Querleiste 1 geht von **(8|8) nach (8|0)** und ist 8 lang. Querleiste 2 geht von **(4|4) nach (8|0)** und ist √(4² + 4²) = √32 ≈ 5,66 lang.\n- (4|4) ist halb so weit von S entfernt wie (8|8), die Voraussetzung ist also erfüllt. Die Hälfte von 8 ist aber 4 und nicht 5,66. Damit ist Juris Regel widerlegt.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung geschafft und gespeichert. 🎉\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** | 3 / 3 | Beide Schnittpunkte gefunden, B(7\\|0) als Gegenbeispiel gewählt und AB = 5 cm angegeben. |\n| **B** | 3 / 3 | Regel genannt, beide Voraussetzungen mit Zahlen belegt, die fehlende Parallelität ohne Zeichnung beschrieben und „nicht immer“ gefolgert. |\n| **C** | 3 / 3 | B′(8\\|0) mit B(4\\|0), und begründet, dass der Kreis die Achse nur berührt. So gibt es keinen zweiten Endpunkt. |\n| **D** | 3 / 3 | Erkannt, dass Alinas Beispiel die Voraussetzung nicht erfüllt, und ein gültiges Gegenbeispiel angegeben. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Zu C:** Außer (8|0) passt auch jede Stelle ab (16|0), zum Beispiel (20|0). Dort schneidet der Kreis die x-Achse zwar zweimal, ein Schnittpunkt liegt aber hinter S und damit nicht auf der Leiste. Für die volle Punktzahl reichte eine Stelle.\n- **Zu D:** Die Musterlösung ändert die *kurze* Seite und nimmt die Querleiste von (3|3) nach (3|0) neben Alinas langer. Du hast ein neues Paar gewählt, was genauso gut ist.\n\nAls Nächstes käme ein neues Thema: **„Quadratwurzeln definieren und schätzen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+    "**Bestanden mit 12 von 12 Punkten, volle Punktzahl!** Meiner Einschätzung nach beherrschst du dieses Ziel, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Gegenbeispiel | 3 / 3 | B(7\\|0) mit AB = 5 cm, und du hast B(1\\|0) richtig als den parallelen Fall ausgesondert. |\n| **B** Widerlegung | 3 / 3 | Regel zitiert, beide Voraussetzungen mit Zahlen belegt, „nicht parallel“ über die Steigungen gezeigt und richtig geschlossen. Du hast damit auch den Tipp von vorhin umgesetzt. |\n| **C** Regel stimmt | 3 / 3 | B′(8\\|0) und B(4\\|0), begründet damit, dass der Kreis die Achse nur berührt. |\n| **D** Alinas Beispiel | 3 / 3 | Die Voraussetzung ist nicht erfüllt, und dein geändertes Beispiel mit (8\\|8) und (4\\|4) widerlegt Juris Regel. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **C:** B′(8\\|0) ist nicht die einzige Möglichkeit. Auch jede Stelle ab (16\\|0) passt. Dort liegt der zweite Schnittpunkt des Kreises nicht mehr auf der Leiste (bei (16\\|0) liegt er in S, was keine Querleiste ergibt).\n- **D:** Die Musterlösung behält Alinas lange Leiste und nimmt als kurze die von (3\\|3) nach (3\\|0). Sie ist 3 Kästchen lang, halb so lang wie die lange wären aber 3 Kästchendiagonalen. Dein Weg ist genauso gut.\n\nJetzt sind 2 Lernkarten dieser Einheit fällig, die kannst du zuerst machen. Danach käme „Gleichungen mit digitalen Werkzeugen lösen und prüfen“.\n\n**Ist es für dich okay weiterzugehen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
    ],
    "tools": [
     {
@@ -1028,7 +1134,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "1e681cdb-196a-5650-9f7a-f4894dbacd98",
-      "expectedStateVersion": 33,
+      "expectedStateVersion": 228,
       "earnedPoints": 12,
       "language": "de"
      },
@@ -1037,22 +1143,22 @@
       "status": "SUCCESS",
       "savedGoalId": "1e681cdb-196a-5650-9f7a-f4894dbacd98",
       "savedMastery": 1,
-      "stateVersion": 34,
+      "stateVersion": 229,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 2,
+        "practice": true,
         "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "f8704a7b-e93d-4e32-b0f9-1b171545fe28"
+        "4b9c210b-efd8-5b26-a9ec-57a377c313c6"
        ],
-       "offered": 10
+       "offered": 5
       }
      }
     }
@@ -1068,32 +1174,32 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 13.6,
-    "learner": 16.6
+    "coach": 15.7,
+    "learner": 15.7
    }
   },
   {
-   "index": 35,
-   "conversation": 6,
+   "index": 284,
+   "conversation": 34,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Quadratwurzeln definieren und schätzen\n\nBei einem Quadrat ist die Fläche „Seite mal Seite“. Hier geht es um den umgekehrten Weg: **Die Fläche ist bekannt, gesucht ist die Seite.** Dafür gibt es die Quadratwurzel.\n\n**Zwei quadratische Fliesen**\n\nEine quadratische Fliese ist 225 cm² groß, eine andere 300 cm². Wie lang sind die Seiten? Gib die zweite auf Zehntel Zentimeter gerundet an und zeige, wie du sie ohne Taschenrechner findest. Wie viele Zahlen x erfüllen die Gleichung x² = 225, und wie viele Werte hat √225? Erkläre den Unterschied.\n\nSchreib dabei bitte auch in einem Satz dazu, was für dich die Quadratwurzel einer Zahl ist.\n\nWenn dir etwas davon neu ist, sag „Erklär es mir“, dann gehen wir zuerst ein Beispiel durch."
+    "Dein aktives Lernziel: Gleichungen mit digitalen Werkzeugen lösen und prüfen\n\nHier geht es darum, was ein Funktionsplotter oder Gleichungslöser anzeigt, was die Anzeige bedeutet und wann du ihr trauen kannst.\n\n**Rechtzeitig anhalten**\n\nFahrschulen nutzen eine Faustformel. Dabei gibt $x$ die Geschwindigkeit in Zehnern an: $x=5$ bedeutet $50\\,\\mathrm{km/h}$. Auf trockener Straße braucht ein Auto bis zum Stillstand ungefähr $x^2+3x$ Meter. Alle nötigen Anzeigen stehen im Text. Wenn du ein Programm hast, probier die Eingaben selbst aus.\n\n**a)** Vor einem Auto sind $30\\,\\mathrm m$ frei. Ein Gleichungslöser bekommt `x^2 + 3*x = 30` und zeigt `x = -7.18, x = 4.18`. Was bedeuten die beiden Zahlen für das Auto? Prüfe die positive Zahl durch Einsetzen und erkläre die Abweichung.\n\n**b)** Ein Funktionsplotter zeichnet `y = x^2 + 3*x` und `y = 30` für $x$ von $0$ bis $10$. Du siehst nur einen Schnittpunkt. Warum ist das so, obwohl der Löser zwei Zahlen nennt? Gib einen Ausschnitt für $x$ an, der beide Schnittpunkte zeigt.\n\n**c)** Auf nasser Straße gilt in diesem Modell `y = 2*x^2 + 3*x`. Vergleiche die Graphen für trockene und nasse Straße im Plotter oder mit den Werten für $x=0$, $x=2$ und $x=4$. Was ändert sich, wenn vor $x^2$ eine $2$ steht, und was bleibt gleich? In welche Richtung wandert der Schnittpunkt mit $y=30$, der zu einer positiven Geschwindigkeit gehört?\n\n**d)** Auf einem Parkplatz stehen $x$ Autos mit je vier Rädern und $y$ Motorräder mit je zwei Rädern. Es sind $20$ Fahrzeuge mit zusammen $68$ Rädern. Nele tippt `x + y = 20` und `2*x + 2*y = 68`. Der Löser zeigt `keine Lösung`. Erkläre diese Anzeige. Finde Neles Fehler, löse das richtige Gleichungssystem und mach die Probe.\n\nWenn du vorher lieber eine Erklärung mit Beispiel möchtest, sag Bescheid."
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
-      "expectedStateVersion": 34,
+      "goalId": "4b9c210b-efd8-5b26-a9ec-57a377c313c6",
+      "expectedStateVersion": 229,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 35
+      "stateVersion": 230
      }
     },
     {
@@ -1104,21 +1210,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 35,
+      "stateVersion": 230,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+       "activeGoalId": "4b9c210b-efd8-5b26-a9ec-57a377c313c6",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "frontierGoalIds": [
-        "94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6"
+        "74d29d0c-80b3-4d46-a5f5-3c2f609e8483"
        ],
-       "offered": 9
+       "offered": 4
       }
      }
     },
@@ -1126,8 +1232,8 @@
      "source": "skillpilot",
      "name": "render_skillpilot_goal_visualization",
      "input": {
-      "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
-      "expectedStateVersion": 35,
+      "goalId": "4b9c210b-efd8-5b26-a9ec-57a377c313c6",
+      "expectedStateVersion": 230,
       "language": "de"
      },
      "outcome": {
@@ -1142,12 +1248,12 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+    "activeGoalId": "4b9c210b-efd8-5b26-a9ec-57a377c313c6",
     "masteredBlockGoals": 3,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 10.5,
+    "coach": 13.5,
     "learner": 2
    }
   }

@@ -1,0 +1,792 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "f7f9962c-75ed-578a-aa10-7dd8bff829b7",
+ "label": "finding-a-situation-that-fits-a-function",
+ "title": "Eine passende Situation zu einer Funktion finden",
+ "taskId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+ "contentSha256": "sha256:55e7f3a812271c620152db7e43c1d5ed720ae90a001e8224efded35d3393043b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendBuild": "0949666b3fa8fdfdcbf8ec16e26994b578a07f9c",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cae4aa45ea4d46228c961f4477c60ae5f49e6cd1e202c2d9672f467e08bb4619"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  },
+  {
+   "fromConversation": 45,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:25ad025aafa70c3e4e236b269b36349d869b38e209c891577f26aae3d3e9cf6a",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-95118b49",
+  "focus": "the selected building blocks",
+  "blocks": 22,
+  "sequence": [
+   "place-value-in-natural-numbers",
+   "spotting-divisors-and-finding-prime-factors",
+   "estimating-and-measuring-with-familiar-units",
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "number-sets-and-the-density-of-rational-numbers",
+   "spotting-misleading-bars-in-charts",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "constructing-tangents-to-a-circle",
+   "one-spreadsheet-for-many-cases",
+   "drag-conjecture-justify",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "inverse-proportion-and-hyperbolas",
+   "relative-frequency-and-probability",
+   "settling-a-question-about-chance-with-a-simulation",
+   "planning-a-survey",
+   "testing-the-converse-of-the-second-intercept-theorem",
+   "try-draw-calculate-or-type",
+   "nets-of-pyramids-and-cones",
+   "half-life-and-doubling-time",
+   "finding-a-situation-that-fits-a-function",
+   "describing-oscillations-with-a-sine-function"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 310,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-95118b49/autopilot/walk-autopilot-transcript-310.json",
+   "finalSha256": "sha256:08baf20b769616e81e4d0d639d87d0029365f4f5346380b3c93a52e6bd1ff0cd",
+   "sha256": "sha256:28f06cfcf697d83d9bbb23156a60ca1b57616cfd217ba12319258ed792bb9300",
+   "bytes": 957853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 142,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 290,
+   "firstGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+   "chosenBy": "backend",
+   "startedInTurn": 289
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+     "completed": true,
+     "turn": 296,
+     "conversation": 42,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 293,
+   "conversation": 41,
+   "stoppedAtGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 42,
+   "turn": 294,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b594b1d3b9e87fe58c19ce348c02a580fdb0fb709fa8980651ce9ebbd6847acd",
+    "rubricRevision": "sha256:1c8d6347117b3c04562d5d9213dbd4e10a14f4ec9471fd68ff39bf142126a241",
+    "fingerprint": "sha256:c3819c88b4556a699fb492101e109b28c3f8cdbc3c1747a4d96c71f9ec7ba75a",
+    "passedAt": "2026-12-26T17:04:53.778805Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 297,
+   "taskCoverage": 0.968,
+   "handedInTurn": 298,
+   "evaluatedInTurn": 298,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 298,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 298,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b594b1d3b9e87fe58c19ce348c02a580fdb0fb709fa8980651ce9ebbd6847acd",
+    "rubricRevision": "sha256:1c8d6347117b3c04562d5d9213dbd4e10a14f4ec9471fd68ff39bf142126a241",
+    "fingerprint": "sha256:c3819c88b4556a699fb492101e109b28c3f8cdbc3c1747a4d96c71f9ec7ba75a",
+    "passedAt": "2026-12-26T17:04:53.778805Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+   "toTitle": "Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben",
+   "to": {
+    "block": "describing-oscillations-with-a-sine-function",
+    "unitId": "84a5f4e3-e944-5f23-9529-277e99a302c6"
+   },
+   "turn": 298,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 289,
+   "goalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 296,
+   "goalId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 298,
+   "goalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 41,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T17:02:51.914Z",
+   "endedAt": "2026-12-26T17:03:39.820Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 42,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T17:03:40.691Z",
+   "endedAt": "2026-12-26T17:04:58.979Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c7f25a62-d617-543c-b392-99ca02c6e079": "Zu einer Funktion eine passende Situation angeben",
+  "75e1d549-a9dc-5c3d-9453-cef3eaf87978": "Geschichten für ein Mathebuch",
+  "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c": "Periodische Vorgänge mit $a\\cdot\\sin(b\\cdot x)$ beschreiben",
+  "d8725204-6a1c-5dea-894c-5e88c18787b0": "Grüne Teiche im Sommer",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.5047,
+  "learnerUsd": 0.0833,
+  "totalUsd": 0.588
+ },
+ "startedAt": "2026-12-26T17:02:51.914Z",
+ "finishedAt": "2026-12-26T17:04:58.979Z",
+ "transcript": [
+  {
+   "index": 289,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schulteich**\n\n1,26² ≈ 1,59 und 1,26³ ≈ 2,0004. Die Fläche hat sich also nach **etwa 3 Tagen** verdoppelt.\n\nVon 50 m² auf 100 m² dauert es **gleich lang**, also wieder etwa 3 Tage. In 3 Tagen wird immer mit 1,26³ ≈ 2 multipliziert, egal wie groß die Fläche gerade ist.\n\n**B. Nachbarteich**\n\n- Vom 4. bis zum 24. Juni sind es 20 Tage.\n- 240 : 15 = 16 = 2⁴, also 4 Verdopplungen in 20 Tagen.\n- Die **Verdopplungszeit ist 5 Tage**.\n- 120 m² ist die Hälfte von 240 m², also eine Verdopplungszeit vor dem 24. Juni: **am 19. Juni**.\n\nProbe: 15 → 30 (9.6.) → 60 (14.6.) → 120 (19.6.) → 240 (24.6.) ✓\n\n**C. Firma Blau und Firma Grün**\n\n*Faktor bei Blau:* Von t = 2 bis t = 4 sind es 2 Tage, also a² = 102,4 : 160 = 0,64. Damit ist **a = 0,8** je Tag.\n\n*Anfangsfläche:* 160 : 0,8² = 160 : 0,64 = **250 m²**\n\nProbe: 250 · 0,8⁴ = 102,4 ✓\n\n*Halbwertszeit:* 0,8³ = 0,512 und 0,8^3,1 ≈ 0,501. Blau hat also etwa 3,1 Tage, Grün hat 4 Tage. **Blau hat die kürzere Halbwertszeit.**\n\n*Faktor bei Grün:* a⁴ = 0,5, also a ≈ 0,84 (Probe: 0,84⁴ ≈ 0,498). Wegen 0,8 < 0,84 **hat Blau auch den kleineren Faktor**.\n\nDas passt zusammen: Bei Blau bleibt jeden Tag weniger übrig (80 % statt etwa 84 %), deshalb ist die Hälfte früher erreicht. Nach 4 Tagen hat Blau nur noch 0,8⁴ ≈ 41 %, Grün noch 50 %.\n\n**D. Bos Behauptung**\n\n- Start 300 m²: 300 → 150 → 75, das sind 2 Halbwertszeiten, also **8 Tage**.\n- Start 600 m²: 600 → 300 → 150 → 75, das sind 3 Halbwertszeiten, also **12 Tage**.\n\n**Bo hat nicht recht.** Doppelt so lange wären 16 Tage. Es dauert nur 4 Tage länger, also eine Halbwertszeit mehr.\n\nDer doppelte Anfangswert bewirkt, dass zu jedem Zeitpunkt doppelt so viel Fläche bedeckt ist. Faktor und Halbwertszeit bleiben gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Grüne Teiche im Sommer“ aus meiner Bewertung gemeistert und gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | Etwa 3 Tage, mit 1,26³ ≈ 2 belegt, und begründet, dass die Dauer nicht von der Fläche abhängt. |\n| **B** | 3 / 3 | Das 16-Fache als 4 Verdopplungen gedeutet: 5 Tage, und 120 m² am 19. Juni. |\n| **C** | 3 / 3 | Faktor 0,8 und Anfangsfläche 250 m² bestimmt. Beide Vergleiche zugunsten von Blau richtig begründet. |\n| **D** | 3 / 3 | Bo mit 8 gegenüber 12 Tagen widerlegt: Es kommt genau eine Halbwertszeit dazu. |\n\n**Zur Musterlösung:** Sie geht im Kern denselben Weg wie du. In C reicht ihr für die Halbwertszeit von Blau, dass nach 3 Tagen noch 51,2 % und nach 4 Tagen nur noch 40,96 % übrig sind. Die Hälfte ist also kurz nach Tag 3 erreicht. Dein genauerer Wert von etwa 3,1 Tagen passt dazu.\n\nAls Nächstes sind **11 Karteikarten** fällig. Danach folgt das Lernziel „Zu einer Funktion eine passende Situation angeben“.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d8725204-6a1c-5dea-894c-5e88c18787b0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8725204-6a1c-5dea-894c-5e88c18787b0",
+      "expectedStateVersion": 174,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8725204-6a1c-5dea-894c-5e88c18787b0",
+      "savedMastery": 1,
+      "stateVersion": 175,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 11,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 290,
+   "conversation": 41,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt sind **11 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 175,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 11,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 175,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 175,
+      "dueCards": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 11,
+    "storedRatings": 11,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "c7f25a62-d617-543c-b392-99ca02c6e079",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 291,
+   "conversation": 41,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zu einer Funktion eine passende Situation angeben\n\nHier drehst du das Modellieren um: Der Term ist gegeben, und du suchst die Geschichte dazu. Frag dich dabei zuerst: **Wie ändern sich die Werte, wenn x größer wird?** Kommt immer gleich viel dazu, wirkt immer derselbe Faktor, oder passiert etwas anderes?\n\n**Vier Terme suchen eine Situation**\n\nGegeben sind f(x) = 1,5x + 4, g(x) = 60/x und h(x) = 80 · 1,2ˣ.\n\n**a)** Enno schreibt zu h: „Ein Kanal hat 80 Abonnenten, und jeden Tag kommen 1,2 dazu.“ Prüfe das mit den Werten für x = 0, x = 1 und x = 2. Ändere seinen Satz so, dass er passt.\n\n**b)** Erfinde eine Situation zu f und eine zu g. Sage jeweils, was x, der Funktionswert und die Zahlen im Term bedeuten.\n\n**c)** Welche Werte für x sind in deinen beiden Situationen sinnvoll?\n\n**d)** Erfinde auch eine Situation zu k(x) = x · (12 − x). Sage, was darin x, 12 − x und k(x) bedeuten. Für welche x ist sie sinnvoll?\n\nDu kannst mit a) anfangen oder alles auf einmal schicken. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 186,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+      "expectedStateVersion": 186,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 292,
+   "conversation": 41,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** h(x) = 80 · 1,2ˣ\n\n- h(0) = 80 · 1 = 80\n- h(1) = 80 · 1,2 = 96\n- h(2) = 80 · 1,44 = 115,2\n\nBei Ennos Satz käme man auf 80; 81,2; 82,4, weil er jeden Tag 1,2 *addiert*. Das passt nicht. Im Term wird jeden Tag *mal* 1,2 gerechnet.\n\nNeuer Satz: „Ein Kanal hat 80 Abonnenten, und jeden Tag werden es 20 % mehr als am Vortag.“ Dabei ist x die Zahl der Tage seit dem Start. 115,2 Abonnenten gibt es natürlich nicht, das Modell liefert also nur ungefähre Werte (etwa 115).\n\n**b)**\n- **f(x) = 1,5x + 4:** Eine Taxifahrt kostet 4 € Grundgebühr und 1,50 € pro Kilometer. x ist die Strecke in km und f(x) der Fahrpreis in €. Pro Kilometer kommt immer gleich viel dazu.\n- **g(x) = 60/x:** Ein Geschenk kostet 60 €, und x Personen teilen sich den Preis gleichmäßig. g(x) ist der Betrag in €, den jede Person zahlt. Doppelt so viele Personen bedeuten, dass jede nur halb so viel zahlt.\n\n**c)**\n- Bei f: x ≥ 0, auch Kommazahlen wie 2,5 km. Negative Strecken gibt es nicht, und sehr große Werte sind beim Taxi unrealistisch.\n- Bei g: nur natürliche Zahlen 1, 2, 3, …, weil es keine halben Personen gibt. x = 0 geht sowieso nicht, weil man nicht durch 0 teilen kann.\n\n**d)** k(x) = x · (12 − x)\n\nIch habe eine 24 m lange Schnur und lege damit ein Rechteck. x ist die eine Seitenlänge in m, 12 − x die andere (beide zusammen sind der halbe Umfang, also 12 m). k(x) ist der Flächeninhalt in m².\n\nSinnvoll ist 0 < x < 12, denn beide Seiten müssen länger als 0 sein.\n\nProbe: x = 2 ergibt die Seiten 2 m und 10 m, der Umfang ist 24 m und k(2) = 20 m².",
+   "coach": [
+    "Das ist alles richtig, sehr sauber gearbeitet:\n\n- **a)** Du hast Addieren und Vervielfachen mit Werten auseinandergehalten, und „20 % mehr als am Vortag“ passt genau zum Faktor 1,2.\n- **b) und c)** Beide Situationen passen, auch die Zahlen sind gut erklärt. Stark ist, dass bei g nur ganze Personenzahlen ab 1 sinnvoll sind.\n- **d)** Schnur und Rechteck passen, mit dem Bereich 0 < x < 12 und einer stimmigen Probe.\n\nEines fehlt noch: Bei der exponentiellen Funktion hast du noch nicht gesagt, **in welchem Bereich** sie sinnvoll ist. Dafür bekommst du einen neuen Term:\n\n**m(x) = 500 · 0,8ˣ**\n\nErfinde selbst eine Situation dazu. Erkläre, was x, m(x), die 500 und die 0,8 darin bedeuten. Für welche x ist deine Situation sinnvoll, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 293,
+   "conversation": 41,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen, weil der Bereich bei der exponentiellen Funktion fehlt. Wenn du weitermachen willst, wähle auf skillpilot.com wieder „Lernen starten“.\n\nBis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 294,
+   "conversation": 42,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Zu einer Funktion eine passende Situation angeben**\n\nHier läuft die Aufgabe andersherum als sonst: Der Term ist schon da, und du erfindest die Geschichte dazu. Dabei helfen drei Fragen:\n\n1. **Wie ändern sich die Werte?** Kommt je Schritt gleich viel dazu? Bleibt je Schritt derselbe Faktor? Gibt doppeltes x den halben Wert? Oder geht es erst hoch und dann runter?\n2. **Was bedeuten die Größen und Zahlen?** Dazu gehören x, der Funktionswert und jede Zahl im Term.\n3. **Welche x sind sinnvoll?**\n\nEin Beispiel: Zu 400 · 0,9ˣ passt ein Fahrrad, das neu 400 € kostet und jedes Jahr 10 % seines aktuellen Werts verliert. x zählt die Jahre, der Funktionswert ist der Wert in Euro. „400 Liter, jede Stunde laufen 40 Liter ab“ passt dagegen nicht, denn dort geht immer gleich viel weg.\n\n**Jetzt du:** Enno schreibt zu h(x) = 80 · 1,2ˣ:\n\n> „Ein Kanal hat 80 Abonnenten, und jeden Tag kommen 1,2 dazu.“\n\nPrüfe das mit den Werten für x = 0, x = 1 und x = 2. Ändere dann seinen Satz so, dass er passt.\n\nWenn du vorher noch eine Frage hast oder ein weiteres Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 186,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+      "expectedStateVersion": 186,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 295,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne erst die Werte von h(x) = 80 · 1,2ˣ aus:\n\n- h(0) = 80 · 1 = 80\n- h(1) = 80 · 1,2 = 96\n- h(2) = 80 · 1,2² = 80 · 1,44 = 115,2\n\nNach Ennos Satz wären es 80, dann 81,2, dann 82,4. Das passt nur bei x = 0. Außerdem kommt bei ihm immer gleich viel dazu, das wäre linear (80 + 1,2x). Beim Term sind es erst 16 mehr und dann 19,2 mehr, aber der Faktor bleibt gleich: 96 : 80 = 1,2 und 115,2 : 96 = 1,2.\n\n**Neuer Satz:** „Ein Kanal hat am Anfang 80 Abonnenten, und jeden Tag werden es 20 % mehr als am Vortag.“\n\nx sind die Tage seit dem Start, h(x) ist die Anzahl der Abonnenten. Sinnvoll ist x ≥ 0 und nur für eine begrenzte Zeit, weil ein Kanal nicht ewig so wachsen kann. Die Werte wie 115,2 muss man runden, weil es keine halben Abonnenten gibt. Das Modell passt also nur ungefähr.",
+   "coach": [
+    "Alles richtig. Du hast Ennos Satz mit den Werten widerlegt, den gleichbleibenden Faktor 1,2 als Zunahme um 20 % gedeutet und auch an die Grenzen des Modells gedacht.\n\nBeim Exponentiellen hattest du Ennos Geschichte als Vorlage. Jetzt erfindest du selbst welche, zu drei anderen Funktionstypen:\n\n- f(x) = 1,5x + 4\n- g(x) = 60/x\n- k(x) = x · (12 − x)\n\nErfinde zu **jeder** Funktion eine Situation und gib dabei an:\n\n1. was x und der Funktionswert bedeuten,\n2. was die Zahlen im Term bedeuten,\n3. welche x in deiner Situation sinnvoll sind.\n\nBei k sag außerdem, was **12 − x** in deiner Geschichte ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 296,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**f(x) = 1,5x + 4: Taxifahrt**\n\n- x ist die Fahrstrecke in km, f(x) der Fahrpreis in Euro.\n- 4 ist die Grundgebühr, 1,5 der Preis pro km (1,50 €).\n- Sinnvoll ist x ≥ 0, bis zu einer realistischen Strecke.\n- Probe: f(0) = 4, f(1) = 5,5, f(2) = 7. Es kommt je km immer 1,50 € dazu.\n\n**g(x) = 60/x: Geschenk**\n\n- Ein Geschenk kostet 60 € und wird gleichmäßig aufgeteilt. x ist die Anzahl der Personen, g(x) der Betrag pro Person in Euro.\n- 60 ist der Gesamtpreis.\n- Sinnvoll sind nur natürliche Zahlen ab 1, also 1, 2, 3, …, so viele, wie eben mitmachen. x = 0 geht nicht, weil man nicht durch 0 teilen kann.\n- Probe: g(2) = 30, g(4) = 15. Doppelt so viele Personen zahlen je halb so viel.\n\n**k(x) = x · (12 − x): rechteckiges Beet**\n\n- Ich habe 24 m Zaun und baue damit ein rechteckiges Beet. x ist die eine Seitenlänge in m, k(x) die Fläche in m².\n- **12 − x** ist die andere Seitenlänge. Die 12 ist der halbe Umfang, denn 2x + 2 · (12 − x) = 24.\n- Sinnvoll ist 0 < x < 12, sonst wäre eine Seite 0 oder negativ.\n- Probe: k(2) = 2 · 10 = 20, k(6) = 6 · 6 = 36, k(10) = 10 · 2 = 20. Die Fläche wird erst größer und dann wieder kleiner, am größten ist sie beim Quadrat mit x = 6.",
+   "coach": [
+    "**Dieses Lernziel hast du gemeistert, und es ist gespeichert.** 🎉\n\n- **Taxifahrt:** Grundgebühr und Preis pro Kilometer passen genau zum gleichbleibenden Zuwachs.\n- **Geschenk:** Du hast gezeigt, dass sich bei doppelt so vielen Personen der Betrag halbiert, und auch beachtet, dass nur natürliche Zahlen sinnvoll sind.\n- **Beet:** Du hast 12 − x als zweite Seite und 12 als halben Umfang erklärt und den Bereich 0 < x < 12 richtig begründet.\n\nAls Nächstes käme die Prüfungsaufgabe **„Geschichten für ein Mathebuch“** zum selben Thema. Die bearbeitest du allein und gibst sie einmal vollständig ab, ohne Hinweise zwischendurch.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+      "expectedStateVersion": 186,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7f25a62-d617-543c-b392-99ca02c6e079",
+      "savedMastery": 1,
+      "stateVersion": 187,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 6
+   }
+  },
+  {
+   "index": 297,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Geschichten für ein Mathebuch**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen ab. Du kannst alles als Text schreiben.\n\n---\n\nFür ein Mathebuch werden kurze Geschichten zu Funktionen gesucht. In einer guten Geschichte haben x, der Funktionswert und jede Zahl im Term eine Bedeutung.\n\n**A.** Schreibe eine Geschichte zu f(x) = 200 · 1,05ˣ. Nimm keinen Kanal mit Abonnenten. Was bedeuten darin x, f(x), 200 und 1,05? Es ist f(2) = 220,5. Was heißt das in deiner Geschichte?\n\n**B.** Schreibe eine Geschichte zu g(x) = 200/x, in der weder etwas verteilt noch gefahren wird, und erkläre wieder x, g(x) und die 200. Was geschieht in deiner Geschichte, wenn x doppelt so groß wird? Welche Werte für x ergeben dort einen Sinn?\n\n**C.** Zu p(x) = 30x − 5x² gibt es zwei Vorschläge:\n\n1. „Ein Ball wird vom Boden aus mit 30 Metern je Sekunde senkrecht nach oben geschossen. Durch die Schwerkraft ist er nach x Sekunden ungefähr 5x² Meter tiefer, als er ohne sie wäre. Er ist dann p(x) Meter hoch.“\n2. „Eine Handwerkerin verlangt 30 Euro je Stunde und gibt einmal 5 Euro Rabatt. Für x Stunden kostet sie p(x) Euro.“\n\nWelcher Vorschlag passt, und warum passt der andere nicht? Für welche x gilt der passende Vorschlag, und was geschieht am Anfang, in der Mitte und am Ende dieses Bereichs?\n\n**D.** Eine Geschichte ist noch ungenau: „Ein Akku ist zu 80 % geladen. In jeder Stunde verliert er 10 %.“ Ria schreibt dazu 80 − 10x, Tom schreibt 80 · 0,9ˣ. Wie hat jeder der beiden den zweiten Satz verstanden? Schreibe ihn zweimal neu, einmal so, dass nur Rias Term passt, und einmal so, dass nur Toms Term passt. Was sagen die beiden Terme nach 8 Stunden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 298,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: f(x) = 200 · 1,05ˣ**\n\nGeschichte: Mila legt 200 € auf ein Sparkonto. Jedes Jahr bekommt sie 5 % Zinsen auf den aktuellen Kontostand, die Zinsen bleiben auf dem Konto, und sie hebt nichts ab.\n\n- x: Zeit in Jahren seit der Einzahlung\n- f(x): Kontostand in Euro nach x Jahren\n- 200: Startbetrag in Euro\n- 1,05: Wachstumsfaktor, pro Jahr werden aus 100 % also 105 %\n- f(2) = 220,5: Nach 2 Jahren sind 220,50 € auf dem Konto. Probe: 200 · 1,05 = 210 und 210 · 1,05 = 220,50.\n\n**Teil B: g(x) = 200/x**\n\nGeschichte: Ein rechteckiger Garten soll genau 200 m² groß sein. Er ist x Meter breit und g(x) Meter lang.\n\n- x: Breite in m\n- g(x): Länge in m\n- 200: Flächeninhalt in m², denn x · g(x) = 200\n- Wird x doppelt so groß, halbiert sich die Länge. Beispiel: g(10) = 20 und g(20) = 10.\n- Sinnvoll sind alle x > 0, auch Kommazahlen. x = 0 und negative Breiten gehen nicht. In Wirklichkeit sollte der Garten auch nicht extrem schmal oder lang sein.\n\n**Teil C: p(x) = 30x − 5x²**\n\nVorschlag 1 passt. Ohne Schwerkraft wäre der Ball nach x Sekunden 30x Meter hoch, durch die Schwerkraft fehlen 5x² Meter. Das ergibt 30x − 5x².\n\nVorschlag 2 passt nicht, denn dort wäre der Term 30x − 5. Der Rabatt wird nur einmal abgezogen und hängt nicht von x² ab. Bei x = 1 kommt zwar beide Male 25 heraus, aber bei x = 2 ist 30 · 2 − 5 = 55, während p(2) = 60 − 20 = 40 ist.\n\nGültiger Bereich: p(x) = 5x · (6 − x) ist 0 bei x = 0 und x = 6. Also gilt die Geschichte für 0 ≤ x ≤ 6. Danach wäre die Höhe negativ, der Ball liegt aber schon am Boden.\n\n- Anfang (x = 0): Der Ball startet am Boden und steigt schnell (p(1) = 25).\n- Mitte (x = 3): Er ist am höchsten Punkt, p(3) = 90 − 45 = 45 m. Er steigt nicht mehr und beginnt zu fallen.\n- Ende (x = 6): Er ist wieder am Boden, p(6) = 180 − 180 = 0.\n\n**Teil D: Akku**\n\nx sind die Stunden, der Funktionswert ist der Ladestand in Prozent.\n\n- **Ria (80 − 10x):** Sie versteht die 10 % als 10 % der vollen Akkuladung, also jede Stunde gleich viel (10 Prozentpunkte).\n  Neuer Satz: „In jeder Stunde sinkt die Anzeige um 10 Prozentpunkte, also um 10 % der vollen Ladung.“\n- **Tom (80 · 0,9ˣ):** Er versteht die 10 % als 10 % von dem, was gerade noch im Akku ist.\n  Neuer Satz: „In jeder Stunde verliert er 10 % der Ladung, die zu Beginn dieser Stunde noch vorhanden ist.“\n\nNach 8 Stunden:\n\n- Ria: 80 − 10 · 8 = 0. Der Akku ist leer. Ihr Term gilt deshalb nur für 0 ≤ x ≤ 8.\n- Tom: 80 · 0,9⁸ ≈ 80 · 0,4305 ≈ 34,4. Der Akku ist noch zu etwa 34 % geladen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung ist als gemeistert gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Sparkonto | 3/3 | Faktor 1,05 als 5 % auf den aktuellen Stand, alle Größen erklärt, f(2) richtig gedeutet |\n| **B** Garten | 3/3 | Das Produkt ist immer 200, doppelte Breite gibt halbe Länge, x > 0 ohne die Null |\n| **C** Ball | 3/3 | Richtige Wahl, Vorschlag 2 mit 55 gegen 40 widerlegt, Start, höchster Punkt und Landung im Bereich 0 bis 6 |\n| **D** Akku | 3/3 | Gleiche Menge und gleicher Anteil klar unterschieden, beide Sätze eindeutig, 0 % und etwa 34 % |\n\n**Vergleich mit der Musterlösung:** A, C und D stimmen inhaltlich überein. Bei B nimmt sie ein Planschbecken mit 200 Litern: x ist der Zufluss pro Minute und g(x) die Füllzeit. Dein Garten ist genauso richtig.\n\nGut war in C dein Hinweis, dass x = 1 bei beiden Vorschlägen 25 ergibt. Ein einzelner passender Wert beweist also noch nichts.\n\nAls Nächstes käme **„Periodische Vorgänge mit a · sin(b · x) beschreiben“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+      "expectedStateVersion": 187,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "75e1d549-a9dc-5c3d-9453-cef3eaf87978",
+      "savedMastery": 1,
+      "stateVersion": 188,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7b647f1-3d7a-5a2b-9dcc-7439f3bebd6c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 12.3
+   }
+  }
+ ]
+}
