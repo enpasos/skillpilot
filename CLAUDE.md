@@ -39,7 +39,8 @@ and #671 (Physics). Read the issue of your subject completely, then its working 
 - The Product Owner merges. He looks at samples and approves no single path or draft, so every delivery ends with
   links he can open. Write to him in German, short, in whole sentences.
 - **What leaves is approved by him first**: tasks that leave a course, dissolved folders, deleted files. Give him
-  the complete list with reasons and go on with other work meanwhile.
+  the complete list with reasons and go on with other work meanwhile. In Mathematics and Physics he approved
+  everything sensible and necessary up to M9 in advance (26 December 2026), so there the pull request lists what leaves.
 - One pull request per package and at most one open per subject. The reader or approver of a piece took no part in
   building it.
 - The state of every block and course is computed: `npm --prefix app run report:building-block-quality`, shown by

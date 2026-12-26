@@ -38,9 +38,9 @@ def shared_upper_paths(course):
                 chain.append(node)
             paths[key].append((terms[key], *reversed(chain)))
     # Pin both exact placements independently of the generated views. This includes
-    # 66 blocks in paired folders and two with an additional folder only in LK.
+    # 69 blocks in paired folders and one with an additional folder only in LK.
     digest = hashlib.sha256(json.dumps(paths, sort_keys=True).encode()).hexdigest()
-    if digest != 'aacbaed9e7e3a88ad5719722466e6760e5d276f78de9d4e00d9e8b30e0a8f049':
+    if digest != '63a9c94072fb3c7f2c94b578d82e6fd4a18e459198fd54349af9a0ac5401be40':
         raise ValueError(f'Review the shared national block paths: {digest}')
     return paths
 

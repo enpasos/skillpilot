@@ -23,8 +23,9 @@ serves criterion 4. The state per block is computed in
 The same day the Product Owner decided that he approves no paths or stories
 in this work. He looks at samples of what is built, so every delivery ends
 with links he can open. This replaces the path approval of 15 December 2026.
-Deletions still need his approval of a concrete list. He set no usage limit
-and asked for efficient work.
+He set no usage limit and asked for efficient work. On 26 December 2026 he approved in advance everything that is
+sensible and necessary on the way to M9 in both subjects, without questions back, and examines the result closely.
+Each pull request therefore lists what leaves a course and why. Merging, publishing and deployment stay with him.
 
 Lessons are built: `goalLessons` in `curricula/unit-learning-materials.json`
 names the files (`materials/<subject>/lessons/`), each lesson with `de` and
@@ -38,8 +39,8 @@ digest of its block.
 `app/` writes the packets for an independent reader.
 
 Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 394 blocks with
-lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics 235 of the 237 blocks
-have M9 since 26 December 2026; two blocks of Q1 (`d57ad7aa`, `286d0478`) wait for the reading with their new idea comics. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
+lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics all 237 blocks
+have M9 since 26 December 2026. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
 grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 107 extensions of both subjects follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
@@ -47,12 +48,21 @@ task its complete route once it places it.
 
 **Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year or grade closes
 with its own task, the older tasks that examine the same goals a second time leave the views without a Land.
-The Product Owner sees their list first. In the introductory phase these are 35 Mathematics and 34 Physics tasks,
+In the introductory phase these are 35 Mathematics and 34 Physics tasks,
 from Q1 to Q3 another 45 and 36, and since 26 December 2026 another 85 and 73: 152 of grades 5 to 10 and six of
 Q1 and Q3 whose last goals the closing tasks of those grades cover (`withdrawn-national-tasks-20261225.json`).
+In Mathematics 27 single Abitur tasks of Q4 and the extensions followed the same day, because a complete paper for the
+basic and one for the advanced course now stand in Q4 (`papers` in `canonical-course-mathematik.json`, 80 and 100 points).
+A complete paper requires the subject's opening only and credits no goal.
 One older task of Q3 remains (`d0eb16e9`), because it also examines Bohr's postulates, which no closing task covers
 yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without
 them.
+**Whole courses (26 December 2026).** The requirements of the KMK standards and of the IQB for upper secondary
+Mathematics stand with their goals in `scripts/config/canonical-course-mathematik.requirements.json`. Every folder of the basic course
+has a question of its own and a last block whose closing task brings the answers of the others together. Such a task may
+require goals of other blocks without examining them (`alsoRequires` in `scripts/config/mathematics-course-tasks.json`).
+A new edition of a closing task has its own ID, and the former one goes into the archive of the catalog.
+
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
 
