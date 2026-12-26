@@ -1,0 +1,1250 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "a331a0ff-17e4-5147-b770-16e43ee85c40",
+ "label": "finding-a-straight-line-from-two-measurements",
+ "title": "Eine Gerade aus zwei Messwerten bestimmen",
+ "taskId": "52789185-5518-5500-b34d-896752545c0a",
+ "contentSha256": "sha256:b7ce61f41a7d95d4bb6c4e548d55933a51fc6c303110736be45f712efbe64752",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 158,
+  "conversations": 21,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/manual/walk-manual-transcript-158.json",
+   "finalSha256": "sha256:e0a4a434160c3e14e18cf9cf7844e85463e45f23810979ab478bbd5e08d0a171",
+   "sha256": "sha256:de7e3e99ff9b20208fe9ac30e3d38b1c9a7c24c91c7979094c57ce59c66facbd",
+   "bytes": 580519,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 113,
+   "firstGoalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 115
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+     "completed": true,
+     "turn": 116,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+     "completed": true,
+     "turn": 120,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+     "completed": true,
+     "turn": 123,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 118,
+   "conversation": 15,
+   "stoppedAtGoalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 119,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "52789185-5518-5500-b34d-896752545c0a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f46f4598094054379f8b3c5f113247ee0f8fcf005a40b5345263a2b4488a04c1",
+    "rubricRevision": "sha256:07b6bce3cf464adcd98effc8c76076799ac0c0fbe89c5bc5a845bde41b119e3a",
+    "fingerprint": "sha256:bbacd551d12321b271dad83cb84a9a1ef6ec2fd668f69124bc48287271c5e488",
+    "passedAt": "2026-12-26T02:01:17.411137Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 125,
+   "taskCoverage": 1,
+   "handedInTurn": 126,
+   "evaluatedInTurn": 126,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 126,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 126,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f46f4598094054379f8b3c5f113247ee0f8fcf005a40b5345263a2b4488a04c1",
+    "rubricRevision": "sha256:07b6bce3cf464adcd98effc8c76076799ac0c0fbe89c5bc5a845bde41b119e3a",
+    "fingerprint": "sha256:bbacd551d12321b271dad83cb84a9a1ef6ec2fd668f69124bc48287271c5e488",
+    "passedAt": "2026-12-26T02:01:17.411137Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+   "toTitle": "Nullstellen linearer Funktionen berechnen",
+   "to": {
+    "block": "locating-x-intercepts-and-intersections-of-straight-lines",
+    "unitId": "871becc3-ea66-586f-a796-ef8b7b1e9211"
+   },
+   "turn": 127,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 115,
+   "goalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 122,
+   "goalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 125,
+   "goalId": "52789185-5518-5500-b34d-896752545c0a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 127,
+   "goalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:58:36.538Z",
+   "endedAt": "2026-12-26T01:59:41.709Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:59:42.204Z",
+   "endedAt": "2026-12-26T02:01:32.432Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "07196e72-ba47-54bf-a096-3a79bbb67e23": "Beziehungen als Gleichungen, Funktionen oder Ungleichungen formulieren",
+  "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1": "Anfangswerte und Nebenbedingungen festlegen",
+  "ae772695-d55e-4cc5-81bc-6605272759b4": "Geradengleichungen linearer Funktionen aufstellen",
+  "52789185-5518-5500-b34d-896752545c0a": "Der Akku am Leihrad",
+  "4acca6ef-5344-4dd1-b53d-506907573cf7": "Nullstellen linearer Funktionen berechnen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "f0f9c084-631f-5c04-a1c2-93b6b548dd32": "Probe durch Einsetzen durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.8112,
+  "learnerUsd": 0.0716,
+  "totalUsd": 0.8828
+ },
+ "startedAt": "2026-12-26T01:58:36.538Z",
+ "finishedAt": "2026-12-26T02:01:32.432Z",
+ "transcript": [
+  {
+   "index": 113,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgabe 7 (Jahrgangsstufe 8, 6 BE)\n\nDas ist eine Prüfungsaufgabe, du bearbeitest sie also wie in einer Klassenarbeit: allein, und am Ende gibst du alle Teile zusammen ab. Vorher gebe ich keine Hinweise und keine Rückmeldung. Maximal sind **6 BE** erreichbar.\n\n---\n\nFür Angebot A aus dem Kletterpark gilt $A(x)=40+6x$.\n\nEine Schülerin sagt: „Der Preis pro Person ist immer $6\\,\\mathrm{EUR}$, weil die Steigung $6$ ist.“\n\n1. Erkläre das Missverständnis. (2 BE)\n2. Berechne die durchschnittlichen Kosten pro Person für $8$ und $20$ Personen. (2 BE)\n3. Vergleiche dein Ergebnis mit der Steigung und formuliere eine korrekte Aussage. (2 BE)\n\n---\n\nSchick mir deine Lösung zu allen drei Teilen, mit Rechenweg bei Teil 2. Wenn du irgendwo nicht weiterkommst, kannst du auch das abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "07196e72-ba47-54bf-a096-3a79bbb67e23"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen als Gleichungen, Funktionen oder Ungleichungen formulieren\n\nDu kennst den Aufbau „fester Betrag plus Preis pro Stück“ schon aus der Kletterpark-Aufgabe. Jetzt geht es darum, je nach **Frage** das passende Modell zu wählen und die Wahl zu begründen. Probier es direkt:\n\n**Was verdient die Taxifahrerin?**\n\nEine Taxifahrerin bekommt an jedem Arbeitstag $60$ Euro fest und dazu $3$ Euro für jede Fahrt.\n\na) Wie hängt ihr Tagesverdienst von der Anzahl der Fahrten ab?\n\nb) Bei wie vielen Fahrten verdient sie genau $96$ Euro?\n\nc) Bei wie vielen Fahrten verdient sie mindestens $120$ Euro?\n\nFühre passende Variablen ein und schreibe zu jeder Frage ein Modell auf: eine Funktion, eine Gleichung oder eine Ungleichung. Begründe jede Wahl.\n\nHakan schreibt bei c) $60+3f\\leq120$ und sagt: „Mindestens heißt wenig, also kleiner.“ Was antwortest du?\n\nWenn du lieber erst eine kurze Erklärung mit einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ae772695-d55e-4cc5-81bc-6605272759b4"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Variablen:** f ist die Anzahl der Fahrten an einem Arbeitstag (f = 0, 1, 2, …), V(f) ist der Tagesverdienst in Euro.\n\n**a) Funktion:** V(f) = 60 + 3f\nIch nehme eine Funktion, weil nach einem Zusammenhang gefragt ist: Zu jeder Anzahl von Fahrten gehört genau ein Verdienst. Die 60 € sind fest, und pro Fahrt kommen 3 € dazu.\n\n**b) Gleichung:** 60 + 3f = 96\nIch nehme eine Gleichung, weil der Verdienst **genau** 96 € sein soll und die passende Anzahl gesucht ist.\n3f = 36, also f = 12.\nProbe: 60 + 3 · 12 = 96. Sie verdient bei **12 Fahrten** genau 96 €.\n\n**c) Ungleichung:** 60 + 3f ≥ 120\nIch nehme eine Ungleichung, weil **mindestens** 120 € auch mehr sein darf, also nicht nur ein einziger Wert passt.\n3f ≥ 60, also f ≥ 20.\nProbe: V(20) = 120 reicht, V(19) = 117 reicht nicht. Sie muss also **mindestens 20 Fahrten** machen.\n\n**Zu Hakan:** „Mindestens 120 €“ heißt nicht „wenig“, sondern: 120 € ist die Untergrenze, es dürfen 120 € oder mehr sein. Deshalb muss es ≥ heißen. Sein 60 + 3f ≤ 120 bedeutet „höchstens 120 €“. Das sieht man auch an einem Test: Bei 0 Fahrten stimmt seine Ungleichung (60 ≤ 120), obwohl sie da gar keine 120 € verdient.",
+   "coach": [
+    "**Dieses Lernziel ist nach meiner Bewertung gemeistert und gespeichert.**\n\n- Du hast die Variablen mit Bedeutung eingeführt und passend Funktion, Gleichung und Ungleichung gewählt.\n- Jede Wahl hast du mit der jeweiligen Frage begründet: Zusammenhang, genauer Wert, Untergrenze.\n- Deine Ergebnisse stimmen (12 Fahrten bzw. mindestens 20 Fahrten), und du hast sie mit Proben abgesichert.\n- Hakan hast du gut widerlegt: 0 Fahrten erfüllen seine Ungleichung, obwohl sie dann nur 60 € verdient.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema **„Anfangswerte und Nebenbedingungen festlegen“** dran.\n\nMöchtest du zuerst die Karte üben, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07196e72-ba47-54bf-a096-3a79bbb67e23",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Anfangswerte und Nebenbedingungen festlegen\n\nBei der Taxifahrerin hast du schon notiert, dass $f$ nur $0, 1, 2, \\dots$ sein kann. Jetzt geht es darum, solche Bedingungen vollständig aus der Situation abzuleiten und zum Modell dazuzuschreiben.\n\n**Wie lange reicht der Platz in der Eishalle?**\n\nIn eine Eishalle dürfen höchstens $300$ Gäste. Als die Kasse öffnet, sind schon $36$ Kinder eines Vereins in der Halle. Danach kommen in jeder Minute $4$ Gäste dazu, und niemand geht. Milo nennt die Zeit in Minuten seit dem Öffnen $t$ und die Zahl der Gäste $N$. Er schreibt nur $N=4t$.\n\n1. Verbessere sein Modell: Gib den richtigen Anfangswert an.\n2. Schreibe dazu, für welche Zeiten die Gleichung gilt.\n3. Erkläre bei jeder Angabe, woher du sie hast.\n4. Was für Zahlen kann $N$ nur annehmen?\n\nWenn du lieber zuerst eine Erklärung mit einem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ae772695-d55e-4cc5-81bc-6605272759b4"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, weil der jetzige Zugang nur 24 Stunden gilt. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Anfangswerte und Nebenbedingungen festlegen\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Du kannst sie zuerst wiederholen (sag einfach „Karten“) oder gleich mit dem Lernziel weitermachen.\n\nZum Weitermachen ist hier deine Aufgabe:\n\n**Wie lange reicht der Platz in der Eishalle?**\n\nIn eine Eishalle dürfen höchstens $300$ Gäste. Als die Kasse öffnet, sind schon $36$ Kinder eines Vereins in der Halle. Danach kommen in jeder Minute $4$ Gäste dazu, und niemand geht. Milo nennt die Zeit in Minuten seit dem Öffnen $t$ und die Zahl der Gäste $N$. Er schreibt nur $N=4t$.\n\nVerbessere sein Modell:\n1. Gib den richtigen Anfangswert an.\n2. Schreibe dazu, für welche Zeiten die Gleichung gilt.\n3. Erkläre bei jeder Angabe, woher du sie hast.\n4. Was für Zahlen kann $N$ nur annehmen?\n\nDu kannst auch nur eine erste Idee schreiben. Wenn dir Anfangswert oder Nebenbedingung noch neu sind, erkläre ich sie dir vorher an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ae772695-d55e-4cc5-81bc-6605272759b4"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es selbst.\n\n**1. Anfangswert:** N = 36 + 4t\n\nDen Wert 36 habe ich aus dem Satz, dass beim Öffnen schon 36 Kinder in der Halle sind. Bei t = 0 muss also N = 36 sein. Milos Gleichung N = 4t würde da 0 Gäste liefern. Die 4 kommt daher, dass in jeder Minute 4 Gäste dazukommen.\n\n**2. Gültige Zeiten:** 0 ≤ t ≤ 66\n\nt ≥ 0, weil die Zeit ab dem Öffnen der Kasse gezählt wird. Die obere Grenze kommt daher, dass höchstens 300 Gäste hineindürfen:\n\n36 + 4t ≤ 300  | −36\n4t ≤ 264  | :4\nt ≤ 66\n\nProbe: 36 + 4 · 66 = 36 + 264 = 300. Das passt. Nach 66 Minuten ist die Halle voll, danach gilt die Gleichung nicht mehr.\n\n**3.** Die Begründungen stehen jeweils bei 1 und 2.\n\n**4. Werte von N:** Es sind Personen, also nur ganze Zahlen, und zwar von 36 bis 300. Wenn man t nur in ganzen Minuten betrachtet, geht es in Viererschritten: 36, 40, 44, …, 296, 300.",
+   "coach": [
+    "Das ist richtig gelöst. **„Anfangswerte und Nebenbedingungen festlegen“ ist damit gemeistert und gespeichert.**\n\n- **Anfangswert:** Du hast die 36 aus der Situation begründet und an $t=0$ gezeigt, warum Milos $N=4t$ nicht passt.\n- **Zeitraum:** $0 \\le t \\le 66$ stimmt. Beide Grenzen sind hergeleitet, und deine Probe bestätigt die obere.\n- **Werte von $N$:** Es sind ganze Zahlen von 36 bis 300. Gut unterschieden ist auch, dass bei ganzen Minuten nur Viererschritte vorkommen.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Die würde ich zuerst wiederholen, danach folgt „Geradengleichungen linearer Funktionen aufstellen“.\n\nIst es okay, so weiterzumachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3cad3f5-f0e2-5caa-906a-f25d3044f7b1",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ae772695-d55e-4cc5-81bc-6605272759b4"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit: Du bearbeitest sie direkt in der Kartenansicht und bewertest dich dort selbst.\n\nWenn du fertig bist, sag einfach „weiter“. Dann geht es mit **„Geradengleichungen linearer Funktionen aufstellen“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 89,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geradengleichungen linearer Funktionen aufstellen\n\nBei linearen Funktionen suchst du die Gleichung $y=mx+b$, also die Steigung $m$ und den $y$-Achsenabschnitt $b$. Probier es hier aus:\n\n**Salzwasser auf der Waage**\n\nZum Einlegen von Käse wird Salzwasser gemischt. Ein Eimer steht auf einer Waage und wird langsam gefüllt. Bei $3$ Litern zeigt die Waage $4{,}2$ Kilogramm, bei $8$ Litern $9{,}7$ Kilogramm. Jeder Liter ist gleich schwer.\n\n**a)** Stelle eine Gleichung auf, die zu $x$ Litern die Anzeige $y$ in Kilogramm angibt. Was bedeuten Steigung und $y$-Achsenabschnitt hier?\n\n**b)** Juna rechnet $4{,}2:3=1{,}4$ und sagt: „Ein Liter Salzwasser wiegt $1{,}4$ Kilogramm.“ Was hat Juna übersehen?\n\n**c)** Eine andere Gerade hat die Steigung $-3$ und geht durch den Punkt $(2\\mid5)$. Wie lautet ihre Gleichung?\n\nSchreib deinen Rechenweg dazu. Wenn du lieber erst ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ae772695-d55e-4cc5-81bc-6605272759b4"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0f9c084-631f-5c04-a1c2-93b6b548dd32"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Gegeben sind die Punkte (3 | 4,2) und (8 | 9,7).\n\nSteigung: m = (9,7 − 4,2) : (8 − 3) = 5,5 : 5 = 1,1\n\ny-Achsenabschnitt: 4,2 = 1,1 · 3 + b, also 4,2 = 3,3 + b und damit b = 0,9\n\n**y = 1,1x + 0,9**\n\nProbe mit dem zweiten Punkt: 1,1 · 8 + 0,9 = 8,8 + 0,9 = 9,7. Das passt.\n\nDie Steigung 1,1 bedeutet, dass jeder Liter Salzwasser 1,1 kg wiegt. Der y-Achsenabschnitt 0,9 ist die Anzeige bei 0 Litern, also das Gewicht des leeren Eimers (0,9 kg).\n\n**b)** Juna hat übersehen, dass die Waage den Eimer mitwiegt. In den 4,2 kg stecken 0,9 kg Eimer, das Wasser allein wiegt nur 3,3 kg, und 3,3 : 3 = 1,1 kg pro Liter. Man darf nicht einfach y durch x teilen, weil die Zuordnung nicht proportional ist (die Gerade geht nicht durch den Ursprung).\n\n**c)** y = −3x + b, den Punkt (2 | 5) einsetzen:\n\n5 = −3 · 2 + b, also 5 = −6 + b und damit b = 11\n\n**y = −3x + 11**\n\nProbe: −3 · 2 + 11 = 5. Das passt.",
+   "coach": [
+    "Alles richtig. **„Geradengleichungen linearer Funktionen aufstellen“ ist damit gemeistert und gespeichert.**\n\n- **a)** $y = 1{,}1x + 0{,}9$ stimmt, mit passender Probe. Du hast beide Zahlen gedeutet: 1,1 kg pro Liter und 0,9 kg für den leeren Eimer.\n- **b)** Du hast den Kern getroffen: Die Waage wiegt den Eimer mit, deshalb ist die Zuordnung nicht proportional und $y:x$ liefert nicht das Gewicht pro Liter.\n- **c)** $y = -3x + 11$ stimmt, auch die Vorzeichen.\n\nIn dieser Einheit ist **1 Lernkarte fällig**, die würde ich zuerst wiederholen. Danach folgt **„Der Akku am Leihrad“**. Das ist eine Prüfungsaufgabe, die du ohne Hilfen allein bearbeitest und am Stück abgibst.\n\nIst es okay, so weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae772695-d55e-4cc5-81bc-6605272759b4",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "52789185-5518-5500-b34d-896752545c0a"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte liegt in der Kartenansicht bereit. Bearbeite und bewerte sie direkt dort.\n\nWenn du fertig bist, sag „weiter“, dann starten wir die Prüfungsaufgabe **„Der Akku am Leihrad“**. Nimm dir dafür etwas Ruhe und Papier: Du löst sie ohne Hilfen und gibst alle Teile zusammen ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 92,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Akku am Leihrad\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen ab. Rückmeldung bekommst du erst nach der Abgabe.\n\n---\n\n**Der Akku am Leihrad**\n\nDu leihst ein Rad mit einem Akku. Die Anzeige nennt die Ladung als Zahl von $100$ (voll) bis $0$ (leer). Der Akku verliert auf jedem Kilometer gleich viel Ladung.\n\n| Strecke seit dem Start in $\\mathrm{km}$ | Ladung |\n|---:|---:|\n| $12$ | $72$ |\n| $28$ | $48$ |\n\n**A.** Beim Start hast du nicht auf die Anzeige geschaut. Stelle eine Gleichung auf, mit der du für jede Strecke die Ladung berechnen kannst. Zeige deinen Weg. Welche Ladung zeigte der Akku beim Start?\n\n**B.** Von welcher bis zu welcher Strecke kann deine Gleichung höchstens gelten? Erkläre, woher die Grenzen kommen.\n\n**C.** Nach den $28$ Kilometern willst du weiterfahren. Der Verleih verlangt: Bei der Rückgabe muss die Ladung noch mindestens $15$ sein. Schreibe diese Regel als Modell auf. Begründe, warum du dafür eine Funktion, eine Gleichung oder eine Ungleichung nimmst. Wie weit kannst du noch fahren?\n\n**D.** Kaya fährt das gleiche Radmodell. Auch dieser Akku verliert auf jedem Kilometer so viel Ladung wie deiner. Nach $20$ Kilometern zeigt er $55$. Kaya rechnet $55:20=2{,}75$ und sagt: „Je Kilometer verliere ich $2{,}75$.“ Was hat Kaya übersehen? Wie lautet die richtige Gleichung für Kayas Akku?\n\nBei Begründungen genügen Stichworte. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "52789185-5518-5500-b34d-896752545c0a"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "52789185-5518-5500-b34d-896752545c0a",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52789185-5518-5500-b34d-896752545c0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4acca6ef-5344-4dd1-b53d-506907573cf7"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52789185-5518-5500-b34d-896752545c0a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gleichung und Ladung beim Start**\n\nx = Strecke seit dem Start in km, L = Ladung. Weil der Akku auf jedem Kilometer gleich viel verliert, ist die Funktion linear: L = m·x + b.\n\nPunkte: (12 | 72) und (28 | 48)\n\nm = (48 − 72) : (28 − 12) = −24 : 16 = −1,5\n\n72 = −1,5 · 12 + b, also 72 = −18 + b und damit b = 90\n\n**L(x) = −1,5x + 90**\n\nProbe: −1,5 · 28 + 90 = −42 + 90 = 48. Das passt.\n\n**Beim Start zeigte der Akku 90.** Er war also nicht ganz voll.\n\n**B. Grenzen**\n\n**0 ≤ x ≤ 60**\n\n- Untere Grenze: Die Strecke wird ab dem Start gezählt, vorher bin ich nicht gefahren.\n- Obere Grenze: Die Ladung kann nicht unter 0 fallen. −1,5x + 90 = 0, also 1,5x = 90 und x = 60. Bei 60 km ist der Akku leer.\n\n**C. Rückgaberegel**\n\n**−1,5x + 90 ≥ 15** (x ist wieder die Strecke seit dem Start)\n\nIch nehme eine Ungleichung, weil „mindestens 15“ nicht nur einen Wert erlaubt, sondern 15 und alles darüber. Gesucht sind also alle Strecken, die noch erlaubt sind.\n\n−1,5x + 90 ≥ 15 | −90\n−1,5x ≥ −75 | : (−1,5), dabei dreht sich das Zeichen um\nx ≤ 50\n\nInsgesamt darf ich höchstens 50 km fahren. 28 km bin ich schon gefahren: 50 − 28 = 22.\n\n**Ich kann noch höchstens 22 km weiterfahren.** Probe: −1,5 · 50 + 90 = 15. Das passt.\n\n**D. Kayas Akku**\n\nKaya hat übersehen, dass die 55 die Ladung ist, die noch übrig ist, und nicht die verbrauchte Ladung. Sie hat also den Rest durch die Strecke geteilt. Für den Verbrauch bräuchte man den Startwert minus 55, und der Start war nicht unbedingt gleich wie bei mir.\n\nDer Verlust pro Kilometer ist wie bei mir 1,5:\n\n55 = −1,5 · 20 + b, also 55 = −30 + b und damit b = 85\n\n**L(x) = −1,5x + 85**\n\nKaya ist mit 85 gestartet und hat in 20 km 30 verloren, also 1,5 je Kilometer. Probe: 85 − 30 = 55. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** „Der Akku am Leihrad“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | Verlust von 1,5 je Kilometer, $L=-1{,}5x+90$, Startladung 90, mit Probe |\n| **B** | 3 / 3 | $0\\le x\\le 60$, beide Grenzen aus der Situation begründet |\n| **C** | 3 / 3 | Ungleichung mit richtigem Zeichen, über „mindestens“ begründet, noch 22 km |\n| **D** | 3 / 3 | 55 ist die Restladung und nicht der Verbrauch; $L=-1{,}5x+85$ |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein, nur bei C gehst du etwas anders vor. Du löst die Ungleichung auf $x\\le 50$ und ziehst die 28 km ab. Die Musterlösung rechnet von der aktuellen Ladung aus: $48-15=33$ und $33:1{,}5=22$. Damit kannst du dein Ergebnis gut kontrollieren.\n\nAls Nächstes kommt **„Nullstellen linearer Funktionen berechnen“**. Bei B hast du dafür schon etwas Passendes gerechnet.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "52789185-5518-5500-b34d-896752545c0a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "52789185-5518-5500-b34d-896752545c0a",
+      "expectedStateVersion": 94,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "52789185-5518-5500-b34d-896752545c0a",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4acca6ef-5344-4dd1-b53d-506907573cf7"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nullstellen linearer Funktionen berechnen\n\nEine **Nullstelle** ist eine Zahl $x$, bei der die Funktion den Wert $0$ hat. Probier gleich aus, wie du sie berechnest und deutest:\n\n**Das Guthaben fürs Leihrad**\n\nAuf dem Konto für ein Leihrad sind $27$ Euro. Jede Minute Fahrt kostet $0{,}18$ Euro. Nach $x$ Minuten Fahrt sind noch $y=-0{,}18x+27$ Euro da.\n\n**a)** Berechne die Nullstelle. Was bedeutet sie für die Fahrt, und welcher Punkt des Graphen gehört dazu?\n\n**b)** Alina sagt: „Die Nullstelle ist $27$, denn dort beginnt der Graph.“ Was verwechselt sie?\n\n**c)** Berechne auch die Nullstelle von $y=0{,}5x+4$. Trifft dieser Graph die $x$-Achse links oder rechts vom Ursprung?\n\nSchreib deinen Rechenweg dazu. Wenn du zuerst ein erklärtes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0f9c084-631f-5c04-a1c2-93b6b548dd32"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.6
+   }
+  }
+ ]
+}

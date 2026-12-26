@@ -1,0 +1,795 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "985fe33c-acc9-5e1a-b225-1e8c419a9c5a",
+ "label": "constructing-tangents-to-a-circle",
+ "title": "Tangenten an einen Kreis konstruieren",
+ "taskId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+ "contentSha256": "sha256:e166db1ebab35ca9bfd9b47f3e8be8c2d4a2b1d5ff897724af9367ff138c27d4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns",
+   "linear-inequalities-and-their-solution-sets"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 23,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/autopilot/walk-autopilot-transcript-166.json",
+   "finalSha256": "sha256:7267b0181b1e0e083148c76a4667f65a7a56aaf04943a4038656b83391c550cd",
+   "sha256": "sha256:842be3425ec107e3c5a5df165357b72c46204745eb55909b64aa362a86ee70b3",
+   "bytes": 504599,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+   "chosenBy": "backend",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+     "completed": true,
+     "turn": 44,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "743e5470-ff39-551e-9aba-529656418c66",
+     "completed": true,
+     "turn": 47,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 5,
+   "stoppedAtGoalId": "743e5470-ff39-551e-9aba-529656418c66",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "743e5470-ff39-551e-9aba-529656418c66",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0fb47e18073307e505964edb5d9a5906dc986a10d6aa97ac064bf1a1fe689dd9",
+    "rubricRevision": "sha256:3e6e948f593290c866b006203c8eb5cc806325995b7af1faeb7deaec46f8dcee",
+    "fingerprint": "sha256:88dcc827a7f89a9072052ed22e0034a5ffb98eb5d399e2924fbd8c24275d7893",
+    "passedAt": "2026-12-26T01:45:42.458987Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 48,
+   "taskCoverage": 1,
+   "handedInTurn": 49,
+   "evaluatedInTurn": 49,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 49,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 49,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0fb47e18073307e505964edb5d9a5906dc986a10d6aa97ac064bf1a1fe689dd9",
+    "rubricRevision": "sha256:3e6e948f593290c866b006203c8eb5cc806325995b7af1faeb7deaec46f8dcee",
+    "fingerprint": "sha256:88dcc827a7f89a9072052ed22e0034a5ffb98eb5d399e2924fbd8c24275d7893",
+    "passedAt": "2026-12-26T01:45:42.458987Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+   "toTitle": "Oberflächeninhalt gerader Prismen berechnen",
+   "to": {
+    "block": "surface-areas-of-right-prisms-and-right-cylinders",
+    "unitId": "5412b2ff-25d0-5741-a8ab-c4f325ae1f7b"
+   },
+   "turn": 49,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "743e5470-ff39-551e-9aba-529656418c66",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 47,
+   "goalId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "f1348d40-3872-5e44-8892-3600c811796f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:43:38.229Z",
+   "endedAt": "2026-12-26T01:44:32.673Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:44:33.190Z",
+   "endedAt": "2026-12-26T01:45:48.131Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "570d5931-f126-5bb4-8b7f-db236d6b727f": "Eine Kreistangente im Berührpunkt konstruieren",
+  "743e5470-ff39-551e-9aba-529656418c66": "Kreistangenten von einem äußeren Punkt konstruieren",
+  "6f068f99-ac51-545c-9a2d-7d35c04c24e2": "Leinen und Zaun am runden Zelt",
+  "f1348d40-3872-5e44-8892-3600c811796f": "Oberflächeninhalt gerader Prismen berechnen",
+  "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b": "Wie weit reicht der Akku?"
+ },
+ "cost": {
+  "coachUsd": 0.4563,
+  "learnerUsd": 0.1075,
+  "totalUsd": 0.5638
+ },
+ "startedAt": "2026-12-26T01:43:38.229Z",
+ "finishedAt": "2026-12-26T01:45:48.131Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nTom hat mit seiner Behauptung recht, aber sein Grund ist falsch.\n\n- Die Zuordnung Uhrzeit → Reichweite ist keine Funktion, weil zur Eingabe 9 Uhr zwei Werte gehören: 40 km (Nord) und 55 km (Süd). Bei 11 Uhr ist es genauso (20 km und 40 km).\n- Dass die 40 zweimal vorkommt, ist nicht das Problem. Verschiedene Eingaben (9 Uhr und 11 Uhr) dürfen denselben Ausgabewert haben. Verboten ist nur, dass eine Eingabe zwei verschiedene Werte hat.\n\n**B.**\n**Erklärung für die Fahrerin:** „$r(x)=40$?“ fragt: **Zu welchen Uhrzeiten zeigt das Display von Rad West noch 40 km Reichweite?**\n\n- $r$ ist der Name für die Zuordnung Zeit → Reichweite.\n- Das $x$ in der Klammer ist die Zeit in Stunden nach 8 Uhr. Sie ist hier gesucht.\n- Die $40$ ist die Reichweite in km, die vorgegeben ist.\n\n**Ablesen:** Die waagerechte Linie bei 40 trifft den Graphen dreimal, bei $x=1$, $x=4$ und $x=8$. Das ist also um **9 Uhr, 12 Uhr und 16 Uhr**.\n\nProbe:\n- $60-20\\cdot1=40$\n- $20+10\\cdot2=40$\n- $60-10\\cdot2=40$\n\n**Beispiel 13 Uhr:** Das sind 5 Stunden nach 8 Uhr, und am Graphen lese ich $r(5)=50$ ab. Um 13 Uhr zeigt das Display also 50 km.\n\n**C.**\nSelin hat nicht recht. Ich prüfe die Mitte:\n\n$$L(5)=0{,}8\\cdot5\\cdot(20-5)=4\\cdot15=60$$\n\nAuf ihrer Strecke wären es bei $x=5$ aber nur 40 km. Anfang und Ende stimmen ($L(0)=0$, $L(10)=0{,}8\\cdot10\\cdot10=80$), dazwischen verläuft der Graph aber anders, nämlich hier oberhalb der Strecke.\n\n**Für das Laden heißt das:** Es geht nicht gleichmäßig. In den ersten 5 Stunden kommen 60 km dazu, in den nächsten 5 Stunden nur noch 20 km. Am Anfang lädt der Akku also schneller, und nach der halben Ladezeit hat man schon drei Viertel der Reichweite.\n\n**D.**\n$x$ ist die bergauf gefahrene Strecke in km, $R(x)$ die angezeigte Reichweite in km. Die Reichweite hängt von der gefahrenen Strecke ab.\n\nDie Reichweite am Anfang kenne ich nicht, ich nenne sie $a$:\n\n$$a-1{,}5\\cdot12=27$$\n$$a-18=27$$\n$$a=45$$\n\n$$R(x)=45-1{,}5x$$\n\nProbe: $R(12)=45-18=27$, das passt.\n\nDie Gleichung gilt nur für die Bergauffahrt und höchstens für $0\\le x\\le 30$, denn bei 30 km ist die Reichweite 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nZum Bestehen brauchtest du 10 Punkte. Nach meiner Einschätzung beherrschst du „Wie weit reicht der Akku?“, und das ist gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---:|---|\n| **A** | 3 / 3 | Du hast Toms Grund zurückgewiesen und den richtigen genannt: Zu 9 Uhr gehören zwei Reichweiten. Du hast auch gesagt, dass seine Behauptung trotzdem stimmt. |\n| **B** | 3 / 3 | Du hast $x$ und die $40$ verständlich erklärt, alle drei Zeiten gefunden (9, 12 und 16 Uhr) und $r(5)=50$ als Beispiel geschrieben. |\n| **C** | 3 / 3 | $L(5)=60$ liegt nicht auf Selins Strecke, denn dort wären es 40 km. Du hast das auch für das Laden gedeutet. |\n| **D** | 3 / 3 | Du hast den Anfangswert 45 km erschlossen, $R(x)=45-1{,}5x$ aufgestellt und die Abhängigkeit benannt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In C hast du mehr gezeigt als verlangt: In den ersten 5 Stunden kommen 60 km dazu, in den nächsten 5 nur 20 km. In D kam dein Gültigkeitsbereich $0\\le x\\le 30$ als sinnvolle Ergänzung dazu.\n\nAls Nächstes kommt ein neues Thema aus der Geometrie: **Eine Kreistangente im Berührpunkt konstruieren**. Dafür brauchst du Zirkel, Geodreieck und kariertes Papier.\n\nIst es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Kreistangente im Berührpunkt konstruieren\n\nVon vorn gesehen ist ein Schwungrad ein Kreis. Auf dem Plan liegt seine Mitte bei $M(4\\mid3)$, der Radius ist $5\\,\\mathrm{cm}$, und eine Einheit ist $1\\,\\mathrm{cm}$. Eine gerade Latte soll das Rad im Randpunkt $P(7\\mid7)$ **berühren, aber nirgends hineinragen**. Die Gerade, auf der die Latte dann liegt, heißt Tangente, und $P$ ist der Berührpunkt.\n\n**Was ist deine erste Idee: Wie würdest du diese Gerade genau konstruieren, statt das Lineal nur nach Augenmaß anzulegen?**\n\nProbier es gern auf Kästchenpapier aus. Du kannst deine Schritte beschreiben oder ein Foto schicken. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es gemeinsam an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1348d40-3872-5e44-8892-3600c811796f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich zeichne die Strecke von M nach P und lege dann in P mit dem Geodreieck eine Gerade an, die senkrecht (90°) auf MP steht. Ich glaube, das ist die Tangente, weil die Latte sonst schräg in das Rad hineinragen würde.",
+   "coach": [
+    "Deine Konstruktion stimmt: Strecke $MP$ zeichnen und in $P$ die Senkrechte dazu anlegen.\n\nDeine Begründung geht in die richtige Richtung: Eine schräge Gerade durch $P$ würde ins Rad schneiden. Offen ist aber noch, warum **deine senkrechte** Gerade das nirgends tut.\n\n**Nimm irgendeinen anderen Punkt $X$ auf deiner Geraden, also nicht $P$. Wie kannst du ohne Messen begründen, ob $X$ innerhalb, auf oder außerhalb des Kreises liegt?**\n\nTipp: Schau dir das Dreieck $MPX$ an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Im Dreieck MPX ist bei P ein rechter Winkel, weil meine Gerade senkrecht auf MP steht. Die Seite MX liegt diesem rechten Winkel gegenüber, ist also die Hypotenuse und damit die längste Seite.\n\nDeshalb gilt MX > MP = 5 cm, also liegt X außerhalb des Kreises.\n\nMit Pythagoras geht es auch: MX² = MP² + PX² = 25 + PX². Weil X nicht P ist, ist PX > 0, also MX² > 25 und damit MX > 5.\n\nDas gilt für jeden Punkt X auf der Geraden außer P. Die Gerade berührt den Kreis also nur in P und ragt nirgends hinein.",
+   "coach": [
+    "Stark, deine Begründung ist vollständig, und du hast sie sogar auf zwei Wegen geführt: über die Hypotenuse und mit Pythagoras. Damit ist klar, dass jeder Punkt außer $P$ außerhalb liegt.\n\nJetzt wende es selbst auf eine neue Situation an:\n\n**Das Lineal an der Dose**\n\nEine Konservendose steht auf Kästchenpapier. Ihr Rand ist ein Kreis um $M(6\\mid7)$ mit dem Radius $5\\,\\mathrm{cm}$, eine Einheit ist $1\\,\\mathrm{cm}$. Die Kante eines Lineals soll die Dose im Punkt $P(9\\mid3)$ berühren.\n\n1. Konstruiere die Kante. In welchem Punkt trifft sie die $x$-Achse?\n2. Auch $(13\\mid6)$ liegt auf der Kante. Begründe ohne zu messen, dass dieser Punkt außerhalb der Dose liegt.\n3. Ein anderes Lineal liegt an $P$ und $(12\\mid4)$ an. Berührt es die Dose nur?\n\nZeichne wirklich auf Kästchenpapier und schick mir am besten ein Foto. Schreib zu 2 und 3 kurz deine Begründung dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe es auf Kästchenpapier gezeichnet (1 cm = 1 Einheit). Ein Foto habe ich nicht, deshalb beschreibe ich es.\n\n**1. Konstruktion**\n- M(6|7) eingezeichnet, mit dem Zirkel den Kreis mit r = 5 cm gezogen und P(9|3) markiert.\n- Probe: Von M nach P sind es 3 nach rechts und 4 nach unten, also MP = √(9 + 16) = 5. P liegt auf dem Kreis.\n- Strecke MP gezeichnet und in P mit dem Geodreieck die Senkrechte dazu angelegt. Sie geht von P aus immer 4 nach rechts und 3 nach oben, oder umgekehrt 4 nach links und 3 nach unten.\n\nDie Kante trifft die x-Achse in **(5|0)**, denn (9 − 4 | 3 − 3) = (5|0).\n\n**2. Der Punkt X(13|6)**\nEr liegt auf der Kante, weil (9 + 4 | 3 + 3) = (13|6). Das Dreieck MPX hat bei P einen rechten Winkel, also ist MX die Hypotenuse und länger als MP = 5 cm. Mit Pythagoras: PX = 5, also MX² = 25 + 25 = 50 und MX ≈ 7,07 > 5. Der Punkt liegt außerhalb der Dose.\n\n**3. Das andere Lineal durch P und Q(12|4)**\nNein, es berührt die Dose nicht nur, sondern schneidet hinein. Von P nach Q geht es 3 nach rechts und 1 nach oben. Senkrecht zu MP wäre aber 4 nach rechts und 3 nach oben, also steht diese Gerade nicht senkrecht auf MP.\n\nZur Kontrolle bin ich von P aus in die andere Richtung gegangen, 3 nach links und 1 nach unten, und komme zu R(6|2). R liegt genau 5 cm unter M, also auch auf dem Kreis. Die Gerade trifft den Kreis damit in zwei Punkten, P und R, und verläuft dazwischen innerhalb der Dose.",
+   "coach": [
+    "Alles richtig: Konstruktion, $(5\\mid0)$, der Punkt außerhalb und auch das zweite Lineal. Besonders gut ist, dass du mit $R(6\\mid2)$ den zweiten Schnittpunkt wirklich gefunden und so nachgewiesen hast, dass die Gerade die Dose schneidet.\n\nEine Sache fehlt noch, nämlich die umgekehrte Richtung. Bisher kanntest du den Kreis und hast die Tangente gesucht. Jetzt ist es andersherum:\n\n**Der verschwundene Teller**\n\nEine gerade Tischkante berührt einen runden Teller im Punkt $B(6\\mid5)$. Die Kante verläuft außerdem durch $(9\\mid9)$. Der Teller hat den Radius $5\\,\\mathrm{cm}$, eine Einheit ist $1\\,\\mathrm{cm}$.\n\n**Wo kann der Mittelpunkt des Tellers liegen?** Konstruiere, gib alle möglichen Koordinaten an und begründe kurz, warum du so vorgehen darfst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Konstruktion** (Kästchenpapier, 1 cm = 1 Einheit)\n1. B(6|5) und Q(9|9) eingezeichnet und die Gerade durch beide gezogen (das ist die Tischkante).\n2. In B mit dem Geodreieck die Senkrechte zur Kante gezeichnet.\n3. Mit dem Zirkel um B einen Kreis mit r = 5 cm gezogen. Er schneidet die Senkrechte in zwei Punkten.\n\n**Ergebnis:** Der Mittelpunkt kann bei **M₁(10|2)** oder bei **M₂(2|8)** liegen.\n\n**Warum ich so vorgehen darf:** Die Kante berührt den Teller in B, ist dort also eine Tangente. Eine Tangente steht senkrecht auf dem Radius zum Berührpunkt, deshalb muss M auf der Senkrechten in B liegen. Außerdem ist M genau 5 cm von B entfernt. Auf der Senkrechten gibt es solche Punkte auf beiden Seiten der Kante, und aus der Aufgabe weiß man nicht, auf welcher Seite der Teller liegt.\n\n**Probe:** Von B nach Q geht es 3 nach rechts und 4 nach oben. Senkrecht dazu ist 4 nach rechts und 3 nach unten, also (10|2), oder 4 nach links und 3 nach oben, also (2|8). Beide Male ist der Abstand √(16 + 9) = 5.",
+   "coach": [
+    "Sehr gut, beide Mittelpunkte $M_1(10\\mid2)$ und $M_2(2\\mid8)$ stimmen. Du hast sauber begründet, warum $M$ auf der Senkrechten in $B$ liegen muss und warum es zwei Möglichkeiten gibt.\n\n**Das Lernziel „Eine Kreistangente im Berührpunkt konstruieren“ ist aus meiner Sicht erreicht und gespeichert.** Du hast die Tangente selbst konstruiert, begründet, warum sie den Kreis nur einmal trifft, eine falsche Lineallage entlarvt und aus der Tangente zurück auf den Mittelpunkt geschlossen.\n\nAls Nächstes käme **„Kreistangenten von einem äußeren Punkt konstruieren“**. Dabei kennst du den Berührpunkt noch nicht und musst ihn erst finden.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Tangente im Berührpunkt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "743e5470-ff39-551e-9aba-529656418c66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "743e5470-ff39-551e-9aba-529656418c66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Du hast heute richtig gut gearbeitet, vor allem deine Begründungen waren klar.\n\nDein erreichtes Lernziel ist gespeichert. Wenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) neu mit „Lernen starten“, denn die Lernsitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "743e5470-ff39-551e-9aba-529656418c66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kreistangenten von einem äußeren Punkt konstruieren\n\n**Die Frage dahinter:** Von einem Punkt außerhalb eines Kreises soll eine Gerade den Kreis gerade noch berühren. Wo liegt der Berührpunkt genau? Mit einem nach Augenmaß angelegten Lineal triffst du ihn nur ungefähr, mit einer Konstruktion findest du ihn sauber.\n\n**Deine Aufgabe: Was die Regentonne verdeckt**\n\nEine Kamera hängt über einem Hof in P(14 | 1). Zwischen ihr und der Hauswand steht eine Regentonne. Auf dem Plan ist sie ein Kreis um M(4 | 6) mit dem Radius 5 cm, eine Einheit ist 1 cm. Zwei gerade Blicklinien der Kamera gehen gerade noch an der Tonne vorbei.\n\n1. Konstruiere die beiden Punkte, in denen die Blicklinien die Tonne berühren, und gib sie an.\n2. Beschreibe deine Konstruktion.\n3. Woran erkennst du, dass die Blicklinien nicht in die Tonne laufen?\n\nZeichne am besten mit Zirkel und Geodreieck auf Kästchenpapier und schick mir ein Foto davon, dazu deine Beschreibung und Begründung.\n\nWenn dir noch nicht klar ist, wie du anfangen sollst, sag es einfach. Dann erkläre ich dir die Idee zuerst an einem anderen Beispiel. Du kannst mir auch erst deinen Ansatz nennen: Was weißt du über den Radius an der Stelle, an der eine Gerade den Kreis nur berührt?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "743e5470-ff39-551e-9aba-529656418c66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1348d40-3872-5e44-8892-3600c811796f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "743e5470-ff39-551e-9aba-529656418c66",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "743e5470-ff39-551e-9aba-529656418c66",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe auf Kästchenpapier gezeichnet (1 Einheit = 1 cm). Ein Foto kann ich gerade nicht schicken, deshalb beschreibe ich alles.\n\n**Idee:** Im Berührpunkt B steht die Tangente senkrecht auf dem Radius MB. Also muss der Winkel MBP 90° sein, und alle solchen Punkte liegen auf dem Thaleskreis über MP.\n\n**2. Konstruktion**\n1. M(4|6) und P(14|1) eingetragen und den Kreis um M mit r = 5 cm gezeichnet.\n2. Die Strecke MP gezeichnet (gemessen ca. 11,2 cm).\n3. Den Mittelpunkt von MP mit der Mittelsenkrechten konstruiert: N(9|3,5).\n4. Um N den Kreis durch M und P gezeichnet (r ≈ 5,6 cm).\n5. Die Schnittpunkte der beiden Kreise sind die Berührpunkte.\n6. Die Geraden PB₁ und PB₂ gezeichnet.\n\n**1. Berührpunkte** (abgelesen): **B₁(4|1)** und **B₂(8|9)**\n\n**3. Warum die Blicklinien nicht in die Tonne laufen**\nB₁ und B₂ liegen auf dem Thaleskreis, also ist dort der Winkel zwischen Radius und Blicklinie 90°. Damit ist der Abstand von M zur Geraden genau 5 cm, nämlich der Radius. Jeder andere Punkt der Geraden ist weiter als 5 cm von M entfernt und liegt deshalb außerhalb der Tonne. Die Gerade hat also nur den einen Punkt mit dem Kreis gemeinsam.\n\n**Probe**\n- B₁: (4−4)² + (1−6)² = 25, der Punkt liegt auf dem Kreis. MB₁ ist senkrecht und PB₁ waagerecht, also 90°.\n- B₂: 4² + 3² = 25, der Punkt liegt auch auf dem Kreis. Mit Pythagoras: PB₂² = 6² + 8² = 100, und 25 + 100 = 125 = MP² (10² + 5²). Also ist auch hier ein rechter Winkel.",
+   "coach": [
+    "**Alles richtig: B₁(4 | 1) und B₂(8 | 9).** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als erreicht gespeichert.\n\n- **Konstruktion:** Der Weg über die Mittelsenkrechte zu N(9 | 3,5) und den Thaleskreis ist vollständig und sauber.\n- **Begründung:** Besonders gut ist dein Schritt vom rechten Winkel zum Abstand: M ist von der Geraden genau 5 cm entfernt, alle anderen Punkte der Geraden liegen weiter weg. Damit ist klar, dass die Blicklinie die Tonne nur berührt.\n- **Probe:** Du hast für beide Punkte nachgerechnet, dass sie auf dem Kreis liegen und dass dort ein rechter Winkel ist. So verlässt du dich nicht nur auf das Ablesen.\n\nAls Nächstes steht die Prüfungsaufgabe **„Leinen und Zaun am runden Zelt“** an. Sie zählt 12 Punkte, und du bearbeitest sie wie in einer Klassenarbeit selbstständig und gibst einmal alles zusammen ab.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zu den Tangenten?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "743e5470-ff39-551e-9aba-529656418c66",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "743e5470-ff39-551e-9aba-529656418c66",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Leinen und Zaun am runden Zelt\n\n**Prüfungsaufgabe, maximal 12 Punkte**\n\nAuf einem Plan ist ein rundes Zelt ein Kreis um M(5 | 6) mit dem Radius 5 cm, eine Einheit ist 1 cm.\n\n**A.** Ein gerader Weg geht durch (12 | 0) und (18 | 8). Parallel dazu soll ein gerader Zaun stehen, der das Zelt in genau einem Punkt berührt. Welche Punkte kommen dafür infrage? Begründe. Woher weißt du, dass der Zaun sonst nirgends an das Zelt kommt?\n\n**B.** In P(3 | 17) steckt ein Pflock. Von dort laufen zwei Leinen geradeaus und berühren das Zelt gerade noch. Konstruiere die beiden Berührpunkte und gib sie an. Beschreibe und begründe deine Konstruktion. Anlegen nach Augenmaß genügt nicht.\n\n**C.** Nele sucht die Berührpunkte aus Teil B anders. Sie zeichnet durch M eine Gerade senkrecht zu MP und nimmt die beiden Punkte, in denen sie den Zeltrand schneidet. „Dort ist das Zelt am breitesten“, sagt sie. Hat sie so die Berührpunkte gefunden? Begründe. Wie verläuft eine Linie, die von P geradeaus zu einem von Neles Punkten geht?\n\n**D.** Zwei andere Leinen kommen von einem gemeinsamen Pflock. Sie berühren das Zelt in A(10 | 6) und in B(2 | 10). Wo steckt dieser Pflock? Begründe. Wie lang sind die beiden Leinen auf dem Plan?\n\nStichworte genügen. Du kannst alles als Text abgeben, deine Zeichnung bleibt bei dir.\n\nBearbeite die Aufgabe selbstständig und schick mir alle vier Teile zusammen in einer Abgabe. Bewertet wird erst danach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Leinen und Zaun am runden Zelt** (Kästchenpapier, 1 Einheit = 1 cm, Kreis um M(5|6) mit r = 5 cm)\n\n**A. Zaun**\n\n*Konstruktion:* Den Weg durch (12|0) und (18|8) gezeichnet. Mit dem Geodreieck die Senkrechte zum Weg durch M gezeichnet. Sie schneidet den Kreis in **(9|3)** und **(1|9)**. Durch beide Punkte habe ich die Parallele zum Weg gezeichnet. Beide Punkte kommen infrage, je nachdem, auf welcher Seite des Zelts der Zaun stehen soll.\n\n*Begründung:* Eine Tangente steht senkrecht auf dem Radius zum Berührpunkt. Der Zaun ist parallel zum Weg, also muss dieser Radius auch senkrecht zum Weg sein.\n\n*Probe:* Der Weg steigt 4 auf 3 nach rechts. Von M nach (9|3) sind es 4 nach rechts und 3 nach unten. Das ist senkrecht dazu, und die Länge ist √(16+9) = 5.\n\n*Sonst nirgends:* Der Abstand von M zum Zaun ist genau 5 cm. Jeder andere Punkt des Zauns ist weiter von M entfernt und liegt außerhalb des Zelts.\n\n**B. Leinen**\n\n*Konstruktion:*\n1. P(3|17) eingetragen und MP gezeichnet.\n2. Mit der Mittelsenkrechten den Mittelpunkt N(4|11,5) konstruiert.\n3. Thaleskreis um N durch M und P gezeichnet (r ≈ 5,6 cm).\n4. Seine Schnittpunkte mit dem Zeltkreis sind die Berührpunkte: **B₁(9|9)** und **B₂(0,2|7,4)**.\n\n*Begründung:* Auf dem Thaleskreis ist der Winkel MBP = 90°. Die Leine PB steht also senkrecht auf dem Radius MB und ist eine Tangente.\n\n*Probe:* MP² = 2² + 11² = 125.\n- B₁: MB₁² = 4² + 3² = 25 und PB₁² = 6² + 8² = 100, zusammen 125.\n- B₂: MB₂² = 4,8² + 1,4² = 25 und PB₂² = 2,8² + 9,6² = 100, zusammen 125.\n\n**C. Neles Idee**\n\nNein, das sind nicht die Berührpunkte. Ihre Punkte liegen bei etwa (9,9|6,9) und (0,1|5,1).\n\nIst Q einer ihrer Punkte, dann hat das Dreieck PMQ den rechten Winkel bei **M**. Der Winkel bei Q ist dann kleiner als 90°. Für eine Tangente müsste er aber genau 90° sein.\n\nDie Linie von P nach Q läuft deshalb **durch das Zelt**: Sie geht schon vor Q in den Kreis hinein und kommt bei Q wieder heraus. Sie ist eine Sekante. Ihr Abstand zu M ist kleiner als 5 cm (ungefähr 4,6 cm).\n\nDas Zelt ist dort zwar „am breitesten“, aber die Leinen laufen von P aus nicht parallel, sondern aufeinander zu. Sie berühren das Zelt deshalb schon etwas näher bei P.\n\n**D. Gemeinsamer Pflock**\n\nDer Pflock steckt im Schnittpunkt der beiden Tangenten in A und B, also der Senkrechten zu MA in A und zu MB in B.\n- In A(10|6) ist der Radius waagerecht, die Tangente also senkrecht: x = 10.\n- In B(2|10) geht der Radius von M aus 3 nach links und 4 nach oben. Die Tangente geht deshalb 4 nach rechts und 3 nach oben. Zweimal dieser Schritt führt von (2|10) nach (10|16).\n\nDer **Pflock steckt in (10|16)**.\n\n*Längen:*\n- Von A aus: 16 − 6 = **10 cm**\n- Von B aus: √(8² + 6²) = **10 cm**\n\nBeide Leinen sind auf dem Plan gleich lang.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung sitzt das, und die Aufgabe ist als erreicht gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Zaun** | 3 / 3 | Beide Punkte (9 \\| 3) und (1 \\| 9), begründet mit dem rechten Winkel und damit, dass alle anderen Zaunpunkte außerhalb liegen. |\n| **B. Leinen** | 3 / 3 | Thaleskreis um (4 \\| 11,5), beide Berührpunkte richtig und sauber begründet. |\n| **C. Neles Idee** | 3 / 3 | Du widersprichst zu Recht: Der rechte Winkel liegt bei M, also nicht bei ihrem Punkt, und die Linie läuft durch das Zelt. |\n| **D. Pflock** | 3 / 3 | Pflock in (10 \\| 16), beide Leinen 10 cm lang. |\n\n**Ein Fehler ohne Punktabzug:** In Teil C sind die Höhenwerte von Neles Punkten vertauscht. Richtig sind etwa **(9,9 | 5,1)** und **(0,1 | 6,9)**. Die Gerade senkrecht zu MP fällt nach rechts, der rechte Punkt muss also tiefer liegen als der linke. Nach den Koordinaten war nicht gefragt, und deine Begründung stimmt trotzdem.\n\n**Zum Vergleich mit der Musterlösung:** Du bist im Wesentlichen denselben Weg gegangen. Für A nutzt sie ein Argument, das du dir merken kannst: Für jeden anderen Zaunpunkt X ist MX die Hypotenuse in einem rechtwinkligen Dreieck und deshalb länger als der Radius. Das begründet genau deinen Satz „jeder andere Punkt ist weiter weg“.\n\nAls Nächstes käme **„Oberflächeninhalt gerader Prismen berechnen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch etwas zur Aufgabe fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+      "expectedStateVersion": 29,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 17.9
+   }
+  }
+ ]
+}

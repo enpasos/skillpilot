@@ -1,0 +1,992 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "871becc3-ea66-586f-a796-ef8b7b1e9211",
+ "label": "locating-x-intercepts-and-intersections-of-straight-lines",
+ "title": "Nullstellen und Schnittpunkte von Geraden",
+ "taskId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+ "contentSha256": "sha256:9967d0ff86dd1faa7c401460202e9d6d901d20abc0b3882625212072a48fddf1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns",
+   "linear-inequalities-and-their-solution-sets"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 23,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/autopilot/walk-autopilot-transcript-166.json",
+   "finalSha256": "sha256:7267b0181b1e0e083148c76a4667f65a7a56aaf04943a4038656b83391c550cd",
+   "sha256": "sha256:842be3425ec107e3c5a5df165357b72c46204745eb55909b64aa362a86ee70b3",
+   "bytes": 504599,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 115,
+   "firstGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+   "chosenBy": "backend",
+   "startedInTurn": 114
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+     "completed": true,
+     "turn": 117,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+     "completed": true,
+     "turn": 123,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+     "completed": true,
+     "turn": 125,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 118,
+   "conversation": 17,
+   "stoppedAtGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 119,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1dc14ebff28f9865965f6395a1ff80be8059ad353c0ad6d705b9ed6f29498f4e",
+    "rubricRevision": "sha256:a3b46be956a520ffe9757d0c5ae14e5e8276e0ff87da84588cef9ffecccbcfda",
+    "fingerprint": "sha256:3f1621bef47c5d30644f29c48783be6e756fe6ec2df2c2fad5a9c4a70a5c59dd",
+    "passedAt": "2026-12-26T02:00:07.371965Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 126,
+   "taskCoverage": 1,
+   "handedInTurn": 127,
+   "evaluatedInTurn": 127,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 127,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 127,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1dc14ebff28f9865965f6395a1ff80be8059ad353c0ad6d705b9ed6f29498f4e",
+    "rubricRevision": "sha256:a3b46be956a520ffe9757d0c5ae14e5e8276e0ff87da84588cef9ffecccbcfda",
+    "fingerprint": "sha256:3f1621bef47c5d30644f29c48783be6e756fe6ec2df2c2fad5a9c4a70a5c59dd",
+    "passedAt": "2026-12-26T02:00:07.371965Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+   "toTitle": "Lineare Gleichungssysteme lösen und deuten",
+   "to": {
+    "block": "two-linear-equations-in-two-unknowns",
+    "unitId": "18eaf65a-60da-556f-97eb-76f83130cfb2"
+   },
+   "turn": 127,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 114,
+   "goalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 117,
+   "goalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 123,
+   "goalId": "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 125,
+   "goalId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 127,
+   "goalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:57:53.991Z",
+   "endedAt": "2026-12-26T01:58:28.384Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:58:28.950Z",
+   "endedAt": "2026-12-26T02:00:12.148Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4acca6ef-5344-4dd1-b53d-506907573cf7": "Nullstellen linearer Funktionen berechnen",
+  "2f598bc7-c117-47d7-bb81-0f08ad679b91": "Schnittpunkte zweier Geraden berechnen",
+  "f0f9c084-631f-5c04-a1c2-93b6b548dd32": "Probe durch Einsetzen durchführen",
+  "3d85e000-41f6-5ebe-996d-fa2d730b0690": "Zwei Planschbecken werden leer",
+  "546bf0b3-6921-416b-a2ef-8fd37d429dc7": "Lineare Gleichungssysteme lösen und deuten",
+  "52789185-5518-5500-b34d-896752545c0a": "Der Akku am Leihrad",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.5808,
+  "learnerUsd": 0.0892,
+  "totalUsd": 0.67
+ },
+ "startedAt": "2026-12-26T01:57:53.991Z",
+ "finishedAt": "2026-12-26T02:00:12.148Z",
+ "transcript": [
+  {
+   "index": 114,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gleichung**\n\ns = Strecke seit dem Start in km, L = Ladung\n\nÄnderung pro km: m = (48 − 72) : (28 − 12) = −24 : 16 = −1,5\n\nVon 12 km auf 0 km zurückrechnen: b = 72 + 12 · 1,5 = 90\n\n**L = 90 − 1,5s**\n\nProbe: 90 − 1,5 · 28 = 90 − 42 = 48 ✓\n\nBeim Start zeigte der Akku **90**.\n\n**B. Grenzen**\n\n**0 ≤ s ≤ 60**\n\n- Untere Grenze s = 0: Die Strecke zählt erst ab dem Start. Was davor war, weiß ich nicht (der Akku war ja nicht voll).\n- Obere Grenze s = 60: Dann ist der Akku leer, denn 90 − 1,5s = 0 ergibt s = 60. Eine Ladung unter 0 gibt es nicht.\n\nDas gilt \"höchstens\", also nur, wenn der Verbrauch pro km wirklich immer gleich bleibt.\n\n**C. Rückgaberegel**\n\nx = weitere Kilometer nach den 28 km\n\n**48 − 1,5x ≥ 15** (mit x ≥ 0)\n\nIch nehme eine Ungleichung, weil \"mindestens 15\" nicht nur einen einzigen Wert erlaubt, sondern alle Ladungen ab 15. Gesucht sind also alle Strecken, die noch erlaubt sind.\n\n48 − 1,5x ≥ 15 | − 48\n−1,5x ≥ −33 | : (−1,5), Zeichen dreht sich um\nx ≤ 22\n\nIch kann noch **höchstens 22 km** weiterfahren (insgesamt 50 km).\n\nProbe: 48 − 1,5 · 22 = 48 − 33 = 15 ✓\n\n**D. Kaya**\n\nKaya hat übersehen, dass ihr Akku beim Start nicht 0 anzeigte, sondern einen Anfangswert hatte. 55 ist die Ladung, die nach 20 km noch **übrig** ist, nicht die verlorene Ladung. 55 : 20 sagt deshalb nichts über den Verbrauch.\n\nDer Verbrauch ist wie bei mir 1,5 pro km. Startwert: 55 + 20 · 1,5 = 85\n\n**L = 85 − 1,5s**\n\nProbe: 85 − 1,5 · 20 = 85 − 30 = 55 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Der Akku am Leihrad“ nach meiner Bewertung erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | Verlust von 1,5 pro km, korrekt zum Start zurückgerechnet, L = 90 − 1,5s und Startladung 90 |\n| **B** | 3 / 3 | 0 ≤ s ≤ 60, beide Grenzen aus der Situation begründet |\n| **C** | 3 / 3 | Richtige Ungleichung, „mindestens“ erklärt, Zeichen beim Teilen umgedreht, noch 22 km |\n| **D** | 3 / 3 | 55 als restliche Ladung erkannt und L = 85 − 1,5s aufgestellt |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In C hast du x für die *weiteren* Kilometer gewählt (48 − 1,5x ≥ 15). Die Musterlösung zählt ab dem Start (90 − 1,5x ≥ 15) und kommt so auf 50 km insgesamt, also ebenfalls noch 22 km. Beides ist richtig, weil du deine Variable klar benannt hast.\n\nAls Nächstes käme **„Nullstellen linearer Funktionen berechnen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "52789185-5518-5500-b34d-896752545c0a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "52789185-5518-5500-b34d-896752545c0a",
+      "expectedStateVersion": 60,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "52789185-5518-5500-b34d-896752545c0a",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nullstellen linearer Funktionen berechnen\n\nDu kannst schon Geradengleichungen aufstellen und lineare Gleichungen lösen. Beides kommt hier zusammen. Probier es an dieser Frage aus:\n\n> In einem Fass sind 36 Liter Apfelschorle. Aus dem Hahn laufen in jeder Minute 0,8 Liter. Nach x Minuten sind noch **y = −0,8x + 36** Liter im Fass.\n\n**Wann ist das Fass leer? Und wo würdest du diesen Moment im Graphen der Funktion finden?**\n\nSchreib einfach deinen Rechenweg oder deine erste Idee auf, auch wenn du noch unsicher bist. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0f9c084-631f-5c04-a1c2-93b6b548dd32"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das Fass ist leer, wenn nichts mehr drin ist, also y = 0:\n\n0 = −0,8x + 36 | −36\n−36 = −0,8x | : (−0,8)\nx = 45\n\nProbe: −0,8 · 45 + 36 = −36 + 36 = 0. Das Fass ist also nach **45 Minuten** leer.\n\nIm Graphen ist das der Punkt, an dem die Gerade die x-Achse schneidet, also (45 | 0), weil dort die Höhe y gleich null ist.",
+   "coach": [
+    "Richtig, das Fass ist nach 45 Minuten leer. Du hast y = 0 gesetzt, sauber umgeformt, mit der Probe geprüft und den Moment als Schnittpunkt (45 | 0) mit der x-Achse gedeutet. Die Zahl **45**, also die x-Koordinate dieses Punktes, heißt **Nullstelle** der Funktion.\n\nDamit ist diese Aufgabe gelöst. Für das ganze Lernziel möchte ich noch sehen, dass du das auch in einer neuen Situation sicher anwendest:\n\n**Das Guthaben fürs Leihrad**\n\nAuf dem Konto für ein Leihrad sind 27 Euro. Jede Minute Fahrt kostet 0,18 Euro. Nach x Minuten Fahrt sind noch **y = −0,18x + 27** Euro da.\n\n**a)** Berechne die Nullstelle. Was bedeutet sie für die Fahrt, und welcher Punkt des Graphen gehört dazu?\n\n**b)** Alina sagt: „Die Nullstelle ist 27, denn dort beginnt der Graph.“ Was verwechselt sie?\n\n**c)** Berechne auch die Nullstelle von y = 0,5x + 4. Trifft dieser Graph die x-Achse links oder rechts vom Ursprung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Das Guthaben ist aufgebraucht, wenn y = 0 ist:\n\n0 = −0,18x + 27 | −27\n−27 = −0,18x | : (−0,18)\nx = 150\n\nProbe: −0,18 · 150 + 27 = −27 + 27 = 0 ✓\n\nDie Nullstelle ist **150**. Nach 150 Minuten Fahrt (also 2,5 Stunden) ist kein Geld mehr auf dem Konto. Dazu gehört der Punkt **(150 | 0)**, wo der Graph die x-Achse schneidet.\n\n**b)** Alina verwechselt die Nullstelle mit dem **y-Achsenabschnitt**. Die 27 ist der Wert für x = 0, also das Startguthaben von 27 € beim Punkt (0 | 27) auf der y-Achse. Bei der Nullstelle ist dagegen y = 0, und gesucht ist der x-Wert.\n\n**c)** 0 = 0,5x + 4 | −4\n−4 = 0,5x | : 0,5\nx = −8\n\nProbe: 0,5 · (−8) + 4 = −4 + 4 = 0 ✓\n\nDie Nullstelle ist **−8**. Der Graph trifft die x-Achse bei (−8 | 0), also **links** vom Ursprung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig:\n\n- **a)** Du hast die Nullstelle 150 berechnet und geprüft, und du hast sie als Ende des Guthabens und als Punkt (150 | 0) gedeutet.\n- **b)** Du hast Nullstelle (y = 0) und y-Achsenabschnitt (x = 0) klar getrennt.\n- **c)** Du hast x = −8 mit dem richtigen Vorzeichen berechnet und den Punkt links vom Ursprung eingeordnet.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Nullstellen linearer Funktionen berechnen“**, und es ist als gemeistert gespeichert.\n\nJetzt ist noch **1 Lernkarte** aus dieser Einheit fällig. Danach käme **„Schnittpunkte zweier Geraden berechnen“**. Wollen wir so weitermachen, oder hast du noch Fragen zu den Nullstellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4acca6ef-5344-4dd1-b53d-506907573cf7",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0f9c084-631f-5c04-a1c2-93b6b548dd32"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 62,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schnittpunkte zweier Geraden berechnen\n\nStarten wir mit einer Frage: **Wann kosten zwei Taxis gleich viel?**\n\n- **Taxi Gelb:** 5 € Grundgebühr und 2 € je Kilometer, also $y = 2x + 5$\n- **Taxi Blau:** 3,20 € Grundgebühr und 2,60 € je Kilometer, also $y = 2{,}6x + 3{,}2$\n\nDabei ist $x$ die Strecke in Kilometern und $y$ der Preis in Euro. Jede Gleichung beschreibt eine Gerade.\n\n**Wie würdest du herausfinden, bei welcher Strecke beide gleich viel kosten, und was dann beide verlangen?** Probier es einfach, auch eine halbe Idee reicht. Wenn dir das Thema neu ist, sag „erklär es mir“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0f9c084-631f-5c04-a1c2-93b6b548dd32"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die beiden Terme gleichsetzen, weil beim Schnittpunkt für dasselbe x auch derselbe Preis y herauskommt:\n\n2x + 5 = 2,6x + 3,2  | −2x\n5 = 0,6x + 3,2  | −3,2\n1,8 = 0,6x  | :0,6\nx = 3\n\nDann setze ich x = 3 ein: y = 2 · 3 + 5 = 11.\nProbe mit Taxi Blau: 2,6 · 3 + 3,2 = 7,8 + 3,2 = 11. Das passt.\n\nBei 3 km kosten also beide Taxis 11 €, der Schnittpunkt ist S(3 | 11).",
+   "coach": [
+    "**Diese Aufgabe ist richtig gelöst.** \n\n- Du hast begründet, warum man gleichsetzt: Am Schnittpunkt gehört zum selben $x$ auch dasselbe $y$.\n- Du hast sauber umgeformt und nicht bei $x = 3$ aufgehört, sondern auch den Preis berechnet.\n- Deine Probe mit der zweiten Gleichung bestätigt $S(3 \\mid 11)$.\n\nFür das ganze Lernziel fehlt mir noch eine Anwendung in einer neuen Situation: Dort stellst du die Gleichungen selbst auf und deutest den Schnittpunkt auch für die beiden Graphen.\n\nDafür habe ich eine Aufgabe zu einem Wettschwimmen. **Wollen wir damit weitermachen**, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Wettschwimmen mit Vorsprung**\n\nIda und Noor schwimmen in einem $50\\,\\mathrm m$ langen Becken in dieselbe Richtung. Noor startet mit $9\\,\\mathrm m$ Vorsprung und schafft $1{,}2\\,\\mathrm m$ in jeder Sekunde. Ida startet am Beckenrand und schafft $1{,}5\\,\\mathrm m$ in jeder Sekunde.\n\n**a)** Stelle für beide eine Gleichung auf. Dabei ist $y$ der Abstand vom Startrand in Metern nach $x$ Sekunden.\n\n**b)** Berechne den Schnittpunkt der beiden Geraden. Was bedeutet er für die Graphen und für das Rennen?\n\n**c)** Holt Ida Noor auch bei $12\\,\\mathrm m$ Vorsprung noch im Becken ein?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** x = Zeit in Sekunden, y = Abstand vom Startrand in Metern. Der Vorsprung ist der Startwert, das Tempo ist die Steigung.\n- Noor: y = 1,2x + 9\n- Ida: y = 1,5x\n\n**b)** Gleichsetzen, weil beide dann zur selben Zeit am selben Ort sind:\n\n1,5x = 1,2x + 9  | −1,2x\n0,3x = 9  | :0,3\nx = 30\n\ny = 1,5 · 30 = 45\nProbe mit Noor: 1,2 · 30 + 9 = 36 + 9 = 45. Passt. Also **S(30 | 45)**.\n\nFür die Graphen: Die beiden Geraden schneiden sich in diesem Punkt. Davor liegt Noors Gerade oben, danach Idas, weil Idas steiler ist.\n\nFür das Rennen: Nach 30 s holt Ida Noor ein, und zwar 45 m vom Startrand entfernt. Das ist noch im Becken (45 m < 50 m), danach überholt Ida sie.\n\n**c)** Jetzt gilt für Noor y = 1,2x + 12.\n\n1,5x = 1,2x + 12  | −1,2x\n0,3x = 12  | :0,3\nx = 40\n\ny = 1,5 · 40 = 60\n\n**Nein**, im Becken holt Ida sie nicht mehr ein. Die Geraden schneiden sich zwar bei S(40 | 60), aber 60 m ist länger als das Becken (50 m).\n\nKontrolle: Noor ist nach (50 − 12) : 1,2 ≈ 31,7 s am Ende, Ida erst nach 50 : 1,5 ≈ 33,3 s. Noor kommt also vor Ida an.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, und nach meiner Einschätzung beherrschst du dieses Lernziel. Es ist gespeichert.** ✅\n\n- **a)** Du hast beide Gleichungen selbst aufgestellt und Vorsprung und Tempo richtig als Startwert und Steigung zugeordnet.\n- **b)** $S(30 \\mid 45)$ stimmt. Du hast die Probe gemacht und den Punkt für die Geraden und für das Rennen gedeutet.\n- **c)** Stark: Du hast erkannt, dass der Schnittpunkt $S(40 \\mid 60)$ rechnerisch existiert, aber außerhalb des Beckens liegt. Deine Kontrolle mit den Ankunftszeiten bestätigt das.\n\nAls Nächstes käme **„Probe durch Einsetzen durchführen“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei den Schnittpunkten bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2f598bc7-c117-47d7-bb81-0f08ad679b91",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Probe durch Einsetzen durchführen\n\nDie Probe kennst du schon aus deinen letzten Lösungen. Jetzt geht es darum, was sie verrät, wenn etwas **nicht** passt: Wo genau steckt dann der Fehler?\n\n**Wo treffen sich die Taxis?**\n\nZwei Taxis fahren auf derselben Straße aufeinander zu. Nach $x$ Minuten ist das rote Taxi $y = x + 3$ Kilometer vom Bahnhof entfernt, das blaue $y = -1{,}5x + 28$ Kilometer. Für den Treffpunkt stehen zwei Ergebnisse im Heft: $P(8 \\mid 11)$ und $Q(10 \\mid 15)$.\n\n**a)** Prüfe beide Punkte in beiden Gleichungen. Wo steckt jeweils der Fehler, in $x$ oder in $y$?\n\n**b)** Gib den richtigen Schnittpunkt an.\n\n**c)** Nun erfährst du: Das rote Taxi hält nach $9$ Minuten an. Was heißt das für dein Ergebnis?\n\nProbier es selbst und begründe kurz. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich setze beide Punkte in beide Gleichungen ein.\n\n**P(8 | 11)**\n- Rot: 8 + 3 = 11 ✓\n- Blau: −1,5 · 8 + 28 = 16 ≠ 11 ✗\n\nP liegt nur auf der roten Geraden. Der Fehler steckt im **x**: y = 11 wurde zu x = 8 richtig ausgerechnet, aber bei x = 8 sind die Taxis noch nicht am selben Ort. Weil x falsch ist, stimmt dann auch der Treffpunkt-Wert für y nicht.\n\n**Q(10 | 15)**\n- Rot: 10 + 3 = 13 ≠ 15 ✗\n- Blau: −1,5 · 10 + 28 = 13 ≠ 15 ✗\n\nBeide Gleichungen liefern bei x = 10 denselben Wert 13. Also ist x richtig und der Fehler steckt im **y**.\n\n**b)**\nx + 3 = −1,5x + 28  | +1,5x\n2,5x + 3 = 28  | −3\n2,5x = 25  | :2,5\nx = 10\n\ny = 10 + 3 = 13, Probe mit Blau: −15 + 28 = 13 ✓\nAlso **S(10 | 13)**.\n\n**c)** Das rote Taxi hält schon nach 9 Minuten, also vor den berechneten 10 Minuten. Die Gleichung y = x + 3 gilt dann nur bis x = 9, und S(10 | 13) ist nicht mehr der Treffpunkt.\n\nRot bleibt bei 9 + 3 = 12 km stehen. Ich nehme an, dass Blau weiterfährt:\n\n−1,5x + 28 = 12  | −28\n−1,5x = −16  | :(−1,5)\nx = 32/3 ≈ 10,67\n\nProbe: −1,5 · 32/3 + 28 = −16 + 28 = 12 ✓\n\nSie treffen sich also erst nach 10 Minuten und 40 Sekunden, 12 km vom Bahnhof entfernt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Auch diese Aufgabe sitzt: Nach meiner Einschätzung beherrschst du „Probe durch Einsetzen durchführen“. Das ist gespeichert.** ✅\n\n- **a)** Du hast beide Punkte in beide Gleichungen eingesetzt und richtig unterschieden: Bei $P$ ist $x$ falsch, bei $Q$ nur $y$.\n- **b)** $S(10 \\mid 13)$ stimmt, mit Probe.\n- **c)** Du hast erkannt, dass die rote Gleichung nach 9 Minuten nicht mehr gilt. Dass du sogar den neuen Treffzeitpunkt berechnet hast (10 min 40 s, unter deiner Annahme, dass Blau weiterfährt), war mehr als verlangt.\n\nAls Nächstes kommt eine **Prüfungsaufgabe**: „Zwei Planschbecken werden leer“ mit 12 Punkten. Sie läuft wie eine kleine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal ab, Hilfe und Besprechung gibt es danach.\n\n**Ist es für dich okay, damit zu starten**, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Planschbecken werden leer\n\n**Prüfungsaufgabe, 12 Punkte.** Bearbeite alle Teile allein und gib sie einmal gemeinsam ab. Du kannst alles als Text schreiben, bei Begründungen genügen Stichworte.\n\nIn einem Freibad werden zwei Planschbecken leer gepumpt. Beide Pumpen starten gleichzeitig und laufen gleichmäßig. Zu jedem Becken gehört ein Graph, der den Inhalt $y$ in Litern nach $x$ Minuten zeigt.\n\n| Becken | Inhalt beim Start | Abfluss je Minute |\n|---|---:|---:|\n| Nord | $480$ Liter | $16$ Liter |\n| Süd | $345$ Liter | $10$ Liter |\n\n**A.** Nach welcher Zeit ist in beiden Becken gleich viel Wasser? Wie viel ist es dann in jedem? Rechne und erkläre, was dein Ergebnis für die beiden Graphen bedeutet.\n\n**B.** Ein drittes Becken wird gefüllt. Für seinen Inhalt in Litern gilt $y = 12x + 90$. Dabei zählt $x$ die Minuten ab 10 Uhr. Der Zufluss ist immer gleich, und bevor er begann, war das Becken leer. Berechne die Nullstelle. Welcher Punkt des Graphen gehört dazu, und was geschah zu dieser Zeit?\n\n**C.** Die Graphen von Nord und Süd sollen sich genau auf der $x$-Achse schneiden. Beide Pumpen laufen wie bisher. Wie viel Wasser müsste dafür beim Start im Becken Süd sein? Zeige deine Rechnung. Was bedeutet das für die beiden Becken?\n\n**D.** Für zwei andere Becken gilt $y = -12x + 310$ und $y = -7x + 215$. Timo sagt: „Nach $15$ Minuten sind beide gleich voll, mit $110$ Litern. Meine Probe stimmt, denn $-7 \\cdot 15 + 215 = 110$.“ Was sagst du zu dieser Probe? Stimmen Zeit und Wassermenge? Falls nicht: Sind die Becken früher oder später gleich voll? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** x = Zeit in Minuten, y = Inhalt in Litern.\n- Nord: y = −16x + 480\n- Süd: y = −10x + 345\n\nGleich viel Wasser heißt gleiches y zur gleichen Zeit, also setze ich gleich:\n\n−16x + 480 = −10x + 345  | +16x\n480 = 6x + 345  | −345\n135 = 6x  | :6\nx = 22,5\n\ny = −16 · 22,5 + 480 = 120\nProbe mit Süd: −10 · 22,5 + 345 = 120 ✓\n\nNach **22,5 Minuten** (22 min 30 s) sind in jedem Becken **120 Liter**. Die beiden Graphen schneiden sich in S(22,5 | 120). Davor liegt die Gerade von Nord höher (mehr Wasser), danach die von Süd, weil Nord schneller leer wird.\n\n**B.**\n12x + 90 = 0  | −90\n12x = −90  | :12\nx = −7,5\n\nProbe: 12 · (−7,5) + 90 = 0 ✓\n\nZur Nullstelle gehört der Punkt **N(−7,5 | 0)**. 7,5 Minuten vor 10 Uhr, also um **9:52:30 Uhr**, war das Becken leer und der Zufluss begann.\n\n**C.** Auf der x-Achse ist y = 0, also müssen beide Becken gleichzeitig leer sein.\n\nNord: −16x + 480 = 0, also x = 30.\nSüd mit Startmenge b: −10 · 30 + b = 0, also b = **300 Liter**.\n\nProbe: −10 · 30 + 300 = 0 ✓\n\nDie Graphen schneiden sich dann in (30 | 0). Beide Becken sind nach 30 Minuten gleichzeitig leer. Vorher ist in Nord immer mehr Wasser als in Süd.\n\n**D.** Timos Probe reicht nicht, weil er nur in die zweite Gleichung eingesetzt hat. Ein Schnittpunkt muss beide erfüllen.\n\nErste Gleichung: −12 · 15 + 310 = 130 ≠ 110.\n\nNach 15 Minuten sind also 130 Liter im ersten und 110 Liter im zweiten Becken. Sie sind **noch nicht** gleich voll. Das erste hat 20 Liter mehr, verliert aber je Minute 5 Liter mehr als das zweite. Deshalb sind sie erst **später** gleich voll, nämlich 20 : 5 = 4 Minuten danach.\n\nKontrolle durch Rechnen:\n−12x + 310 = −7x + 215  | +12x − 215\n95 = 5x\nx = 19\n\ny = −12 · 19 + 310 = 82, und −7 · 19 + 215 = 82 ✓\n\nZeit und Wassermenge sind also beide falsch. Richtig ist: nach **19 Minuten** mit je **82 Litern**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** 🎉 Nach meiner Einschätzung beherrschst du „Zwei Planschbecken werden leer“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Gleich viel Wasser | 3 / 3 | $S(22{,}5 \\mid 120)$ berechnet, geprüft, mit Minuten und Litern und für die Graphen gedeutet |\n| **B** Nullstelle | 3 / 3 | $N(-7{,}5 \\mid 0)$ bestimmt und richtig gedeutet: Der Zufluss begann um 9:52:30 Uhr. |\n| **C** Schnitt auf der $x$-Achse | 3 / 3 | Die gemeinsame Nullstelle $30$ genutzt, $300$ Liter bestimmt, beide Becken gleichzeitig leer |\n| **D** Timos Probe | 3 / 3 | Die fehlende Probe in der ersten Gleichung erkannt, „später“ begründet, Zeit und Wassermenge widerlegt |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr. In D braucht man die genauen Werte gar nicht: Dass bis zum Treffen weiter Wasser abläuft, reicht schon als Grund, warum auch $110$ Liter nicht stimmen. Du hast zusätzlich $19$ Minuten und $82$ Liter berechnet, das belegt es ebenso.\n\nAls Nächstes käme **„Lineare Gleichungssysteme lösen und deuten“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfungsaufgabe klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+      "expectedStateVersion": 65,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d85e000-41f6-5ebe-996d-fa2d730b0690",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 9.4
+   }
+  }
+ ]
+}

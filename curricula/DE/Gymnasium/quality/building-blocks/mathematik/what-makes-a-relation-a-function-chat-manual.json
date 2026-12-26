@@ -1,0 +1,2035 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "dd341db1-554d-50e6-8541-97220ffc59bc",
+ "label": "what-makes-a-relation-a-function",
+ "title": "Was eine Funktion eindeutig macht",
+ "taskId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+ "contentSha256": "sha256:e3c95df2a4fc45ea9437b0f935f9b32c3323ce1bc6490cc2d15e4e806b59f7f8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 158,
+  "conversations": 21,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/manual/walk-manual-transcript-158.json",
+   "finalSha256": "sha256:e0a4a434160c3e14e18cf9cf7844e85463e45f23810979ab478bbd5e08d0a171",
+   "sha256": "sha256:de7e3e99ff9b20208fe9ac30e3d38b1c9a7c24c91c7979094c57ce59c66facbd",
+   "bytes": 580519,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+     "completed": true,
+     "turn": 18,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e02c58a2-2a32-49bd-b110-7b307e0317fb",
+     "completed": true,
+     "turn": 21,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+     "completed": true,
+     "turn": 24,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+     "completed": true,
+     "turn": 32,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+     "completed": true,
+     "turn": 35,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+     "completed": true,
+     "turn": 38,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 26,
+   "conversation": 3,
+   "stoppedAtGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 27,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:00e4b989ab9fe70d09f154daeb59b89724ccb2491610e971e1f0a6cd6de17412",
+    "rubricRevision": "sha256:785fc8f59aca1f534322d9936a7e3ca15d404c732ead16252a039ddea1052bb6",
+    "fingerprint": "sha256:790cee4c7f9b468359a2812f78945f6c497ba91db6bd30a8fb6d6b2622549bf7",
+    "passedAt": "2026-12-26T01:44:11.883876Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 39,
+   "taskCoverage": 1,
+   "handedInTurn": 40,
+   "evaluatedInTurn": 40,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 40,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 40,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:00e4b989ab9fe70d09f154daeb59b89724ccb2491610e971e1f0a6cd6de17412",
+    "rubricRevision": "sha256:785fc8f59aca1f534322d9936a7e3ca15d404c732ead16252a039ddea1052bb6",
+    "fingerprint": "sha256:790cee4c7f9b468359a2812f78945f6c497ba91db6bd30a8fb6d6b2622549bf7",
+    "passedAt": "2026-12-26T01:44:11.883876Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+   "toTitle": "Eine Kreistangente im Berührpunkt konstruieren",
+   "to": {
+    "block": "constructing-tangents-to-a-circle",
+    "unitId": "985fe33c-acc9-5e1a-b225-1e8c419a9c5a"
+   },
+   "turn": 41,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "e02c58a2-2a32-49bd-b110-7b307e0317fb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 25,
+   "goalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:39:19.051Z",
+   "endedAt": "2026-12-26T01:41:14.286Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:41:14.789Z",
+   "endedAt": "2026-12-26T01:44:28.984Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d": "Funktionen als eindeutige Zuordnungen charakterisieren",
+  "e02c58a2-2a32-49bd-b110-7b307e0317fb": "Abhängige und unabhängige Größen bei Funktionen unterscheiden",
+  "09f47964-2cd0-410e-93ee-9632b582fc91": "Funktionsbegriff und Darstellungen verstehen",
+  "aeae526e-b3a4-5a17-b177-351df0307cb9": "Notation adressatengerecht erläutern",
+  "c65ecabf-d00b-4e2d-99ae-b64692325ffb": "Funktionswerte berechnen",
+  "a8c42ee9-2898-4247-819f-c235032ac78a": "Funktionswerte aus Graphen ablesen",
+  "fde351a8-98b1-5d75-b4df-813beb2bbe3c": "Beziehungen im Modell formulieren",
+  "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b": "Wie weit reicht der Akku?",
+  "570d5931-f126-5bb4-8b7f-db236d6b727f": "Eine Kreistangente im Berührpunkt konstruieren",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "f1348d40-3872-5e44-8892-3600c811796f": "Oberflächeninhalt gerader Prismen berechnen"
+ },
+ "cost": {
+  "coachUsd": 1.5159,
+  "learnerUsd": 0.1696,
+  "totalUsd": 1.6855
+ },
+ "startedAt": "2026-12-26T01:39:19.051Z",
+ "finishedAt": "2026-12-26T01:44:28.984Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionen als eindeutige Zuordnungen charakterisieren\n\nVom Kreis geht es jetzt zu einer neuen Frage: Weißt du sicher, was herauskommt, wenn du etwas vorgibst?\n\n**Der Höchstpreis im Parkhaus**\nAn einem Parkhaus hängt diese Preistafel. Jede angefangene Stunde zählt als ganze Stunde. Länger als fünf Stunden darf niemand bleiben.\n\n| Stunden | Preis in Euro |\n|---:|---:|\n| $1$ | $2$ |\n| $2$ | $4$ |\n| $3$ | $6$ |\n| $4$ | $6$ |\n| $5$ | $6$ |\n\na) Begründe, dass die Zuordnung von den Stunden zum Preis eine Funktion ist, obwohl die $6$ dreimal vorkommt.\n\nb) Auf einem Kassenzettel steht nur der Preis. Ist auch die Zuordnung vom Preis zu den Stunden eine Funktion? Begründe.\n\nc) Nenne einen Preis, bei dem du die Stunden trotzdem sicher weißt.\n\nProbier es mit deinen eigenen Worten. Wenn du erst wissen möchtest, was eine Funktion genau ist, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e02c58a2-2a32-49bd-b110-7b307e0317fb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Funktionen als eindeutige Zuordnungen charakterisieren\n\nEin Thermometer auf dem Balkon misst von 9 bis 21 Uhr ohne Pause:\n\n| Uhrzeit | Temperatur in °C |\n|---:|---:|\n| 9 | 11 |\n| 12 | 16 |\n| 15 | 19 |\n| 18 | 16 |\n| 21 | 10 |\n\nDie Uhrzeit gibst du vor, sie ist der **Eingabewert**. Die Temperatur, die dazugehört, ist der **Ausgabewert**.\n\nEine Zuordnung heißt **Funktion**, wenn zu *jedem* zulässigen Eingabewert *genau ein* Ausgabewert gehört. Zulässig sind hier alle Zeiten von 9 bis 21 Uhr. Zu jeder dieser Zeiten hat es genau eine Temperatur, also ist „Uhrzeit → Temperatur“ eine Funktion.\n\n**Jetzt du:** Wir drehen die Richtung um und ordnen jeder Temperatur die Uhrzeiten zu, zu denen sie in der Tabelle steht. Ist „Temperatur → Uhrzeit“ auch eine Funktion? Begründe kurz mit Werten aus der Tabelle.\n\nEine erste Vermutung reicht. Wenn dir etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e02c58a2-2a32-49bd-b110-7b307e0317fb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, „Temperatur → Uhrzeit“ ist keine Funktion. Zur Temperatur 16 °C gehören in der Tabelle zwei Uhrzeiten, nämlich 12 Uhr und 18 Uhr. Bei einer Funktion darf es zu jedem Eingabewert aber nur genau einen Ausgabewert geben.",
+   "coach": [
+    "Richtig, und gut begründet: Ein einziger Eingabewert (16 °C) mit zwei Ausgabewerten (12 Uhr und 18 Uhr) reicht schon, damit es keine Funktion ist.\n\n**Nächste Aufgabe:** An einem Parkhaus hängt diese Preistafel. Jede angefangene Stunde zählt als ganze Stunde, und länger als fünf Stunden darf niemand bleiben. Zulässige Eingabewerte sind also 1, 2, 3, 4 und 5 Stunden.\n\n| Stunden | Preis in Euro |\n|---:|---:|\n| 1 | 2 |\n| 2 | 4 |\n| 3 | 6 |\n| 4 | 6 |\n| 5 | 6 |\n\na) Ist „Stunden → Preis“ eine Funktion? Begründe, und geh dabei darauf ein, dass die 6 dreimal vorkommt.\n\nb) Angenommen, auf der Tafel ist das Preisfeld bei 3 Stunden leer, es gilt also kein Preis dafür. Ist „Stunden → Preis“ für 1 bis 5 Stunden dann noch eine Funktion? Warum?\n\nc) In einem Koordinatensystem liegen genau diese vier Punkte: (1 | 3), (2 | 3), (4 | 1) und (4 | 5). Die erste Zahl ist jeweils der Eingabewert. Ist das der Graph einer Funktion? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ja, „Stunden → Preis“ ist eine Funktion. Zu jeder Stundenzahl von 1 bis 5 gehört genau ein Preis: 1→2 €, 2→4 €, 3→6 €, 4→6 €, 5→6 €. Dass die 6 dreimal vorkommt, stört nicht. Verschiedene Eingabewerte dürfen denselben Ausgabewert haben, nur ein Eingabewert darf nicht zwei verschiedene Ausgabewerte bekommen.\n\n**b)** Nein, dann ist es für 1 bis 5 Stunden keine Funktion mehr. 3 Stunden ist ein zulässiger Eingabewert, hat aber keinen Ausgabewert. Es muss zu *jedem* zulässigen Eingabewert genau einen geben.\n\n**c)** Nein, das ist kein Graph einer Funktion. Zum Eingabewert 4 gehören zwei Ausgabewerte, 1 und 5, denn die Punkte (4 | 1) und (4 | 5) liegen senkrecht übereinander. Dass (1 | 3) und (2 | 3) denselben Ausgabewert 3 haben, ist dagegen erlaubt.",
+   "coach": [
+    "Alle drei Antworten stimmen, und du hast sie sauber begründet:\n\n- **a)** Verschiedene Eingabewerte dürfen denselben Ausgabewert haben.\n- **b)** Fehlt zu einem zulässigen Eingabewert der Ausgabewert, ist es keine Funktion.\n- **c)** Zwei Punkte senkrecht übereinander verraten, dass ein Eingabewert zwei Ausgabewerte hat.\n\nDamit ist **„Funktionen als eindeutige Zuordnungen charakterisieren“** nach meiner Einschätzung gemeistert und gespeichert. 🎉\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema „Abhängige und unabhängige Größen bei Funktionen unterscheiden“ dran.\n\nWollen wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e02c58a2-2a32-49bd-b110-7b307e0317fb"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung für die eine fällige Lernkarte ist gestartet. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit den abhängigen und unabhängigen Größen weiter. Falls du kein Kartenfenster siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abhängige und unabhängige Größen bei Funktionen unterscheiden\n\nEine Kerze ist 20 cm hoch und wird beim Brennen jede Stunde 2 cm kürzer. Gibst du die **Brenndauer** vor, erfährst du daraus die **Höhe**:\n\n- Die Brenndauer ist die **unabhängige Größe**.\n- Die Höhe ist die **abhängige Größe**. Zu jeder Brenndauer gehört genau eine Höhe.\n\n„Nach 3 Stunden ist die Kerze 14 cm hoch“ kannst du auf drei Arten darstellen:\n\n| Darstellung | unabhängig: Stunden | abhängig: Höhe in cm |\n|---|---|---|\n| Wertetabelle | linke Spalte: 3 | rechte Spalte: 14 |\n| Punkt im Graphen (3 \\| 14) | 3 nach rechts (x-Achse) | 14 nach oben (y-Achse) |\n| Term 20 − 2x | x = 3 | Termwert: 20 − 2 · 3 = 14 |\n\nDie Rollen hängen aber nicht fest an den Größen. Bei einer Kerzenuhr liest du die Höhe ab, um die vergangene Zeit zu erfahren. Dann ist die Höhe vorgegeben und die Zeit hängt von ihr ab.\n\n**Jetzt du:** In einer Regentonne sind 90 Liter Wasser. Frida füllt daraus Gießkannen mit je 8 Litern. Für x volle Kannen gibt der Term 90 − 8x an, wie viele Liter noch in der Tonne sind.\n\na) Welche Größe ist hier unabhängig, welche abhängig?\n\nb) Zum Graphen gehört der Punkt (4 | 58). In der Wertetabelle steht in der Zeile mit 0 die 90. Was sagen der Punkt und die Zeile über das Gießen?\n\nc) Am Abend sollen genau 50 Liter übrig sein. Wie viele Kannen darf Frida füllen? Welche Größe ist bei dieser Frage vorgegeben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e02c58a2-2a32-49bd-b110-7b307e0317fb"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e02c58a2-2a32-49bd-b110-7b307e0317fb",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e02c58a2-2a32-49bd-b110-7b307e0317fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "09f47964-2cd0-410e-93ee-9632b582fc91"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e02c58a2-2a32-49bd-b110-7b307e0317fb",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e02c58a2-2a32-49bd-b110-7b307e0317fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Unabhängig ist die Anzahl x der vollen Kannen, abhängig ist die Wassermenge, die noch in der Tonne ist. Ich gebe die Kannenzahl vor und berechne daraus die Liter.\n\n**b)** Der Punkt (4 | 58) heißt: Nach 4 vollen Kannen sind noch 58 Liter in der Tonne (Probe: 90 − 8 · 4 = 58).\nDie Zeile 0 | 90 heißt: Bevor Frida eine Kanne gefüllt hat, sind 90 Liter in der Tonne.\n\n**c)** 90 − 8x = 50\n8x = 40\nx = 5\n\nFrida darf 5 Kannen füllen (Probe: 90 − 8 · 5 = 50). Hier ist die Wassermenge vorgegeben (50 Liter), und die Anzahl der Kannen hängt davon ab. Die Rollen sind also gegenüber a) vertauscht.",
+   "coach": [
+    "Alles richtig. Besonders gut ist, dass du bei **c)** gemerkt hast, dass sich die Rollen umkehren: Vorgegeben sind die 50 Liter, gesucht ist die Kannenzahl. Auch den Punkt und die Tabellenzeile hast du passend im Sachzusammenhang gedeutet.\n\nDamit ist **„Abhängige und unabhängige Größen bei Funktionen unterscheiden“** nach meiner Einschätzung gemeistert und gespeichert. 🎉\n\nIn dieser Einheit ist wieder **1 Lernkarte fällig**. Danach wäre als nächstes Thema „Funktionsbegriff und Darstellungen verstehen“ dran.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e02c58a2-2a32-49bd-b110-7b307e0317fb",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e02c58a2-2a32-49bd-b110-7b307e0317fb",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "09f47964-2cd0-410e-93ee-9632b582fc91"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung für die eine fällige Lernkarte ist gestartet. Bearbeite und bewerte sie im Kartenfenster.\n\nSchreib danach **„weiter“**, dann geht es mit „Funktionsbegriff und Darstellungen verstehen“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionsbegriff und Darstellungen verstehen\n\nDie Grundidee kennst du schon, jetzt geht es darum, wie **Term, Wertetabelle und Graph** dieselbe Funktion zeigen. Ein Beispiel: Ein Fahrradlicht hat noch Strom für 2 Stunden, und jede Stunde Laden bringt 3 Leuchtstunden dazu. Nach 4 Stunden ist der Akku voll. Die Ladezeit x geht also von 0 bis 4.\n\n- **Term:** 2 + 3x. Die Ergebnisse heißen **Funktionswerte**.\n- **Wertetabelle:** zum Beispiel 0 → 2, 1 → 5, 2 → 8, 4 → 14\n- **Graph:** die Strecke von (0 | 2) bis (4 | 14)\n\nDie drei gehören nur zusammen, wenn **alle** Wertepaare übereinstimmen. Ein einziges unpassendes Paar zeigt, dass es eine andere Funktion ist.\n\n**Jetzt du:** Ein Saugroboter fährt mit fast vollem Akku los. Dabei ist x die Fahrzeit in Minuten, von 0 bis 80. Dazu gibt es drei Blätter.\n\n**Blatt 1:** Der Akkustand in Prozent ist 96 − 1,2x.\n\n**Blatt 2:**\n\n| x | Akkustand in Prozent |\n|---:|---:|\n| 0 | 96 |\n| 20 | 72 |\n| 40 | 54 |\n| 80 | 0 |\n\n**Blatt 3:** Der Graph ist die Strecke von (0 | 96) bis (80 | 0).\n\na) Ein Blatt enthält einen Fehler. Finde und verbessere ihn.\n\nb) Wie voll ist der Akku nach 70 Minuten? Sag, welches Blatt du benutzt und warum.\n\nc) Warum beschreibt der Term eine Funktion?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "09f47964-2cd0-410e-93ee-9632b582fc91"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "aeae526e-b3a4-5a17-b177-351df0307cb9"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Fehler ist auf **Blatt 2**. Ich habe jede Zeile mit dem Term nachgerechnet:\n\n- x = 0: 96 − 1,2 · 0 = 96 ✓\n- x = 20: 96 − 24 = 72 ✓\n- x = 40: 96 − 48 = 48, in der Tabelle steht aber 54 ✗\n- x = 80: 96 − 96 = 0 ✓\n\nRichtig ist also **40 → 48**. Blatt 1 und Blatt 3 passen zusammen: Der Graph geht von (0 | 96) nach (80 | 0), und dazwischen ist er wie der Term eine gerade Linie.\n\n**b)** Ich benutze **Blatt 1**, den Term, weil 70 nicht in der Tabelle steht und ich am Graphen nur ungefähr ablesen könnte.\n96 − 1,2 · 70 = 96 − 84 = 12\nNach 70 Minuten hat der Akku noch **12 %**. Das passt, denn nach 80 Minuten ist er bei 0 %, und 10 Minuten verbrauchen 12 %.\n\n**c)** Für jede Fahrzeit x von 0 bis 80 Minuten kann ich x in 96 − 1,2x einsetzen und bekomme genau ein Ergebnis. Zu jedem zulässigen Eingabewert gehört also genau ein Akkustand, deshalb ist es eine Funktion.",
+   "coach": [
+    "Alle drei Teile stimmen:\n\n- **a)** Du hast jede Zeile nachgerechnet und den Fehler gefunden: Bei 40 Minuten sind es 48 %, nicht 54 %.\n- **b)** 12 % ist richtig, und den Term zu wählen ist gut begründet.\n- **c)** Du hast den entscheidenden Punkt genannt: Zu jeder zulässigen Eingabe gehört genau ein Funktionswert.\n\nDamit ist **„Funktionsbegriff und Darstellungen verstehen“** nach meiner Einschätzung gemeistert und gespeichert. 🎉\n\nAls nächstes Thema wäre „Notation adressatengerecht erläutern“ dran. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "aeae526e-b3a4-5a17-b177-351df0307cb9"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Notation adressatengerecht erläutern\n\nHier geht es darum, Zeichen so zu erklären, dass es **zu der Person passt, die fragt**. Ein Beispiel: T gibt die Temperatur eines Backofens nach x Minuten an, und im Heft steht T(6) = 140.\n\n- **T** ist der Name der Funktion.\n- **6** ist der Eingabewert, hier 6 Minuten.\n- **T(6)**, gelesen „T von 6“, ist der Funktionswert, hier 140 °C.\n\nWer nur backen will, braucht keine Zeichen: „Nach sechs Minuten ist der Ofen 140 Grad heiß.“ Wer die Schreibweise selbst lesen will, braucht die Zeichen erklärt, am besten mit einem zweiten Beispiel.\n\n**Jetzt du:** Der Akku von Kopfhörern wird voll geladen. Danach gibt K(x) an, für wie viele Stunden Musik er nach x Tagen ohne Ladegerät noch reicht. Im Chat einer Klasse steht: **K(2) = 11**.\n\na) Tante Rosa mag keine Formeln. Sie will nur wissen, ob die Musik für ihre Fahrt reicht. Schreibe ihr einen Satz.\n\nb) Ein Mitschüler will die Schreibweise selbst lesen können. Erkläre ihm K, die 2 und die 11. Denk dir noch ein zweites Beispiel aus und sag, was es bedeutet.\n\nc) Er fragt: „Heißt das nicht einfach K mal 2?“ Was antwortest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c65ecabf-d00b-4e2d-99ae-b64692325ffb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast heute drei Lernziele zu Funktionen gemeistert, sie sind gespeichert. Stark! 🎉\n\n„Notation adressatengerecht erläutern“ ist noch offen, die Kopfhörer-Aufgabe kannst du in Ruhe später lösen. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald und noch schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Notation adressatengerecht erläutern\n\nEs gehört zum Abschnitt „Was eine Funktion eindeutig macht“. Du übst, Zeichen so zu erklären, dass dein Gegenüber sie wirklich versteht.\n\n**Ein Beispiel:** Die Funktion \\(T\\) gibt an, wie warm ein Backofen (in °C) so viele Minuten nach dem Einschalten ist. Im Heft steht \\(T(6)=140\\).\n\n- \\(T\\) ist der Name der Funktion.\n- \\(6\\) ist die Eingabe, also die Zeit in Minuten.\n- \\(T(6)\\), gelesen „T von 6“, ist der Funktionswert zu dieser Eingabe.\n- \\(140\\) ist dessen Größe, also 140 °C.\n\nAchtung: \\(T(6)\\) heißt **nicht** „T mal 6“.\n\nWie du es erklärst, hängt davon ab, wer fragt:\n\n- **Kleine Schwester, die backen will:** „Nach sechs Minuten ist der Ofen 140 Grad heiß.“ Sie braucht keine Zeichen.\n- **Freund, der dein Heft lesen will:** Er braucht die Bedeutung der Zeichen und am besten ein zweites Beispiel.\n\n**Probier es selbst:** Im selben Heft steht darunter \\(T(0)=20\\). Wie würdest du das dem Freund erklären, der gefehlt hat und die Schreibweise selbst lesen lernen will?\n\nWenn etwas unklar ist, frag einfach zuerst. Falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c65ecabf-d00b-4e2d-99ae-b64692325ffb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meinem Freund würde ich das so erklären:\n\n„T ist der Name der Funktion. Sie sagt dir, wie warm der Backofen eine bestimmte Zeit nach dem Einschalten ist. In der Klammer steht die Eingabe, also die Zeit in Minuten. T(0) liest man ‚T von 0‘, und es heißt **nicht** T mal 0, sonst käme ja 0 raus. Gemeint ist die Temperatur, die zur Zeit 0 gehört. T(0) = 20 bedeutet also: Im Moment des Einschaltens ist der Ofen 20 °C warm, ungefähr Zimmertemperatur.\n\nZum Vergleich: T(6) = 140 heißt, dass er 6 Minuten später 140 °C hat.“\n\nZur Kontrolle würde ich ihn fragen: „Was bedeutet T(3) = 80?“ Er müsste dann sagen: 3 Minuten nach dem Einschalten ist der Ofen 80 °C warm. (Das ist nur ein ausgedachtes Beispiel.)",
+   "coach": [
+    "Das ist eine gute Erklärung. Du sprichst deinen Freund direkt an, erklärst Name und Eingabe, deutest \\(T(0)=20\\) mit Einheit und gibst ihm mit \\(T(3)=80\\) ein Beispiel, an dem er sich selbst prüfen kann.\n\nEin kleiner Feinschliff zum „T mal 0“: Der eigentliche Grund ist, dass \\(T\\) keine Zahl ist, mit der man malnehmen könnte, sondern der Name einer Funktion. \\(T(0)=20\\) zeigt ja auch, dass nicht 0 herauskommt.\n\nJetzt probier es **an einer neuen Situation**, ohne dass ich etwas vormache:\n\n**Musik für die Radtour**\nDer Akku von Kopfhörern wird voll geladen. Danach gibt \\(K(x)\\) an, für wie viele Stunden Musik er nach \\(x\\) Tagen ohne Ladegerät noch reicht. Im Chat einer Klasse steht: \\(K(2)=11\\).\n\n**a)** Tante Rosa mag keine Formeln. Sie will nur wissen, ob die Musik für ihre Fahrt reicht. Schreib ihr einen Satz.\n\n**b)** Ein Mitschüler will die Schreibweise selbst lesen können. Erkläre ihm \\(K\\), die \\(2\\) und die \\(11\\). Denk dir ein zweites Beispiel aus und sag, was es bedeutet.\n\n**c)** Er fragt: „Heißt das nicht einfach \\(K\\) mal \\(2\\)?“ Was antwortest du?\n\n**d)** Später steht im Chat \\(K(x)=15-2x\\) und darunter \\(K(x)=5\\). Erkläre ihm, was diese beiden Zeilen sagen und was man bei der zweiten herausfinden kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Für Tante Rosa:**\n„Wenn du zwei Tage nach dem Laden losfährst und die Kopfhörer bis dahin nicht wieder am Ladegerät waren, hast du noch für 11 Stunden Musik. Solange deine Fahrt nicht länger dauert, reicht das.“\n\n**b) Für den Mitschüler:**\n„K ist der Name der Funktion. Sie sagt dir, für wie viele Stunden Musik der Akku noch reicht. Die 2 in der Klammer ist die Eingabe, also 2 Tage ohne Ladegerät. K(2) liest man ‚K von 2‘, das ist der Funktionswert zu dieser Eingabe. Die 11 ist die Größe dieses Werts: noch 11 Stunden Musik.“\nZweites Beispiel (ausgedacht): K(4) = 7 würde heißen, dass nach 4 Tagen ohne Ladegerät noch 7 Stunden Musik übrig sind.\n\n**c)**\n„Nein. K ist keine Zahl, sondern der Name der Funktion, also kann man damit nicht malnehmen. K(2) heißt: der Wert, den die Funktion K bei der Eingabe 2 hat.“\n\n**d)**\n„K(x) = 15 − 2x ist die Rechenvorschrift. x steht für die Anzahl der Tage. Man startet mit 15 Stunden Musik (x = 0, voll geladen), und pro Tag gehen 2 Stunden weg.\nK(x) = 5 heißt: Gesucht ist die Zahl der Tage, nach der noch genau 5 Stunden Musik übrig sind. Hier ist also der Funktionswert bekannt und die Eingabe gesucht.“\n\n15 − 2x = 5 | − 15\n−2x = −10 | : (−2)\nx = 5\n\n„Nach 5 Tagen reicht der Akku noch für 5 Stunden.“\n\nProbe: K(5) = 15 − 2 · 5 = 5 ✓. Auch der Chat passt dazu: K(2) = 15 − 4 = 11 ✓.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **„Notation adressatengerecht erläutern“ ist gemeistert und gespeichert.** 🎉\n\n- **a)** Tante Rosa bekommt genau das, was sie braucht: keine Formel, sondern Tage, Stunden und die Antwort, wann es reicht.\n- **b)** Du erklärst Name, Eingabe und Funktionswert. Dein Beispiel \\(K(4)=7\\) passt, weil der Rest mit der Zeit kleiner wird.\n- **c)** Du begründest richtig: \\(K\\) ist der Name einer Funktion und keine Zahl.\n- **d)** Du unterscheidest sauber zwischen der Rechenvorschrift und der Frage nach der Eingabe. Die Lösung \\(x=5\\) stimmt, und du hast sie mit einer Probe geprüft.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig, danach ginge es mit **„Funktionswerte berechnen“** weiter.\n\n**Magst du jetzt die Karte wiederholen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aeae526e-b3a4-5a17-b177-351df0307cb9",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c65ecabf-d00b-4e2d-99ae-b64692325ffb"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte sollte jetzt in der Kartenansicht bereitliegen. Beantworte sie erst für dich, deck dann auf und bewerte dich ehrlich.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit **„Funktionswerte berechnen“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionswerte berechnen\n\nVorhin hast du Funktionswerte *gedeutet*, jetzt rechnest du sie aus dem Term aus. Dafür setzt du die Eingabe überall dort ein, wo \\(x\\) steht, und rechnest aus. Probier es gleich selbst. Wenn du lieber erst ein vorgerechnetes Beispiel sehen willst, sag Bescheid.\n\n**Ein Tag im Gewächshaus**\nAn einem Sommertag gilt für die Temperatur in einem Gewächshaus\n\n$$f(x)=14+0{,}5x\\cdot(10-x)$$\n\nDabei ist \\(x\\) die Zeit in Stunden nach 8 Uhr (von \\(0\\) bis \\(10\\)) und \\(f(x)\\) die Temperatur in °C.\n\n**a)** Berechne \\(f(3)\\), \\(f(6)\\) und \\(f(10)\\).\n\n**b)** Was sagen diese drei Werte über den Tag im Gewächshaus?\n\n**c)** Max hat nur \\(f(3)\\) berechnet. Er sagt: „Um 14 Uhr ist es doppelt so warm wie um 11 Uhr, denn \\(6\\) ist doppelt so viel wie \\(3\\).“ Was antwortest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c65ecabf-d00b-4e2d-99ae-b64692325ffb"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a8c42ee9-2898-4247-819f-c235032ac78a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich setze die Zahl überall für x ein:\n\n- f(3) = 14 + 0,5 · 3 · (10 − 3) = 14 + 1,5 · 7 = 14 + 10,5 = **24,5**\n- f(6) = 14 + 0,5 · 6 · (10 − 6) = 14 + 3 · 4 = 14 + 12 = **26**\n- f(10) = 14 + 0,5 · 10 · (10 − 10) = 14 + 5 · 0 = **14**\n\n**b)** x zählt die Stunden nach 8 Uhr:\n\n- Um 11 Uhr sind es 24,5 °C im Gewächshaus.\n- Um 14 Uhr sind es 26 °C, also etwas wärmer.\n- Um 18 Uhr sind es nur noch 14 °C.\n\nZwischen 14 und 18 Uhr ist es also deutlich abgekühlt.\n\n**c)** „Das stimmt nicht, Max. 6 ist zwar doppelt so viel wie 3, aber das sind die Eingaben, also die Stunden nach 8 Uhr. Die Temperatur verdoppelt sich deshalb nicht automatisch. Rechnet man nach, ist f(6) = 26 und nicht 2 · 24,5 = 49. Um 14 Uhr ist es also nur 1,5 °C wärmer als um 11 Uhr.“",
+   "coach": [
+    "Alles richtig gerechnet. **„Funktionswerte berechnen“ ist gemeistert und gespeichert.** 🎉\n\n- **a)** \\(24{,}5\\), \\(26\\) und \\(14\\) stimmen. Du hast jeweils an beiden Stellen dieselbe Zahl eingesetzt.\n- **b)** Du hast jedem Wert die richtige Uhrzeit und die Einheit °C zugeordnet.\n- **c)** Du widerlegst Max mit dem berechneten Wert: \\(f(6)=26\\) statt \\(49\\). Eine doppelte Eingabe heißt nicht automatisch ein doppelter Funktionswert.\n\nAls Nächstes käme **„Funktionswerte aus Graphen ablesen“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a8c42ee9-2898-4247-819f-c235032ac78a"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionswerte aus Graphen ablesen\n\nAm Graphen kannst du in zwei Richtungen lesen:\n\n- **Vom \\(x\\)-Wert zum Funktionswert:** von der \\(x\\)-Achse senkrecht zum Graphen, dann waagerecht zur \\(y\\)-Achse.\n- **Vom Funktionswert zu \\(x\\):** von der \\(y\\)-Achse waagerecht zum Graphen, dann senkrecht zur \\(x\\)-Achse.\n\n**Warme Suppe im Kühlschrank**\nJemand stellt um 12 Uhr warme Suppe in den Kühlschrank. Danach gibt \\(k(x)\\) die Temperatur im Kühlschrank in °C an, \\(x\\) Stunden nach 12 Uhr. Der Graph besteht aus vier Strecken. Sie führen von \\((0\\mid4)\\) nach \\((2\\mid10)\\), dann nach \\((6\\mid6)\\), nach \\((8\\mid6)\\) und nach \\((10\\mid4)\\).\n\n**a)** Zeichne den Graphen. Nimm 1 cm für eine Stunde und 1 cm für 1 °C.\n\n**b)** Lies \\(k(4)\\) ab und sag, was der Wert bedeutet.\n\n**c)** Zu welchen Zeiten sind es im Kühlschrank 7 °C?\n\n**d)** Gibt es ein \\(x\\) mit \\(k(x)=12\\)? Begründe mit dem Graphen.\n\nLies die Werte bitte an deiner Zeichnung ab. Wenn du magst, schick ein Foto davon mit."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fde351a8-98b1-5d75-b4df-813beb2bbe3c"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zeichnung** (auf Kästchenpapier, 1 cm = 1 Stunde bzw. 1 °C):\nDie x-Achse (Stunden nach 12 Uhr) geht von 0 bis 10, die y-Achse (°C) von 0 bis 12. Ich habe die Punkte (0|4), (2|10), (6|6), (8|6) und (10|4) eingetragen und der Reihe nach mit dem Lineal verbunden. Der Graph steigt bis x = 2 steil an, fällt dann bis x = 6, ist bis x = 8 waagerecht und fällt danach wieder.\n\n**b)** Bei x = 4 gehe ich senkrecht hoch zum Graphen und dann waagerecht zur y-Achse: **k(4) = 8**.\nDas heißt: Um 16 Uhr sind es im Kühlschrank 8 °C.\n\n**c)** Ich habe bei y = 7 eine waagerechte Linie gezogen. Sie schneidet den Graphen zweimal, bei **x = 1** und **x = 5**. Also sind es um **13 Uhr und um 17 Uhr** 7 °C.\nKontrolle: Von 0 bis 2 steigt die Temperatur um 3 °C pro Stunde, also 4 + 3 = 7 ✓. Von 2 bis 6 sinkt sie um 1 °C pro Stunde, also 10 − 3 = 7 ✓.\nDanach ist der Graph höchstens bei 6 °C, es gibt also keine weitere Stelle.\n\n**d)** **Nein.** Der höchste Punkt des Graphen ist (2|10). Eine waagerechte Linie bei y = 12 liegt ganz darüber und trifft den Graphen nirgends. Im gezeichneten Zeitraum von 12 bis 22 Uhr wird es also nie 12 °C warm im Kühlschrank.",
+   "coach": [
+    "Das ist alles richtig, und deine Schritte sind gut nachvollziehbar:\n\n- **b)** \\(k(4)=8\\) ist richtig gelesen und mit Uhrzeit und Einheit gedeutet.\n- **c)** Du hast beide Zeiten gefunden und mit der Steigung kontrolliert.\n- **d)** Deine Begründung über den höchsten Punkt und die waagerechte Linie passt.\n\nEine Frage fehlt noch, an derselben Zeichnung:\n\n**e)** Zu welchen Zeiten sind es im Kühlschrank **6 °C**? Beschreibe auch kurz, was du beim Ablesen siehst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**e)** Ich lege bei y = 6 eine waagerechte Linie in meine Zeichnung. Dabei sehe ich zwei Dinge:\n\n- **Beim ersten Anstieg** schneidet sie den Graphen einmal, bei ungefähr x = 0,7. Ganz genau kann ich das nicht ablesen, deshalb rechne ich nach: Die Temperatur steigt um 3 °C pro Stunde, und von 4 °C bis 6 °C fehlen 2 °C. Das dauert ⅔ Stunde, also 40 Minuten: **x = ⅔**.\n- **Von x = 6 bis x = 8** liegt die Linie genau auf dem Graphen. Es gibt hier also nicht nur einen Schnittpunkt, sondern ein ganzes Stück. Jedes x von 6 bis 8 hat den Funktionswert 6.\n\nDanach fällt der Graph unter 6 °C.\n\n**Antwort:** Es sind um **12:40 Uhr** 6 °C und dann wieder **durchgehend von 18 Uhr bis 20 Uhr**.",
+   "coach": [
+    "Genau richtig, auch der knifflige Teil. **„Funktionswerte aus Graphen ablesen“ ist gemeistert und gespeichert.** 🎉\n\n- Du liest in beide Richtungen: vom \\(x\\)-Wert zum Funktionswert und umgekehrt.\n- Du findest **alle** passenden Stellen, also einen oder mehrere Treffer, ein ganzes Stück oder auch gar keinen.\n- Bei \\(x=\\tfrac{2}{3}\\) hast du erkannt, wie genau du ablesen kannst, und sauber nachgerechnet. 12:40 Uhr stimmt, ebenso 18 bis 20 Uhr.\n\nAls Nächstes käme **„Beziehungen im Modell formulieren“**. Dabei stellst du aus einer Alltagssituation selbst eine Funktionsgleichung auf.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fde351a8-98b1-5d75-b4df-813beb2bbe3c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen im Modell formulieren\n\nJetzt stellst du selbst eine Funktionsgleichung auf. Überlege dazu zuerst, welche Größe von welcher abhängt, was bei null gilt und was sich pro Schritt ändert. Wenn du vorher ein vorgerechnetes Beispiel möchtest, sag Bescheid.\n\n**Die neue Gefriertruhe**\nBeim Einschalten sind in einer neuen Gefriertruhe 19 °C. Danach wird es darin in jeder Stunde um 4 Grad kälter. Bei −21 °C ist sie fertig gekühlt.\n\n**a)** Stell eine Funktionsgleichung für die Temperatur auf. Sag, wofür deine Buchstaben stehen und welche Größe von welcher abhängt.\n\n**b)** Wie kalt ist es nach 90 Minuten?\n\n**c)** Für welche Eingabewerte gilt deine Gleichung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "570d5931-f126-5bb4-8b7f-db236d6b727f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Funktionsgleichung**\n\nDie Temperatur hängt von der Zeit seit dem Einschalten ab.\n- t: Zeit in Stunden nach dem Einschalten (Eingabe)\n- G(t): Temperatur in der Gefriertruhe in °C (Funktionswert)\n\nBei t = 0 sind es 19 °C, und pro Stunde kommen 4 Grad weg:\n\n**G(t) = 19 − 4t**\n\n**b) Nach 90 Minuten**\n\nt zählt in Stunden, also darf ich nicht 90 einsetzen. 90 Minuten sind 1,5 Stunden.\n\nG(1,5) = 19 − 4 · 1,5 = 19 − 6 = **13**\n\nNach 90 Minuten sind es noch 13 °C in der Truhe.\n\n**c) Gültige Eingabewerte**\n\nDie Gleichung beginnt beim Einschalten (t = 0) und gilt, bis −21 °C erreicht sind:\n\n19 − 4t = −21 | − 19\n−4t = −40 | : (−4)\nt = 10\n\nAlso gilt sie für **0 ≤ t ≤ 10**, auch für Zwischenwerte wie 1,5.\n\nProbe: G(10) = 19 − 40 = −21 ✓\n\nDanach passt die Gleichung nicht mehr, denn sie würde immer kältere Werte liefern, obwohl die Truhe bei −21 °C fertig gekühlt ist.",
+   "coach": [
+    "Das ist alles richtig. Du hast eine vollständige Gleichung aufgestellt, beide Größen mit Einheit benannt, die 90 Minuten umgerechnet und den gültigen Bereich \\(0\\le t\\le 10\\) begründet.\n\nEine Sache fehlt noch, nämlich der Fall, dass eine Zahl nicht direkt im Text steht:\n\n**Der Bootsverleih**\nEin Bootsverleih verlangt eine feste Grundgebühr und dazu 6 Euro für jede Stunde, auf die Minute genau. Eine Fahrt von 150 Minuten kostet insgesamt 19 Euro.\n\nStell eine Funktionsgleichung für den Preis auf. Sag, wofür deine Buchstaben stehen, und zeig, wie du auf die fehlende Zahl kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Buchstaben**\n- t: Fahrzeit in Stunden (Eingabe)\n- P(t): Preis in Euro (Funktionswert)\n- g: Grundgebühr in Euro (eine feste Zahl, die noch fehlt)\n\nDer Preis hängt von der Fahrzeit ab. Jede Stunde kostet 6 Euro, dazu kommt einmal die Grundgebühr:\n\n**P(t) = g + 6t**\n\n**Fehlende Zahl**\n150 Minuten sind 2,5 Stunden, und dafür kostet die Fahrt 19 Euro. Also gilt P(2,5) = 19:\n\ng + 6 · 2,5 = 19\ng + 15 = 19 | − 15\ng = 4\n\nDie Grundgebühr ist 4 Euro, und damit:\n\n**P(t) = 4 + 6t** (für t > 0, also sobald man wirklich fährt)\n\n**Probe:** P(2,5) = 4 + 15 = 19 ✓",
+   "coach": [
+    "Richtig gelöst. **„Beziehungen im Modell formulieren“ ist gemeistert und gespeichert.** 🎉\n\n- Du hast die fehlende Grundgebühr als \\(g\\) benannt und rückwärts aus \\(P(2{,}5)=19\\) bestimmt.\n- Die 150 Minuten hast du richtig in 2,5 Stunden umgerechnet.\n- \\(P(t)=4+6t\\) stimmt, und deine Probe bestätigt das.\n\nAls Nächstes käme die Abschlussaufgabe dieser Einheit, **„Wie weit reicht der Akku?“**. Dabei prüfst du Aussagen über die Reichweite von Lastenrädern, liest einen Graphen und stellst eine Funktionsgleichung auf. Sie läuft **wie eine kleine Klassenarbeit**: Du löst alles allein ohne Hilfen, gibst einmal komplett ab und bekommst danach die Bewertung.\n\n**Möchtest du die Aufgabe jetzt angehen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fde351a8-98b1-5d75-b4df-813beb2bbe3c",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie weit reicht der Akku?\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle vier Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Kurierdienst fährt mit elektrischen Lastenrädern. Das Display zeigt die Reichweite, also wie viele Kilometer der Akku noch schafft. Am Montag wurde notiert:\n\n| Uhrzeit | Rad | Reichweite in km |\n|---:|---|---:|\n| 9 | Nord | 40 |\n| 9 | Süd | 55 |\n| 11 | Nord | 20 |\n| 11 | Süd | 40 |\n\n**A.** Tom sagt: „In dieser Tabelle ist die Zuordnung von der Uhrzeit zur Reichweite keine Funktion, denn die 40 kommt zweimal vor.“ Prüfe seine Behauptung und seinen Grund.\n\n**B.** Am Dienstag gibt \\(r(x)\\) die Reichweite von Rad West \\(x\\) Stunden nach 8 Uhr an. Der Graph besteht aus drei Strecken. Sie führen von \\((0\\mid60)\\) nach \\((2\\mid20)\\), dann nach \\((6\\mid60)\\) und zuletzt nach \\((9\\mid30)\\). Zeichne ihn für dich auf Papier, abgeben musst du ihn nicht.\n\nAn der Tafel im Büro steht die Frage „\\(r(x)=40\\)?“. Erkläre einer Fahrerin, die solche Zeichen nie gesehen hat, was hier gefragt ist. Sage dabei, wofür das \\(x\\) in der Klammer und die \\(40\\) stehen. Lies dann die Antwort am Graphen ab. Schreibe ihr als Beispiel mit diesen Zeichen auf, was das Display um 13 Uhr zeigt.\n\n**C.** Ein Rad mit leerem Akku wird geladen. Nach \\(x\\) Stunden hat es die Reichweite \\(L(x)=0{,}8x\\cdot(20-x)\\) in Kilometern, für \\(x\\) von \\(0\\) bis \\(10\\). Selin zeichnet dazu die Strecke von \\((0\\mid0)\\) bis \\((10\\mid80)\\). Sie sagt: „Anfang und Ende stimmen, also ist das der Graph zu \\(L\\).“ Hat sie recht? Begründe mit einer Rechnung und sage, was dein Ergebnis für das Laden bedeutet.\n\n**D.** Rad Ost fährt eine lange Straße bergauf. Dort sinkt die Reichweite mit jedem gefahrenen Kilometer um 1,5 km. Nach zwölf gefahrenen Kilometern zeigt das Display 27 km. Stelle für diese Fahrt eine Funktionsgleichung auf. Sage, wofür deine Buchstaben stehen und welche Größe von welcher abhängt.\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "570d5931-f126-5bb4-8b7f-db236d6b727f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Toms Behauptung**\n\n- **Die Behauptung stimmt:** Die Zuordnung Uhrzeit → Reichweite ist in dieser Tabelle keine Funktion.\n- **Sein Grund stimmt nicht:** Ein Funktionswert darf mehrmals vorkommen. Die 40 gehört einmal zu 9 Uhr und einmal zu 11 Uhr, das ist erlaubt.\n- **Der richtige Grund:** Bei einer Funktion gehört zu jeder Eingabe genau ein Wert. Zu 9 Uhr gehören hier aber zwei Werte, nämlich 40 km und 55 km (zu 11 Uhr auch: 20 km und 40 km).\n- Würde man nur ein Rad betrachten, z. B. Nord, wäre es in dieser Tabelle eine Funktion.\n\n**B. Erklärung für die Fahrerin**\n\n„r ist der Name für die Zuordnung, die sagt, wie viele Kilometer Rad West noch schafft. Das x in der Klammer steht für die Zeit, und zwar für die Stunden nach 8 Uhr. Die 40 steht für 40 km Reichweite auf dem Display. ‚r(x) = 40?‘ fragt also: **Zu welchen Uhrzeiten zeigt das Display 40 km an?** Die Zeit ist gesucht, die Reichweite ist bekannt.“\n\n**Ablesen:** Ich habe bei y = 40 eine waagerechte Linie gezogen. Sie schneidet den Graphen dreimal, bei **x = 1, x = 4 und x = 8**. Das ist um **9 Uhr, 12 Uhr und 16 Uhr**.\n\nKontrolle:\n- 60 − 20 · 1 = 40 ✓\n- 20 + 10 · 2 = 40 ✓\n- 60 − 10 · 2 = 40 ✓\n\n**Beispiel für 13 Uhr:** Das sind 5 Stunden nach 8 Uhr. Am Graphen lese ich **r(5) = 50** ab. Um 13 Uhr zeigt das Display also 50 km.\n\n**C. Selins Strecke**\n\nNein, sie hat nicht recht. Anfang und Ende stimmen zwar (L(0) = 0 und L(10) = 0,8 · 10 · 10 = 80), aber dazwischen muss es nicht passen. Ich prüfe die Mitte:\n\n- L(5) = 0,8 · 5 · 15 = **60**\n- Auf Selins Strecke wäre bei x = 5 der Wert 40.\n\nDer Graph zu L geht also nicht durch (5|40) und ist keine Strecke.\n\n**Bedeutung:** Nach 5 Stunden hat das Rad schon 60 km Reichweite, nicht erst 40 km. Es lädt am Anfang schneller und später langsamer: In den ersten 5 Stunden kommen 60 km dazu, in den zweiten 5 Stunden nur noch 20 km.\n\n**D. Funktionsgleichung für Rad Ost**\n\n- s: bergauf gefahrene Strecke in km (Eingabe)\n- R(s): Reichweite laut Display in km (Funktionswert)\n- a: Reichweite am Anfang der Fahrt in km\n\nDie Reichweite hängt von der gefahrenen Strecke ab.\n\nR(s) = a − 1,5s\n\nEs gilt R(12) = 27:\na − 1,5 · 12 = 27\na − 18 = 27 | + 18\na = 45\n\n**R(s) = 45 − 1,5s**\n\nProbe: R(12) = 45 − 18 = 27 ✓\nDie Gleichung gilt für die Fahrt bergauf, höchstens für 0 ≤ s ≤ 30, denn dann ist der Akku leer (45 − 1,5 · 30 = 0).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 „Wie weit reicht der Akku?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---:|---|\n| **A** | 3 / 3 | Behauptung richtig, Grund falsch. Der richtige Grund ist, dass zu einer Uhrzeit zwei Reichweiten gehören. |\n| **B** | 3 / 3 | Frage ohne Vorwissen verständlich erklärt, alle drei Zeiten (9, 12 und 16 Uhr) gefunden und \\(r(5)=50\\) richtig notiert. |\n| **C** | 3 / 3 | Mit \\(L(5)=60\\) statt 40 Selin widerlegt und das Ergebnis für das Laden gedeutet. |\n| **D** | 3 / 3 | Anfangswert 45 km erschlossen, \\(R(s)=45-1{,}5s\\) aufgestellt, Buchstaben und Abhängigkeit benannt und geprüft. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt inhaltlich mit ihr überein. In D hast du den Anfangswert über eine Gleichung bestimmt, die Musterlösung rechnet direkt \\(27+18=45\\). Beides ist gleichwertig. Dass du in C zusätzlich die beiden 5-Stunden-Abschnitte verglichen hast (60 km, dann nur 20 km), zeigt das schnellere Laden am Anfang sehr anschaulich.\n\nDamit hast du auch die Abschlussaufgabe zur Einheit „Was eine Funktion eindeutig macht“ geschafft. Als Nächstes käme ein Geometriethema: **„Eine Kreistangente im Berührpunkt konstruieren“**. Dafür wären Zirkel und Geodreieck praktisch.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "570d5931-f126-5bb4-8b7f-db236d6b727f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Kreistangente im Berührpunkt konstruieren\n\nNeues Thema: Eine **Tangente** berührt einen Kreis in genau einem Punkt, dem Berührpunkt. Probier zuerst selbst, wie du sie sicher konstruieren kannst. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid.\n\n**Das Lineal an der Dose**\nEine Konservendose steht auf Kästchenpapier. Ihr Rand ist ein Kreis um \\(M(6\\mid7)\\) mit dem Radius 5 cm, eine Einheit ist 1 cm. Die Kante eines Lineals soll die Dose im Punkt \\(P(9\\mid3)\\) berühren.\n\n**a)** Konstruiere die Kante und beschreib kurz deine Schritte. In welchem Punkt trifft sie die \\(x\\)-Achse?\n\n**b)** Auch \\((13\\mid6)\\) liegt auf der Kante. Begründe, ohne zu messen, dass dieser Punkt außerhalb der Dose liegt.\n\n**c)** Ein anderes Lineal liegt an \\(P\\) und \\((12\\mid4)\\) an. Berührt es die Dose nur? Begründe.\n\nZeichne auf Papier. Ein Foto deiner Konstruktion kannst du gern mitschicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1348d40-3872-5e44-8892-3600c811796f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "570d5931-f126-5bb4-8b7f-db236d6b727f",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.8
+   }
+  }
+ ]
+}
