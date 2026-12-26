@@ -1666,7 +1666,7 @@ export const researchNote = (turns = []) => {
   const lookups = turns.flatMap(turn => turn.learnerResearch ?? [])
   if (!lookups.length) return ''
   const linked = lookups.some(({ tool }) => tool === DOCUMENT) ? `, it got the whole text of the PDF files the task links (tool ${DOCUMENT}), because its web tool cannot read them` : ''
-  return `; where its task asks for research of its own, it searched and read the public web without the pages of this project${linked}, and the turn lists each look-up`
+  return `; where its task asks for research of its own, it searched and read the public web without the pages of this project${linked}, and the turn lists each look-up; a printed source it names is imagined`
 }
 
 /** The course goals the turns name: in a tool's input and in the offers its results carry, so that a reader sees a title for each. */

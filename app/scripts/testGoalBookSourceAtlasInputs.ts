@@ -248,9 +248,10 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   const chemistry = checkGoalBookSourceAtlasInputs('app/scripts/config/goal-books/de-gym-chemistry-national-atlas.inputs.json', root, prerequisiteReductionContext)
   // On 25 December 2026 every row of the Chemistry source extractions was read again. The atlas uses this
   // reading only, so each witness is a decision about its own row and nothing is inherited from a cluster.
-  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 480, publishedCurricularAtomicGoals: 452, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 28 })
+  // The 13 goals added for the KMK standards on 26 December 2026 have no official row yet.
+  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 493, publishedCurricularAtomicGoals: 452, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 41 })
   assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'unresolved-source-scope').length, 11)
-  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'no-reviewed-mapped-source-witness').length, 17)
+  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'no-reviewed-mapped-source-witness').length, 30)
   assertRowReading('app/scripts/config/goal-books/de-gym-chemistry-national-atlas.inputs.json', chemistry.receipt.scopes, 32)
   const chemistryScopesOf = (goalId: string) => chemistry.receipt.scopes.filter(s => s.goalIds.includes(goalId)).map(s => s.key)
   const formerCompoundGoalId = 'd3cd250f-5221-589d-aa1c-44a4692d1acb'

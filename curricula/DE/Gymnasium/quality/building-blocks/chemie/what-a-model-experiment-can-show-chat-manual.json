@@ -1,0 +1,1028 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "a656b7d6-01ea-5e23-a834-7207e99c8574",
+ "label": "what-a-model-experiment-can-show",
+ "title": "Was ein Modellversuch zeigen kann",
+ "taskId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+ "contentSha256": "sha256:1fe635dd35d14aae209e048feeb96b1f928f0e2e9148a8bc5ba2317aebfb2ed3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:61452888e9b018cdaecfc4b1eac95d477b12cc7f9b5de9cfe69197bc213221c5",
+   "sha256": "sha256:929e8ab20acf1c4c668519e006f69e2cea10eb0b17bb0506155949b8ffcd1773",
+   "bytes": 370637,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 19,
+   "firstGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 18
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+     "completed": true,
+     "turn": 21,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 23,
+   "conversation": 5,
+   "stoppedAtGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 24,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ee091d9a541cba04470421f304a6faa4ef36ba6138d9582ddb1697b3e7dd285e",
+    "rubricRevision": "sha256:2fd78441e11546b64cc3e7b863d80bed4a1a48a49ca788c98e3dc9c1add89873",
+    "fingerprint": "sha256:fed4605583b49ef5ef17c3561861bd9dcd31aa17eaac19fcc4738d1d7a09e0e1",
+    "passedAt": "2026-12-26T14:26:40.155736Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ee091d9a541cba04470421f304a6faa4ef36ba6138d9582ddb1697b3e7dd285e",
+    "rubricRevision": "sha256:2fd78441e11546b64cc3e7b863d80bed4a1a48a49ca788c98e3dc9c1add89873",
+    "fingerprint": "sha256:fed4605583b49ef5ef17c3561861bd9dcd31aa17eaac19fcc4738d1d7a09e0e1",
+    "passedAt": "2026-12-26T14:26:40.155736Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+   "toTitle": "Induktiv und deduktiv schließen",
+   "to": {
+    "block": "from-cases-to-a-rule-and-back",
+    "unitId": "9174f1f3-d5ba-5fa5-ba77-d7abd4cbaac8"
+   },
+   "turn": 30,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 18,
+   "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 9
+  },
+  {
+   "turn": 28,
+   "goalId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 9
+  },
+  {
+   "turn": 30,
+   "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 9
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:24:06.881Z",
+   "endedAt": "2026-12-26T14:25:02.701Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:25:03.478Z",
+   "endedAt": "2026-12-26T14:26:58.018Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "97006ef9-0eca-5001-a941-bbc66e581fab": "Sachmodelle und Denkmodelle unterscheiden",
+  "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718": "Modellversuche begründen und auswerten",
+  "877dcbad-aa66-5998-a331-d32ddf1beba2": "Zwei Spritzen und ein Lineal",
+  "708f321a-d7f3-59c6-9ccb-867407825eb9": "Induktiv und deduktiv schließen",
+  "70b12d1c-abaf-45c6-ae9e-b571e9cbc126": "Elektrolyse einfacher Salze deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6988,
+  "learnerUsd": 0.0929,
+  "totalUsd": 0.7917
+ },
+ "startedAt": "2026-12-26T14:24:06.881Z",
+ "finishedAt": "2026-12-26T14:26:58.018Z",
+ "transcript": [
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sachmodelle und Denkmodelle unterscheiden\n\nBevor wir einsteigen: **9 Lernkarten** dieser Einheit sind fällig.\n\nMöchtest du zuerst die Karten üben, oder sollen wir direkt mit dem neuen Thema beginnen? Darin geht es um die Frage, wie ein Stapel Spielkarten erklären kann, warum ein Bleistift schreibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "708f321a-d7f3-59c6-9ccb-867407825eb9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **9 Lernkarten fällig**. Du kannst mit ihnen starten oder direkt beim Thema weitermachen.\n\n**Dein aktives Lernziel: Sachmodelle und Denkmodelle unterscheiden**\n\nEin Bleistift hinterlässt beim Schreiben einen grauen Strich, denn in der Mine steckt Graphit.\n\n- **Denkmodell (die Vorstellung im Kopf):** Die Atome im Graphit liegen in Schichten. Innerhalb einer Schicht halten sie fest zusammen, zwischen den Schichten viel schwächer.\n- **Sachmodell (etwas zum Anfassen):** ein Stapel glatter Spielkarten, wobei jede Karte für eine ganze Atomschicht steht.\n\n**Deine erste Idee:** Was am Kartenstapel hilft dir zu erklären, warum der Bleistift schreibt? Und fällt dir eine Eigenschaft der Karten ein, die *nichts* über Graphit aussagt?\n\nRate ruhig drauflos, oder frag nach, wenn du es erst genauer erklärt haben möchtest. Wenn du lieber zuerst die Karten üben willst, schreib einfach **„Karten“**."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "708f321a-d7f3-59c6-9ccb-867407825eb9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, am Kartenstapel sieht man gut, dass die Karten leicht aufeinander abrutschen, so wie die Schichten im Graphit. Beim Schreiben bleiben dann dünne Schichten am Papier hängen, das ist der graue Strich. Keine Aussage über Graphit macht zum Beispiel, dass die Karten bunt bedruckt sind oder aus Papier bestehen, denn Atome haben keine Farbe aufgedruckt und sind kein Papier.",
+   "coach": [
+    "Das passt. Du hast das leichte Abgleiten als das erkannt, was zur Vorstellung gehört: Schichten lösen sich voneinander und bleiben als grauer Strich auf dem Papier. Aufdruck und Papier kommen dagegen nur vom Material der Karten.\n\nProbier es jetzt an einem neuen Beispiel. Hier benennst du Denkmodell und Sachmodell selbst.\n\n**Ein Modell für den Schwarz-Weiß-Film**\n\nIn einem erfundenen Film erklärt eine Schülerin ein Gasgemisch: „In diesem Gemisch sind die Atome paarweise unterwegs. Manche Paare bestehen aus zwei gleichen Atomen, die anderen aus zwei verschiedenen.“ Auf dem Tisch liegen Holzperlen, die sich nur in der Farbe unterscheiden. Rot und Blau stehen für verschiedene Atomarten. Ein Stück Faden hält jeweils zwei Perlen zusammen.\n\n1. Beschreibe das Denkmodell und das Sachmodell. Wie könntest du je ein Paar der beiden Sorten mit den Perlen darstellen?\n2. Im Schwarz-Weiß-Film sehen beide Farben gleich grau aus. Was erkennst du noch, und was geht verloren?\n3. Wie kannst du das Sachmodell so ändern, dass die Idee auch ohne Farbe deutlich wird?\n4. Welche Eigenschaft des Materials sagt dabei nichts über die Atome aus?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Denkmodell:** Die Atome im Gemisch sind paarweise unterwegs. Es gibt Paare aus zwei gleichen Atomen (z. B. zwei der gleichen Sorte) und Paare aus zwei verschiedenen Atomen. **Sachmodell:** Holzperlen mit Faden. Ein Paar aus gleichen Atomen sind zwei rote Perlen (oder zwei blaue) mit einem Faden. Ein Paar aus verschiedenen Atomen ist eine rote und eine blaue Perle, die ein Faden verbindet.\n\n2. Im Schwarz-Weiß-Film sieht man immer noch, dass immer zwei Perlen zusammenhängen, also die Paare und den Faden. Auch die Anzahl der Paare kann man zählen. Verloren geht der Farbunterschied, also ob ein Paar aus gleichen oder aus verschiedenen Atomen besteht. Alle Perlen sehen grau gleich aus.\n\n3. Man könnte die Perlen unterschiedlich groß machen (z. B. große und kleine Perlen) oder verschiedene Formen nehmen (Kugel und Würfel). Dann sieht man auch ohne Farbe, welche Perle zu welcher Atomsorte gehört. Oder man beschriftet sie mit Buchstaben.\n\n4. Dass die Perlen aus Holz sind, sagt nichts über die Atome aus. Auch der Faden als Material (Baumwolle) und das Gewicht der Perlen gehören dazu. Atome sind nicht aus Holz.",
+   "coach": [
+    "Stark gelöst: **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- Du hast selbst getrennt, was die Vorstellung ist (Atome in Paaren) und was das greifbare Modell (Perlen mit Faden).\n- Du hast beide Paarsorten richtig dargestellt und erkannt, dass in Grau die Paare sichtbar bleiben, die Unterscheidung der Atomsorten aber verloren geht.\n- Größe, Form oder Buchstaben sind gute Kennzeichen ohne Farbe. Holz und Fadenmaterial hast du richtig als reine Materialeigenschaften erkannt.\n\nEin kleiner Zusatz: Nimmst du Würfel, ist die Form nur ein Erkennungszeichen. Sie bedeutet nicht, dass diese Atome eckig sind.\n\nIn dieser Einheit sind **9 Lernkarten fällig**. Danach geht es mit **„Modellversuche begründen und auswerten“** weiter.\n\nIst es okay, wenn wir weitermachen (mit den Karten oder direkt mit dem Thema), oder möchtest du noch bei Fragen zu den Modellen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Modellversuche begründen und auswerten**\n\nTeilchen sind viel zu klein, um sie beim Mischen zu beobachten, auch mit einem gewöhnlichen Lichtmikroskop. Deshalb probiert man eine Idee über sie mit sichtbaren Dingen aus. Das ist ein **Modellversuch**.\n\n**Beispiel:** Je 100 mL trockene Erbsen und Senfkörner werden zusammengeschüttet und geschüttelt. Zusammen brauchen sie deutlich weniger als 200 mL, weil die kleinen Senfkörner in die Lücken zwischen den Erbsen rutschen. Dabei geht kein einziges Korn verloren.\n\nJetzt kommen die echten Stoffe: 50 mL Wasser und 50 mL Ethanol (ein Alkohol) sollen bei 20 °C gemischt werden.\n\n**Deine erste Idee, bevor du ein Messergebnis bekommst:**\n1. Was sagst du mithilfe des Körnerversuchs für das Volumen des Gemischs voraus?\n2. Bei welchem Messergebnis wäre deine Vorhersage bestätigt, und bei welchem widerlegt?\n\nDu kannst auch zuerst nachfragen, wenn dir am Modellversuch noch etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "708f321a-d7f3-59c6-9ccb-867407825eb9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis zum nächsten Mal und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modellversuche begründen und auswerten\n\n**9 Lernkarten dieser Einheit sind fällig.** Wenn du mit ihnen anfangen möchtest, sag einfach „Karten“.\n\nOder wir starten direkt mit dem Lernziel:\n\nAuf dem Küchentisch stehen Erbsen und Senfkörner. Jemand füllt beide in einen Becher und schüttelt sie, obwohl es im Unterricht eigentlich um das Mischen von **Wasser und Alkohol** geht.\n\n**Was meinst du: Warum macht man das, und was könnten die Körner über die beiden Flüssigkeiten verraten?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "708f321a-d7f3-59c6-9ccb-867407825eb9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Erbsen und Senfkörner sind ein Modell für die Teilchen von Wasser und Alkohol. Wenn man sie mischt, passen die kleinen Senfkörner in die Lücken zwischen den Erbsen, also ist das Gesamtvolumen kleiner als die Summe der beiden Einzelvolumen. Bei Wasser und Alkohol könnte das ähnlich sein.",
+   "coach": [
+    "Gute Vermutung. Du hast die Körner den Teilchen zugeordnet und aus dem Versuch eine Vorhersage für die echten Flüssigkeiten abgeleitet: Das Gemisch müsste **weniger** Platz brauchen als beide Flüssigkeiten einzeln zusammen. Dass du „könnte“ sagst, passt auch, denn die Körner allein zeigen noch nicht, was Wasser und Alkohol wirklich tun.\n\nPrüfen wir das jetzt. Du hast **50 mL Wasser** und **50 mL Alkohol**, beide bei gleicher Temperatur.\n\n1. Welches Messergebnis nach dem Mischen würde deine Vorhersage stützen, und welches würde ihr widersprechen?\n2. Warum nimmt man für so eine Frage überhaupt Erbsen und Senfkörner, statt den Teilchen beim Mischen einfach zuzusehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Wenn das Gemisch nach dem Mischen weniger als 100 mL hat, zum Beispiel etwa 96 mL, stützt das meine Vorhersage. Wenn es genau 100 mL oder mehr hat, widerspricht es ihr. Ich würde dafür beide Flüssigkeiten in einem Messzylinder mischen und das Volumen ablesen.\n\n2. Die Teilchen sind viel zu klein, man kann sie nicht sehen, auch nicht einfach so beim Mischen. Mit Erbsen und Senfkörnern kann man ein Modell bauen, das man sehen und anfassen kann, und daran erkennen, was passieren könnte. Das Modell ist aber nur eine Analogie und beweist noch nichts über die echten Flüssigkeiten, deshalb muss man danach wirklich messen.",
+   "coach": [
+    "Beides stimmt. Du hast klar gesagt, welches Ergebnis deine Vorhersage stützt und welches ihr widerspricht. Du hast auch begründet, warum ein Modell hilft und wo seine Grenze liegt. Eine kleine Ergänzung: „Genau 100 mL“ heißt beim Messen immer „100 mL im Rahmen der Messgenauigkeit“.\n\nZum Abschluss noch eine Übertragung auf einen neuen Fall, damit klar ist, dass du das auch ohne die Körner kannst.\n\n### Kandis im Tee\n\nEin Stück Kandis ist ein großer Zuckerkristall. Wo Tee an den Kristall gelangt, können sich Zuckerteilchen lösen.\n\n**Dein Modellversuch:** Lege neun gleich große Papierquadrate Kante an Kante zu einem großen Quadrat. Jedes steht für einen kleinen Bereich des Kristalls. Zähle die kleinen Kanten am Außenrand. Schiebe die Stücke dann ganz auseinander und zähle erneut alle freien Kanten. Schreibe bei jedem Schritt sofort auf, wie die Stücke liegen und wie viele Kanten du zählst.\n\n**Deine Auswertung:** In zwei Tassen Tee kommt gleich viel Kandis, einmal am Stück und einmal in kleinen Stücken.\n\n1. Schick mir deine Notizen vom Papierversuch. Warum hilft er bei der Frage, ob Zerkleinern das Auflösen beschleunigt?\n2. In welcher Tasse ist der Kandis wohl zuerst vollständig aufgelöst? Begründe mit den freien Kanten.\n3. Wie würdest du beides fair vergleichen, und welches Ergebnis spräche gegen deine Vorhersage?\n4. Warum verrät dir die Kantenzahl keine genaue Zeit?\n\nFalls du gerade kein Papier zur Hand hast, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich hatte Papier da und habe den Versuch gemacht.\n\n**Notizen vom Papierversuch**\n- Schritt 1: 9 gleich große Quadrate (je 2 cm) liegen Kante an Kante als 3×3-Quadrat. Am Außenrand zähle ich 3 + 3 + 3 + 3 = **12 kleine Kanten**.\n- Schritt 2: Ich schiebe alle Stücke auseinander, sodass sie einzeln liegen. Jedes Quadrat hat 4 freie Kanten, also 9 · 4 = **36 freie Kanten**.\n- Kontrolle: Beim Zusammenlegen liegen 12 Kantenpaare innen aneinander (24 Kanten verdeckt). 36 − 24 = 12, das passt zur ersten Zählung.\n\n**1. Warum hilft der Versuch?**\nDie freien Kanten stehen für die Stellen, an denen der Tee den Kristall berührt und Zuckerteilchen herauslösen kann. Zerkleinern verdeckt keine Stellen mehr, die vorher innen lagen, und die Berührungsfläche wird größer (hier von 12 auf 36). Daran sieht man, warum Zerkleinern das Auflösen beschleunigen könnte.\n\n**2. Welche Tasse zuerst?**\nIch vermute, die Tasse mit den kleinen Stücken. Sie hat 36 statt 12 freie Kanten, also dreimal so viele Stellen, an denen sich Teilchen lösen können. Bei gleicher Menge Kandis geht es dann schneller.\n\n**3. Fairer Vergleich**\nIch nehme gleich viel Kandis (gleiche Masse auf der Küchenwaage), gleich viel Tee, gleiche Temperatur, und ich rühre beide gleich oder gar nicht. Die Zeit stoppe ich mit der Stoppuhr, bis kein Zucker mehr sichtbar ist. Ich wiederhole das mindestens einmal, damit Zufall und Messfehler weniger zählen.\nGegen meine Vorhersage spräche es, wenn das ganze Stück gleich schnell oder schneller aufgelöst wäre, und zwar deutlich über die Messungenauigkeit hinaus, auch bei Wiederholung.\n\n**4. Warum keine genaue Zeit?**\nDas Papiermodell zählt nur Kanten in 2D. Ein echter Kristall ist dreidimensional und wird beim Auflösen kleiner, seine Oberfläche ändert sich also ständig. Außerdem hängt die Zeit von Temperatur, Rühren, Strömung im Tee und der Form der Stücke ab. Das alles steckt nicht in der Kantenzahl. Sie zeigt nur die Richtung (mehr Kanten, schneller), aber nicht, dass dreimal so viele Kanten auch genau dreimal so schnell bedeuten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gemacht. **„Modellversuche begründen und auswerten“ ist gemeistert und gespeichert.**\n\n- **Papierversuch:** Deine Zählung von 12 und 36 stimmt, und die Gegenprobe über die verdeckten Kanten ist eine schöne Zusatzkontrolle.\n- **Vorhersage:** Du hast sie mit den freien Kanten begründet.\n- **Vergleich:** Er ist fair geplant, und du hast klar gesagt, welches Ergebnis gegen deine Vorhersage spräche.\n- **Grenze:** Die Kantenzahl zeigt nur die Richtung. Dreimal so viele Kanten heißen nicht automatisch dreimal so schnell.\n\n**9 Lernkarten dieser Einheit sind fällig.** Die würde ich dir als Nächstes anbieten. Danach käme die Prüfungsaufgabe **„Zwei Spritzen und ein Lineal“**.\n\nIst es für dich okay, so weiterzumachen (mit den Karten oder direkt mit der Aufgabe), oder hast du noch Fragen zum Modellversuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8f55c97-aa4e-53f1-a9f2-7b79dcb7e718",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "877dcbad-aa66-5998-a331-d32ddf1beba2"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Spritzen und ein Lineal\n\nDas ist eine Prüfungsaufgabe mit **maximal 20 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Abgabe ab.\n\n---\n\n### A. Wie weit kommt der Kolben?\n\nIm Fachraum liegen zwei gleiche Spritzen ohne Nadeln. Eine enthält Luft, die andere Speiseöl ohne Luftblasen. Der bewegliche Teil, den man hineindrückt, heißt Kolben. Du untersuchst zu Hause nur ein Modell.\n\nLege sechs gleiche Münzen mit Lücken in einer geraden Reihe an ein Lineal. Gleiche runde Spielsteine gehen auch. Miss vom linken Rand der ersten bis zum rechten Rand der letzten Münze. Notiere sofort Material, Stückzahl und Länge mit Einheit. Schiebe die Reihe ohne Überlappen lückenlos zusammen. Zähle und miss erneut. Schreibe auch diese Werte sofort auf. Gib deine Notizen als eigenes Rohprotokoll ab. Räume die Stücke danach wieder weg.\n\nDie Reihe soll zeigen, was sich beim Drücken zwischen den Teilchen ändern kann. Was ist dein Denkmodell, was dein Sachmodell? Erkläre an einer Eigenschaft der Reihe und einer Eigenschaft des Materials, was du überträgst und was nicht. Wofür steht eine einzelne Münze?\n\nWerte nun diese Beispieldaten aus. Beide Reihen bestanden aus denselben sechs Münzen. Nach dem Schieben berührten sich alle Nachbarn.\n\n| Reihe | Länge am Ende | Verkürzung |\n| --- | --- | --- |\n| K | \\(15\\,\\mathrm{cm}\\) | \\(1\\,\\mathrm{cm}\\) |\n| L | \\(15\\,\\mathrm{cm}\\) | \\(11\\,\\mathrm{cm}\\) |\n\nWelche Reihe stellte anfangs die Luft dar, welche das Öl? Begründe das mit dem Platz, der vorher zwischen den Münzen war. Berechne beide Anfangslängen.\n\nIm Fachraum sind beide Spritzen dicht verschlossen. Die Kolben gleiten leicht. Auf beide wird gedrückt. Leite aus den Reihen eine Vorhersage ab. Wie weit bewegen sich die Kolben im Vergleich zueinander? Welcher Befund würde ihr klar widersprechen? Was muss vor dem Drücken und beim Drücken gleich sein, damit der Vergleich fair ist?\n\n### B. Im Schaufenster\n\nEin erfundener Text erklärt ein Modell aus Kunststoffwürfeln:\n\n> „Aus vielen kleinen Würfeln lässt sich ein großer Würfel bauen. So können wir uns die Form eines würfelförmigen Salzkristalls erklären. Das beweist, dass seine einzelnen Teilchen Würfel sind.“\n\nPrüfe den Text. Was gelingt mit den Kunststoffwürfeln? Erkläre, warum man hier ein Modell braucht. Begründe, ob die äußere Form des Kristalls die Form seiner Teilchen eindeutig verrät."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "708f321a-d7f3-59c6-9ccb-867407825eb9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wie weit kommt der Kolben?**\n\n**Rohprotokoll (Münzversuch zu Hause)**\n- Material: 6 gleiche 1-Cent-Münzen (Durchmesser je 1,6 cm), gerade Reihe am Lineal.\n- Messung 1 (mit Lücken): 6 Münzen, Länge vom linken Rand der ersten bis zum rechten Rand der letzten: **12,0 cm**.\n- Messung 2 (lückenlos zusammengeschoben, alle berühren sich): 6 Münzen, Länge **9,6 cm**. Kontrolle: 6 · 1,6 cm = 9,6 cm, das passt.\n- Verkürzung: 12,0 cm − 9,6 cm = 2,4 cm.\n- Was schiefging: Beim ersten Mal rutschten die Münzen beim Anlegen des Lineals etwas, ich habe sie neu ausgerichtet und die Länge erneut gemessen. Ablesegenauigkeit etwa ±1 mm. Die Münzen sind danach wieder weggeräumt.\n\n**Denkmodell und Sachmodell**\n- Sachmodell: die Münzreihe auf dem Lineal, also der Gegenstand, den ich anfassen und messen kann.\n- Denkmodell: die Vorstellung, dass Luft und Öl aus Teilchen bestehen, zwischen denen mehr oder weniger Platz ist, und dass Drücken diesen Platz verkleinert.\n- Eigenschaft der Reihe, die ich übertrage: Lücken zwischen den Münzen lassen sich zusammenschieben, die Reihe wird kürzer. Das steht für den Platz zwischen den Teilchen. Nicht übertragen: dass die Teilchen in einer geraden Reihe liegen. Echte Teilchen liegen dreidimensional und bewegen sich.\n- Eigenschaft des Materials, die ich nicht übertrage: Münzen sind Metall, grau und glatt. Teilchen sind nicht aus Kupfer und haben keine Farbe oder Prägung. Übertragen wird nur, dass sie sich nicht zusammendrücken lassen. Eine einzelne Münze steht für ein einzelnes Teilchen.\n\n**Auswertung der Beispieldaten**\nAnfangslänge = Endlänge + Verkürzung.\n- Reihe K: 15 cm + 1 cm = **16 cm**.\n- Reihe L: 15 cm + 11 cm = **26 cm**.\nBeide haben am Ende 15 cm, also dieselben sechs Münzen. Kontrolle: 16 − 1 = 15 und 26 − 11 = 15.\n\nReihe L hatte vorher viel Platz zwischen den Münzen (11 cm Lücken), also stellte sie die **Luft** dar. Reihe K hatte nur 1 cm Lücken, also stellte sie das **Öl** dar. In Flüssigkeiten sind die Teilchen fast so dicht gepackt wie möglich.\n\n**Vorhersage für die Spritzen**\nBeim Drücken wird die Luft viel stärker zusammengedrückt: Der Kolben der Luftspritze bewegt sich deutlich weiter als der der Ölspritze, nach dem Modell etwa 11-mal so weit (11 cm gegen 1 cm), wobei dieses Verhältnis nur grob zu verstehen ist. Der Kolben der Ölspritze bewegt sich nur ein winziges Stück.\n\nKlar widersprechen würde: Beide Kolben bewegen sich gleich weit, oder der Ölkolben bewegt sich weiter als der Luftkolben, jeweils deutlich über die Messungenauigkeit hinaus.\n\nFairer Vergleich: Vor dem Drücken müssen gleiche Spritzen, gleiches Anfangsvolumen im Zylinder, gleiche Temperatur und dichter Verschluss ohne Luftblasen im Öl gegeben sein. Beim Drücken muss die Kraft gleich sein, also zum Beispiel dasselbe Gewicht oder dieselbe Hand, und dieselbe Ablesung der Kolbenstellung am Ende.\n\n**B. Im Schaufenster**\n\n**Was gelingt mit den Würfeln?** Man kann zeigen, dass aus vielen kleinen gleichen Bausteinen ein großer Körper mit ebenen Flächen und rechten Winkeln entsteht. Das macht eine Möglichkeit sichtbar, wie die würfelförmige Gestalt des Kristalls zustande kommen kann.\n\n**Warum braucht man ein Modell?** Teilchen sind viel zu klein, um sie zu sehen oder anzufassen. Das Modell macht das Unsichtbare anschaulich und lässt sich bauen und verändern.\n\n**Beweis?** Nein, das Wort „beweist“ ist falsch. Das Modell zeigt nur, dass es möglich ist, nicht dass es so ist. Aus der äußeren Form folgt die Teilchenform nicht eindeutig, denn man kann einen Würfel auch aus anderen Bausteinen bauen, zum Beispiel aus Kugeln, die regelmäßig gestapelt sind (etwa in einem Gitter). Auch bei Kugeln entstehen ebene Flächen. Salzkristalle bestehen tatsächlich aus Ionen, die als Kugeln gedacht werden und in einem regelmäßigen Gitter angeordnet sind, nicht aus würfelförmigen Teilchen. Die Form zeigt also die regelmäßige Anordnung, aber nicht die Form der einzelnen Teilchen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** Zum Bestehen waren 17 nötig. „Zwei Spritzen und ein Lineal“ ist gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A1** Rohprotokoll | 4/4 | Material, Stückzahl und Länge vor und nach dem Schieben (12,0 cm → 9,6 cm), dazu eine Kontrollrechnung |\n| **A2** Denk- und Sachmodell | 4/4 | Klar getrennt, Lücken übertragen, Metall und Farbe nicht, eine Münze steht für ein Teilchen |\n| **A3** Luft oder Öl | 4/4 | L ist Luft und K ist Öl, begründet mit dem Platz; 26 cm und 16 cm stimmen |\n| **A4** Vorhersage | 4/4 | Luftkolben geht deutlich weiter, Gegenbefund genannt, gleiche Füllung und gleiche Kraft |\n| **B** Schaufenstertext | 4/4 | Richtigen Teil bestätigt, „beweist“ widerlegt, Kugeln als Gegenbeispiel |\n\n**Ein Hinweis ohne Punktabzug:** Die Schätzung „etwa 11-mal so weit“ solltest du weglassen, auch mit dem Zusatz „nur grob“. Die Münzreihen zeigen nur, wie viel Spielraum zwischen den Teilchen ist. Wie weit ein Kolben bei einer bestimmten Kraft kommt, folgt daraus nicht. Belastbar ist: „Bei Luft deutlich weiter als bei Öl.“\n\n**Vergleich mit der Musterlösung:** Sie argumentiert wie du, auch beim Würfelkristall mit gestapelten Kugeln. Sie betont zusätzlich, dass die Teilchen beim Zusammenrücken selbst nicht kleiner werden und dass sich echtes Öl noch viel schwerer zusammendrücken lässt, als die Reihe vermuten lässt.\n\n**9 Lernkarten dieser Einheit sind fällig.** Die kannst du als Nächstes machen, danach käme **„Induktiv und deduktiv schließen“**.\n\nIst es für dich okay, so weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "877dcbad-aa66-5998-a331-d32ddf1beba2",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "708f321a-d7f3-59c6-9ccb-867407825eb9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Induktiv und deduktiv schließen\n\nAlufolie, Kupferdraht und ein Eisennagel sind alle Metalle, und alle drei sind bei Zimmertemperatur fest.\n\n**Was meinst du: Darfst du nach diesen Beobachtungen sagen, dass *jedes* Metall bei Zimmertemperatur fest ist? Wie sicher wäre so ein Schluss?**\n\nSag einfach, was du denkst. Wenn du „induktiv“ und „deduktiv“ noch nicht kennst, erkläre ich dir die beiden Wege auch zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "70b12d1c-abaf-45c6-ae9e-b571e9cbc126"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2
+   }
+  }
+ ]
+}
