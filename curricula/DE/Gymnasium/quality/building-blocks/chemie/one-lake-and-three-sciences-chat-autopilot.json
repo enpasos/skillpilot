@@ -1,0 +1,767 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1bd5fc6e-f5cc-5276-bed0-9992ad1f9567",
+ "label": "one-lake-and-three-sciences",
+ "title": "Ein See und drei Fächer",
+ "taskId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+ "contentSha256": "sha256:c43e81984ae166a1b417ce6890286132cbba3a2ac57492a8c35056c78134fb91",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/autopilot/walk-autopilot-transcript-93.json",
+   "finalSha256": "sha256:d982de7083bf56cc4d6afabfeed411349ceff31b3ddd59636d1478c130cb0d12",
+   "sha256": "sha256:02e0359a25edd2eb1174d4fcc49655f1075ccdc4bef221298ab55be4d75702ba",
+   "bytes": 310177,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 74,
+   "firstGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+   "chosenBy": "backend",
+   "startedInTurn": 73
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+     "completed": true,
+     "turn": 80,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 77,
+   "conversation": 17,
+   "stoppedAtGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 78,
+   "newLearningSession": true,
+   "resumedAtGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c99f985f04a894257e74f7c05e73a29a18f93acc3ad28cff270edf6afce95c23",
+    "rubricRevision": "sha256:5f151aa81c18f87aa664f59f7450555791864dff83c1cf934319816d42d9f775",
+    "fingerprint": "sha256:7fa3085b31fc7777dd3ad6ed80d6ddf313569673b28d44754ac82e2e5c005fcc",
+    "passedAt": "2026-12-26T14:37:59.386988Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 81,
+   "taskCoverage": 0.967,
+   "handedInTurn": 82,
+   "evaluatedInTurn": 82,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 82,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 82,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c99f985f04a894257e74f7c05e73a29a18f93acc3ad28cff270edf6afce95c23",
+    "rubricRevision": "sha256:5f151aa81c18f87aa664f59f7450555791864dff83c1cf934319816d42d9f775",
+    "fingerprint": "sha256:7fa3085b31fc7777dd3ad6ed80d6ddf313569673b28d44754ac82e2e5c005fcc",
+    "passedAt": "2026-12-26T14:37:59.386988Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+   "toTitle": "Gesellschaft und Forschung in Wechselwirkung beschreiben",
+   "to": {
+    "block": "who-decides-what-is-researched",
+    "unitId": "2c3167ce-8831-594b-83c2-082e56f7133a"
+   },
+   "turn": 82,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 73,
+   "goalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:36:00.958Z",
+   "endedAt": "2026-12-26T14:36:31.208Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:36:31.968Z",
+   "endedAt": "2026-12-26T14:38:05.221Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0": "Chemie, Physik und Biologie vergleichen",
+  "8616201b-b33e-5bd1-9044-96dc0724f84e": "Der erste Landeplatz",
+  "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37": "Gesellschaft und Forschung in Wechselwirkung beschreiben",
+  "6c277416-5bae-5989-bc2c-ac3185886c49": "Drei Gläser im Schulfilm",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 0.4648,
+  "learnerUsd": 0.1005,
+  "totalUsd": 0.5653
+ },
+ "startedAt": "2026-12-26T14:36:00.958Z",
+ "finishedAt": "2026-12-26T14:38:05.221Z",
+ "transcript": [
+  {
+   "index": 73,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Drei Gläser im Schulfilm**\n\n**Teil A**\n\n*Glas 1 und 2: Energiebilanz*\n\nKI: M = 39,1 + 126,9 = 166 g/mol, also sind 166 g genau 1 mol.\nAufgenommen: 649 kJ, frei werdend: 629 kJ.\nΔH_L = 649 − 629 = **+20 kJ/mol**. Es wird mehr Energie gebraucht als frei, die Lösung wird **kälter**.\n\nLiCl: 42,4 g sind 1 mol.\nΔH_L = 861 − 898 = **−37 kJ/mol**. Es wird mehr Energie frei als gebraucht, die Lösung wird **wärmer**.\n\n*Warum der Entwurf falsch ist:*\nDer Entwurf stimmt schon für KI nicht, denn dort wird die Lösung kälter. Der Vergleich der Gitterenergien allein reicht nicht, weil auch die Hydratationsenergie vom Salz abhängt. Entscheidend ist, welcher der beiden Beträge größer ist. Bei LiCl ist die Hydratationsenergie größer als die Gitterenergie, bei KI ist sie kleiner. Dass KI die kleinere Gitterenergie hat (649 kJ gegenüber 861 kJ), sagt darüber nichts aus.\n\n*Glas 3: CaCl₂*\n\n- Wassermoleküle sind Dipole: O ist δ−, H ist δ+.\n- Ca²⁺ ist positiv. Die Wassermoleküle richten sich mit dem Sauerstoff (δ−) zum Ion aus.\n- Cl⁻ ist negativ. Die Wassermoleküle richten sich mit den Wasserstoffatomen (δ+) zum Ion aus.\n- Am Kristallrand lagern sich die Wassermoleküle an die Ionen an und ziehen sie aus dem Gitter heraus. Die Ionen wandern dann mit ihrer Hydrathülle in die Lösung.\n- Auf ein Ca²⁺ kommen **zwei Cl⁻**, denn CaCl₂ muss insgesamt neutral sein: 2+ und 2 × 1−.\n\n*Welcher Betrag ist größer?*\nDie Temperatur steigt, also gibt der Lösungsvorgang Energie an die Lösung ab. Beim Bilden der Hydrathüllen wird mehr Energie frei, als zum Trennen des Gitters nötig ist. Die **Hydratationsenergie ist größer** als die Gitterenergie. Der Rest geht als Wärme an Wasser und Ionen, die sich schneller bewegen.\n\n*Umrechnung auf 111 g:*\nM(CaCl₂) = 40,1 + 2 · 35,5 = 111,1 g/mol, also etwa 111 g/mol.\n37 g sind etwa 1/3 mol. 111 g sind 1 mol, also das Dreifache der Probe.\nDer Unterschied ist bei gleichem Verhältnis Wasser zu Salz dreimal so groß: 3 · 27 kJ = **81 kJ**.\n\n**Teil B**\n\nDer Zuschauer vergleicht die Energiebeträge für verschiedene Salzmassen. Das ist der Fehler.\n\nHydrathüllen bilden: 8 g setzen 77 kJ frei. 16 g sind das Doppelte, also 2 · 77 = **154 kJ**.\nGitter trennen: 16 g brauchen 160 kJ.\nBilanz für 16 g: 160 − 154 = **+6 kJ**. Aufgenommen werden also 6 kJ, nicht 83 kJ.\n\nDie 83 kJ stammen aus 160 − 77. Das ist falsch, weil 77 kJ nur zu 8 g gehören.\n\nDer Zuschauer hat recht damit, dass das Lösen insgesamt Energie kostet. Sein Betrag und sein Schluss stimmen aber nicht. Es fehlen nur 6 kJ, und diese kann die Lösung selbst liefern, indem sie etwas Wärme abgibt. Das Salz kann sich also lösen.\n\nDie Energie für die 6 kJ kommt aus der Wärme der Lösung. Die Lösung wird daher **kälter**, wenn die Anfangstemperatur gleich ist und kaum Wärme mit der Umgebung ausgetauscht wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Volle Punktzahl: 12 von 12. Die Prüfung ist bestanden und gespeichert.**\n\n| Teil | Punkte | Das hast du gezeigt |\n| --- | --- | --- |\n| **A1** KI und LiCl | 3 / 3 | Beide Bilanzen stimmen (+20 kJ und −37 kJ), die Richtung ist richtig und der Entwurf sauber widerlegt. |\n| **A2** CaCl₂ im Wasser | 3 / 3 | Beide Ionenarten, die Ausrichtung der Wassermoleküle über die Ladungen und das Verhältnis 1 : 2 sind richtig. |\n| **A3** Rückwärtsschluss | 3 / 3 | Aus der Erwärmung folgt, dass die Hydratationsenergie größer ist. Für 111 g sind es 81 kJ. |\n| **B** Zuschauerbehauptung | 3 / 3 | Du hast beide Beträge auf 16 g bezogen, 6 kJ berechnet und die Abkühlung vorhergesagt. |\n\n**Zur Musterlösung:** Sie geht denselben Weg wie du. Stark ist in Teil B, dass du auch gezeigt hast, woher die falschen 83 kJ kommen. Und du hast getrennt, was am Zuschauer stimmt (das Lösen braucht Energie) und was nicht (dass sich Z deshalb nicht lösen könne).\n\nIn diesem Themenbereich ist jetzt **1 Lernkarte fällig**. Die würde ich zuerst wiederholen, danach folgt **„Chemie, Physik und Biologie vergleichen“**.\n\n**Ist es okay, wenn wir so weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-j10",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 39,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemie, Physik und Biologie vergleichen\n\n**Auf der Eisdecke eines Sees liegt Schnee. Darunter schwimmen noch Fische. Warum erforschen Chemie, Physik und Biologie denselben See?**\n\nStell dir vor, unter dem Eis wird der Sauerstoff knapp. Am Ende sollst du erklären können, was jedes der drei Fächer dazu fragt, wie die Antworten zusammenpassen und wie alle drei arbeiten.\n\nWas ist deine erste Idee: Welche Frage würde wohl jedes Fach an diesen See stellen? Vermutungen reichen völlig. Wenn dir das Thema neu ist, erkläre ich es dir erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Chemie fragt, welche Stoffe im Wasser gelöst sind, zum Beispiel wie viel Sauerstoff drin ist. Die Physik fragt wohl nach Temperatur und Eis, also warum der See oben zufriert. Die Biologie fragt, wie die Fische atmen und was mit ihnen passiert, wenn der Sauerstoff knapp wird.",
+   "coach": [
+    "Das passt gut: Du hast jedem Fach eine eigene, sinnvolle Frage an **denselben** See gegeben. Mit gelöstem Sauerstoff, dem Zufrieren und der Atmung der Fische liegst du richtig.\n\nJetzt geht es darum, wie die Antworten zusammenpassen. Dafür bekommst du zwei Informationen:\n\n- Auf dem Eis liegt seit Wochen **dicker Schnee**.\n- Grüne **Wasserpflanzen** im See bilden bei Licht Sauerstoff.\n\nEin Labor stellt fest, dass im Wasser von Woche zu Woche weniger Sauerstoff gelöst ist.\n\n1. **Erkläre, wie das kommen könnte.** Sag dabei, welchen Teil der Erklärung die Physik, die Biologie und die Chemie liefert.\n2. **Wie würdest du prüfen, ob deine Vermutung stimmt?** Und was an diesem Vorgehen machen alle drei Fächer gleich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen, du kannst beim nächsten Mal daran weiterarbeiten. Starte dafür auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis bald und noch eine schöne Zeit!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemie, Physik und Biologie vergleichen\n\nStell dir einen See im Winter vor: Auf dem Eis liegt Schnee, darunter schwimmen noch Fische. Am Ende sollst du erklären können, warum Chemie, Physik und Biologie denselben See erforschen, wie sich ihre Antworten ergänzen und was ihre Arbeitsweisen gemeinsam haben.\n\n**Deine erste Idee:** Angenommen, den Fischen unter dem Eis wird der Sauerstoff knapp. Welche Frage würde jedes der drei Fächer dazu stellen? Eine Vermutung je Fach reicht, und sie darf auch falsch sein.\n\nWenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Chemie: Wie viel Sauerstoff ist im Wasser gelöst, und was verbraucht ihn, zum Beispiel faulende Pflanzen? Physik: Warum kommt kein Sauerstoff mehr rein, weil das Eis wie ein Deckel wirkt, und wie kalt ist das Wasser? Biologie: Wie viel Sauerstoff brauchen die Fische zum Atmen, und welche Arten halten es länger aus?",
+   "coach": [
+    "Das ist ein guter Start: Du hast zu allen drei Fächern passende Fragen zum selben Problem gestellt. Dein Bild vom Eis als Deckel trifft etwas Wichtiges, denn es behindert den Nachschub von Sauerstoff aus der Luft. Und beim Faulen verbrauchen winzige Zersetzer tatsächlich Sauerstoff.\n\nOffen ist noch, wie die Antworten **zusammen** etwas erklären und was die drei Fächer beim **Arbeiten** gemeinsam haben. Das kannst du an einem neuen Fall zeigen:\n\n**Löcher im Pizzateig**\n\nIn einem erfundenen Film geht Pizzateig in einer Schüssel auf. Hefen sind winzige, einzellige Lebewesen. Die Hefezellen im Teig bauen Zucker ab. Dabei entsteht unter anderem das Gas Kohlenstoffdioxid. Der dehnbare Teig hält viele Gasblasen fest.\n\n1. Stelle zu diesem Teig je eine chemische, physikalische und biologische Frage. Wie ergänzen sich die Antworten bei der Erklärung, warum der Teig mehr Platz braucht?\n2. Im Film siehst du Beispieldaten für eine Gasprobe aus dem Teig. Drei Viertel ihres Volumens entfallen auf Kohlenstoffdioxid. Das sind $36\\,\\mathrm{mL}$. Bei allen Messungen sind Temperatur und Druck gleich. Wie groß ist die ganze Probe? Zeige durch Rechnung, ob auch eine Probe von $80\\,\\mathrm{mL}$ bei gleichem Anteil ebenso viel Kohlenstoffdioxid enthalten würde.\n3. Ein zweiter Teig geht weniger auf. Eine Schülerin vermutet, dass seine Hefezellen weniger Gas gebildet haben. Was könnte noch dahinterstecken? Das Labor kann auch messen, wie viel Kohlenstoffdioxid sich im Teig gelöst hat. Beschreibe einen Vergleich und gib an, welches Ergebnis für welche Erklärung spräche. Was daran ist für alle drei Fächer typisch?\n\nDu kannst in Stichpunkten antworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Fragen und Zusammenspiel**\n- Chemie: Welcher Stoff ist das Gas, und welche Stoffe entstehen beim Abbau von Zucker? (Zucker → u. a. Kohlenstoffdioxid)\n- Physik: Wie verändert sich das Volumen des Gases bei Wärme? Wie dehnt der Druck der Gasblasen den Teig?\n- Biologie: Wie leben die Hefezellen? Was brauchen sie (Nahrung, Wärme), und wie schnell vermehren sie sich?\n- Zusammen: Die Hefezellen (Biologie) bauen Zucker ab, dabei entsteht CO₂ (Chemie). Das Gas sammelt sich in Blasen und drückt den dehnbaren Teig auseinander (Physik). So braucht der Teig mehr Platz.\n\n**2. Rechnung**\n- 3/4 der Probe sind 36 mL, also ist 1/4 gleich 36 mL : 3 = 12 mL.\n- Ganze Probe: 4 · 12 mL = 48 mL.\n- Probe: 0,75 · 48 mL = 36 mL ✓\n- Bei 80 mL: 0,75 · 80 mL = 60 mL CO₂. Das sind mehr als 36 mL, also enthält die 80-mL-Probe nicht gleich viel. Der Anteil ist gleich, aber die Probe ist größer.\n\n**3. Zweiter Teig**\n- Mögliche andere Gründe: Der Teig ist zu kalt oder zu warm, es gibt zu wenig Zucker, oder der Teig ist weniger dehnbar und hält das Gas schlecht. Gas kann auch entwichen oder im Teig gelöst geblieben sein.\n- Vergleich: Ich nehme gleich viel von beiden Teigen und halte Temperatur, Druck und Zeit gleich. Dann messe ich in beiden das Gas und das gelöste CO₂, zusammen als gesamtes gebildetes CO₂.\n  - Wenn im zweiten Teig insgesamt weniger CO₂ entstanden ist, spricht das für die Vermutung der Schülerin: Die Hefe hat weniger Gas gebildet.\n  - Wenn insgesamt gleich viel entstanden ist, aber mehr davon gelöst ist oder weniger Gas im Teig bleibt, spricht das für eine andere Erklärung. Dann wird das Gas schlechter festgehalten oder ist entwichen.\n- Typisch für alle drei Fächer: Man stellt eine Vermutung auf und prüft sie mit einem fairen Vergleich, bei dem nur eine Sache verändert wird. Man misst, wertet die Daten aus und ändert die Erklärung, wenn die Daten nicht passen.",
+   "coach": [
+    "**Super, das Lernziel „Chemie, Physik und Biologie vergleichen“ ist gemeistert und gespeichert.**\n\n- **Zusammenspiel:** Deine Kette aus Hefezellen, entstehendem CO₂ und Gasblasen, die den dehnbaren Teig auseinanderdrücken, verbindet alle drei Fächer zu *einer* Erklärung.\n- **Rechnung:** 48 mL und 60 mL stimmen. Du hast auch richtig erkannt, dass gleicher Anteil nicht gleiche Menge bedeutet.\n- **Vergleich:** Du trennst sauber zwischen „weniger gebildet“ und „schlechter festgehalten“ und beschreibst die gemeinsame Arbeitsweise treffend.\n\n**Ein Feinschliff:** Um das *gesamte* gebildete CO₂ zu erfassen, muss auch das entwichene Gas aufgefangen werden, etwa in einem geschlossenen Gefäß. Sonst sieht entwichenes Gas so aus, als wäre weniger entstanden.\n\nAls Nächstes käme die Prüfung **„Der erste Landeplatz“**. Dabei arbeitest du allein und gibst alles auf einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der erste Landeplatz\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Abgabe ab.\n\n---\n\n**A. Blüten im Flugzelt.** Hummeln können ultraviolettes Licht wahrnehmen, kurz UV-Licht. Das hier untersuchte UV-Licht können wir nicht sehen. In einer erfundenen Studie stehen zwei künstliche Blüten zur Wahl. Die Blüten P und Q sind bis auf einen Zusatz gleich hergestellt. Für uns sehen sie gleich aus. Auch Hummeln können sie am Geruch nicht unterscheiden. Das Labor weist den Zusatz, den Stoff F, nur in der Mitte von P nach. Eine Probe von F nimmt UV-Licht auf.\n\nJede Blüte hat eine Mitte und einen Rand. Ein Gerät misst, wie viel UV-Licht von gleich großen Flächen zurückkommt. Abstand und Winkel zur Fläche bleiben gleich. Die Skala hat keine Einheit. Das einfallende Licht hat anfangs überall den Wert 100. Jede Hummel fliegt einzeln und nur einmal. Gezählt wird ihre erste Landung auf einer der Blüten. Beide Blüten stehen gleich oft links und rechts. Hier sind die Beispieldaten.\n\n| Blüte | UV-Licht von der Mitte | UV-Licht vom Rand | Erste Landungen |\n| --- | --- | --- | --- |\n| P | 10 | 80 | 47 |\n| Q | 80 | 80 | 13 |\n\n1. Formuliere zum Versuch je eine Frage aus Chemie, Physik und Biologie. Begründe die Zuordnung jeweils mit dem, was du herausfinden willst. Welcher Befund passt zu welcher Frage?\n2. Erkläre mit den Befunden aller drei Fächer, wie der Zusatz die Wahl der Hummeln beeinflusst haben könnte. Belege das mit den Zahlen. Was bleibt für die nächste Hummel offen?\n3. Später steht nur eine der beiden Blüten unter einer anderen Lampe. Das einfallende Licht hat überall entweder den Wert 25 oder den Wert 200. Jede Fläche wirft denselben Anteil zurück wie vorher. Das Gerät zeigt für die Mitte 20 an, für den Rand 160. Welche Blüte steht unter der Lampe und wie stark ist die Beleuchtung? Belege deine Antwort rechnerisch. Zeige auch, warum der Wert für die Mitte allein nicht reicht.\n\n**B. Im Schulblog.** In einem erfundenen Beitrag steht: „In der Physik können wir eine Vermutung durch wiederholte Messungen prüfen. Nur dort geht das. Deshalb sind Ergebnisse der Physik immer genauer als die der anderen Fächer. Die Physik ist also das wichtigste Fach.“\n\nPrüfe den Beitrag.\n\n1. Zeige am Blütenversuch für jedes Fach, wie sich eine Vermutung durch wiederholte Beobachtungen oder Messungen prüfen lässt.\n2. Was stimmt an der Aussage zur Physik?\n3. Begründe dein Urteil über die Genauigkeit an einer möglichen Fehlerquelle.\n4. Folgt aus der Arbeitsweise, welches Fach am wichtigsten ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Der erste Landeplatz\n\n## A. Blüten im Flugzelt\n\n**1. Fragen und Zuordnung**\n- **Chemie:** Aus welchem Stoff besteht der Zusatz F, und ist er wirklich nur in der Mitte von P? Ich will einen Stoff und seine Verteilung herausfinden. Dazu passt der Befund: Das Labor weist F nur in der Mitte von P nach, und F nimmt UV-Licht auf.\n- **Physik:** Wie viel UV-Licht kommt von Mitte und Rand jeder Blüte zurück? Ich will eine Größe messen, nämlich das zurückgeworfene Licht. Dazu passt der Befund: P-Mitte 10, P-Rand 80, Q-Mitte 80, Q-Rand 80.\n- **Biologie:** Auf welche Blüte landen Hummeln zuerst? Ich will das Verhalten von Lebewesen herausfinden. Dazu passt der Befund: 47 erste Landungen auf P und 13 auf Q.\n\n**2. Erklärung mit allen drei Fächern**\n- Chemie: F ist nur in der Mitte von P und nimmt UV-Licht auf.\n- Physik: Bei einfallendem Licht 100 kommen von der P-Mitte nur 10 zurück, es werden also etwa 90 aufgenommen. Der Rand von P wirft 80 zurück, und Q wirft überall 80 zurück. P hat im UV also eine dunkle Mitte mit starkem Kontrast zum Rand (10 gegen 80). Q ist gleichmäßig hell (80 gegen 80).\n- Biologie: Hummeln sehen UV-Licht. 47 + 13 = 60 Hummeln wurden gezählt, davon landeten 47 auf P, das sind 47/60 ≈ 78 %. Bei reinem Zufall wären etwa 30 pro Blüte zu erwarten.\n- Zusammen: F macht die Mitte von P im UV dunkel. Hummeln sehen dort ein Muster, das Q nicht hat, und landen deshalb vermutlich häufiger auf P.\n- Gleiche Seitenverteilung und gleicher Geruch machen Seite und Geruch als Grund unwahrscheinlich.\n- **Offen für die nächste Hummel:** Die Daten zeigen nur eine Wahrscheinlichkeit von etwa 78 % für P, keine sichere Vorhersage. Ob die Hummeln wirklich wegen des UV-Kontrasts wählen, ist noch nicht bewiesen. Es könnte noch ein anderer Unterschied zwischen den Blüten mitspielen. Außerdem wurde nur die erste Landung gezählt, nicht, ob die Hummel bleibt.\n\n**3. Andere Lampe**\n- Anteile zurück: P-Mitte 10/100 = 0,10, Rand 80/100 = 0,80, Q-Mitte 0,80.\n- Rand: 160 : 0,80 = 200. Die Beleuchtung ist also 200.\n- Mitte: 20 : 200 = 0,10. Das passt zu P-Mitte. Eine Q-Blüte hätte bei 200 in der Mitte 0,8 · 200 = 160 gezeigt.\n- Probe: P bei 200: Mitte 0,1 · 200 = 20 ✓, Rand 0,8 · 200 = 160 ✓.\n- **Ergebnis:** Es steht Blüte P unter der Lampe, mit Beleuchtung 200.\n- **Warum die Mitte allein nicht reicht:** Die 20 passen auch zu Q bei Beleuchtung 25, denn 0,8 · 25 = 20. Dann wäre der Rand aber auch 20 und nicht 160. Erst der Rand legt die Beleuchtung fest.\n\n## B. Im Schulblog\n\n**1. Wiederholung in jedem Fach**\n- Physik: Ich messe das zurückkommende UV-Licht an mehreren gleich großen Flächen derselben Blüte und bei mehreren Blüten gleicher Sorte. Dabei bleiben Abstand und Winkel gleich.\n- Chemie: Ich nehme mehrere Proben aus der Mitte und vom Rand und weise F in jeder nach. Findet man F immer nur in der Mitte von P, ist die Vermutung gestützt.\n- Biologie: Ich lasse viele Hummeln einzeln fliegen, jede nur einmal. Aus den 60 ersten Landungen sieht man, ob P regelmäßig bevorzugt wird.\n\n**2. Was stimmt:** Wiederholte Messungen sind in der Physik tatsächlich ein wichtiges Mittel, um eine Vermutung zu prüfen.\n\n**3. Genauigkeit und Fehlerquelle:** Die Aussage „nur dort“ stimmt nicht, wie B1 zeigt. Auch „immer genauer“ stimmt nicht, weil die Genauigkeit von den Fehlerquellen abhängt.\n- Physik: Ändert sich Abstand oder Winkel des Geräts leicht, ändert sich der Messwert, zum Beispiel 78 statt 80.\n- Biologie: Hummeln streuen von Tier zu Tier, deshalb schwankt das Ergebnis zufällig.\n- Chemie: Eine verunreinigte Probe kann F vortäuschen oder verdecken.\n\nBei der Physik ist die Genauigkeit also nicht automatisch höher. Sie hängt vom Gerät, von der Streuung und von der Zahl der Wiederholungen ab, nicht vom Fach.\n\n**4. Wichtigstes Fach?** Nein. Alle Fächer arbeiten gleich: Vermutung, fairer Vergleich, Messen und Auswerten. Im Blütenversuch brauchten wir alle drei Fächer, weil jedes etwas anderes erklärt hat: den Stoff F, das UV-Licht und das Verhalten. „Am wichtigsten“ ist außerdem eine Wertung und kein Ergebnis einer Messung. Aus der Arbeitsweise folgt sie deshalb nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Der erste Landeplatz“ ist gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| A1: Fragen der drei Fächer | 3 / 3 | Jede Zuordnung ist mit dem Inhalt der Frage begründet und hat den passenden Befund. |\n| A2: Wahl der Hummeln | 3 / 3 | Du führst von F über den UV-Unterschied zu 47 von 60 Landungen und lässt die nächste Hummel offen. |\n| A3: andere Lampe | 3 / 3 | Du schließt richtig auf P bei 200 und zeigst, dass Q bei 25 in der Mitte auch 20 ergäbe. |\n| B: Schulblog | 3 / 3 | Du hast ein Prüfbeispiel für jedes Fach, eine Fehlerquelle und ein begründetes Urteil. |\n\n**Zwei Anregungen aus der Musterlösung, ohne Punktabzug:**\n- **Kontrast oder dunkle Fläche?** Vielleicht lockt die Hummeln nicht der Unterschied zwischen Mitte und Rand, sondern schon die dunkle Fläche selbst. Der Versuch kann beides nicht trennen.\n- **Systematische Fehler:** Ein falsch eingestelltes Messgerät zeigt jedes Mal denselben falschen Wert an. Wiederholen allein macht ein Ergebnis also noch nicht genau.\n\nAls Nächstes käme **„Gesellschaft und Forschung in Wechselwirkung beschreiben“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+      "expectedStateVersion": 41,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8616201b-b33e-5bd1-9044-96dc0724f84e",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3ed0f2d-1fa3-5382-8ab2-d353d5562a37",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 24.2
+   }
+  }
+ ]
+}

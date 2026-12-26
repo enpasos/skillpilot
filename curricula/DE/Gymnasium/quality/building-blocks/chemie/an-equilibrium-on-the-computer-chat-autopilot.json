@@ -1,0 +1,709 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "968a7cc7-5257-57f1-a1ff-5d8106847618",
+ "label": "an-equilibrium-on-the-computer",
+ "title": "Ein Gleichgewicht am Rechner",
+ "taskId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+ "contentSha256": "sha256:2f4e7c0afcbb0d7297ec539c16b207a5e72acd750cc4755b09b46b1d456b01e6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3229aa90f25e138cc0fd7ab1d10bef18f59d2b5554ef456d842abde2362bceee"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-82a00a03",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "chemical-knowledge-in-everyday-life-and-at-work",
+   "what-comes-after-crude-oil",
+   "an-equilibrium-on-the-computer"
+  ],
+  "leftOpen": [
+   "Prüfung: Fotometrische Konzentrationsbestimmungen auswerten"
+  ],
+  "status": "stalled",
+  "turns": 62,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-82a00a03/autopilot/walk-autopilot-transcript-62.json",
+   "finalSha256": "sha256:fab0019716daf0752076a30e65d3663b65f1722b19c91054b0b894c7ee2650cf",
+   "sha256": "sha256:4b1b902c907bcdd40651bc19419f42858d93dca98f469b8cdc635123dc986984",
+   "bytes": 264729,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 34,
+   "firstGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+   "chosenBy": "backend",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+     "completed": true,
+     "turn": 40,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 36,
+   "conversation": 5,
+   "stoppedAtGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 37,
+   "newLearningSession": true,
+   "resumedAtGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:12021e944e51b6c2b588e0a2b415c4edda7e16a66267e9fcf6b24b58d3c8e909",
+    "rubricRevision": "sha256:60bc0b8d6f64e9fd4550cc6d22a9e5f48844aa49cfc117a82e5c703b09eef044",
+    "fingerprint": "sha256:760212046da2160c492b103df37a1d04ebbea0eaa297c13554aa48c594ad5780",
+    "passedAt": "2026-12-26T14:34:56.645549Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:12021e944e51b6c2b588e0a2b415c4edda7e16a66267e9fcf6b24b58d3c8e909",
+    "rubricRevision": "sha256:60bc0b8d6f64e9fd4550cc6d22a9e5f48844aa49cfc117a82e5c703b09eef044",
+    "fingerprint": "sha256:760212046da2160c492b103df37a1d04ebbea0eaa297c13554aa48c594ad5780",
+    "passedAt": "2026-12-26T14:34:56.645549Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+   "toTitle": "Fotometrische Konzentrationsbestimmungen auswerten",
+   "to": {
+    "block": "concentration-from-depth-of-colour",
+    "unitId": "ba3db57b-7a22-533e-b488-2726d481613c"
+   },
+   "turn": 42,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:32:26.733Z",
+   "endedAt": "2026-12-26T14:32:54.543Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:32:55.372Z",
+   "endedAt": "2026-12-26T14:35:02.556Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "050b2daa-cdea-582e-a59a-919091af88f5": "Eine umkehrbare Reaktion am Rechner simulieren",
+  "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6": "Die Lücke im Laborbuch",
+  "ba621c67-b750-5e45-ab37-a51ea45e3ccf": "Fotometrische Konzentrationsbestimmungen auswerten",
+  "572271b5-ddcf-563e-93f0-59cb75e8231f": "Halb so viel Erdöl für die Insel"
+ },
+ "cost": {
+  "coachUsd": 0.4976,
+  "learnerUsd": 0.1915,
+  "totalUsd": 0.6891
+ },
+ "startedAt": "2026-12-26T14:32:26.733Z",
+ "finishedAt": "2026-12-26T14:35:02.556Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Halb so viel Erdöl für die Insel (A, B, C, D)**\n\n## A · Was fehlt, und was kann es ersetzen?\n\n**Stoffe:** Die Fraktion mit 250–360 °C ist **Diesel**. C₃H₆ ist **Propen** und gehört zu den **Alkenen**, weil es eine C=C-Doppelbindung hat.\n\n**Rechnung bisher (100 000 t Erdöl):**\n- Diesel: 0,30 · 100 000 t = 30 000 t\n- Propen: 0,05 · 100 000 t = 5 000 t. Die Fabrik braucht 2 000 t, die übrigen 3 000 t werden verkauft.\n\n**Rechnung mit halb so viel (50 000 t Erdöl):**\n- Diesel: 0,30 · 50 000 t = 15 000 t. Es fehlen also **15 000 t Diesel**.\n- Propen: 0,05 · 50 000 t = 2 500 t. Das reicht für die Fabrik (2 000 t), und 500 t bleiben zum Verkaufen. Für die Fabrik ändert sich also nichts. Sie braucht mindestens 2 000 t : 0,05 = 40 000 t Erdöl.\n\n**Welche Anlage?**\n- Die **Presse** trennt Rapsöl nur physikalisch von den Resten ab. Die Moleküle bleiben Triglyceride (Glycerin mit drei Fettsäuren), also keine Methylester.\n- Im **Reaktor** reagieren die Triglyceride mit Methanol (Umesterung). Die Fettsäuren hängen danach am Methanol statt am Glycerin. Es entstehen Fettsäuremethylester (der Kraftstoff) und Glycerin. Der **Reaktor** liefert also den passenden Kraftstoff.\n- Bilanzkontrolle: 20 + 2,2 = 22,2 t und 20,1 + 2,1 = 22,2 t. Das passt.\n\n**Menge:**\n- Energie des fehlenden Diesels: 15 000 t · 43 GJ/t = 645 000 GJ.\n- Nötiger Biodiesel: 645 000 : 37 ≈ **17 430 t**.\n- Altfett: Aus 20 t Altfett werden 20,1 t Kraftstoff. Also 17 430 · 20/20,1 ≈ **17 350 t Altfett**.\n\n## B · Zwei Zahlen zum Altfett\n\n- **Prospekt:** Die Firma Fettkraft will verkaufen. Einen Beleg gibt es nicht, die Zahl ist nur eine Angabe der Firma. 18 000 t sind die **Kapazität** des Reaktors. Die Zahl sagt nicht, wie viel Altfett es auf der Insel gibt. Das lässt der Prospekt wohl offen, weil sonst auffiele, dass das Altfett nicht reicht.\n- **Rechnerisch** passen die 18 000 t zur Halbierung: 17 910 t Kraftstoff ergeben etwa 15 400 t Diesel-Energie. Das gilt aber nur, wenn das Fett da ist.\n- **Jahresbericht des Abfallbetriebs:** Er ist eine amtliche Stelle ohne Verkaufsinteresse. Der Beleg ist gewogenes Altfett. Das gilt nur für 2025 und für Küchen. Die Quelle sagt nicht, ob später mehr gesammelt werden könnte.\n- **Welche Zahl hilft?** Die 800 t, denn sie sagen, wie viel Altfett wirklich da ist.\n\n**Rechnung von 800 t aus:**\n- Biodiesel: 800 · 20,1/20 = 804 t\n- Energie: 804 t · 37 GJ/t = 29 748 GJ\n- Diesel-Ersatz: 29 748 : 43 ≈ 692 t\n- Erdöl: 692 : 0,30 ≈ **2 300 t**\n- Das sind etwa 2,3 % der 100 000 t. Nötig wären 50 000 t, also nur etwa 4,6 % davon. Das **Altfett allein halbiert das Erdöl nicht**.\n\n## C · Eine Empfehlung für die Insel\n\n**Inselrat:**\n- **Richtig:** Raps wächst nach, und beim Wachsen nimmt er CO₂ auf.\n- **Es fehlt:** Die Tabelle zeigt 54 kg CO₂ auf 100 km. Das sind rund die Hälfte von Diesel und mehr als das Dreifache von Altfett. Dazu kommen 200 m² Acker, auf denen auch Nahrung wachsen könnte. Dünger, Maschinen und Transport sind dabei. „Nachwachsend“ heißt also nicht „ohne Folgen“.\n\n**Fakten aus der Tabelle (Bus auf 100 km):**\n- CO₂: Wind 5 kg, Altfett 16 kg, Raps 54 kg, Diesel 100 kg.\n- Fläche: nur Raps braucht Acker.\n- Neuer Bus: nur Windstrom.\n- Mengen: Altfett gibt es nur 800 t.\n\n**Meine Empfehlung:**\n- Altfett-Biodiesel nutzen, solange es reicht, vor allem für Lastwagen und Boote.\n- Bei Bussen schrittweise auf Windstrom umsteigen, wenn ohnehin neue Busse anstehen.\n- Raps nur wenig oder gar nicht einsetzen.\n\n**Meine Gewichtung (ein Werturteil):**\n1. CO₂ gewichte ich am stärksten.\n2. Danach kommt die Menge, die es wirklich gibt.\n3. Dann folgen die Fläche und die Kosten für neue Busse.\n\n**Anders entscheiden würde ich,** wenn die Insel neue Busse nicht bezahlen kann. Dann würde ich mehr Altfett für Busse nehmen. Auch wenn es ungenutzte Äcker gäbe oder die Rapsanlage deutlich weniger CO₂ ausstieße, würde ich Raps wieder stärker zulassen.\n\n**Gar kein Erdöl mehr:** Strom liefert Energie, aber keinen Kohlenstoff. Kunststoff besteht aus Kohlenstoff (Propen C₃H₆). Die Fabrik könnte Kunststoff aus Biomasse machen, zum Beispiel aus Pflanzen- oder Küchenresten. Sie könnte auch recyceln. Eine dritte Möglichkeit wäre, Kohlenstoff aus CO₂ mit Wasserstoff aus Windstrom zu verbinden. Das braucht aber sehr viel Strom, und dazu habe ich keine belegte Zahl.\n\n## D · Meine Maßnahmen\n\nFür einen neuen Bereich konnte ich in dieser Abgabe keine Quelle öffnen, die ich selbst gelesen habe. Ich erfinde keine. Deshalb nehme ich wieder den **Bereich Dünger** und die Quelle, die ich schon gelesen hatte.\n\n- **Quelle:** Lena Luig, Ikenna Donald Ofoegbu, Harun Warui, Keren Ben-Zeev. Heinrich-Böll-Stiftung e.V., „‚Grüner' Dünger in Afrika: Kein Ersatz für eine agrarökologische Umstellung“, 12. Februar 2025. Fundstelle: boell.de, gelesen am 26.12.2026. Ich habe nur den Text gelesen.\n- **Zitat:** „Mittelfristig muss die Landwirtschaft in Richtung diversifizierter Agrarsysteme umgestaltet werden.“\n\n**Maßnahme 1 (sparen):** Man setzt weniger Stickstoffdünger ein, mit bedarfsgerechtem Düngen und vielfältigeren Fruchtfolgen. Dann braucht man weniger Erdgas für den Wasserstoff. Die Größenordnung in Litern oder m³ kann ich nicht angeben, weil ich dazu keine belegte Zahl habe. Sie sinkt proportional zur gesparten Düngermenge. **Grenze:** Zu wenig Dünger senkt die Erträge.\n\n**Maßnahme 2 (ersetzen):** Man macht den Wasserstoff per Elektrolyse mit Ökostrom statt aus Erdgas. **Grenze:** Die Quelle nennt Risiken, vor allem den hohen Bedarf an Fläche, Wasser und Strom.\n\n**Quelle prüfen:** Die Stiftung steht den Grünen nahe und wirbt für Agrarökologie. Der Text ist also kein neutraler Messbericht, sondern eine Position. Ich traue den genannten Risiken eher, weil Autoren und Datum angegeben sind. Die Wertung „kein Ersatz\" ist eine Meinung. Für eine echte Entscheidung bräuchte ich Zahlen aus einer unabhängigen Quelle, zum Beispiel von einem Forschungsinstitut.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 20 von 20 Punkten, bestanden\n\n**„Halb so viel Erdöl für die Insel“ ist damit gespeichert.**\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 · Fehlmengen | 4 / 4 | 15 000 t Diesel fehlen, 2 500 t Propen reichen für die Fabrik, Diesel und Alken richtig benannt |\n| A2 · Anlage und Menge | 4 / 4 | Reaktor mit Umesterung begründet, rund 17 400 t Biodiesel und 17 300 t Altfett |\n| B · Zwei Quellen | 4 / 4 | Quellen verglichen, 800 t begründet gewählt, Rückrechnung auf rund 2 300 t Erdöl |\n| C · Empfehlung | 4 / 4 | Fakten und Gewichtung getrennt, Bedingungen genannt, Kohlenstoffproblem erklärt |\n| D · Recherche | 4 / 4 | Quelle vollständig angegeben und eingeordnet, zwei Maßnahmen, Zitat und Grenzen |\n\n**Hinweise ohne Abzug:**\n- **Rechenfehler in B:** 18 000 t Altfett ergeben **18 090 t** Kraftstoff, nicht 17 910 t. Das entspricht rund 15 600 t Diesel. Dein Schluss, dass die Menge rechnerisch reichen würde, bleibt richtig.\n- **Empfehlung in C:** Du sagst wenig dazu, womit Lastwagen und Boote den großen Rest decken sollen. Die 800 t Altfett ersetzen nur etwa 692 t der fehlenden 15 000 t Diesel. Die Musterlösung stellt deshalb auch die Lastwagen nach und nach auf Strom um und hebt das Altfett für die Boote auf.\n- **D:** Du hast dieselbe Recherche wie in der vorigen Prüfung verwendet und das offen gesagt. Die Aufgabe verbietet das nicht, neue Recherche zeigt es aber nicht. Die Quelle habe ich auch diesmal nicht selbst geöffnet.\n\nAls Nächstes geht es um **„Eine umkehrbare Reaktion am Rechner simulieren“**. Das ist wieder ein normales Lernziel, für das du eine Tabellenkalkulation brauchst.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "572271b5-ddcf-563e-93f0-59cb75e8231f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "572271b5-ddcf-563e-93f0-59cb75e8231f",
+      "expectedStateVersion": 16,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "572271b5-ddcf-563e-93f0-59cb75e8231f",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.3,
+    "learner": 37
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Eine umkehrbare Reaktion am Rechner simulieren**\n\nDu löst Traubenzucker in Wasser, und die Kristalle verschwinden. Bei den Molekülen passiert aber noch etwas: Die meisten liegen als Ringe vor, meist in der **Alpha-** oder der **Beta-Form**. Ein Ring kann sich öffnen und in der anderen Form wieder schließen.\n\nDas bilden wir Schritt für Schritt in einer Tabellenkalkulation nach. Die offene Zwischenform lassen wir weg.\n\n- Am Start gibt es **1000 Alpha** und **0 Beta**.\n- Pro Schritt werden **32 %** der jeweils vorhandenen Alpha-Moleküle zu Beta.\n- Gleichzeitig werden **18 %** der jeweils vorhandenen Beta-Moleküle wieder zu Alpha.\n\nNach dem ersten Schritt sind es also 680 Alpha und 320 Beta.\n\n**Was vermutest du?**\n1. Wie viele Alpha und Beta sind es nach dem **zweiten** Schritt? Rechne kurz vor.\n2. Was passiert nach sehr vielen Schritten: Wird alles zu Beta, stellt sich halb und halb ein, oder kommt etwas anderes heraus? Und wechseln dann noch Moleküle die Form?\n\nEine grobe Idee reicht. Wenn dir das neu ist, rechne ich dir den Schritt vor und zeige, wie man die Tabelle aufbaut. Falls du zu diesem Ziel schon etwas gerechnet hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ba621c67-b750-5e45-ab37-a51ea45e3ccf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Schritt 2: Von 680 Alpha werden 32 % zu Beta, das sind 217,6. Von 320 Beta werden 18 % zu Alpha, das sind 57,6. Alpha ist dann 680 − 217,6 + 57,6 = 520 und Beta 320 + 217,6 − 57,6 = 480 (Summe 1000, passt).\n\nIch vermute, es wird nicht alles Beta und auch nicht halb und halb. Es stellt sich wohl ein fester Wert ein, bei dem pro Schritt gleich viele Moleküle hin- und zurückwechseln: 0,32·A = 0,18·B, also etwa 360 Alpha und 640 Beta. Die Moleküle wechseln dann weiter die Form, nur die Anzahlen bleiben gleich.",
+   "coach": [
+    "**Alles richtig.** Deine Rechnung zu Schritt 2 stimmt, und die Gleichgewichtsbedingung 0,32·A = 0,18·B führt zu 360 Alpha und 640 Beta. Auch der wichtige Punkt sitzt: Die Anzahlen bleiben gleich, aber der Austausch geht weiter.\n\nJetzt überträgst du das selbst in eine Tabelle und auf einen neuen Fall.\n\n### Wie viel Duftstoff bleibt frei?\n\nIn einem erfundenen Duftpapier kann ein Duftstoff an freie Stellen im Papier binden und sich wieder lösen. Nichts entweicht. Es gibt so viele freie Stellen, dass wir ihren Verbrauch vernachlässigen. Alle Zahlen sind Beispieldaten für mittlere Molekülzahlen.\n\n**a)** Zu Beginn sind 140 Moleküle frei und 660 gebunden. Im ersten Schritt binden 42 der freien Moleküle. In jedem Schritt bindet derselbe Prozentsatz der jeweils freien Moleküle. Zugleich lösen sich 10 % der gebundenen. Wie viel Prozent der freien Moleküle binden pro Schritt? Berechne in einer Tabellenkalkulation beide Bestände nach Schritt 4 und 28. Nenne deine Zellen und Formeln.\n\n**b)** Ändere nur die Verteilung beim Start. Jetzt sind von denselben 800 Molekülen anfangs 720 frei. Wie viele sind nach denselben Schritten gebunden? Vergleiche, von welcher Seite sich die beiden Reihen dem Gleichgewicht nähern. Prüfe das Gleichgewicht anhand der Übergänge.\n\n**c)** Für den zweiten Start wurden nach Schritt 4 und 28 im Mittel 532 und 601,5 gebundene Moleküle gemessen. Passen die Vorhersagen jeweils bis auf zwei Moleküle? Was weißt du über die Schritte dazwischen?\n\nRunde nur die Ausgabe auf eine Nachkommastelle.\n\nDu kannst auch erst a) schicken. Wenn du keine Tabellenkalkulation zur Hand hast oder beim Aufbau hängst, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast den zweiten Schritt und das Gleichgewicht sauber hergeleitet.\n\nDas Lernziel ist noch nicht als beherrscht gespeichert, denn die Umsetzung in der Tabelle und der Vergleich mit Messwerten fehlen noch. Wenn du weitermachst, starte über „Lernen starten“ auf skillpilot.com und sag kurz, was du schon gelöst hast: Schritt 2 (520/480) und das Gleichgewicht (360/640).\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine umkehrbare Reaktion am Rechner simulieren\n\n**Worum es geht:** Du löst Traubenzucker in Wasser, und die Kristalle verschwinden. Die Moleküle verändern sich aber weiter. Die meisten liegen als Ring vor, und ein Ring kann sich öffnen und in einer anderen Form wieder schließen. Die beiden häufigsten Ringformen heißen **Alpha** und **Beta**. Die offene Form lassen wir im Modell weg.\n\n**Unser Modell:**\n- Am Anfang hast du 1000 Moleküle Alpha und 0 Beta.\n- Pro Schritt werden 32 % der gerade vorhandenen Alpha-Moleküle zu Beta.\n- Gleichzeitig werden 18 % der gerade vorhandenen Beta-Moleküle wieder zu Alpha.\n\nDu rechnest das Schritt für Schritt in einer Tabellenkalkulation durch, veränderst dann eine Größe und prüfst deine Vorhersage an Messwerten.\n\n**Zum Einstieg, noch ohne Tabelle:** Was vermutest du, wie sich die 1000 Moleküle nach sehr vielen Schritten auf Alpha und Beta verteilen, und warum? Eine grobe Idee reicht.\n\nFalls du an diesem Ziel schon gearbeitet hast, schreib mir auch, was du bereits gelöst hast. Wenn dir das Ganze neu ist, erkläre ich dir zuerst den ersten Rechenschritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ba621c67-b750-5e45-ab37-a51ea45e3ccf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sich irgendwann ein Gleichgewicht einstellt, bei dem nicht mehr alles zu Beta wird. Weil Beta ja auch wieder zu Alpha zurückgeht, müsste Alpha am Ende größer sein als bei 50:50, ich schätze etwa 400 Beta und 600 Alpha. Das ist aber nur eine grobe Idee, an diesem Ziel habe ich noch nicht gearbeitet.",
+   "coach": [
+    "Dein Kerngedanke stimmt: Weil Beta auch wieder zu Alpha wird, wird nie alles zu Beta, und es stellt sich ein Gleichgewicht ein. Nur die Richtung ist andersherum.\n\n**Mach die Probe mit deiner Schätzung,** also 600 Alpha und 400 Beta:\n- Alpha → Beta: 32 % von 600 = **192**\n- Beta → Alpha: 18 % von 400 = **72**\n\nEs kommen viel mehr Moleküle bei Beta an, als zurückgehen. Bei 600 zu 400 ist also noch kein Gleichgewicht, Beta wächst weiter. Auch bei 500 zu 500 wäre das so, weil 32 % mehr sind als 18 %. Am Ende gibt es daher **mehr Beta als Alpha**. Wie viel genau, soll deine Tabelle zeigen.\n\n**Jetzt baust du sie.** Jede Zeile ist ein Zeitpunkt:\n\n| | A | B | C | D | E |\n|---|---|---|---|---|---|\n| **1** | Schritt | Alpha | Beta | Anteil A→B | Anteil B→A |\n| **2** | 0 | 1000 | 0 | 32 % | 18 % |\n| **3** | `=A2+1` | ? | ? | `=D2` | `=E2` |\n\n**Deine Aufgabe:**\n1. Welche Formeln gehören in **B3** und **C3**? Verwende Zellbezüge statt fester Zahlen, damit du Werte später ändern kannst. Der Stern `*` bedeutet „mal“.\n2. Kopiere Zeile 3 nach unten. Welche Werte für Alpha und Beta bekommst du nach Schritt 1 und nach Schritt 2?\n\nWenn du keine Tabellenkalkulation zur Hand hast, schick mir die Formeln und rechne die zwei Schritte von Hand."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Formeln:\n\nB3: `=B2-B2*D2+C2*E2`\nC3: `=C2+B2*D2-C2*E2`\n\nAlpha verliert den Anteil D, der zu Beta wird, und gewinnt den Anteil E von Beta zurück. Bei Beta ist es umgekehrt.\n\nIch habe die Zeilen nach unten kopiert und nachgerechnet:\n\n**Schritt 1:**\n- A→B: 0,32 · 1000 = 320, B→A: 0,18 · 0 = 0\n- Alpha = 1000 − 320 + 0 = **680**\n- Beta = 0 + 320 − 0 = **320**\n\n**Schritt 2:**\n- A→B: 0,32 · 680 = 217,6, B→A: 0,18 · 320 = 57,6\n- Alpha = 680 − 217,6 + 57,6 = **520**\n- Beta = 320 + 217,6 − 57,6 = **480**\n\nProbe: 680 + 320 = 1000 und 520 + 480 = 1000, es gehen also keine Moleküle verloren.\n\nBeta wächst noch, aber langsamer: erst +320, dann +160. Ich vermute, dass das Gleichgewicht erreicht ist, wenn A→B und B→A gleich groß sind. Stimmt das?",
+   "coach": [
+    "**Alles richtig:** beide Formeln, beide Schritte und die Summenprobe. Beide Formeln greifen auch korrekt auf die alte Zeile zu.\n\n**Und ja, deine Vermutung stimmt.** Wenn A→B und B→A gleich groß sind, kommt bei jedem Bestand so viel an, wie weggeht, also ändern sich die Zahlen nicht mehr. Die Moleküle wechseln aber weiterhin in beide Richtungen.\n\nJetzt wendest du dein Modell auf eine neue Situation an, diesmal mit Messwerten:\n\n### Wie viel Duftstoff bleibt frei?\n\nIn einem erfundenen Duftpapier kann ein Duftstoff an freie Stellen im Papier binden und sich wieder lösen. Nichts entweicht. Es gibt so viele freie Stellen, dass wir ihren Verbrauch vernachlässigen. Alle Zahlen sind Beispieldaten für mittlere Molekülzahlen.\n\n**a)** Zu Beginn sind 140 Moleküle frei und 660 gebunden. Im ersten Schritt binden 42 der freien Moleküle. In jedem Schritt bindet derselbe Prozentsatz der jeweils freien Moleküle. Zugleich lösen sich 10 % der gebundenen. Wie viel Prozent der freien Moleküle binden pro Schritt? Berechne in einer Tabellenkalkulation beide Bestände nach Schritt 4 und 28. Nenne deine Zellen und Formeln.\n\n**b)** Ändere nur die Verteilung beim Start. Jetzt sind von denselben 800 Molekülen anfangs 720 frei. Wie viele sind nach denselben Schritten gebunden? Vergleiche, von welcher Seite sich die beiden Reihen dem Gleichgewicht nähern. Prüfe das Gleichgewicht anhand der Übergänge.\n\n**c)** Für den zweiten Start wurden nach Schritt 4 und 28 im Mittel 532 und 601,5 gebundene Moleküle gemessen. Passen die Vorhersagen jeweils bis auf zwei Moleküle? Was weißt du über die Schritte dazwischen?\n\nRunde nur die Ausgabe auf eine Nachkommastelle."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)** Anteil: 42 von 140 = 30 % der freien Moleküle binden pro Schritt.\n\nTabelle (Zeile 2 = Schritt 0, ich habe Google Tabellen benutzt):\n- A: Schritt, B: frei, C: gebunden, D: Anteil bindet, E: Anteil löst sich\n- Zeile 2: A2 = 0, B2 = 140, C2 = 660, D2 = `=42/B2` (ergibt 0,3), E2 = 0,1\n- Zeile 3: A3 `=A2+1`, B3 `=B2-B2*D2+C2*E2`, C3 `=C2+B2*D2-C2*E2`, D3 `=D2`, E3 `=E2`\n- Zeile 3 nach unten kopiert bis Zeile 30 (Schritt 28)\n\nRechenweg zur Kontrolle:\n- Schritt 1: bindet 42, löst sich 66. Frei = 140 − 42 + 66 = 164, gebunden = 636.\n- Schritt 2: bindet 49,2, löst sich 63,6. Frei = 178,4, gebunden = 621,6.\n- Schritt 3: bindet 53,52, löst sich 62,16. Frei = 187,04, gebunden = 612,96.\n- Schritt 4: bindet 56,112, löst sich 61,296. Frei = 192,224, gebunden = 607,776.\n\nErgebnis (Zellen B6/C6 und B30/C30):\n- Nach Schritt 4: frei **192,2**, gebunden **607,8**\n- Nach Schritt 28: frei **200,0**, gebunden **600,0**\n\nProbe: Die Summe ist immer 800. Im Gleichgewicht gilt 0,3·F = 0,1·B, also B = 3·F, das heißt F = 200 und B = 600. Das passt zur Tabelle.\n\nKontrolle mit Abstand zum Gleichgewicht: Er schrumpft pro Schritt mit dem Faktor 1 − 0,3 − 0,1 = 0,6. Bei Start 1 ist er −60 · 0,6⁴ = −7,776 (F = 192,224 ✓). Nach 28 Schritten ist 0,6²⁸ ≈ 6·10⁻⁷, der Abstand also praktisch 0.\n\n**b)** Start: 720 frei, 80 gebunden. Nur B2 und C2 ändere ich, die Anteile bleiben 0,3 und 0,1.\n- Schritt 4: frei 267,4, **gebunden 532,6** (Abstand 520 · 0,1296 = 67,392 ✓)\n- Schritt 28: frei 200,0, **gebunden 600,0**\n\nGleichgewicht: Bei 200 frei und 600 gebunden binden 0,3 · 200 = 60 und lösen sich 0,1 · 600 = 60. Die Übergänge sind gleich groß, also ändert sich nichts mehr. Beide Starts landen beim selben Gleichgewicht.\n\nVergleich der Seiten:\n- Start 1: gebunden fällt von 660 von oben Richtung 600, frei steigt von unten Richtung 200.\n- Start 2: gebunden steigt von 80 von unten Richtung 600, frei fällt von oben Richtung 200.\n\nEs gibt kein Überschwingen, weil der Faktor 0,6 positiv ist.\n\n**c)** Vorhersage gegen Messung (zweiter Start):\n- Schritt 4: 532,6 gegen 532 gibt 0,6 Abweichung, also innerhalb von 2 ✓\n- Schritt 28: 600,0 gegen 601,5 gibt 1,5 Abweichung, also innerhalb von 2 ✓\n\nBeide Messwerte passen. Über die Schritte dazwischen sagen sie nichts direkt, denn es gibt nur zwei Messpunkte. Das Modell sagt dort einen gleichmäßig langsameren Anstieg voraus, zum Beispiel etwa 596,9 gebunden bei Schritt 10. Das müsste man erst messen. Dass 601,5 etwas über 600 liegt, kann das Modell nicht erzeugen. Das ist vermutlich Streuung der Messung.",
+   "coach": [
+    "**Damit hast du „Eine umkehrbare Reaktion am Rechner simulieren“ gemeistert, und das ist gespeichert.**\n\n- **a)** Der Anteil von 30 % und die Werte nach Schritt 4 und 28 stimmen. Deine Kontrolle über den Faktor 0,6 ist sehr elegant.\n- **b)** Du hast richtig erkannt, dass sich beide Starts von entgegengesetzten Seiten demselben Gleichgewicht nähern, mit je 60 Molekülen pro Übergang.\n- **c)** Beide Messwerte liegen innerhalb der Toleranz. Du hast auch sauber getrennt, was gemessen ist und was nur das Modell vorhersagt.\n\n**Ein Tipp für deine Tabelle:** In D2 steht `=42/B2`. Änderst du für b) B2 auf 720, springt D2 von 0,3 auf etwa 0,058, und die ganze Reihe rechnet falsch. Deine Zahlen in b) passen zu 0,3, aber nicht zu dieser Formel. Trag nach der Bestimmung in a) deshalb fest `0,3` in D2 ein, oder schreib `=42/140`.\n\nAls Nächstes käme **„Die Lücke im Laborbuch“**. Das ist eine Prüfung: Du bearbeitest die ganze Aufgabe allein, gibst einmal ab und brauchst wieder eine Tabellenkalkulation.\n\nIst es in Ordnung, wenn wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "050b2daa-cdea-582e-a59a-919091af88f5",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 19.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Laborbuch\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in **einer** Abgabe ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n### A · Wann wird die Schrift lesbar?\n\nIn einer erfundenen Tinte wechseln die Moleküle zwischen einer blassen und einer dunklen Form. Alle Zahlen sind Beispieldaten. Wir rechnen alle Bestände und Messwerte auf je 900 Farbstoffmoleküle um. Die Grenze für lesbare Schrift liegt bei durchschnittlich 345 dunklen Molekülen davon.\n\nNutze eine beliebige Tabellenkalkulation, auch eine kostenlose im Browser. Gib deine Zelladressen, Startwerte und Formeln im Chat an. Du kannst die Tabelle auch mit einem eigenen kleinen Programm berechnen. Zeige dann den Code mit den Startwerten. Rechnen auf Papier allein genügt nicht. Runde nur die ausgegebenen Werte auf eine Nachkommastelle.\n\nZu Beginn sind 765 Moleküle blass und 135 dunkel. Pro Schritt werden 14 % der blassen Moleküle dunkel und 6 % der dunklen blass. Berechne den Verlauf bis Schritt 19. Gib für die Schritte 7 und 19 beide Bestände an. Kontrolliere die Gesamtzahl in jeder Zeile mit einer Formel und nenne das Ergebnis.\n\nFür eine zweite Tinte ändert sich nur der Prozentsatz für den Rückweg zur blassen Form. Von einem getrennten Probelauf des Modells mit dieser Einstellung sind die exakten Werte für einen Schritt erhalten.\n\n| Zeitpunkt | blass | dunkel |\n| --- | --- | --- |\n| vorher | 400 | 500 |\n| nachher | 454 | 446 |\n\nWelchen Wert musst du einsetzen? Leite ihn aus dem Probelauf her. Ändere nur diesen Wert in deiner ersten Tabelle. Ab welchem Schritt erwartest du lesbare Schrift? Belege die Grenze mit zwei aufeinanderfolgenden Werten.\n\nDas Labor hat die zweite Tinte mit denselben Startwerten wie in deiner Tabelle untersucht. Es fand nach Schritt 7, 11 und 19 im Mittel 333, 347 und 351 dunkle Moleküle. Die Vorhersage gilt als brauchbar, wenn sie an jedem Messpunkt um höchstens 3 Moleküle abweicht. Gib die Abstände zu deinen Tabellenwerten an und prüfe die Vorgabe. Begründe, wie genau du den ersten lesbaren Schritt allein aus den Messungen eingrenzen kannst.\n\n### B · Zwei Momentaufnahmen\n\nAuch im folgenden Modell rechnen wir mit Mittelwerten. Pro Schritt wechseln 13 % der gestreckten Moleküle in eine gewinkelte Form und 5 % der gewinkelten zurück. Ein erfundener Kommentar lautet: „Bei je 450 Molekülen sind beide Formen gleich häufig. Das ist das Gleichgewicht. Bei 250 gestreckten und 650 gewinkelten bleiben die Zahlen gleich, weil kein Molekül mehr wechselt.“\n\nPrüfe den Kommentar anhand der Übergänge in beiden Fällen. Wie viele gestreckte Moleküle gibt es im ersten Fall einen Schritt später?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Lücke im Laborbuch**\n\n## A · Wann wird die Schrift lesbar?\n\n**Tabelle (Google Tabellen):**\n- Zeile 1: A Schritt, B blass, C dunkel, D Anteil blass→dunkel, E Anteil dunkel→blass, F Summe\n- Zeile 2 (Startwerte): A2 = 0, B2 = 765, C2 = 135, D2 = 0,14, E2 = 0,06, F2 `=B2+C2`\n- Zeile 3: A3 `=A2+1`, B3 `=B2-B2*D2+C2*E2`, C3 `=C2+B2*D2-C2*E2`, D3 `=D2`, E3 `=E2`, F3 `=B3+C3`\n- Zeile 3 kopiert bis Zeile 21. Zeile 9 ist Schritt 7, Zeile 21 ist Schritt 19.\n- Die Zellen zeigen auf eine Nachkommastelle gerundet an, gerechnet wird ungerundet.\n\n**Erste Tinte (14 % und 6 %):**\n- Schritt 1 von Hand: 0,14·765 = 107,1 gehen zu dunkel, 0,06·135 = 8,1 zurück. Dunkel = 135 + 107,1 − 8,1 = 234,1, blass = 665,9.\n- Schritt 7: blass **373,8**, dunkel **526,2**\n- Schritt 19: blass **277,1**, dunkel **622,9**\n- Gesamtzahl: F2 bis F21 zeigen überall 900. Zusätzlich prüft `=ABS(F3-900)<0,000001` in jeder Zeile WAHR. Es gehen keine Moleküle verloren.\n- Kontrolle: Im Gleichgewicht gilt 0,14·P = 0,06·D, also D = 630. Der Abstand schrumpft pro Schritt mit dem Faktor 1 − 0,14 − 0,06 = 0,8. Es gilt D(n) = 630 − 495·0,8ⁿ. Für n = 7 ergibt das 630 − 103,8 = 526,2 ✓. Für n = 19 ergibt es 630 − 7,1 = 622,9 ✓.\n\n**Zweite Tinte, Herleitung des Rückwegs b:**\n- Blass ändert sich um 454 − 400 = +54.\n- Blass gewinnt 500·b und verliert 0,14·400 = 56. Also 500·b − 56 = 54, damit 500·b = 110 und **b = 0,22 = 22 %**.\n- Probe: Dunkel = 500 + 56 − 110 = 446 ✓.\n- In der Tabelle ändere ich nur E2 auf 0,22.\n\n**Verlauf der zweiten Tinte (dunkel):**\n- Faktor 1 − 0,14 − 0,22 = 0,64, Gleichgewicht D = 900·0,14/0,36 = 350.\n- Schritt 1: 135 + 107,1 − 29,7 = 212,4 (ungerundet, vor Übernahme in die Tabelle noch einmal geprüft).\n- Schritt 7: 340,5\n- Schritt 8: **343,9** (unter 345)\n- Schritt 9: **346,1** (über 345)\n- Schritt 11: 348,4\n- Schritt 19: 350,0\n\nIch erwarte lesbare Schrift **ab Schritt 9**, belegt durch 343,9 bei Schritt 8 und 346,1 bei Schritt 9.\n\n**Vergleich mit dem Labor:**\n\n| Schritt | Tabelle | Labor | Abstand | ≤ 3? |\n| --- | --- | --- | --- | --- |\n| 7 | 340,5 | 333 | 7,5 | nein |\n| 11 | 348,4 | 347 | 1,4 | ja |\n| 19 | 350,0 | 351 | 1,0 | ja |\n\n- Die Vorgabe ist **nicht erfüllt**, weil Schritt 7 um 7,5 abweicht. Die Vorhersage gilt damit nicht als brauchbar.\n- Der Messwert 351 liegt über dem Gleichgewicht von 350, das das Modell nicht überschreiten kann. Das ist vermutlich Messstreuung.\n\n**Eingrenzung allein aus den Messungen:**\n- Bei Schritt 7 liegen im Mittel 333 dunkle Moleküle vor, also unter 345. Bei Schritt 11 sind es 347, also darüber.\n- Wenn die dunkle Menge steigt und nicht wieder fällt, liegt der erste lesbare Schritt zwischen **8 und 11**.\n- Genauer geht es nicht, weil zwischen Schritt 7 und 11 keine Messung vorliegt. 347 liegt außerdem nur 2 über der Grenze, die Streuung könnte also ins Gewicht fallen.\n- Der Modellwert 9 liegt in diesem Bereich. Wegen der Abweichung bei Schritt 7 ist er aber nicht gesichert.\n\n## B · Zwei Momentaufnahmen\n\nÜbergänge: 13 % der gestreckten wechseln, 5 % der gewinkelten kommen zurück.\n\n**Fall 1: 450 gestreckt, 450 gewinkelt**\n- gestreckt → gewinkelt: 0,13·450 = 58,5\n- gewinkelt → gestreckt: 0,05·450 = 22,5\n- Die Übergänge sind ungleich, netto gehen 36 Moleküle zu gewinkelt. Das ist **kein Gleichgewicht**.\n- Gestreckt einen Schritt später: 450 − 58,5 + 22,5 = **414**. Gewinkelt ist dann 486.\n- „Gleich häufig“ ist also nicht das Kriterium für Gleichgewicht.\n\n**Fall 2: 250 gestreckt, 650 gewinkelt**\n- gestreckt → gewinkelt: 0,13·250 = 32,5\n- gewinkelt → gestreckt: 0,05·650 = 32,5\n- Die Übergänge sind gleich groß, also ist es ein **Gleichgewicht**. Die Zahlen bleiben bei 250 und 650.\n- Die Begründung des Kommentars ist aber falsch. Es wechselt weiterhin jedes Mal 32,5 Moleküle in beide Richtungen, nur heben sich die Wechsel auf.\n- Kontrolle: Aus 0,13·G = 0,05·(900 − G) folgt G = 250 ✓.\n\n**Fazit zum Kommentar:** Der erste Teil ist falsch. Beim zweiten Fall stimmt das Ergebnis, aber nicht die Begründung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Die Lücke im Laborbuch“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A1** Verlauf am Rechner | 3 / 3 | Eigene Zellformeln und Startwerte, richtige Bestände bei Schritt 7 und 19, Summenkontrolle mit 900 |\n| **A2** Rückwärtsfrage | 3 / 3 | 22 % sauber aus dem Probelauf hergeleitet, lesbar ab Schritt 9 mit 343,9 und 346,1 belegt |\n| **A3** Prüfung an Messwerten | 3 / 3 | Alle drei Abstände angegeben, Vorhersage wegen Schritt 7 als unzureichend beurteilt, Schritt 8 bis 11 unter deiner Annahme eingegrenzt |\n| **B** Kommentar prüfen | 3 / 3 | Gleiche Bestände sind noch kein Gleichgewicht, Gleichgewicht ist kein Stillstand, 414 gestreckte Moleküle |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. Ein feiner Punkt bei A3: Deine Bedingung „wenn die dunkle Menge steigt und nicht wieder fällt“ ist wichtig. Ohne diese Annahme weiß man aus den Messungen nur, dass die Schrift spätestens bei Schritt 11 lesbar ist. Selbst eine kurze lesbare Phase vor Schritt 7 wäre dann nicht ausgeschlossen.\n\nAls Nächstes käme **„Fotometrische Konzentrationsbestimmungen auswerten“**. Dabei geht es darum, wie man aus der Farbtiefe einer Lösung ihren Gehalt bestimmt.\n\nIst es in Ordnung, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2bdbe375-ca55-5a03-a75f-1c7656c5e5c6",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 33.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,1028 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f5bcbe0d-f533-5ff4-99c0-2fa3dec07ffa",
+ "label": "supporting-and-defending-a-position",
+ "title": "Einen Standpunkt belegen und verteidigen",
+ "taskId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+ "contentSha256": "sha256:419c0bc145b1bfeccd902731b9b2f19f23162a93d1e8c9bb67e2ce593084bf1f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:61452888e9b018cdaecfc4b1eac95d477b12cc7f9b5de9cfe69197bc213221c5",
+   "sha256": "sha256:929e8ab20acf1c4c668519e006f69e2cea10eb0b17bb0506155949b8ffcd1773",
+   "bytes": 370637,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 66,
+   "firstGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 65
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+     "completed": true,
+     "turn": 68,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+     "completed": true,
+     "turn": 73,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 70,
+   "conversation": 13,
+   "stoppedAtGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 71,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:75eed5e1b4534a5a414e9ac45f32e23d4fa74798b61432e1f66442ebd0217af6",
+    "rubricRevision": "sha256:5518daa6619c66de9d0980818ef44ab534b09345f9dd556f8802d3f2d2057827",
+    "fingerprint": "sha256:e3c82f63d0e6ae7adcadb1a44dfffeb473d687a8e05e92335c60974a836b26cb",
+    "passedAt": "2026-12-26T14:37:07.922058Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 74,
+   "taskCoverage": 1,
+   "handedInTurn": 75,
+   "evaluatedInTurn": 75,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 75,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 75,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:75eed5e1b4534a5a414e9ac45f32e23d4fa74798b61432e1f66442ebd0217af6",
+    "rubricRevision": "sha256:5518daa6619c66de9d0980818ef44ab534b09345f9dd556f8802d3f2d2057827",
+    "fingerprint": "sha256:e3c82f63d0e6ae7adcadb1a44dfffeb473d687a8e05e92335c60974a836b26cb",
+    "passedAt": "2026-12-26T14:37:07.922058Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+   "toTitle": "Lösen von Salzen energetisch erklären",
+   "to": {
+    "block": "salt-dissolves-in-water",
+    "unitId": "0caf9a10-fcf4-5f18-9d54-ee5b35cd0c7b"
+   },
+   "turn": 76,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 65,
+   "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 69,
+   "goalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:34:41.290Z",
+   "endedAt": "2026-12-26T14:35:46.704Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:35:47.434Z",
+   "endedAt": "2026-12-26T14:37:28.007Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a55e5fdf-16fe-5335-8f65-37e8940f844b": "Quellen angeben und Zitate kennzeichnen",
+  "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54": "Auf Einwände fachlich antworten",
+  "996b7c5b-1e69-58b6-8298-069af30e3e6d": "Ein Banner am Schultor",
+  "5abc5961-6368-52bb-88b9-6a846c3c37a8": "Lösen von Salzen energetisch erklären",
+  "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0": "Chemie, Physik und Biologie vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.7157,
+  "learnerUsd": 0.0859,
+  "totalUsd": 0.8016
+ },
+ "startedAt": "2026-12-26T14:34:41.290Z",
+ "finishedAt": "2026-12-26T14:37:28.007Z",
+ "transcript": [
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quellen angeben und Zitate kennzeichnen\n\nLeser sollen auf einen Blick sehen, **was von wem stammt**:\n\n- **Wörtliches Zitat:** Wort für Wort übernommen, in Anführungszeichen, mit Quelle.\n- **Sinngemäß übernommen:** in eigenen Worten, trotzdem mit Quelle.\n- **Eigene Gedanken:** klar als deine erkennbar, etwa mit „Ich vermute …“ oder „Ich schlage vor …“.\n- **Fremde Bilder:** Quelle direkt beim Bild, dazu die Lizenz, also die Bedingungen für die Nutzung.\n- **Internetseiten:** Autor, Titel, Datum, genaue Adresse und der Tag, an dem du sie aufgerufen hast.\n- **KI-Hilfe:** sagen, wofür du sie genutzt hast, und jede Aussage an einer passenden Quelle prüfen.\n\nProbier es selbst aus. Wenn etwas unklar ist, frag vorher.\n\n### Was liegt unten im Becher?\n\nDu schreibst für das Frühstücksteam. Alle Quellen und Daten sind erfunden.\n\nDie Küchenklasse schreibt in „Kakao am Morgen“ vom 8. April 2023 auf kueche.example/kakao: „Der Zucker löste sich vollständig. Ein Teil des Kakaopulvers sammelte sich am Boden.“ Du hast die Seite am 12. April 2023 gelesen.\n\nDaneben steht das Foto „Der dunkle Rand“ der Bechergruppe. Es stammt aus dem Schulheft „Frühstück“, Februar 2023, Seite 9. Die Lizenz lautet „Abdruck mit Nennung der Bechergruppe“.\n\n1. Schreibe einen kurzen Beitrag mit einem wörtlichen Zitat, dem anderen Befund in eigenen Worten und einem eigenen Vorschlag für die Frühstückspause. Zeige jeweils, wer was sagt. Gib die Internetquelle vollständig an.\n2. Schreibe die Bildzeile für den Abdruck. Warum reicht die Adresse der Küchenseite allein dafür nicht?\n3. Eine KI hat für deinen Entwurf den Satz „Am Boden liegen Zuckerkörner“ vorgeschlagen. Was schreibst du zu dieser Hilfe, und wie prüfst du den Satz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5abc5961-6368-52bb-88b9-6a846c3c37a8"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Quellen angeben und Zitate kennzeichnen**\n\nStell dir vor, du schreibst für die Schülerzeitung, warum eine Sprudelflasche beim Öffnen zischt. Deine Leser sollen erkennen, was von dir stammt und was von anderen.\n\nDafür unterscheidest du drei Dinge:\n\n- **Wörtliches Zitat:** Du übernimmst den Wortlaut genau, setzt ihn in Anführungszeichen und nennst die Quelle.\n- **Sinngemäß übernommen:** Du sagst es mit eigenen Worten. Die Quelle nennst du trotzdem, denn der Gedanke ist nicht von dir.\n- **Eigene Aussage:** Sie muss klar als deine erkennbar sein, zum Beispiel durch „Ich vermute …“.\n\nDie Quellenangabe soll so genau sein, dass andere die Stelle finden.\n\n**Probier es gleich aus** (das Beispiel ist erfunden):\n\nIm Schulheft „Laborblick“ vom Mai 2024, Seite 4, schreibt die Kerzengruppe im Beitrag „Die Kerze unter dem Glas“:\n\n> Nach kurzer Zeit geht die Flamme aus. Am Glas bildet sich ein feuchter Beschlag.\n\nSchreib daraus einen kurzen Absatz mit\n1. einem wörtlichen Zitat,\n2. der anderen Beobachtung in deinen eigenen Worten,\n3. einem eigenen Gedanken dazu\n4. und der Quellenangabe.\n\nDein Gedanke muss chemisch nicht perfekt sein, es geht darum, dass man ihn als deinen erkennt. Wenn du erst noch ein Beispiel sehen oder etwas fragen möchtest, sag einfach Bescheid. Um fremde Bilder, Internetseiten und KI-Hilfe kümmern wir uns danach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5abc5961-6368-52bb-88b9-6a846c3c37a8"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Kerzengruppe schreibt, dass die Flamme unter dem Glas „nach kurzer Zeit“ ausgeht und sich „am Glas ein feuchter Beschlag“ bildet. Außerdem haben sie gesehen, dass das Glas innen nass wird, wenn die Kerze darunter brennt. Ich vermute, dass die Flamme ausgeht, weil im Glas der Sauerstoff aufgebraucht wird, und dass der Beschlag entsteht, weil beim Verbrennen Wasserdampf frei wird, der an der kalten Glaswand wieder flüssig wird.\n\nQuelle: Kerzengruppe: „Die Kerze unter dem Glas“, in: Laborblick, Schulheft, Mai 2024, S. 4.",
+   "coach": [
+    "Das ist schon gut gelungen:\n\n- **Eigener Gedanke:** „Ich vermute …“ zeigt klar, was von dir kommt.\n- **Quellenangabe:** Gruppe, Titel, Heft, Datum und Seite sind vollständig.\n- **„nach kurzer Zeit“:** korrekt als Zitat gekennzeichnet.\n\nZwei Dinge solltest du noch ändern:\n\n- **Das zweite Zitat stimmt nicht wörtlich.** Im Original steht „Am Glas **bildet sich** ein feuchter Beschlag“. Du hast „bildet sich“ innerhalb der Anführungszeichen weggelassen. Zwischen den Zeichen muss genau der Wortlaut stehen, oder du markierst die Auslassung mit […].\n- **Deine eigenen Worte sagen mehr als die Quelle.** „Innen“ und „wenn die Kerze darunter brennt“ stehen nicht in den zwei Sätzen, trotzdem schreibst du sie der Gruppe zu. Außerdem gibst du den Beschlag wieder, den du gerade schon zitiert hast.\n\nChemisch liegst du gut. Genau genommen geht die Flamme aber schon aus, bevor der Sauerstoff ganz verbraucht ist: Es ist dann nur noch zu wenig da.\n\n**Nächste Aufgabe: Was liegt unten im Becher?**\n\nDu schreibst für das Frühstücksteam. Alle Quellen und Daten sind erfunden.\n\nDie Küchenklasse schreibt in „Kakao am Morgen“ vom 8. April 2023 auf kueche.example/kakao:\n\n> Der Zucker löste sich vollständig. Ein Teil des Kakaopulvers sammelte sich am Boden.\n\nDu hast die Seite am 12. April 2023 gelesen.\n\nDaneben steht das Foto „Der dunkle Rand“ der Bechergruppe. Es stammt aus dem Schulheft „Frühstück“, Februar 2023, Seite 9. Die Lizenz lautet „Abdruck mit Nennung der Bechergruppe“.\n\n1. Schreib einen kurzen Beitrag mit einem wörtlichen Zitat, dem anderen Befund in eigenen Worten und einem eigenen Vorschlag für die Frühstückspause. Zeige jeweils, wer was sagt, und gib die Internetquelle vollständig an.\n2. Schreib die Bildzeile für den Abdruck des Fotos. Warum reicht die Adresse der Küchenseite allein dafür nicht?\n3. Eine KI hat für deinen Entwurf den Satz „Am Boden liegen Zuckerkörner“ vorgeschlagen. Was schreibst du zu dieser Hilfe, und wie prüfst du den Satz?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beitrag**\n\nDie Küchenklasse berichtet, dass sich „der Zucker […] vollständig“ löste. Außerdem beobachtete sie, dass sich Kakaopulver unten im Becher absetzte, aber nur ein Teil davon. Ich schlage vor, dass wir in der Frühstückspause den Kakao vor dem Trinken umrühren. Ich vermute, dass das Kakaopulver sich nicht löst, sondern nur im Wasser schwebt und dann absinkt. Dann bliebe sonst am Ende ein Rest im Becher.\n\nQuelle: Küchenklasse: „Kakao am Morgen“, 8. April 2023, online unter: kueche.example/kakao (gelesen am 12. April 2023).\n\nHinweis: Das Zitat habe ich mit […] gekürzt, weil im Original „Der Zucker löste sich vollständig“ steht und ich den Satz anders gebaut habe. Genauer wäre: Die Küchenklasse schreibt: „Der Zucker löste sich vollständig.“\n\n**2. Bildzeile**\n\nFoto: „Der dunkle Rand“, Bechergruppe, in: Schulheft „Frühstück“, Februar 2023, S. 9. Abdruck mit Nennung der Bechergruppe.\n\nDie Adresse der Küchenseite reicht nicht, weil das Foto nicht von der Küchenklasse und nicht von dieser Seite stammt. Es kommt aus einem anderen Heft von einer anderen Gruppe. Die Leser müssten es sonst falsch zuordnen, und die Lizenz verlangt, dass die Bechergruppe genannt wird.\n\n**3. KI-Hilfe**\n\nIch schreibe dazu: „Der Satz ‚Am Boden liegen Zuckerkörner‘ wurde mir von einer KI vorgeschlagen. Ich habe ihn geprüft und nicht übernommen.“\n\nPrüfen: Ich vergleiche den Satz mit der Quelle. Dort steht, dass sich der Zucker vollständig löste und dass sich Kakaopulver am Boden sammelte. Der KI-Satz widerspricht der Quelle, denn Zuckerkörner liegen laut Küchenklasse nicht am Boden. Deshalb darf ich ihn nicht der Küchenklasse zuschreiben. Ich schreibe stattdessen: „Am Boden sammelte sich ein Teil des Kakaopulvers.“ Das sage ich in eigenen Worten und nenne dafür die Quelle.",
+   "coach": [
+    "Stark, das Lernziel **„Quellen angeben und Zitate kennzeichnen“** ist aus meiner Sicht erreicht und als gemeistert gespeichert. 🎉\n\n- **Zitat und eigene Worte:** Dein korrigierter Satz „Der Zucker löste sich vollständig.“ ist die beste Fassung. Den Kakaobefund hast du richtig sinngemäß wiedergegeben, und deine Vorschläge und Vermutungen sind klar als deine erkennbar.\n- **Quellen und Foto:** Die Internetquelle ist vollständig, samt Adresse und Lesedatum. Du hast auch erklärt, warum das Foto einen eigenen Nachweis mit Lizenz braucht.\n- **KI-Hilfe:** Du hast sie offengelegt, den Satz an der Quelle geprüft und den Widerspruch erkannt.\n\nEin kleiner Tipp: Im fertigen Beitrag würdest du nur die genauere Fassung des Zitats stehen lassen und deinen Hinweis dazu weglassen.\n\nAls Nächstes passt **„Auf Einwände fachlich antworten“**: Du vertrittst einen Standpunkt mit Belegen und prüfst, ob ein Gegenargument berechtigt ist. Wollen wir damit weitermachen, oder hast du noch Fragen zum Zitieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Auf Einwände fachlich antworten**\n\nEin Beispiel: Du schreibst „Mit Zitronensaft bleiben Apfelspalten dauerhaft hell.“ Jemand zeigt dir ein Foto, auf dem behandelte Spalten nach 90 Minuten braune Stellen haben. Dann prüfst du, **was genau** der Einwand widerlegt. Hier trifft er das Wort „dauerhaft“, aber nicht, dass der Saft das Bräunen für eine halbe Stunde bremst. Du kannst also einen Teil zurücknehmen und den Rest behalten. Umzudenken, weil ein Beleg gut ist, ist keine Schwäche.\n\nJetzt bist du dran, zunächst mit dem Standpunkt. Der Einwand kommt danach.\n\n**Klammern am Schulgarten**\n\nWelche Eisenklammern sollen die Schilder im Schulgarten halten? Eisen kann in feuchter Luft rosten. Eine dichte Lackschicht kann es vor Feuchtigkeit schützen. Die Klammern werden beim Befestigen gebogen.\n\nIm erfundenen Bericht „Gartenzaun“ der Werkgruppe steht, wie viele von jeweils 20 Klammern nach einem Monat draußen Rost zeigten. Die Klammern unterschieden sich nur in der Lackierung und lagen nebeneinander. Im ersten Test blieben sie gerade.\n\n| Sorte | rostig (von 20) |\n|---|---|\n| mit Lack | 0 |\n| ohne Lack | 13 |\n\nDie lackierten Klammern kosten doppelt so viel.\n\n**Schreib einen ersten Vorschlag mit einem Beleg aus dem Bericht. Was wiegt für dich schwerer, und warum?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5abc5961-6368-52bb-88b9-6a846c3c37a8"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weiterlernen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald und schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Auf Einwände fachlich antworten\n\nEs geht darum, einen Standpunkt mit Belegen zu vertreten, einen Einwand fachlich zu prüfen und dann begründet bei der Meinung zu bleiben oder sie zu ändern. Umdenken wegen eines guten Belegs ist dabei keine Schwäche.\n\n**Klammern am Schulgarten**\n\nWelche Eisenklammern sollen die Schilder im Schulgarten halten? Eisen kann in feuchter Luft rosten. Eine dichte Lackschicht kann es vor Feuchtigkeit schützen. Die Klammern werden beim Befestigen gebogen.\n\nIm erfundenen Bericht „Gartenzaun“ der Werkgruppe steht, wie viele von jeweils 20 Klammern nach einem Monat draußen Rost zeigten. Die Klammern unterschieden sich nur in der Lackierung und lagen nebeneinander. Im ersten Test blieben sie gerade.\n\n| Sorte (gerade Klammern) | rostig nach einem Monat |\n|---|---|\n| mit Lack | 0 von 20 |\n| ohne Lack | 13 von 20 |\n\nDie lackierten Klammern kosten doppelt so viel.\n\n**Deine Aufgabe:** Schreibe einen ersten Vorschlag, welche Klammern ihr nehmen solltet. Nenne einen Beleg aus dem Bericht und erkläre, was für dich schwerer wiegt und warum.\n\nDanach bekommst du einen Einwand dazu. Wenn du vorher eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5abc5961-6368-52bb-88b9-6a846c3c37a8"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Vorschlag: Wir nehmen die lackierten Klammern.\n\nBeleg aus dem Bericht: Von 20 lackierten Klammern war nach einem Monat keine einzige rostig (0 von 20), bei den unlackierten waren es 13 von 20. Da die Klammern nur in der Lackierung verschieden waren und nebeneinander lagen, spricht das ziemlich klar dafür, dass der Lack vor Rost schützt.\n\nWas für mich schwerer wiegt: Der Rostschutz ist wichtiger als der doppelte Preis, weil die Schilder lange draußen hängen sollen und rostige Klammern ersetzt werden müssten. Dann würde es auf Dauer vielleicht sogar teurer.\n\nEine Unsicherheit habe ich: Im Test blieben die Klammern gerade, aber beim Befestigen werden sie gebogen. Der Lack könnte dabei Risse bekommen, und dann könnte Rost doch entstehen. Das zeigt der Bericht nicht, deshalb ist mein Vorschlag erst mal vorläufig.",
+   "coach": [
+    "Dein Vorschlag steht auf guten Füßen: Du nennst die Zahlen, sagst, was du gewichtest, und siehst selbst, wo der Test nicht zu deinem Fall passt. Jetzt wird genau dieser Punkt wichtig.\n\n**Neue Daten:** Die Werkgruppe hat auch gebogene Klammern geprüft, wieder je 20 unter denselben Bedingungen.\n\n| Sorte | gerade: rostig | gebogen: rostig |\n|---|---|---|\n| mit Lack | 0 von 20 | 11 von 20 (alle an Rissen im Lack) |\n| ohne Lack | 13 von 20 | 12 von 20 |\n\n**Der Einwand:** Jemand sagt: „Das Biegen macht deinen ersten Vergleich wertlos. Lack ist sogar schlechter.“\n\n**Deine Aufgabe:**\n1. Prüfe beide Teile des Einwands. Was davon ist berechtigt, was nicht?\n2. Welcher Vergleich passt besser zum Schulgarten? Antworte mit Zahlen.\n3. Bleibst du bei deinem Vorschlag oder änderst du ihn? Begründe.\n4. Was würdest du vor einem großen Einkauf noch prüfen lassen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Prüfung des Einwands**\n\nTeil 1: „Das Biegen macht deinen ersten Vergleich wertlos.\"\nDas ist nur teilweise berechtigt. Der erste Vergleich (0 von 20 gegen 13 von 20) ist für gerade Klammern weiterhin richtig: Der Lack schützt, wenn er heil ist. Er sagt aber nichts über gebogene Klammern, und die brauchen wir im Schulgarten. Wertlos ist er also nicht, er passt nur nicht auf unseren Fall.\n\nTeil 2: „Lack ist sogar schlechter.\"\nDas ist nicht berechtigt. Bei den gebogenen Klammern waren es mit Lack 11 von 20 und ohne Lack 12 von 20. Das ist praktisch gleich (nur 1 Klammer Unterschied bei je 20), also nicht schlechter, sondern ungefähr gleich gut bzw. schlecht. Bei geraden Klammern ist Lack klar besser.\n\n**2. Welcher Vergleich passt besser?**\nDer Vergleich mit den gebogenen Klammern, weil sie im Schulgarten gebogen werden: 11 von 20 (55 %) mit Lack gegen 12 von 20 (60 %) ohne Lack. Dass alle 11 rostigen lackierten Klammern an Rissen im Lack rosteten, passt zu meiner Vermutung von vorhin.\n\n**3. Mein Vorschlag**\nIch ändere ihn: Nach den neuen Daten würde ich nicht mehr die lackierten Klammern nehmen, weil sie beim Biegen kaum besser schützen (55 % gegen 60 %), aber doppelt so viel kosten. Der Preis wiegt jetzt schwerer, da der Vorteil weg ist. Ich ändere meine Meinung wegen des neuen Belegs, nicht weil der Einwand laut war. Mein Rostschutz-Argument war für gerade Klammern richtig, nur passt es für gebogene nicht. Der Unterschied von 1 Klammer ist bei 20 Stück auch zu klein, um zu sagen, dass eine Sorte besser ist.\n\n**4. Was ich vor dem Einkauf prüfen lassen würde**\n- Einen Test mit mehr Klammern pro Sorte, damit kleine Unterschiede nicht Zufall sind.\n- Wie lange es hält, z. B. nach einem Jahr statt einem Monat, weil die Schilder lange draußen hängen.\n- Ob die Klammern ohne Biegen befestigt werden können (dann wäre Lack wieder gut), oder ob ein anderer Schutz (z. B. verzinkte oder Edelstahlklammern, oder nach dem Biegen nachlackieren) besser und nicht viel teurer ist.\n- Ob rostige Klammern am Schild oder am Holz überhaupt stören, und was ein Austausch kosten würde.",
+   "coach": [
+    "Nach meiner Einschätzung hast du das Lernziel **„Auf Einwände fachlich antworten“** erreicht, und es ist gespeichert.\n\nDas ist dir gut gelungen:\n- **Erster Vorschlag:** Du hast ihn mit 0 gegen 13 von 20 belegt, Rostschutz gegen Preis abgewogen und selbst erkannt, dass das Biegen ein Problem sein könnte.\n- **Einwand:** Du hast beide Teile getrennt geprüft. Der erste Vergleich gilt weiter für gerade Klammern, passt aber nicht zum Garten. „Lack ist schlechter“ geben 11 gegen 12 von 20 nicht her.\n- **Standpunkt:** Du hast ihn wegen des neuen Belegs geändert und mit passenden weiteren Prüfungen ergänzt, etwa mehr Klammern, längerer Testdauer und anderem Rostschutz.\n\nAls Nächstes ist **„Ein Banner am Schultor“** vorgeschlagen. Das ist die Abschlussprüfung dieser Einheit, die du wie eine Klassenarbeit allein bearbeitest und einmal abgibst.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Klammern?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8e5ff00-d0f5-5213-ae2d-42c7cc89db54",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "996b7c5b-1e69-58b6-8298-069af30e3e6d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Banner am Schultor\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alles allein und gib beide Teile zusammen **einmal** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n**A · Ein Banner für das Schultor.** Die Schrift soll in der Sonne kräftig bleiben. Beim Vorbeigehen streifen manchmal helle Jacken den Stoff. Schreib für die Schülerzeitung. Alle Quellen und Daten sind erfunden.\n\nIm Schulheft „Hofpost“ vom Mai 2025, Seite 14, erklärt die Chemiegruppe im Beitrag „Farbe auf Stoff“ beide Tests. „Licht kann Farbstoffe chemisch verändern. Dadurch kann die Schrift blasser werden. Beim Reiben kann Farbe vom Banner auf ein weißes Tuch übergehen.“\n\nErkläre beide Tests in einem kurzen Absatz. Zitiere einen Satz wörtlich und gib einen anderen Gedanken sinngemäß wieder. Belege beides so, dass man die Stelle findet. Nenne auch den Erscheinungsmonat. Füge einen eigenen Gedanken zum Banner hinzu und mache deutlich, dass er von dir stammt.\n\nDas Fototeam zeigt in derselben Ausgabe auf Seite 15 die Ergebnisse für drei Farbstoffe. Alle Proben waren anfangs gleich kräftig gefärbt. Stoff, Dauer in der Sonne und Art des Reibens waren gleich. Für alle Fotos gilt die Lizenz „Abdruck mit Nennung des Fototeams“.\n\n| Fototitel | Farbstoff | Schrift nach dem Sonnentest | Weißes Tuch nach trockenem Reiben |\n| --- | --- | --- | --- |\n| Bogen | K | blass | sauber |\n| Wimpel | L | kräftig | deutlicher Fleck |\n| Tor | M | blass | deutlicher Fleck |\n\nAuf einem der Fotos von Seite 15 siehst du blasse Schrift und einen deutlichen Fleck. Der Titel fehlt. Schreibe eine Bildunterschrift mit dem passenden Farbstoff und dem vollständigen Bildnachweis samt Lizenz. Begründe die Zuordnung mit beiden Spuren. Warum reicht der Fleck allein nicht?\n\nWelchen Farbstoff empfiehlst du? Begründe deinen eigenen Standpunkt mit dem Vergleich der Testergebnisse und ihrer Quelle. Erkläre, was dir am Schultor wichtiger ist. Nenne auch einen Nachteil deiner Wahl.\n\n**B · Nach dem Regen.** Meist sind die Jacken trocken, manchmal feucht. Im Nachtrag der Chemiegruppe („Hofpost“, Juni 2025, Seite 16) steht, dass beim Reiben mit einem feuchten weißen Tuch alle drei Proben gleich starke Flecken hinterließen.\n\nJemand wendet ein: „Beim feuchten Tuch hat keiner einen Vorteil. Dann können wir das Abfärben bei der Wahl ganz vergessen.“\n\nAntworte für die Zeitung. Was stimmt am Einwand? Prüfe den Schluss anhand beider Reibtests. Begründe damit, wie du jetzt zu deiner Empfehlung stehst. Gib auch die Fundstelle des neuen Befunds an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5abc5961-6368-52bb-88b9-6a846c3c37a8"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Ein Banner am Schultor“**\n\n**A · Ein Banner für das Schultor**\n\n**Erklärung beider Tests (Absatz für die Schülerzeitung):**\nFür das Banner am Schultor wurden zwei Tests gemacht. Der Sonnentest zeigt, ob die Schrift in der Sonne kräftig bleibt. Der Reibtest zeigt, ob helle Jacken Farbe abbekommen. Die Chemiegruppe schreibt dazu in „Hofpost“, Mai 2025, Seite 14, im Beitrag „Farbe auf Stoff“: „Licht kann Farbstoffe chemisch verändern.“ (wörtliches Zitat). Sinngemäß steht dort auf derselben Seite, dass beim Reiben Farbe vom Banner auf ein weißes Tuch übergehen kann (Hofpost, Mai 2025, S. 14). Mein eigener Gedanke, nicht aus dem Heft: Am Schultor hängt das Banner wohl lange draußen, deshalb ist die Sonnenfestigkeit vermutlich noch wichtiger als bei einem kurzen Fest.\n\n**Bildunterschrift:**\nGesucht ist ein Foto mit blasser Schrift und deutlichem Fleck. Nach der Tabelle passt nur Farbstoff M (blass und deutlicher Fleck). K ist blass, aber das Tuch bleibt sauber. L hat einen Fleck, aber die Schrift bleibt kräftig.\nBildunterschrift: „Farbstoff M: Die Schrift ist nach dem Sonnentest blass, das weiße Tuch zeigt nach dem trockenen Reiben einen deutlichen Fleck. Foto: „Tor“, Fototeam, „Hofpost“, Mai 2025, S. 15. Lizenz: Abdruck mit Nennung des Fototeams.“\nBegründung mit beiden Spuren: Blasse Schrift trifft auf K und M zu, deutlicher Fleck auf L und M. Nur M hat beides.\nDer Fleck allein reicht nicht, weil er auch zu L passt. Die blasse Schrift allein reicht auch nicht, weil sie auch zu K passt. Erst beide Spuren zusammen sind eindeutig.\n\n**Empfehlung:**\nIch empfehle Farbstoff L oder K, je nach Gewichtung. Verglichen werden die Ergebnisse der Hofpost, Mai 2025, S. 15 (Fototeam): Alle Proben waren anfangs gleich kräftig, Stoff, Sonnendauer und Reibart waren gleich, der Vergleich ist also fair. M ist in beiden Tests schlecht und scheidet aus.\nMein Standpunkt: Am Schultor ist mir die Sonnenfestigkeit wichtiger, weil die Schrift das Banner lesbar macht und es dauerhaft draußen hängt. Ein Fleck auf einer Jacke ist ärgerlich, betrifft aber nur manchmal. Ich wähle daher **L** (kräftig in der Sonne).\nNachteil von L: Beim trockenen Reiben gibt es einen deutlichen Fleck auf dem Tuch, also können helle Jacken Farbe abbekommen.\n\n**B · Nach dem Regen**\n\n**Antwort für die Zeitung:**\nWas stimmt am Einwand: Beim feuchten Tuch hinterließen alle drei Proben gleich starke Flecken (Hofpost, Juni 2025, S. 16, Nachtrag der Chemiegruppe). Beim feuchten Reiben unterscheiden sich K, L und M also nicht, und dieser Test hilft bei der Auswahl nicht.\nDer Schluss „Dann können wir das Abfärben ganz vergessen“ stimmt aber nicht. Beim trockenen Reiben gab es Unterschiede: K blieb sauber, L und M hinterließen deutliche Flecken (Hofpost, Mai 2025, S. 15). Die Jacken sind meist trocken, also ist der trockene Test für den Alltag wichtiger. Dass beim feuchten Test alle gleich sind, hebt den Unterschied beim trockenen Test nicht auf.\n\n**Mein Standpunkt jetzt:**\nDer neue Befund ändert meine Empfehlung nicht grundsätzlich, denn er sagt nichts über den Sonnentest und nichts über den trockenen Reibtest. Er zeigt aber, dass auch K bei Nässe abfärbt, K hat also bei feuchten Jacken keinen Vorteil mehr. Da der Vorteil von K nur bei den meist trockenen Jacken bleibt und ich die Sonnenfestigkeit höher gewichte, bleibe ich bei **L**. Ich nenne ehrlich dazu: Wer das Abfärben sehr wichtig findet, könnte mit gutem Grund K wählen, müsste dann aber blassere Schrift in Kauf nehmen. Zur Vorsicht würde ich bei nassem Wetter ein Schild „Frisch gestrichen, bitte nicht reiben“ nicht brauchen, aber Jacken sollten das Banner nicht streifen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung hast du **„Ein Banner am Schultor“** erreicht, und es ist gespeichert.\n\n| Kriterium | Punkte | Was überzeugt |\n|---|---|---|\n| Zitat, sinngemäße Wiedergabe, eigener Gedanke | 3/3 | Beides ist mit Fundstelle belegt, dein Gedanke ist klar als deiner markiert, der Mai ist genannt. |\n| Bildunterschrift und Zuordnung | 3/3 | M folgt aus beiden Spuren, der Nachweis mit Lizenz ist vollständig, und du erklärst, warum der Fleck allein auch zu L passt. |\n| Empfehlung | 3/3 | L ist mit dem Vergleich zur Sonnenfestigkeit begründet, der Nachteil ist genannt. |\n| Einwand nach dem Regen | 3/3 | Du hast den Schluss mit beiden Reibtests zurückgewiesen, Stellung bezogen und die neue Fundstelle angegeben. |\n\n**Zwei Tipps ohne Punktabzug:**\n- Deine sinngemäße Wiedergabe liegt sehr nah am Wortlaut. Besser ist eine deutlich eigene Formulierung, etwa: „Laut der Gruppe zeigt ein helles Tuch, ob die Farbe abreibt.“\n- Dein letzter Satz mit dem Schild „Frisch gestrichen“ ist schwer verständlich. Du kannst ihn streichen oder kurz sagen: „Jacken sollten das Banner möglichst nicht streifen.“\n\n**Zum Vergleich mit der Musterlösung:** Sie empfiehlt **K**, weil ihr eine saubere Jacke wichtiger ist: Nur bei K blieb das trockene Tuch sauber, dafür verblasst die Schrift. Sie bleibt auch nach dem Regen bei K, weil die Jacken meist trocken sind. Deine Wahl **L** gewichtet die kräftige Schrift höher und ist genauso gültig. Entscheidend ist, dass Wahl, Beleg und Nachteil zusammenpassen.\n\nDamit hast du auch die Abschlussprüfung dieser Einheit bestanden. Als Nächstes ist **„Lösen von Salzen energetisch erklären“** vorgeschlagen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "996b7c5b-1e69-58b6-8298-069af30e3e6d",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5abc5961-6368-52bb-88b9-6a846c3c37a8"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 13.6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lösen von Salzen energetisch erklären\n\nBevor wir loslegen: In dieser Einheit sind **3 Lernkarten fällig**. Möchtest du zuerst die Karten üben oder direkt mit dem neuen Thema starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "51f254c7-9b09-5c81-bc1a-d681e0c0c1a0"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.1
+   }
+  }
+ ]
+}

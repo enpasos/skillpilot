@@ -173,6 +173,9 @@ class Course:
             raise ValueError(f'{profile}: unprepared course {sorted(missing)}')
         practice = {}
         for row in self.data['practice']:
+            # The final paper closes the lower secondary level, as the Abitur closes the upper one.
+            if row['kind'] not in ('practice', 'review', 'paper', 'abitur') or (row['kind'] == 'paper') > (row['term'] == LOWER[-1]):
+                raise ValueError(f"unknown practice {row['kind']} in {row['term']}")
             if profile in row['profiles']:
                 for task in row['taskIds']:
                     # Historical Abitur options have examData but predate reviewStatus.
@@ -304,6 +307,7 @@ class Course:
             for kind, title, caption in (
                 ('practice', 'Weitere Aufgaben', 'Additional problems'),
                 ('review', 'Unbekannte Probleme', 'Unfamiliar problems'),
+                ('paper', 'Abschlussarbeit', 'Final paper'),
                 ('abitur', 'Abituraufgaben', 'Abitur problems'),
             ):
                 if (term, kind) in practice:
