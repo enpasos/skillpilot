@@ -1,0 +1,114 @@
+{
+  "id": "297bc563-65d0-5b3a-8d82-a59116df32cc",
+  "shortKey": "assess_battery_free_doorbell",
+  "type": "atomic",
+  "nodeKind": "exam",
+  "tags": [
+    "LK",
+    "canonical",
+    "phase:SekII",
+    "Practice",
+    "Assessment",
+    "ExamTask"
+  ],
+  "weight": 1,
+  "description": "Du untersuchst mit verschiedenen Modellen, wie viel Energie ein Klingelknopf ohne Batterie nach dem Drücken insgesamt liefert.",
+  "descriptionEn": "You use different models to investigate how much energy a doorbell button without a battery supplies in total after it is pressed.",
+  "requires": [
+    "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+    "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d",
+    "0d21097c-09bf-5375-8c56-34ce8dc5bc35"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityFromRequires": true
+  },
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-math",
+    "demandLevel": "AB3",
+    "processCompetencies": [
+      "K2.3",
+      "K3.2"
+    ],
+    "guidingIdeas": [
+      "L2",
+      "L4"
+    ],
+    "phase": "GLOBAL",
+    "topicCode": "CANONICAL.MATH.SEK2.ASSESS_BATTERY_FREE_DOORBELL"
+  },
+  "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/battery-free-doorbell-20261227-v1/author-assessment.json",
+  "title": "Der Klingelknopf ohne Batterie",
+  "titleEn": "The doorbell button without a battery",
+  "examData": {
+    "reviewStatus": "draft",
+    "reviewNote": "Written for this building block, before its independent reading.",
+    "coveredGoalIds": [
+      "bfc2bf06-9b37-4912-a8eb-25fb5d489d72",
+      "f4935b24-d8a9-5eb7-a5eb-6d34a9e09b2d"
+    ],
+    "coveredStrands": [
+      "L2",
+      "L4"
+    ],
+    "demandLevels": [
+      "AB2",
+      "AB3"
+    ],
+    "scoring": {
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "steps": [
+        {
+          "id": "A",
+          "points": 3,
+          "description": "Kern: Die Energie bis zu einem Zeitpunkt $b$ mit einer passenden Stammfunktion als $4k\\cdot\\left(1-e^{-b^2/8}\\right)$ angeben, den Grenzwert $4k$ damit begründen, dass der $e$-Term gegen $0$ geht, und daraus $k=50$ bestimmen. Wer die Gesamtenergie nur bis zu einem festen Zeitpunkt berechnet oder $k$ ohne Grenzwertüberlegung angibt, erreicht den Kern nicht. Detail: Die Zeit für $99\\,\\%$ angeben. Der genaue Term $\\sqrt{8\\cdot\\ln100}$ und jede richtige Rundung davon zählen, etwa $6{,}07$ oder $6{,}1$ Millisekunden. Für alle Schritte gilt: Der belegte Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$ Punkte. Ohne Kern gibt es für den Schritt keine Punkte. Der Kern gilt auch dann, wenn der Gedanke klar erkennbar ist und nur ein Fachwort fehlt. Stichworte genügen. Andere richtige Wege und Belege an anderer Stelle zählen voll. Ein kleiner Schreib- oder Rechenfehler kostet höchstens das Detail. Ein Folgefehler zählt nur dort, wo er entsteht.",
+          "descriptionEn": "Core: Use a suitable antiderivative to state the energy up to a time $b$ as $4k\\cdot\\left(1-e^{-b^2/8}\\right)$, justify the limit $4k$ by the fact that the $e$ term approaches $0$, and determine $k=50$ from this. Anyone who works out the total energy only up to a fixed time or states $k$ without considering a limit does not reach the core. Detail: State the time for $99\\,\\%$. The exact term $\\sqrt{8\\cdot\\ln100}$ and any correct rounding of it count, such as $6.07$ or $6.1$ milliseconds. For all steps: Award $2.5$ marks for the demonstrated core and a further $0.5$ marks for the detail. Without the core the step earns no marks. The core also counts if the idea is clearly recognisable and only a technical term is missing. Notes are enough. Other correct methods and evidence elsewhere in the response count in full. A small slip in writing or arithmetic costs at most the detail. Count a carried error only where it first occurs."
+        },
+        {
+          "id": "B",
+          "points": 3,
+          "description": "Kern: Die Gesamtenergie als Grenzwert untersuchen und damit beide Fragen beantworten. Erstens mit einer Rechnung $r=\\frac32$ bestimmen. Sie muss benutzen, dass die Energie der ersten drei Millisekunden oder die danach noch fehlende Energie gleich der Hälfte der Gesamtenergie ist. Zweitens die Behauptung ablehnen, weil die Gesamtenergie nur für $r>1$ endlich ist. Als Begründung muss dastehen, dass $(1+b)^{1-r}$ bei wachsendem $b$ für $r>1$ gegen $0$ geht und für $0<r<1$ über jede Zahl wächst. Wer aus der Annäherung der Leistung an null auf eine endliche Gesamtenergie schließt oder die Leistung statt der Energie halbiert und so $r=\\frac12$ erhält, erreicht den Kern nicht. Detail: Zur Probe $10$ Mikrojoule für die ersten drei Millisekunden und $20$ Mikrojoule für die Gesamtenergie angeben.",
+          "descriptionEn": "Core: Investigate the total energy as a limit and use this to answer both questions. First, determine $r=\\frac32$ with a calculation. It must use the fact that the energy supplied in the first three milliseconds, or the energy still missing after that, equals half of the total energy. Second, reject the claim because the total energy is finite only for $r>1$. The reason given must be that, as $b$ grows, $(1+b)^{1-r}$ approaches $0$ for $r>1$ and grows beyond every number for $0<r<1$. Anyone who concludes that the total energy is finite because the power approaches zero, or who halves the power instead of the energy and so gets $r=\\frac12$, does not reach the core. Detail: As a check, state $10$ microjoules for the first three milliseconds and $20$ microjoules for the total energy."
+        },
+        {
+          "id": "C",
+          "points": 3,
+          "description": "Kern: Für die bewegte Energie das Integral beim Vorzeichenwechsel $t=2$ trennen, den hinteren Teil als Grenzwert berechnen und beide Beträge zu $20e^2-10\\approx137{,}8$ Mikrojoule addieren. Wer über den Vorzeichenwechsel hinweg integriert und so die herausgeflossene Energie abzieht, erreicht den Kern nicht. Detail: Angeben, dass sich der Inhalt des Speichers $0$ Mikrojoule nähert.",
+          "descriptionEn": "Core: To find the energy moved in and out altogether, split the integral at the change of sign $t=2$, work out the later part as a limit and add both absolute values to get $20e^2-10\\approx137.8$ microjoules. Anyone who integrates straight across the change of sign and so subtracts the energy that has flowed out does not reach the core. Detail: State that the stored energy approaches $0$ microjoules."
+        },
+        {
+          "id": "D",
+          "points": 3,
+          "description": "Kern: Für Modell $1$ beide Teile als Grenzwerte berechnen und die endliche Gesamtenergie $48+24=72$ Mikrojoule angeben. Für Modell $2$ an mindestens einem Teil mit einer Rechnung zeigen, dass der Wert über jede Zahl wächst, und daraus schließen, dass die Gesamtenergie nicht endlich ist. Jonas also bei Modell $1$ widersprechen. Wer allein aus der unbegrenzten Leistung oder der unbegrenzten Zeit auf eine unendliche Energie schließt, erreicht den Kern nicht. Detail: Den Anteil der ersten vier Millisekunden bei Modell $1$ mit $\\frac23$ oder ungefähr $67\\,\\%$ angeben.",
+          "descriptionEn": "Core: For model $1$, work out both parts as limits and state the finite total energy $48+24=72$ microjoules. For model $2$, use a calculation for at least one part to show that the value grows beyond every number, and conclude that the total energy is not finite. So disagree with Jonas about model $1$. Anyone who concludes that the energy is infinite just because the power is unbounded or because the pulse never ends does not reach the core. Detail: State the fraction for the first four milliseconds in model $1$ as $\\frac23$ or about $67\\,\\%$."
+        }
+      ]
+    },
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/battery-free-doorbell-20261227-v1/author-assessment.json",
+    "taskContent": "Ein Funkknopf für eine Klingel braucht keine Batterie. Beim Drücken erzeugt er selbst einen elektrischen Puls. Die Zeit $t$ seit dem Drücken wird in Millisekunden gemessen, die Leistung in Milliwatt. Die Leistung gibt an, wie viel Energie gerade je Zeit fließt. Das Integral der Leistung über die Zeit ist deshalb eine Energie, hier in Mikrojoule. Mit „Gesamtenergie“ ist immer die Energie über die ganze, unbegrenzte Zeit nach dem Drücken gemeint.\n\n**A.** Bei Knopf A steigt die Leistung kurz an und klingt dann ab. Das Modell ist $P(t)=k\\cdot t\\cdot e^{-t^2/8}$ für $t\\ge0$ mit einer festen Zahl $k>0$. Die Gesamtenergie beträgt $200$ Mikrojoule. Bestimme $k$. Begründe dabei mit einem Grenzwert, warum die Gesamtenergie endlich ist, obwohl die Leistung nach dem Start nie wieder null wird. Berechne außerdem, nach welcher Zeit $99\\,\\%$ der Gesamtenergie geliefert sind.\n\n**B.** Bei anderen Knöpfen beginnt die Leistung mit $10$ Milliwatt und klingt verschieden schnell ab. Das Modell ist $L_r(t)=10\\cdot(1+t)^{-r}$ für $t\\ge0$. Dabei ist $r$ eine rationale Zahl mit $r>0$ und $r\\ne1$. Einer dieser Knöpfe hat nach drei Millisekunden genau die Hälfte seiner Gesamtenergie geliefert. Bestimme sein $r$ mit einer Rechnung. Begründe den Grenzwert, den du dabei benutzt. Gib zur Probe an, wie viele Mikrojoule dieser Knopf in den ersten drei Millisekunden liefert und wie viele er insgesamt liefert. Jemand behauptet: „Für jedes erlaubte $r$ nähert sich die Leistung der Null. Also ist die Gesamtenergie für jedes erlaubte $r$ endlich.“ Untersuche, für welche erlaubten $r$ die Gesamtenergie endlich ist. Begründe damit, ob die Behauptung stimmt.\n\n**C.** Ein Speicher enthält zum Zeitpunkt $t=0$ schon $10$ Mikrojoule. Danach fließt Energie mit der Leistung $N(t)=10\\cdot(2-t)\\cdot e^{2t-t^2/2}$ für $t\\ge0$. Ist $N(t)$ positiv, fließt Energie in den Speicher hinein. Ist $N(t)$ negativ, fließt Energie heraus. Berechne die bewegte Energie über die ganze, unbegrenzte Zeit. Das ist die hineingeflossene Energie plus die herausgeflossene Energie. Zeige dabei, wie du den Grenzwert bildest. Gib außerdem an, welchem Wert sich der Inhalt des Speichers auf lange Sicht nähert.\n\n**D.** Für einen Knopf mit einer Leistungsspitze am Anfang gibt es zwei Modelle. Die Tabelle zeigt die Leistung.\n\n| | $0<t\\le4$ | $t>4$ |\n|---|---|---|\n| Modell $1$ | $\\frac{12}{\\sqrt t}$ | $\\frac{96}{t^2}$ |\n| Modell $2$ | $\\frac{96}{t^2}$ | $\\frac{12}{\\sqrt t}$ |\n\nJonas sagt: „In beiden Modellen wächst die Leistung nahe $t=0$ über jede Zahl. Außerdem hört der Puls nie auf. Also ist die Gesamtenergie in keinem der beiden Modelle endlich.“ Beurteile seine Aussage für jedes Modell mit einer Rechnung. Zeige dabei jeden Grenzübergang, den du benutzt. Ist eine Gesamtenergie endlich, dann gib ihren Wert an und berechne, welcher Anteil davon auf die ersten vier Millisekunden entfällt.",
+    "solutionContent": "**A.** Die innere Funktion $-\\frac{t^2}{8}$ hat die Ableitung $-\\frac t4$. Also hat $e^{-t^2/8}$ die Ableitung $-\\frac t4\\cdot e^{-t^2/8}$. Es fehlt der Faktor $-4k$. Eine Stammfunktion von $P$ ist daher $-4k\\cdot e^{-t^2/8}$. Bis zum Zeitpunkt $b$ liefert der Knopf\n\n$$\n\\int_0^bP(t)\\,dt=4k\\cdot\\left(1-e^{-b^2/8}\\right)\n$$\n\nFür $b\\to\\infty$ geht $e^{-b^2/8}$ gegen $0$. Die gelieferte Energie wächst also immer weiter, bleibt aber unter $4k$ und kommt $4k$ beliebig nahe. Deshalb ist die Gesamtenergie endlich, obwohl die Leistung nie wieder null wird. Aus $4k=200$ folgt $k=50$.\n\nFür $99\\,\\%$ muss $1-e^{-b^2/8}=0{,}99$ sein, also $e^{-b^2/8}=0{,}01$. Daraus folgt $b^2=8\\cdot\\ln100\\approx36{,}84$ und $b\\approx6{,}07$. Nach ungefähr $6{,}1$ Millisekunden sind $99\\,\\%$ geliefert.\n\n**B.** Die innere Steigung von $1+t$ ist $1$. Für $r\\ne1$ gilt\n\n$$\n\\int_0^bL_r(t)\\,dt=10\\cdot\\frac{(1+b)^{1-r}-1}{1-r}\n$$\n\nIst $r>1$, dann ist der Exponent $1-r$ negativ. Für $b\\to\\infty$ geht der Term $(1+b)^{1-r}$ gegen $0$. Die Gesamtenergie ist $\\frac{10}{r-1}$ Mikrojoule, also endlich. Ist $0<r<1$, dann ist $1-r$ positiv. Jetzt wächst $(1+b)^{1-r}$ über jede Zahl, und die Gesamtenergie ist nicht endlich.\n\nDer gesuchte Knopf hat eine endliche Gesamtenergie, sonst gäbe es keine Hälfte davon. Also ist $r>1$. In den ersten drei Millisekunden liefert er\n\n$$\n10\\cdot\\frac{4^{1-r}-1}{1-r}=\\frac{10}{r-1}\\cdot\\left(1-4^{1-r}\\right)\n$$\n\nMikrojoule. Der gelieferte Anteil der Gesamtenergie ist also $1-4^{1-r}$. Er soll $\\frac12$ sein. Daraus folgt $4^{1-r}=\\frac12$. Wegen $4^{-1/2}=\\frac12$ ist $1-r=-\\frac12$, also $r=\\frac32$.\n\nZur Probe: Für $r=\\frac32$ ist $r-1=\\frac12$. Die Gesamtenergie ist dann $10:\\frac12=20$ Mikrojoule. In den ersten drei Millisekunden sind es $20\\cdot\\left(1-\\frac12\\right)=10$ Mikrojoule, also genau die Hälfte.\n\nDie Behauptung ist falsch. Die Gesamtenergie ist nur für $r>1$ endlich. Die Leistung nähert sich zwar immer der Null, aber für $0<r<1$ geschieht das zu langsam. Die gelieferte Energie wächst dann über jede Zahl.\n\n**C.** Die Ableitung von $2t-\\frac{t^2}{2}$ ist $2-t$. Also ist $F(t)=10\\cdot e^{2t-t^2/2}$ eine Stammfunktion von $N$. Der Faktor $2-t$ wechselt bei $t=2$ das Vorzeichen, die anderen Faktoren sind positiv. Bis $t=2$ fließt Energie hinein, danach heraus.\n\nHinein fließen $F(2)-F(0)=10e^2-10\\approx63{,}9$ Mikrojoule.\n\nVon $2$ bis $b$ ist das Integral $10\\cdot e^{2b-b^2/2}-10e^2$. Der Exponent ist $b\\cdot\\left(2-\\frac b2\\right)$. Er fällt für $b\\to\\infty$ unter jede Zahl, also geht die Potenz gegen $0$. Der Grenzwert ist $-10e^2$. Heraus fließen $10e^2\\approx73{,}9$ Mikrojoule.\n\nDie bewegte Energie ist $20e^2-10\\approx137{,}8$ Mikrojoule. Für den Inhalt des Speichers zählen die Vorzeichen. Er nähert sich $10+(10e^2-10)-10e^2=0$ Mikrojoule. Der Speicher wird also auf lange Sicht leer.\n\n**D.** In jedem Modell gibt es zwei Problemstellen, die Singularität bei $0$ und die unbegrenzte Zeit. Ich trenne bei $t=4$ und bilde zwei Grenzwerte.\n\nModell $1$: Für $0<a<4$ ist $\\int_a^4\\frac{12}{\\sqrt t}\\,dt=48-24\\sqrt a$. Der Grenzwert für $a\\to0^+$ ist $48$. Für $b>4$ ist $\\int_4^b\\frac{96}{t^2}\\,dt=24-\\frac{96}{b}$. Der Grenzwert für $b\\to\\infty$ ist $24$. Beide Grenzwerte sind endlich. Die Gesamtenergie ist $48+24=72$ Mikrojoule. Hier hat Jonas unrecht. Auf die ersten vier Millisekunden entfällt der Anteil $\\frac{48}{72}=\\frac23$.\n\nModell $2$: Es ist $\\int_a^4\\frac{96}{t^2}\\,dt=\\frac{96}{a}-24$. Das wächst für $a\\to0^+$ über jede Zahl. Schon ein solcher Teil genügt: Die Gesamtenergie ist nicht endlich. Auch der hintere Teil $\\int_4^b\\frac{12}{\\sqrt t}\\,dt=24\\sqrt b-48$ wächst über jede Zahl. Hier stimmt sein Ergebnis, aber seine Begründung reicht nicht aus. Denn dieselben Gründe treffen auch auf Modell $1$ zu.",
+    "taskContentEn": "A wireless doorbell button needs no battery. When it is pressed, it generates an electrical pulse itself. The time $t$ since pressing is measured in milliseconds and the power in milliwatts. The power states how much energy is flowing per unit of time at that moment. The integral of the power over time is therefore an energy, here in microjoules. “Total energy” always means all the energy supplied from the moment of pressing onwards, with no end time.\n\n**A.** For button A the power rises briefly and then dies away. The model is $P(t)=k\\cdot t\\cdot e^{-t^2/8}$ for $t\\ge0$ with a fixed number $k>0$. The total energy is $200$ microjoules. Determine $k$. In doing so, use a limit to explain why the total energy is finite, although the power never becomes zero again after the start. Also work out the time after which $99\\,\\%$ of the total energy has been supplied.\n\n**B.** For other buttons, the power starts at $10$ milliwatts and dies away at different rates. The model is $L_r(t)=10\\cdot(1+t)^{-r}$ for $t\\ge0$. Here $r$ is a rational number with $r>0$ and $r\\ne1$. After three milliseconds, one of these buttons has supplied exactly half of its total energy. Determine its $r$ with a calculation. Give reasons for the limit you use. As a check, state how many microjoules this button supplies in the first three milliseconds and how many it supplies in total. Someone claims: “For every permitted $r$ the power approaches zero. So the total energy is finite for every permitted $r$.” Investigate for which permitted $r$ the total energy is finite. Use this to explain whether the claim is true.\n\n**C.** At the time $t=0$ an energy store already contains $10$ microjoules. After that, energy flows with the power $N(t)=10\\cdot(2-t)\\cdot e^{2t-t^2/2}$ for $t\\ge0$. If $N(t)$ is positive, energy flows into the store. If $N(t)$ is negative, energy flows out. Work out how much energy is moved in and out altogether if this goes on forever. This is the energy that has flowed in plus the energy that has flowed out. Show how you form the limit. Also state which value the stored energy approaches in the long run.\n\n**D.** For a button with a power spike at the start there are two models. The table shows the power.\n\n| | $0<t\\le4$ | $t>4$ |\n|---|---|---|\n| Model $1$ | $\\frac{12}{\\sqrt t}$ | $\\frac{96}{t^2}$ |\n| Model $2$ | $\\frac{96}{t^2}$ | $\\frac{12}{\\sqrt t}$ |\n\nJonas says: “In both models the power grows beyond every number near $t=0$. What is more, the pulse never stops. So the total energy is not finite in either of the two models.” Judge his statement for each model with a calculation. Show every limiting process you use. If a total energy is finite, state its value and work out what fraction of it is supplied in the first four milliseconds.",
+    "solutionContentEn": "**A.** The inner function $-\\frac{t^2}{8}$ has the derivative $-\\frac t4$. So $e^{-t^2/8}$ has the derivative $-\\frac t4\\cdot e^{-t^2/8}$. The factor $-4k$ is missing. An antiderivative of $P$ is therefore $-4k\\cdot e^{-t^2/8}$. Up to the time $b$ the button supplies\n\n$$\n\\int_0^bP(t)\\,dt=4k\\cdot\\left(1-e^{-b^2/8}\\right)\n$$\n\nAs $b\\to\\infty$, the term $e^{-b^2/8}$ approaches $0$. So the energy supplied keeps growing, but it stays below $4k$ and comes as close to $4k$ as you like. That is why the total energy is finite, although the power never becomes zero again. From $4k=200$ it follows that $k=50$.\n\nFor $99\\,\\%$ we need $1-e^{-b^2/8}=0.99$, so $e^{-b^2/8}=0.01$. It follows that $b^2=8\\cdot\\ln100\\approx36.84$ and $b\\approx6.07$. After about $6.1$ milliseconds, $99\\,\\%$ has been supplied.\n\n**B.** The derivative of $1+t$ is $1$. For $r\\ne1$ we have\n\n$$\n\\int_0^bL_r(t)\\,dt=10\\cdot\\frac{(1+b)^{1-r}-1}{1-r}\n$$\n\nIf $r>1$, the exponent $1-r$ is negative. As $b\\to\\infty$, the term $(1+b)^{1-r}$ approaches $0$. The total energy is $\\frac{10}{r-1}$ microjoules, so it is finite. If $0<r<1$, then $1-r$ is positive. Now $(1+b)^{1-r}$ grows beyond every number, and the total energy is not finite.\n\nThe button we are looking for has a finite total energy, otherwise there would be no half of it. So $r>1$. In the first three milliseconds it supplies\n\n$$\n10\\cdot\\frac{4^{1-r}-1}{1-r}=\\frac{10}{r-1}\\cdot\\left(1-4^{1-r}\\right)\n$$\n\nmicrojoules. So the fraction of the total energy supplied is $1-4^{1-r}$. It is to be $\\frac12$. It follows that $4^{1-r}=\\frac12$. Since $4^{-1/2}=\\frac12$, we have $1-r=-\\frac12$, so $r=\\frac32$.\n\nTo check: for $r=\\frac32$ we have $r-1=\\frac12$. The total energy is then $10:\\frac12=20$ microjoules. In the first three milliseconds it is $20\\cdot\\left(1-\\frac12\\right)=10$ microjoules, which is exactly half.\n\nThe claim is wrong. The total energy is finite only for $r>1$. The power does always approach zero, but for $0<r<1$ this happens too slowly. The energy supplied then grows beyond every number.\n\n**C.** The derivative of $2t-\\frac{t^2}{2}$ is $2-t$. So $F(t)=10\\cdot e^{2t-t^2/2}$ is an antiderivative of $N$. The factor $2-t$ changes sign at $t=2$, and the other factors are positive. Up to $t=2$ energy flows in, after that it flows out.\n\nThe energy flowing in is $F(2)-F(0)=10e^2-10\\approx63.9$ microjoules.\n\nFrom $2$ to $b$ the integral is $10\\cdot e^{2b-b^2/2}-10e^2$. The exponent is $b\\cdot\\left(2-\\frac b2\\right)$. As $b\\to\\infty$ it falls below every number, so the exponential term approaches $0$. The limit is $-10e^2$. The energy flowing out is $10e^2\\approx73.9$ microjoules.\n\nAltogether, the energy moved in and out is $20e^2-10\\approx137.8$ microjoules. For the stored energy the signs count. It approaches $10+(10e^2-10)-10e^2=0$ microjoules. So in the long run the store becomes empty.\n\n**D.** In each model there are two problems, the singularity at $0$ and the fact that the pulse never ends. I split at $t=4$ and form two limits.\n\nModel $1$: For $0<a<4$ we have $\\int_a^4\\frac{12}{\\sqrt t}\\,dt=48-24\\sqrt a$. The limit as $a\\to0^+$ is $48$. For $b>4$ we have $\\int_4^b\\frac{96}{t^2}\\,dt=24-\\frac{96}{b}$. The limit as $b\\to\\infty$ is $24$. Both limits are finite. The total energy is $48+24=72$ microjoules. Here Jonas is wrong. The fraction supplied in the first four milliseconds is $\\frac{48}{72}=\\frac23$.\n\nModel $2$: We have $\\int_a^4\\frac{96}{t^2}\\,dt=\\frac{96}{a}-24$. As $a\\to0^+$ this grows beyond every number. One such part is enough: the total energy is not finite. The later part $\\int_4^b\\frac{12}{\\sqrt t}\\,dt=24\\sqrt b-48$ grows beyond every number too. Here his result is right, but his reasoning is not sufficient. The same reasons also apply to model $1$."
+  }
+}
