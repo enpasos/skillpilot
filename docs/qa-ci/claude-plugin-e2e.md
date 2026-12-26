@@ -382,6 +382,27 @@ Every evidence file states that layer and
   middle goal is in progress. In a block with one goal the pause follows a real
   answer. If the coach stored that goal earlier, the pause falls at the closing
   task and the evidence lists it as a finding.
+- **Parts of the way through a whole school course.** A school course is
+  several times as long as Linear Algebra, so its way is shown in parts
+  ([rule](../concept/curriculum-quality-and-human-trial.en.md#sec-qa-learning-quality-m9)).
+  The blocks have their own walks. Three kinds of parts come on top, each once
+  without and once with AutoPilot:
+  - *A seam between two terms* (`scripts/claude_course_walk.mjs` with
+    `--part E1-E2`). The learner has passed everything before the last block
+    of the first term, also what the course assumes from earlier grades and
+    other subjects, and set no learning focus. The chat plays that closing
+    task, its grading, the way on and the first goal of the next term. In the
+    advanced course the extensions follow Q3, so `Q3-frei` is a seam too.
+  - *The complete paper at the end* (`--part exam`). The learner has passed the
+    whole course and chooses the tasks as the paper of the course file allows
+    (`papers`). It hands in each task once and complete.
+  - *The way from the first goal to the last* (`route`,
+    `scripts/claude_course_route.mjs`). No model takes part and nothing is
+    charged. A new learner passes every goal and every exam only through the
+    connector's tools and only with what the backend offers at that moment.
+    The run fails when the way ends before the course is complete. It leaves
+    card decks and exams with a supervised experiment open and names them. A
+    whole course takes 15 to 45 minutes, and several may run side by side.
 - **Learner model** (Claude Sonnet 5.5 by default, a school course can name
   its own): it sees its persona, its own messages and the coach's visible
   text, never a tool result, solution, rubric or catalog. In a block it picks
@@ -517,6 +538,13 @@ node scripts/claude_course_walk.mjs record --course chemie --term E1 --mode both
 # Single blocks of it, for example after a change. `check` lists the labels.
 node scripts/claude_course_walk.mjs run --course chemie --blocks <label>,<label> --mode both --detach --manage-backend
 node scripts/claude_course_walk.mjs check --course physik --term E1   # Physics takes the same commands
+
+# The parts of the way through a whole school course. --level is SekI, GK or LK.
+node scripts/claude_course_route.mjs run --course chemie --level gk --mode both    # no model; seki, gk or lk
+node scripts/claude_course_walk.mjs run --course chemie --part E1-E2 --level GK --mode both
+node scripts/claude_course_walk.mjs run --course chemie --part exam --level GK --mode both
+node scripts/claude_course_walk.mjs record --course chemie --part E1-E2 --level GK --mode both   # while no test backend runs
+node scripts/claude_course_route.mjs record --course chemie --level gk --mode both --date YYYY-MM-DD
 ```
 
 The same `batch` command with the same `--batch-dir` resumes a batch.

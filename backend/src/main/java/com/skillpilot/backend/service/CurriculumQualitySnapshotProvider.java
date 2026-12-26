@@ -22,15 +22,20 @@ public interface CurriculumQualitySnapshotProvider {
             int failures,
             int humanTrialBlockingFindings,
             int humanTrialBlockingRuleFailures,
-            boolean humanTrialFindingsAvailable) {
+            boolean humanTrialFindingsAvailable,
+            Map<String, String> courseLevels) {
         public CurriculumQualityEntry(String landscapeId, String subject, String maturity, long goals,
                 long atomicGoals, int warnings, int failures) {
-            this(landscapeId, subject, maturity, goals, atomicGoals, warnings, failures, 0, failures, false);
+            this(landscapeId, subject, maturity, goals, atomicGoals, warnings, failures, 0, failures, false, Map.of());
         }
     }
 
-    /** {@code wholeCourse}: all blocks have M9, the whole path has been walked and M8 is the current publication. */
-    record BuildingBlockQuality(BuildingBlockProgress progress, boolean wholeCourse) {}
+    /**
+     * {@code wholeCourse}: all blocks have M9, the whole path has been walked and M8 is the current publication.
+     * {@code courses}: the same count for each course of a school subject.
+     */
+    record BuildingBlockQuality(BuildingBlockProgress progress, boolean wholeCourse,
+            Map<String, BuildingBlockProgress> courses) {}
 
     record CurriculumQualitySnapshot(
             Map<String, CurriculumQualityEntry> byLandscapeId,

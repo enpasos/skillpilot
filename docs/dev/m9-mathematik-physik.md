@@ -118,6 +118,60 @@ python3 scripts/renew_sprint_evidence.py --file <Ansicht> --write
 scripts/renew_math_package_digest.sh                                 # etwa fünf Minuten
 ```
 
+### Den ganzen Kurs belegen
+
+M8 und M9 bekommt ein Kurs als Ganzes. Jedes Fach hat drei: die Klassen der Mittelstufe, den Grundkurs und den Leistungskurs. Die Regel steht im QS-Konzept unter [M8](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8) und [M9](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9). Was einem Kurs noch fehlt, nennt der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json) unter `wholeCourses`. Die Fortschrittsanzeige zeigt dasselbe in Worten.
+
+| Was der Kurs braucht | Wo es steht | Nachweis (`--criterion`) |
+| --- | --- | --- |
+| Anforderungen der Bildungsstandards mit ihren Lernzielen | `scripts/config/canonical-course-<fach>.requirements.json` | `requirements`: Vergleich mit dem Dokument |
+| Ordner mit einer Frage in beiden Sprachen und einem verbindenden Schluss | `folders` in `scripts/config/canonical-course-<fach>.json` | berechnet |
+| vollständige Arbeit | `papers` in derselben Datei | `paper` mit `--part <Kennung der Arbeit>` |
+| lesbare Karte | [Messung](https://github.com/enpasos/skillpilot/blob/main/app/scripts/measureSchoolCourseMap.ts) und Durchsicht der Bilder | `readable` |
+| der Kurs als ein Ganzes | Lesung von Anfang bis Ende | `whole` |
+| Weg durch den ganzen Kurs | [Läufe im Chat und am Testbackend](../qa-ci/claude-plugin-e2e.md#building-blocks-and-the-whole-course-in-chat-m9-criterion-4) | `walk` mit `--part` und `--auto-pilot` |
+
+Die Dateien der Nachweise liegen bei den Bausteinen unter `curricula/DE/Gymnasium/quality/building-blocks/<fach>/`. Das Register dort ist dasselbe.
+
+**Anforderungsliste.** Eine Anforderung nennt die Lernziele, die sie tragen, oder den Grund, warum sie nicht zum Kurs gehört. `level` ist `seki`, `grundlegend` oder `erhöht`. Der Grundkurs muss alles tragen, was `grundlegend` ist, der Leistungskurs beides. Eine Erweiterung zählt dabei nicht.
+
+```json
+{ "schemaVersion": 1, "subject": "physik",
+  "documents": { "ahr-2020": { "title": "Bildungsstandards im Fach Physik für die Allgemeine Hochschulreife", "url": "https://…" } },
+  "requirements": [
+    { "id": "ahr-felder-1", "document": "ahr-2020", "page": 18, "level": "grundlegend", "requirement": "in eigenen Worten", "goalIds": ["…"] },
+    { "id": "ahr-felder-2", "document": "ahr-2020", "page": 18, "level": "erhöht", "requirement": "in eigenen Worten", "goalIds": [], "reason": "warum sie nicht zum Kurs gehört" } ] }
+```
+
+**Vollständige Arbeit.** Jeder Teil sagt, wie viele seiner Aufgaben gewählt werden. Die Aufgaben eines Teils haben gleich viele Punkte, alle stehen im Kurs, und keine braucht eine Erweiterung.
+
+```json
+"papers": [ { "id": "abitur-gk-1", "course": "gk", "title": "Abiturarbeit im Grundkurs", "titleEn": "Abitur paper for the basic course",
+              "minutes": 255, "passShare": 0.45, "parts": [ { "choose": 3, "taskIds": ["…", "…", "…", "…"] } ] } ]
+```
+
+**Erweiterungen ordnen.** Stehen mehr als 16 Bausteine und Ordner auf einer Ebene, werden ihre Titel auf der Karte zu klein. Für die Erweiterungen kann die Kursdatei deshalb Abschnitte nennen, geordnet nach dem Halbjahr, auf dem sie aufbauen. Das Programm rechnet aus, in welchen Abschnitt ein Baustein gehört. Ein Ordner bleibt dabei zusammen. `advanced` steht für den Kern des Leistungskurses in diesem Halbjahr.
+
+```json
+"extensionSections": [ { "id": "physics-extensions-q1", "title": "Erweiterungen nach Q1", "titleEn": "Extensions after Q1", "after": "Q1" },
+                       { "id": "physics-extensions-q1-advanced", "title": "Erweiterungen nach Q1 im Leistungskurs", "titleEn": "Extensions after advanced Q1", "after": "Q1", "advanced": true } ]
+```
+
+**Aufrufe.** Die Lesungen und die Läufe kommen zuletzt. Jede Änderung an Titeln, Fragen, Plätzen, Reihenfolge oder Voraussetzungen macht sie ungültig.
+
+```bash
+npm --prefix app run report:building-block-quality                                 # den Stand neu berechnen
+python3 scripts/progress_dashboard.py --ref <Zweig>                                # ihn ansehen, Port 8770; ohne --ref zeigt es main
+(cd app && npx tsx scripts/measureSchoolCourseMap.ts --subject physik --course gk --out <Ordner> --pictures)
+node scripts/claude_course_route.mjs run --course physik --level gk --mode both    # ohne Modell, am Testbackend
+node scripts/claude_course_walk.mjs run --course physik --part E1-E2 --level GK --mode both --model claude-sonnet-5-6
+node scripts/claude_course_walk.mjs run --course physik --part exam --level GK --mode both --model claude-sonnet-5-6
+(cd app && npx tsx scripts/recordBuildingBlockEvidence.ts --course <landscapeId des Fachs> --unit gk --criterion readable \
+  --file <Datei> --result confirmed --reader "<wer gelesen hat>" --date <Datum>)
+```
+
+Erreicht ein Kurs M8, kommt er in `courseFloors` in `app/scripts/config/curriculum-maturity-floor-policy.json`. Von da an hält die CI jede Änderung an, durch die er M8 verliert. In die Liste `FINISHED_SCHOOL_COURSES` in `app/src/utils/publicLearningMap.ts` kommt er zugleich, dann steht er unter „Lernkarte erkunden“.
+
 ## 6. Offen
 
 - **Der Durchlauf im Chat** für 113 Bausteine: Klasse 8 bis 10 in beiden Fächern und zwei Bausteine der Physik in Klasse 7 (Reflexionsgesetz und Brechung). Er läuft je Schuljahr als ein durchgehender Lernweg, einmal mit und einmal ohne AutoPilot. In der Physik stehen dort viele ältere Prüfungen, die echte Zeichnungen verlangen. AutoPilot wählt sie zuerst und bleibt an ihnen hängen. Diese Durchläufe folgen, sobald entschieden ist, ob die älteren Aufgaben der Klassen 5 bis 10 den Kurs ohne Land verlassen.

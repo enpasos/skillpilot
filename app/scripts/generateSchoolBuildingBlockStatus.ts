@@ -11,12 +11,16 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { SkillLandscape } from '../src/landscapeTypes'
+import type { CompositionView } from '../src/utils/authoring/compositionViewAuthoring'
 import {
-  buildingBlockCriteria, buildingBlockRulesVersion, type Deck, type EvidenceRegister, type IndispensablePerformances,
+  buildingBlockCriteria, buildingBlockRulesVersion, type BlockGoal, type Deck, type EvidenceRegister, type IndispensablePerformances,
 } from './lib/buildingBlockQuality'
 import { buildingBlockComics } from './lib/buildingBlockResources'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
-import { evaluateSchoolCourse, type GoalExercise, type GoalLesson, type SchoolCourse } from './lib/schoolBuildingBlocks'
+import { closingTask, evaluateSchoolCourse, type GoalExercise, type GoalLesson } from './lib/schoolBuildingBlocks'
+import {
+  evaluateWholeCourse, wholeCourseKeys, type CourseRequirements, type GoalPlace, type SchoolCourseMap, type WholeCourseKey,
+} from './lib/schoolCourseQuality'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const gymnasium = 'curricula/DE/Gymnasium'
@@ -36,6 +40,16 @@ const jsonFiles = (directory: string) => readdirSync(join(root, directory)).filt
 /** A course can be cut before its first exercise or lesson is written. */
 const materialFiles = (directory: string) => existsSync(join(root, directory)) ? jsonFiles(directory) : []
 
+/** The view that shows one course alone: its stage, without a Land. */
+export function courseView(subject: string, key: WholeCourseKey): CompositionView {
+  const directory = `${gymnasium}/composition-views/${subject}`
+  const views = readdirSync(join(root, directory)).filter(name => name.startsWith('de-de-') && name.endsWith('.view.json'))
+    .map(name => need<CompositionView>(`${directory}/${name}`)).filter(view => !view.scope.jurisdiction
+      && view.scope.stage === (key === 'seki' ? 'SekI' : 'SekII') && (key === 'seki' || view.scope.courseProfile === key.toUpperCase()))
+  assert.equal(views.length, 1, `${subject}: one view shows the course ${key}`)
+  return views[0]
+}
+
 /** Every course with the parts its blocks are made of. The report and the reader packets start here. */
 export function readSchoolCourses() {
   const catalogs = schoolCourses.map(course => need<SkillLandscape>(`${gymnasium}/canonical/${course.catalog}`))
@@ -44,9 +58,24 @@ export function readSchoolCourses() {
     .map(name => need<ContextLandscape>(`${gymnasium}/canonical/${name}`)).filter(landscape => landscape.landscapeId))
   const decks: Deck[] = jsonFiles(`${gymnasium}/memory-decks`)
     .map(name => ({ file: name, cards: need<{ cards?: Deck['cards'] }>(`${gymnasium}/memory-decks/${name}`).cards ?? [] }))
+  const courses = schoolCourses.map(source => need<SchoolCourseMap>(`scripts/config/canonical-course-${source.subject}.json`))
+  const goals = new Map<string, BlockGoal>()
+  for (const landscape of jsonFiles(`${gymnasium}/canonical`).map(name => need<SkillLandscape>(`${gymnasium}/canonical/${name}`))) {
+    for (const goal of (landscape.goals ?? []) as BlockGoal[]) goals.set(goal.id, goal)
+  }
+  // Where each goal and closing task is taught. The courses need each other: Physics uses Mathematics.
+  const places = new Map<string, GoalPlace>()
+  courses.forEach((course, index) => { for (const block of course.blocks) {
+    const task = closingTask(block, catalogs[index].goals as BlockGoal[])
+    for (const id of [...block.goalIds, ...(task ? [task.id] : [])]) places.set(id, { subject: course.subject, block })
+  } })
+  const needsNoPlace = (id: string) => {
+    const goal = goals.get(id) as BlockGoal & { extendedData?: { applicabilityProjection?: string } } | undefined
+    return !!goal && (goal.extendedData?.applicabilityProjection === 'excluded' || !!goal.contains?.length
+      || knowledge.graph.kind(knowledge.resolveAtomicGoal(id)) !== 'ordinary')
+  }
   return schoolCourses.map((source, index) => {
     const materials = `${gymnasium}/materials/${source.materials}`
-    const course = need<SchoolCourse>(`scripts/config/canonical-course-${source.subject}.json`)
     const input = {
       knowledge, decks,
       performances: readJson<IndispensablePerformances>(`${source.assessments}/indispensable-performances.json`),
@@ -57,18 +86,27 @@ export function readSchoolCourses() {
       comics: buildingBlockComics(catalogs[index].landscapeId).comics,
       readEvidence: (file: string) => existsSync(join(root, source.directory, file)) ? readFileSync(join(root, source.directory, file)) : null,
     }
-    return { course, catalog: catalogs[index], input }
+    const whole = { goals, places, needsNoPlace,
+      requirements: readJson<CourseRequirements>(`scripts/config/canonical-course-${source.subject}.requirements.json`),
+      views: new Map(wholeCourseKeys.map(key => [key, courseView(source.subject, key)])) }
+    return { course: courses[index], catalog: catalogs[index], input, whole }
   })
 }
 
-export const evaluateSchoolCourses = () => readSchoolCourses()
-  .map(({ course, catalog, input }) => evaluateSchoolCourse(course, catalog, input))
+export const evaluateSchoolCourses = () => readSchoolCourses().map(({ course, catalog, input, whole }) => {
+  const evaluated = evaluateSchoolCourse(course, catalog, input)
+  const records = input.register?.landscapeId === catalog.landscapeId ? input.register.records : []
+  return { ...evaluated, wholeCourses: wholeCourseKeys.map(key => evaluateWholeCourse(key, { ...whole, course, catalog,
+    view: whole.views.get(key)!, results: evaluated.buildingBlocks, records, readEvidence: input.readEvidence })) }
+})
 
-/** What the report says about a course: the counts, and per block only what is still open. */
+/** What the report says about a subject: the counts, what each of its three courses lacks for M8 and M9, and per block
+ * only what is still open. */
 export const schoolStatus = (courses = evaluateSchoolCourses()) => ({
   schemaVersion: 1, rulesVersion: buildingBlockRulesVersion,
-  courses: courses.map(({ buildingBlocks, ...course }) => ({
+  courses: courses.map(({ buildingBlocks, wholeCourses, ...course }) => ({
     ...course,
+    wholeCourses: wholeCourses.map(whole => ({ ...whole, digests: undefined })), // JSON leaves the digests out
     missing: Object.fromEntries((['goal', 'closingTask', 'lesson', 'exercise'] as const)
       .map(part => [part, buildingBlocks.filter(block => block.missing.includes(part)).length])),
     buildingBlocks: buildingBlocks.map(block => ({
