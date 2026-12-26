@@ -150,6 +150,13 @@ Die Dateien der Nachweise liegen bei den Bausteinen unter `curricula/DE/Gymnasiu
               "minutes": 255, "passShare": 0.45, "parts": [ { "choose": 3, "taskIds": ["…", "…", "…", "…"] } ] } ]
 ```
 
+**Erweiterungen ordnen.** Stehen mehr als 16 Bausteine und Ordner auf einer Ebene, werden ihre Titel auf der Karte zu klein. Für die Erweiterungen kann die Kursdatei deshalb Abschnitte nennen, geordnet nach dem Halbjahr, auf dem sie aufbauen. Das Programm rechnet aus, in welchen Abschnitt ein Baustein gehört. Ein Ordner bleibt dabei zusammen. `advanced` steht für den Kern des Leistungskurses in diesem Halbjahr.
+
+```json
+"extensionSections": [ { "id": "physics-extensions-q1", "title": "Erweiterungen nach Q1", "titleEn": "Extensions after Q1", "after": "Q1" },
+                       { "id": "physics-extensions-q1-advanced", "title": "Erweiterungen nach Q1 im Leistungskurs", "titleEn": "Extensions after advanced Q1", "after": "Q1", "advanced": true } ]
+```
+
 **Aufrufe.** Die Lesungen und die Läufe kommen zuletzt. Jede Änderung an Titeln, Fragen, Plätzen, Reihenfolge oder Voraussetzungen macht sie ungültig.
 
 ```bash
