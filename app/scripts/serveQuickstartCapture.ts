@@ -19,6 +19,8 @@ const overviewFilename = 'DE_DEU_S_GYM_CANONICAL_OVERVIEW.de.json'
 const readJson = async (url: URL) => JSON.parse(await readFile(url, 'utf8'))
 const overview = await readJson(new URL(overviewFilename, curriculumDirectory))
 const mit = await readJson(new URL('../../curricula/US/MIT_OCW/json/US_MAS_U_MIT_OCW_FOUNDATIONS.en.json', import.meta.url))
+// The English quickstart leads into this course. It asks for no further choice.
+const linearAlgebra = await readJson(new URL('../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', import.meta.url))
 const otherSchool = await readJson(new URL('../../curricula/DE/BY/DE_BY_Mittelschule_Overview.json', import.meta.url))
 const subjects = await Promise.all((await readdir(curriculumDirectory))
   .filter((filename) => filename.endsWith('.de.json') && filename !== overviewFilename)
@@ -36,6 +38,8 @@ const hesseLowerSecondarySubjects = new Set([
 const status = await readJson(new URL('../../docs/qa-ci/status/curriculum-quality-status.json', import.meta.url))
 const quality = new Map<string, string>(status.curricula.map((row: { landscapeId: string; maturity: string }) => [row.landscapeId, row.maturity]))
 const qualityStatus = (landscapeId: string) => {
+  // A course with complete unit coverage is machine-checked by its own unit gates.
+  if (landscapeId === linearAlgebra.landscapeId) return 'machine_qa'
   const maturity = quality.get(landscapeId)
   if (!maturity) return null
   return ['M5', 'M6', 'M7'].includes(maturity) ? 'machine_qa' : 'experimental'
@@ -164,7 +168,7 @@ async function demoApi(request: IncomingMessage, response: ServerResponse) {
   }
   if (url.pathname === '/api/ui/landscapes' && request.method === 'GET') {
     const english = url.searchParams.get('lang') === 'en'
-    send(response, 200, { summaries: [overview, otherSchool, mit].map((landscape) => summary(landscape, english)) })
+    send(response, 200, { summaries: [overview, otherSchool, mit, linearAlgebra].map((landscape) => summary(landscape, english)) })
     return
   }
   if (url.pathname === '/api/ui/learners' && request.method === 'POST') {

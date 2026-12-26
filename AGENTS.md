@@ -436,6 +436,39 @@ of the first unit by a person. Entries in directories and communities are the
 Product Owner's steps. See
 [the concept](docs/concept/idea-comics.md).
 
+## Product decision of 26 December 2026: SkillPilot introduces itself with its idea
+
+SkillPilot is an idea before it is an offer: a curriculum becomes an open map
+of learning goals, an AI coach guides the learner through it, and SkillPilot
+saves the progress and works out the next step. It is not primarily about
+Claude or about the curricula that happen to exist already. They are examples
+(#677).
+
+- **Public texts.** The README, the description and the preview picture of the
+  repository, posts and entries elsewhere begin with the idea: "Every learner
+  has a next step. Make it visible." They name an AI provider or a curriculum
+  as an example, or where the reader needs it, for instance in setup steps and
+  requirements. What exists today stands apart from the idea and promises
+  nothing that is only planned.
+- **Example for visitors from all over the world.** The Linear Algebra course
+  exists in English and German and has a public learning map. An excerpt from a
+  recorded learning session and this map show the idea at work.
+- **Language of the website.** A first visit follows the browser: German in a
+  German browser, English in every other one (`LanguageContext`). Only a choice
+  is stored, and it counts from then on. The documentation site follows the
+  browser as well. There, opening a page of one language stores that language.
+- **Quickstart.** The English page leads to the first problem in Linear
+  Algebra, the German one to the first problem at the Gymnasium. Their text,
+  pictures and videos therefore differ on purpose. How the English edition is
+  made stands in `docs/quickstart/video-production.md`.
+- **Honest pictures.** A picture of a learning session says where it comes
+  from: a recorded session, its coach, a simulated learner, our own layout,
+  waiting time cut. A drawn map shows real goals with all prerequisites the
+  next step needs. The course is "aligned with" MIT 18.06, links to MIT
+  OpenCourseWare and claims no cooperation.
+- **Announcements.** Posts and entries outside the repository need the Product
+  Owner's word each time.
+
 ## Product decision of 12 December 2026: curriculum scope, timing and a coherent learning path
 
 This is a **general directive for every subject and course**. The official

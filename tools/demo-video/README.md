@@ -70,7 +70,12 @@ Claude Web stills and labelled chat examples for both Autopilot settings. The Ge
 are `scenarios/skillpilot-learning-quickstart.de.yaml` and
 `scenarios/skillpilot-learning-quickstart.en.yaml`. The capture server, build
 commands and export paths are documented in the
-[current Quickstart video instructions](../../docs/quickstart/video-production.md#aktuelle-fassung-vom-24-november-2026).
+[Quickstart video instructions](../../docs/quickstart/video-production.md#deutsche-fassung-vom-24-november-2026).
+
+Since December 26, 2026 the English page shows a silent walkthrough to the first Linear Algebra problem.
+`app/scripts/renderLinearAlgebraSession.ts` builds it from `assets/quickstart/linear-algebra-session.html`
+without this tool; see the
+[instructions for the English edition](../../docs/quickstart/video-production.md#englische-fassung-vom-26-dezember-2026).
 
 ### Claude-first public Quickstart from September 2026
 

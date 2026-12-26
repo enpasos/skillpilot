@@ -30,7 +30,7 @@ async function ready(page: Page) {
 }
 
 async function open(width: number, reducedMotion: 'reduce' | 'no-preference' = 'reduce') {
-  const context = await browser.newContext({ viewport: { width, height: 1000 }, reducedMotion, serviceWorkers: 'block' })
+  const context = await browser.newContext({ viewport: { width, height: 1000 }, locale: 'de-DE', reducedMotion, serviceWorkers: 'block' })
   await context.route('**/*', route => {
     const request = route.request()
     const url = new URL(request.url())
