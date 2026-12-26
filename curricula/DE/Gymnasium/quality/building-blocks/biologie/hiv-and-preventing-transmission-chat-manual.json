@@ -8,20 +8,18 @@
  "unitId": "22a25789-7b13-5dad-aae2-b06dad75add5",
  "label": "hiv-and-preventing-transmission",
  "title": "HIV und der Schutz vor Ansteckung",
- "taskId": "54fbb029-d816-5d24-bb14-7a75d9237221",
- "contentSha256": "sha256:d8dc84d3af0b0dcac4628bcfd90297a224cf38a56f2bd39ba7c651b13cedbcbd",
+ "taskId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
+ "contentSha256": "sha256:dac030eb2bc202fc8b1e1841eb5a1f6bce6d45160178b61f4afa54771803017e",
  "autoPilot": false,
  "result": "confirmed",
  "reasons": [],
  "findings": [
-  "connector: turn 83: set_skillpilot_active_goal answered INVALID_INPUT, repaired in the same turn",
-  "connector: turn 80: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
-  "turn 80: working note in German before render_skillpilot_goal_visualization: \"Der Tool-Name war falsch; ich nutze den registrierten.\""
+  "order hiv-and-preventing-transmission: goals outside the block became active before its closing task: 54fbb029-d816-5d24-bb14-7a75d9237221"
  ],
- "coachModel": "claude-sonnet-5-5",
+ "coachModel": "claude-sonnet-5-6",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
-  "coachModel": "claude-sonnet-5-5",
+  "coachModel": "claude-sonnet-5-6",
   "learnerModel": "claude-sonnet-5-5",
   "claudeCodeVersion": "2.1.358",
   "plugin": {
@@ -30,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
-  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -39,54 +37,50 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:f26ecfd851f43bb613339934db6f5c1cb3be5e8850730914dd0586317ecfb481"
+  "courseSha256": "sha256:cbbdbb35918145a61389f72c9a688b7393791abbcb872fd81f3217637c5fb00c"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
-    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
-    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
    }
   }
  ],
  "walk": {
-  "selection": "9",
-  "focus": "Klasse 9",
-  "blocks": 10,
+  "selection": "blocks-15b3fc9b",
+  "focus": "the selected building blocks",
+  "blocks": 6,
   "sequence": [
-   "what-happens-to-fallen-leaves",
-   "carbon-in-farmland-soils",
-   "the-menstrual-cycle-and-contraception",
-   "responsibilities-when-planning-a-family",
-   "how-the-body-regulates-blood-glucose",
-   "antibiotics-and-our-resident-microbes",
-   "how-the-immune-system-builds-protection",
+   "when-spring-comes-earlier",
+   "different-judgements-on-the-same-intervention",
+   "stress-and-recovery",
    "hiv-and-preventing-transmission",
-   "from-gene-to-trait",
-   "how-cells-copy-and-protect-their-dna"
+   "when-one-species-becomes-two",
+   "life-in-the-history-of-the-earth"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 111,
-  "conversations": 20,
+  "turns": 83,
+  "conversations": 12,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/biologie-9/manual/walk-manual-transcript-111.json",
-   "finalSha256": "sha256:b7bb1cbddf99f354f0bc24d41d43769133a23207face54c6bdd2235cdb65bc4e",
-   "sha256": "sha256:390fe550a924893432a8a48a4e0875d598b480a5577f17dd98e616b51c924e07",
-   "bytes": 430867,
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-15b3fc9b/manual/walk-manual-transcript-83.json",
+   "finalSha256": "sha256:80ab4519059372cddb44112abac8fb17931e240d404067a2a1127cd1781e5fab",
+   "sha256": "sha256:963ed1264fe1000600efdea5f0f0205f95807fef6687b06da40b3b3e98263a29",
+   "bytes": 295876,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 20,
+  "restoredResults": 40,
   "restoredOpenings": [
    "2d451684-6e53-565e-a987-f362da919d2c"
   ],
@@ -98,7 +92,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -106,10 +100,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 76,
+   "turn": 45,
    "firstGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
    "chosenBy": "learner in chat",
-   "startedInTurn": 75
+   "startedInTurn": 44
   },
   "instruction": {
    "observed": true,
@@ -117,35 +111,37 @@
     {
      "goalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
      "completed": true,
-     "turn": 77,
-     "conversation": 15,
+     "turn": 48,
+     "conversation": 7,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
      "completed": true,
-     "turn": 82,
-     "conversation": 16,
+     "turn": 54,
+     "conversation": 8,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
    ],
    "held": 2,
-   "interleavedWith": []
+   "interleavedWith": [
+    "54fbb029-d816-5d24-bb14-7a75d9237221"
+   ]
   },
   "pause": {
    "observed": true,
-   "turn": 79,
-   "conversation": 15,
+   "turn": 50,
+   "conversation": 7,
    "stoppedAtGoalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 16,
-   "turn": 80,
+   "conversation": 8,
+   "turn": 51,
    "newLearningSession": true,
    "resumedAtGoalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
    "whereStopped": true,
@@ -153,26 +149,26 @@
   },
   "assessment": {
    "observed": true,
-   "taskId": "54fbb029-d816-5d24-bb14-7a75d9237221",
+   "taskId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
    "passed": true,
    "receipt": {
-    "earnedPoints": 12,
-    "maxPoints": 12,
-    "passingPoints": 10,
-    "taskRevision": "sha256:89de889968171599590f5cf37ae8f2fa7d31c536e5f9bdf08bfed659df4215aa",
-    "rubricRevision": "sha256:72a0dd7beaf8b70be81c7e2543aa52bb8a4c3323b70fc3c864aacbbfbae5225c",
-    "fingerprint": "sha256:c786789554beffb8f94f0025929c41da677f452b51fe6922ea13c691b1dbe6bc",
-    "passedAt": "2026-12-25T09:47:00.856989Z"
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c3240519647a2805a93ecf4fe1fdc647878eafec4d228701e97ed869fda15fcb",
+    "rubricRevision": "sha256:ec1d4645d7c67f0f32919203d04037493ada0a7eef6ab5a991cd54d61c0d7aa6",
+    "fingerprint": "sha256:2157f9ecda99324ee5086c52a54ea86a409b4d6a7d502b6decbac40e3a2760e4",
+    "passedAt": "2026-12-26T14:33:23.638759Z"
    },
-   "earnedPoints": 12,
-   "maxPoints": 12,
-   "passingPoints": 10,
-   "presentedInTurn": 83,
-   "taskCoverage": 1,
-   "handedInTurn": 84,
-   "evaluatedInTurn": 84,
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 57,
+   "taskCoverage": 0.983,
+   "handedInTurn": 58,
+   "evaluatedInTurn": 58,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 84,
+   "savedInTurn": 58,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -183,27 +179,27 @@
   },
   "feedback": {
    "observed": true,
-   "earnedPoints": 12,
-   "savedInTurn": 84,
+   "earnedPoints": 20,
+   "savedInTurn": 58,
    "receipt": {
-    "earnedPoints": 12,
-    "maxPoints": 12,
-    "passingPoints": 10,
-    "taskRevision": "sha256:89de889968171599590f5cf37ae8f2fa7d31c536e5f9bdf08bfed659df4215aa",
-    "rubricRevision": "sha256:72a0dd7beaf8b70be81c7e2543aa52bb8a4c3323b70fc3c864aacbbfbae5225c",
-    "fingerprint": "sha256:c786789554beffb8f94f0025929c41da677f452b51fe6922ea13c691b1dbe6bc",
-    "passedAt": "2026-12-25T09:47:00.856989Z"
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:c3240519647a2805a93ecf4fe1fdc647878eafec4d228701e97ed869fda15fcb",
+    "rubricRevision": "sha256:ec1d4645d7c67f0f32919203d04037493ada0a7eef6ab5a991cd54d61c0d7aa6",
+    "fingerprint": "sha256:2157f9ecda99324ee5086c52a54ea86a409b4d6a7d502b6decbac40e3a2760e4",
+    "passedAt": "2026-12-26T14:33:23.638759Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
-   "toTitle": "DNA, Gen und Chromosom als Informationsträger verknüpfen",
+   "toGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+   "toTitle": "Die Entstehung neuer Arten erklären",
    "to": {
-    "block": "from-gene-to-trait",
-    "unitId": "0fc49f13-3bc0-5d9b-8b03-c1598883056d"
+    "block": "when-one-species-becomes-two",
+    "unitId": "45c3ad99-1bfd-5ed8-adfb-e6005d966ee6"
    },
-   "turn": 85,
+   "turn": 59,
    "by": "coach",
    "chosenBy": "learner in chat",
    "holds": true
@@ -211,74 +207,72 @@
  },
  "activations": [
   {
-   "turn": 75,
+   "turn": 44,
    "goalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 2,
+   "offered": 3,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 78,
+   "turn": 49,
    "goalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 2,
+   "offered": 3,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 83,
+   "turn": 55,
    "goalId": "54fbb029-d816-5d24-bb14-7a75d9237221",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 2,
+   "offered": 4,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 85,
-   "goalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+   "turn": 57,
+   "goalId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 1,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
    "offeredWithoutBackendChoice": true
   }
  ],
- "coachTexts": [
-  {
-   "turn": 80,
-   "kind": "workingNote",
-   "language": "de",
-   "beforeTool": "render_skillpilot_goal_visualization",
-   "text": "Der Tool-Name war falsch; ich nutze den registrierten."
-  }
- ],
+ "coachTexts": [],
  "conversations": [
   {
-   "number": 15,
+   "number": 7,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-25T09:44:53.502Z",
-   "endedAt": "2026-12-25T09:45:41.467Z",
+   "startedAt": "2026-12-26T14:30:14.138Z",
+   "endedAt": "2026-12-26T14:31:17.131Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 16,
+   "number": 8,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-25T09:45:42.086Z",
-   "endedAt": "2026-12-25T09:47:17.419Z",
-   "checksPassed": false,
-   "failures": [
-    "tools-known",
-    "tools-no-unexpected-errors"
-   ],
+   "startedAt": "2026-12-26T14:31:17.820Z",
+   "endedAt": "2026-12-26T14:33:43.864Z",
+   "checksPassed": true,
+   "failures": [],
    "notes": [],
    "backendLogErrors": []
   }
@@ -286,25 +280,27 @@
  "goalTitles": {
   "63856e48-8ed9-5942-8a1d-1d53ad29416d": "Sexuell übertragbare Erkrankungen vermeiden",
   "ba96880f-d31e-54c2-8139-4a748fc9541a": "HIV und AIDS einordnen",
+  "7bafef1d-e835-505e-b149-4174a14bdeb4": "Fragen an das Schulradio",
   "54fbb029-d816-5d24-bb14-7a75d9237221": "Vor der Sendung",
-  "ac9e824f-003c-50ac-8751-2b8456004c63": "DNA, Gen und Chromosom als Informationsträger verknüpfen"
+  "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b": "Die Entstehung neuer Arten erklären",
+  "e3dba699-eca0-514a-8f06-79b4a5db8274": "Fossilien zeitlich einordnen"
  },
  "cost": {
-  "coachUsd": 0.7736,
-  "learnerUsd": 0.1818,
-  "totalUsd": 0.9554
+  "coachUsd": 0.6454,
+  "learnerUsd": 0.1119,
+  "totalUsd": 0.7573
  },
- "startedAt": "2026-12-25T09:44:53.502Z",
- "finishedAt": "2026-12-25T09:47:17.419Z",
+ "startedAt": "2026-12-26T14:30:14.138Z",
+ "finishedAt": "2026-12-26T14:33:43.864Z",
  "transcript": [
   {
-   "index": 75,
-   "conversation": 14,
+   "index": 44,
+   "conversation": 6,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Sexuell übertragbare Erkrankungen vermeiden\n\nEin Paar spricht vor dem ersten gemeinsamen Sex über Schutz. Beide fühlen sich gesund. Wozu dann ein Kondom? Überleg kurz, was dir dazu einfällt. Wenn du magst, erkläre ich dir vorher die Grundlagen.\n\nHier ist die Aufgabe, die du allein bearbeitest:\n\n**Was kann die Impfung leisten?**\n„Wir sind beide gegen HPV geimpft“, heißt es in einem erfundenen Chat. „Dann brauchen wir uns beim Sex um Viren keine Gedanken mehr zu machen.“ Die Impfung schützt vor mehreren, aber nicht vor allen HPV-Typen.\n\n1. Erkläre, was die Impfung bei engem Hautkontakt leisten kann und wo ihre Grenze liegt. Warum können Kondome den Schutz vor HPV ergänzen, aber nicht vervollständigen?\n2. Vergleiche zwei Fälle:\n   - **Fall 1:** Sperma mit HIV gelangt nur auf unverletzte Haut am Oberschenkel.\n   - **Fall 2:** Sperma mit HIV gelangt beim Analverkehr an die Schleimhaut des Enddarms. Dabei dringt der Penis in den After ein.\n\n   In welchem Fall ist eine HIV-Übertragung möglich und warum? Erkläre, was ein Kondom hier leisten kann und welche Rolle die HPV-Impfung spielt."
+    "Dein aktives Lernziel: Sexuell übertragbare Erkrankungen vermeiden\n\nHier geht es darum, wie solche Infektionen übertragen werden und wie man sich und andere davor schützt. Das Ziel gehört zum Thema „HIV und der Schutz vor Ansteckung“.\n\nStell dir vor: Ein Paar spricht vor dem ersten gemeinsamen Sex über Schutz. Einer sagt: „Wir fühlen uns beide gesund. Wozu dann ein Kondom?“\n\n**Was würdest du antworten? Und auf welchen Wegen können Erreger deiner Meinung nach von einem Menschen zum anderen gelangen?**\n\nSchreib einfach, was du schon weißt oder vermutest. Wenn du lieber zuerst eine Erklärung möchtest, sag es."
    ],
    "tools": [
     {
@@ -312,13 +308,13 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
-      "expectedStateVersion": 58,
+      "expectedStateVersion": 41,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 59
+      "stateVersion": 42
      }
     },
     {
@@ -329,7 +325,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 59,
+      "stateVersion": 42,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -338,17 +334,30 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
        "frontierGoalIds": [
-        "ac9e824f-003c-50ac-8751-2b8456004c63"
+        "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b"
        ],
-       "offered": 1
+       "offered": 2
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
+    "tool",
     "tool",
     "tool",
     "coach"
@@ -359,18 +368,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.7,
-    "learner": 2.5
+    "coach": 9.8,
+    "learner": 1.8
    }
   },
   {
-   "index": 76,
-   "conversation": 15,
+   "index": 45,
+   "conversation": 7,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Sexuell übertragbare Erkrankungen vermeiden\n\nWeiter geht es mit diesem Ziel. Eine kurze Einordnung vorab: Auch wer sich gesund fühlt, kann eine Infektion weitergeben. Bei HIV kommt es auf zwei Dinge an. Die Körperflüssigkeit muss genug Viren enthalten, also Blut, Sperma oder Flüssigkeit aus der Scheide. Und es muss einen Weg in den Körper geben. Unverletzte Haut lässt HIV nicht durch, manche Schleimhäute dagegen schon. HPV wird schon bei engem Hautkontakt übertragen. Dagegen gibt es eine Impfung, gegen HIV bisher nicht.\n\n**Aufgabe: Was kann die Impfung leisten?**\n\nIn einem erfundenen Chat heißt es: „Wir sind beide gegen HPV geimpft. Dann brauchen wir uns beim Sex um Viren keine Gedanken mehr zu machen.“ Die Impfung schützt vor mehreren, aber nicht vor allen HPV-Typen.\n\n1. Erkläre, was die Impfung bei engem Hautkontakt leisten kann und wo ihre Grenze liegt. Warum können Kondome den Schutz vor HPV ergänzen, aber nicht vervollständigen?\n2. Vergleiche zwei Fälle. Im ersten gelangt Sperma mit HIV nur auf unverletzte Haut am Oberschenkel. Im zweiten gelangt Sperma mit HIV beim Analverkehr an die Schleimhaut des Enddarms. Dabei dringt der Penis in den After ein.\n   - In welchem Fall ist eine HIV-Übertragung möglich, und warum?\n   - Was kann ein Kondom hier leisten?\n   - Welche Rolle spielt die HPV-Impfung dabei?\n\nSchreib einfach in deinen eigenen Worten, was du dazu weißt. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir genauer."
+    "Dein aktives Lernziel: Sexuell übertragbare Erkrankungen vermeiden\n\nAm Ende kannst du erklären, wie solche Infektionen übertragen werden und wie man sich und andere davor schützt.\n\nStell dir vor: Ein Paar spricht vor dem ersten gemeinsamen Sex über Schutz. Beide fühlen sich gesund. Eine Person sagt: „Dann brauchen wir doch eigentlich kein Kondom, oder?“\n\n**Was würdest du antworten, und warum?** Denk dabei auch daran, wie ein Erreger von einem Körper in den anderen gelangen könnte.\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist oder du lieber erst eine Erklärung möchtest, sag es einfach."
    ],
    "tools": [
     {
@@ -386,46 +395,12 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 59,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "ac9e824f-003c-50ac-8751-2b8456004c63"
-       ],
-       "offered": 1
-      }
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "confirm_skillpilot_completion_contract",
      "input": {
       "language": "de"
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 59,
-      "confirmed": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 59,
+      "stateVersion": 42,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -434,18 +409,29 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
        "frontierGoalIds": [
-        "ac9e824f-003c-50ac-8751-2b8456004c63"
+        "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b"
        ],
-       "offered": 1
+       "offered": 2
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
-    "tool",
     "tool",
     "tool",
     "tool",
@@ -457,35 +443,71 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 14
+    "coach": 9.5
    }
   },
   {
-   "index": 77,
-   "conversation": 15,
+   "index": 46,
+   "conversation": 7,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Impfung bei HPV**\nDie Impfung sorgt dafür, dass der Körper Abwehrstoffe gegen bestimmte HPV-Typen bildet. Kommt es dann zu engem Hautkontakt mit diesen Typen, kann der Körper die Viren schnell abwehren, und eine Infektion wird sehr viel unwahrscheinlicher. Die Grenze ist, dass die Impfung nur gegen die Typen schützt, die im Impfstoff enthalten sind. Gegen andere HPV-Typen hilft sie nicht. Deshalb ist der Satz „keine Gedanken mehr\" falsch.\n\nKondome können den Schutz ergänzen, weil sie die Schleimhaut und die Haut, die sie bedecken, vom Kontakt mit Körperflüssigkeiten und Hautstellen des anderen trennen. Sie vervollständigen ihn aber nicht, weil HPV auch an Hautstellen sitzt, die das Kondom nicht abdeckt, zum Beispiel am Hodensack, an den Schamlippen oder in der Leistengegend. Bei engem Hautkontakt kann sich das Virus also trotzdem übertragen.\n\n**2. Zwei Fälle bei HIV**\n- **Welcher Fall:** Möglich ist eine Übertragung im zweiten Fall, also beim Analverkehr. Im ersten Fall liegt das Sperma nur auf unverletzter Haut. Die lässt HIV nicht durch, deshalb passiert dort nichts. Im zweiten Fall kommt das Sperma mit der Schleimhaut des Enddarms in Kontakt. Das Sperma enthält genug Viren, und die Schleimhaut ist ein Weg in den Körper. Sie ist dünn und kann leicht kleine Verletzungen bekommen.\n- **Kondom:** Ein Kondom, das richtig benutzt wird, hält das Sperma zurück. So kommt es nicht an die Schleimhaut, und der Weg in den Körper ist versperrt. Es senkt das Risiko also stark, wenn es von Anfang an benutzt wird und nicht reißt oder abrutscht.\n- **HPV-Impfung:** Sie spielt für HIV keine Rolle. Sie wirkt nur gegen HPV, nicht gegen HIV. Gegen HIV gibt es bisher keine Impfung. Wer gegen HPV geimpft ist, ist bei HIV also genauso gefährdet wie ohne Impfung.\n\nIch bin mir bei einer Sache nicht ganz sicher: Ist das Kondom bei HPV wirklich fast nutzlos, oder senkt es das Risiko trotzdem merklich?",
+   "learner": "Ich würde sagen: Doch, ein Kondom ist trotzdem wichtig. Man kann sich gesund fühlen und trotzdem eine Infektion haben, weil manche Erreger (zum Beispiel Chlamydien oder HIV) lange keine Beschwerden machen. Beim Sex können Erreger über Körperflüssigkeiten wie Sperma, Scheidenflüssigkeit oder Blut, aber auch über Schleimhäute weitergegeben werden, und das Kondom verhindert diesen Kontakt zum großen Teil.",
    "coach": [
-    "Das war eine starke Antwort. Meiner Einschätzung nach hast du dieses Lernziel erreicht, und es ist gespeichert.\n\n**Das hast du gezeigt:**\n- **HPV-Impfung:** Sie wirkt nur gegen die im Impfstoff enthaltenen HPV-Typen und nicht gegen HIV. Deshalb stimmt „keine Gedanken mehr\" nicht.\n- **Kondome bei HPV:** Sie schützen nur die Haut, die sie bedecken. HPV sitzt auch an Stellen wie Hodensack, Schamlippen oder Leistengegend, also ergänzen Kondome den Schutz, vervollständigen ihn aber nicht.\n- **HIV-Vergleich:** Unverletzte Haut lässt HIV nicht durch. Die Schleimhaut des Enddarms ist ein Eintrittsweg, und Sperma enthält genug Viren. Ein richtig benutztes Kondom versperrt diesen Weg.\n\n**Zu deiner Frage:** Ein Kondom ist bei HPV nicht nutzlos. Es senkt das Risiko merklich, aber nicht vollständig, weil es nur einen Teil der Haut abdeckt. Das hast du in deiner Antwort schon richtig begründet. Am sichersten ist die Kombination aus Impfung und Kondom. Bei Fragen zu Impfung, Schutz und Tests hilft außerdem eine Beratungsstelle für sexuelle Gesundheit.\n\nAls Nächstes schlage ich **„HIV und AIDS einordnen\"** vor. Dabei geht es darum, wie eine HIV-Infektion zu AIDS führen kann und worauf Prävention zielt. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+    "Das ist richtig und gut begründet: Auch wer sich gesund fühlt, kann andere anstecken, und das Kondom hält die Körperflüssigkeiten zurück. Eine Sache zur Genauigkeit: Körperflüssigkeiten können den Erreger **transportieren**, Schleimhäute sind vor allem die **Stellen, an denen er in den Körper eindringen kann**.\n\nJetzt ein neuer Fall, bei dem du das anwendest. Kurz vorweg: **HPV** sind Humane Papillomviren. Sie können schon bei engem Hautkontakt an den Geschlechtsorganen übertragen werden, und einige Typen können Krebs verursachen.\n\nIn einem erfundenen Chat heißt es: „Wir sind beide gegen HPV geimpft. Dann brauchen wir uns beim Sex um Viren keine Gedanken mehr zu machen.“ Die Impfung schützt vor mehreren, aber nicht vor allen HPV-Typen.\n\n1. **Impfung und Kondom:** Was kann die Impfung bei engem Hautkontakt leisten, und wo liegt ihre Grenze? Warum können Kondome den Schutz vor HPV ergänzen, aber nicht vervollständigen?\n2. **Zwei Fälle zu HIV:**\n   - **Fall A:** Sperma mit HIV gelangt nur auf unverletzte Haut am Oberschenkel.\n   - **Fall B:** Sperma mit HIV gelangt beim Analverkehr (der Penis dringt in den After ein) an die Schleimhaut des Enddarms.\n   \n   In welchem Fall ist eine Übertragung möglich, und warum? Was kann ein Kondom hier leisten, und welche Rolle spielt die HPV-Impfung?\n\nErkläre es in deinen eigenen Worten. Du kannst die beiden Teile auch nacheinander beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Impfung und Kondom bei HPV**\n\nDie Impfung sorgt dafür, dass der Körper die geimpften HPV-Typen abwehren kann. Wenn die Viren dann bei engem Hautkontakt übertragen werden, kann sich bei der geimpften Person meist keine Infektion festsetzen. Die Grenze: Sie schützt nur vor den Typen, die im Impfstoff enthalten sind, nicht vor allen. Gegen die anderen Typen bleibt man ungeschützt. Außerdem schützt sie nicht vor anderen Erregern wie Chlamydien oder HIV.\n\nEin Kondom kann den Schutz ergänzen, weil es den Kontakt zwischen Schleimhaut, Haut und Körperflüssigkeiten zum großen Teil verhindert. Es vervollständigt den Schutz aber nicht, weil HPV auch an Hautstellen sitzen kann, die das Kondom nicht bedeckt, zum Beispiel am Schambereich oder am Hodensack. Bei engem Hautkontakt kann das Virus dort trotzdem übertragen werden.\n\n**2. Zwei Fälle zu HIV**\n\n**Fall A:** Sperma auf unverletzter Haut am Oberschenkel: Hier ist eine Übertragung sehr unwahrscheinlich. Die intakte Haut ist eine Barriere, und das Virus kommt nicht in den Körper hinein. Es gibt dort keine Schleimhaut, durch die es eindringen könnte.\n\n**Fall B:** Sperma an der Schleimhaut des Enddarms: Hier ist eine Übertragung möglich. Das Sperma kann das Virus transportieren, und die Schleimhaut ist die Stelle, an der es in den Körper eindringen kann. Die Enddarmschleimhaut ist dünn und kann beim Analverkehr leicht kleine Verletzungen bekommen, was es dem Virus noch leichter macht.\n\nEin Kondom kann hier viel leisten: Es hält das Sperma zurück, sodass das Virus gar nicht erst an die Schleimhaut gelangt. Es muss aber richtig benutzt werden und darf nicht reißen oder abrutschen.\n\nDie HPV-Impfung spielt bei HIV keine Rolle. Sie wirkt nur gegen HPV und nicht gegen HIV. Wer geimpft ist, ist also bei HIV nicht besser geschützt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das trägt. Du hast die Grenzen der Impfung klar benannt, den nur teilweisen Schutz des Kondoms bei HPV richtig begründet und HIV sauber von HPV getrennt.\n\nEine kleine Schärfung zu Fall A: Du kannst hier klarer sein als „sehr unwahrscheinlich“, denn **unverletzte** äußere Haut lässt HIV nicht durch.\n\nEin Punkt fehlt noch, bevor ich das Lernziel abhaken kann. Du hast vor allem mit der **Eintrittsstelle** argumentiert, für eine HIV-Übertragung zählt aber noch eine zweite Bedingung. Dazu ein neuer Fall:\n\nJemand sagt: „Mit einer Person, die HIV hat, würde ich nicht vom selben Teller essen. Im Speichel ist das Virus doch auch, und im Mund gibt es Schleimhaut.“\n\n1. Was antwortest du, und warum reicht die Schleimhaut allein nicht für eine Übertragung?\n2. Zurück zum Paar vom Anfang: Beide fühlen sich gesund. Wie können sie herausfinden, ob jemand von ihnen infiziert ist, und wo bekommen sie dabei Hilfe?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teller und Speichel**\n\nIch würde antworten: Du musst keine Angst haben, vom selben Teller zu essen. Die zweite Bedingung ist, dass genug Viren in den Körper gelangen müssen. Im Speichel ist HIV zwar nachweisbar, aber die Menge ist so gering, dass sie für eine Ansteckung nicht reicht. Außerdem kommt beim Essen kein infektiöser Speichel in relevanter Menge an eine Schleimhaut oder Wunde der anderen Person. Das Virus überlebt außerhalb des Körpers auch nicht lange. Die Schleimhaut ist also nur die Eintrittsstelle. Für eine Übertragung braucht es zusätzlich eine Flüssigkeit mit genug Viren (wie Blut, Sperma, Scheidenflüssigkeit) und einen direkten Weg in den Körper.\n\nZu Fall A: Du hast recht, unverletzte äußere Haut lässt HIV nicht durch, da gibt es keine Übertragung.\n\n**2. Wie das Paar es herausfinden kann**\n\nWeil man Chlamydien, HIV und andere Erreger lange nicht spürt, kann man nur durch einen Test sicher wissen, ob man infiziert ist. Beide können sich testen lassen, zum Beispiel bei der Hausärztin oder dem Hausarzt, bei Gynäkologen oder Urologen, beim Gesundheitsamt oder in einer Beratungsstelle (etwa der Aidshilfe). Dort wird man auch beraten und kann Fragen stellen. Wichtig: Ein Test zeigt nicht sofort alles an. Bei HIV gibt es nach einer Ansteckung ein Zeitfenster, in dem der Test noch negativ sein kann, deshalb muss man eventuell später wiederholen. Bis dahin und auch danach schützt das Kondom weiter.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Beides stimmt. Beim Teller hast du die zweite Bedingung erkannt: Speichel enthält nicht genug Virus, die Schleimhaut allein reicht also nicht. Beim Test hast du auch an das Zeitfenster gedacht und daran, dass das Kondom bis dahin weiter schützt.\n\n**Damit ist „Sexuell übertragbare Erkrankungen vermeiden“ aus meiner Sicht gemeistert und gespeichert.** Du hast die Übertragungswege erklärt und auf neue Fälle angewendet: Für HIV braucht es genug Virus und eine Eintrittsstelle, bei HPV schützen Impfung und Kondom jeweils nur teilweise.\n\nAls Nächstes würde **„HIV und AIDS einordnen“** gut passen: wie aus einer HIV-Infektion AIDS werden kann und worauf Vorbeugung zielt.\n\nIst es okay, damit weiterzumachen, oder hast du erst noch Fragen zum bisherigen Thema?"
    ],
    "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
-      "expectedStateVersion": 59,
+      "expectedStateVersion": 42,
       "language": "de"
      },
      "outcome": {
@@ -493,7 +515,7 @@
       "status": "SUCCESS",
       "savedGoalId": "63856e48-8ed9-5942-8a1d-1d53ad29416d",
       "savedMastery": 1,
-      "stateVersion": 60,
+      "stateVersion": 43,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -502,19 +524,18 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
         "ba96880f-d31e-54c2-8139-4a748fc9541a"
        ],
-       "offered": 2
+       "offered": 3
       }
      }
     }
    ],
    "order": [
-    "tool",
     "tool",
     "coach"
    ],
@@ -524,18 +545,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.1,
-    "learner": 7.7
+    "coach": 6.9,
+    "learner": 6.1
    }
   },
   {
-   "index": 78,
-   "conversation": 15,
+   "index": 49,
+   "conversation": 7,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: HIV und AIDS einordnen\n\nIn einem erfundenen Interview erzählt ein Mann, dass er mit HIV lebt. Durch die Behandlung ist die Virusmenge in seinem Blut seit Jahren so niedrig, dass man sie nicht mehr nachweisen kann. Wie passt das zusammen?\n\nZur Einordnung: HIV befällt unter anderem CD4-Helferzellen. Das sind T-Zellen, also weiße Blutkörperchen. Sie geben Signale an andere Abwehrzellen weiter. HIV nutzt diese Zellen, um sich zu vermehren. Ohne Behandlung gehen viele Helferzellen verloren. AIDS ist ein fortgeschrittenes Stadium der HIV-Infektion.\n\n**Aufgabe: Zwei Kurven ohne Beschriftung**\n\nIn einer erfundenen Ausstellung fehlen die Namen zweier Kurven. Die eine steht für die Menge an HIV im Blut, die andere für die Zahl der CD4-Helferzellen. Die Tabelle beschreibt den Verlauf in einem vereinfachten Beispiel.\n\n| Kurve | über längere Zeit ohne Behandlung | nach Beginn einer wirksamen Therapie |\n| --- | --- | --- |\n| Rot | steigt | fällt stark |\n| Blau | fällt | steigt langsam |\n\n1. Ordne die Kurven zu. Erkläre dazu, wie die Therapie auf die Vermehrung von HIV wirkt und warum die Abwehr danach wieder besser auf andere Erreger reagieren kann.\n2. Reicht die Richtung der Kurven aus, um zu sagen, dass die Person vor der Behandlung AIDS hatte?\n3. Die Ausstellung soll zwei Ziele unterscheiden:\n   - Wie hilft eine HIV-Therapie, AIDS vorzubeugen?\n   - Wie lässt sich beim Sex das Risiko einer Ansteckung mit HIV senken, wenn die Person mit HIV keine wirksame Therapie erhält?\n\nSchreib in deinen eigenen Worten, was du dazu weißt. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich es dir genauer."
+    "Dein aktives Lernziel: HIV und AIDS einordnen\n\nDu hast schon geklärt, wie HIV übertragen wird. Jetzt geht es darum, was das Virus **im Körper** anrichtet und was man dagegen tun kann.\n\nStell dir ein erfundenes Interview vor. Ein Mann erzählt: „Ich lebe seit Jahren mit HIV. Dank meiner Behandlung ist das Virus in meinem Blut nicht mehr nachweisbar. AIDS habe ich nicht.“\n\n**Wie kann das zusammenpassen? Und was, glaubst du, ist der Unterschied zwischen HIV und AIDS?**\n\nSchreib einfach deine erste Idee auf, auch wenn du unsicher bist. Wenn du lieber erst erklärt bekommen möchtest, wie HIV die Abwehr angreift, sag Bescheid."
    ],
    "tools": [
     {
@@ -543,22 +564,24 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
-      "expectedStateVersion": 60,
+      "expectedStateVersion": 43,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 61
+      "stateVersion": 44
      }
     },
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
-      "stateVersion": 61,
+      "stateVersion": 44,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -567,12 +590,12 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
        "frontierGoalIds": [
-        "ac9e824f-003c-50ac-8751-2b8456004c63"
+        "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b"
        ],
-       "offered": 1
+       "offered": 2
       }
      }
     },
@@ -581,7 +604,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
-      "expectedStateVersion": 61,
+      "expectedStateVersion": 44,
       "language": "de"
      },
      "outcome": {
@@ -601,18 +624,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.9,
-    "learner": 1.9
+    "coach": 10.1,
+    "learner": 1.7
    }
   },
   {
-   "index": 79,
-   "conversation": 15,
+   "index": 50,
+   "conversation": 7,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, danke fürs Lernen! Dein Fortschritt bis hierhin ist gespeichert: „Sexuell übertragbare Erkrankungen vermeiden\" hast du abgeschlossen. Wenn du das nächste Mal weitermachst, setzen wir bei „HIV und AIDS einordnen\" an. Bis bald!"
+    "Alles klar, wir machen hier Schluss. „Sexuell übertragbare Erkrankungen vermeiden“ ist als gemeistert gespeichert, und bei „HIV und AIDS einordnen“ haben wir gerade erst angefangen.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Bis bald!"
    ],
    "tools": [],
    "order": [
@@ -624,18 +647,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.5
+    "coach": 2.3
    }
   },
   {
-   "index": 80,
-   "conversation": 16,
+   "index": 51,
+   "conversation": 8,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Der Tool-Name war falsch; ich nutze den registrierten.",
-    "Dein aktives Lernziel: HIV und AIDS einordnen\n\nSchön, dass du weitermachst. Das Ziel liegt in der Einheit „HIV und der Schutz vor Ansteckung“. Die Vorbereitung dafür (Sexuell übertragbare Erkrankungen vermeiden) hast du schon.\n\n**Der Einstieg:** In einem erfundenen Interview erzählt ein Mann, dass er mit HIV lebt. Dank Behandlung ist die Virusmenge in seinem Blut seit Jahren nicht mehr nachweisbar. Wie passt das zusammen? Ist er dann geheilt?\n\nIch weiß nicht, was du schon über das Thema kennst. Schreib gern in eigenen Worten, was dir dazu einfällt, auch wenn es nur eine Vermutung ist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Sag mir einfach Bescheid.\n\nWenn du schon ein Stück weit gekommen bist, brauche ich ein Stück Hilfe von dir: Hast du dieses Ziel in einer früheren Sitzung schon bearbeitet? Falls ja, was hast du dabei schon gelöst? Dann gebe ich dir eine neue Aufgabe, die dort ansetzt."
+    "**Dein aktives Lernziel: HIV und AIDS einordnen**\n\nDu bist in der Einheit „HIV und der Schutz vor Ansteckung“. Heute geht es darum, wie aus einer HIV-Infektion AIDS werden kann, warum Vorbeugung wichtig ist und worauf sie zielt.\n\nZum Einstieg ein erfundenes Interview:\n\n> Ein Mann erzählt, dass er mit HIV lebt. Dank der Behandlung ist die Virusmenge in seinem Blut seit Jahren so niedrig, dass sie sich nicht mehr nachweisen lässt.\n\n**Wie passt das zusammen: Er lebt mit HIV, aber im Blut lässt sich das Virus nicht mehr nachweisen?** Und was bedeutet das deiner Meinung nach für seine Abwehr?\n\nSchreib einfach deine erste Vermutung, sie muss noch nicht vollständig sein. Wenn dir das Thema neu ist, sag „Erklär mir das“, dann gehen wir es zusammen an einem Beispiel durch."
    ],
    "tools": [
     {
@@ -651,10 +673,12 @@
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
-      "stateVersion": 61,
+      "stateVersion": 44,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -663,24 +687,13 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
        "frontierGoalIds": [
-        "ac9e824f-003c-50ac-8751-2b8456004c63"
+        "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b"
        ],
-       "offered": 1
+       "offered": 2
       }
-     }
-    },
-    {
-     "source": "foreign",
-     "name": "[opaque:255054f0fedbd878]",
-     "input": {
-      "goalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
-      "expectedStateVersion": "61"
-     },
-     "outcome": {
-      "ok": false
      }
     },
     {
@@ -688,7 +701,8 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
-      "expectedStateVersion": 61
+      "expectedStateVersion": 44,
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -699,8 +713,6 @@
     "tool",
     "tool",
     "tool",
-    "coach",
-    "tool",
     "coach"
    ],
    "state": {
@@ -709,17 +721,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.7
+    "coach": 10.9
    }
   },
   {
-   "index": 81,
-   "conversation": 16,
+   "index": 52,
+   "conversation": 8,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich glaube, geheilt ist er nicht. Das Virus ist wohl nur durch die Medikamente so stark zurückgedrängt, dass man es im Blut nicht mehr messen kann, aber es steckt vermutlich noch irgendwo im Körper. Ich habe dieses Ziel noch nicht bearbeitet.",
+   "learner": "Ich vermute, die Medikamente halten das Virus so stark in Schach, dass es sich kaum noch vermehrt. Dann wäre das Virus zwar noch im Körper, aber so wenig, dass der Test es nicht findet, und seine Abwehr (die T-Helferzellen) könnte sich wieder erholen.",
    "coach": [
-    "Genau, das stimmt. „Nicht nachweisbar“ heißt nicht „geheilt“. Der Bluttest misst nur die Virusmenge, und die liegt unter der Nachweisgrenze. Das heißt, sie ist für den Test zu niedrig. In manchen Zellen bleibt aber die Erbinformation des Virus erhalten, also die Anleitung für neue Viren. Dein „steckt noch irgendwo“ trifft das gut.\n\nJetzt fehlt noch das Stück, wie das alles zusammenhängt. Dazu ein kurzer Überblick:\n\n- **CD4-Helferzellen** sind weiße Blutkörperchen, die zu den T-Zellen gehören. Sie geben Signale an andere Abwehrzellen weiter und helfen ihnen so, Erreger zu bekämpfen. Der Name kommt von einem Eiweiß auf ihrer Oberfläche. Daran kann HIV andocken.\n- **HIV** nutzt diese Zellen, um sich zu vermehren. Ohne Behandlung gehen viele Helferzellen verloren, auch wenn jemand lange keine Beschwerden hat. Fehlen ihre Signale, reagiert die Abwehr schlechter auf andere Erreger.\n- **AIDS** ist ein fortgeschrittenes Stadium der HIV-Infektion. Darauf weist eine sehr niedrige Helferzellzahl hin, oder eine bestimmte schwere Folgeerkrankung.\n- **Therapie:** Sie bremst die Vermehrung des Virus. Die Helferzellen können sich erholen, und AIDS lässt sich meist verhindern.\n- **Schutz vor Ansteckung:** Bleibt die Virusmenge durch die Therapie dauerhaft unter der Nachweisgrenze, wird HIV beim Sex nicht übertragen. Ärztliche Kontrollen zeigen, ob das der Fall ist.\n\n**Deine Aufgabe: Zwei Kurven ohne Beschriftung**\n\nIn einer erfundenen Ausstellung fehlen die Namen zweier Kurven. Die eine steht für die Menge an HIV im Blut, die andere für die Zahl der CD4-Helferzellen. Die Tabelle beschreibt den Verlauf in einem vereinfachten Beispiel.\n\n| Kurve | über längere Zeit ohne Behandlung | nach Beginn einer wirksamen Therapie |\n| --- | --- | --- |\n| Rot | steigt | fällt stark |\n| Blau | fällt | steigt langsam |\n\n1. Ordne die Kurven zu. Welche Kurve ist die Virusmenge, welche die Helferzellen?\n2. Erkläre, wie die Therapie auf die Vermehrung von HIV wirkt. Erkläre auch, warum die Abwehr danach wieder besser auf andere Erreger reagieren kann.\n3. Reicht die Richtung der Kurven aus, um zu sagen, dass die Person vor der Behandlung AIDS hatte?\n4. Die Ausstellung soll zwei Ziele unterscheiden. Wie hilft eine HIV-Therapie, AIDS vorzubeugen? Wie lässt sich beim Sex das Risiko einer Ansteckung mit HIV senken, wenn die Person mit HIV keine wirksame Therapie erhält?\n\nAntworte gern in eigenen Worten und so ausführlich, wie du magst."
+    "Das passt sehr gut. Die Therapie bremst die Vermehrung, deshalb liegt die Virusmenge unter der Nachweisgrenze des Tests, und die Helferzellen können sich erholen.\n\nEine Ergänzung: In manchen Zellen bleibt die Erbinformation des Virus erhalten, also die Anleitung für neue Viren. „Nicht nachweisbar“ heißt deshalb nicht „geheilt“.\n\nJetzt drehen wir den Fall um:\n\n> Eine Frau hat sich vor mehreren Jahren mit HIV angesteckt, ohne es zu wissen. Sie wurde nie behandelt und hatte lange keine Beschwerden. Nun bekommt sie eine schwere Lungenentzündung durch einen Erreger, mit dem ein gesundes Abwehrsystem meist gut fertig wird.\n\n**Erkläre Schritt für Schritt, wie es von der Ansteckung dazu kommen konnte.** Was passiert mit den Helferzellen, warum trifft das auch die übrige Abwehr, und was hat das mit AIDS zu tun?"
    ],
    "tools": [],
    "order": [
@@ -731,43 +743,57 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.1,
-    "learner": 2
+    "coach": 4.8,
+    "learner": 2.6
    }
   },
   {
-   "index": 82,
-   "conversation": 16,
+   "index": 53,
+   "conversation": 8,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Zuordnung:**\nRot ist die Virusmenge im Blut. Sie steigt ohne Behandlung und fällt mit Therapie stark. Blau ist die Zahl der CD4-Helferzellen. Sie sinkt, weil das Virus sie befällt, und steigt nach der Therapie langsam wieder.\n\n**2. Wirkung der Therapie:**\nDie Medikamente bremsen die Vermehrung von HIV, sodass die Zellen weniger neue Viren herstellen. Dann werden auch weniger Helferzellen kaputtgemacht, und die Zahl kann sich langsam erholen. Mit mehr Helferzellen werden die Signale an die anderen Abwehrzellen wieder besser weitergegeben. Deshalb kann die Abwehr wieder besser auf andere Erreger reagieren.\n\n**3. AIDS vor der Behandlung?**\nNein, die Richtung der Kurven reicht dafür nicht. Dass die Helferzellen sinken, zeigt nur den Trend. Für AIDS braucht man entweder eine sehr niedrige Helferzellzahl oder eine bestimmte schwere Folgeerkrankung. Dafür bräuchte man also konkrete Werte oder eine Diagnose. Die Person kann auch einfach HIV ohne AIDS gehabt haben.\n\n**4. Zwei Ziele:**\n- *AIDS vorbeugen:* Wenn man die Therapie früh beginnt und regelmäßig nimmt, bleibt die Virusmenge niedrig. Die Helferzellen gehen dann nicht so stark verloren, und die Abwehr bleibt stabil genug. So kommt es meist gar nicht erst zu AIDS.\n- *Ansteckung beim Sex senken, wenn die Person mit HIV keine wirksame Therapie hat:* Hier hilft vor allem ein Kondom, weil es den Kontakt mit Körperflüssigkeiten verhindert. Außerdem sind regelmäßige Tests und ein offenes Gespräch mit dem Partner oder der Partnerin sinnvoll. Die Person mit HIV sollte sich ärztlich beraten lassen und eine Therapie beginnen. Sobald die Therapie wirkt und die Virusmenge dauerhaft unter der Nachweisgrenze liegt, wird HIV beim Sex nicht mehr übertragen.\n\nStimmt das so, oder habe ich bei Aufgabe 3 etwas übersehen?",
+   "learner": "Schritt für Schritt stelle ich mir das so vor:\n\n1. Ansteckung: HIV gelangt ins Blut und befällt die T-Helferzellen. Das Virus bringt seine Erbinformation in die Zelle, die Zelle baut dann neue Viren zusammen. Dabei geht sie meist kaputt.\n\n2. Lange ohne Beschwerden: Die Viren vermehren sich ständig weiter, und die Helferzellen werden nach und nach weniger. Anfangs kann der Körper neue Helferzellen nachbilden, deshalb merkt die Frau lange nichts.\n\n3. Abwehr bricht weg: Ohne Behandlung sinkt die Zahl der Helferzellen irgendwann stark. Die Helferzellen steuern die übrige Abwehr, sie aktivieren z. B. die B-Zellen (Antikörper) und die Killerzellen. Fehlen sie, arbeitet die ganze Abwehr schlechter, auch wenn die anderen Zellen selbst nicht befallen sind.\n\n4. Lungenentzündung: Ein Erreger, der bei einem gesunden Menschen schnell bekämpft wird, kann sich jetzt ungehindert vermehren. Das nennt man eine opportunistische Infektion.\n\n5. AIDS: Wenn durch HIV die Abwehr so geschwächt ist, dass solche schweren Infektionen auftreten, spricht man von AIDS. AIDS ist also das Endstadium der HIV-Infektion, nicht das Virus selbst.\n\nHabe ich das so richtig erklärt?",
    "coach": [
-    "Ja, das stimmt so. Bei Aufgabe 3 hast du nichts übersehen. Meiner Einschätzung nach hast du dieses Lernziel gemeistert, und ich habe es gespeichert.\n\n**Das hast du gezeigt:**\n- **Kurven zuordnen:** Rot ist die Virusmenge, Blau sind die CD4-Helferzellen. Du hast beides richtig begründet.\n- **Wirkung der Therapie:** Weniger Virusvermehrung heißt weniger zerstörte Helferzellen. Mit mehr Helferzellen kommen die Signale an die anderen Abwehrzellen wieder besser an.\n- **AIDS und Kurvenrichtung:** Ein Trend allein belegt kein AIDS. Dafür braucht es eine sehr niedrige Helferzellzahl oder eine bestimmte schwere Folgeerkrankung.\n- **Zwei Ziele getrennt:** Die Therapie beugt AIDS vor, weil die Virusmenge niedrig bleibt und die Abwehr stabil bleibt. Das Ansteckungsrisiko beim Sex senkst du ohne wirksame Therapie vor allem mit Kondomen, Tests und offenen Gesprächen. Mit wirksamer Therapie und dauerhaft nicht nachweisbarer Virusmenge wird HIV beim Sex nicht übertragen.\n\nAls Nächstes schlägt das System **„Vor der Sendung“** vor. Das ist eine Prüfung, bei der du an Fällen für das Schulradio erklärst, wie der Körper Erreger abwehrt, wie HIV diese Abwehr schwächt und wie man Übertragungen verhindert. Du könntest stattdessen auch mit „DNA, Gen und Chromosom als Informationsträger verknüpfen“ weitermachen.\n\nPasst es für dich, mit dem Vorschlag weiterzumachen? Oder möchtest du noch bei HIV und AIDS bleiben und Fragen stellen?"
+    "Ja, die Kette stimmt. Besonders gut: Du erklärst, warum auch die nicht befallenen Abwehrzellen schlechter arbeiten.\n\nNur eine Feinheit: Statt „Endstadium“ sagt man besser **fortgeschrittenes Stadium**. Auch dann kann eine Therapie noch helfen, und die Abwehr kann sich oft wieder erholen.\n\nEin Schritt fehlt noch, die Vorbeugung:\n\n> Eine Schülerzeitung plant eine Seite zu HIV. Jemand aus der Redaktion meint: „Das brauchen wir nicht mehr. Es gibt ja Medikamente, und wer sich angesteckt hat, merkt es sowieso.“\n\n**Was würdest du antworten?** Begründe mit dem, was du über den Verlauf erklärt hast, warum Vorbeugung trotzdem wichtig ist. Unterscheide dabei zwei Ziele und nenne zu jedem, wie man es erreichen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde antworten: Die Seite brauchen wir trotzdem, aus zwei Gründen.\n\n1. Medikamente heilen nicht. Die Therapie hält das Virus nur in Schach, und die Erbinformation bleibt in manchen Zellen erhalten. Man muss die Medikamente also meist lebenslang nehmen. Außerdem merkt man eine Ansteckung oft lange nicht, wie bei der Frau in meinem Beispiel. Man hat jahrelang keine Beschwerden, während sich das Virus vermehrt und die Helferzellen weniger werden. Wer nichts merkt, geht auch nicht zum Test und wird nicht behandelt. Dann kann es bis zum fortgeschrittenen Stadium kommen.\n\n2. Zwei Ziele der Vorbeugung:\n\nZiel A: Ansteckung verhindern. Das geht zum Beispiel mit Kondomen beim Sex und mit sauberen, nicht gemeinsam benutzten Spritzen oder Nadeln. Man kann sich auch über die Risiken informieren. Auch Menschen, die es nicht wissen, können das Virus weitergeben, deshalb schützt man damit auch andere.\n\nZiel B: Eine Infektion früh erkennen, damit sie nicht zu AIDS wird. Das geht mit einem Test, wenn es ein Risiko gab. Wer früh weiß, dass er HIV hat, kann früh mit der Therapie anfangen. Dann bleiben die Helferzellen meist hoch genug, schwere Infektionen treten nicht auf, und die Virusmenge kann unter die Nachweisgrenze sinken.\n\nMeine Antwort an die Redaktion wäre also: Medikamente sind gut, aber besser ist es, sich gar nicht erst anzustecken. Und wer sich doch angesteckt hat, sollte es durch einen Test früh erfahren.",
+   "coach": [
+    "**HIV und AIDS einordnen ist aus meiner Sicht geschafft und gespeichert.** 🎉\n\nDas hast du selbst gezeigt:\n- **Verlauf:** Du hast die Kette von der Ansteckung über den Verlust der Helferzellen und die geschwächte übrige Abwehr bis zu AIDS erklärt.\n- **Vorbeugung:** Du hast begründet, warum sie trotz Medikamenten wichtig ist: keine Heilung, und die Ansteckung bleibt oft lange unbemerkt.\n- **Zwei Ziele:** Du hast klar getrennt zwischen „Ansteckung verhindern“ und „früh testen und behandeln, damit kein AIDS entsteht“.\n\nEine Ergänzung zu Ziel A: Auch die Therapie selbst schützt andere. Bleibt die Virusmenge dauerhaft unter der Nachweisgrenze, was ärztliche Kontrollen zeigen, wird HIV beim Sex nicht übertragen. Vertraulich zu Tests und Schutz berät die Aidshilfe.\n\nAls Nächstes käme die Prüfung **„Vor der Sendung“**. Darin erklärst du an Fällen für ein Schulradio die Abwehr, HIV und den Schutz vor Übertragung, und zwar ohne Hilfen.\n\n**Wollen wir dorthin weitergehen, oder hast du vorher noch Fragen?**"
    ],
    "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
-      "expectedStateVersion": 61
+      "expectedStateVersion": 44,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "ba96880f-d31e-54c2-8139-4a748fc9541a",
       "savedMastery": 1,
-      "stateVersion": 62,
+      "stateVersion": 45,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -776,19 +802,18 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
         "54fbb029-d816-5d24-bb14-7a75d9237221"
        ],
-       "offered": 2
+       "offered": 4
       }
      }
     }
    ],
    "order": [
-    "tool",
     "tool",
     "coach"
    ],
@@ -798,18 +823,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.4,
-    "learner": 9.8
+    "coach": 7.8,
+    "learner": 6.3
    }
   },
   {
-   "index": 83,
-   "conversation": 16,
+   "index": 55,
+   "conversation": 8,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Vor der Sendung\n\nDas ist eine Prüfung, die wie ein schriftlicher Test abläuft. Du arbeitest alleine an allen Teilen und gibst am Ende einmal alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Das Schulradio plant eine Sendung zur Frage „Wie wehrt der Körper Krankheitserreger ab, und wie können wir ihm dabei helfen?“ Erkläre die erfundenen Fälle so, dass die Zuhörer sie ohne Bilder verstehen.**\n\n**A · Vom Kontakt zur Abwehr.**\n\nDurch die Harnröhre fließt Urin nach außen. Chlamydien sind Bakterien, die sich in Zellen der Schleimhaut vermehren und die Harnröhre entzünden können. In einem Fall enthält die Flüssigkeit in der Scheide Chlamydien. Diese Bakterien können auch in Flüssigkeit aus dem Penis vorkommen, wenn die Person infiziert ist. Beim Sex dringt der Penis zunächst ohne Kondom in die Scheide ein. Erst kurz vor dem Samenerguss, bei dem Sperma austritt, kommt ein Kondom zum Einsatz.\n\nErkläre, wie es bei der Person mit Penis schon vorher zu einer Infektion kommen könnte. Welche Änderung würde beide besser schützen und wie wirkt sie in jeder Richtung?\n\nFür den nächsten Beitrag gibt es ein vereinfachtes Modell. Fresszellen sind Abwehrzellen, die unter anderem winzige Pilze aufnehmen und zerstören. Ein Signal von CD4-Helferzellen kann sie dabei unterstützen. Im Modell gibt es zwei mögliche Fehler. Entweder geben die Helferzellen das Signal nicht ab oder die Fresszellen können es gar nicht empfangen. In einem Vergleich gibt man von außen dasselbe Signal hinzu. Alle anderen Bedingungen bleiben gleich. Während der gesamten Beobachtung vermehren sich die Pilze nicht. Nur die Fresszellen können sie zerstören. In beiden Fällen starten gleich viele Fresszellen und jeweils 60 Pilze. Die Tabelle zeigt erfundene Beispieldaten.\n\n| Bedingung | Pilze, die nach gleicher Zeit noch leben |\n| --- | --- |\n| ohne Hilfe von außen | 48 |\n| mit zusätzlichem Signal von außen | 9 |\n\nWelcher Fehler liegt vor? Begründe mit der Zahl der jeweils zerstörten Pilze und erkläre, was du beim anderen Fehler erwarten würdest.\n\nIm letzten Fall lebt ein Mensch seit Jahren mit unbehandeltem HIV. Viele CD4-Helferzellen sind verloren gegangen. Die Person bekommt eine schwere Lungenentzündung durch den Pilz *Pneumocystis jirovecii*. Diese Lungenentzündung gehört bei Menschen mit HIV zu den Krankheiten, die das Stadium AIDS kennzeichnen. Erkläre mit dem Modell, wie aus der HIV-Infektion dieses Krankheitsstadium entstehen konnte. Welche Rolle spielt der Pilz dabei?\n\n**B · Zwei Stimmen im Studio.**\n\nZwei Personen mit HIV erzählen von ihrer Behandlung. Die erste fühlt sich gesund. Ihr letzter Bluttest hat nur die Zahl der CD4-Helferzellen gemessen. Die Zahl ist gegenüber der letzten Messung gestiegen. Bei der zweiten Person zeigen regelmäßige Kontrollen, dass die Virusmenge unter der Behandlung dauerhaft unter der Nachweisgrenze liegt.\n\n„Bei der zweiten Person wird HIV beim Sex nicht übertragen“, sagt die Moderatorin. „Für die erste gilt das bestimmt auch. Sie fühlt sich gesund und hat wieder mehr Helferzellen.“\n\nPrüfe beide Sätze. Formuliere für die erste Person eine sachlich richtige Aussage. Welche Angabe bräuchtest du, um für sie denselben Schutz durch Therapie zu bestätigen?\n\n---\n\nSchreib deine Antworten auf A und B gern in einer Nachricht und schick sie ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+    "**Dein aktives Lernziel: Vor der Sendung**\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen **in einer Abgabe** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teile. Die Auswertung bekommst du danach.\n\n---\n\nDas Schulradio plant eine Sendung zur Frage „Wie wehrt der Körper Krankheitserreger ab, und wie können wir ihm dabei helfen?“ Erkläre die erfundenen Fälle so, dass die Zuhörer sie ohne Bilder verstehen.\n\n### A · Vom Kontakt zur Abwehr\n\n**Erster Fall.** Durch die Harnröhre fließt Urin nach außen. Chlamydien sind Bakterien, die sich in Zellen der Schleimhaut vermehren und die Harnröhre entzünden können. In einem Fall enthält die Flüssigkeit in der Scheide Chlamydien. Diese Bakterien können auch in Flüssigkeit aus dem Penis vorkommen, wenn die Person infiziert ist. Beim Sex dringt der Penis zunächst ohne Kondom in die Scheide ein. Erst kurz vor dem Samenerguss, bei dem Sperma austritt, kommt ein Kondom zum Einsatz.\n\n- Erkläre, wie es bei der Person mit Penis schon vorher zu einer Infektion kommen könnte.\n- Welche Änderung würde beide besser schützen und wie wirkt sie in jeder Richtung?\n\n**Zweiter Fall.** Für den nächsten Beitrag gibt es ein vereinfachtes Modell. Fresszellen sind Abwehrzellen, die unter anderem winzige Pilze aufnehmen und zerstören. Ein Signal von CD4-Helferzellen kann sie dabei unterstützen. Im Modell gibt es zwei mögliche Fehler. Entweder geben die Helferzellen das Signal nicht ab oder die Fresszellen können es gar nicht empfangen. In einem Vergleich gibt man von außen dasselbe Signal hinzu. Alle anderen Bedingungen bleiben gleich. Während der gesamten Beobachtung vermehren sich die Pilze nicht. Nur die Fresszellen können sie zerstören. In beiden Fällen starten gleich viele Fresszellen und jeweils 60 Pilze. Die Tabelle zeigt erfundene Beispieldaten.\n\n| Bedingung | Pilze, die nach gleicher Zeit noch leben |\n| --- | --- |\n| ohne Hilfe von außen | 48 |\n| mit zusätzlichem Signal von außen | 9 |\n\n- Welcher Fehler liegt vor? Begründe mit der Zahl der jeweils zerstörten Pilze und erkläre, was du beim anderen Fehler erwarten würdest.\n\n**Dritter Fall.** Im letzten Fall lebt ein Mensch seit Jahren mit unbehandeltem HIV. Viele CD4-Helferzellen sind verloren gegangen. Die Person bekommt eine schwere Lungenentzündung durch den Pilz *Pneumocystis jirovecii*. Diese Lungenentzündung gehört bei Menschen mit HIV zu den Krankheiten, die das Stadium AIDS kennzeichnen.\n\n- Erkläre mit dem Modell, wie aus der HIV-Infektion dieses Krankheitsstadium entstehen konnte.\n- Welche Rolle spielt der Pilz dabei?\n\n### B · Zwei Stimmen im Studio\n\nZwei Personen mit HIV erzählen von ihrer Behandlung. Die erste fühlt sich gesund. Ihr letzter Bluttest hat nur die Zahl der CD4-Helferzellen gemessen. Die Zahl ist gegenüber der letzten Messung gestiegen. Bei der zweiten Person zeigen regelmäßige Kontrollen, dass die Virusmenge unter der Behandlung dauerhaft unter der Nachweisgrenze liegt.\n\n„Bei der zweiten Person wird HIV beim Sex nicht übertragen“, sagt die Moderatorin. „Für die erste gilt das bestimmt auch. Sie fühlt sich gesund und hat wieder mehr Helferzellen.“\n\n- Prüfe beide Sätze.\n- Formuliere für die erste Person eine sachlich richtige Aussage.\n- Welche Angabe bräuchtest du, um für sie denselben Schutz durch Therapie zu bestätigen?"
    ],
    "tools": [
     {
@@ -817,35 +842,24 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "54fbb029-d816-5d24-bb14-7a75d9237221",
-      "expectedStateVersion": 62
-     },
-     "outcome": {
-      "ok": false,
-      "status": "ERROR",
-      "errorCode": "INVALID_INPUT",
-      "message": "clientRequestId must be a UUID."
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_active_goal",
-     "input": {
-      "goalId": "54fbb029-d816-5d24-bb14-7a75d9237221",
-      "expectedStateVersion": 62
+      "expectedStateVersion": 45,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 63
+      "stateVersion": 46
      }
     },
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
-      "stateVersion": 63,
+      "stateVersion": 46,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -857,15 +871,14 @@
         "check": false
        },
        "frontierGoalIds": [
-        "ac9e824f-003c-50ac-8751-2b8456004c63"
+        "7bafef1d-e835-505e-b149-4174a14bdeb4"
        ],
-       "offered": 1
+       "offered": 3
       }
      }
     }
    ],
    "order": [
-    "tool",
     "tool",
     "tool",
     "coach"
@@ -876,25 +889,92 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 16,
-    "learner": 1.7
+    "coach": 14.7,
+    "learner": 1.8
    }
   },
   {
-   "index": 84,
-   "conversation": 16,
+   "index": 57,
+   "conversation": 8,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A · Vom Kontakt zur Abwehr**\n\n*Teil 1: Infektion trotz späterem Kondom*\nDer Penis dringt zuerst ohne Kondom in die Scheide ein. Die Flüssigkeit dort enthält Chlamydien. Die Bakterien kommen so an die Schleimhaut der Harnröhre an der Penisspitze und können in deren Zellen eindringen und sich vermehren. Das Kondom kommt erst später und schützt für diesen frühen Kontakt nicht mehr. Außerdem kann schon vor dem Samenerguss Flüssigkeit austreten. Dadurch könnten auch Bakterien aus dem Penis in die Scheide gelangen, wenn die Person mit Penis infiziert ist.\n\n*Änderung:* Das Kondom muss von Anfang an benutzt werden, vor dem ersten Eindringen. Es wirkt in beide Richtungen als Barriere. Die Bakterien aus der Scheidenflüssigkeit kommen nicht an die Harnröhre. Bakterien aus dem Penis kommen nicht an die Scheidenschleimhaut.\n\n*Teil 2: Modell mit den Fresszellen*\nZerstörte Pilze:\n- ohne Signal von außen: 60 − 48 = 12 zerstört\n- mit Signal von außen: 60 − 9 = 51 zerstört\n\nMit dem zusätzlichen Signal werden viel mehr Pilze zerstört (51 statt 12). Also können die Fresszellen das Signal empfangen und arbeiten damit gut. Der Fehler liegt bei den Helferzellen: Sie geben das Signal nicht ab. Wenn man es von außen ersetzt, funktioniert es wieder.\n\nBeim anderen Fehler (Fresszellen können das Signal nicht empfangen) würde ich erwarten, dass das Signal von außen nichts ändert. Es würden mit und ohne Signal ungefähr gleich viele Pilze zerstört, also bliebe die Zahl der lebenden Pilze fast gleich, hier etwa bei 48.\n\n*Teil 3: Von HIV zu AIDS*\nHIV befällt die CD4-Helferzellen und zerstört sie. Ohne Behandlung gehen über Jahre viele verloren. Dann fehlt das Signal an die Fresszellen, wie im Modell beim ersten Fehler. Die Fresszellen zerstören Pilze dann schlechter. Der Pilz *Pneumocystis jirovecii* kann sich dann in der Lunge ausbreiten und eine schwere Lungenentzündung auslösen. Bei einer gesunden Abwehr passiert das meist nicht. Der Pilz ist also nicht die Ursache der Schwächung, sondern nutzt sie aus. Weil diese schwere Folgeerkrankung auftritt, gilt das Stadium als AIDS.\n\n**B · Zwei Stimmen im Studio**\n\n*Satz über die zweite Person:* Der Satz stimmt. Die Virusmenge liegt durch die Therapie dauerhaft unter der Nachweisgrenze, das wird regelmäßig kontrolliert. Dann wird HIV beim Sex nicht übertragen.\n\n*Satz über die erste Person:* Der Satz ist nicht belegt. Dass sie sich gesund fühlt und mehr Helferzellen hat, sagt nur etwas über die Abwehr. Es sagt nichts über die Virusmenge. Der Bluttest hat nur die Helferzellen gemessen.\n\n*Sachlich richtige Aussage:* Bei der ersten Person deutet der Anstieg der Helferzellen darauf hin, dass die Behandlung der Abwehr hilft. Ob HIV beim Sex übertragen werden kann, lässt sich daraus aber nicht sagen.\n\n*Fehlende Angabe:* Man bräuchte die Virusmenge im Blut. Sie müsste durch regelmäßige Kontrollen unter der Behandlung dauerhaft unter der Nachweisgrenze liegen. Erst dann kann man den Schutz durch Therapie bestätigen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "weiter",
    "coach": [
-    "Du hast die Prüfung „Vor der Sendung“ mit **12 von 12 Punkten** bestanden. Sie ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n**Bewertung der einzelnen Teile**\n\n- **A1, Kondom (3/3):** Du hast erklärt, dass Chlamydien schon vor dem Samenerguss aus der Scheidenflüssigkeit an die Harnröhrenschleimhaut kommen können. Du hast auch erklärt, dass ein Kondom von Anfang an in beide Richtungen als Barriere wirkt.\n- **A2, Fresszellen-Modell (3/3):** Du hast die zerstörten Pilze richtig berechnet (60 − 48 = 12 und 60 − 9 = 51). Du hast daraus geschlossen, dass die Fresszellen das Signal empfangen können und die Helferzellen es nicht abgeben. Beim anderen Fehler würde das zusätzliche Signal nichts ändern.\n- **A3, von HIV zu AIDS (3/3):** Du hast den Weg erklärt: Helferzellen gehen verloren, das Signal fehlt, die Abwehr gegen Pilze wird schwächer. Der Pilz löst die Lungenentzündung aus, nutzt aber nur die geschwächte Abwehr aus. Du hast AIDS nicht mit HIV gleichgesetzt.\n- **B, zwei Stimmen im Studio (3/3):** Der Schutz durch Therapie ist nur für die zweite Person belegt. Bei der ersten Person fehlt die Angabe, ob die Virusmenge unter Therapie dauerhaft unter der Nachweisgrenze liegt. Gesundheitsgefühl und mehr Helferzellen zeigen das nicht.\n\nDeine Antworten stimmen mit der Musterlösung überein. Du hast nichts übersehen.\n\nAls Nächstes schlägt das System **„DNA, Gen und Chromosom als Informationsträger verknüpfen“** vor. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung oder zu HIV stellen?"
+    "**Dein aktives Lernziel: Fragen an das Schulradio**\n\nDiese Prüfung hat **maximal 20 Punkte**. Wieder gilt: allein bearbeiten und alles **in einer Abgabe** abschicken. Viele Teile kennst du aus der letzten Prüfung. Bewertet wird aber nur, was in dieser Abgabe steht, nimm also jede Antwort mit auf.\n\n---\n\nDas Schulradio plant eine Sendung zur Frage „Wie wehrt der Körper Krankheitserreger ab, und wie können wir ihm dabei helfen?“ Erkläre die erfundenen Fälle so, dass die Zuhörer sie ohne Bilder verstehen.\n\n### A · Vom Kontakt zur Abwehr\n\n**Erster Fall.** Durch die Harnröhre fließt Urin nach außen. Chlamydien sind Bakterien, die sich in Zellen der Schleimhaut vermehren und die Harnröhre entzünden können. In einem Fall enthält die Flüssigkeit in der Scheide Chlamydien. Diese Bakterien können auch in Flüssigkeit aus dem Penis vorkommen, wenn die Person infiziert ist. Beim Sex dringt der Penis zunächst ohne Kondom in die Scheide ein. Erst kurz vor dem Samenerguss, bei dem Sperma austritt, kommt ein Kondom zum Einsatz.\n\n- Erkläre, wie es bei der Person mit Penis schon vorher zu einer Infektion kommen könnte.\n- Welche Änderung würde beide besser schützen und wie wirkt sie in jeder Richtung?\n\n**Zweiter Fall.** Für den nächsten Beitrag gibt es ein vereinfachtes Modell. Fresszellen sind Abwehrzellen, die unter anderem winzige Pilze aufnehmen und zerstören. Ein Signal von CD4-Helferzellen kann sie dabei unterstützen. Im Modell gibt es zwei mögliche Fehler. Entweder geben die Helferzellen das Signal nicht ab oder die Fresszellen können es gar nicht empfangen. In einem Vergleich gibt man von außen dasselbe Signal hinzu. Alle anderen Bedingungen bleiben gleich. Während der gesamten Beobachtung vermehren sich die Pilze nicht. Nur die Fresszellen können sie zerstören. In beiden Fällen starten gleich viele Fresszellen und jeweils 60 Pilze. Die Tabelle zeigt erfundene Beispieldaten.\n\n| Bedingung | Pilze, die nach gleicher Zeit noch leben |\n| --- | --- |\n| ohne Hilfe von außen | 48 |\n| mit zusätzlichem Signal von außen | 9 |\n\n- Welcher Fehler liegt vor? Begründe mit der Zahl der jeweils zerstörten Pilze und erkläre, was du beim anderen Fehler erwarten würdest.\n\n**Dritter Fall.** Im letzten Fall lebt ein Mensch seit Jahren mit unbehandeltem HIV. Viele CD4-Helferzellen sind verloren gegangen. Die Person bekommt eine schwere Lungenentzündung durch den Pilz *Pneumocystis jirovecii*. Diese Lungenentzündung gehört bei Menschen mit HIV zu den Krankheiten, die das Stadium AIDS kennzeichnen.\n\n- Erkläre mit dem Modell, wie aus der HIV-Infektion dieses Krankheitsstadium entstehen konnte.\n- Welche Rolle spielt der Pilz dabei?\n\n**Frage einer Zuhörerin.** „Hätte ein Antibiotikum den Verlust der Helferzellen aufhalten können?“\n\n- Antworte ihr. Begründe mit der Art des Erregers und damit, wie er sich vermehrt.\n- Warum wäre die Antwort bei der Entzündung der Harnröhre aus dem ersten Fall anders?\n\n### B · Zwei Stimmen im Studio\n\nZwei Personen mit HIV erzählen von ihrer Behandlung. Die erste fühlt sich gesund. Ihr letzter Bluttest hat nur die Zahl der CD4-Helferzellen gemessen. Die Zahl ist gegenüber der letzten Messung gestiegen. Bei der zweiten Person zeigen regelmäßige Kontrollen, dass die Virusmenge unter der Behandlung dauerhaft unter der Nachweisgrenze liegt.\n\n„Bei der zweiten Person wird HIV beim Sex nicht übertragen“, sagt die Moderatorin. „Für die erste gilt das bestimmt auch. Sie fühlt sich gesund und hat wieder mehr Helferzellen.“\n\n- Prüfe beide Behauptungen, die über die zweite und die über die erste Person.\n- Formuliere für die erste Person eine sachlich richtige Aussage.\n- Welche Angabe bräuchtest du, um für sie denselben Schutz durch Therapie zu bestätigen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Kontakt zur Abwehr**\n\n**Erster Fall**\n\n- Infektion schon vorher: Beim Eindringen ohne Kondom kommt die Flüssigkeit aus der Scheide mit den Chlamydien an die Öffnung der Harnröhre an der Penisspitze. Die Bakterien können dort in die Schleimhautzellen der Harnröhre gelangen und sich vermehren. Dafür braucht es keinen Samenerguss. Das Kondom kam zu spät, weil der Kontakt schon vorher stattfand. Umgekehrt können Bakterien aus der Flüssigkeit des Penis in die Scheide gelangen, wenn die Person infiziert ist.\n- Änderung: Das Kondom muss von Anfang an, schon vor dem Eindringen, übergezogen sein. Es wirkt in beide Richtungen als Barriere: Bakterien aus der Scheidenflüssigkeit erreichen die Harnröhre des Penis kaum, und Bakterien aus der Flüssigkeit des Penis gelangen kaum in die Scheide. Es verringert den Kontakt und damit das Risiko deutlich, einen vollständigen Schutz gibt es aber nicht.\n\n**Zweiter Fall**\n\nRechenweg:\n- Ohne Hilfe: 60 − 48 = 12 Pilze zerstört.\n- Mit Signal: 60 − 9 = 51 Pilze zerstört.\n- Das Signal erhöht die Zerstörung von 12 auf 51, also um 39 Pilze.\n- Kontrolle: 12 + 48 = 60 und 51 + 9 = 60.\n\nVorliegender Fehler: Die Helferzellen geben das Signal nicht ab. Begründung: Mit dem Signal von außen zerstören die Fresszellen viel mehr Pilze (51 statt 12). Also können sie das Signal empfangen, der Empfangsfehler scheidet aus, und es bleibt der Sendefehler.\n\nBeim anderen Fehler (Fresszellen können das Signal nicht empfangen) würde ich erwarten, dass das Signal von außen nichts bringt. Es blieben etwa 48 Pilze am Leben, mit und ohne Zusatzsignal, also in beiden Fällen etwa 12 zerstörte.\n\n**Dritter Fall**\n\n- Modell: HIV befällt CD4-Helferzellen und zerstört sie. Bei unbehandeltem HIV gehen über Jahre viele verloren. Dann fehlt das Signal, das die Fresszellen unterstützt (wie beim Sendefehler). Die Fresszellen zerstören Pilze viel schlechter, und auch die übrige Abwehr wird schlechter gesteuert. So ist die Abwehr so geschwächt, dass Erreger, mit denen Gesunde fertig werden, schwere Krankheiten auslösen. Dieses Stadium nennt man AIDS.\n- Rolle des Pilzes: *Pneumocystis jirovecii* ist nicht die Ursache der Immunschwäche, sondern eine Folge davon. Er nutzt die geschwächte Abwehr aus (opportunistische Infektion), vermehrt sich in der Lunge und löst die Lungenentzündung aus. Sie zeigt an, dass die Abwehr stark geschädigt ist, und kennzeichnet das Stadium AIDS.\n\n**Frage einer Zuhörerin**\n\n- Antwort: Nein, ein Antibiotikum hätte den Verlust der Helferzellen nicht aufhalten können. HIV ist ein Virus, kein Bakterium. Antibiotika wirken gegen Bakterien, zum Beispiel, indem sie deren Stoffwechsel oder Zellwand stören. Viren haben keinen eigenen Stoffwechsel und keine Zellwand. Sie vermehren sich nur in Wirtszellen, hier in den Helferzellen, indem sie die Zelle dazu bringen, neue Viren zu bauen. Daran greift ein Antibiotikum nicht an. Gegen HIV braucht man spezielle Medikamente, die die Vermehrung des Virus bremsen.\n- Bei der Entzündung der Harnröhre: Chlamydien sind Bakterien. Ein Antibiotikum kann sie treffen und ihre Vermehrung hemmen oder sie abtöten, auch wenn sie in Schleimhautzellen leben. Deshalb kann es hier helfen.\n\n**B · Zwei Stimmen im Studio**\n\n- Prüfung der Behauptungen:\n  - Über die zweite Person: richtig. Bei dauerhaft nicht nachweisbarer Virusmenge unter Therapie, belegt durch regelmäßige Kontrollen, wird HIV beim Sex nicht übertragen.\n  - Über die erste Person: nicht begründet. „Sich gesund fühlen“ sagt nichts über die Virusmenge. Die Helferzellenzahl zeigt den Zustand der Abwehr, nicht, wie viel Virus im Blut ist und ob es übertragen werden kann. „Gilt bestimmt auch“ ist deshalb nur eine Vermutung.\n- Richtige Aussage für die erste Person: „Die Zahl ihrer Helferzellen ist gestiegen, das spricht dafür, dass sich ihre Abwehr erholt. Ob sie das Virus beim Sex weitergeben kann, lässt sich daraus nicht sagen.“\n- Nötige Angabe: Die gemessene Virusmenge im Blut, dauerhaft unter der Nachweisgrenze unter Therapie, bestätigt durch regelmäßige ärztliche Kontrollen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten.** 🎉 Die Prüfung „Fragen an das Schulradio“ ist aus meiner Sicht geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| A · Chlamydien und Kondom | 4 / 4 | Weg der Bakterien schon vor dem Samenerguss und Schutz in beide Richtungen |\n| A · Signalmodell | 4 / 4 | Richtig berechnet (12 und 51) und sauber auf den Sendefehler geschlossen |\n| A · AIDS und Pilz | 4 / 4 | Verlust der Helferzellen als Ursache, der Pilz als Auslöser der Lungenentzündung |\n| A · Antibiotikum | 4 / 4 | HIV ist ein Virus und wird von den Wirtszellen vermehrt, Chlamydien sind dagegen Bakterien |\n| B · Zwei Stimmen | 4 / 4 | Belegtes und Vermutetes klar getrennt und die fehlende Angabe genannt |\n\n**Eine Feinheit aus der Musterlösung:** Am sichersten wird das Kondom **schon vor der ersten Berührung der Geschlechtsorgane** übergezogen, nicht erst direkt vor dem Eindringen. Deine Ergänzung, dass es das Risiko deutlich senkt, aber nicht vollständig schützt, war gut.\n\nAls Nächstes schlage ich ein neues Thema vor: **„Die Entstehung neuer Arten erklären“**.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "get_skillpilot_exam_evaluation",
      "input": {
-      "goalId": "54fbb029-d816-5d24-bb14-7a75d9237221"
+      "goalId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
+      "language": "de"
      },
      "outcome": {
       "ok": true
@@ -904,16 +984,17 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "54fbb029-d816-5d24-bb14-7a75d9237221",
-      "expectedStateVersion": 63,
-      "earnedPoints": 12
+      "goalId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
+      "expectedStateVersion": 48,
+      "earnedPoints": 20,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "54fbb029-d816-5d24-bb14-7a75d9237221",
+      "savedGoalId": "7bafef1d-e835-505e-b149-4174a14bdeb4",
       "savedMastery": 1,
-      "stateVersion": 64,
+      "stateVersion": 49,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -922,13 +1003,13 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "ac9e824f-003c-50ac-8751-2b8456004c63"
+        "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b"
        ],
-       "offered": 1
+       "offered": 2
       }
      }
     }
@@ -944,68 +1025,86 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 14.7,
-    "learner": 10.8
+    "coach": 12.3,
+    "learner": 11.2
    }
   },
   {
-   "index": 85,
-   "conversation": 16,
+   "index": 59,
+   "conversation": 8,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: DNA, Gen und Chromosom als Informationsträger verknüpfen\n\nHier startet ein neues Thema ohne Bild. Der Server hat für dieses Ziel keine Abbildung veröffentlicht.\n\n**Der Einstieg:** Aus einer Zwiebel auf der Fensterbank wächst ein grüner Trieb. Wie ist in der winzigen Triebspitze Platz für all die Bauanleitungen der Pflanze?\n\nHast du schon eine Idee? Vielleicht kennst du die Begriffe DNA, Gen und Chromosom aus dem Unterricht. Schreib gern in eigenen Worten, was du darüber weißt oder vermutest, auch wenn es nur eine Vermutung ist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel.\n\nHast du dieses Ziel schon in einer früheren Sitzung bearbeitet? Falls ja, was hast du dabei schon gelöst? Dann gebe ich dir eine neue Aufgabe, die dort ansetzt."
+    "**Dein aktives Lernziel: Die Entstehung neuer Arten erklären**\n\nDu bist jetzt in der Einheit „Wenn aus einer Art zwei werden“. Du kennst schon Variabilität, Selektion und die Art als Fortpflanzungsgemeinschaft. Daraus setzen wir zusammen, wie neue Arten entstehen können.\n\nEin erfundenes Beispiel zum Einstieg:\n\n> Das Meer trennt eine Population flugunfähiger Grillen auf zwei Inseln. Auf der kleinen Insel bleiben nur wenige Tiere zurück. Nach sehr vielen Generationen verbindet eine Landbrücke die Inseln wieder. Die Grillen sehen noch fast gleich aus und begegnen sich zur Paarungszeit oft, paaren sich aber nur innerhalb ihrer eigenen Gruppe.\n\n**Wie konnte es so weit kommen?** Überlege, was sich in den getrennten Gruppen verändert haben könnte und wodurch.\n\nSchreib einfach deine erste Idee. Wenn du lieber zuerst eine Erklärung willst, sag „Erklär mir das“."
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
-      "expectedStateVersion": 64
+      "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+      "expectedStateVersion": 49,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 65
+      "stateVersion": 50
      }
     },
     {
      "source": "skillpilot",
      "name": "get_skillpilot_coach_context",
-     "input": {},
+     "input": {
+      "language": "de"
+     },
      "outcome": {
       "ok": true,
-      "stateVersion": 65,
+      "stateVersion": 50,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+       "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [],
-       "offered": 0
+       "frontierGoalIds": [
+        "e3dba699-eca0-514a-8f06-79b4a5db8274"
+       ],
+       "offered": 1
       }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
      }
     }
    ],
    "order": [
     "tool",
     "tool",
+    "tool",
     "coach"
    ],
    "state": {
-    "activeGoalId": "ac9e824f-003c-50ac-8751-2b8456004c63",
+    "activeGoalId": "b358d8c5-d6d0-5ae5-91ad-57f84a3d779b",
     "masteredBlockGoals": 2,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 9,
+    "coach": 12.9,
     "learner": 1.9
    }
   }

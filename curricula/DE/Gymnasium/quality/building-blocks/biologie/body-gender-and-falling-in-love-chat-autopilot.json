@@ -1,0 +1,911 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "42285d3e-eab8-59d2-a104-0faef1e4c634",
+ "label": "body-gender-and-falling-in-love",
+ "title": "Körper, Geschlecht und Verliebtsein",
+ "taskId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+ "contentSha256": "sha256:681207ffcabb986a7463fa76ced8c632533c448ebba65f77b71c42dddd1196e2",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback body-gender-and-falling-in-love: 19.5 of 20 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:df84dd093f3f559e39364fbcbda70f30d7c2da7eb4ff8ee978d941d4062b3b4a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-405ac3fe",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "species-on-our-doorstep",
+   "messages-between-animals",
+   "body-gender-and-falling-in-love",
+   "safe-in-the-lab-and-outdoors",
+   "water-and-minerals-on-their-way-to-the-leaf",
+   "the-hidden-life-of-fungi"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 95,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-405ac3fe/autopilot/walk-autopilot-transcript-95.json",
+   "finalSha256": "sha256:66fa467339e52f692321b0b808d8246dab22681e48143d15cb058a32a8dc922b",
+   "sha256": "sha256:4622b520dacb011072d3c051445f474d204791795489648546d516eb2020d9fb",
+   "bytes": 295666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+   "chosenBy": "backend",
+   "startedInTurn": 23
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+     "completed": true,
+     "turn": 27,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+     "completed": true,
+     "turn": 31,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+     "completed": true,
+     "turn": 34,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 28,
+   "conversation": 5,
+   "stoppedAtGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 29,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:2d1b4c4c7fef99ff9b75f7f3b86705725ba32ab968ca5ef26d3f5264484e0ad0",
+    "rubricRevision": "sha256:4c6b4c412adb5ca0b3fcb091d53ee3398b0acd2573afa8d64cbbca1f8bcf7d73",
+    "fingerprint": "sha256:900caaa9f6c13c3624e4e4709152d56d0ad1fb3783ea98c355ed7fda319295ce",
+    "passedAt": "2026-12-26T14:26:44.217940Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 35,
+   "taskCoverage": 1,
+   "handedInTurn": 36,
+   "evaluatedInTurn": 36,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 36,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 36,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:2d1b4c4c7fef99ff9b75f7f3b86705725ba32ab968ca5ef26d3f5264484e0ad0",
+    "rubricRevision": "sha256:4c6b4c412adb5ca0b3fcb091d53ee3398b0acd2573afa8d64cbbca1f8bcf7d73",
+    "fingerprint": "sha256:900caaa9f6c13c3624e4e4709152d56d0ad1fb3783ea98c355ed7fda319295ce",
+    "passedAt": "2026-12-26T14:26:44.217940Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+   "toTitle": "Zu einer biologischen Frage recherchieren",
+   "to": {
+    "block": "what-is-really-in-our-food",
+    "unitId": "3b766d7a-5f94-56b6-a96a-32dbbc54a77e"
+   },
+   "turn": 36,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 23,
+   "goalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 36,
+   "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:24:13.067Z",
+   "endedAt": "2026-12-26T14:24:56.719Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:24:57.433Z",
+   "endedAt": "2026-12-26T14:26:50.642Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "41f271a1-c9f1-5ccb-aff0-0ee74e874f19": "Geschlechtsorgane und ihre Aufgaben beschreiben",
+  "d38538bd-ba20-513c-ae2c-77c2a1560209": "Körpergeschlecht und Geschlechtsidentität unterscheiden",
+  "02217fae-9bee-56a2-b63c-b7362081943c": "Sexuelle Orientierung und Geschlechtsidentität trennen",
+  "58bfc5c3-b754-5e66-aabb-8fdcefe5d400": "Die Generalprobe fürs Schulradio",
+  "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2": "Zu einer biologischen Frage recherchieren",
+  "2c943409-28c1-5040-a049-e4a25297b6f9": "Auf der Alm"
+ },
+ "cost": {
+  "coachUsd": 0.5296,
+  "learnerUsd": 0.1099,
+  "totalUsd": 0.6395
+ },
+ "startedAt": "2026-12-26T14:24:13.067Z",
+ "finishedAt": "2026-12-26T14:26:50.642Z",
+ "transcript": [
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Platz der Gruppe:** Die Gruppe war in der **Kurve**.\n\nBegründung:\n- Schild: Kurve liegt auf dem markierten Weg. Der Bau ist weit weg, die Zugänge bleiben frei.\n- Schutz der Tiere: Wegen der Entfernung werden die Murmeltiere kaum gestört und können in ihren Bau flüchten.\n- Eigene Sicherheit: Das feste Geländer schützt vor einem Absturz.\n- Die Tiere sind von dort zu sehen, das passt zur Aufgabe.\n\nDie anderen Plätze:\n- **Bank:** Dafür spricht, dass sie auf dem markierten Weg liegt. Dagegen spricht, dass sie den Eingang versperrt. Die Tiere kämen nicht in den Bau, das verstößt gegen das Schild und gefährdet die Tiere.\n- **Kuppe:** Dafür spricht, dass der Boden fest und eben ist und sie weit vom Bau entfernt ist. Dagegen spricht, dass sie abseits des markierten Weges liegt, das verstößt gegen das Schild.\n- **Kante:** Dafür spricht, dass sie auf dem markierten Weg und weit vom Bau entfernt ist. Dagegen spricht der brüchige Boden über dem steilen Abhang. Es gibt keinen Schutz vor Absturz.\n\n**Beobachtung beenden:** Die Gruppe sollte sofort gehen, wenn ein Tier das Fressen unterbricht und reglos zur Gruppe schaut. Das Tier hat die Gruppe bemerkt und sieht sie vermutlich als mögliche Gefahr. Dass die anderen noch fressen, heißt nicht, dass alles in Ordnung ist. Das Tier, das schaut, ist gerade wachsam und hält Ausschau. Wird es weiter gestört, kann es Fressen und Ruhe nicht mehr nutzen, es verbraucht Energie und kann zur Flucht gezwungen werden. Murmeltiere brauchen das Fressen, um Energie zu tanken, und sollen dabei nicht gestört werden. Darum erkläre ich dem Kind: Wir gehen, bevor die Tiere fliehen müssen.\n\n**Sicherer Rückzug:** Die Gruppe geht ruhig auf dem markierten Weg zurück, ohne laut zu sein, ohne schnelle Bewegungen und ohne zu zeigen oder zu rufen. Sie dreht der Wiese langsam den Rücken zu und geht vom Bau weg. Sie geht nicht näher heran und bleibt auf dem Weg hinter dem Geländer.\n\n**Film, F und G:**\n- **Sender:** F ist der Sender. Das Signal ist der Duft, den F beim Reiben der Wange am Stein zurücklässt.\n- **Empfänger:** G ist der Empfänger. Er nimmt den Duft mit dem Geruchssinn (Nase) auf, als er am Stein schnuppert.\n- **Reaktion:** G dreht um und läuft den Hang hinauf. Möglicherweise zeigt der Duft, dass F hier sein Revier markiert hat, und G weicht aus.\n- **Nicht sichtbar:** G konnte das Reiben der Wange am Stein nicht sehen, weil er zu der Zeit noch tief unter der Erde im Bau war. Er kam erst heraus, als F weg war. Der Austausch lief also zeitversetzt über den Duft.\n\n**Teil B**\n\n**Was stimmt:** In Rot ruft ein Murmeltier, während ein Steinadler kreist, also ein Feind in der Nähe ist. Das stimmt. Auch in Blau (Fuchs) und Gelb (Fuchs) ruft ein Tier, wenn ein Feind da ist.\n\n**Bedeutung der Rufe:** Die Rufe passen zu einem **Warnruf**: Das rufende Tier warnt die anderen vor einem Feind. In Rot verschwindet ein anderes Murmeltier im Bau. In Blau läuft ein anderes in ein Erdloch. Die Artgenossen reagieren also auf den Ruf und suchen Schutz. Der Rufer ist der Sender, der Pfiff das Signal, die anderen Tiere die Empfänger, und sie hören den Pfiff mit dem Gehör.\n\n**Grün:** Hier ist ein Steinadler tief über der Wiese, aber man hört keinen Ruf. Trotzdem verschwinden alle Murmeltiere in Erdlöchern. Das widerlegt die Aussage des Kindes: Kein Ruf heißt nicht, dass kein Feind da ist. Ein Feind kann da sein, ohne dass gerufen wird. Die Tiere können den Adler auch selbst gesehen haben, oder der Ruf wurde nicht aufgenommen (zum Beispiel weil er zu weit weg oder zu leise war). Das lässt sich aus der Tabelle nicht entscheiden.\n\n**Gelb:** Ein Fuchs ist am Hang, ein Murmeltier ruft, sein Nachbar hebt den Kopf und bleibt draußen. Das passt zur Warnruf-Deutung: Der Nachbar nimmt den Ruf wahr und reagiert, indem er aufmerksam wird. Er flüchtet nicht in den Bau, vermutlich weil der Fuchs noch weit weg ist. Die Reaktion muss also nicht immer gleich sein. Ein Signal muss nicht jedes Mal dieselbe Wirkung haben.\n\n**Vergleich Rot und Blau:** In beiden Fällen ruft ein Tier, und ein anderes flüchtet in den Bau. Der Ruf kam bei Adler und Fuchs vor, er sagt also nur „Gefahr\", nicht welcher Feind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten!** „Auf der Alm“ ist damit gemeistert und gespeichert. ✅\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Platz der Gruppe | 4/4 | Du hast die Kurve mit Weg, freiem Bau und Geländer begründet und alle anderen Plätze geprüft, auch die Kuppe abseits des Weges. |\n| **A2** Abbruch und Rückzug | 4/4 | Du brichst beim ersten reglos schauenden Tier ab, begründest das mit seinem Bedürfnis, ungestört zu fressen, und gehst ruhig auf dem Weg zurück. |\n| **A3** F und G | 4/4 | Sender, Duft, Geruchssinn und Reaktion stimmen. Du erklärst auch, warum G das Reiben nicht sehen konnte. |\n| **B1** Bedeutung der Rufe | 4/4 | Du deutest die Rufe als Warnung, stützt das auf Rot und Blau und ordnest Gelb passend ein. |\n| **B2** „Kein Ruf, kein Feind“ | 4/4 | Du widerlegst den Schluss mit dem Adler in Grün und bestätigst, was an Rot stimmt. |\n\n**Zwei Feinheiten zum Weiterdenken, ohne Punktabzug:**\n- **Ursache:** Du schreibst, die Tiere reagieren auf den Ruf. Das ist plausibel, aber nicht sicher. In Rot und Blau könnten sie den Feind auch selbst gesehen haben, so wie du es für Grün vermutest.\n- **Art des Feindes:** Dass der Ruf „nur Gefahr“ sagt, lässt sich aus der Tabelle nicht ableiten. Alle Rufe sind gleich beschrieben, ob sie sich je nach Feind unterscheiden, bleibt offen.\n\nDie Musterlösung kommt zum selben Ergebnis. Auch beim Film lässt sie offen, ob G wirklich wegen des Dufts umkehrt.\n\nAls Nächstes käme „Geschlechtsorgane und ihre Aufgaben beschreiben“. **Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c943409-28c1-5040-a049-e4a25297b6f9",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geschlechtsorgane und ihre Aufgaben beschreiben\n\nEs geht darum, wo Eizellen und Spermienzellen entstehen, welchen Weg sie nehmen und welche Organe dabei welche Aufgabe haben.\n\nZum Einstieg eine Frage: **Ein Kind wächst in der Gebärmutter heran. Entsteht dort auch die Eizelle?** Was vermutest du, und wo entsteht deiner Meinung nach die Samenzelle (Spermienzelle)?\n\nEine Vermutung reicht, du musst noch nichts sicher wissen. Wenn das Thema neu für dich ist, sag einfach „erklär mal“, dann gehe ich die beiden Wege mit dir Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Eizelle nicht in der Gebärmutter entsteht, sondern woanders, vielleicht in den Eierstöcken. Die Gebärmutter ist wohl nur der Ort, wo das Baby wächst. Die Spermienzellen entstehen, glaube ich, in den Hoden.",
+   "coach": [
+    "Beides stimmt. Eizellen liegen in den **Eierstöcken**: Sie werden schon vor der Geburt unreif angelegt, und ab der Pubertät reifen sie dort heran. Spermienzellen entstehen ab der Pubertät in den **Hoden**. Und in der Gebärmutter wächst das Kind heran.\n\nOffen ist jetzt, wie die Zellen von dort weiterkommen. Diese Organe können dabei eine Rolle spielen:\n\n- Eileiter\n- Nebenhoden\n- Spermienleiter\n- Harnröhre\n\n**Versuch, die zwei Wege zu beschreiben:**\n\n1. Wie kommt eine Eizelle vom Eierstock in Richtung Gebärmutter?\n2. Wie kommt eine Spermienzelle vom Hoden bis nach draußen? Und wo könnte sie unterwegs noch reifen und eine Weile warten?\n\nRaten ist erlaubt. Wenn dir ein Begriff nichts sagt, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Eizelle kommt vom Eierstock in den Eileiter. Ich vermute, dass sie dort ein Stück entlangwandert, bis sie zur Gebärmutter kommt. Ich glaube, im Eileiter können auch Spermienzellen auf sie treffen.\n\n2. Die Spermienzelle entsteht im Hoden und geht dann in den Nebenhoden. Ich vermute, dass sie dort reift und wartet. Danach geht sie durch den Spermienleiter und dann durch die Harnröhre nach draußen.",
+   "coach": [
+    "Sehr gut, beide Wege stimmen, auch dein Gedanke zum Treffen: Die Befruchtung, also das Verschmelzen von Eizelle und Spermienzelle, passiert meist im Eileiter. Der Nebenhoden ist tatsächlich der Ort, an dem die Spermienzellen weiter reifen und warten.\n\nJetzt ein Schema in Worten mit den Teilen, über deren Aufgaben wir noch kaum gesprochen haben:\n\n| Schild | Lage |\n| --- | --- |\n| A | Gebärmutter: Von ihr geht seitlich der Eileiter ab. |\n| B | Scheide: Sie liegt unter der Gebärmutter und öffnet sich nach außen. |\n| C | Vulva: die äußeren Geschlechtsorgane rund um den Scheideneingang, mit der Klitoris |\n| D | Penis: Durch ihn verläuft die Harnröhre. |\n| E | Vorsteherdrüse und Bläschendrüsen: Sie liegen dort, wo der Spermienleiter auf die Harnröhre trifft. |\n\n1. **Welche Aufgabe** haben A, B, D und E beim Thema Fortpflanzung? Und was ist das Besondere an der Klitoris bei C?\n2. Eine Spermienzelle ist im Penis. **Über welche Stationen** kommt sie beim Geschlechtsverkehr bis zur Eizelle?\n3. **Kommt die Eizelle** auf ihrem Weg zur Gebärmutter an der Vulva vorbei? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. A (Gebärmutter): Hier wächst das Kind heran. Die befruchtete Eizelle setzt sich in der Schleimhaut ein. B (Scheide): Sie nimmt beim Geschlechtsverkehr den Penis auf, die Spermienzellen gelangen hinein. Bei der Geburt ist sie der Geburtsweg. D (Penis): Er bringt die Spermienzellen in die Scheide. Durch die Harnröhre im Penis kommen sie nach draußen. E (Vorsteherdrüse und Bläschendrüsen): Sie bilden eine Flüssigkeit, die sich mit den Spermienzellen mischt. Ich vermute, dass die Spermienzellen darin besser schwimmen können und versorgt werden. Zusammen heißt das Ganze Samenflüssigkeit. Zu C: Die Klitoris ist, glaube ich, besonders empfindlich und hat viele Nervenenden. Sie dient wohl dem Lustempfinden und hat keine Aufgabe beim Transport der Zellen.\n\n2. Die Spermienzelle ist im Penis, also geht sie durch die Harnröhre in die Scheide. Von dort schwimmt sie durch den Muttermund in die Gebärmutter, dann in den Eileiter und trifft dort auf die Eizelle.\n\n3. Nein, die Eizelle kommt nicht an der Vulva vorbei. Die Vulva ist außen am Körper. Die Eizelle wandert aber innen vom Eierstock durch den Eileiter zur Gebärmutter. Die Scheide und die Vulva liegen unterhalb der Gebärmutter, also in die andere Richtung.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Geschlechtsorgane und ihre Aufgaben beschreiben“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- Du hast selbst beschrieben, wo die Zellen entstehen und welche Wege sie nehmen.\n- Du hast die Organe ihren Aufgaben zugeordnet. Deine Vermutung zur Drüsenflüssigkeit stimmt: Sie versorgt die Spermienzellen und hilft ihnen beim Schwimmen.\n- Du hast klar begründet, warum die Eizelle nicht an der Vulva vorbeikommt.\n\nAls Nächstes käme **„Körpergeschlecht und Geschlechtsidentität unterscheiden“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "41f271a1-c9f1-5ccb-aff0-0ee74e874f19",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal! Dein heutiges Lernziel ist gespeichert. Du hast die beiden Wege von Eizelle und Spermienzelle wirklich gut erklärt.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Körpergeschlecht und Geschlechtsidentität unterscheiden\n\nIn „Körper, Geschlecht und Verliebtsein“ geht es heute um eine Frage, bei der drei Dinge leicht durcheinandergeraten: der Körper, der Eintrag bei der Geburt und das, was ein Mensch über sich selbst sagt.\n\nStell dir ein erfundenes Buch vor. Auf der ersten Seite sagt Ida: „Bei der Geburt hieß es, ich sei ein Junge.“ Auf der nächsten Seite sagt sie: „Ich bin ein Mädchen.“\n\n**Kann beides zur selben Person gehören? Und wovon erzählt jeder der beiden Sätze?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir Wörter wie *intergeschlechtlich*, *trans* oder *cis* neu sind, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, beides kann zur selben Person gehören. Der erste Satz erzählt, was bei der Geburt aufgrund des Körpers eingetragen wurde, und der zweite, als was Ida sich selbst fühlt und wer sie ist (ihre Geschlechtsidentität).",
+   "coach": [
+    "Genau, das passt. Du hast sauber getrennt, was bei der Geburt **eingetragen** wurde und wer Ida **ist**. Dahinter steckt noch etwas Drittes: die **körperlichen Geschlechtsmerkmale**, etwa die Geschlechtsorgane. An ihnen orientiert man sich meist beim Eintrag.\n\nDazu drei Wörter:\n\n- **intergeschlechtlich:** Die körperlichen Merkmale passen nicht alle in das typische Bild von weiblich oder männlich. Das ist eine Variante des Körpers und an sich keine Krankheit.\n- **trans:** Die Geschlechtsidentität stimmt nicht mit der Zuordnung bei der Geburt überein.\n- **cis:** Beides stimmt überein.\n\nJetzt ein neuer, erfundener Fall. Kim schreibt in einer Schülerzeitung:\n\n> „Meine körperlichen Geschlechtsmerkmale passen von Geburt an nicht alle in das typische Bild von weiblich oder männlich. Bei der Geburt wurde ich als Junge eingetragen. Ich bin ein Junge.“\n\n1. Was erzählt Kim über den **Körper**, was über die **Zuordnung** und was über die **Geschlechtsidentität**?\n2. Welche der drei Wörter passen zu Kim, und warum?\n3. Jemand behauptet: „Wer intergeschlechtlich ist, kann nicht trans sein.“ Stimmt das? Erfinde ein Beispiel, das deine Antwort zeigt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Körper: Kims körperliche Geschlechtsmerkmale passen von Geburt an nicht alle in das typische Bild von weiblich oder männlich. Zuordnung: Bei der Geburt wurde Kim als Junge eingetragen. Geschlechtsidentität: Kim ist ein Junge und fühlt sich auch so.\n\n2. Intergeschlechtlich passt, weil Kims Körpermerkmale nicht alle ins typische Bild passen. Cis passt auch, weil die Zuordnung (Junge) und die Geschlechtsidentität (Junge) übereinstimmen. Trans passt nicht, weil beides übereinstimmt.\n\n3. Das stimmt nicht. Intergeschlechtlich beschreibt den Körper, trans beschreibt das Verhältnis zwischen Zuordnung und Identität. Beispiel: Noah hat einen intergeschlechtlichen Körper und wurde bei der Geburt als Mädchen eingetragen. Später sagt Noah: „Ich bin ein Junge.\" Dann ist Noah intergeschlechtlich und auch trans, weil die Identität nicht zur Zuordnung passt.\n\nHabe ich das richtig verstanden, dass intergeschlechtlich und cis oder trans also auf verschiedenen Ebenen liegen?",
+   "coach": [
+    "Ja, das hast du richtig verstanden:\n\n- **intergeschlechtlich** beschreibt den **Körper**.\n- **cis** und **trans** beschreiben, ob die **Zuordnung bei der Geburt** und die **Geschlechtsidentität** übereinstimmen.\n\nDeshalb kann ein intergeschlechtlicher Mensch wie Kim cis oder wie dein Noah trans sein. Aus dem Körper allein folgt also nicht, wie jemand sich selbst sieht. Nicht jede intergeschlechtliche Person verwendet allerdings eines der beiden Wörter für sich. Dafür zählt, was sie selbst sagt.\n\nDeine Antworten waren sehr klar, besonders dein eigenes Beispiel mit Noah. Du hast **„Körpergeschlecht und Geschlechtsidentität unterscheiden“** geschafft, und das ist gespeichert.\n\nAls Nächstes kommt **„Sexuelle Orientierung und Geschlechtsidentität trennen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d38538bd-ba20-513c-ae2c-77c2a1560209",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sexuelle Orientierung und Geschlechtsidentität trennen\n\nBisher ging es um die Frage „Wer bin ich?“. Jetzt kommt eine zweite dazu: **„Zu wem fühle ich mich hingezogen?“** Ob und zu wem sich jemand sexuell hingezogen fühlt, heißt **sexuelle Orientierung**. Gemeint ist zum Beispiel der Wunsch nach körperlicher Nähe, der über Freundschaft hinausgeht.\n\n- **homosexuell:** zum gleichen Geschlecht hingezogen (oft auch *lesbisch* oder *schwul*)\n- **heterosexuell:** zu einem anderen Geschlecht hingezogen\n- **bisexuell:** zu Menschen verschiedener Geschlechter hingezogen\n- **asexuell:** wenig oder gar keine sexuelle Anziehung\n\nJetzt bist du dran, mit erfundenen Personen:\n\n1. Malu sagt: „Ich bin ein Mädchen und lesbisch.“ Svea sagt: „Ich bin ein Mädchen und heterosexuell.“ Was haben die beiden gemeinsam, was unterscheidet sie, und was zeigt das?\n2. Eine Frau mit langen Haaren und heller Stimme liest ein Hörbuch vor. Kannst du daraus schließen, in wen sie sich verliebt? Begründe.\n3. Eine Figur im Hörbuch sagt: „Ich bin asexuell und verliebt.“ Geht das?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Gemeinsam: Beide sind Mädchen, also dieselbe Geschlechtsidentität. Unterschied: Malu fühlt sich zu Mädchen hingezogen (lesbisch), Svea zu Jungen (heterosexuell). Das zeigt, dass die Geschlechtsidentität nicht festlegt, zu wem man sich hingezogen fühlt. Es sind zwei getrennte Fragen: „Wer bin ich?\" und „Zu wem fühle ich mich hingezogen?\"\n\n2. Nein, das kann man nicht schließen. Haare und Stimme sagen nur etwas über das Aussehen oder den Körper. Die sexuelle Orientierung kann man von außen nicht sehen. Sie könnte sich in einen Mann, eine Frau oder in beide verlieben, oder auch in niemanden. Das weiß man nur, wenn sie es selbst sagt.\n\n3. Ja, das kann gehen. Asexuell heißt wenig oder keine sexuelle Anziehung, aber das ist nicht dasselbe wie nicht verlieben. Die Figur kann romantische Gefühle und Nähe wollen, zum Beispiel Händchenhalten oder Zeit zusammen, ohne sexuelle Anziehung zu spüren.\n\nHabe ich das richtig verstanden, dass sexuelle Anziehung und Verliebtsein also nicht immer genau dasselbe sind?",
+   "coach": [
+    "Ja, genau. **Sexuelle Anziehung** und **Verliebtsein** kommen oft zusammen vor, müssen aber nicht. Manche asexuelle Menschen verlieben sich, andere nicht. Welche Art von Nähe jemand mag, ist auch von Person zu Person verschieden.\n\nAuch deine anderen beiden Antworten stimmen: Weder die Geschlechtsidentität noch Haare oder Stimme verraten, in wen sich jemand verliebt.\n\nEine Sache möchte ich noch von dir selbst hören. Toni ist eine erfundene Figur und sagt: „Ich bin ein Junge und bisexuell.“ Gerade ist er in ein Mädchen verliebt. Sein Freund meint: „Dann bist du ja jetzt doch heterosexuell.“\n\n**Hat der Freund recht? Erkläre dabei, was „bisexuell“ über Toni aussagt.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, der Freund hat nicht recht. „Bisexuell\" sagt, dass Toni sich zu Menschen verschiedener Geschlechter hingezogen fühlen kann, also zu Jungen und zu Mädchen. Dass er sich gerade in ein Mädchen verliebt hat, ändert daran nichts, denn die Orientierung beschreibt nicht nur den einen Moment, sondern wie Toni grundsätzlich empfindet. Er ist dann weiterhin bisexuell, auch wenn er gerade nur in eine Person verliebt ist.",
+   "coach": [
+    "Richtig, der Freund hat nicht recht. **Bisexuell** beschreibt, zu wem sich Toni hingezogen fühlen kann. In wen er gerade verliebt ist, ändert daran nichts.\n\nDu hast **„Sexuelle Orientierung und Geschlechtsidentität trennen“** geschafft, und das ist gespeichert. Besonders klar war, dass du „Wer bin ich?“ und „Zu wem fühle ich mich hingezogen?“ getrennt hast.\n\nAls Nächstes kommt eine Prüfung: **„Die Generalprobe fürs Schulradio“** mit 20 Punkten. Darin geht es um die Wege von Ei- und Spermienzellen sowie um die beiden Themen von heute. Du bearbeitest sie allein und gibst einmal alles zusammen ab, ich helfe erst nach der Bewertung.\n\nMöchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "02217fae-9bee-56a2-b63c-b7362081943c",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Generalprobe fürs Schulradio\n\n**Prüfung, maximal 20 Punkte.** Bearbeite alle Teile allein und gib sie am besten in einer Nachricht ab.\n\n---\n\n**A · Die Aufnahmen.** Alle Figuren und Aufnahmen sind erfunden. Im Radio soll man auch ohne Bild verstehen, wie eine Eizelle und eine Spermienzelle zusammenkommen können. Jede Station hat einen Ton. Die Schilder liegen durcheinander.\n\n| Szene | Schilder |\n| --- | --- |\n| Eizelle, von ihrer Entstehung an | Gebärmutter, Eierstock, Eileiter |\n| Spermienzelle bis nach draußen | Spermienleiter, Harnröhre im Penis, Hoden, Nebenhoden |\n| Spermienzelle ab der Scheide | Eileiter, Scheide, Gebärmutter |\n\nOrdne die Schilder für jede Szene. Erkläre an den Stationen, wo die Zellen entstehen und reifen, wo Spermienzellen gespeichert werden und wie beide Zellen weiterkommen. Lass die Szene ab der Scheide am üblichen Ort der Befruchtung enden. Welche Töne hörst du in der ersten und dritten Szene in umgekehrter Reihenfolge? Wo kann später ein Kind heranwachsen?\n\nIm Hörspiel erzählen zwei Mädchen von sich. Beide wurden bei der Geburt entweder als Mädchen oder als Junge eingetragen. Enna sagt „Ich bin intergeschlechtlich und cis.“ Liv sagt „Ich bin trans.“ Welche Einträge müssen damals zu den beiden gehört haben? Erkläre dazu cis, trans und intergeschlechtlich. Was lässt sich aus jeder Angabe über den Eintrag schließen? Auf welche Merkmale achten Erwachsene bei der Geburt meist zuerst?\n\nFür ein Ratespiel fehlen die Enden der Sätze. Finde für jeden Satz alle möglichen Enden aus dem Kasten. Erkläre daran den Unterschied zwischen den Orientierungen. Wie könnte eines der Mädchen dasselbe mit einem Wort außerhalb des Kastens sagen?\n\n„Ich bin ein Mädchen und fühle mich sexuell zu Mädchen hingezogen. Ich könnte also … sein.“\n„Ich bin ein Mädchen und fühle mich sexuell zu Jungen hingezogen. Ich könnte also … sein.“\n\nIm Kasten stehen „heterosexuell“, „homosexuell“ und „bisexuell“. Die Sätze lassen offen, ob die Mädchen sich auch zu anderen Geschlechtern hingezogen fühlen.\n\n**B · Die letzte Szene.** Jona und Ben sind beide trans Jungen. Beide haben schwarze Locken und tragen grüne Trikots. Ben ist in einen Jungen verliebt. Eine Sprecherin meint „Die beiden sehen sich ähnlich und sind beide Jungen. Weil beide trans sind, muss Jona auch in einen Jungen verliebt sein.“\n\nWas stimmt an ihrem Vergleich? Zeig mit einem anderen möglichen Ende für Jona, warum ihr Schluss trotz aller Gemeinsamkeiten nicht gilt. Erkläre dabei, was Aussehen und Geschlechtsidentität über das Verliebtsein verraten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Aufnahmen**\n\n**Szene 1 (Eizelle):** Eierstock → Eileiter → Gebärmutter.\nDie Eizelle entsteht und reift im Eierstock. Beim Eisprung wird sie vom Eileiter aufgenommen und mit Hilfe feiner Flimmerhärchen weitertransportiert. Die Gebärmutter ist das Ende des Wegs.\n\n**Szene 2 (Spermienzelle bis nach draußen):** Hoden → Nebenhoden → Spermienleiter → Harnröhre im Penis.\nIm Hoden entstehen die Spermienzellen. Im Nebenhoden reifen sie und werden gespeichert. Beim Samenerguss werden sie durch den Spermienleiter und die Harnröhre nach draußen befördert.\n\n**Szene 3 (Spermienzelle ab der Scheide):** Scheide → Gebärmutter → Eileiter.\nDie Spermienzellen schwimmen mit ihrem Schwanz selbst. Die Szene endet im Eileiter, denn dort ist der übliche Ort der Befruchtung.\n\n**Töne in umgekehrter Reihenfolge:** Die Töne selbst stehen nicht in der Aufgabe, deshalb erfinde ich sie nicht. Die Stationen in umgekehrter Reihenfolge sind:\n- Szene 1: Gebärmutter, Eileiter, Eierstock.\n- Szene 3: Eileiter, Gebärmutter, Scheide.\n\nIm Eileiter kommen beide Wege zusammen.\n\n**Wo kann ein Kind heranwachsen?** In der Gebärmutter. Dort nistet sich die befruchtete Eizelle ein.\n\n**Enna und Liv**\n- **intergeschlechtlich:** Die körperlichen Merkmale passen nicht alle ins typische Bild von weiblich oder männlich. Das beschreibt den Körper.\n- **cis:** Die Geschlechtsidentität stimmt mit dem Eintrag bei der Geburt überein.\n- **trans:** Die Geschlechtsidentität stimmt nicht mit dem Eintrag überein.\n\nEnna ist ein Mädchen und cis. Deshalb muss bei ihr „Mädchen\" eingetragen worden sein. Liv ist ein Mädchen und trans. Deshalb muss bei ihr „Junge\" eingetragen worden sein.\n\nAus „intergeschlechtlich\" allein folgt nichts über den Eintrag, weil es nur den Körper beschreibt. Aus „cis\" folgt, dass Eintrag und Identität gleich sind. Aus „trans\" folgt, dass sie verschieden sind.\n\nBei der Geburt achten Erwachsene meist zuerst auf die äußeren Geschlechtsmerkmale, also die Geschlechtsorgane.\n\n**Ratespiel**\n- Satz 1 (Mädchen, zu Mädchen hingezogen): **homosexuell** oder **bisexuell**. Heterosexuell passt nicht, denn das hieße „zu einem anderen Geschlecht\".\n- Satz 2 (Mädchen, zu Jungen hingezogen): **heterosexuell** oder **bisexuell**. Homosexuell passt nicht.\n\nDer Unterschied: Homosexuell heißt zum gleichen Geschlecht hingezogen. Heterosexuell heißt zu einem anderen Geschlecht hingezogen. Bisexuell heißt zu Menschen verschiedener Geschlechter hingezogen. Weil die Sätze offenlassen, ob die Mädchen sich auch zu anderen hingezogen fühlen, passt bisexuell jeweils auch.\n\nDas Mädchen aus Satz 1 könnte statt „homosexuell\" auch **lesbisch** sagen.\n\n**B · Die letzte Szene**\n\n**Was stimmt:** Jona und Ben sind beide Jungen und beide trans. Ihre Geschlechtsidentität ist also gleich, und sie sehen sich ähnlich.\n\n**Was nicht stimmt:** Der Schluss, dass Jona auch in einen Jungen verliebt sein muss. Jona könnte zum Beispiel in ein Mädchen verliebt sein und heterosexuell sein. Jona könnte auch bisexuell oder asexuell sein. Dass Ben in einen Jungen verliebt ist, gilt nur für Ben.\n\n**Was verraten Aussehen und Identität?** Aussehen wie Locken oder Trikots verrät nichts über das Verliebtsein. Auch die Geschlechtsidentität (Wer bin ich?) verrät es nicht, denn die sexuelle Orientierung (Zu wem fühle ich mich hingezogen?) ist eine eigene Frage. Das weiß man nur, wenn die Person es selbst sagt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 19,5 von 20 Punkten.** Nach meiner Bewertung hast du die Prüfung geschafft, und das ist gespeichert. Sehr stark!\n\n| Kriterium | Punkte | Begründung |\n| --- | --- | --- |\n| A1: Wie Ei- und Spermienzelle zusammenkommen | 4 / 4 | Reifung im Eierstock, Aufnahme durch den Eileiter, Weg der Spermienzelle, Befruchtung im Eileiter und Entwicklung in der Gebärmutter sind richtig. |\n| A2: Weg der Spermienzelle nach draußen | 3,5 / 4 | Der Weg stimmt, auch Bildung im Hoden und Speicherung im Nebenhoden. Es fehlt die Antwort auf die Frage nach den Tönen. |\n| A3: Enna und Liv | 4 / 4 | Beide Einträge sind richtig begründet. Du hast Körper und Zuordnung klar getrennt. |\n| A4: Satzenden | 4 / 4 | Alle Möglichkeiten sind genannt und begründet, dazu „lesbisch“. |\n| B: Jona und Ben | 4 / 4 | Die Gemeinsamkeiten sind benannt, und dein Gegenbeispiel widerlegt den Schluss. |\n\n**Zu den Tönen:** Mit den „Tönen“ waren die Stationen gemeint. **Gebärmutter und Eileiter** kommen in beiden Szenen vor, nur andersherum:\n- Die Eizelle kommt vom **Eileiter zur Gebärmutter**.\n- Die Spermienzelle kommt von der **Gebärmutter zum Eileiter**.\n\nDu hattest beide Reihen rückwärts aufgeschrieben, aber diese zwei nicht als Antwort herausgestellt.\n\n**Eine Ergänzung aus der Musterlösung:** Unreife Eizellen bilden sich im Eierstock schon vor der Geburt. Ab der Pubertät kann dort jeweils eine heranreifen. Spermienzellen entstehen dagegen erst ab der Pubertät.\n\nAls Nächstes kommt **„Zu einer biologischen Frage recherchieren“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+      "expectedStateVersion": 28,
+      "language": "de",
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58bfc5c3-b754-5e66-aabb-8fdcefe5d400",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 18.5
+   }
+  }
+ ]
+}

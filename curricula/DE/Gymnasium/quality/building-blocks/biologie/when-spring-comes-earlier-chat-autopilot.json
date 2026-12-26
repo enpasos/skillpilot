@@ -1,0 +1,842 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "1c907155-99ee-5e55-b902-3bc53ead43b7",
+ "label": "when-spring-comes-earlier",
+ "title": "Wenn der Frühling früher kommt",
+ "taskId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+ "contentSha256": "sha256:68ea2a5678c2824250952111672d53d9bf81d47b8632e3e4c3536959dc8cdc9c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cbbdbb35918145a61389f72c9a688b7393791abbcb872fd81f3217637c5fb00c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-15b3fc9b",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "when-spring-comes-earlier",
+   "different-judgements-on-the-same-intervention",
+   "stress-and-recovery",
+   "hiv-and-preventing-transmission",
+   "when-one-species-becomes-two",
+   "life-in-the-history-of-the-earth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 68,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-15b3fc9b/autopilot/walk-autopilot-transcript-68.json",
+   "finalSha256": "sha256:d397a663bf5e7e1c095512da1947d03f31daa61e5d4ea20096ff8b8e097e4098",
+   "sha256": "sha256:1b34642265e0a77f108bba335f00ff9d951fdc516a07d1e803890974b1f368fa",
+   "bytes": 246212,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+     "completed": true,
+     "turn": 4,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47080a107f14fd0a23a7d6f01d66b6e62151d47ed3b9304c1b8585944d6e8b0d",
+    "rubricRevision": "sha256:f3f65f0116f8283f26e161ed6915c4061cfb00414d6325fdc84f1e934f4c7580",
+    "fingerprint": "sha256:ded211c538c9a2b925e4f0b000743433ae6cd9fffeb01662669817022d72c101",
+    "passedAt": "2026-12-26T14:21:32.727233Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47080a107f14fd0a23a7d6f01d66b6e62151d47ed3b9304c1b8585944d6e8b0d",
+    "rubricRevision": "sha256:f3f65f0116f8283f26e161ed6915c4061cfb00414d6325fdc84f1e934f4c7580",
+    "fingerprint": "sha256:ded211c538c9a2b925e4f0b000743433ae6cd9fffeb01662669817022d72c101",
+    "passedAt": "2026-12-26T14:21:32.727233Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+   "toTitle": "Werte hinter Forderungen erkennen",
+   "to": {
+    "block": "different-judgements-on-the-same-intervention",
+    "unitId": "676c54d0-95b3-5520-a1cd-31398edd7121"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 4,
+   "goalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:18:54.870Z",
+   "endedAt": "2026-12-26T14:20:01.282Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:20:02.098Z",
+   "endedAt": "2026-12-26T14:21:39.424Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "01a7f766-9d83-5425-8cbd-0fe6009ab917": "Den verstärkten Treibhauseffekt erklären",
+  "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab": "Folgen des Klimawandels für Lebewesen prüfen",
+  "c7c31c42-1414-5d4e-838f-b6d0703cdf96": "Die Aufzeichnungen der Bergstation",
+  "17a0cf78-f772-5ad1-b180-e39214a216b0": "Werte hinter Forderungen erkennen",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "b00dd3d9-8589-584c-a8cf-12efb4856dfe": "Wirbeltiergruppen: Merkmale merken"
+ },
+ "cost": {
+  "coachUsd": 0.4772,
+  "learnerUsd": 0.0905,
+  "totalUsd": 0.5677
+ },
+ "startedAt": "2026-12-26T14:18:54.870Z",
+ "finishedAt": "2026-12-26T14:21:39.424Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **11 Lernkarten fällig**. Übe sie in der Kartenansicht und melde dich danach, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 11,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "17a0cf78-f772-5ad1-b180-e39214a216b0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 7,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind noch **6 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach wieder „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "17a0cf78-f772-5ad1-b180-e39214a216b0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den verstärkten Treibhauseffekt erklären\n\nAus dem Schornstein eines Kohlekraftwerks kommt Kohlenstoffdioxid. **Wie kann dieses Gas die Erde erwärmen, selbst wenn die Sonne gleich stark scheint?**\n\nSchreib einfach deine erste Idee auf, auch wenn sie unvollständig ist. Du kannst zum Beispiel dem Weg der Energie von der Sonne zum Boden und weiter folgen. Wenn dir das Thema neu ist, sag „erklär es mir“, dann gehen wir es zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "17a0cf78-f772-5ad1-b180-e39214a216b0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Sonnenstrahlung kommt als sichtbares Licht durch die Luft und erwärmt den Boden. Der Boden gibt die Wärme dann als Wärmestrahlung (Infrarot) wieder ab. Das Kohlenstoffdioxid in der Luft lässt das Sonnenlicht durch, hält aber einen Teil der Wärmestrahlung zurück und strahlt sie auch zurück zum Boden. Dadurch geht weniger Wärme ins Weltall und es wird wärmer. Je mehr CO₂ in der Luft ist, desto stärker ist dieser Effekt.",
+   "coach": [
+    "Das ist eine starke erste Erklärung. Du hast den Weg der Energie richtig verfolgt, vom sichtbaren Licht über den warmen Boden zur Infrarotstrahlung. Auch dass das CO₂ einen Teil davon zurück zum Boden strahlt, stimmt. Genauer gesagt nimmt es die Wärmestrahlung auf und sendet selbst welche in **alle** Richtungen aus, also auch nach unten.\n\nOffen ist noch, wie das zusätzliche CO₂ überhaupt in die Luft kommt, und die Energiebilanz können wir noch schärfen. Probier das an diesem erfundenen Modell:\n\n> Beim Verbrennen von Benzin gelangen in einem Jahr **65** gleich große Portionen Kohlenstoff als CO₂ in die Luft. Am Jahresende enthält die Luft **28** Portionen Kohlenstoff mehr als am Anfang. Benzin ist im Modell die einzige Quelle. Wälder und Meere nehmen zusammen den Rest auf.\n\n1. Wie viele Portionen haben Wälder und Meere aufgenommen? Und wie kommt es, dass beim Verbrennen von Benzin mehr CO₂ in der Luft landet?\n2. Jemand behauptet: „Die Sonne scheint unverändert. Deshalb bleibt die Temperatur gleich.“ Die Erde war vorher im Gleichgewicht und nimmt weiter gleich viel Sonnenenergie auf. Prüfe den Satz, indem du **aufgenommene und abgegebene Energie** vergleichst. Wie geht es mit der Temperatur weiter?\n3. Was wäre anders, wenn Wälder und Meere von Anfang an jedes Jahr den gesamten zusätzlichen Kohlenstoff aufnehmen würden und sonst alles gleich bliebe?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Rechnung: 65 − 28 = 37. Wälder und Meere haben 37 Portionen aufgenommen. Probe: 37 + 28 = 65, das stimmt.\n\nBenzin kommt aus Erdöl und enthält Kohlenstoff, der dort seit Millionen von Jahren gebunden war. Beim Verbrennen reagiert dieser Kohlenstoff mit Sauerstoff aus der Luft zu CO₂. So kommt zusätzlicher Kohlenstoff aus dem Boden in die Luft, der vorher nicht Teil des Kreislaufs war.\n\n**2.** Der Satz ist falsch. Er betrachtet nur die aufgenommene Energie. Die ist gleich geblieben. Die abgegebene Energie hat sich aber verändert. Mit mehr CO₂ wird mehr Wärmestrahlung zurückgehalten und nach unten gestrahlt, also gelangt weniger ins Weltall.\n\nVorher: aufgenommen = abgegeben, die Temperatur blieb gleich.\nJetzt: aufgenommen > abgegeben, die Differenz bleibt als Energie auf der Erde.\n\nDeshalb steigt die Temperatur. Ein wärmerer Boden strahlt mehr ab. Irgendwann ist die Abgabe wieder gleich der Aufnahme. Dann ist wieder Gleichgewicht, aber bei einer höheren Temperatur.\n\n**3.** Wenn Wälder und Meere den ganzen Zusatz aufnehmen würden, müssten sie 65 Portionen aufnehmen, nicht nur 37. Dann wäre die Zunahme in der Luft 65 − 65 = 0 statt 28. Der CO₂-Gehalt bliebe gleich, der Treibhauseffekt würde nicht stärker, und die Temperatur würde nicht weiter steigen. Das Benzin würde zwar trotzdem CO₂ erzeugen, aber es würde sich nichts in der Luft anreichern.",
+   "coach": [
+    "**Richtig, das Lernziel „Den verstärkten Treibhauseffekt erklären“ ist gemeistert und gespeichert.**\n\n- **Emissionen:** 37 Portionen stimmt, mit Probe. Du hast auch erklärt, warum das CO₂ *zusätzlich* ist: Der Kohlenstoff war lange im Erdöl gebunden.\n- **Energiebilanz:** Du hast Aufnahme und Abgabe sauber verglichen und bis zum neuen Gleichgewicht bei höherer Temperatur weitergedacht.\n- **Vollständige Aufnahme:** Auch richtig. Verbrannt wird weiterhin, aber in der Luft reichert sich nichts an. Weil das im Modell von Anfang an so wäre, würde der Treibhauseffekt durch das Benzin gar nicht erst stärker.\n\nAls Nächstes käme **„Folgen des Klimawandels für Lebewesen prüfen“**. Dabei geht es darum, ob eine frühe Blüte schon den Klimawandel zeigt und was Beobachtungen an Pflanzen und Tieren wirklich belegen.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zum Treibhauseffekt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "01a7f766-9d83-5425-8cbd-0fe6009ab917",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. Dein Erfolg beim Treibhauseffekt ist gespeichert.\n\nWenn du wieder weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Sitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Folgen des Klimawandels für Lebewesen prüfen\n\nSchon im Februar blüht die Weide am Weg. Ist der Frühling nur diesmal früh dran, oder ändert sich das Klima?\n\n**Wetter, Klima, Trend**\n- **Wetter** ist, wie warm, nass oder windig es gerade ist. Ein einzelnes Jahr kann ungewöhnlich warm sein.\n- Zum **Klima** gehören die typischen Werte und ihre Schwankungen über viele Jahre. Oft vergleicht man Zeiträume von je 30 Jahren.\n- Ein **Trend** ist eine langfristige Richtung in den Daten.\n\n**Ein Beispiel** (erfundene Mittelwerte aus einem Garten, jedes Jahr gleich beobachtet, Tage ab Neujahr gezählt):\n\n| Zeitraum | Temperatur Januar bis März | Erste Weidenblüten | Erste fliegende Hummel |\n|---|---|---|---|\n| frühere 30 Jahre | 2,6 °C | Tag 75 | Tag 82 |\n| spätere 30 Jahre | 3,4 °C | Tag 64 | Tag 78 |\n\nIm Mittel wurde es um 0,8 °C wärmer. Die Weide blühte 11 Tage früher, die erste Hummel war 4 Tage früher zu sehen. Die Termine haben sich also **unterschiedlich stark** verschoben.\n\n**Jetzt du:** Jemand sagt: „Also haben die Hummeln heute weniger Blüten zur Auswahl.“ Was meinst du: Belegen die Daten das? Und was müsste man eventuell noch wissen?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist oder etwas unklar bleibt, frag einfach, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "17a0cf78-f772-5ad1-b180-e39214a216b0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Daten belegen das nicht. Die Weide blüht zwar 11 Tage früher, aber die Hummel ist nur 4 Tage früher da, also ist sie jetzt sogar später dran im Vergleich zur Blüte. Dann hätten die Hummeln eher am Anfang weniger Blüten, aber man müsste noch wissen, wie lange die Weide insgesamt blüht und ob andere Pflanzen früher oder später blühen.",
+   "coach": [
+    "Sehr gut überlegt. Du hast erkannt, dass die Daten den Schluss nicht belegen, und mit Blühdauer und anderen Pflanzen genau die richtigen fehlenden Angaben genannt.\n\nDein Vergleich stimmt auch: Zwischen erster Blüte und erster Hummel lagen früher 7 Tage (75 bis 82), später 14 Tage (64 bis 78). Vorsichtig wäre ich nur bei „am Anfang weniger Blüten“. Die Hummeln könnten den **Anfang der Weidenblüte** häufiger verpassen. Ob es dann insgesamt weniger Blüten für sie gibt, bleibt offen. Außerdem sagt die *erste* gesichtete Hummel noch nicht, wann die meisten fliegen.\n\nJetzt eine neue Situation zum selbst Anwenden:\n\n**Wer lebt noch am Bach?**\n\nAn einem Bach untersucht ein Team jeden Mai dieselben 50 Uferstücke auf dieselbe Weise. Es zählt, an wie vielen Stücken es eine bestimmte Moosart findet. Das Gleiche tut es für eine Schneckenart. Die Tabelle zeigt erfundene Mittelwerte.\n\n| Zeitraum | Regentage im Frühjahr | Stücke mit Moos | Stücke mit Schnecken |\n|---|---|---|---|\n| erste 20 Jahre | 42 | 41 | 32 |\n| nächste 20 Jahre | 34 | 26 | 29 |\n\nIm ersten Jahr der zweiten Hälfte gab es im Frühjahr sogar 48 Regentage.\n\n1. Vergleiche den langfristigen Verlauf der Regentage mit den Funden beider Arten. Wie passt das einzelne Jahr dazu?\n2. Bei welcher Art hat die Zahl der Uferstücke mit Funden stärker abgenommen, und um wie viel stärker?\n3. „Es leben also weniger Schnecken am Bach, weil es seltener regnet.“ Wie weit tragen die Daten diesen Schluss?\n4. Inzwischen wurden auch schattenspendende Sträucher entfernt. Erkläre, warum das für die Beurteilung wichtig sein könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Regentage gingen von 42 auf 34 zurück (−8, also etwa 19 %). Im gleichen Zeitraum gingen auch die Funde zurück: Moos von 41 auf 26 Stücke, Schnecken von 32 auf 29. Der Trend zeigt also bei allen drei Werten nach unten. Die 48 Regentage im ersten Jahr der zweiten Hälfte liegen deutlich über beiden Mittelwerten (42 und 34). Das ist ein einzelnes Jahr, also eher Wetter als Klima. Es widerlegt den Trend nicht, weil ein Trend aus vielen Jahren besteht.\n\n**2.** Moos: 41 − 26 = 15 Stücke weniger. Schnecken: 32 − 29 = 3 Stücke weniger. Beim Moos ist die Abnahme also um 12 Stücke stärker. In Prozent sind es beim Moos 15 : 41 ≈ 37 % und bei den Schnecken 3 : 32 ≈ 9 %. Probe: 15 − 3 = 12, das stimmt.\n\n**3.** Der Schluss trägt nur wenig. Die Daten zeigen nur, dass Regentage und Schneckenfunde gleichzeitig zurückgingen. Das ist eine Korrelation und kein Beleg für eine Ursache. Der Rückgang bei den Schnecken ist außerdem klein (3 von 50 Stücken). Wir haben nur Mittelwerte und wissen nicht, wie stark die Jahre schwanken. Es könnte auch an anderen Faktoren liegen, etwa an Temperatur, Wasserqualität, Fressfeinden oder Nahrung. Beim Moos passt der Zusammenhang mit dem Regen eher, aber auch dort ist er nicht bewiesen.\n\n**4.** Ohne Sträucher gibt es mehr Sonne und Wind am Ufer. Es wird wärmer und trockener, und Moos und Schnecken mögen es eher feucht und schattig. Der Rückgang könnte also teilweise oder ganz an den fehlenden Sträuchern liegen und nicht am Regen. Zwei Einflüsse wirken dann gleichzeitig, und man kann sie in den Daten nicht mehr trennen. Man müsste wissen, wann und an welchen Uferstücken die Sträucher entfernt wurden. Dann könnte man Stücke mit und ohne Schatten vergleichen.",
+   "coach": [
+    "**Stark gelöst.** Das Lernziel **„Folgen des Klimawandels für Lebewesen prüfen“** ist aus meiner Sicht erreicht und jetzt als gemeistert gespeichert.\n\n- **Trend und Einzeljahr:** Richtig getrennt. Ein regenreiches Frühjahr hebt den Rückgang im 20-Jahres-Mittel nicht auf.\n- **Vergleich der Arten:** Die Rechnung stimmt (15 gegenüber 3 Stücken, also 12 mehr beim Moos), und die Prozentwerte sind eine gute Ergänzung.\n- **Grenze des Schlusses:** Du hast gleichzeitigen Rückgang und Ursache sauber unterschieden.\n- **Sträucher:** Du hast erklärt, warum sich die beiden Einflüsse nicht trennen lassen, und einen sinnvollen Vergleich vorgeschlagen.\n\n**Eine Feinheit zu Frage 3:** Gezählt wurden nicht die Schnecken, sondern die **Uferstücke mit Schneckenfunden**. An 29 Stücken könnten viel mehr oder viel weniger Tiere leben als früher an 32. Ob es „weniger Schnecken“ gibt, zeigen die Daten also nicht direkt.\n\nAls Nächstes steht die Prüfung **„Die Aufzeichnungen der Bergstation“** an (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, ohne Hinweise zwischendurch.\n\nMöchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f3791f6-46d9-5a80-9d8d-07c00c82e4ab",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Aufzeichnungen der Bergstation\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite alle Teile allein und schick mir deine Lösung vollständig in einem Mal.\n\n---\n\n**A · Vom Erdmodell zur Bergwiese.** Eine erfundene Bergstation zeigt ein Modell der ganzen Erde. Alle Zahlen sind Beispieldaten.\n\nIm Modell verbrennen Menschen Heizöl. Sein Kohlenstoff war lange unter der Erde gespeichert. Im ersten Jahr gelangen so 46 Portionen Kohlenstoff als Kohlenstoffdioxid in die Luft, im nächsten nur noch 38. Land und Meer nehmen zusammen jedes Jahr unter dem Strich 24 Portionen aus der Luft auf. Andere Quellen gibt es im Modell nicht. Alle Portionen sind gleich groß.\n\nWie verändert sich die Menge an Kohlenstoffdioxid in der Luft, wenn die Emissionen so sinken? Verfolge den Kohlenstoff vom Heizöl bis in die Luft. Berechne die Änderung der Kohlenstoffmenge in der Luft für jedes Jahr.\n\nAn einem zweiten Modell hat jemand genau einen Regler verstellt. Entweder nimmt die Erde mehr Sonnenenergie auf als vorher, oder die Luft enthält mehr Treibhausgase. Die Anzeige vergleicht gleich lange Zeiträume in gleichen Energieeinheiten.\n\n| Zeitpunkt | Sonnenenergie aufgenommen | als Wärmestrahlung ins All abgegeben | Energiezuwachs der Erde |\n|---|---|---|---|\n| vorher | 236 | 236 | keiner |\n| direkt danach | verdeckt | 229 | 7 |\n\nWelcher Regler wurde verstellt? Erschließe dazu die verdeckte Zahl. Erkläre mit der Bilanz und dem Weg der Strahlung vom Boden bis ins All, warum sich die Erde erwärmt. Wie viel Energie geht im neuen Gleichgewicht ins All, wenn die Aufnahme ab jetzt gleich bleibt?\n\nDie Station untersucht jeden Sommer dieselben Bergwiesen auf die gleiche Weise. Das Team sucht nach einem bestimmten Wildkraut und einer Käferart. Für jede Art notiert es die Höhe der höchsten Wiese, auf der es sie findet. Die Tabelle zeigt Mittelwerte für aufeinanderfolgende Zeiträume.\n\n| Zeitraum | Sommertemperatur an der Station | Höchster Fund des Krauts | Höchster Fund des Käfers |\n|---|---|---|---|\n| erste sechzehn Jahre | 11,4 °C | 1 620 m | 1 580 m |\n| mittlere sechzehn Jahre | 12,1 °C | 1 680 m | 1 610 m |\n| letzte sechzehn Jahre | 12,9 °C | 1 770 m | 1 640 m |\n\nDer letzte Sommer der Reihe war mit durchschnittlich 10,8 °C besonders kühl. Was bedeutet dieser Sommer für den langfristigen Trend? Vergleiche den Temperaturverlauf mit den mittleren Höhen der höchsten Funde beider Arten. Wann wuchs der Höhenabstand zwischen diesen Funden stärker, vom ersten zum mittleren oder vom mittleren zum letzten Zeitraum? Belege es mit einer Rechnung.\n\n**B · Unten im Tal.** Im Tal frisst eine andere Käferart an den Blüten einer gelben Blume. Jeden Sommer beobachtet das Team die Wiesen täglich gleich lang. Für jede Wiese zählt es die Tage, an denen es die Käfer an den Blüten fressen sieht. Die Tabelle vergleicht die Mittelwerte zweier gleich langer Zeiträume. In beiden Wiesengruppen stieg die Sommertemperatur gleich stark.\n\n| Wann wird gemäht? | Tage im Mittel früher | Tage im Mittel heute |\n|---|---|---|\n| früher nach der Blüte, heute während der Blüte | 27 | 13 |\n| weiterhin nach der Blüte | 27 | 25 |\n\n„Auf den jetzt früher gemähten Wiesen ging die Zahl der Tage stärker zurück. Das lag ganz allein an den wärmeren Sommern.“\n\nPrüfe beide Sätze. Berechne beide Rückgänge. Was belegt der Vergleich der Wiesen über das Fressen an den Blüten? Erkläre, was sich über die Ursache sagen lässt. Berücksichtige dabei den Zeitpunkt des Mähens."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Erdmodell zur Bergwiese**\n\n**Kohlenstoff in der Luft**\nDer Kohlenstoff im Heizöl war lange unter der Erde gespeichert. Beim Verbrennen entsteht daraus Kohlenstoffdioxid, das in die Luft gelangt. Land und Meer nehmen davon jedes Jahr 24 Portionen wieder auf.\n- Erstes Jahr: 46 − 24 = +22 Portionen in der Luft.\n- Nächstes Jahr: 38 − 24 = +14 Portionen in der Luft.\n\nDie Menge in der Luft steigt also in beiden Jahren, im zweiten nur langsamer. Sie würde erst gleich bleiben, wenn die Emissionen auf 24 sinken. Probe: 22 − 14 = 8 und 46 − 38 = 8, das passt.\n\n**Zweites Modell: Welcher Regler?**\nDie verdeckte Zahl ist die aufgenommene Sonnenenergie. Der Zuwachs ist Aufnahme minus Abgabe, also 7 = Aufnahme − 229. Daraus folgt Aufnahme = 229 + 7 = 236. Das ist derselbe Wert wie vorher. Die Sonnenaufnahme blieb gleich, also wurde der Regler für die **Treibhausgase** verstellt.\n\n**Warum sich die Erde erwärmt**\nDer Boden gibt Wärmestrahlung ab. Treibhausgase in der Luft nehmen einen Teil davon auf und strahlen ihn in alle Richtungen wieder ab, auch zurück zum Boden. Deshalb gelangt weniger Strahlung ins All (229 statt 236). Die Bilanz lautet 236 aufgenommen minus 229 abgegeben = 7 Überschuss. Dieser Überschuss bleibt in der Erde und erwärmt sie. Eine wärmere Erde strahlt mehr ab.\n\n**Neues Gleichgewicht**\nBleibt die Aufnahme bei 236, geht im neuen Gleichgewicht ebenfalls 236 ins All, denn der Zuwachs ist dann wieder 0.\n\n**Bergwiesen**\n- Temperatur: 11,4 → 12,1 → 12,9 °C, das sind +0,7 und dann +0,8 °C. Sie steigt durchgehend.\n- Kraut: 1 620 → 1 680 → 1 770 m, das sind +60 und +90 m.\n- Käfer: 1 580 → 1 610 → 1 640 m, das sind +30 und +30 m.\n\nBeide Arten wurden weiter oben gefunden, als es wärmer wurde. Das Kraut verschob sich stärker als der Käfer.\n\nDer kühle letzte Sommer (10,8 °C) ist ein einzelnes Jahr und damit Wetter. Er steckt schon im Mittel der letzten sechzehn Jahre und widerlegt den Trend über viele Jahre nicht.\n\n**Höhenabstand zwischen den Funden**\n- Erster Zeitraum: 1 620 − 1 580 = 40 m.\n- Mittlerer Zeitraum: 1 680 − 1 610 = 70 m.\n- Letzter Zeitraum: 1 770 − 1 640 = 130 m.\n\nVom ersten zum mittleren Zeitraum wuchs der Abstand um 70 − 40 = 30 m. Vom mittleren zum letzten wuchs er um 130 − 70 = 60 m. Er wuchs also **vom mittleren zum letzten Zeitraum stärker**. Probe: 90 − 30 = 60, das stimmt.\n\n**B · Unten im Tal**\n\n**Rückgänge**\n- Früher gemähte Wiesen: 27 − 13 = 14 Tage weniger, das sind etwa 52 % (14 : 27).\n- Weiterhin nach der Blüte gemäht: 27 − 25 = 2 Tage weniger, das sind etwa 7 % (2 : 27).\n\n**Prüfung der Sätze**\n- Satz 1 stimmt. Der Rückgang war bei den früher gemähten Wiesen mit 14 gegenüber 2 Tagen viel stärker, also 12 Tage stärker.\n- Satz 2 ist nicht belegt. Die Sommertemperatur stieg in beiden Gruppen gleich stark, der Rückgang war aber sehr unterschiedlich. Die Wärme allein kann den Unterschied daher nicht erklären.\n\n**Was der Vergleich belegt und was nicht**\nAuf den früher gemähten Wiesen wurden die Käfer an deutlich weniger Tagen beim Fressen an den Blüten gesehen. Das belegt nicht, dass es weniger Käfer gibt, denn gezählt wurden Tage mit Beobachtung und nicht die Tiere.\n\n**Zur Ursache**\nDie Temperatur kann höchstens etwa 2 Tage Rückgang erklären, denn so stark ging die Zahl auf den Wiesen zurück, auf denen sich beim Mähen nichts änderte. Selbst das ist nicht bewiesen. Der große Rest von etwa 12 Tagen passt zum Zeitpunkt des Mähens. Wird während der Blüte gemäht, fehlen die Blüten, an denen die Käfer fressen, und zwar genau in der Zeit, in der sie sie brauchen. Mähzeitpunkt und Erwärmung wirken aber beide, und man kann sie nicht vollständig trennen. Dafür müsste man wissen, wie die Wiesen ausgewählt wurden und ob sie sich sonst gleichen. Der Mähzeitpunkt ist daher die wahrscheinlichere Hauptursache, aber nicht endgültig bewiesen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung **„Die Aufzeichnungen der Bergstation“** ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1: Kohlenstoff in der Luft | 3 / 3 | Weg vom Heizöl in die Luft, +22 und +14 Portionen, trotz sinkender Emissionen weiterer Anstieg |\n| A2: Treibhausgasmodell | 3 / 3 | Verdeckte Zahl 236, Treibhausgasregler, zunächst geringere Abstrahlung, neues Gleichgewicht bei 236 |\n| A3: Bergwiesen | 3 / 3 | Kühlen Sommer eingeordnet, Temperatur und Höhen verglichen, Abstandszuwachs 30 m und dann 60 m |\n| B: Mähen im Tal | 3 / 3 | Rückgänge von 14 und 2 Tagen, Erwärmung als alleinige Ursache nicht belegt |\n\nBesonders gut war, dass du Beobachtungstage nicht mit der Zahl der Käfer gleichgesetzt hast. Genau diesen Unterschied hatten wir vorhin bei den Schnecken.\n\n**Ein Punkt zum Schärfen (ohne Abzug):** Du schreibst, die Temperatur könne „höchstens etwa 2 Tage“ erklären und der Rest von 12 Tagen passe zum Mähen. So sauber lässt sich das nicht aufteilen. Erwärmung und Mähen könnten zusammen anders wirken als jedes für sich, und die Wiesengruppen könnten sich auch sonst unterscheiden. Die Musterlösung sagt deshalb: Frühes Mähen schneidet offene Blüten ab und **könnte** die Zeit zum Fressen verkürzt haben. **Welchen Anteil** Erwärmung und Mähen jeweils hatten, **bleibt offen**.\n\nAls Nächstes käme **„Werte hinter Forderungen erkennen“**: Wie trennt man in einem Streit um Naturschutz Tatsachen von Forderungen? Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 21.2
+   }
+  }
+ ]
+}

@@ -1,0 +1,836 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "0e2c582b-689c-51f2-93be-6dc3815dd410",
+ "label": "warmth-speeds-things-up",
+ "title": "Warm geht es schneller",
+ "taskId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+ "contentSha256": "sha256:56780c7bb53f274e03601fa4d73a6fa29fee6cc7c5bab4681dbbf8d88d74b1af",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:61452888e9b018cdaecfc4b1eac95d477b12cc7f9b5de9cfe69197bc213221c5",
+   "sha256": "sha256:929e8ab20acf1c4c668519e006f69e2cea10eb0b17bb0506155949b8ffcd1773",
+   "bytes": 370637,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+     "completed": true,
+     "turn": 15,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 12,
+   "conversation": 3,
+   "stoppedAtGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 13,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:771f3a95de1828b36cf1c6f79cff617f6bd230d6d82eea956089ac7583e31760",
+    "rubricRevision": "sha256:bcfbf9f7d2bc452e5df73a2d5a154f7c6c9caa769be5a96b3f316521645f6fd6",
+    "fingerprint": "sha256:03341910cb872a99c489f3d2bab15bd7cc732d6ccd7d891974bda54d4596260e",
+    "passedAt": "2026-12-26T14:23:46.442170Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 16,
+   "taskCoverage": 1,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:771f3a95de1828b36cf1c6f79cff617f6bd230d6d82eea956089ac7583e31760",
+    "rubricRevision": "sha256:bcfbf9f7d2bc452e5df73a2d5a154f7c6c9caa769be5a96b3f316521645f6fd6",
+    "fingerprint": "sha256:03341910cb872a99c489f3d2bab15bd7cc732d6ccd7d891974bda54d4596260e",
+    "passedAt": "2026-12-26T14:23:46.442170Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+   "toTitle": "Sachmodelle und Denkmodelle unterscheiden",
+   "to": {
+    "block": "what-a-model-experiment-can-show",
+    "unitId": "a656b7d6-01ea-5e23-a834-7207e99c8574"
+   },
+   "turn": 18,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:22:02.862Z",
+   "endedAt": "2026-12-26T14:22:26.490Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:22:27.220Z",
+   "endedAt": "2026-12-26T14:24:06.109Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a1990aa8-5adc-51e5-bc29-3f740749a63f": "Den Einfluss der Temperatur auf Reaktionen erklären",
+  "8f652c31-a6fb-5bcf-92db-fcabf308327d": "Die fehlenden Temperaturen im Klebertest",
+  "97006ef9-0eca-5001-a941-bbc66e581fab": "Sachmodelle und Denkmodelle unterscheiden",
+  "708f321a-d7f3-59c6-9ccb-867407825eb9": "Induktiv und deduktiv schließen"
+ },
+ "cost": {
+  "coachUsd": 0.544,
+  "learnerUsd": 0.0751,
+  "totalUsd": 0.6191
+ },
+ "startedAt": "2026-12-26T14:22:02.862Z",
+ "finishedAt": "2026-12-26T14:24:06.109Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Den Einfluss der Temperatur auf Reaktionen erklären**\n\nNach dem Schulfest leuchtet dein Knicklicht noch. Warum kann es länger leuchten, wenn es eine Weile im Gefrierfach liegt?\n\nBeim Knicken bricht im Stab ein dünnes Glasröhrchen. Zwei Flüssigkeiten mischen sich, reagieren miteinander, und die frei werdende Energie bringt einen Farbstoff zum Leuchten. (Den Stab nie aufschneiden.)\n\nStell dir zwei gleiche Knicklichter vor, die gleichzeitig gestartet werden. Eines liegt in warmem Wasser, das andere in kaltem.\n\n**Was vermutest du:** Welches leuchtet anfangs heller, welches leuchtet länger, und was könnten die Teilchen damit zu tun haben?\n\nEine erste Idee reicht, sie wird nicht bewertet. Wenn du lieber zuerst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97006ef9-0eca-5001-a941-bbc66e581fab"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Einfluss der Temperatur auf Reaktionen erklären\n\nNach dem Schulfest leuchtet dein Knicklicht noch. **Warum kann es länger leuchten, wenn es eine Weile im Gefrierfach liegt?**\n\nBeim Knicken mischen sich im Stab zwei Flüssigkeiten. Die Reaktion zwischen ihnen liefert die Energie für das Leuchten.\n\nStell dir zwei gleiche Knicklichter vor, die du gleichzeitig knickst. Eines legst du in warmes Wasser, das andere in kaltes.\n\n**Was vermutest du:**\n1. Welches leuchtet anfangs heller, und welches leuchtet länger?\n2. Was könnte dabei mit den Teilchen im Stab passieren?\n\nEine erste Idee reicht, sie muss noch nicht stimmen. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97006ef9-0eca-5001-a941-bbc66e581fab"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das Knicklicht im warmen Wasser anfangs heller leuchtet, aber dafür schneller wieder aus ist. Das im kalten Wasser leuchtet schwächer, dafür länger. Vielleicht bewegen sich die Teilchen im Warmen schneller und stoßen öfter zusammen, deshalb läuft die Reaktion schneller ab.",
+   "coach": [
+    "Das passt gut. Du hast richtig vorhergesagt, dass der warme Stab heller leuchtet und früher dunkel ist. Auch „schneller und öfter zusammenstoßen“ stimmt.\n\n**Ein wichtiges Stück kommt noch dazu:** Nicht jeder Zusammenstoß führt zu einer Reaktion. Er muss heftig genug sein, also die **Aktivierungsenergie** aufbringen. In der Wärme schafft das ein **größerer Anteil** der Stöße. Die Energiehürde selbst bleibt gleich. Dass die Stöße häufiger *und* öfter erfolgreich sind, macht den Unterschied so deutlich.\n\nJetzt probier es an einem neuen Fall aus:\n\n### Wie lange bleibt der Code lesbar?\n\nIn einem erfundenen Rätselspiel siehst du einen Code durch ein Fenster mit klarer Flüssigkeit. Beim Start reagieren zwei gelöste Stoffe miteinander. Ein weißer Feststoff entsteht und trübt die Flüssigkeit. Er bleibt in winzigen Körnchen in der Flüssigkeit verteilt. Sobald sich 10 mg davon gebildet haben, verschwindet der Code aus dem Blick.\n\nDie Beispieldaten stammen von zwei gleichen Fenstern mit derselben Füllung. Nur die Temperatur ist verschieden:\n\n| Temperatur | Code verschwindet nach |\n|---|---|\n| 18 °C | 165 s |\n| 30 °C | 70 s |\n\n1. Bei welcher Temperatur läuft die Reaktion schneller? Begründe das mit der Menge des Feststoffs und den Zeiten. Wie viel kürzer ist dort die Lesezeit?\n2. Erkläre mit der Bewegung und den Zusammenstößen der Teilchen, warum sich die Zeiten so stark unterscheiden.\n3. Nach 100 s macht das Spiel ein Foto von jedem Fenster. Auf welchem Foto ist der Code noch zu lesen? Was kannst du für jedes Fenster über die bis dahin entstandene Menge sagen? Kennst du sie genau?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch offen, du kannst also später daran weiterarbeiten. Wähle dafür auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Einfluss der Temperatur auf Reaktionen erklären\n\n**Nach dem Schulfest leuchtet dein Knicklicht noch. Warum kann es länger leuchten, wenn es eine Weile im Gefrierfach liegt?**\n\nIm Stab mischen sich nach dem Knicken zwei Flüssigkeiten. Bei ihrer Reaktion wird Energie frei, die einen Farbstoff zum Leuchten bringt. (Schneide den Stab nie auf.)\n\nStell dir zwei gleiche Knicklichter vor, die gleichzeitig geknickt werden. Eines liegt in warmem Wasser, das andere in kaltem.\n\n- Was würdest du beobachten: Welches leuchtet anfangs heller, und welches leuchtet länger?\n- Was könnte dabei mit den Teilchen im Stab passieren?\n\nSchreib einfach deine erste Vermutung, sie muss noch nicht stimmen. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97006ef9-0eca-5001-a941-bbc66e581fab"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das Knicklicht im warmen Wasser leuchtet anfangs heller, aber dafür nur kürzer. Das im kalten Wasser leuchtet schwächer, dafür länger. Wahrscheinlich bewegen sich die Teilchen im Warmen schneller und stoßen öfter zusammen, deshalb läuft die Reaktion schneller ab und die Stoffe sind früher aufgebraucht.",
+   "coach": [
+    "**Deine Vermutung passt.** Im Warmen leuchtet der Stab anfangs heller, weil pro Sekunde mehr Teilchen reagieren. Dadurch ist der Vorrat früher verbraucht. Dass du das mit schnelleren Teilchen und häufigeren Zusammenstößen erklärst, ist richtig. Ob das schon die ganze Erklärung ist, kannst du an einem neuen Fall prüfen.\n\n### Wie lange bleibt der Code lesbar?\n\nIn einem erfundenen Rätselspiel siehst du einen Code durch ein Fenster mit klarer Flüssigkeit. Beim Start reagieren zwei gelöste Stoffe miteinander. Ein weißer Feststoff entsteht und trübt die Flüssigkeit. Er bleibt in winzigen Körnchen in der Flüssigkeit verteilt. Sobald sich 10 mg davon gebildet haben, verschwindet der Code aus dem Blick.\n\nDie Beispieldaten stammen von zwei gleichen Fenstern mit derselben Füllung. Nur die Temperatur ist verschieden:\n\n| Temperatur | Code verschwindet nach |\n|---|---|\n| 18 °C | 165 s |\n| 30 °C | 70 s |\n\n1. Bei welcher Temperatur läuft die Reaktion schneller? Begründe das mit der Menge des Feststoffs und den Zeiten. Wie viel kürzer ist dort die Lesezeit?\n2. Erkläre mit der Bewegung und den Zusammenstößen der Teilchen, warum sich die Zeiten so stark unterscheiden.\n3. Nach 100 s macht das Spiel ein Foto von jedem Fenster. Auf welchem Foto ist der Code noch zu lesen? Was kannst du für jedes Fenster über die bis dahin entstandene Menge sagen? Kennst du sie genau?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schneller bei 30 °C.**\nIn beiden Fenstern müssen 10 mg Feststoff entstehen, bis der Code verschwindet.\n- 18 °C: 10 mg in 165 s, also etwa 10 : 165 ≈ 0,06 mg pro s.\n- 30 °C: 10 mg in 70 s, also etwa 10 : 70 ≈ 0,14 mg pro s.\n\nBei 30 °C entsteht dieselbe Menge in kürzerer Zeit, also läuft die Reaktion dort schneller. Die Lesezeit ist 165 s − 70 s = 95 s kürzer. Das sind etwa 58 % weniger (95 : 165 ≈ 0,58). Die Reaktion ist ungefähr 2,4-mal so schnell (165 : 70 ≈ 2,36).\n\n**2. Erklärung mit den Teilchen.**\nBei 30 °C bewegen sich die gelösten Teilchen schneller. Sie stoßen deshalb pro Sekunde öfter zusammen. Außerdem haben die Teilchen mehr Energie, daher führen mehr Zusammenstöße zu einer Reaktion. Beides zusammen erklärt, warum schon 12 °C Unterschied die Zeit so stark verkürzen. Mit den häufigeren Stößen allein wäre der Unterschied vermutlich kleiner. Das ist ein Zusatz zu meiner ersten Antwort beim Knicklicht.\n\n**3. Foto nach 100 s.**\n- 18 °C: Der Code ist noch lesbar, denn 100 s < 165 s. Es sind also weniger als 10 mg entstanden. Wenn die Menge gleichmäßig wächst, wären es etwa 0,06 mg/s · 100 s ≈ 6 mg. Das ist aber nur eine grobe Schätzung. Ich kenne die Menge nicht genau, denn die Reaktion könnte sich mit der Zeit verlangsamen, weil Ausgangsstoffe verbraucht werden.\n- 30 °C: Der Code ist nicht mehr lesbar, denn 100 s > 70 s. Es sind also mindestens 10 mg entstanden. Wie viel mehr, weiß ich nicht genau. Bei gleichmäßigem Wachstum wären es etwa 0,14 mg/s · 100 s ≈ 14 mg. Vielleicht sind aber schon Ausgangsstoffe knapp, und es ist weniger.\n\nGenau weiß ich nur: bei 18 °C unter 10 mg, bei 30 °C mindestens 10 mg.",
+   "coach": [
+    "**Sehr gut gelöst. Meiner Einschätzung nach beherrschst du das Lernziel, und es ist als gemeistert gespeichert.**\n\n- **Vergleich:** Du hast richtig aus den Zeiten bis zur gleichen Menge Feststoff geschlossen, dass die Reaktion bei 30 °C schneller läuft. Die 95 s stimmen.\n- **Teilchen:** Du hast häufigere *und* wirksamere Zusammenstöße genannt. Genauer gesagt erreicht im Warmen ein größerer **Anteil** der Stöße die nötige Aktivierungsenergie. Die Energiehürde selbst bleibt gleich.\n- **Fotos:** Du hast sauber getrennt, was sicher ist (unter bzw. mindestens 10 mg) und was nur geschätzt ist.\n\nEine Feinheit zu 18 °C: Falls die Reaktion mit der Zeit langsamer wird, waren nach 100 s eher **mehr** als 6 mg entstanden. Dann läuft sie nämlich am Anfang schneller als im Durchschnitt.\n\nAls Nächstes ist die Abschlussaufgabe **„Die fehlenden Temperaturen im Klebertest“** vorgeschlagen. Die löst du wie eine kleine Klassenarbeit allein und ohne Hilfen. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8f652c31-a6fb-5bcf-92db-fcabf308327d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Temperaturen im Klebertest\n\nDas ist jetzt wie eine kleine Klassenarbeit mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab.\n\n---\n\n### A · Kleber für Modellflugzeuge\n\nFür die Flügel braucht die Werkstatt einen Kleber aus zwei Flüssigkeiten. Sie heißen Harz und Härter. Sie reagieren miteinander und der Kleber wird fest. Dabei wird Härter verbraucht. Neuer Härter entsteht nicht. Du wertest nur die Beispieldaten aus.\n\nJede Probe startet mit 80 mg Härter und gleich viel Harz wie die anderen. Die Temperaturen bleiben konstant. Alle Versuchsbedingungen, die nicht in der Tabelle stehen, sind gleich.\n\n| Probe | Temperatur | Katalysator | Härter übrig nach 8 min |\n| --- | --- | --- | --- |\n| P | 12 °C | nein | 63 mg |\n| Q | 24 °C | nein | 45 mg |\n| R | 12 °C | ja | 31 mg |\n\n**A1.** Eignen sich Q und R für einen fairen Temperaturvergleich? Begründe. Wähle das passende Paar und berechne, wie viel Härter jeweils reagiert hat. Was folgt daraus für den Einfluss der Temperatur auf das Reaktionstempo?\n\n**A2.** Erkläre den Unterschied im fairen Paar mit der Bewegung und den Zusammenstößen der Teilchen. Vergleiche die nötige Aktivierungsenergie und den Anteil der Zusammenstöße, bei denen die Energie dafür ausreicht. Warum reagiert auch in der kühleren Probe Härter?\n\n**A3.** Das Labor wiederholte den Test mit zwei weiteren Proben X und Y ohne Katalysator. Jede blieb bei einer der beiden Temperaturen aus der Tabelle. Misst das Labor unter gleichen Bedingungen nach derselben Zeit, erhält es in diesem Beispiel denselben Wert. In X waren nach **5 min** noch 56 mg Härter übrig, in Y nach **13 min** noch 54 mg. Welche Temperatur hatte jede Probe? Schließe für jede die andere Temperatur mit den Messzeiten und der Tabelle aus. Wie viel Härter hatte bis zur jeweiligen Messung reagiert?\n\n### B · Eine andere Klebersorte\n\nIn diesem vereinfachten Beispiel prüft das Labor zwei gleiche Portionen S und T bei verschiedenen Temperaturen. In jeder Portion reagieren schließlich alle 72 mg Härter mit dem Harz. Aus jedem Milligramm Härter entstehen zusammen mit dem Harz 4 mg des neuen Stoffes.\n\nEine erfundene Notiz lautet: „Nach 9 min sind in S 96 mg des neuen Stoffes entstanden, in T 48 mg. S liefert also auch am Ende doppelt so viel.“\n\nDie Messwerte stimmen. Gilt „doppelt so viel“ bei der Messung und am Ende? Berechne dazu, wie viel vom neuen Stoff in jeder Portion insgesamt entsteht und wie viel nach der Messung noch dazukommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97006ef9-0eca-5001-a941-bbc66e581fab"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Klebertest**\n\n**A1.**\nQ und R eignen sich nicht für einen fairen Temperaturvergleich. Sie unterscheiden sich in zwei Dingen: Q hat 24 °C ohne Katalysator, R hat 12 °C mit Katalysator. Man wüsste nicht, ob der Unterschied von der Temperatur oder vom Katalysator kommt.\n\nDas faire Paar ist P und Q. Beide haben keinen Katalysator, und nur die Temperatur ist verschieden.\n- P (12 °C): 80 mg − 63 mg = 17 mg Härter reagiert\n- Q (24 °C): 80 mg − 45 mg = 35 mg Härter reagiert\n\nProbe: 17 + 63 = 80 und 35 + 45 = 80. Das stimmt.\n\nIn derselben Zeit (8 min) reagiert bei 24 °C etwa doppelt so viel (35 : 17 ≈ 2,1). Die höhere Temperatur macht die Reaktion also schneller.\n\n**A2.**\nBei 24 °C bewegen sich die Teilchen schneller. Sie stoßen pro Sekunde öfter zusammen. Außerdem hat ein größerer Anteil der Zusammenstöße genug Energie für die Aktivierungsenergie. Die nötige Aktivierungsenergie ist in P und Q gleich, denn es ist dieselbe Reaktion ohne Katalysator. Nur der Anteil der Stöße, bei denen die Energie reicht, ist bei 24 °C größer.\n\nAuch bei 12 °C reagiert Härter. Die Teilchen haben nicht alle gleich viel Energie. Ein kleiner Teil der Zusammenstöße erreicht auch dort die Aktivierungsenergie. Es sind nur weniger, deshalb läuft die Reaktion langsamer.\n\n**A3.**\nReagiert hat jeweils: X: 80 − 56 = 24 mg nach 5 min. Y: 80 − 54 = 26 mg nach 13 min.\n\nHärter wird nur verbraucht und nicht neu gebildet. Die reagierte Menge kann deshalb mit der Zeit nur wachsen oder gleich bleiben.\n\n- **X:** Bei 12 °C waren nach 8 min erst 17 mg reagiert (P). Nach 5 min wären es höchstens 17 mg. X hat aber schon 24 mg. Also kann X nicht 12 °C haben. Bei 24 °C ist 24 mg nach 5 min möglich, denn Q hat nach 8 min 35 mg. **X hatte 24 °C.**\n- **Y:** Bei 24 °C waren nach 8 min schon 35 mg reagiert (Q). Nach 13 min müssten es mindestens 35 mg sein. Y hat aber nur 26 mg. Also kann Y nicht 24 °C haben. Bei 12 °C passt es: nach 13 min mindestens 17 mg, und 26 mg ist mehr als 17 mg. **Y hatte 12 °C.**\n\n**B.**\nInsgesamt entsteht in jeder Portion gleich viel: 72 mg · 4 = 288 mg des neuen Stoffes.\n\n- S: nach 9 min 96 mg, danach kommen noch 288 − 96 = 192 mg dazu. Das sind 1/3 des Gesamten.\n- T: nach 9 min 48 mg, danach kommen noch 288 − 48 = 240 mg dazu. Das sind 1/6 des Gesamten.\n\nBei der Messung nach 9 min stimmt „doppelt so viel“ (96 : 48 = 2). Am Ende gilt es nicht, denn beide Portionen liefern je 288 mg, also gleich viel. Die Temperatur ändert das Tempo, aber nicht die Gesamtmenge, weil in beiden Portionen alle 72 mg Härter reagieren. T ist nur später am Ziel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nDie Aufgabe ist meiner Einschätzung nach gemeistert und gespeichert. Damit ist auch die Einheit **„Warm geht es schneller“** abgeschlossen.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Fairer Vergleich | 3 / 3 | Q und R wegen des Katalysators verworfen, P und Q gewählt, 17 mg und 35 mg berechnet und auf die schnellere Reaktion geschlossen |\n| **A2** Teilchen | 3 / 3 | Schnellere Teilchen, gleiche Energiehürde, größerer Anteil wirksamer Stöße, und erklärt, warum auch bei 12 °C etwas reagiert |\n| **A3** Rückwärtsfrage | 3 / 3 | X = 24 °C und Y = 12 °C, beide Gegenfälle mit den Messzeiten ausgeschlossen, 24 mg und 26 mg berechnet |\n| **B** Notiz prüfen | 3 / 3 | Den doppelten Wert als Zwischenstand erkannt, je 288 mg am Ende, noch 192 mg bzw. 240 mg offen |\n\n**Zum Vergleich mit der Musterlösung:** Sie argumentiert in A3 mit dem übrigen Härter („der Rest kann nicht wachsen“), du mit der reagierten Menge („sie kann nur wachsen oder gleich bleiben“). Beides ist dieselbe Überlegung und gleich gut.\n\n**Eine Formulierung in B** solltest du schärfen, auch wenn sie keinen Punkt kostet. Bei S steht „danach kommen noch 192 mg dazu. Das sind 1/3 des Gesamten.“ Das Drittel gehört zu den schon entstandenen **96 mg**. Die fehlenden 192 mg sind **2/3**. Ebenso gehört bei T das Sechstel zu den 48 mg.\n\nAls Nächstes ist **„Sachmodelle und Denkmodelle unterscheiden“** vorgeschlagen. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Klebertest-Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f652c31-a6fb-5bcf-92db-fcabf308327d",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "97006ef9-0eca-5001-a941-bbc66e581fab"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sachmodelle und Denkmodelle unterscheiden\n\nBevor wir einsteigen: **9 Lernkarten** dieser Einheit sind fällig.\n\nMöchtest du zuerst die Karten üben, oder sollen wir direkt mit dem neuen Thema beginnen? Darin geht es um die Frage, wie ein Stapel Spielkarten erklären kann, warum ein Bleistift schreibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "708f321a-d7f3-59c6-9ccb-867407825eb9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97006ef9-0eca-5001-a941-bbc66e581fab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.7
+   }
+  }
+ ]
+}

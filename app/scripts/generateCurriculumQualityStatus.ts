@@ -1378,6 +1378,9 @@ export const routeProfileDefinitions: RouteProfile[] = [
       '404ac698-bd44-5231-b126-6ac6c6f92bc6',
       'fe18fe15-d5ab-55df-aa6d-0fbd07734ea7',
       'ddf1d43e-dbfe-5382-a32a-5261240016c4',
+      // Working with a computer model and the value of chemical knowledge, two requirements of the KMK standards.
+      '2bdbe375-ca55-5a03-a75f-1c7656c5e5c6',
+      '6c70d7d8-9e9f-58e6-9b80-64415e54ee93',
     ],
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymChemistrySek2Goal(goal)

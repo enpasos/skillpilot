@@ -1,0 +1,833 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "0f9d4212-2f52-5e5a-bfc7-b9b96c016547",
+ "label": "chemical-knowledge-in-everyday-life-and-at-work",
+ "title": "Chemisches Wissen im Alltag und im Beruf",
+ "taskId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+ "contentSha256": "sha256:82731be97dc5eeebbefb2d25d78e1b1c4f1cdc01e97d366dfab420f73b6f9bcb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3229aa90f25e138cc0fd7ab1d10bef18f59d2b5554ef456d842abde2362bceee"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-82a00a03",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "an-equilibrium-on-the-computer",
+   "chemical-knowledge-in-everyday-life-and-at-work",
+   "concentration-from-depth-of-colour"
+  ],
+  "leftOpen": [
+   "Prüfung: Fotometrische Konzentrationsbestimmungen auswerten"
+  ],
+  "status": "stalled",
+  "turns": 66,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-82a00a03/manual/walk-manual-transcript-66.json",
+   "finalSha256": "sha256:0be3d8910a9e609ee71d4bca3d862af07f2e30097ca95c266f043e1492547a28",
+   "sha256": "sha256:de1bebb8748cd091c0ed2db5037819a5a3d3afc868a5e098100cdb602ca64696",
+   "bytes": 315739,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 34
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+     "completed": true,
+     "turn": 39,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 36,
+   "conversation": 5,
+   "stoppedAtGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 37,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cc2dc9166df6bca84ee92e4057238c28ab2d5555495aa61501e5ade52845d1cf",
+    "rubricRevision": "sha256:f2d481e5f7424259cf8e7867f2d48c0bf22def2ff9a57ac4473e33d569f8dd6a",
+    "fingerprint": "sha256:e87993d76e9dc9e681afa3886e417e6d76631c49187a4ae6349dfb3fb45b3704",
+    "passedAt": "2026-12-26T14:33:21.933972Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 0.992,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cc2dc9166df6bca84ee92e4057238c28ab2d5555495aa61501e5ade52845d1cf",
+    "rubricRevision": "sha256:f2d481e5f7424259cf8e7867f2d48c0bf22def2ff9a57ac4473e33d569f8dd6a",
+    "fingerprint": "sha256:e87993d76e9dc9e681afa3886e417e6d76631c49187a4ae6349dfb3fb45b3704",
+    "passedAt": "2026-12-26T14:33:21.933972Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+   "toTitle": "Komplexe chemische Quellen selbstständig erschließen",
+   "to": {
+    "block": "what-comes-after-crude-oil",
+    "unitId": "6056b435-f6e7-5833-953c-3770a9d708e2"
+   },
+   "turn": 42,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 34,
+   "goalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 42,
+   "goalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:27:33.749Z",
+   "endedAt": "2026-12-26T14:31:39.490Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:31:40.387Z",
+   "endedAt": "2026-12-26T14:33:42.442Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c3678f24-5579-5413-944c-7397fc5f189b": "Den Wert chemischen Wissens beurteilen",
+  "6c70d7d8-9e9f-58e6-9b80-64415e54ee93": "Das letzte Plakat der Theatergruppe",
+  "ac8b6c0f-98b2-5092-806d-d9498efbfa35": "Komplexe chemische Quellen selbstständig erschließen",
+  "ba621c67-b750-5e45-ab37-a51ea45e3ccf": "Fotometrische Konzentrationsbestimmungen auswerten",
+  "d8278556-1b49-53d0-b35d-7f04df5687bf": "Kupfer im ersten Glas"
+ },
+ "cost": {
+  "coachUsd": 0.5663,
+  "learnerUsd": 0.1039,
+  "totalUsd": 0.6702
+ },
+ "startedAt": "2026-12-26T14:27:33.749Z",
+ "finishedAt": "2026-12-26T14:33:42.442Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Fotometrische Konzentrationsbestimmungen auswerten**\n\nIn Deutschland darf Trinkwasser höchstens 50 mg/L Nitrat enthalten. Nitrat ist aber farblos. Wie findet man heraus, wie viel davon in einer Wasserprobe steckt?\n\nDer Trick: Im Labor bildet man aus dem Nitrat einen purpurroten Farbstoff. Je mehr Nitrat vorhanden ist, desto kräftiger wird die Farbe. Ein **Fotometer** schickt Licht einer bestimmten Wellenlänge durch die Lösung und misst, wie viel ankommt. Daraus ergibt sich die **Extinktion**:\n\n$$E=\\lg\\frac{I_0}{I}$$\n\nDabei ist $I_0$ die Lichtintensität vor dem Messgefäß und $I$ die dahinter.\n\nAm Ende sollst du vier Dinge können:\n\n1. eine passende Wellenlänge wählen,\n2. eine Kalibriergerade erstellen,\n3. daraus eine Konzentration bestimmen,\n4. beurteilen, wie verlässlich das Ergebnis ist.\n\n**Zum Einstieg:** Für den Farbstoff wurde bei gleicher Konzentration gemessen (Leerwert schon abgezogen):\n\n| Wellenlänge | 500 nm | 540 nm | 580 nm |\n|---|---|---|---|\n| Extinktion $E$ | 0,38 | 0,64 | 0,21 |\n\n**Bei welcher Wellenlänge würdest du die Konzentrationen messen, und warum?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac8b6c0f-98b2-5092-806d-d9498efbfa35"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Coach bietet mehrere Lernziele zur Wahl an, also antworte ich nur mit dem einen Wort.\n\nweiter",
+   "coach": [
+    "**Dein aktives Lernziel: Den Wert chemischen Wissens beurteilen**\n\nHier geht es darum, wann chemisches Wissen eine Entscheidung wirklich verändert und wann eine gute Regel genügt. Ein kurzes Beispiel: Für helle Apfelspalten am Obststand reicht die Regel „erst kurz vor dem Verteilen schneiden“. Eine Großküche, die früher schneiden muss, sollte dagegen verstehen und prüfen, was das Bräunen bremst.\n\n**Jetzt du: Die flachen Brötchen**\n\nIn einer erfundenen Bäckerei bleiben die Weizenbrötchen flach. Hefe wandelt Zucker um, dabei entsteht das Gas Kohlenstoffdioxid. Im Teig bildet Eiweiß aus dem Mehl ein dehnbares Netz, das die Gasblasen festhält. So geht der Teig auf.\n\nDie Bäckerin könnte beim nächsten Mal mehr Hefe nehmen. Die Müllerin bietet ein anderes Mehl an, das mehr kostet.\n\n1. Was müssen die beiden wissen, um diese Vorschläge zu beurteilen? Warum reicht die Höhe der Brötchen allein dafür nicht?\n2. Die Müllerin vergleicht gleich große Teigportionen, nur das Mehl unterscheidet sich. In derselben Zeit entsteht gleich viel Gas, aber aus dem Teig mit dem bisherigen Mehl entweicht mehr davon. Was rätst du der Bäckerin, auch mit Blick auf den Preis? Was trägt die Müllerin mit ihrem Vergleich zur Entscheidung bei? Was hätten beide ohne ihn vielleicht anders gemacht?\n3. Zu Hause gelingen die Brötchen mit dem Mehl, das auf der Packung genannt ist, nach Rezept. Wie viel von diesem Wissen braucht man dort, und wann könnte sich das ändern?\n\nAntworte in deinen eigenen Worten, Stichpunkte reichen. Wenn du erst eine Erklärung oder ein weiteres Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+      "expectedStateVersion": 23,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac8b6c0f-98b2-5092-806d-d9498efbfa35"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was müssen die beiden wissen?**\n- Die Bäckerin muss wissen, *warum* die Brötchen flach bleiben. Mögliche Ursachen: Es entsteht zu wenig Gas (Hefe schwach, zu kalt, zu wenig Zucker). Oder es entsteht genug Gas, aber das Eiweißnetz hält es nicht gut genug fest.\n- Die Höhe allein zeigt nur, dass etwas schiefgeht, nicht was. Mehr Hefe hilft nur, wenn zu wenig Gas entsteht. Ein teureres Mehl hilft nur, wenn das Netz das Problem ist.\n\n**2. Rat an die Bäckerin**\n- Im Vergleich entsteht gleich viel Gas, aber beim bisherigen Mehl entweicht mehr. Das Gas ist also nicht das Problem, sondern das Festhalten. Mehr Hefe würde wahrscheinlich wenig bringen, denn es würde auch mehr Gas entweichen.\n- Ich rate ihr, das neue Mehl zu testen, am besten erst mit einer kleinen Charge. Wenn die Brötchen damit hoch werden, lohnt sich der höhere Preis, denn flache Brötchen kann sie schlechter verkaufen.\n- Die Müllerin trägt bei, dass nur das Mehl verändert wurde. Dadurch weiß man, dass der Unterschied am Mehl liegt und nicht an Hefe, Temperatur oder Zeit.\n- Ohne den Vergleich hätte die Bäckerin vielleicht mehr Hefe gekauft, die nichts gebracht hätte, oder das teure Mehl, ohne zu wissen, ob es wirkt. Sie hätte auch raten können, ohne die Ursache zu kennen.\n\n**3. Zu Hause**\n- Dort braucht man kaum Chemiewissen. Rezept und genanntes Mehl genügen als gute Regel, weil die Bedingungen immer gleich sind.\n- Es ändert sich, wenn etwas vom Rezept abweicht oder schiefgeht: anderes Mehl (z. B. Vollkorn oder Dinkel), weniger Zeit, kältere oder wärmere Küche, alte Hefe, oder wenn man Brötchen vorbereiten und länger lagern will. Dann hilft es zu wissen, was Gas und Eiweißnetz machen, um die Ursache zu finden.",
+   "coach": [
+    "**Sehr gut.** Du trennst sauber zwischen zu wenig Gas und zu viel Gasverlust und zeigst so, warum die Höhe allein nichts über die Ursache sagt. Auch dein Rat passt: erst eine kleine Charge testen, dann über den Preis entscheiden. Bei Teil 3 hast du gut abgewogen, wann das Rezept reicht und wann eigenes Wissen hilft.\n\nEin Punkt ist noch offen: Du hast erklärt, was die **Bäckerin** ohne den Vergleich vielleicht anders gemacht hätte, aber noch nicht, was er für die **Müllerin** in ihrem Beruf ändert.\n\n**Was hätte die Müllerin ohne ihren Vergleich womöglich anders entschieden oder geraten? Und welches Wissen und Können braucht sie, damit sie sich auf das Ergebnis verlassen kann?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die jetzige Lernsitzung läuft nach 24 Stunden ab. Schöne Feiertage noch! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Wert chemischen Wissens beurteilen\n\nEs geht darum, wo chemisches Wissen eine Entscheidung wirklich verändert, im Alltag und in verschiedenen Berufen, und wo eine einfache Regel schon reicht.\n\n**Ein Beispiel zum Einstieg:** Am Obststand der Schule soll es in der Pause Apfelspalten geben. Du kannst sie morgens zu Hause schneiden oder erst kurz vor der Pause. Wenn du nur an die Warteschlange denkst, schneidest du sie morgens.\n\nBeim Schneiden werden aber Zellen verletzt. An der Schnittfläche kommen Stoffe aus dem Apfel mit Sauerstoff in Kontakt. Ein Enzym beschleunigt ihre Umwandlung, und es entstehen braune Farbstoffe.\n\n**Deine erste Idee:** Auf dem Zettel für den Stand steht schon: „Erst kurz vor dem Verteilen schneiden.“ Eine Köchin in einer Großküche muss dagegen viele Portionen vorbereiten und kann sie nicht alle in letzter Minute schneiden.\n\nWarum kommt man am Obststand auch ohne chemisches Wissen gut zurecht, und wobei würde dieses Wissen der Köchin helfen?\n\nEine Vermutung reicht völlig. Wenn du lieber erst eine Erklärung oder ein durchgesprochenes Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac8b6c0f-98b2-5092-806d-d9498efbfa35"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Am Obststand reicht die einfache Regel „erst kurz vorher schneiden“, weil man damit das Braunwerden schon vermeidet, ohne zu wissen, warum es passiert. Die Köchin müsste die Äpfel vorher schneiden, und da würde ihr das Wissen helfen, dass Sauerstoff und das Enzym das Braunwerden verursachen. Sie könnte die Schnittflächen zum Beispiel mit Zitronensaft beträufeln oder die Spalten in Wasser legen, damit weniger Sauerstoff drankommt.",
+   "coach": [
+    "Das passt. Am Stand steckt das Wissen schon in der Regel. Die Köchin kann mit der Regel allein wenig anfangen, weil sie früher schneiden muss. Wer die Ursache kennt, kann gezielt nach anderen Wegen suchen.\n\nEine Ergänzung: Wasser hält tatsächlich Sauerstoff fern. Zitronensaft wirkt vor allem anders: Seine Säure bremst das Enzym, und das enthaltene Vitamin C macht die ersten Reaktionsprodukte wieder rückgängig, bevor braune Farbstoffe entstehen. Ob sich das bei ihrer Apfelsorte lohnt, könnte die Köchin mit einem Vergleich behandelter und unbehandelter Spalten prüfen.\n\nJetzt ein neuer Fall, den du selbst durchdenkst:\n\n**Die flachen Brötchen**\n\nIn einer erfundenen Bäckerei bleiben die Weizenbrötchen flach. Hefe wandelt Zucker um. Dabei entsteht das Gas Kohlenstoffdioxid. Im Teig bildet Eiweiß aus dem Mehl ein dehnbares Netz. Es hält Gasblasen fest. So geht der Teig auf.\n\n1. Die Bäckerin könnte beim nächsten Mal mehr Hefe nehmen. Die Müllerin bietet ein anderes Mehl an, das mehr kostet. Was müssen die beiden wissen, um die Vorschläge zu beurteilen? Erkläre, warum die Höhe der Brötchen allein dafür nicht reicht.\n2. Die Müllerin vergleicht gleich große Teigportionen. Nur das Mehl unterscheidet sich. In derselben Zeit entsteht gleich viel Gas. Aus dem Teig mit dem bisherigen Mehl entweicht mehr davon. Welchen Rat gibst du der Bäckerin, wenn du auch den Preis bedenkst? Was trägt die Müllerin mit ihrem Vergleich zur Entscheidung bei? Erkläre für beide, was sie sonst vielleicht anders gemacht hätten.\n3. Zu Hause gelingen die Brötchen mit dem auf der Packung genannten Mehl nach Rezept. Wie viel von diesem Wissen braucht man dort? Begründe, wann sich das ändern könnte.\n\nDu kannst alles auf einmal beantworten oder Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Beide müssen wissen, warum die Brötchen flach bleiben. Entsteht zu wenig Gas, könnte mehr Hefe helfen. Entweicht das Gas, weil das Eiweißnetz schlecht hält, bringt mehr Hefe nichts, denn es entsteht mehr Gas, das trotzdem entweicht. Dann könnte eher das andere Mehl helfen. Die Höhe allein sagt nur, dass etwas nicht stimmt, aber nicht, ob zu wenig Gas entsteht oder zu viel entweicht. Beide Ursachen sehen am Ende gleich aus.\n\n**2.** Der Vergleich zeigt, dass in derselben Zeit gleich viel Gas entsteht und beim bisherigen Mehl mehr entweicht. Also liegt das Problem beim Netz und nicht bei der Hefe. Mein Rat an die Bäckerin: nicht mehr Hefe kaufen, sondern das teurere Mehl ausprobieren. Dabei sollte sie rechnen, was es pro Brötchen mehr kostet. Das lohnt sich, wenn die Mehrkosten kleiner sind als der Verlust durch flache Brötchen, die sich schlechter verkaufen. Die Müllerin liefert mit ihrem Vergleich die Ursache, die nur ein Versuch mit gleichen Portionen und nur einem Unterschied zeigen kann. Die Bäckerin hätte sonst vielleicht mehr Hefe genommen, ohne dass es etwas ändert. Die Müllerin hätte ihr Mehl nur behaupten können, ohne Beleg.\n\n**3.** Zu Hause reicht die Regel: das Mehl von der Packung nehmen und nach Rezept arbeiten. Man braucht fast kein chemisches Wissen, weil das Rezept es schon enthält. Das ändert sich, wenn etwas schiefgeht oder man etwas abwandelt, zum Beispiel ein anderes Mehl nimmt, die Menge ändert oder die Brötchen trotz Rezept flach bleiben. Dann hilft das Wissen, die Ursache zu finden: zu wenig Gas oder ein Netz, das nicht hält.",
+   "coach": [
+    "Stark gelöst. **Das Lernziel „Den Wert chemischen Wissens beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **Ursache:** Du hast sauber getrennt zwischen zu wenig Gas und zu viel entweichendem Gas. Beides ergibt flache Brötchen, deshalb reicht die Höhe allein nicht.\n- **Berufe:** Du hast gezeigt, wie der Vergleich die Entscheidung der Bäckerin ändert (anderes Mehl statt mehr Hefe), den Preis einbezogen und erklärt, was die Müllerin damit belegen kann.\n- **Alltag:** Das Rezept genügt, solange alles nach Plan läuft. Eigenes Wissen hilft, wenn du etwas abwandelst oder etwas schiefgeht.\n\nEin kleiner Zusatz zu deinem Rat: Ob das teurere Mehl wirklich besser hält, sollte auch für dieses Mehl ein Vergleich unter gleichen Bedingungen zeigen. Dass das bisherige Mehl viel Gas verliert, belegt das noch nicht.\n\nAls Nächstes schlage ich **„Das letzte Plakat der Theatergruppe“** vor. Das ist die Abschlussprüfung zu dieser Einheit, die du ohne Hilfen bearbeitest und einmal vollständig abgibst.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3678f24-5579-5413-944c-7397fc5f189b",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ac8b6c0f-98b2-5092-806d-d9498efbfa35"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das letzte Plakat der Theatergruppe\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teile.\n\n---\n\nDie Theatergruppe verleiht ihr einziges handgeschriebenes Plakat für eine Ausstellung. Danach hängt eine Kopie im Schulhaus. Alle Fälle, Angebote und Messwerte sind erfunden.\n\n## A · Vor, während und nach der Ausstellung\n\n### Aufbewahrung\n\nBis zur Eröffnung und später wieder bewahrt ein Gruppenmitglied das Blatt zu Hause auf. Aus saurem Karton können Säuren auf Papier übergehen. Sie können es mit der Zeit brüchig machen. Die Gruppe hat eine feste Mappe aus Karton. Wie der Karton zusammengesetzt ist, weiß sie nicht. Eine ebenso feste neue Mappe kostet 12 Euro. Eine Fachkraft hat die neue für den dauernden Kontakt mit diesem Blatt empfohlen.\n\nWelche Mappe empfiehlst du für die wenigen Tage vor der Ausstellung und für die Jahre danach? Wäge Kosten und Schadensrisiko ab. Vergleiche mit einer Wahl allein nach Festigkeit und Preis. Wie weit reicht hier der Rat der Fachkraft?\n\n### Beleuchtung\n\nDas Plakat ist mit roter und schwarzer Tinte beschriftet. Licht kann den roten Farbstoff dauerhaft so verändern, dass die Schrift verblasst. Die Veranstaltungstechnikerin misst, wie viel Licht auf das Blatt fällt. Diese Beleuchtungsstärke gibt sie in Lux an. Bleibt der Wert gleich, multipliziert sie ihn mit der Leuchtdauer in Stunden. So erhält sie die Belastung in Luxstunden. Beim Dimmen der Lampe bleibt die Lichtfarbe gleich. Ist sie aus, bleibt der Raum dunkel.\n\n| Angaben für die vergangene Ausstellungswoche | Wert |\n| --- | --- |\n| Beleuchtungsstärke bei eingeschalteter Lampe (konstant) | 150 lx |\n| Öffnungszeit mit Licht | 36 h |\n| Gemessene Belastung | 8100 lx·h |\n\nWie lange brannte die Lampe außerhalb der Öffnungszeit? Für die nächste Woche mit gleicher Öffnungszeit fordert die Gruppe höchstens 6300 lx·h. Bei 150 lx können mehr Gäste die Schrift lesen als bei 100 lx. Die Technikerin kann eine Zeitschaltung nutzen. Vergleiche die Belastung bei beiden Helligkeiten während der Öffnungszeit. Wie würdest du die Beleuchtung innerhalb und außerhalb der Öffnungszeiten planen? Wäge Lesbarkeit und Belastung unter der Vorgabe der Gruppe ab. Beurteile, was das Wissen über den Farbstoff gegenüber einer Wahl allein nach Lesbarkeit ändert.\n\n### Klebestreifen\n\nNach der Ausstellung soll ein alter Klebestreifen auf der Rückseite ab. Eine Papierrestauratorin könnte ihn mit einem feuchten Verfahren leichter lösen. Dabei kann Feuchtigkeit bis zur Schrift gelangen. Lösliche Farbstoffe können mit ihr wandern. Die Restauratorin prüft beide Tinten an einem Rest desselben Papiers, den die Gruppe am selben Tag wie das Plakat beschriftet hat. Bei gleicher Feuchtigkeit und Einwirkzeit verläuft die rote Schrift. Die schwarze bleibt scharf. Beide bleiben an trockenen Vergleichsstellen scharf. Eine trockene Behandlung braucht länger und kann Papierfasern abheben. Der Streifen darf vorerst bleiben.\n\nWas rätst du der Restauratorin? Beurteile anhand beider Tinten, was ihr die Probe gegenüber einer Wahl allein nach Arbeitszeit bringt. Wäge Aufwand und möglichen Schaden ab. Warum bleibt beim Original etwas unsicher?\n\n## B · Die Kopie im Flur\n\nFür die Kopie liegen zwei Angebote vor. Auf dem günstigeren steht „Druck ohne Chemie“. Beim teureren blieb die Schrift in einer Probe nach häufigem trockenem Reiben lesbar. Für den günstigen Druck fehlt diese Prüfung. Im Flur streifen oft Taschen das Blatt.\n\nEine erfundene Notiz lautet: „Die Reibeprobe passt zum Flur. Doch der günstige Druck kommt ohne Chemie aus. Also hält er mindestens ebenso gut. Wer Chemie kann, trifft hier auch ohne weitere Angaben sicher die bessere Wahl.“\n\nPrüfe die Notiz. Wie würdest du vor der Bestellung die Lesbarkeit beider Drucke nach dem Reiben fair vergleichen? Begründe, wie viel eigenes chemisches Wissen die Gruppe für diese Entscheidung braucht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac8b6c0f-98b2-5092-806d-d9498efbfa35"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A · Vor, während und nach der Ausstellung\n\n### Aufbewahrung\n\nIch empfehle die neue Mappe für die Tage vor der Ausstellung und für die Jahre danach. Die alte Mappe könnte sauer sein, wir wissen es aber nicht. Wenige Tage bergen vermutlich ein kleines Risiko, weil Säure nur langsam übergeht. Über Jahre wird das Risiko aber größer. Das Plakat ist ein Unikat, und ein Schaden am Papier lässt sich nicht rückgängig machen. 12 Euro sind dagegen wenig, und mit nur einer Mappe vermeide ich den Wechsel. Nach Festigkeit und Preis allein würde ich die alte Mappe nehmen, denn sie ist gleich fest und kostenlos. Dabei fiele das Säurerisiko ganz weg.\n\nDer Rat der Fachkraft gilt für den dauernden Kontakt mit diesem Blatt, also für die Jahre danach. Er sagt nicht, dass die alte Mappe sauer ist, und auch nichts über die paar Tage. Das könnte man mit einem pH-Test der alten Mappe klären.\n\n### Beleuchtung\n\n**Außerhalb der Öffnungszeit:** 8100 lx·h : 150 lx = 54 h Brenndauer. Davon waren 36 h Öffnungszeit, also brannte die Lampe 54 − 36 = **18 h** außerhalb der Öffnungszeit.\n\n**Nächste Woche (36 h Öffnungszeit):**\n- Bei 150 lx: 150 · 36 = 5400 lx·h.\n- Bei 100 lx: 100 · 36 = 3600 lx·h.\n\nBeide Werte liegen unter 6300 lx·h. Bei 150 lx bleiben noch 6300 − 5400 = 900 lx·h Reserve, das sind 6 h bei 150 lx. Bei 100 lx bleiben 2700 lx·h Reserve.\n\n**Mein Plan:** Während der Öffnungszeit leuchtet die Lampe mit 150 lx, weil die Schrift dann besser lesbar ist und die Vorgabe eingehalten wird. Außerhalb der Öffnungszeit ist sie per Zeitschaltung aus. Die Reserve von 900 lx·h reicht für kurzes Aufbauen oder Putzen (höchstens 6 h bei 150 lx). Dimmen auf 100 lx ist nicht nötig, würde aber zusätzlich Belastung sparen.\n\n**Was das Wissen ändert:** Wer nur nach Lesbarkeit wählt, lässt die Lampe vielleicht dauernd bei 150 lx brennen. Das wären 54 h und 8100 lx·h und damit zu viel. Das Wissen, dass Licht den roten Farbstoff dauerhaft verändert, zeigt zwei Dinge. Erstens zählt die Gesamtbelastung, also auch das Licht außerhalb der Öffnungszeit. Zweitens zeigt es, dass man Helligkeit und Zeit gegeneinander abwägen muss. Eine Grenze wie 6300 lx·h ist aber eine Vorgabe der Gruppe. Sie beweist nicht, dass darunter nichts verblasst.\n\n### Klebestreifen\n\n**Rat:** Ich würde kein feuchtes Verfahren nahe der Schrift anwenden, weil die rote Schrift dabei verlaufen kann. Der Streifen bleibt vorerst, wie vorgesehen. Wenn er unbedingt ab muss, dann trocken, langsam und zuerst an einer Probe. Die Zeitersparnis des feuchten Verfahrens wiegt den möglichen Schaden nicht auf.\n\n**Was die Probe bringt:** Nach Arbeitszeit allein würde man das feuchte Verfahren wählen. Die Probe zeigt aber, dass die rote Tinte bei Feuchtigkeit verläuft, die schwarze nicht. Die trockenen Vergleichsstellen bleiben scharf, also liegt es an der Feuchtigkeit und nicht an der Tinte allein. Ein Verlaufen der roten Schrift ließe sich nicht rückgängig machen. Beim trockenen Verfahren sind Faserschäden möglich, aber vermutlich begrenzter.\n\n**Was beim Original unsicher bleibt:**\n- Der Probenrest ist nicht das Plakat selbst. Das Plakat hat Licht abbekommen und der rote Farbstoff könnte verändert sein. Außerdem liegt der alte Klebstoff nur auf dem Plakat.\n- Die Probe zeigt nichts über das trockene Verfahren und die Fasern des Originals.\n\n## B · Die Kopie im Flur\n\n**Prüfung der Notiz:** „Die Reibeprobe passt zum Flur“ stimmt, denn dort streifen Taschen das Blatt. Der Rest ist falsch gefolgert:\n- „Ohne Chemie“ ist eine Werbeaussage und kein Beleg. Auch der günstige Druck besteht aus Stoffen, die auf dem Papier haften.\n- „Hält mindestens ebenso gut“ folgt nicht daraus, denn für den günstigen Druck fehlt die Reibeprobe.\n- „Wer Chemie kann, trifft ohne weitere Angaben sicher die bessere Wahl“ stimmt nicht. Chemisches Wissen ersetzt hier keine Messdaten.\n\n**Fairer Vergleich vor der Bestellung:** Ich bitte beide Anbieter um einen Probedruck desselben Motivs auf dem gleichen Papier, mit gleich großer Schrift. Beide Proben werden trocken und gleich gerieben:\n- gleiches Reibmaterial, zum Beispiel Stoff einer Tasche\n- gleicher Druck und gleiche Anzahl von Reibbewegungen\n- mehrere Stellen pro Druck\n- zum Vergleich eine ungeriebene Stelle\n\nDanach bewertet jemand die Lesbarkeit nach demselben Maßstab, am besten blind. Dabei weiß die Person nicht, welcher Druck welcher ist, und eine andere Person beschriftet die Proben.\n\n**Wie viel Chemie die Gruppe braucht:** Wenig. Sie braucht die Idee, dass man nach Messergebnissen entscheidet und nicht nach Werbung. Außerdem muss der Vergleich fair sein, mit gleichen Bedingungen und nur einem Unterschied. Chemisches Wissen über Farbstoffe und Bindemittel könnte erklären, warum ein Druck hält. Entscheiden kann die Gruppe aber auch ohne dieses Wissen, wenn sie die Probe selbst macht. Ist kein Probedruck möglich, nehme ich den teureren, weil nur für ihn ein Beleg vorliegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung **„Das letzte Plakat der Theatergruppe“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| Aufbewahrung | 3 / 3 | Du hast beide Zeiträume beurteilt, 12 Euro gegen das Risiko für ein Unikat abgewogen und die Reichweite des Rats richtig begrenzt. |\n| Beleuchtung | 3 / 3 | Du hast 18 h richtig berechnet, 5400 und 3600 lx·h verglichen und die Planung begründet. Gut: Die Grenze der Gruppe garantiert nicht, dass nichts verblasst. |\n| Klebestreifen | 3 / 3 | Du hast die Empfehlung mit beiden Tinten begründet und erklärt, warum sich der Probenrest nicht sicher auf das Original übertragen lässt. |\n| Kopie im Flur | 3 / 3 | Du hast die Notiz sauber zerlegt, einen fairen Reibevergleich geplant und die Grenzen von Chemiewissen benannt. |\n\n**Zwei Feinheiten ohne Punktabzug:**\n- „Dabei fiele das Säurerisiko ganz weg“ kann man so lesen, als gäbe es dann kein Risiko mehr. Gemeint ist vermutlich: Es bliebe unberücksichtigt.\n- Dass die Faserschäden beim trockenen Verfahren „begrenzter“ wären, gibt der Fall nicht her. Die Musterlösung würde erst klären, wie fest die Fasern sitzen.\n\n**Vergleich mit der Musterlösung:** Sie kommt im Wesentlichen zu denselben Entscheidungen: neue Mappe, Zeitschaltung mit 150 lx und den Streifen vorerst lassen. Beim Druck ergänzt sie noch: Sind nach dem Reiben beide gut lesbar, nimmt man den günstigeren.\n\nAls Nächstes schlage ich **„Komplexe chemische Quellen selbstständig erschließen“** vor. Ist Weitermachen für dich okay, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c70d7d8-9e9f-58e6-9b80-64415e54ee93",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ac8b6c0f-98b2-5092-806d-d9498efbfa35"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 31.9
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Komplexe chemische Quellen selbstständig erschließen\n\nHier beantwortest du eine chemische Frage durch eigene Recherche: Du findest gute Quellen, holst die passenden Daten heraus, ziehst daraus einen Schluss und belegst ihn.\n\n**Ein Einstieg:** Auf deinem Joghurtbecher steht „recycelbar“. Aber wird daraus wirklich wieder Kunststoff?\n\nSo, wie die Frage dasteht, lässt sie sich schwer nachschlagen. „Recycelbar“ sagt nur, dass etwas möglich ist, nicht, was tatsächlich passiert.\n\n**Deine erste Idee:**\n1. Wie würdest du die Frage so genau stellen, dass eine Zahl sie beantworten kann?\n2. Wo würdest du nach dieser Zahl suchen, und woran würdest du eine verlässliche Quelle erkennen?\n\nEine kurze Vermutung reicht. Wenn du lieber erst ein durchgesprochenes Beispiel möchtest, erkläre ich es dir. Du kannst auch direkt mit einem Rechercheauftrag beginnen, bei dem du selbst echte Quellen suchst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d8278556-1b49-53d0-b35d-7f04df5687bf"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2
+   }
+  }
+ ]
+}

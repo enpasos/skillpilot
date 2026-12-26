@@ -60,7 +60,7 @@ The learning flow of `S1.06` without a Land rests on the M9 of its four blocks s
 
 Chemistry takes the same way, side by side with
 Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical
-course is cut in `scripts/config/canonical-course-chemie.json` (263 blocks, 479 goals). The basic
+course is cut in `scripts/config/canonical-course-chemie.json` (273 blocks, 492 goals). The basic
 level of the KMK standards decides the GK, the elevated level the LK core, everything else is an
 extension: the Land counts for the Chemistry GK are known to be too high. The five views without a Land
 follow this cut since 23 December 2026, and stored plans stay valid. Each Land has its own Chemistry view
@@ -75,7 +75,10 @@ in both languages. The walk in chat has confirmed every block, so all 247 of the
 needs a supervised experiment stands behind the closing task of its block
 (`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
 goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
-further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions), and all 263 have M9. A Land requires such a goal
+further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions). On 26 December 2026
+ten more followed for requirements of the KMK standards the course did not teach yet. All 273 have M9. Every requirement
+of the standards of 2020 and 2024 names its goals in
+`scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. A Land requires such a goal
 only where its official row names it. All 6186 official rows of the Länder have been read
 again since then (`*.row-reading-20261225.review.json`). A mapping file with `replacesEarlierMappings: true` replaces the
 earlier entries of exactly the rows it decides. This settles what is compulsory. The Länder a goal applies in still
@@ -86,7 +89,7 @@ goals of a block. About 400 rows still lack a fitting goal, and their entry says
 ## Work order of 25 December 2026 · Biology up to M9
 
 Biology takes the same way as Chemistry and is led by its own [working plan](docs/dev/m9-biologie.md). The canonical
-course is cut in `scripts/config/canonical-course-biologie.json` (167 blocks, 410 goals). The KMK standards decide the
+course is cut in `scripts/config/canonical-course-biologie.json` (183 blocks, 450 goals). The KMK standards decide the
 GK and the LK core as in Chemistry; PCR, gel electrophoresis and genetic engineering belong to the elevated level only.
 Everything else is an extension. The five views without a Land follow this cut since 25 December 2026, and stored plans
 stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. Since the same day
@@ -94,10 +97,12 @@ every binding official row of the Länder has been read again (6611 rows, `*.row
 Land follow this reading, and 40 new Land views cover the LK and the upper stage alone in every Land but Saarland. No goal leaves a
 Land. For 950 rows no goal fits yet, and their entry says what is missing. Saarland from grade 7 on keeps its earlier mapping. The closing
 tasks stand in the Land views wherever a view requires every goal the task examines; after a change of a view's targets run
-`python3 scripts/place_course_tasks_in_land_views.py biologie --write`. All 167
-blocks are built: lessons, exercises, closing tasks and the readings of path, level and approval, with the prerequisites
-of every goal read and completed and new goal images where the old ones were wrong. The walk in chat has confirmed
-every block with and without AutoPilot, so all 167 have M9 since 25 December 2026. Adaptations are explained by variation, inheritance and selection, never by an
+`python3 scripts/place_course_tasks_in_land_views.py biologie --write`. The first 167
+blocks are built since 25 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with the prerequisites
+of every goal read and completed and new goal images where the old ones were wrong. On 26 December 2026 sixteen more
+followed in grades 6 to 10 for requirements of the KMK standards and topics of several Länder the course did not teach
+yet. The walk in chat has confirmed every block with and without AutoPilot, so all 183 have M9. Every requirement of the standards of 2020
+and 2024 names its goals in `scripts/config/canonical-course-biologie.requirements.json`, compared with the documents by an uninvolved model. Adaptations are explained by variation, inheritance and selection, never by an
 intention of the organism, and tasks never ask about the learner's own body, health or family. After a change of Biology
 goals or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --subject biologie --goal <id> --write` in `app/`.
 

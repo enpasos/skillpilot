@@ -4,8 +4,9 @@
 usage: place_course_tasks_in_land_views.py <subject> [--write]
 
 A closing task belongs to a Land view when the view requires every goal the task examines. It is placed in the
-section that holds the last of these goals in course order, or at the end when no section holds one. A task the view already holds stays where it is. No goal,
-section or task is removed, so the program can run again after the goals of a view have changed.
+section that holds the last of these goals in course order, or at the end when no section holds one. A task the view already holds stays where it is. A revised task
+has a new ID, and a Land keeps the edition it already has: a second closing task for the same goals is not added. No goal, section or task is removed, so the program
+can run again after the goals of a view have changed.
 """
 import json
 import sys
@@ -58,6 +59,17 @@ def applies(goal, scope):
     return scope["jurisdiction"] in lands and (course not in ("GK", "LK") or course in goal["tags"])
 
 
+def examined(task):
+    return frozenset(task["examData"].get("coveredGoalIds") or task["requires"])
+
+
+def holds_earlier_edition(task_id, state, goals):
+    """A closing task of a course follows its goals into the Länder. One that examines the same goals is an earlier edition."""
+    return any(other != task_id and other in goals and goals[other].get("examData")
+               and goals[other].get("extendedData", {}).get("applicabilityFromRequires")
+               and examined(goals[other]) == examined(goals[task_id]) for other in state)
+
+
 def place(view, goals, blocks):
     """Add the missing tasks to the view. Returns the blocks that got a task."""
     scope, state, placed = view["scope"], delivered(view, goals), []
@@ -70,7 +82,7 @@ def place(view, goals, blocks):
         task = block.get("taskId")
         if not task or not applies(goals[task], scope) or not all(map(target, block["goalIds"])):
             continue
-        if task in state:
+        if task in state or holds_earlier_edition(task, state, goals):
             continue
         sections = [state[goal_id][1] for goal_id in block["goalIds"] if state[goal_id][1] is not None]
         (sections or [whole])[-1]["children"].append({"kind": "goalEntry", "goalId": task, "projectionRole": "target"})

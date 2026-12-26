@@ -1,0 +1,1328 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "582cd937-43f5-5101-a26e-b47b2477470d",
+ "label": "species-on-our-doorstep",
+ "title": "Arten vor der Haustür",
+ "taskId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+ "contentSha256": "sha256:4b04991fe615284c4809092d9bc8170820d25f376905b0d588534d6be9bd6537",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:df84dd093f3f559e39364fbcbda70f30d7c2da7eb4ff8ee978d941d4062b3b4a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-405ac3fe",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "species-on-our-doorstep",
+   "messages-between-animals",
+   "body-gender-and-falling-in-love",
+   "safe-in-the-lab-and-outdoors",
+   "water-and-minerals-on-their-way-to-the-leaf",
+   "the-hidden-life-of-fungi"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 108,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-405ac3fe/manual/walk-manual-transcript-108.json",
+   "finalSha256": "sha256:f289c8905bf7d2429ce9e736bafa59129ec2505f43a2ab49722eeb9c16b5ee5e",
+   "sha256": "sha256:833e5c722699684dac9f9e140363c6eb04e4d3b8f56a56ed386d656ab3202978",
+   "bytes": 362470,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "507054c7-6540-5d5d-81db-2d33ae824f79",
+     "completed": true,
+     "turn": 14,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 7,
+   "conversation": 1,
+   "stoppedAtGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 8,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:df0c2e5affe782d4c956e5858defd6f5999c71bbd474e4bce4bd61ecc974ca4a",
+    "rubricRevision": "sha256:e8fce4937b256c50f84a5b09a9ce5fc3997c4631c5b5c608ed1537f4a13040c8",
+    "fingerprint": "sha256:d106bd7321a0bcd6d5b9960941d7ff0314726ae990a53fa5f44e4d5dbf525d40",
+    "passedAt": "2026-12-26T14:22:45.725688Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 15,
+   "taskCoverage": 0.982,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:df0c2e5affe782d4c956e5858defd6f5999c71bbd474e4bce4bd61ecc974ca4a",
+    "rubricRevision": "sha256:e8fce4937b256c50f84a5b09a9ce5fc3997c4631c5b5c608ed1537f4a13040c8",
+    "fingerprint": "sha256:d106bd7321a0bcd6d5b9960941d7ff0314726ae990a53fa5f44e4d5dbf525d40",
+    "passedAt": "2026-12-26T14:22:45.725688Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+   "toTitle": "Tiere schonend beobachten und versorgen",
+   "to": {
+    "block": "messages-between-animals",
+    "unitId": "c41fbc5b-0a9b-5b38-9089-ae188926d4e8"
+   },
+   "turn": 17,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 6
+  },
+  {
+   "turn": 13,
+   "goalId": "507054c7-6540-5d5d-81db-2d33ae824f79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:18:42.458Z",
+   "endedAt": "2026-12-26T14:20:15.712Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:20:16.483Z",
+   "endedAt": "2026-12-26T14:23:06.970Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca": "Wirbellose Tiere am Körperbau unterscheiden",
+  "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2": "Heimische Tierarten an Merkmalen erkennen",
+  "507054c7-6540-5d5d-81db-2d33ae824f79": "Funde in einer digitalen Merkmalstabelle ordnen",
+  "81b8ccd4-c917-5024-b9a4-793fedd60891": "Fotos vom Mühlteich",
+  "3a8504d9-4a5d-583c-904c-046cf859867c": "Tiere schonend beobachten und versorgen",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "b00dd3d9-8589-584c-a8cf-12efb4856dfe": "Wirbeltiergruppen: Merkmale merken",
+  "284f9064-f606-502b-9389-c7972b6adfcd": "Signale zwischen Tieren deuten"
+ },
+ "cost": {
+  "coachUsd": 0.8518,
+  "learnerUsd": 0.1219,
+  "totalUsd": 0.9737
+ },
+ "startedAt": "2026-12-26T14:18:42.458Z",
+ "finishedAt": "2026-12-26T14:23:06.970Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel aktiviert und starte jetzt damit.\n\n**Dein aktives Lernziel: Wirbellose Tiere am Körperbau unterscheiden**\n\nZuerst zur Wahl: In dieser Einheit sind **11 Lernkarten fällig**. Magst du mit den Karten beginnen, oder direkt ins neue Thema?\n\nWenn du gleich ins Thema willst, hier die Einstiegsfrage:\n\n> Ein graues Tier krabbelt über die Terrasse. Du zählst auf jeder Seite sieben Beine, mit Gelenken wie kleinen Knien, und auf dem Rücken liegen feste Platten.\n>\n> **Ist das ein Insekt?** Was vermutest du, und woran machst du es fest?\n\nRate ruhig. Wenn dir die Tiergruppen noch nichts sagen, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 11,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3a8504d9-4a5d-583c-904c-046cf859867c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Alles klar, wir gehen ins Thema, und ich erkläre dir zuerst die Gruppen.\n\nAlle diese Tiere haben **keine Wirbelsäule**. Um sie zu unterscheiden, schaust du auf drei Dinge: die **Körpergliederung**, die **Beine** und die **Oberfläche**.\n\n| Gruppe (Beispiel) | Körper und Oberfläche | Beine | Fühler |\n| --- | --- | --- | --- |\n| **Insekten** (Fliege) | feste Hülle; Kopf, Brust, Hinterleib | 6, alle an der Brust | 1 Paar |\n| **Spinnentiere** (Kreuzspinne) | vorn fest, hinten oft weich; zwei Teile | 8, alle am vorderen Teil | keine |\n| **Krebstiere** (Kellerassel) | feste Platten über viele Abschnitte | bei der Assel 7 Paare; andere Krebse haben andere Zahlen | 2 Paare (bei der Assel ist eines winzig) |\n| **Weichtiere** (Schnecke) | weich, ohne Ringe, manche mit Schale | keine | – |\n| **Ringelwürmer** (Regenwurm) | weich, viele ähnliche Abschnitte, außen als Ringe sichtbar | keine | – |\n\nEin Tipp: Die Beine der Insekten, Spinnentiere und Krebstiere haben **Gelenke**, also Knickstellen wie ein Knie.\n\n**Jetzt du:** Das graue Tier auf der Terrasse hat auf jeder Seite sieben Beine mit Gelenken und feste Platten auf dem Rücken.\n\n1. Zu welcher Gruppe gehört es?\n2. Warum ist es **kein** Insekt? Nenne deine Gründe in eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das Tier gehört zu den Krebstieren, ich denke an eine Kellerassel. Sie hat feste Platten über viele Abschnitte und sieben Beinpaare mit Gelenken.\n\n2. Es ist kein Insekt, weil Insekten nur 6 Beine haben, und zwar 3 auf jeder Seite, alle an der Brust. Das Tier hat aber 7 auf jeder Seite, also 14 insgesamt. Außerdem ist der Körper bei Insekten in Kopf, Brust und Hinterleib gegliedert, hier sind es viele Abschnitte mit Platten. Und Insekten haben nur ein Fühlerpaar, die Assel hat zwei Paare, wobei eins winzig ist.",
+   "coach": [
+    "Richtig, das passt alles. Du hast den Unterschied an drei Dingen festgemacht: Zahl und Sitz der Beine, Gliederung des Körpers und Fühler. Eine Feinheit: Von Fühlern stand in der Beschreibung nichts. Am echten Tier oder Foto müsstest du also erst nachsehen, bevor du sie als Beleg nimmst.\n\nJetzt probier die anderen Gruppen, möglichst ohne in die Tabelle zu schauen.\n\n**Wer kriecht durch das Beet?**\nStell dir drei Fotos vor:\n\n- **A** ist weich und feucht. Es gleitet ohne Beine auf einer breiten Sohle. Ringe fehlen.\n- **B** hat ebenfalls keine Beine. Die weiche, feuchte Haut zeigt viele Ringe.\n- **C** hat einen festen Körper, der wie ein einziges Stück aussieht. Acht lange Beine sitzen am vorderen Teil. Fühler fehlen.\n\n**Zu welchen Gruppen gehören A, B und C?** Begründe jede Wahl. Erkläre außerdem, warum A kein sichtbares Haus tragen muss, um in seine Gruppe zu passen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. A gehört zu den Weichtieren, wahrscheinlich eine Nacktschnecke. Es ist weich und feucht, hat keine Beine und gleitet auf einer breiten Sohle. Es hat keine Ringe, also ist es kein Ringelwurm.\n\n2. B gehört zu den Ringelwürmern, zum Beispiel ein Regenwurm. Es hat keine Beine, eine weiche, feuchte Haut und viele ähnliche Abschnitte, die außen als Ringe sichtbar sind.\n\n3. C gehört zu den Spinnentieren, zum Beispiel eine Spinne. Es hat acht Beine, die am vorderen Teil sitzen, und keine Fühler. Der Körper hat zwei Teile, hier sieht er wie ein Stück aus, aber es sind eben nur zwei Teile. Mit acht Beinen und ohne Fühler ist es kein Insekt.\n\nWarum A kein Haus tragen muss: Das Haus ist nur ein Merkmal von manchen Weichtieren. Entscheidend sind der weiche, ungegliederte Körper, die fehlenden Beine und die Sohle. Bei einer Nacktschnecke hat sich die Schale zurückgebildet, sie gehört trotzdem zu den Weichtieren. Ich bin mir bei einer Sache nicht sicher: Sind Weichtiere auch wegen etwas anderem als dem Haus eine Gruppe, oder reicht die Körperform?",
+   "coach": [
+    "Alle drei sind richtig und gut begründet, auch dein Grund, warum A kein Haus braucht. **„Wirbellose Tiere am Körperbau unterscheiden“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n**Zu deiner Frage:** Weichtiere verbindet mehr als das Haus. Sie haben einen gemeinsamen Bauplan:\n\n- einen **weichen Körper ohne Ringe**\n- einen muskulösen **Fuß**\n- einen **Eingeweidesack** mit den Organen\n- einen **Mantel**, eine Hautfalte, die bei vielen die Schale bildet\n\nViele haben außerdem eine **Raspelzunge** zum Abschaben der Nahrung, Muscheln aber nicht.\n\nEine Einschränkung zu deiner Begründung: Die **Sohle** ist typisch für Schnecken, nicht für alle Weichtiere. Auch Muscheln und Tintenfische gehören dazu, und beim Tintenfisch ist aus dem Fuß unter anderem die Arme-Region geworden. Die Körperform allein kann also täuschen, entscheidend ist der Bauplan dahinter.\n\nIn dieser Einheit sind noch **11 Lernkarten fällig**. Die würde ich dir zuerst anbieten, danach geht es mit **„Heimische Tierarten an Merkmalen erkennen“** weiter.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zu den Tiergruppen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a609bbfe-2cd4-5fc3-bd8f-85b89a36c3ca",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 11,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann zuerst die Karten: Ich habe die Übung gestartet, mit **5 fälligen Karten** aus diesem Stapel. Du beantwortest und bewertest sie direkt in der Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, komm zurück und schreib **„weiter“**. Dann schauen wir, was noch an Karten offen ist, bevor es mit den heimischen Tierarten weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die ersten Karten sind durch. In dieser Einheit sind noch **6 Lernkarten fällig**.\n\nMöchtest du **zuerst diese Karten** machen, oder direkt mit **„Heimische Tierarten an Merkmalen erkennen“** weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Heimische Tierarten an Merkmalen erkennen**\n\nEin Beispiel vorweg: Ein dunkler Vogel mit leuchtend gelbem Schnabel läuft im Frühling über den Rasen. Eine Amsel? Nicht unbedingt:\n\n| Merkmal | Star | Amselmännchen |\n| --- | --- | --- |\n| Schwanz | kurz | länger |\n| Gefieder | schillert im Licht grün oder violett, im Herbst mit hellen Spitzen | gleichmäßig schwarz |\n\nDer gelbe Schnabel reicht also nicht, du brauchst **mehrere gut sichtbare Merkmale**. Auch innerhalb einer Art kann die Farbe verschieden sein: Das Amselweibchen ist meist braun.\n\n**Jetzt du: Ein gelber Bauch im Apfelbaum**\n\nHier kommen nur erwachsene Kohlmeisen und Blaumeisen infrage:\n\n- **Kohlmeise:** schwarzer Kopf mit weißen Wangen. Ein schwarzer Streifen läuft von der Kehle über die gelbe Brust und den gelben Bauch.\n- **Blaumeise:** kleiner, mit blauer Kappe oben auf dem Kopf. Auch sie hat weiße Wangen und eine gelbe Brust. Ein dunkler Streifen führt vom Schnabel durch das Auge nach hinten.\n\n1. Am Stamm sitzt ein Vogel mit gelber Brust, blauer Kappe und dunklem Streifen durch das Auge. Auf einem Ast sitzt einer mit weißen Wangen, schwarzem Kopf und schwarzem Streifen über dem gelben Bauch. **Wie heißen die beiden, und woran erkennst du das?**\n2. Von einem dritten Vogel siehst du nur die gelbe Brust. **Lässt er sich bestimmen?** Beschreibe, wie ein Foto von oben bei der Entscheidung helfen könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3a8504d9-4a5d-583c-904c-046cf859867c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Gespeichert ist **„Wirbellose Tiere am Körperbau unterscheiden“** als gemeistert. Die Tierarten haben wir gerade erst begonnen, sie sind noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Heimische Tierarten an Merkmalen erkennen\n\nIn dieser Einheit sind **6 Lernkarten fällig**. Wenn du magst, starten wir zuerst damit.\n\nOder du steigst direkt mit dieser Frage ins Thema ein:\n\n> Ein dunkler Vogel läuft im Frühling über den Rasen. Sein Schnabel leuchtet gelb. **Ist das eine Amsel?**\n\nWas meinst du, und worauf würdest du noch achten, um sicher zu sein? Eine erste Vermutung reicht. Wenn du es lieber erst erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3a8504d9-4a5d-583c-904c-046cf859867c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube ja, das könnte eine Amsel sein. Ein Männchen ist schwarz und hat im Frühling einen gelben Schnabel. Ich würde noch auf die Größe und den gelben Ring ums Auge achten, und darauf, wie der Vogel läuft und hüpft.",
+   "coach": [
+    "Da ist viel Richtiges dabei: Das Amselmännchen ist schwarz mit gelbem Schnabel, und der **gelbe Augenring** ist ein sehr guter Hinweis.\n\nEs gibt aber einen Doppelgänger: Auch der **Star** hat im Frühling einen gelben Schnabel und wirkt von Weitem dunkel. Das Laufen und Hüpfen hilft nur begrenzt, denn die Amsel hüpft zwar oft, kann aber auch laufen. Sicherer sind diese Merkmale:\n\n| Merkmal | Amselmännchen | Star |\n|---|---|---|\n| Schwanz | länger | kurz |\n| Gefieder | gleichmäßig schwarz | schillert grün oder violett, oft mit hellen Spitzen (vor allem im Herbst) |\n\nMit „Gelber Schnabel, also Amsel“ wäre man also zu schnell. „Könnte eine sein, ich prüfe noch weitere Merkmale“ ist genau richtig.\n\n**Jetzt du, mit einem neuen Fall:** Hier kommen nur erwachsene Kohlmeisen und Blaumeisen infrage.\n\n- **Kohlmeise:** schwarzer Kopf, weiße Wangen. Ein schwarzer Streifen läuft von der Kehle über die gelbe Brust und den gelben Bauch.\n- **Blaumeise:** kleiner, mit blauer Kappe oben auf dem Kopf, weißen Wangen und gelber Brust. Ein dunkler Streifen führt vom Schnabel durch das Auge nach hinten.\n\n1. Am Stamm sitzt ein Vogel mit gelber Brust, blauer Kappe und dunklem Streifen durch das Auge. Auf einem Ast sitzt einer mit weißen Wangen, schwarzem Kopf und schwarzem Streifen über dem gelben Bauch. **Wie heißen die beiden, und woran erkennst du das?**\n2. Von einem dritten Vogel siehst du nur die gelbe Brust. **Lässt er sich bestimmen?** Und wie könnte ein Foto von oben bei der Entscheidung helfen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Vogel am Stamm hat eine blaue Kappe, eine gelbe Brust und einen dunklen Streifen durch das Auge. Das ist die **Blaumeise**. Der Vogel auf dem Ast hat einen schwarzen Kopf, weiße Wangen und einen schwarzen Streifen über dem gelben Bauch. Das ist die **Kohlmeise**.\n\n2. Nur mit der gelben Brust lässt sich der dritte Vogel nicht sicher bestimmen, denn beide Arten haben eine gelbe Brust. Ein Foto von oben würde helfen, weil man dann die Kopfzeichnung sieht. Eine blaue Kappe spricht für die Blaumeise, ein schwarzer Kopf für die Kohlmeise. Außerdem könnte man auf die Größe achten, denn die Blaumeise ist kleiner.",
+   "coach": [
+    "**Alles richtig, auch gut begründet.** Du hast beide Meisen an passenden Merkmalen unterschieden und beim dritten Vogel offengelassen, was offen ist. Die Größe hilft vor allem, wenn man beide Arten vergleichen kann, denn allein lässt sie sich leicht falsch schätzen.\n\nBisher ging es vor allem um Farben. Jetzt kommen **Körperbau und Lebensweise** dazu, mit zwei Säugetieren.\n\n| | Feldhase | Wildkaninchen |\n|---|---|---|\n| Größe | deutlich größer | kleiner |\n| Körperbau | Ohren länger als der Kopf, lange Hinterbeine | Ohren kürzer als der Kopf, rundlicher und gedrungener |\n| Lebensweise | meist Einzelgänger, ruht in einer flachen Mulde | lebt in Gruppen, gräbt Erdbaue |\n\nDu machst einen Spaziergang und notierst:\n\n- **Tier A** hockt allein in einer flachen Mulde auf dem Acker. Als du näher kommst, rennt es auf langen Beinen weit über das Feld und schlägt Haken.\n- **Tiere B:** Mehrere rundliche, braune Tiere sitzen an einer Böschung. Plötzlich verschwinden sie in Löchern im Boden.\n- **Tier C:** Im hohen Gras siehst du nur ein Stück braunes Fell.\n\n**Bestimme A, B und C, soweit es geht.** Nenne bei A und B die Hinweise aus dem Körperbau und aus der Lebensweise. Und erkläre bei C, worauf du als Nächstes achten würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Tier A:** Das ist ein **Feldhase**. Hinweise aus der Lebensweise: Es sitzt allein in einer flachen Mulde, das passt zum Einzelgänger. Hinweise aus dem Körperbau: Es rennt auf langen Hinterbeinen weit über das Feld und schlägt Haken, das passt zu den langen Beinen des Hasen.\n\n**Tiere B:** Das sind **Wildkaninchen**. Hinweise aus der Lebensweise: Es sind mehrere Tiere in einer Gruppe, und sie verschwinden in Erdlöchern, also in selbst gegrabenen Bauen. Hinweise aus dem Körperbau: Sie sind rundlich und gedrungen, das passt zum Kaninchen.\n\n**Tier C:** Hier kann ich nur ein Stück braunes Fell sehen, und das haben beide Arten. Deshalb lässt sich das Tier nicht bestimmen. Als Nächstes würde ich auf die Ohren achten: Sind sie länger als der Kopf, spricht das für den Hasen, sind sie kürzer, für das Kaninchen. Außerdem würde ich auf die Größe und den Körperbau achten, also ob das Tier groß mit langen Beinen oder klein und rundlich ist. Auch der Ort hilft: Gibt es Löcher in der Nähe und weitere Tiere, spricht das eher für Kaninchen. Sitzt das Tier allein in einer Mulde, spricht das eher für den Hasen.",
+   "coach": [
+    "**Sehr gut, alle drei sind richtig beurteilt.** Bei A und B hast du Körperbau und Lebensweise verbunden, und bei C hast du nicht geraten, sondern gesagt, was dir zur Entscheidung fehlt. Eine kleine Ergänzung: Das Hakenschlagen gehört eher zum Verhalten, die langen Hinterbeine sind das Merkmal des Körperbaus.\n\n✅ **„Heimische Tierarten an Merkmalen erkennen“ hast du damit geschafft, und das ist gespeichert.**\n\nAls Nächstes sind **6 Lernkarten** dieser Einheit fällig. Danach ginge es weiter mit **„Funde in einer digitalen Merkmalstabelle ordnen“**.\n\nIst es okay, wenn wir so weitermachen (zuerst die Karten), oder hast du noch Fragen zu den Tierarten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3671ac4c-bc56-559c-a8de-f8bb66fbfbc2",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "507054c7-6540-5d5d-81db-2d33ae824f79"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 6 Karten sind für dich bereit. Übe sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit **„Funde in einer digitalen Merkmalstabelle ordnen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "b00dd3d9-8589-584c-a8cf-12efb4856dfe",
+      "practiceScopeId": "biology-seki",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funde in einer digitalen Merkmalstabelle ordnen\n\n**Kurz erklärt am Beispiel:** Auf Fotos von Faltern sollen ähnliche Tiere gefunden werden. Jeder Fund bekommt eine **Zeile**, jedes Merkmal eine **Spalte**:\n\n| Foto | Spannweite in mm | Grundfarbe | Dunkle Punkte |\n|---|---|---|---|\n| X | 48 | weiß | ja |\n| Y | 36 | orange | ja |\n| Z | 52 | weiß | |\n\n- **Leeres Feld:** Bei Z verdeckt Gras die Stelle. „Nein“ wäre geraten.\n- **Sortieren:** Immer die ganze Tabelle mit Überschriften markieren, sonst passen die Werte nicht mehr zu den Fotos.\n- **Filtern:** Dann bleiben nur passende Zeilen sichtbar. Bei „weiß“ sind das X und Z.\n- **Rechnen:** Beginnt die Tabelle in Feld A1, ergibt `=B2-B3` in einem freien Feld 12. So viel größer ist die Spannweite von X als die von Y.\n\n**Jetzt du: Die Fische hinter der Scheibe** (Beispieldaten von Aquariumfotos, Fische von der Seite)\n\n- **U** ist 84 mm lang, hat dunkle Flecken und eine tief gegabelte Schwanzflosse.\n- **V** ist 72 mm lang, hat eine runde Schwanzflosse und keine Flecken.\n- **W** ist 96 mm lang und hat ebenfalls eine runde Schwanzflosse. Eine Pflanze verdeckt die Stelle, an der die Flecken sitzen könnten.\n\nÖffne eine Tabellenkalkulation (geht auch kostenlos im Browser):\n\n1. Lege eine Tabelle an. Wähle neben Fisch und Länge weitere Merkmale für alle Funde.\n2. Sortiere die ganzen Zeilen nach der Länge, den längsten Fisch zuerst. **Kopiere die Tabelle hier in den Chat.**\n3. Wie viel kürzer ist U als W? Gib deine Formel mit Zellnamen und das Ergebnis an.\n4. Filtere nach runden Schwanzflossen. Welche Fische bilden jetzt eine Gruppe, und warum?\n5. Lass diesen Filter stehen und filtere zusätzlich nach Längen unter 90 mm. Welcher Fisch bleibt?\n6. Erkläre an deiner Tabelle, ob du für alle Fische auch nach Flecken sichere Gruppen bilden kannst.\n\nWenn dir ein Schritt unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "507054c7-6540-5d5d-81db-2d33ae824f79"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "507054c7-6540-5d5d-81db-2d33ae824f79",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "507054c7-6540-5d5d-81db-2d33ae824f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3a8504d9-4a5d-583c-904c-046cf859867c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "507054c7-6540-5d5d-81db-2d33ae824f79",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "507054c7-6540-5d5d-81db-2d33ae824f79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe dafür eine Tabellenkalkulation im Browser benutzt (LibreOffice Calc online). Die Tabelle beginnt in A1.\n\n**1. Tabelle angelegt**\n\n| Fisch | Länge in mm | Schwanzflosse | Flecken |\n|---|---|---|---|\n| U | 84 | tief gegabelt | ja |\n| V | 72 | rund | nein |\n| W | 96 | rund | (leer) |\n\nBei W habe ich das Feld bei „Flecken“ leer gelassen, weil die Pflanze die Stelle verdeckt. „Nein“ wäre nur geraten.\n\n**2. Sortiert nach Länge, längster Fisch zuerst**\n\nIch habe die ganze Tabelle mit den Überschriften markiert und nach Spalte B absteigend sortiert:\n\n| Fisch | Länge in mm | Schwanzflosse | Flecken |\n|---|---|---|---|\n| W | 96 | rund | (leer) |\n| U | 84 | tief gegabelt | ja |\n| V | 72 | rund | nein |\n\nDie Werte sind mit den Fischen mitgewandert. U hat weiterhin die gegabelte Flosse und die Flecken.\n\n**3. Wie viel kürzer ist U als W?**\n\nNach dem Sortieren steht W in Zeile 2 und U in Zeile 3. In ein freies Feld (F2) habe ich `=B2-B3` geschrieben. Das ergibt 96 − 84 = **12**. U ist also 12 mm kürzer als W.\n\n**4. Filter „runde Schwanzflosse“**\n\nEs bleiben **W und V** sichtbar. Beide haben eine runde Schwanzflosse, U mit der tief gegabelten Flosse ist ausgeblendet. Das ist eine Gruppe nach einem Merkmal. Mehr sagt der Filter noch nicht, denn V und W können trotzdem verschiedene Arten sein, weil sie unterschiedlich lang sind.\n\n**5. Zusätzlich Länge unter 90 mm**\n\nIch habe den Filter bei Spalte B auf „kleiner als 90“ gesetzt. W (96 mm) fällt heraus. Es bleibt **V** (72 mm, rund, keine Flecken).\n\n**6. Gruppen nach Flecken für alle Fische?**\n\nNein, nicht für alle. U hat Flecken („ja“) und V hat keine („nein“). Bei W ist das Feld leer, W passt also in keine der beiden Gruppen. Filtere ich nach „ja“, fehlt W, und filtere ich nach „nein“, fehlt W auch. Das bedeutet nicht, dass W keine Flecken hat, sondern nur, dass ich es nicht weiß. Sicher gruppieren kann ich nach Flecken nur U und V. Für W bräuchte ich ein besseres Foto, auf dem die Stelle zu sehen ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Starke Abgabe, alles stimmt.**\n\n- Du hast passende Merkmale gewählt, alle drei Fische gleich erfasst und die Lücke bei W offengelassen.\n- Du hast ganze Zeilen sortiert und mit `=B2-B3` richtig **12 mm** berechnet.\n- Deine Gruppe W und V hast du mit der runden Flosse begründet und die Grenze bei den Flecken klar erklärt.\n\nEine kleine Ergänzung zu Schritt 4: Ein Längenunterschied allein zeigt noch nicht, dass V und W verschiedene Arten sind. Fische derselben Art können zum Beispiel je nach Alter unterschiedlich lang sein.\n\n✅ **„Funde in einer digitalen Merkmalstabelle ordnen“ hast du damit geschafft, und das ist gespeichert.**\n\nAls Nächstes käme die Abschlussprüfung dieser Einheit, **„Fotos vom Mühlteich“**. Dabei arbeitest du allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "507054c7-6540-5d5d-81db-2d33ae824f79",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "507054c7-6540-5d5d-81db-2d33ae824f79",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "81b8ccd4-c917-5024-b9a4-793fedd60891"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fotos vom Mühlteich\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Feedback bekommst du nach der Abgabe.\n\n---\n\n## A · Unter Wasser\n\nEine Klasse sammelt Fotos und Filme in einem digitalen Buch. Die Beispiele zeigen erwachsene Tiere und sind erfunden. Die Länge ist jeweils die Körperlänge ohne Beine und Fühler.\n\n- **K** ist 32 mm lang. An jeder Seite der Brust sitzen drei Beine mit Gelenken. Kopf, Brust und Hinterleib haben eine feste Hülle.\n- **L** ist 67 mm lang. Aus einer harten, aufklappbaren Schale ragt ein weicher Fuß. Der weiche Körper hat weder Ringe noch Beine.\n- **M** ist 91 mm lang. Vorn sitzt ein harter Schild, dahinter folgen feste Platten. Am Kopf sitzen zwei Paar Fühler. Auf jeder Seite sitzen fünf kräftige Beine mit Gelenken. Das vorderste trägt eine große Schere.\n- **N** ist 16 mm lang. An einem festen Vorderkörper sitzen auf jeder Seite vier Beine mit Gelenken. Dahinter hängt ein weicher, rundlicher Hinterleib. Fühler fehlen.\n- **P** ist 45 mm lang. Die weiche Haut zeigt viele schmale Ringe. Das Tier hat keine Beine und hinten einen Saugnapf.\n\n**A1.** Ordne jedes Tier einer Gruppe zu. Zur Wahl stehen Insekten, Weichtiere, Ringelwürmer, Spinnentiere und Krebstiere. Begründe mit Körperabschnitten, Beinen und Oberfläche. Was fällt am vordersten Bein von M auf?\n\n**A2.** Erstelle eine digitale Tabelle in einer Tabellenkalkulation. Wähle neben Foto und Länge selbst passende Spalten für den Körperbau. Erfasse alle Funde so, dass man auch Tiere mit und ohne Beine unterscheiden kann. Sortiere vom kürzesten zum längsten Tier. Wie viel länger ist das längste Tier als das kürzeste? Kopiere die sortierte Tabelle und deine Formel mit Zellnamen und Ergebnis in den Chat. Du kannst die Gruppen und ihre Begründungen direkt in die Tabelle schreiben.\n\n**A3.** Im Buch bleiben nach dem Filtern nur N und K sichtbar. Ein Filter prüft, ob Beine vorhanden sind. Der andere lässt nur Längen unter einer bestimmten Grenze durch. Jeder Filter allein zeigt mehr Fotos. Finde passende Einstellungen. Begründe sie mit den zusätzlichen Treffern jedes einzelnen Filters. Nenne eine weitere passende Längengrenze.\n\n## B · Über dem Wasser\n\nBei den erwachsenen Vögeln kommen hier nur Rauchschwalbe und Mehlschwalbe infrage. Beide haben einen dunklen Rücken und einen hellen Bauch.\n\n- Die **Rauchschwalbe** hat eine rotbraune Kehle und einen tief gegabelten Schwanz mit langen Spitzen.\n- Nur bei der **Mehlschwalbe** siehst du oben am Schwanzansatz einen weißen Fleck. Ihre Kehle ist hell. Ihr Schwanz ist weniger tief gegabelt und hat keine langen Spitzen.\n\nIm Film siehst du zuerst nur die hellen Bäuche von R und S. Beim Wenden zeigt R lange Schwanzspitzen, S eine flache Schwanzgabel. Zu jedem Vogel gibt es eine Nahaufnahme. Auf einem Bild siehst du eine rostrote Kehle, auf dem anderen einen weißen Fleck oben am Schwanzansatz. Die Namen auf den Bildern fehlen.\n\nUnter den Bildern vom Filmanfang steht: „Beide Bäuche sind hell. Dann sind das beides Mehlschwalben.“\n\n**B1.** Was stimmt an der Bildunterschrift und was nicht?\n\n**B2.** Beschrifte die Nahaufnahmen mit Buchstabe und Art. Begründe jeweils mit dem Film und dem Bild."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3a8504d9-4a5d-583c-904c-046cf859867c"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe dafür eine Tabellenkalkulation im Browser benutzt (LibreOffice Calc online). Die Tabelle beginnt in A1.\n\n## A · Unter Wasser\n\n**A1. Gruppen**\n\n- **K = Insekt.** Der Körper hat drei Abschnitte (Kopf, Brust, Hinterleib) und eine feste Hülle. An der Brust sitzen drei Beine pro Seite, also sechs Beine.\n- **L = Weichtier.** Der Körper ist weich, ohne Ringe und ohne Beine. Er hat eine harte, aufklappbare Schale (Muschel) und einen weichen Fuß.\n- **M = Krebstier.** Der Körper hat einen harten Schild und feste Platten. Am Kopf sitzen zwei Paar Fühler, und es gibt fünf Beine mit Gelenken pro Seite. Das ist mehr als bei Insekten und Spinnentieren.\n- **N = Spinnentier.** Der Körper hat zwei Abschnitte: einen festen Vorderkörper mit vier Beinen pro Seite und einen weichen Hinterleib. Fühler fehlen.\n- **P = Ringelwurm.** Die Haut ist weich und hat viele schmale Ringe. Das Tier hat keine Beine, hinten sitzt ein Saugnapf.\n\nDas vorderste Bein von M trägt eine große Schere. Es ist also anders gebaut als die übrigen Beine und dient wohl zum Greifen und Festhalten.\n\n**A2. Tabelle**\n\nIch habe die ganze Tabelle mit Überschriften markiert und nach Spalte B aufsteigend sortiert.\n\n| Foto | Länge in mm | Beine vorhanden | Beine pro Seite | Körperbau und Oberfläche | Fühler | Gruppe |\n|---|---|---|---|---|---|---|\n| N | 16 | ja | 4 | fester Vorderkörper, weicher Hinterleib | nein | Spinnentier |\n| K | 32 | ja | 3 | Kopf, Brust, Hinterleib, feste Hülle | (leer) | Insekt |\n| P | 45 | nein | 0 | weiche Haut, viele Ringe, Saugnapf hinten | (leer) | Ringelwurm |\n| L | 67 | nein | 0 | harte Schale, weicher Fuß, keine Ringe | (leer) | Weichtier |\n| M | 91 | ja | 5 | harter Schild, feste Platten, Schere vorn | ja, 2 Paar | Krebstier |\n\nBei den Fühlern habe ich für K, P und L das Feld leer gelassen. In den Angaben steht nichts dazu, und „nein“ wäre nur geraten.\n\nDas kürzeste Tier steht in Zeile 2 (N), das längste in Zeile 6 (M). Meine Formel in einem freien Feld (I2) ist `=B6-B2`. Sie ergibt 91 − 16 = **75**. Das längste Tier ist also 75 mm länger als das kürzeste.\n\n**A3. Filter**\n\n- Filter 1: **Beine vorhanden = ja**. Allein zeigt er N, K und M. Der zusätzliche Treffer ist M.\n- Filter 2: **Länge kleiner als 50 mm**. Allein zeigt er N, K und P. Der zusätzliche Treffer ist P, ein Tier ohne Beine.\n- Beide zusammen lassen nur N und K übrig. M fällt durch die Länge heraus, P durch die fehlenden Beine.\n\nDie Grenze muss über 45 liegen, damit P allein sichtbar ist. Sie muss unter oder gleich 91 liegen, damit M durch die Länge herausfällt. Eine weitere passende Grenze ist **unter 70 mm**. Dann zeigt der Längenfilter allein N, K, P und L, und mit dem Beinfilter bleiben wieder nur N und K.\n\n## B · Über dem Wasser\n\n**B1.** Richtig ist, dass beide Bäuche hell sind. Falsch ist der Schluss „dann sind das beides Mehlschwalben“. Einen hellen Bauch haben beide Arten, damit lassen sie sich nicht unterscheiden. Der Film zeigt sogar zwei verschiedene Schwänze: R hat lange Spitzen, das spricht für die Rauchschwalbe. S hat eine flache Gabel, das spricht für die Mehlschwalbe. Die Unterschrift ist also zu schnell geschlossen.\n\n**B2. Beschriftung**\n\n- **Das Bild mit der rostroten Kehle ist R, eine Rauchschwalbe.** Die rotbraune Kehle gehört zur Rauchschwalbe. Im Film hat R lange Schwanzspitzen und einen tief gegabelten Schwanz, das passt dazu.\n- **Das Bild mit dem weißen Fleck oben am Schwanzansatz ist S, eine Mehlschwalbe.** Den weißen Fleck hat nur die Mehlschwalbe. Im Film hat S eine flache Schwanzgabel ohne lange Spitzen, das passt ebenfalls.\n\nBeide Nahaufnahmen und der Film liefern jeweils unabhängig dasselbe Ergebnis, deshalb bin ich mir bei der Zuordnung sicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Tiergruppen | 3/3 | Alle fünf Tiere sind richtig zugeordnet und am Körperbau begründet. Auch die große Schere von M hast du genannt. |\n| **A2** Tabelle | 3/3 | Alle Funde sind vollständig erfasst, nach Länge sortiert, mit und ohne Beine unterscheidbar. `=B6-B2` ergibt richtig 75 mm. |\n| **A3** Filter | 3/3 | Du hast für jeden Filter den zusätzlichen Treffer genannt (M bzw. P) und eine zweite passende Grenze angegeben. |\n| **B** Schwalben | 3/3 | Du hast den Fehlschluss erkannt, die hellen Bäuche bestätigt und R und S mit Film und Bild zugeordnet. |\n\n**Vergleich mit der Musterlösung:** Deine Antworten stimmen inhaltlich mit ihr überein. Bei A3 wählt sie „unter 60 mm“ und nennt 55 mm als weitere Grenze. Deine Werte 50 mm und 70 mm sind genauso richtig, weil jede Grenze über 45 mm bis höchstens 91 mm passt.\n\nBesonders gut war, dass du bei A3 den ganzen Bereich der möglichen Grenzen selbst hergeleitet hast.\n\n✅ **Die Prüfung „Fotos vom Mühlteich“ ist damit bestanden und gespeichert.**\n\nAls nächstes Thema ist **„Tiere schonend beobachten und versorgen“** vorgeschlagen.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+      "expectedStateVersion": 26,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81b8ccd4-c917-5024-b9a4-793fedd60891",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3a8504d9-4a5d-583c-904c-046cf859867c"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tiere schonend beobachten und versorgen\n\n**Kurz erklärt:** Frag immer zuerst, **was das Tier braucht**. Eine Kohlmeise mit einer Raupe im Schnabel muss zum Beispiel ungestört zu ihren Jungen im Nistkasten kommen.\n\n- **Regeln beachten:** Steht da „Bleib hinter dem Zaun“, beobachtest du von dort, etwa mit dem Fernglas.\n- **Auf dich achten:** Nicht klettern und auf sicherem Boden bleiben.\n- **Abbrechen:** Wenn das Tier warnt, erstarrt, flieht oder nicht mehr zu seinen Jungen fliegt, gehst du ruhig weg. Nichts anzufassen reicht also nicht.\n\nBeim **Versorgen** gilt dasselbe. Kellerasseln trocknen leicht aus und meiden Licht. Für einen Nachmittag brauchen sie deshalb feuchte Erde, Laub, ein Versteck und Schatten. Danach kommen sie an ihren Fundort zurück.\n\n**Jetzt du: Ein Jungtier am Strand** (erfundenes Beispiel)\n\nIn einer Bucht liegt ein junger Seehund allein am Strand. Auch gesunde Seehunde ruhen an Land, und die Mutter kann gerade unterwegs sein. Seehunde können beißen.\n\nAuf einem Schild steht: „Bleibt auf dem Holzsteg. Fasst keine Seehunde an und treibt sie nicht ins Wasser.“ Vom Steg aus sieht eine Gruppe den Seehund aus großer Entfernung.\n\n1. Ein Kind möchte das Tier zum Wasser tragen. **Was spricht dagegen?**\n2. **Wie kann die Gruppe das Tier und sich selbst** beim Beobachten schützen?\n3. Als die Gruppe stehen bleibt, hebt der Seehund den Kopf und schaut zu ihr. **Wie sollte sie jetzt handeln, und warum?** Du musst dafür nicht sicher wissen, weshalb er aufschaut.\n4. **Was tut die Gruppe, falls das Tier verletzt wirkt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "284f9064-f606-502b-9389-c7972b6adfcd"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3a8504d9-4a5d-583c-904c-046cf859867c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  }
+ ]
+}

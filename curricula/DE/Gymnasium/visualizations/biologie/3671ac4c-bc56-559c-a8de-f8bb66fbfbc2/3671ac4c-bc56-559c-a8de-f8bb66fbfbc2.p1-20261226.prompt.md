@@ -1,0 +1,14 @@
+# Zeichenauftrag · Heimische Tierarten an Merkmalen erkennen
+
+- SkillPilot-ID: `3671ac4c-bc56-559c-a8de-f8bb66fbfbc2`
+- Provider: OpenAI / ChatGPT-Codex built-in image_gen.imagegen
+- Quellbild: `3671ac4c-bc56-559c-a8de-f8bb66fbfbc2.p1-20261226.png`
+- Public Asset: `/assets/goal-visualizations/biologie/3671ac4c-bc56-559c-a8de-f8bb66fbfbc2/3671ac4c-bc56-559c-a8de-f8bb66fbfbc2.p1-20261226.png`
+
+Erzeuge ein neues Biologie-Lernbild im exakten Breitformat 16:9 (1792 × 1008). Freundliche gezeichnete Schulbuchillustration mit kräftigen dunklen Konturen, klaren Farbflächen, heller mintfarbener Luft über hellgrünem Frühlingsrasen mit wenigen Grashalmen, großer rundlicher fetter schwarzer Schrift. Oben auf cremeweißem Grund zentriert einzeilig „Beide haben einen gelben Schnabel“. Darunter stehen die Artnamen „Star“ links und „Amselmännchen“ rechts jeweils über ihrem Vogel. Zwei naturgetreu proportionierte erwachsene Vögel im reinen Seitenprofil auf derselben Rasenfläche, schauen einander mit etwas Abstand an, beide vollständig sichtbar. Links ein kompakter Star mit spitzem gelbem Schnabel, dunklem Auge ohne gelben Ring, grün und violett schillerndem dunklem Frühlingsgefieder ohne Flecken, sehr kurzem Schwanz nach links knapp über die angelegten Flügel hinausragend und zwei rosa Beinen. Rechts ein etwas größeres Amselmännchen, gleichmäßig tiefschwarz mit dezenten anthrazitfarbenen Federkonturen, gelber Augenring und gelber Schnabel, zwei dunkelbraune Beine, deutlich langer schwarzer Schwanz nach rechts. Je Vogel ein sichtbarer angelegter Flügel, zweiter dahinter verdeckt, zwei getrennte Füße mit je drei Zehen vorn und einer hinten. Unten links „kurzer Schwanz, schillert“ und unten rechts „langer Schwanz, schwarz“ in großer gut lesbarer Schrift auf hellem Grund. Von jedem dieser beiden Texte eine kurze dunkle Hinweislinie ohne Pfeilspitze genau zur jeweiligen Schwanzspitze. Nur diese fünf Texte, keine Anführungszeichen, keine weiteren Zeichen, keine Logos.
+
+Korrigiere im vorliegenden Lernbild ausschließlich den Schwanz des Stars links und seine Hinweislinie. Zeichne einen klar sichtbaren kurzen, stumpf endenden, dunkel schiefergrauen Schwanz, der unter dem angelegten Flügel entspringt und etwa 80 Pixel links über die Flügelspitze hinausragt. Der Schwanz muss eindeutig als eigener Federfächer unterhalb der Flügelspitze erkennbar sein. Die linke Hinweislinie führt vom linken unteren Textfeld genau an das freie Ende dieser neuen kurzen Schwanzfedern. Das Amselmännchen rechts samt langem Schwanz, alle fünf Texte, Farben, Beine und das gesamte übrige Layout exakt erhalten. Querformat 16:9.
+
+## Fachliche Konstruktion
+
+Bei jedem der beiden Vögel sind zwei Beine, ein angelegter Flügel im Profil und ein gelber Schnabel sichtbar. Die beiden Hinweislinien führen zum kurzen Schwanz des Stars und zum langen Schwanz des Amselmännchens. Alle fünf Texte wurden in Originalgröße und bei 360 Pixeln Breite geprüft.

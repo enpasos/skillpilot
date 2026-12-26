@@ -1,0 +1,1016 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "676c54d0-95b3-5520-a1cd-31398edd7121",
+ "label": "different-judgements-on-the-same-intervention",
+ "title": "Verschiedene Urteile über denselben Eingriff",
+ "taskId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+ "contentSha256": "sha256:a003988e876601eeeeb3026e066e6afa73b2d52b6f1c7283128653916bc53413",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cbbdbb35918145a61389f72c9a688b7393791abbcb872fd81f3217637c5fb00c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-15b3fc9b",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "when-spring-comes-earlier",
+   "different-judgements-on-the-same-intervention",
+   "stress-and-recovery",
+   "hiv-and-preventing-transmission",
+   "when-one-species-becomes-two",
+   "life-in-the-history-of-the-earth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 68,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-15b3fc9b/autopilot/walk-autopilot-transcript-68.json",
+   "finalSha256": "sha256:d397a663bf5e7e1c095512da1947d03f31daa61e5d4ea20096ff8b8e097e4098",
+   "sha256": "sha256:1b34642265e0a77f108bba335f00ff9d951fdc516a07d1e803890974b1f368fa",
+   "bytes": 246212,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+   "chosenBy": "backend",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+     "completed": true,
+     "turn": 23,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:281111a37242b951b382c4a3cc90c5a8ddafe14595bb648466f26a34bb5fbeb5",
+    "rubricRevision": "sha256:2ce04896bc15491fd40a7c45aaa9e887d0ee3a4a47a2ce809b829f2006b7bebb",
+    "fingerprint": "sha256:460016f1cd97c690e378cda2c11e9c7875041d12cb0907d0456c4d871338d426",
+    "passedAt": "2026-12-26T14:25:43.893775Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 24,
+   "taskCoverage": 1,
+   "handedInTurn": 25,
+   "evaluatedInTurn": 25,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 25,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 25,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:281111a37242b951b382c4a3cc90c5a8ddafe14595bb648466f26a34bb5fbeb5",
+    "rubricRevision": "sha256:2ce04896bc15491fd40a7c45aaa9e887d0ee3a4a47a2ce809b829f2006b7bebb",
+    "fingerprint": "sha256:460016f1cd97c690e378cda2c11e9c7875041d12cb0907d0456c4d871338d426",
+    "passedAt": "2026-12-26T14:25:43.893775Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+   "toTitle": "Die Stressreaktion des Körpers erklären",
+   "to": {
+    "block": "stress-and-recovery",
+    "unitId": "cf0d2b01-6486-5564-9e12-2a70efc65020"
+   },
+   "turn": 25,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 25,
+   "goalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:21:40.117Z",
+   "endedAt": "2026-12-26T14:22:57.409Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:22:58.193Z",
+   "endedAt": "2026-12-26T14:25:51.062Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "17a0cf78-f772-5ad1-b180-e39214a216b0": "Werte hinter Forderungen erkennen",
+  "9b43810e-4d6a-5024-b576-c3538cc7f639": "Handlungsmöglichkeiten nach eigenen Kriterien vergleichen",
+  "93576ebb-c332-56a7-93f5-0059346319a0": "Eine Entscheidung durch Abwägen begründen",
+  "19be67b6-1b56-56f0-a0b2-107af6f51c89": "Den Weg zum eigenen Urteil überprüfen",
+  "c998f878-2da8-5584-a0d1-50c41d695f13": "Platz im Gemeinschaftsgarten",
+  "ecb36424-419a-5aed-8b1e-ae579992b3b5": "Die Stressreaktion des Körpers erklären",
+  "c7c31c42-1414-5d4e-838f-b6d0703cdf96": "Die Aufzeichnungen der Bergstation"
+ },
+ "cost": {
+  "coachUsd": 0.6606,
+  "learnerUsd": 0.2162,
+  "totalUsd": 0.8768
+ },
+ "startedAt": "2026-12-26T14:21:40.117Z",
+ "finishedAt": "2026-12-26T14:25:51.062Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Erdmodell zur Bergwiese**\n\n**Kohlenstoff in der Luft**\nDer Kohlenstoff im Heizöl war lange unter der Erde gespeichert. Beim Verbrennen entsteht daraus Kohlenstoffdioxid, das in die Luft gelangt. Land und Meer nehmen davon jedes Jahr 24 Portionen wieder auf.\n- Erstes Jahr: 46 − 24 = +22 Portionen in der Luft.\n- Nächstes Jahr: 38 − 24 = +14 Portionen in der Luft.\n\nDie Menge in der Luft steigt also in beiden Jahren, im zweiten nur langsamer. Sie würde erst gleich bleiben, wenn die Emissionen auf 24 sinken. Probe: 22 − 14 = 8 und 46 − 38 = 8, das passt.\n\n**Zweites Modell: Welcher Regler?**\nDie verdeckte Zahl ist die aufgenommene Sonnenenergie. Der Zuwachs ist Aufnahme minus Abgabe, also 7 = Aufnahme − 229. Daraus folgt Aufnahme = 229 + 7 = 236. Das ist derselbe Wert wie vorher. Die Sonnenaufnahme blieb gleich, also wurde der Regler für die **Treibhausgase** verstellt.\n\n**Warum sich die Erde erwärmt**\nDer Boden gibt Wärmestrahlung ab. Treibhausgase in der Luft nehmen einen Teil davon auf und strahlen ihn in alle Richtungen wieder ab, auch zurück zum Boden. Deshalb gelangt weniger Strahlung ins All (229 statt 236). Die Bilanz lautet 236 aufgenommen minus 229 abgegeben = 7 Überschuss. Dieser Überschuss bleibt in der Erde und erwärmt sie. Eine wärmere Erde strahlt mehr ab.\n\n**Neues Gleichgewicht**\nBleibt die Aufnahme bei 236, geht im neuen Gleichgewicht ebenfalls 236 ins All, denn der Zuwachs ist dann wieder 0.\n\n**Bergwiesen**\n- Temperatur: 11,4 → 12,1 → 12,9 °C, das sind +0,7 und dann +0,8 °C. Sie steigt durchgehend.\n- Kraut: 1 620 → 1 680 → 1 770 m, das sind +60 und +90 m.\n- Käfer: 1 580 → 1 610 → 1 640 m, das sind +30 und +30 m.\n\nBeide Arten wurden weiter oben gefunden, als es wärmer wurde. Das Kraut verschob sich stärker als der Käfer.\n\nDer kühle letzte Sommer (10,8 °C) ist ein einzelnes Jahr und damit Wetter. Er steckt schon im Mittel der letzten sechzehn Jahre und widerlegt den Trend über viele Jahre nicht.\n\n**Höhenabstand zwischen den Funden**\n- Erster Zeitraum: 1 620 − 1 580 = 40 m.\n- Mittlerer Zeitraum: 1 680 − 1 610 = 70 m.\n- Letzter Zeitraum: 1 770 − 1 640 = 130 m.\n\nVom ersten zum mittleren Zeitraum wuchs der Abstand um 70 − 40 = 30 m. Vom mittleren zum letzten wuchs er um 130 − 70 = 60 m. Er wuchs also **vom mittleren zum letzten Zeitraum stärker**. Probe: 90 − 30 = 60, das stimmt.\n\n**B · Unten im Tal**\n\n**Rückgänge**\n- Früher gemähte Wiesen: 27 − 13 = 14 Tage weniger, das sind etwa 52 % (14 : 27).\n- Weiterhin nach der Blüte gemäht: 27 − 25 = 2 Tage weniger, das sind etwa 7 % (2 : 27).\n\n**Prüfung der Sätze**\n- Satz 1 stimmt. Der Rückgang war bei den früher gemähten Wiesen mit 14 gegenüber 2 Tagen viel stärker, also 12 Tage stärker.\n- Satz 2 ist nicht belegt. Die Sommertemperatur stieg in beiden Gruppen gleich stark, der Rückgang war aber sehr unterschiedlich. Die Wärme allein kann den Unterschied daher nicht erklären.\n\n**Was der Vergleich belegt und was nicht**\nAuf den früher gemähten Wiesen wurden die Käfer an deutlich weniger Tagen beim Fressen an den Blüten gesehen. Das belegt nicht, dass es weniger Käfer gibt, denn gezählt wurden Tage mit Beobachtung und nicht die Tiere.\n\n**Zur Ursache**\nDie Temperatur kann höchstens etwa 2 Tage Rückgang erklären, denn so stark ging die Zahl auf den Wiesen zurück, auf denen sich beim Mähen nichts änderte. Selbst das ist nicht bewiesen. Der große Rest von etwa 12 Tagen passt zum Zeitpunkt des Mähens. Wird während der Blüte gemäht, fehlen die Blüten, an denen die Käfer fressen, und zwar genau in der Zeit, in der sie sie brauchen. Mähzeitpunkt und Erwärmung wirken aber beide, und man kann sie nicht vollständig trennen. Dafür müsste man wissen, wie die Wiesen ausgewählt wurden und ob sie sich sonst gleichen. Der Mähzeitpunkt ist daher die wahrscheinlichere Hauptursache, aber nicht endgültig bewiesen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung **„Die Aufzeichnungen der Bergstation“** ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1: Kohlenstoff in der Luft | 3 / 3 | Weg vom Heizöl in die Luft, +22 und +14 Portionen, trotz sinkender Emissionen weiterer Anstieg |\n| A2: Treibhausgasmodell | 3 / 3 | Verdeckte Zahl 236, Treibhausgasregler, zunächst geringere Abstrahlung, neues Gleichgewicht bei 236 |\n| A3: Bergwiesen | 3 / 3 | Kühlen Sommer eingeordnet, Temperatur und Höhen verglichen, Abstandszuwachs 30 m und dann 60 m |\n| B: Mähen im Tal | 3 / 3 | Rückgänge von 14 und 2 Tagen, Erwärmung als alleinige Ursache nicht belegt |\n\nBesonders gut war, dass du Beobachtungstage nicht mit der Zahl der Käfer gleichgesetzt hast. Genau diesen Unterschied hatten wir vorhin bei den Schnecken.\n\n**Ein Punkt zum Schärfen (ohne Abzug):** Du schreibst, die Temperatur könne „höchstens etwa 2 Tage“ erklären und der Rest von 12 Tagen passe zum Mähen. So sauber lässt sich das nicht aufteilen. Erwärmung und Mähen könnten zusammen anders wirken als jedes für sich, und die Wiesengruppen könnten sich auch sonst unterscheiden. Die Musterlösung sagt deshalb: Frühes Mähen schneidet offene Blüten ab und **könnte** die Zeit zum Fressen verkürzt haben. **Welchen Anteil** Erwärmung und Mähen jeweils hatten, **bleibt offen**.\n\nAls Nächstes käme **„Werte hinter Forderungen erkennen“**: Wie trennt man in einem Streit um Naturschutz Tatsachen von Forderungen? Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7c31c42-1414-5d4e-838f-b6d0703cdf96",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 21.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Werte hinter Forderungen erkennen\n\nBei biologischen Streitfragen stecken in einem Satz oft ganz verschiedene Dinge. Wenn du sie trennst, siehst du, worüber man forschen kann und worüber man sich einigen muss.\n\n**Ein Beispiel:** An einem Radweg fliegen abends Fledermäuse. Auf einem erfundenen Aushang steht:\n\n> „Die Tiere jagen hier in der Dämmerung. Der Weg muss dunkel bleiben!“\n\n**Was meinst du:** Kann man den ganzen Aushang mit einer Kamera überprüfen? Oder nur einen Teil davon, und warum?\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ecb36424-419a-5aed-8b1e-ae579992b3b5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, man kann nur den ersten Teil mit einer Kamera überprüfen, also ob die Fledermäuse hier in der Dämmerung jagen. Das kann man beobachten oder filmen. Der zweite Satz \"Der Weg muss dunkel bleiben\" ist eine Forderung, die sagt, was sein soll, und das ist eher eine Meinung oder ein Wert.",
+   "coach": [
+    "Genau richtig getrennt: **Ob die Tiere hier in der Dämmerung jagen**, ist eine Tatsachenbehauptung, die man mit Aufnahmen prüfen kann. **„Der Weg muss dunkel bleiben!“** ist eine Forderung, und eine Kamera kann nicht entscheiden, was geschehen *soll*.\n\nEine Feinheit: Die Forderung ist noch nicht der Wert. Der **Wert** steckt dahinter, also das, was jemandem wichtig ist, hier wohl der Schutz der Fledermäuse. Aufgeschrieben steht er nicht, wir erschließen ihn. Ein vollständiges Argument braucht beides:\n\n- **Tatsachen:** Die Tiere jagen hier, und Licht würde sie dabei stören.\n- **Wert:** Die Fledermäuse sollen geschützt werden.\n- **Forderung:** Also soll der Weg dunkel bleiben.\n\nJetzt du, an einem neuen Fall.\n\n**Efeu an der Mauer**\n\nIm erfundenen Schulchat steht:\n\n> „Im Efeu an der alten Mauer haben im Frühjahr Amseln gebrütet. Lasst ihn auch nach der Brutzeit stehen!“\n\nDarunter schreibt jemand:\n\n> „Der Efeu verdeckt die Namen auf den alten Gedenktafeln. Legt wenigstens die Tafeln wieder frei!“\n\n1. Was kannst du in jedem Beitrag nachprüfen, und wie?\n2. Welche Forderung bleibt jeweils übrig, und welcher Wert könnte dahinterstehen?\n3. Eine dritte Person schreibt: „Efeu ist eine Kletterpflanze. Also muss er ganz weg!“ Folgt das? Sag, was in diesem Argument fehlt, und ergänze es so, dass es vollständig ist, auch wenn du die Forderung selbst nicht teilst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Was kann man nachprüfen?**\n- Beitrag 1: „Im Frühjahr haben Amseln im Efeu gebrütet.“ Das lässt sich mit Beobachtungen oder Fotos aus dem Frühjahr prüfen. Jetzt könnte man auch nach alten Nestern im Efeu suchen und fragen, wer Altvögel oder Junge gesehen hat. Ob es wirklich Amseln waren, könnte man an Nestform oder Fotos prüfen.\n- Beitrag 2: „Der Efeu verdeckt die Namen auf den Gedenktafeln.“ Das kann man einfach ansehen und fotografieren. Man kann auch prüfen, ob man die Namen lesen kann.\n\n**Zu 2: Forderung und Wert**\n- Beitrag 1: Die Forderung ist „Lasst den Efeu auch nach der Brutzeit stehen!“ Der Wert dahinter ist wohl der Schutz der Vögel und ihres Lebensraums.\n- Beitrag 2: Die Forderung ist „Legt wenigstens die Tafeln frei!“ Der Wert dahinter ist wohl das Erinnern an die Menschen auf den Tafeln und der Respekt vor ihnen.\n\n**Zu 3: „Efeu ist eine Kletterpflanze. Also muss er ganz weg!“**\nDas folgt nicht. „Efeu ist eine Kletterpflanze“ ist nur eine Tatsache. Daraus allein kann man keine Forderung ableiten, denn es fehlen ein Wert und eine Tatsache, die zeigt, warum das Klettern ein Problem ist. Ein vollständiges Argument könnte so aussehen:\n- Tatsache 1: Efeu ist eine Kletterpflanze und wächst die Mauer hoch.\n- Tatsache 2: Seine Wurzeln könnten die alte Mauer beschädigen. Das müsste man aber erst prüfen, zum Beispiel mit einer Fachperson.\n- Wert: Die alte Mauer soll erhalten bleiben.\n- Forderung: Also muss der Efeu weg.\n\nIch teile die Forderung nicht unbedingt, weil sie mit dem Wert „Vögel schützen“ aus Beitrag 1 in Konflikt steht. Die Tatsachen kann man prüfen, aber wie man die Werte gegeneinander gewichtet, muss man ausdiskutieren.",
+   "coach": [
+    "Stark gelöst. **Dieses Lernziel ist geschafft und gespeichert.**\n\n- **Prüfen:** Du hast in beiden Beiträgen die Tatsachenbehauptung gefunden und passende Wege zur Prüfung genannt. Gut ist auch, dass du an die Jahreszeit gedacht hast: Jetzt kann man nur noch nach Spuren wie Nestern suchen oder Zeugen fragen.\n- **Forderungen und Werte:** Du hast die Forderungen sauber abgetrennt und die Werte plausibel erschlossen, mit „wohl“ auch richtig als Deutung gekennzeichnet.\n- **Argument:** Du hast erkannt, dass aus „Kletterpflanze“ allein nichts folgt, und eine passende Tatsache und einen Wert ergänzt. Die Schäden an der Mauer hast du zu Recht als noch ungeprüft markiert. Dass du ein Argument vervollständigen kannst, ohne die Forderung zu teilen, ist genau der Punkt.\n\nDein Hinweis auf den Konflikt zwischen den Werten führt direkt zum nächsten Thema: **Handlungsmöglichkeiten nach eigenen Kriterien vergleichen**.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17a0cf78-f772-5ad1-b180-e39214a216b0",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Handlungsmöglichkeiten nach eigenen Kriterien vergleichen\n\nBeim Efeu hast du gesehen, dass Werte in Konflikt geraten können. Jetzt geht es darum, wie man trotzdem zu einem begründeten Plan kommt.\n\n**Ein Beispiel:** Auf einer Schulwiese verstecken sich Heuschrecken im hohen Gras. Die Klasse möchte dort Ball spielen. Die Situation ist erfunden:\n\n- Die Wiese besteht aus fünf gleich großen Streifen nebeneinander, der erste liegt am Bach.\n- Überall steht das Gras gerade hoch. Auf kurzem Gras rollt der Ball besser.\n- Laut Schulregel muss der Streifen am Bach ungemäht bleiben.\n\nSo kann man vorgehen:\n\n1. **Regel prüfen:** Sie legt fest, welche Pläne überhaupt erlaubt sind.\n2. **Werte zu Kriterien machen:** Ein Kriterium ist ein Maßstab, den man als prüfbare Frage stellt. Aus „Die Tiere sollen geschützt werden“ wird zum Beispiel: *Wie viele Streifen bleiben als Versteck hoch?*\n3. **Mehrere Pläne entwerfen und vergleichen:** Was folgt aus jedem Plan für jedes Kriterium?\n\n**Probier es aus:** Welche prüfbare Frage würdest du für den Wert „Spaß beim Ballspielen“ stellen? Und wie könnte ein Mittelweg bei dieser Wiese aussehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Kriterium für Spaß beim Ballspielen:** Wie viele Streifen haben kurzes Gras, auf dem der Ball gut rollt, und reicht die Fläche für ein Spielfeld?\n\n**Mittelweg:** Der Streifen 1 am Bach bleibt nach der Schulregel ungemäht. Die Streifen 2 und 3 mähen wir kurz, dort wird Ball gespielt. Die Streifen 4 und 5 bleiben hoch als zusätzliches Versteck.\n\nDann hätten wir zwei Streifen mit kurzem Gras zum Spielen und drei Streifen mit hohem Gras für die Heuschrecken. Vielleicht wäre es noch besser, Streifen 2 hoch zu lassen, damit die hohen Streifen direkt am Bach zusammenhängen. Dann wäre das Versteck auch größer an einem Stück. Dafür müsste man prüfen, ob zwei kurze Streifen für ein Spiel groß genug sind.",
+   "coach": [
+    "Das ist ein guter Mittelweg. Er hält die Regel ein, und dein Kriterium ist prüfbar. Stark ist auch, dass du an die **Anordnung** gedacht hast und nicht nur an die Anzahl.\n\nDas lässt sich noch nutzen: Mähst du die Streifen 4 und 5 statt 2 und 3, hängen die Streifen 1 bis 3 als Versteck zusammen, und das Spielfeld bleibt ebenfalls zwei Streifen breit. Ob zusammenhängende Verstecke den Heuschrecken wirklich mehr nützen, müsste man untersuchen.\n\nJetzt du, an einem neuen Fall.\n\n**Eine Mauer zum Sitzen**\n\nIn einem erfundenen Park sonnen sich Eidechsen auf einer niedrigen Mauer. In den Ritzen finden sie Schutz. Auf der Mauer könnten Sitzbretter liegen. Jedes Brett deckt einen sonnigen Abschnitt ab. Alle fünf Abschnitte sind gleich groß und sonnig. Der mittlere mit besonders vielen Ritzen muss laut Parkregel frei bleiben.\n\n1. Wie machst du den Schutz der Sonnenplätze und die Erholung im Park zu prüfbaren Kriterien? Welche Grenze setzt die Regel?\n2. Entwirf drei erlaubte Pläne, darunter einen ohne Änderung und einen Mittelweg. Vergleiche die Folgen.\n3. Welche weitere Angabe brauchst du, wenn die Sitzplätze auch für Menschen mit Gehhilfe gut erreichbar sein sollen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Kriterien und Grenze**\n- Schutz der Sonnenplätze: Wie viele der fünf sonnigen Abschnitte bleiben frei? Und: Wie viele freie Abschnitte liegen zusammenhängend, mit Ritzen als Versteck?\n- Erholung im Park: Wie viele Sitzplätze entstehen, also wie viele Abschnitte bekommen ein Brett?\n- Grenze der Regel: Der mittlere Abschnitt (Nr. 3) mit den vielen Ritzen muss frei bleiben. Das heißt, höchstens 4 Bretter sind erlaubt, und Abschnitt 3 bekommt nie eins.\n\n**Zu 2: Drei erlaubte Pläne**\n- Plan A (keine Änderung): Kein Brett. Frei: 5 Abschnitte, Sitzplätze: 0. Der Schutz ist am höchsten, aber für die Erholung ändert sich nichts.\n- Plan B (Mittelweg): Bretter auf Abschnitt 1 und 2. Frei: 3, 4 und 5, also drei zusammenhängende Abschnitte mit dem Ritzen-Abschnitt in der Mitte. Sitzplätze: 2. Schutz ist ziemlich gut, die Erholung ist begrenzt.\n- Plan C (viel Sitzen): Bretter auf 1, 2, 4 und 5. Frei: nur Abschnitt 3. Sitzplätze: 4. Die Erholung ist am größten, aber das Versteck ist klein und liegt isoliert. Er hält die Regel gerade noch ein.\n\nVergleich: Von A nach C steigen die Sitzplätze von 0 auf 4, und die freien Abschnitte sinken von 5 auf 1. Plan B liegt dazwischen. Ob die Eidechsen mit dem Plan B wirklich genug Sonnenplätze haben oder ob Schatten durch Sitzende stört, müsste man beobachten, etwa durch Zählungen der Eidechsen vor und nach dem Aufstellen. Welcher Plan der beste ist, hängt davon ab, wie man die Kriterien gewichtet.\n\n**Zu 3: Weitere Angabe für gute Erreichbarkeit**\nIch brauche die Angabe, welche Abschnitte nahe am Weg liegen und ohne Stufen oder Hindernisse erreichbar sind, zum Beispiel: Wie weit ist der Abschnitt vom ebenen Weg entfernt, und gibt es eine Stufe oder weichen Boden? Außerdem müsste man wissen, wie breit der Zugang sein muss. Dann kann ich als Kriterium fragen: Wie viele der Sitzplätze sind stufenlos erreichbar? Erst damit lässt sich entscheiden, auf welche Abschnitte die Bretter kommen. Wenn zum Beispiel nur Abschnitt 1 und 2 am ebenen Weg liegen, wäre Plan B auch für Gehhilfen gut geeignet.",
+   "coach": [
+    "Sehr gut durchdacht. **Auch dieses Lernziel ist geschafft und gespeichert.**\n\n- **Kriterien und Regel:** Du hast beide Werte zu zählbaren Fragen gemacht und die Grenze richtig erkannt: Abschnitt 3 bleibt frei, also höchstens vier Bretter.\n- **Pläne:** Alle drei sind erlaubt, darunter einer ohne Änderung und ein Mittelweg, und du hast ihre Folgen mit denselben Maßstäben verglichen. Du hast auch offen gesagt, was man noch beobachten müsste, und dass die Wahl von der Gewichtung abhängt.\n- **Erreichbarkeit:** Lage zum Weg, Stufen und Untergrund sind genau die fehlenden Angaben, und du hast daraus gleich ein neues Kriterium gemacht.\n\nEine kleine Präzisierung zu Plan B: Frei bleiben die Abschnitte 3 bis 5. Der Ritzen-Abschnitt 3 liegt in der Mitte der Mauer, aber am Rand dieses freien Stücks, direkt neben einem Sitzbrett. Ob das die Eidechsen stört, wäre eine gute Frage für die Beobachtung.\n\nAls Nächstes kommt **Eine Entscheidung durch Abwägen begründen**. Dort gibst du den Kriterien Gewichte und verteidigst deine Wahl gegen einen Einwand.\n\nWollen wir weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b43810e-4d6a-5024-b576-c3538cc7f639",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden Lernziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit **„Lernen starten“** neu, denn eine Lernsitzung gilt nur 24 Stunden.\n\nSchöne Feiertage noch und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Entscheidung durch Abwägen begründen\n\nEs geht darum, Möglichkeiten nach **gewichteten Kriterien** zu vergleichen, dich zu entscheiden und deine Wahl gegen einen Einwand zu vertreten.\n\nEin erfundenes Beispiel zum Einstieg: An einer Bucht ruhen Enten. Wenn Hunde zu ihnen rennen, fliegen sie oft auf. Soll dort Leinenpflicht gelten? Zwei Gruppen kennen dieselben Beobachtungen und bewerten beide Möglichkeiten so (0 = sehr schlecht, 3 = sehr gut):\n\n| Plan | Ruhe für die Enten | Auslauf für die Hunde |\n| --- | --- | --- |\n| Leine in der Bucht | 3 | 1 |\n| Hunde laufen frei | 1 | 3 |\n\n**Was meinst du: Wie können die beiden Gruppen trotzdem verschieden entscheiden?**\n\nEine erste Vermutung reicht. Wenn dir das Gewichten noch neu ist, erkläre ich es dir zuerst an diesem Beispiel. Und falls du zu diesem Ziel schon etwas bearbeitet hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ecb36424-419a-5aed-8b1e-ae579992b3b5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Gruppen finden unterschiedliche Dinge wichtig. Die eine Gruppe findet die Ruhe für die Enten wichtiger, dann wählt sie die Leine. Die andere findet den Auslauf für die Hunde wichtiger, dann lässt sie die Hunde frei laufen.",
+   "coach": [
+    "Genau, das ist der Kern. Beide sehen dieselben Punkte, aber ihnen ist **unterschiedlich viel wert**, was dabei herauskommt.\n\nWie stark ein Kriterium zählt, drückt man mit einem **Gewicht** aus, hier 1, 2 oder 3. Man multipliziert jeden Punktwert mit dem Gewicht und addiert. Zählt die Ruhe dreifach und der Auslauf einfach, ergibt das:\n\n- **Leine:** 3 · 3 + 1 · 1 = **10**\n- **Freies Laufen:** 1 · 3 + 3 · 1 = **6**\n\nDie Rechnung zeigt, was aus deinen Gewichten folgt. Warum ein Kriterium mehr zählen soll, musst du selbst begründen.\n\nJetzt bist du dran:\n\n**Paddeln am Schilf**\n\nIn einem erfundenen Beispiel brüten Vögel im Schilf an einem See. Wenn Boote näherkommen, bleiben manche Nester kurz unbewacht. Ein Verein kann die Boote weit vom Schilf weglenken, nur morgens Abstand verlangen oder die Strecke frei lassen. Die Beispielpunkte stehen für ungestörtes Brüten und freie Fahrt.\n\n| Plan | Ruhe | freie Fahrt |\n| --- | --- | --- |\n| ganztägig Abstand | 3 | 0 |\n| morgens Abstand | 2 | 2 |\n| freie Strecke | 0 | 3 |\n\n1. Wähle für jedes Kriterium ein Gewicht von 1 bis 3 und begründe es.\n2. Welchen Plan wählst du nach deiner Rechnung? Bei Gleichstand begründe, was für dich den Ausschlag gibt.\n3. Antworte auf den stärksten Einwand für einen anderen Plan.\n4. Würde sich dein Ergebnis ändern, wenn du beide Gewichte auf 1 setzt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gewichte**\n- Ruhe: Gewicht 3. Wenn Nester unbewacht bleiben, können Eier oder Küken Schaden nehmen, und das lässt sich nicht rückgängig machen.\n- Freie Fahrt: Gewicht 2. Paddeln ist den Leuten wichtig, aber ein Umweg oder eine kürzere Strecke ist kein bleibender Schaden. Deshalb gebe ich ihr weniger als der Ruhe, aber nicht nur 1.\n\n**2. Rechnung und Wahl**\n- Ganztägig Abstand: 3 · 3 + 0 · 2 = 9\n- Morgens Abstand: 2 · 3 + 2 · 2 = 6 + 4 = 10\n- Freie Strecke: 0 · 3 + 3 · 2 = 6\n\nIch wähle **morgens Abstand** mit 10 Punkten. Es gibt keinen Gleichstand. Gegenprobe: 6 + 4 = 10 und 9 > 6, die Reihenfolge stimmt also.\n\n**3. Stärkster Einwand für einen anderen Plan**\nDer stärkste Einwand kommt für „ganztägig Abstand“: Wenn Boote auch nachmittags Nester unbewacht lassen, schützt „morgens“ nur einen Teil der Zeit. Mein Plan gibt dann zu früh etwas von der Ruhe auf.\n\nMeine Antwort: Der Einwand ist berechtigt, falls sich zeigt, dass die Störung nachmittags genauso schadet. Dann würde ich das Gewicht der Ruhe hochsetzen oder den Punktwert von „morgens“ bei Ruhe senken. Das Beispiel sagt aber nicht, dass nachmittags dasselbe Risiko besteht. Mit den gegebenen Punkten (2 für Ruhe) schützt „morgens“ schon viel und lässt trotzdem Fahrt zu. Ich würde den Plan deshalb mit einer Beobachtung verbinden und ihn bei Problemen auf ganztägig verschärfen.\n\n**4. Beide Gewichte auf 1**\n- Ganztägig: 3 + 0 = 3\n- Morgens: 2 + 2 = 4\n- Frei: 0 + 3 = 3\n\n„Morgens Abstand“ gewinnt weiterhin, also ändert sich die Wahl nicht. Nur der Abstand wird kleiner (4 gegen 3 statt 10 gegen 9 und 6). Der Plan in der Mitte ist hier robust, weil er bei beiden Kriterien mittel punktet.",
+   "coach": [
+    "Stark gelöst: Das Lernziel **„Eine Entscheidung durch Abwägen begründen“** ist aus meiner Sicht erreicht und gespeichert.\n\n- **Gewichte:** Du begründest sie mit den Folgen, nämlich möglichem bleibendem Schaden gegenüber einem bloßen Umweg.\n- **Vergleich:** 9, 10 und 6 stimmen, und „morgens Abstand“ folgt daraus.\n- **Einwand:** Du nimmst ihn ernst und sagst, unter welcher Bedingung du deine Wahl ändern würdest.\n- **Gleiche Gewichte:** Dein Ergebnis stimmt, die Wahl bleibt.\n\nZwei Feinheiten:\n\n- **Zum Einwand:** Die Ruhe hat schon das höchste Gewicht 3, hochsetzen geht also nicht. Du könntest aber die freie Fahrt auf 1 senken. Dann steht es 9 für „ganztägig“ gegen 8 für „morgens“, und deine Wahl kippt. Sie hängt also knapp an den Gewichten.\n- **Zum Abstand:** Der Vorsprung vor „ganztägig“ ist in beiden Rechnungen 1 Punkt. Nur der Vorsprung vor der freien Strecke schrumpft von 4 auf 1.\n\nIst es für dich in Ordnung, zum nächsten Thema weiterzugehen, oder möchtest du noch bei Fragen hierzu bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "93576ebb-c332-56a7-93f5-0059346319a0",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 11
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Weg zum eigenen Urteil überprüfen\n\nJetzt geht es darum, nach der Entscheidung zurückzuschauen: **Wie sicher ist dein Urteil, und was hast du übersehen?**\n\nEin erfundenes Beispiel: Am Schulteich sollen Klassen Frösche beobachten. Ein breiter Steg bietet bessere Sicht, ein schmaler kostet weniger. Drei Proben helfen beim Überprüfen:\n\n- **Vorrang wechseln:** Vergleiche ohne Punkte nur nach dem wichtigsten Kriterium. Das andere zählt erst bei Gleichstand. Mit „Sicht zuerst“ gewinnt der breite Steg, mit „Kosten zuerst“ der schmale.\n- **Fehlendes suchen:** Der Teich selbst kommt nicht vor. Stege beschatten Wasserpflanzen. Legst du eine Höchstgrenze für Schatten fest, kann der breite Steg trotz bester Sicht durchfallen.\n- **Doppeltes finden:** Messen zwei Kriterien hier dasselbe, etwa „Plätze am Geländer“ und „Kinder mit Blick aufs Wasser“, bekommt die Sicht unbemerkt mehr Gewicht.\n\nProbiere es selbst:\n\n**Holz am Waldweg**\n\nIn einem erfundenen Wald leben Käfer in umgestürzten Stämmen am Wegrand. Bleiben die Stämme liegen, gibt es für den Erhalt der Verstecke 3 Punkte und für den freien Blick ins Tal 1 Punkt. Beim Abtransport sind es 0 und 3.\n\n1. Wähle eigene Gewichte von 1 bis 3 und entscheide mit Rechnung. Bei Gleichstand begründe deine Wahl.\n2. Ändere dann nur ein Gewicht. Wie verändert sich der Abstand zwischen den Plänen?\n3. Wen hast du noch nicht gefragt? Zeige an einem zusätzlichen Kriterium aus dieser Sicht, wann du deine erste Entscheidung überdenken würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gewichte und Entscheidung**\n- Erhalt der Verstecke: Gewicht 3. Die Käfer verlieren ihren Lebensraum, und das ist schwer rückgängig zu machen.\n- Freier Blick ins Tal: Gewicht 2. Der Blick ist für Wandernde schön, aber er schadet niemandem, wenn er fehlt.\n\nRechnung:\n- Stämme bleiben: 3 · 3 + 1 · 2 = 9 + 2 = 11\n- Abtransport: 0 · 3 + 3 · 2 = 0 + 6 = 6\n\nIch wähle **Stämme bleiben** mit 11 gegen 6. Kein Gleichstand. Kontrolle: 9 + 2 = 11 und 6 + 0 = 6, passt.\n\n**2. Ein Gewicht ändern**\nIch setze nur den Blick ins Tal auf 3 (Verstecke bleiben 3):\n- Stämme bleiben: 9 + 3 = 12\n- Abtransport: 0 + 9 = 9\n\nDer Abstand schrumpft von 5 (11 gegen 6) auf 3 (12 gegen 9). Die Wahl bleibt gleich. Kontrolle: Der Abstand ist 3 · (3 − 1) − ... genauer gerechnet: Verstecke 3 · 3 = 9 Vorsprung, Blick 2 · 3 = 6 Rückstand, also 9 − 6 = 3. Das stimmt.\n\nWürde ich dagegen die Verstecke auf 1 setzen und den Blick auf 2 lassen: Bleiben 3 + 2 = 5, Abtransport 0 + 6 = 6. Dann kippt die Wahl. Sie hängt also an dem hohen Gewicht für die Verstecke.\n\n**3. Wen habe ich noch nicht gefragt?**\nIch habe nicht die Menschen gefragt, die am Weg Sicherheit brauchen, zum Beispiel die Wegpflege oder die Försterei. Ein zusätzliches Kriterium aus ihrer Sicht ist **Sicherheit am Weg** (Gefahr durch rollende oder kippende Stämme oder Äste auf den Weg):\n- Stämme bleiben: 1 Punkt, Abtransport: 3 Punkte.\n\nMit Gewicht 2 für die Sicherheit:\n- Stämme bleiben: 11 + 1 · 2 = 13\n- Abtransport: 6 + 3 · 2 = 12\n\nIch bleibe also knapp bei meiner Wahl. Bei Gewicht 3 wäre es 14 gegen 15, und ich würde mich für den Abtransport entscheiden. Ich würde meine Entscheidung auch überdenken, wenn die Stämme wirklich auf den Weg rutschen könnten. Dann könnte ich sie aber nur an gefährlichen Stellen wegräumen oder sichern und die übrigen liegen lassen.",
+   "coach": [
+    "Das ist sehr gut gerechnet, alle Ergebnisse stimmen. Du zeigst klar, wann deine Wahl kippt: bei den Verstecken mit Gewicht 1 statt 3, oder bei der Sicherheit mit Gewicht 3. Mit der Sicherheit am Weg hast du außerdem eine Sicht gefunden, die in der ersten Rechnung ganz fehlte.\n\nZwei Proben hast du noch nicht selbst ausprobiert, das Entscheiden ohne Punkte (mit Vorrang oder Höchstgrenze) und das Finden von Doppeltem. Dein Vorschlag, nur gefährliche Stellen zu räumen, passt gut dazu:\n\n| Plan | Erhalt der Verstecke | freier Blick | Stämme, die auf den Weg rutschen könnten |\n| --- | --- | --- | --- |\n| Stämme bleiben | 3 | 1 | 4 |\n| nur gefährliche Stellen räumen | 2 | 2 | 1 |\n| alles abtransportieren | 0 | 3 | 0 |\n\nDie Zahlen in den ersten beiden Spalten sind Punkte, die in der letzten ist eine Anzahl. Alles ist erfunden.\n\n1. **Vorrang:** Entscheide ohne Gewichte und ohne Addieren. Zuerst zählt nur dein wichtigstes Kriterium, das zweite erst bei Gleichstand. Nimm dafür Verstecke und Blick. Was passiert, wenn du den Vorrang tauschst?\n2. **Höchstgrenze:** Lege fest, wie viele rutschgefährdete Stämme du höchstens akzeptierst, und begründe das. Welche Pläne fallen durch, und welchen wählst du dann?\n3. **Neue Spalte:** Jemand möchte zusätzlich „Anzahl der Käferquartiere“ aufnehmen. Angenommen, die Punkte für den Erhalt der Verstecke wurden allein danach vergeben, wie viele Quartiere erhalten bleiben. Würdest du die Spalte ergänzen? Begründe, was sie mit deinem Urteil machen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorrang (ohne Gewichte, ohne Addieren)**\n\nTabelle: Verstecke / Blick\n- Stämme bleiben: 3 / 1\n- nur gefährliche Stellen räumen: 2 / 2\n- alles abtransportieren: 0 / 3\n\nVerstecke zuerst: Das höchste Ergebnis hat „Stämme bleiben“ mit 3. Kein Gleichstand, also entscheidet schon das erste Kriterium. Ich wähle **Stämme bleiben**.\n\nBlick zuerst: Das höchste Ergebnis hat „alles abtransportieren“ mit 3. Auch hier kein Gleichstand. Ich wähle **alles abtransportieren**.\n\nWenn ich den Vorrang tausche, kippt die Wahl ganz von einem Ende zum anderen. Der mittlere Plan gewinnt bei Vorrang nie, obwohl er insgesamt ausgeglichen ist. Das ist ein Nachteil dieser Methode.\n\n**2. Höchstgrenze**\n\nIch akzeptiere höchstens 1 rutschgefährdeten Stamm. Begründung: Ein Stamm, der auf einen Weg rutscht, kann Wandernde verletzen. Das ist ein Schaden für Menschen, und der lässt sich nicht gegen einen schönen Blick aufrechnen. Ein einzelner Stamm ist gerade noch vertretbar, wenn man ihn beobachtet.\n\n- Stämme bleiben: 4 > 1, fällt durch.\n- Nur gefährliche Stellen räumen: 1 ≤ 1, bleibt.\n- Alles abtransportieren: 0 ≤ 1, bleibt.\n\nZwei Pläne bleiben übrig. Jetzt vergleiche ich nach Verstecken: 2 gegen 0. Ich wähle **nur gefährliche Stellen räumen**. Kontrolle mit Punkten (Gewichte 3, 2, 2 wie vorher): \n- Nur räumen: 2 · 3 + 2 · 2 = 6 + 4 = 10, plus Sicherheit. \n- Abtransport: 0 + 6 = 6. \nDas passt zur Wahl. Eine Zahl wie die Höchstgrenze ist meine eigene Festlegung, und eine andere Person könnte 0 oder 2 verlangen. Bei 0 bliebe nur der Abtransport übrig.\n\n**3. Neue Spalte „Anzahl der Käferquartiere“**\n\nNein, ich würde sie nicht ergänzen. Wenn die Punkte für den Erhalt der Verstecke allein nach der Zahl der erhaltenen Quartiere vergeben wurden, messen beide Spalten dasselbe. Das wäre doppelt gezählt.\n\nWas das mit meinem Urteil machen würde: Die Käfer bekämen unbemerkt mehr Gewicht. Bei Gewicht 3 für die Verstecke und noch einmal 3 für die Quartiere läge der Lebensraum faktisch bei 6, der Blick bei 2. Das würde „Stämme bleiben“ stärker machen, ohne dass ich das bewusst entschieden hätte. Wenn ich die Käfer so stark gewichten will, soll ich das offen mit einem höheren Gewicht tun und begründen. Die Spalte wäre nur sinnvoll, wenn sie etwas anderes misst, zum Beispiel die Vielfalt der Arten, und nicht nur die Menge der Quartiere.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark: **„Den Weg zum eigenen Urteil überprüfen“** ist aus meiner Sicht erreicht und gespeichert.\n\n- **Vorrang:** Deine beiden Ergebnisse stimmen, und du hast richtig erkannt, dass der mittlere Plan hier nie gewinnt.\n- **Höchstgrenze:** Du begründest deine Grenze, wendest sie richtig an und sagst offen, dass andere sie anders setzen könnten.\n- **Doppeltes:** Du hast erkannt, dass die neue Spalte den Lebensraum unbemerkt doppelt zählen würde.\n\nEine Ergänzung zu deiner Punktekontrolle: „Stämme bleiben“ hätte dort 3 · 3 + 1 · 2 = 11 Punkte, also mehr als die 10 für „nur räumen“. Erst deine Höchstgrenze schließt diesen Plan aus. Sie bestätigt also nicht nur die Punkterechnung, sondern ändert das Ergebnis.\n\nAls Nächstes käme eine **Prüfung**: „Platz im Gemeinschaftsgarten“ mit höchstens 20 Punkten. Du bearbeitest sie allein, ohne Hilfen, und gibst alles auf einmal ab. Möchtest du damit weitermachen, oder erst noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19be67b6-1b56-56f0-a0b2-107af6f51c89",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Platz im Gemeinschaftsgarten\n\nDies ist eine Prüfung mit höchstens **20 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\n**A · Die Warteliste.** Der Garten und alle Beiträge sind erfunden. Familien warten auf eigene Beete. Im Garten stehen getrennte Brombeerhecken. Hummeln sammeln dort an den Blüten Nahrung. Neue Beete kann das Team nur im Winter anstelle ganzer Hecken anlegen. Jede wartende Familie bekommt höchstens ein Beet. Laut Gartenregel muss die Hecke am Tor stehen bleiben. Die Tabelle zeigt Beispieldaten für den nächsten Sommer.\n\n| Hecke | geschätzte Blütenzahl | neue Beete anstelle der Hecke |\n| --- | --- | --- |\n| Tor | 180 | gesperrt |\n| Hang | 420 | 11 |\n| Weg | 150 | 13 |\n\nMira schreibt „Am Hang sind die meisten Blüten zu erwarten. Lasst alle Hecken stehen, auch wenn Familien warten müssen.“ Jona antwortet „Seit dem Frühjahr warten schon 24 Familien. Gebt jeder von ihnen jetzt die Zusage für ein Beet, selbst wenn Blüten wegfallen.“\n\nTrenne in jedem Beitrag die prüfbare Behauptung von der Forderung. Welcher Wert hat für die Person wohl Vorrang? Begründe deine Vermutung mit dem Nachteil, den sie hinnimmt. Welche Behauptung kannst du anhand der Tabelle prüfen?\n\nRechne für die Planung mit Jonas Angabe. Leite aus Werten, Daten und Gartenregel eigene prüfbare Kriterien ab. Entwirf damit drei erlaubte Pläne. Lass in einem alles beim Alten, finde einen Mittelweg und schaffe im letzten möglichst viele Beete. Zeige die Folgen mit Zahlen. Welchen Eingriff schließt die Regel aus?\n\nVergleiche deine Pläne nach den Kriterien. Wie gewichtest du sie und warum? Entscheide dich anhand deines Vergleichs und verteidige deine Wahl gegen einen konkreten Einwand zugunsten eines anderen Plans.\n\n**B · Die Abstimmung im Nachbargarten.** Dort vergleicht ein Team eigene Pläne mit Punkten. Für sparsamen Wasserverbrauch vergibt es bis zu 45 Punkte, für eine reiche Ernte bis zu 15. Beide Skalen beginnen bei null. Das Team addiert die Punkte ohne weitere Gewichtung.\n\n„Jeder Punkt zählt gleich viel. Also zählen Wassersparen und Ernte gleich viel. Wer die Zahlen kennt, muss für den Sieger stimmen.“ Prüfe die Aussage anhand der Skalen. Was stimmt daran? Schlage eine Korrektur für einen fairen Vergleich bei gleichem Gewicht beider Anliegen vor.\n\n**C · Zurück zu deiner Wahl.** Welches Kriterium hast du in A übersehen? Welche Angabe fehlt dir dazu? Nimm dafür einen möglichen Fall an. Prüfe daran deine Wahl aus A. Welcher Plan liegt vorn, wenn das neue Kriterium nur bei Gleichstand entscheidet? Was ändert sich, wenn es Vorrang bekommt? Begründe beide Ergebnisse."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Warteliste**\n\n**Beiträge trennen**\n- **Mira**\n  - Prüfbare Behauptung: „Am Hang sind die meisten Blüten zu erwarten.\"\n  - Forderung: „Lasst alle Hecken stehen, auch wenn Familien warten müssen.\"\n  - Vorrang hat wohl der Schutz der Hummeln und ihrer Nahrung. Den Nachteil nimmt sie in Kauf: Die Familien warten weiter.\n- **Jona**\n  - Prüfbare Behauptung: „Seit dem Frühjahr warten schon 24 Familien.\" Das lässt sich an der Warteliste prüfen, nicht an der Tabelle.\n  - Forderung: „Gebt jeder Familie jetzt die Zusage, selbst wenn Blüten wegfallen.\"\n  - Vorrang hat wohl Fairness gegenüber den Wartenden. Den Nachteil nimmt er in Kauf: Es fallen Blüten weg.\n- **Prüfung an der Tabelle:** Miras Behauptung stimmt. Der Hang hat 420 Blüten, das Tor 180 und der Weg 150.\n\n**Rechnung mit Jonas Angabe (24 Familien)**\n- Blüten insgesamt: 180 + 420 + 150 = 750.\n- Die Regel schließt aus, die Hecke am Tor zu entfernen.\n- Beete: Hang 11 + Weg 13 = 24. Nur wenn beide Hecken weichen, bekommen alle 24 Familien ein Beet.\n\n**Meine Kriterien** (alle prüfbar)\n1. Anteil der Familien mit Beet (Beete : 24).\n2. Anteil der erhaltenen Blüten (Blüten : 750).\n3. Regel eingehalten (Tor bleibt). Das ist ein Muss, kein Punktekriterium.\n\n**Drei erlaubte Pläne**\n- **Plan 1, alles beim Alten:** 0 Beete, 24 Familien warten, 750 Blüten (100 %).\n- **Plan 2, Mittelweg:** Nur die Weg-Hecke weicht. Das ergibt 13 Beete (54 %), 11 Familien warten, 750 − 150 = 600 Blüten (80 %).\n  - Zum Vergleich: Würde nur der Hang weichen, gäbe es 11 Beete und 330 Blüten (44 %). Das ist schlechter.\n- **Plan 3, möglichst viele Beete:** Hang und Weg weichen. Das ergibt 24 Beete (100 %), niemand wartet, 180 Blüten (24 %).\n\n**Punkte (0 bis 3)**\n- Familien: 100 % = 3, 50–99 % = 2, 1–49 % = 1, 0 = 0.\n- Blüten: ab 90 % = 3, 60–89 % = 2, 30–59 % = 1, unter 30 % = 0.\n\n| Plan | Familien | Blüten |\n| --- | --- | --- |\n| 1 | 0 | 3 |\n| 2 | 2 | 2 |\n| 3 | 3 | 0 |\n\n**Gewichte**\n- Blüten: 3. Die Hecke wächst nur langsam nach, und die Hummeln brauchen die Nahrung im ganzen Sommer.\n- Familien: 2. Das Warten ist ärgerlich, aber für die Familien kein bleibender Schaden. Die Beete können später noch kommen.\n\n**Rechnung**\n- Plan 1: 0 · 2 + 3 · 3 = 9\n- Plan 2: 2 · 2 + 2 · 3 = 4 + 6 = 10\n- Plan 3: 3 · 2 + 0 · 3 = 6\n\nIch wähle **Plan 2 (Mittelweg)** mit 10 Punkten. Es gibt keinen Gleichstand.\n\nKontrolle mit anderen Gewichten:\n- Bei 1 und 1 ergibt sich 3, 4 und 3. Plan 2 gewinnt.\n- Bei Familien 3 und Blüten 2 ergibt sich 6, 10 und 9. Plan 2 gewinnt.\n\nDie Wahl ist also robust.\n\n**Einwand für Plan 3:** „24 Familien warten schon seit dem Frühjahr. Plan 2 lässt 11 weiter warten. Das ist unfair.\"\n\nMeine Antwort: Der Einwand ist zum Teil berechtigt. Aber der Hang ist teuer. Er liefert nur 11 Beete und kostet 420 Blüten, also etwa 38 Blüten pro Beet. Beim Weg sind es 150 : 13, also etwa 11,5 Blüten pro Beet. Die letzten 11 Beete kosten deutlich mehr Natur als die ersten 13. Für die übrigen 11 Familien würde ich die Zusage für den nächsten Winter vorsehen. Ich würde meine Wahl überdenken, wenn sich zeigt, dass die Hummeln anderswo genug Nahrung finden.\n\n**B · Die Abstimmung im Nachbargarten**\n\n- **Was stimmt:** Rechnerisch zählt jeder Punkt gleich, denn es wird einfach addiert.\n- **Was nicht stimmt:** Daraus folgt nicht, dass Wassersparen und Ernte gleich viel zählen. Wasser kann bis zu 45 Punkte beitragen, Ernte nur bis zu 15. Das Wasser hat damit dreifaches Gewicht, ohne dass jemand das entschieden hat.\n- **Beispiel:**\n  - Plan A hat Wasser 36 und Ernte 3, zusammen 39.\n  - Plan B hat Wasser 18 und Ernte 15, zusammen 33.\n  - Normiert, also durch das Skalenmaximum geteilt, ergibt sich A: 36/45 + 3/15 = 0,8 + 0,2 = 1,0 und B: 18/45 + 15/15 = 0,4 + 1,0 = 1,4. Die Reihenfolge dreht sich.\n- **Korrektur:** Beide Skalen auf dieselbe Spanne bringen, entweder als Anteil vom Maximum (0 bis 1) oder indem man die Ernte mit 3 multipliziert. Erst dann zählen beide Anliegen bei gleichem Gewicht gleich viel.\n- „Wer die Zahlen kennt, muss für den Sieger stimmen\" ist eine Forderung, keine Behauptung. Sie hängt davon ab, ob man die Skalen fair findet.\n\n**C · Zurück zu meiner Wahl**\n\n- **Übersehen:** die Nistplätze. Hecken sind auch Nester für Hummeln, nicht nur Nahrung.\n- **Fehlende Angabe:** Wie viele Hummelnester gibt es in welcher Hecke?\n- **Möglicher Fall (erfunden):** Tor 2 Nester, Hang 1, Weg 4, zusammen 7.\n  - Plan 1: 7 Nester (100 %), Punkte 3.\n  - Plan 2 (Weg weg): 3 Nester (43 %), Punkte 1.\n  - Plan 3: 2 Nester (29 %), Punkte 0.\n- **Nur bei Gleichstand:** Meine Gesamtpunkte hatten keinen Gleichstand (10, 9 und 6). Das neue Kriterium entscheidet also nicht, und **Plan 2 bleibt vorn**.\n- **Mit Vorrang:** Das Nest-Kriterium zählt zuerst, und Plan 1 hat mit 3 die meisten Punkte. Dann liegt **Plan 1 (alles beim Alten)** vorn, obwohl alle 24 Familien weiter warten.\n- **Zum Vergleich:** Auch mit Punkten und Gewicht 2 kippt es. Plan 1 hat dann 9 + 3 · 2 = 15, Plan 2 hat 10 + 1 · 2 = 12.\n- **Fazit:** Meine Wahl hängt daran, ob die Nistplätze nur als Tiebreaker oder als Vorrang zählen. Das müsste ich offen begründen, nachdem die Nest-Zahlen bekannt sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** „Platz im Gemeinschaftsgarten“ ist aus meiner Sicht erreicht und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A1** Werte aus Forderungen erschließen | 4/4 | Behauptung und Forderung sauber getrennt, Werte mit dem hingenommenen Nachteil begründet, Miras Aussage an der Tabelle geprüft |\n| **A2** Pläne vergleichen | 4/4 | Drei erlaubte Pläne mit richtigen Zahlen, die Torhecke als Muss statt als Pluspunkt behandelt |\n| **A3** Wahl verteidigen | 4/4 | Gewichte begründet, Einwand mit dem Verlust pro Beet beantwortet (etwa 38 Blüten am Hang, 11,5 am Weg) |\n| **B** Skalen prüfen | 4/4 | Den verdeckten dreifachen Einfluss des Wassers erkannt und eine passende Korrektur vorgeschlagen |\n| **C** Eigene Wahl prüfen | 4/4 | Nistplätze ergänzt, fehlende Angabe genannt, Gleichstand und Vorrang richtig unterschieden |\n\n**Drei Hinweise ohne Punktabzug:**\n- **„Robust“ ist zu stark.** Mit Familien 3 und Blüten 1 gewinnt Plan 3 (9 gegen 8 und 3). Mit Familien 1 und Blüten 3 gewinnt Plan 1 (9 gegen 8 und 3).\n- **Die vertagten Zusagen haben einen Haken.** Nach Plan 2 bliebe für neue Beete nur noch die Hang-Hecke, weil die Torhecke gesperrt ist. Die übrigen 11 Familien bekämen ihre Beete also nur mit dem Eingriff, den du gerade ablehnst, sofern sich keine andere Fläche findet.\n- **Zu B:** Auch bei fair angeglichenen Skalen muss niemand für den Sieger stimmen. Wer die Anliegen anders gewichtet, kann anders entscheiden.\n\n**Zum Vergleich die Musterlösung:** Sie wählt ebenfalls nur den Weg, aber ohne Punkte. Mehr als die Hälfte der Blüten soll bleiben, danach zählen möglichst viele Beete. In C prüft sie, ob es während der ganzen Blütezeit Futter gibt. Deine Nistplätze sind ein gleichwertiger Weg.\n\nIst es für dich in Ordnung, zum nächsten Thema weiterzugehen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+      "expectedStateVersion": 25,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c998f878-2da8-5584-a0d1-50c41d695f13",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecb36424-419a-5aed-8b1e-ae579992b3b5",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25,
+    "learner": 41.9
+   }
+  }
+ ]
+}
