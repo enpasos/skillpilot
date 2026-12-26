@@ -1,0 +1,16 @@
+Verdict: confirmed
+Edition: sha256:87afdf5ea1aa179484748455ee587f3ea9558fb1cfa95513f166562dc4a503d9
+Closing task: Two moving dots (24df6f5f-30fc-54d0-b89d-43dfafd293ee)
+Read with its idea comics: q1-geo-06-lage-zweier-geraden
+The texts of the block are unchanged since the former reading (intersections-and-relative-positions-of-lines-in-3d-acceptance-2026-12-25.md); the comics are new or changed.
+
+Idea comics: Rows 1 and 2 give $r=2s$ and $4-2s=1+s$, so $s=1$, $r=2$ and the map crossing $(2|2)$; the heights are $1+2=3$ on $g$ and $5-1=4$ on $h$, so the lines are skew, as both language versions state. With start height $k$, $k-1=3$ gives $k=4$ and $S(2|2|3)$, reached at $s=1$ and $r=2$, which matches the answer on the page. In the enlarged German diagram $(2|2|0)$ lies about 156 px below $G$ and 208 px below $H$, i.e. 52 px per unit for heights 3 and 4; the English diagram gives the same distances. The shadow of $g$ runs from $(4|0)$ to $(0|4)$ and the shadow of $h$ from $(0|1)$ to $(4|3)$, both through $(2|2)$, and the drawn slopes of $g$ and $h$ agree with their direction vectors in this projection. At the apparent crossing of the two lines in the picture $h$ is drawn in front of $g$, which is correct for this viewing direction. The vectors on the boards, the four-case chart and the sheet texts agree with each other in German and English.
+
+Acceptance: Part A: $H(s)=(66-3s|-8+5s|13+4s)$, $4t+3s=43$ and $2t+5s=39$ give $t=7$, $s=5$, map crossing $(51|17)$, heights 38 and 33, so the lines are skew. Part B: $13+5w=38$ gives $w=5$ drawing units per second and the intersection $(51|17|38)$ on both paths. Part C: $H$ starts $7-5=2$ seconds after the signal, the collision is 7 seconds after the signal, and simultaneous starts give no collision. Part D: the direction of $J$ is $-2$ times that of $G$ and $G(-4)=(7|39|5)$, so $n=5$ gives the same line, every $n$ other than 5 a distinct parallel line, and $t=-4-2r$. The comic hands over none of this: it uses other lines, asks for a start height instead of a rate of change, states no start delay, and gives only the general rule for parallel lines without a worked case. A learner who omits one of the four performances and earns everything else reaches $12-3=9$ points and stays below the pass mark of 10. A learner who shows only the four cores reaches $4 \cdot 2.5=10$ points and passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic, panels 3 and 4 and core idea, German and English: The letter $k$ is the collinearity factor in the chart ($v=k \cdot u$) and in the core idea ($k=2$), but the unknown start height in panel 4 and in the closing question.
+- Comic, panel 3, German speech bubble: The bubble says that the same place 'zu verschiedenen Schritten gehört', as if the parameters always differed; the English bubble says 'can be reached' and the German lesson says 'auch wenn'.
+- Comic, panel 3, diagram, German and English: The pale boxes behind the labels of $H$ and $G$ fade a section of line $g$ and a section of line $h$, so both lines look interrupted to the left of the marked points.
+- Comic, English version, chart and summary: The comic says 'strictly parallel' and writes points as $(2, 2, 3)$, while the English lessons beside it say 'distinct and parallel' and write points as $(6|8|9)$.
