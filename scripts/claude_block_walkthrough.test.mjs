@@ -768,6 +768,10 @@ test('a host init alone cannot attest the authors of the coach texts and tool ca
     assert.deepEqual([turn.coachModel, turn.learnerModel], ['coach', null])
     await assert.rejects(driver.say(conversation, 'walk', 'weiter'), /unexpected model/u)
     assert.throws(() => collector.replyModel('missing', 'coach'), /Missing/u)
+    // A turn the safeguards of the model declined names them, so that nobody repeats it with the same model.
+    collector.push({ type: 'assistant', message: { model: 'fallback', content: [{ type: 'text', text: 'Hallo' }] } }, 'declined')
+    collector.push({ type: 'system', subtype: 'model_refusal_fallback', original_model: 'coach', fallback_model: 'fallback', api_refusal_category: 'bio' }, 'declined')
+    assert.throws(() => collector.replyModel('declined', 'coach'), /safeguards of coach declined the turn \(bio\), and the host went on with fallback/u)
   } finally { driver.cleanup() }
 })
 

@@ -375,7 +375,12 @@ Every evidence file states that layer and
   models of a walk. A host may answer single messages with another model than
   the one named, as Sonnet 5.6 did for learners in Chemistry. Such a turn is no
   evidence and ends the walk with an error. Chemistry therefore walks with
-  Sonnet 5.5 for the learner. A walk that stays outside its focus for more
+  Sonnet 5.5 for the learner. When the safeguards of the model declined the
+  turn, the error names their category and the model the host went on with, and
+  a repeat ends the same way. In December 2026 Sonnet 5.6 declined the closing
+  task on gene therapy in Biology (`bio`). The part that starts with it is
+  walked with `--model claude-sonnet-5-5`, the model the host itself chooses,
+  and the evidence names that model. A walk that stays outside its focus for more
   than `stallTurns` turns ends, and the blocks left over are walked with
   `--blocks`. An exam on a goal of these blocks belongs to the focus wherever
   it stands in the view. The learner pauses once in every block, while its
