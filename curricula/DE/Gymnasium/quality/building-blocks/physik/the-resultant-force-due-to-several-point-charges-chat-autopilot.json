@@ -1,0 +1,937 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "4c0f0676-9bf0-51e6-a6dc-b5f75993ddbf",
+ "label": "the-resultant-force-due-to-several-point-charges",
+ "title": "Die resultierende Kraft mehrerer Punktladungen",
+ "taskId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+ "contentSha256": "sha256:b682b59fb3b496580a736b53dd46fc0f26890f98885ba4525acfca4738633b9c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/autopilot/walk-autopilot-transcript-107.json",
+   "finalSha256": "sha256:3ef4add5c31932646c6024f1717107ca555f4a4b0d734eda81532d0a3874e824",
+   "sha256": "sha256:c661410dec1ae8e83221815e0eec4a941443e97c8bf8190ec4a4df34d73c2481",
+   "bytes": 367672,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+   "chosenBy": "backend",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "455c65ca-814a-56ad-918a-013155883c52",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8f08a4d786c8e51981c3ab1f93d78cb772c563a6d799bc6cbf584562d0219693",
+    "rubricRevision": "sha256:199e14b746939a735eca173cbac5b209b789b5df02bc6fb91fb4971f65c85e51",
+    "fingerprint": "sha256:c582dfcb7911716873f5f7fd7e000927235aa1a1ea828ffd8870d95a30006e3d",
+    "passedAt": "2026-12-25T17:19:07.479563Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 22,
+   "taskCoverage": 1,
+   "handedInTurn": 23,
+   "evaluatedInTurn": 23,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 23,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 23,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8f08a4d786c8e51981c3ab1f93d78cb772c563a6d799bc6cbf584562d0219693",
+    "rubricRevision": "sha256:199e14b746939a735eca173cbac5b209b789b5df02bc6fb91fb4971f65c85e51",
+    "fingerprint": "sha256:c582dfcb7911716873f5f7fd7e000927235aa1a1ea828ffd8870d95a30006e3d",
+    "passedAt": "2026-12-25T17:19:07.479563Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+   "toTitle": "Elektrisches Potenzial berechnen",
+   "to": {
+    "block": "electric-potential-and-equipotential-lines",
+    "unitId": "ad727290-db1b-5197-b781-24dbd67bb526"
+   },
+   "turn": 23,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "455c65ca-814a-56ad-918a-013155883c52",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:16:44.573Z",
+   "endedAt": "2026-12-25T17:17:45.905Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:17:46.522Z",
+   "endedAt": "2026-12-25T17:19:12.214Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8da5c981-8216-5fcd-a393-19f392ae2006": "Coulomb'sches Gesetz",
+  "455c65ca-814a-56ad-918a-013155883c52": "Quantitative Superposition elektrischer Felder",
+  "6c641fa2-f9f9-5814-af1b-88b42e60142a": "Was halten die Halter der geladenen Kügelchen aus?",
+  "2622bef1-bdbc-504e-b468-b600b2ca3ed8": "Elektrisches Potenzial berechnen",
+  "751dee96-03c0-5295-923a-536912d373e1": "Wie hoch steigt die Gesteinsprobe?",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c": "Lernkarten zur Ladung aus Strommessungen"
+ },
+ "cost": {
+  "coachUsd": 0.6119,
+  "learnerUsd": 0.1101,
+  "totalUsd": 0.722
+ },
+ "startedAt": "2026-12-25T17:16:44.573Z",
+ "finishedAt": "2026-12-25T17:19:12.214Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Arbeit der Gravitation auf dem schrägen Rückweg**\n\nφ(r) = −GM/r (null im Unendlichen)\n- Boden: φ(18 km) = −1,944·10⁶ / 18 000 = −108 J/kg\n- Kreisbahn: φ(32 km) = −1,944·10⁶ / 32 000 = −60,75 J/kg\n\nW_grav = −m·(φ_Ende − φ_Start) = −13 kg · (−108 − (−60,75)) J/kg = **+614 J**\n\nDie Länge des Wegs muss man nicht kennen. Die Gravitation zeigt immer radial zum Mittelpunkt, also leistet nur die radiale Verschiebung Arbeit. Das Feld ist konservativ, und die Arbeit hängt nur von Anfangs- und Endabstand ab. Dass der Zielort ein anderer ist, spielt keine Rolle, weil er auch bei r = 18 km liegt.\n\n**B. Ansatz des Planers**\n\nBeide Abschnitte sind 27 km lang. Es gilt ΔE_pot = m·Δφ.\n- 54 → 81 km: ΔE = 13 · (−24 − (−36)) J = 156 J\n- 81 → 108 km: ΔE = 13 · (−18 − (−24)) J = 78 J\n\nMittlere Kraft: |F| = ΔE/Δr\n- Abschnitt 1: 156 J / 27 000 m = **5,8·10⁻³ N**\n- Abschnitt 2: 78 J / 27 000 m = **2,9·10⁻³ N**\n\nBeide Kräfte zeigen **radial nach innen**, zum Mittelpunkt, denn das Potential steigt nach außen an.\n\nDie Hubarbeiten (bei langsamem Heben) sind 156 J und 78 J. Der zweite Abschnitt braucht also nur halb so viel. Der Ansatz mit gleicher Kraft ist falsch, weil die Kraft mit 1/r² abnimmt. Rechnet er mit der Kraft des ersten Abschnitts weiter, schätzt er den zweiten um 100 % zu hoch.\n\n**C. Steighöhe**\n\nOhne Atmosphäre bleibt die Energie erhalten:\nE_kin / m = 351 J / 13 kg = 27 J/kg\nφ_max = −108 + 27 = −81 J/kg\nr = 1,944·10⁶ / 81 m = 24 000 m\n**h = 24 km − 18 km = 6 km**\n\nProbe: 13 · (−81 − (−108)) = 351 J ✓\n\nDort ist die Probe **momentan in Ruhe** (v = 0). Weil sie senkrecht startet, hat sie auch keine seitliche Geschwindigkeit. Das legt die Höhe fest: Die ganze Bewegungsenergie ist in potenzielle Energie umgewandelt, und weiter außen müsste E_kin negativ sein, was nicht geht. Die Gravitation wirkt dort weiter nach innen, deshalb fällt die Probe zurück.\n\n**D. Nullniveau bei 27 km**\n\nφ(27 km) = −1,944·10⁶ / 27 000 = −72 J/kg\nNeuer Bezug: E' = m·(φ − (−72 J/kg))\n- Boden: E' = 13 · (−108 + 72) J = **−468 J**\n- 27 km: E' = **0 J**\n\n*Behauptung 1 (negative Energien sind unmöglich):* Falsch. Der Wert am Boden ist −468 J. Das heißt nur, dass die potenzielle Energie dort 468 J kleiner ist als am gewählten Bezugsort. E_kin kann nicht negativ sein, E_pot dagegen schon.\n\n*Behauptung 2 (Kraft am Nullniveau ist null):* Falsch. Die Kraft hängt davon ab, wie sich E_pot mit r ändert, und nicht vom Wert selbst.\nF(27 km) = GM·m/r² = 1,944·10⁶ · 13 / 27 000² N = **0,035 N**, nach innen\nZum Vergleich am Boden: F(18 km) = 0,078 N, nach innen\n\n*Energie für den Hub* (von Ruhe zu Ruhe):\nΔE = 0 J − (−468 J) = **468 J**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (Bestehensgrenze: 10). Nach meiner Einschätzung ist die Prüfung **„Wie hoch steigt die Gesteinsprobe?“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Rückweg | 3 / 3 | 614 J aus den beiden Abständen bestimmt und mit dem konservativen Radialfeld begründet, warum die Weglänge egal ist |\n| **B** Planer | 3 / 3 | Beide mittleren Kräfte mit Richtung, Hubarbeiten 156 J und 78 J verglichen und den Ansatz zurückgewiesen |\n| **C** Steighöhe | 3 / 3 | 6 km über dem Boden (nicht den Mittelpunktabstand 24 km angegeben), momentane Ruhe erklärt |\n| **D** Nullniveau | 3 / 3 | Beide Behauptungen widerlegt, 468 J für den Hub |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In D hast du zusätzlich die Kraft bei 27 km ausgerechnet (etwa 0,035 N). Die Musterlösung argumentiert qualitativ: Ein neues Nullniveau verschiebt alle Potenziale um 72 J/kg und lässt das Gefälle und damit die Kraft unverändert.\n\nIn B lohnt sich ein Gedanke zum Mitnehmen: Deine 5,8 · 10⁻³ N und 2,9 · 10⁻³ N sind **Mittelwerte** über einen ganzen Abschnitt. Innerhalb eines Abschnitts ändert sich die Kraft weiter.\n\nAls Nächstes sind **8 Lernkarten** dieser Einheit fällig, danach folgt das **Coulombsche Gesetz**. Wollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "751dee96-03c0-5295-923a-536912d373e1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "751dee96-03c0-5295-923a-536912d373e1",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "751dee96-03c0-5295-923a-536912d373e1",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **8 Lernkarten** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du zurück bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "455c65ca-814a-56ad-918a-013155883c52"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 7
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 7,
+    "storedRatings": 7,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "8da5c981-8216-5fcd-a393-19f392ae2006",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin zurück. 7 der 8 Karten habe ich geübt und bewertet.",
+   "coach": [
+    "Die achte Karte liegt in einem anderen Stapel: In dieser Einheit ist noch **1 Lernkarte** fällig. Übe sie in der Kartenansicht und melde dich danach, dann geht es mit dem Coulomb'schen Gesetz weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "455c65ca-814a-56ad-918a-013155883c52"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "8da5c981-8216-5fcd-a393-19f392ae2006",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin zurück und habe auch die letzte Karte geübt und bewertet. Weiter geht’s mit dem Coulomb’schen Gesetz.",
+   "coach": [
+    "Dein aktives Lernziel: Coulomb'sches Gesetz\n\nDie Leitfrage: **Wie stark und in welche Richtung zieht oder stößt eine Ladung eine andere, und was hat das mit dem elektrischen Feld zu tun?**\n\nDeine bisherige Arbeit an diesem Ziel aus früheren Gesprächen sehe ich nicht. Deshalb starten wir mit deiner eigenen Idee:\n\n> Zwei kleine Kugeln ruhen im Vakuum. Die linke ist positiv geladen, die rechte negativ.\n> 1. In welche Richtung wirkt die elektrische Kraft auf jede der beiden?\n> 2. Was passiert mit dem Betrag der Kraft, wenn du den Abstand verdoppelst? Warum vermutest du das?\n\nAntworte einfach so, wie du es dir gerade denkst. Wenn das Thema neu für dich ist oder du schon Aufgaben dazu gelöst hast, sag es mir. Dann erkläre ich es dir zuerst an einem Beispiel oder knüpfe an deinem Stand an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "455c65ca-814a-56ad-918a-013155883c52"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Kräfte ziehen die Kugeln zueinander hin, weil sich ungleichnamige Ladungen anziehen: Auf die linke wirkt die Kraft nach rechts, auf die rechte nach links, und beide sind gleich groß (actio = reactio).\n2. Ich vermute, dass die Kraft bei doppeltem Abstand nur noch ein Viertel so groß ist, weil sich das Feld einer Punktladung wie bei der Gravitation auf eine Kugelfläche verteilt, die mit r² wächst.",
+   "coach": [
+    "Beides stimmt. Die Richtungen hast du für jede Kugel einzeln angegeben und begründet, und auch die Gleichheit der Beträge passt. Ein Viertel ist ebenfalls richtig, und deine Begründung mit der Kugelfläche 4πr² trägt: Die Feldstärke der Punktladung fällt mit 1/r².\n\nJetzt wird gerechnet, und zwar rückwärts:\n\n> Zwei festgehaltene Punktladungen im Vakuum liegen 0,15 m auseinander. Rechts sitzt −7 nC, nach links wirkt auf sie eine elektrische Kraft von 14 µN.\n> Es gilt k = 9,0 · 10⁹ N m²/C².\n>\n> **a)** Bestimme die linke Ladung mit Betrag und Vorzeichen.\n> **b)** Gib die Gegenkraft an: Auf welchen Körper wirkt sie, wie groß ist sie und wohin zeigt sie?\n> **c)** Bestimme das Feld der linken Ladung am rechten Ort (Betrag und Richtung) und begründe die Richtung.\n> **d)** Nun ersetzt du die rechte Ladung durch +3 nC. Was passiert mit dem Feld der linken Ladung an diesem Ort und was mit der Kraft? Begründe mit einer Formel, warum.\n\nSchreib deinen Rechenweg mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** F = k·|Q₁·Q₂|/r², umgestellt:\n\n|Q₁| = F·r²/(k·|Q₂|) = (14·10⁻⁶ N · 0,0225 m²) / (9,0·10⁹ N m²/C² · 7·10⁻⁹ C) = 3,15·10⁻⁷ / 63 C = 5,0·10⁻⁹ C\n\nDie Kraft auf die rechte Ladung zeigt nach links, also zur linken Ladung hin. Das ist Anziehung, und weil rechts negativ ist, muss links positiv sein: **Q₁ = +5,0 nC**.\n\n**b)** Die Gegenkraft wirkt auf die **linke** Ladung, ist ebenfalls **14 µN** groß und zeigt **nach rechts**.\n\n**c)** E = F/|Q₂| = 14·10⁻⁶ N / 7·10⁻⁹ C = **2000 N/C, nach rechts**.\nDas Feld einer positiven Ladung zeigt von ihr weg, hier also nach rechts. Das passt zur Kraft: Auf eine negative Ladung wirkt sie entgegen der Feldrichtung, also nach links.\nProbe: E = k·Q₁/r² = 9,0·10⁹ · 5,0·10⁻⁹ / 0,0225 N/C = 2000 N/C ✓\n\n**d)** Das Feld bleibt gleich (2000 N/C nach rechts), denn in E = k·Q₁/r² kommt nur die linke Ladung und der Abstand vor, nicht die Ladung, die ich dort hinsetze.\nDie Kraft ändert sich, weil F = q·E ist: F = 3·10⁻⁹ C · 2000 N/C = **6 µN**. Weil q positiv ist, zeigt sie jetzt **nach rechts** (Abstoßung).",
+   "coach": [
+    "Alle vier Teile sind richtig und sauber begründet:\n\n- **a)** Richtig umgestellt, und das Vorzeichen hast du aus der Anziehung erschlossen: +5,0 nC.\n- **b)** Gegenkraft auf die linke Ladung, 14 µN nach rechts.\n- **c)** 2000 N/C nach rechts, mit richtigem Feldsinn und einer unabhängigen Probe.\n- **d)** Das Feld bleibt gleich, die Kraft beträgt jetzt 6 µN nach rechts (Abstoßung).\n\nErgänzend zu d): Setzt du das Coulombgesetz in E = F/|q| ein, kürzt sich |q| heraus, und es bleibt k·|Q₁|/r². Deshalb gehört das Feld allein zur Quelle und ihrem Abstand.\n\n**Das Coulomb'sche Gesetz ist damit gemeistert und gespeichert.** Als Nächstes käme **Quantitative Superposition elektrischer Felder**: Was passiert, wenn mehrere Ladungen am selben Ort gleichzeitig ein Feld erzeugen?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum Coulombgesetz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Coulomb'sche Gesetz ist gespeichert, und beim nächsten Mal kann es mit der Superposition elektrischer Felder weitergehen.\n\nFalls deine Sitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“. Bis bald und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quantitative Superposition elektrischer Felder\n\nEs gehört zum Abschnitt über die resultierende Kraft mehrerer Punktladungen. Die Kernidee: Erzeugen mehrere Quellen am **selben Punkt** ein elektrisches Feld, addierst du die Feldstärken als **Vektoren**, also mit Richtung und nicht nur als Zahlen.\n\nZum Einstieg eine Aufgabe (Osten liegt rechts, Norden oben):\n\nAm Punkt P erzeugt Quelle A allein ein Feld von $36\\,\\mathrm{N/C}$ nach Osten. Quelle B allein erzeugt dort $15\\,\\mathrm{N/C}$.\n\n1. B zeigt nach **Westen**. Wie groß ist das Gesamtfeld, und wohin zeigt es?\n2. B zeigt stattdessen nach **Süden**. Bestimme Betrag und Richtung des Gesamtfelds.\n\nSchreib bitte deinen Rechenweg dazu. Wenn du an diesem Ziel schon gearbeitet hast, sag mir auch kurz, was du bereits gelöst hast. Und wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2622bef1-bdbc-504e-b468-b600b2ca3ed8"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "455c65ca-814a-56ad-918a-013155883c52",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. B zeigt nach Westen, also entgegengesetzt zu A. Ich nehme Osten als positiv:\nE = 36 N/C − 15 N/C = 21 N/C, nach **Osten** (weil A stärker ist).\n\n2. B zeigt nach Süden, steht also senkrecht auf A. Deshalb rechne ich mit Pythagoras:\nE = √(36² + 15²) N/C = √(1296 + 225) N/C = √1521 N/C = 39 N/C\nRichtung: tan α = 15/36 ≈ 0,417, also α ≈ 22,6°. Das Feld zeigt nach **Osten, um 22,6° nach Süden gedreht**.\n\nKurze Probe: 39 N/C liegt zwischen 36 − 15 = 21 und 36 + 15 = 51, das passt. Der Winkel ist kleiner als 45°, weil der Ostanteil größer ist.",
+   "coach": [
+    "**Alles richtig.** Bei 1 stimmen Betrag und Richtung. Bei 2 hast du Pythagoras, Winkel und Drehsinn sauber angegeben, und deine Probe ist eine gute Kontrolle.\n\nZum Lernziel gehört noch eine zweite Anwendung: **Wo heben sich die Felder zweier Ladungen auf?** Dort bliebe eine dritte Ladung in Ruhe, wenn nur elektrische Kräfte wirken.\n\n**a)** Zwei feste Punktladungen haben $12\\,\\mathrm{cm}$ Abstand: links $+8\\,\\mathrm{nC}$, rechts $-2\\,\\mathrm{nC}$. Wo kann eine dritte, von null verschiedene Ladung in Ruhe bleiben? Begründe, warum nur dieser Bereich infrage kommt, und berechne den Ort.\n\n**b)** Zwei **positive** Ladungen haben $20\\,\\mathrm{cm}$ Abstand. Der Ruhepunkt liegt zwischen ihnen, $5\\,\\mathrm{cm}$ von der linken entfernt. In welchem Verhältnis stehen die Ladungen (links zu rechts)?\n\n**c)** Ändert sich der Ruhepunkt aus a), wenn die dritte Ladung negativ statt positiv ist? Warum?\n\nVersuch es zunächst selbst. Wenn du nicht weiterkommst, erkläre ich dir den Ansatz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ruhe heißt F = q·E = 0, also muss E = 0 sein. Die beiden Felder müssen dort entgegengesetzt gerichtet und gleich groß sein.\n\n- **Zwischen den Ladungen:** Das Feld von +8 nC zeigt nach rechts (von + weg), das von −2 nC auch (zu − hin). Sie können sich nicht aufheben.\n- **Links von +8 nC:** Die Richtungen sind entgegengesetzt, aber man ist näher an der größeren Ladung. Ihr Feld ist dort immer stärker.\n- **Rechts von −2 nC:** Die Richtungen sind entgegengesetzt und man ist näher an der kleineren Ladung. Nur hier geht es.\n\nMit x als Abstand rechts von der −2-nC-Ladung:\nk·8/(12 cm + x)² = k·2/x²\n4x² = (12 cm + x)²\n2x = 12 cm + x (die negative Wurzel entfällt, weil x > 0 sein muss)\n**x = 12 cm**\n\nDer Ruhepunkt liegt also 12 cm rechts von der −2-nC-Ladung, 24 cm von der linken.\nProbe: 8/24² = 0,0139 und 2/12² = 0,0139 ✓\n\n**b)** Der Punkt ist 5 cm von links und 15 cm von rechts entfernt.\nk·Q_l/(5 cm)² = k·Q_r/(15 cm)²\nQ_l/Q_r = 25/225 = **1 : 9**\nDas passt, denn der Ruhepunkt liegt näher an der kleineren Ladung.\n\n**c)** Nein, der Ort bleibt gleich. Dort ist E = 0, also ist F = q·E = 0 für jedes q, egal mit welchem Vorzeichen. Bei anderen Punkten würde das Vorzeichen nur die Richtung der Kraft umdrehen.",
+   "coach": [
+    "**a), b) und c) sind vollständig richtig.** Besonders gut ist, dass du alle drei Bereiche geprüft und in c) direkt mit $E = 0$ argumentiert hast.\n\nZwei Punkte fehlen noch, dann ist das Bild rund:\n\n**d)** Warum kann der Ruhepunkt nicht **neben** der Verbindungsgeraden der beiden Ladungen liegen, also etwa schräg oberhalb? Begründe mit den Richtungen der beiden Feldpfeile.\n\n**e)** Jetzt sind die beiden Ladungen **betragsmäßig gleich groß**. Wo liegt der Ruhepunkt, wenn sie\n\n- das gleiche Vorzeichen haben,\n- entgegengesetzte Vorzeichen haben?\n\nBegründe beide Fälle kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d)** Jedes Feld zeigt im Punkt P entlang der Geraden durch die jeweilige Ladung und P, entweder von ihr weg oder zu ihr hin. Damit sich zwei Pfeile aufheben, müssen sie gleich lang und genau entgegengesetzt sein, also auf derselben Geraden liegen. Neben der Verbindungsgeraden sind die Geraden von den beiden Ladungen nach P aber verschieden und schneiden sich dort unter einem Winkel. Es bleibt also immer eine Querkomponente übrig, und E ≠ 0.\n\n**e)** Beide Ladungen haben den Betrag Q. Wegen E = kQ/r² sind die Feldbeträge nur bei r₁ = r₂ gleich.\n\n- **Gleiches Vorzeichen:** Der Ruhepunkt liegt genau in der **Mitte**. Dort ist r₁ = r₂, und die Felder zeigen entgegengesetzt, also E = 0.\n- **Entgegengesetzte Vorzeichen:** Es gibt **keinen** Ruhepunkt.\n  - Zwischen den Ladungen zeigen beide Felder in dieselbe Richtung.\n  - Außerhalb sind sie entgegengesetzt, aber man ist immer näher an einer der beiden Ladungen, deren Feld dann überwiegt.\n  - Neben der Geraden geht es wegen d) nicht. Auf der Mittelsenkrechten sind die Beträge zwar gleich, die Pfeile aber nicht entgegengesetzt, und die Summe zeigt parallel zur Verbindungslinie.\n\nSehr weit weg wird das Feld zwar beliebig klein, aber an keinem Ort genau null.",
+   "coach": [
+    "**d) und e) sind richtig.** Bei d) hast du den entscheidenden Grund genannt: Neben der Geraden liegen die beiden Pfeile nicht auf einer gemeinsamen Linie. Dass du bei entgegengesetzten Ladungen auch die Mittelsenkrechte betrachtet hast, ging über die Frage hinaus.\n\n**Das Lernziel „Quantitative Superposition elektrischer Felder“ hast du damit erreicht, und es ist gespeichert.** Du hast Felder parallel und senkrecht addiert, Ruhepunkte berechnet, aus einem Ruhepunkt auf das Ladungsverhältnis geschlossen und die Sonderfälle begründet.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Was halten die Halter der geladenen Kügelchen aus?“** mit 12 Punkten. Sie läuft wie eine Klausur: Du bearbeitest sie allein und gibst alles auf einmal ab, die Bewertung folgt danach.\n\nIst es okay, wenn wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "455c65ca-814a-56ad-918a-013155883c52",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "455c65ca-814a-56ad-918a-013155883c52",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was halten die Halter der geladenen Kügelchen aus?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen ab.\n\n---\n\nDie geladenen Kugeln an isolierenden Haltern wirken wie Punktladungen im Vakuum. Rechne mit $k=9{,}0\\cdot10^9\\,\\mathrm{N\\,m^2/C^2}$. Osten liegt rechts und Norden oben.\n\n**A.** Im ersten Versuch liegen $+21\\,\\mathrm{nC}$ im Westen und $-14\\,\\mathrm{nC}$ im Osten, Abstand $0{,}21\\,\\mathrm m$. Ein Halter kann höchstens $45\\,\\mathrm{\\mu N}$ gegen die elektrische Kraft aufbringen. Reicht er auf der westlichen Seite, und reicht er auf der östlichen? Wie groß ist jeweils die Reserve oder die Überschreitung? Begründe mit Betrag und Richtung der nötigen Haltekräfte.\n\n**B.** Ein neues Quellenpaar steht $39\\,\\mathrm{cm}$ auseinander. Die westliche Ladung ist positiv. Eine kleine geladene Kugel, die $13\\,\\mathrm{cm}$ westlich der westlichen Quelle aus der Ruhe freigegeben wird, bleibt dort unter elektrischer Kraft allein in Ruhe. Rekonstruiere das vorzeichenbehaftete Ladungsverhältnis Ost zu West. Könnte man den Ruhepunkt durch Wechsel des Vorzeichens der kleinen Kugel in die Mitte verschieben? Begründe.\n\n**C.** In einem weiteren Versuch wirkt am Punkt P auf eine Ladung von $-11\\,\\mathrm{nC}$ eine elektrische Gesamtkraft von $6{,}6\\,\\mathrm{\\mu N}$ nach Osten. Die westliche Quelle allein liefert dort $1400\\,\\mathrm{N/C}$ nach Osten. Der Eintrag für das Feld der anderen Quelle fehlt. Ergänze ihn und prüfe die Vermutung, bei einer positiven Probeladung müsste dieser Eintrag das Vorzeichen wechseln. Begründe dein Urteil. Gib auch die Kraftrichtung für die positive Probe an. Beide Quellen bleiben fest und unbeeinflusst.\n\n**D.** Für einen anderen Versuch sitzt eine Quelle von $-2{,}52\\,\\mathrm{nC}$ genau westlich, eine von $+8{,}64\\,\\mathrm{nC}$ genau nördlich von T. Beide sind $0{,}18\\,\\mathrm m$ von T entfernt. Der Halter in T muss nach der Richtung des resultierenden Feldes ausgerichtet werden. Beschreibe den Feldpfeil in T in Kästchen bei $400\\,\\mathrm{N/C}$ je Kästchen und bestimme Feldbetrag und Richtungswinkel. Gib dazu an, von welcher Himmelsrichtung aus und in welche Richtung du den Winkel misst. Er darf als exakter Term stehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Halter**\n\nDie Ladungen sind ungleichnamig und ziehen sich an.\n\nF = k·|q₁q₂|/r² = 9,0·10⁹ · (21·10⁻⁹ · 14·10⁻⁹)/0,21² N = 6,0·10⁻⁵ N = 60 µN\n\nNach dem dritten Newtonschen Gesetz ist der Betrag auf beiden Seiten gleich, auch wenn die Ladungen verschieden groß sind.\n\n- **West (+21 nC):** Die elektrische Kraft zeigt nach Osten. Der Halter muss mit 60 µN nach **Westen** halten.\n- **Ost (−14 nC):** Die elektrische Kraft zeigt nach Westen. Der Halter muss mit 60 µN nach **Osten** halten.\n\n**Keiner der beiden Halter reicht.** Jeder wird um 60 − 45 = **15 µN** überschritten.\n\n**B. Ladungsverhältnis**\n\nDer Ruhepunkt ist 13 cm von der westlichen und 13 + 39 = 52 cm von der östlichen Quelle entfernt. Dort muss E = 0 sein:\n\n|Q_W|/13² = |Q_O|/52², also |Q_O|/|Q_W| = (52/13)² = 16\n\nAußerhalb der Strecke können sich die Felder nur bei ungleichen Vorzeichen aufheben. Bei gleichen Vorzeichen würden sie dort in dieselbe Richtung zeigen. Da Q_W positiv ist, ist Q_O negativ:\n\n**Q_O/Q_W = −16**\n\n**Vorzeichenwechsel der kleinen Kugel:** Damit lässt sich der Ruhepunkt **nicht** in die Mitte verschieben. Der Ort mit E = 0 hängt nur von den Quellen ab, und das Vorzeichen dreht nur die Kraftrichtung um. In der Mitte zeigen beide Felder nach Osten (von + weg, zu − hin), dort ist also E ≠ 0 und damit F = qE ≠ 0.\n\n**C. Fehlender Feldeintrag** (Osten positiv)\n\nGesamtfeld: |E| = F/|q| = 6,6·10⁻⁶ N / 11·10⁻⁹ C = 600 N/C. Weil die Ladung negativ ist, zeigt E entgegen der Kraft, also nach Westen: E = −600 N/C.\n\nE₂ = E − E₁ = −600 N/C − 1400 N/C = −2000 N/C\n\n**Der fehlende Eintrag ist 2000 N/C nach Westen.**\n\n**Die Vermutung ist falsch.** Das Feld wird von den festen Quellen erzeugt und hängt nicht von der Probeladung ab. E₂ bleibt also gleich. Nur die Kraft F = qE kehrt sich um: Auf eine positive Probe wirkt sie nach **Westen** (bei +11 nC mit 6,6 µN).\n\n**D. Feld in T**\n\n- Quelle im Westen (negativ): Das Feld zeigt zu ihr hin, also nach Westen.\n  E_W = 9,0·10⁹ · 2,52·10⁻⁹/0,18² N/C = 700 N/C\n- Quelle im Norden (positiv): Das Feld zeigt von ihr weg, also nach Süden.\n  E_S = 9,0·10⁹ · 8,64·10⁻⁹/0,18² N/C = 2400 N/C\n\n**Pfeil in Kästchen:** Von T aus **1,75 Kästchen nach Westen und 6 Kästchen nach Süden**.\n\n**Betrag:** E = √(700² + 2400²) N/C = **2500 N/C**, das entspricht einer Pfeillänge von 6,25 Kästchen.\n\n**Richtung:** **Von Westen aus nach Süden gedreht** um α = arctan(2400/700) = arctan(24/7) ≈ **73,7°**.\n\nProbe: Der Südanteil ist viel größer als der Westanteil, deshalb passt ein Winkel nahe 90°.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe ist als erreicht gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Haltekräfte | 3/3 | 60 µN auf beiden Seiten mit richtigen Richtungen, je 15 µN Überschreitung. Du hast mit dem dritten Newtonschen Gesetz begründet, warum die Kräfte trotz verschiedener Ladungen gleich groß sind. |\n| **B** Ladungsverhältnis | 3/3 | −16 einschließlich Vorzeichenbegründung. Der Ruhepunkt hängt nur von den Quellen ab, und in der Mitte wirken beide Felder gleichsinnig. |\n| **C** Fehlender Eintrag | 3/3 | 2000 N/C nach Westen, die Vermutung mit der richtigen Begründung widerlegt und die Kraftrichtung für die positive Probe genannt. |\n| **D** Feldpfeil | 3/3 | 1,75 Kästchen nach Westen und 6 nach Süden, 2500 N/C, 73,7° mit eindeutigem Drehsinn. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In D nennt sie den Drehsinn „gegen den Uhrzeigersinn von Westen nach Süden“, was deiner Angabe entspricht. Sie weist außerdem darauf hin, dass die Pfeilspitze kein Ort für den Halter ist: Der Pfeil zeigt nur Betrag und Richtung des Feldes in T.\n\nAls Nächstes wäre **„Elektrisches Potenzial berechnen“** dran. Ist es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c641fa2-f9f9-5814-af1b-88b42e60142a",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 14.1
+   }
+  }
+ ]
+}

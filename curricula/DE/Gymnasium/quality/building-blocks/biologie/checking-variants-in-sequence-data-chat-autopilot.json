@@ -9,12 +9,12 @@
  "label": "checking-variants-in-sequence-data",
  "title": "Genvarianten in Sequenzdaten prüfen",
  "taskId": "19110441-c202-551a-8c88-653ca7c073fb",
- "contentSha256": "sha256:35e354155a4282f3d3a275656e68630911b852bde8148d1a23f7f1dcfe6d4c97",
+ "contentSha256": "sha256:d9072c6dd8e42ebf61bc157cca3342eb883acbd8b0e660bec4355353c4e9a19e",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
  "findings": [
-  "turn 111: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving the mastery now.\""
+  "connector: turn 12: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
  ],
  "coachModel": "claude-sonnet-5-5",
  "learnerModel": "claude-sonnet-5-5",
@@ -28,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
-  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendCommit": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
+  "backendBuild": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -37,7 +37,7 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:1fdd54d0e25fa16d1bca2def2313686f8c7e03a48ffd792d8dd60209d08e8780"
+  "courseSha256": "sha256:61effe92b12a538081ba8120a29fe47b37bba2aca2a9cc1d89bd7413f86c4fe1"
  },
  "harness": [
   {
@@ -46,7 +46,7 @@
     "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
     "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-block-walkthrough.json": "sha256:15a71124292267372c378d1a6d10ffeb2ce8bf344300fb3a428597b4df2dbc42",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
     "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
@@ -55,58 +55,27 @@
   }
  ],
  "walk": {
-  "selection": "frei",
-  "focus": "Erweiterungen ohne festes Halbjahr",
-  "blocks": 32,
+  "selection": "blocks-a9f206a3",
+  "focus": "the selected building blocks",
+  "blocks": 1,
   "sequence": [
-   "temperature-and-enzyme-inhibition",
-   "when-rubisco-binds-oxygen",
-   "fat-reserves-during-hibernation",
-   "the-fruit-fly-as-a-model-for-development",
-   "how-leaves-form-at-the-shoot-tip",
-   "predicting-inheritance-in-peas",
-   "hardy-weinberg-and-inherited-risks",
-   "genes-environment-and-family-patterns",
-   "dna-in-bacterial-binary-fission",
-   "protein-synthesis-in-bacteria-and-viruses",
-   "coordinated-control-of-several-genes",
-   "how-rna-determines-protein-variants",
-   "feedback-in-gene-regulation",
-   "checking-variants-in-sequence-data",
-   "genetic-testing-before-and-during-pregnancy",
-   "stem-cells-in-research-and-medicine",
-   "public-decisions-on-genetic-engineering",
-   "where-is-the-boundary-between-species",
-   "species-boundaries-and-hybridisation",
-   "the-age-of-evolutionary-lineages",
-   "selection-pressure-from-offspring-counts",
-   "limits-on-the-evolution-of-body-shapes",
-   "how-humans-change-selection",
-   "misuse-of-evolutionary-theory",
-   "from-the-eye-and-ear-to-the-cerebral-cortex",
-   "how-the-body-modulates-pain",
-   "learning-in-models-and-experiments",
-   "predators-and-prey-in-a-computer-model",
-   "amphibians-in-pond-networks",
-   "persistent-pollutants-in-food-chains",
-   "when-a-kelp-forest-recovers",
-   "use-or-rewet-a-peatland"
+   "checking-variants-in-sequence-data"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 271,
-  "conversations": 64,
+  "turns": 14,
+  "conversations": 2,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/biologie-frei/autopilot/walk-autopilot-transcript-271.json",
-   "finalSha256": "sha256:a4c0359da96262af937f5cfa355b0731b3e0f21a57665a610f9e3ac4a5b65e03",
-   "sha256": "sha256:960be1f59c1dc951bcbe31d0fd54d7f38cd403aaf6d62f93347f196ff098b588",
-   "bytes": 1083376,
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-a9f206a3/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:4faa9641f02fadcf83f276a2eb7d5ae9f04607f7b5c7f712d594153931c65d75",
+   "sha256": "sha256:0025f037a64508f600c79c963deb235750d660632cc464c4875042ca4083e46b",
+   "bytes": 45615,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 123,
+  "restoredResults": 7,
   "restoredOpenings": [
    "2d451684-6e53-565e-a987-f362da919d2c"
   ],
@@ -126,10 +95,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 110,
+   "turn": 0,
    "firstGoalId": "3f969b9e-68b0-5442-b8e4-df4e35e83087",
    "chosenBy": "backend",
-   "startedInTurn": 109
+   "startedInTurn": 0
   },
   "instruction": {
    "observed": true,
@@ -137,24 +106,24 @@
     {
      "goalId": "3f969b9e-68b0-5442-b8e4-df4e35e83087",
      "completed": true,
-     "turn": 111,
-     "conversation": 27,
+     "turn": 2,
+     "conversation": 1,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
      "completed": true,
-     "turn": 115,
-     "conversation": 28,
+     "turn": 6,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "1320b82e-e438-59ff-9d53-ecc9fbacae58",
      "completed": true,
-     "turn": 118,
-     "conversation": 28,
+     "turn": 9,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -164,16 +133,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 112,
-   "conversation": 27,
+   "turn": 3,
+   "conversation": 1,
    "stoppedAtGoalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 28,
-   "turn": 113,
+   "conversation": 2,
+   "turn": 4,
    "newLearningSession": true,
    "resumedAtGoalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
    "whereStopped": true,
@@ -187,20 +156,20 @@
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:3d68a91811acf23d8b1079b3824bf8c7165202c6042e47e075eb32496b97f78e",
-    "rubricRevision": "sha256:4bb269c96f9c17e1e00fe239d5b2688fc35896e42178ed3008e998bbbe8b039a",
-    "fingerprint": "sha256:a826682224ef6b91a8936e060370b367cce03960972a2aa2982ffcd74b5d3395",
-    "passedAt": "2026-12-25T08:53:57.751296Z"
+    "taskRevision": "sha256:1cb49dbb90277b757b5bb36eb8cf68a6f03ce5137effa8e03827ee88d206aced",
+    "rubricRevision": "sha256:9978ab5dacd2d45cb9f4f9a54d0830e668edaac08363d3a78e6870ae4ec0dcb2",
+    "fingerprint": "sha256:388ad4003f58bef079ffd6958b9e11f28eed78de8a97a20b2023aedf750e3c77",
+    "passedAt": "2026-12-25T16:32:40.972962Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 119,
+   "presentedInTurn": 10,
    "taskCoverage": 1,
-   "handedInTurn": 120,
-   "evaluatedInTurn": 120,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 120,
+   "savedInTurn": 11,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -212,15 +181,15 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 120,
+   "savedInTurn": 11,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:3d68a91811acf23d8b1079b3824bf8c7165202c6042e47e075eb32496b97f78e",
-    "rubricRevision": "sha256:4bb269c96f9c17e1e00fe239d5b2688fc35896e42178ed3008e998bbbe8b039a",
-    "fingerprint": "sha256:a826682224ef6b91a8936e060370b367cce03960972a2aa2982ffcd74b5d3395",
-    "passedAt": "2026-12-25T08:53:57.751296Z"
+    "taskRevision": "sha256:1cb49dbb90277b757b5bb36eb8cf68a6f03ce5137effa8e03827ee88d206aced",
+    "rubricRevision": "sha256:9978ab5dacd2d45cb9f4f9a54d0830e668edaac08363d3a78e6870ae4ec0dcb2",
+    "fingerprint": "sha256:388ad4003f58bef079ffd6958b9e11f28eed78de8a97a20b2023aedf750e3c77",
+    "passedAt": "2026-12-25T16:32:40.972962Z"
    }
   },
   "nextStep": {
@@ -228,76 +197,70 @@
    "toGoalId": "10a8dac7-65c8-5f85-a944-3e2a7d2c6028",
    "toTitle": "Präimplantationsdiagnostik diskutieren",
    "to": {
-    "block": "genetic-testing-before-and-during-pregnancy",
-    "unitId": "fef652e7-6c4c-5932-84f4-ed07f781242b"
+    "outside": true
    },
-   "turn": 120,
-   "by": "backend",
-   "chosenBy": "backend",
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
    "holds": true
   }
  },
  "activations": [
   {
-   "turn": 109,
+   "turn": 0,
    "goalId": "3f969b9e-68b0-5442-b8e4-df4e35e83087",
-   "preparedStart": false,
-   "by": "backend"
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
   },
   {
-   "turn": 111,
+   "turn": 2,
    "goalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 115,
+   "turn": 6,
    "goalId": "1320b82e-e438-59ff-9d53-ecc9fbacae58",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 118,
+   "turn": 9,
    "goalId": "19110441-c202-551a-8c88-653ca7c073fb",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 120,
+   "turn": 13,
    "goalId": "10a8dac7-65c8-5f85-a944-3e2a7d2c6028",
    "preparedStart": false,
-   "by": "backend"
+   "by": "coachFocus"
   }
  ],
- "coachTexts": [
-  {
-   "turn": 111,
-   "kind": "workingNote",
-   "language": "en",
-   "beforeTool": "set_skillpilot_mastery",
-   "text": "All three criteria are met, so I'm saving the mastery now."
-  }
- ],
+ "coachTexts": [],
  "conversations": [
   {
-   "number": 27,
-   "reason": "continue",
+   "number": 1,
+   "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-25T08:51:28.274Z",
-   "endedAt": "2026-12-25T08:51:57.980Z",
+   "startedAt": "2026-12-25T16:29:55.486Z",
+   "endedAt": "2026-12-25T16:30:30.632Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 28,
+   "number": 2,
    "reason": "resumption",
-   "endReason": "block",
-   "startedAt": "2026-12-25T08:51:58.787Z",
-   "endedAt": "2026-12-25T08:54:05.640Z",
-   "checksPassed": true,
-   "failures": [],
+   "endReason": "complete",
+   "startedAt": "2026-12-25T16:30:31.490Z",
+   "endedAt": "2026-12-25T16:33:12.170Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
    "notes": [],
    "backendLogErrors": []
   }
@@ -308,92 +271,24 @@
   "1320b82e-e438-59ff-9d53-ecc9fbacae58": "SNP-Analysen interpretieren",
   "19110441-c202-551a-8c88-653ca7c073fb": "Federn am Klippenweg",
   "10a8dac7-65c8-5f85-a944-3e2a7d2c6028": "Präimplantationsdiagnostik diskutieren",
-  "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3": "Salz im Blatt"
+  "5a44f356-ab0a-5d15-b976-889e22c8d32e": "Pränataldiagnostik bewerten"
  },
  "cost": {
-  "coachUsd": 0.6832,
-  "learnerUsd": 0.2511,
-  "totalUsd": 0.9343
+  "coachUsd": 0.6683,
+  "learnerUsd": 0.3331,
+  "totalUsd": 1.0014
  },
- "startedAt": "2026-12-25T08:51:28.274Z",
- "finishedAt": "2026-12-25T08:54:05.640Z",
+ "startedAt": "2026-12-25T16:29:55.486Z",
+ "finishedAt": "2026-12-25T16:33:12.170Z",
  "transcript": [
   {
-   "index": 109,
-   "conversation": 26,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**Teil A**\n\n**Vom Salz zum Protein (normale Zellen)**\n- Der Salzeinstrom erhöht den Salzgehalt im Cytosol, deshalb wird T aktiv.\n- Aktives T bindet an die DNA am Gen für P. Diese Bindung genügt, damit das Gen abgelesen wird. Es entsteht mRNA, und daraus wird an den Ribosomen P gebildet.\n- P befördert Salz aus dem Cytosol in den Speicher. Der Salzgehalt im Cytosol sinkt.\n- Bei niedrigem Salzgehalt wird T inaktiv und bindet nicht mehr an die DNA. Das Gen für P geht aus, was die Messung bei 48 min zeigt (wenig Salz, Gen aus).\n- Die Kette führt zum Ausgangspunkt zurück: Gen P → P → weniger Salz → T inaktiv → Gen P aus. Das Produkt senkt also die eigene Transkription. Das ist eine **negative Rückkopplung**.\n\n**Helles Licht und Dunkelheit (normale Zellen)**\n- Bei 6 min (viel Salz) ist T aktiv.\n  - Bei hellem Licht ist L aktiv. T und L binden zusammen, also werden **P und Q** abgelesen.\n  - Im Dunkeln ist L inaktiv und bindet nicht. T allein genügt für P, aber Q braucht T und L gemeinsam. Es wird nur **P** abgelesen.\n- Bei 48 min (wenig Salz) ist T inaktiv. In beiden Fällen wird **keines** der beiden Gene abgelesen. P braucht T, und Q braucht T und L.\n- Der Unterschied liegt also an der Bindung an die DNA. Bei Q müssen zwei Faktoren binden, bei P nur einer. So stellt die Zelle je nach Bedarf unterschiedliche Proteine her.\n\n**Variante X**\n- Es liegt vor, dass **T ständig aktiv bleibt**.\n- Bei 48 min ist das Salz niedrig, aber P und Q sind an. Q wird nur abgelesen, wenn T und L an der DNA binden. L ist im Licht aktiv, also muss auch T trotz niedrigem Salz aktiv sein und binden. Dann bleibt auch P an, weil T genügt.\n- Ausgeschlossen: *P wird unabhängig von T ständig abgelesen.* Dann wäre P an, aber T wäre bei wenig Salz inaktiv, und Q wäre aus. Gemessen ist Q aber an.\n- Ausgeschlossen: *P kann kein Salz transportieren.* Dann könnte der Salzgehalt im Cytosol nicht sinken, denn nur P senkt ihn. Bei 48 min ist er aber niedrig.\n- Dass bei T-Dauerbindung der Salzgehalt trotzdem sinkt, passt dazu. P wird gebildet und ist funktionsfähig, die Rückkopplung kann die Transkription nur nicht mehr abschalten.\n\n**Teil B**\n\n**Prüfung von Miras Aussage**\n- Zu Beginn sind alle 730 Moleküle markiert, am Ende nur 605. Also fehlen 730 − 605 = 125 markierte Moleküle. Diese wurden abgebaut, denn die Markierung bleibt bis zum Abbau am Molekül.\n- Die Gesamtzahl ist trotzdem 730. Es müssen also 730 − 605 = 125 unmarkierte, neu gebildete Moleküle P da sein.\n- Miras Schluss „genau dieselben Moleküle“ ist falsch. Gleiche Anzahl heißt nicht gleiche Moleküle. 125 Moleküle wurden ersetzt.\n\n**Wie das bei abgeschaltetem Gen möglich ist**\n- Ist das Gen aus, entsteht keine neue mRNA. Schon vorhandene mRNA von früher kann aber weiter an den Ribosomen translatiert werden. So wird weiter neues P gebildet, ohne dass neu transkribiert wird.\n- Die Aussage „keine neue mRNA“ kann also stimmen, die Folgerung daraus nicht.\n\n**Mindestzahl neu gebildeter Moleküle**\n- Mindestens **125** Moleküle P wurden neu gebildet. Wurden zwischendurch auch neue, unmarkierte Moleküle abgebaut, waren es entsprechend mehr.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "Du hast die Prüfung **bestanden: 12 von 12 Punkten**. Nach meiner Einschätzung ist „Salz im Blatt“ gemeistert und gespeichert.\n\n**Bewertung nach Kriterien:**\n- **A1 (3 von 3):** Du hast die Kette vom Salzeinstrom über aktives T, die Bindung an die DNA, mRNA und P bis zum sinkenden Salzgehalt beschrieben. Dann wird T inaktiv und das Gen geht aus. Dass das Produkt seine eigene Bildung bremst, hast du richtig als negative Rückkopplung benannt.\n- **A2 (3 von 3):** Du hast Licht und Dunkelheit sauber über die Bindung an die DNA erklärt. Q braucht T und L gemeinsam, P braucht nur T. Bei wenig Salz ist T inaktiv, also sind beide Gene in beiden Lichtbedingungen aus.\n- **A3 (3 von 3):** Du hast aus dem aktiven Q-Gen bei wenig Salz geschlossen, dass T ständig aktiv ist. Beide anderen Erklärungen hast du ausgeschlossen. Bei einem Dauerablesen von P allein wäre Q aus. Bei einem Transportausfall bliebe der Salzgehalt hoch.\n- **B (3 von 3):** Miras Schluss stimmt nicht, denn gleiche Anzahl heißt nicht gleiche Moleküle. 730 − 605 = 125 Moleküle sind neu. Das ist ohne neue Transkription aus bereits vorhandener mRNA möglich. Dein Ergebnis von mindestens 125 neu gebildeten Molekülen passt zur Musterlösung.\n\nDie Musterlösung deckt sich in allen Punkten mit deiner Abgabe. Von deiner Lösung weicht sie nicht ab.\n\nAls Nächstes käme das Thema **NGS-Workflows einordnen**. Dabei geht es darum, wie man von einer DNA-Probe zu einer Aussage über Arten kommt. Passt es für dich weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
-      "expectedStateVersion": 50,
-      "language": "de",
-      "earnedPoints": 12
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
-      "savedMastery": 1,
-      "stateVersion": 51,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "3f969b9e-68b0-5442-b8e4-df4e35e83087",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "3f969b9e-68b0-5442-b8e4-df4e35e83087",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 16,
-    "learner": 18.6
-   }
-  },
-  {
-   "index": 110,
-   "conversation": 27,
-   "step": "continue",
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: NGS-Workflows einordnen\n\nDu knüpfst hier an das Thema DNA-Aufbau an, das du schon gemeistert hast. Zwei getrocknete Blätter im Schulgarten haben ihre Schilder verloren, und du sollst klären, ob sie von derselben Art stammen. Die Blattform hilft dabei nicht mehr, die DNA schon.\n\nHier ist eine Aufgabe zum Einstieg:\n\nEine erfundene Teefirma will zwei Mischungen vergleichen. Sie möchte wissen, welche Pflanzenarten sich in jeder Packung nachweisen lassen. Für jede infrage kommende Art gibt es in einer Datenbank eine eigene, gut erkennbare DNA-Folge.\n\n1. Skizziere den Weg von den beiden Tees bis zu einer Artenliste für jede Packung.\n2. Was geht verloren, wenn das Labor die Proben schon vor dem Anbringen der Kennungen zusammenschüttet?\n3. Nenne eine Frage aus einem anderen Einsatzfeld von NGS. Was würdest du dafür vergleichen?\n\nSchreib einfach auf, was dir dazu einfällt. Wenn dir NGS noch neu ist oder du nicht weiter weißt, sag Bescheid. Dann erkläre ich dir den Ablauf zuerst an einem Beispiel."
+    "Dein aktives Lernziel: NGS-Workflows einordnen\n\nZwei getrocknete Blätter im Schulgarten haben ihre Schilder verloren. Sind sie von derselben Pflanzenart? Die Blattform hilft kaum noch, aber die DNA kann die Frage klären. Beim Next-Generation-Sequencing (NGS) liest ein Gerät sehr viele DNA-Stücke gleichzeitig. Wie aus einem Blatt eine Folge von Buchstaben wird und wofür man das nutzen kann, erarbeiten wir jetzt.\n\n**Zum Einstieg:** Was glaubst du, welche Schritte nötig sind, um von einem Blatt zu einer Basenfolge zu kommen, mit der man die Art bestimmen kann? Schreib einfach auf, was dir einfällt, auch unvollständig. Wenn dir das Thema noch neu ist, sag Bescheid. Dann erkläre ich es dir Schritt für Schritt an den beiden Blättern."
    ],
    "tools": [
     {
@@ -412,7 +307,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 51,
+      "stateVersion": 8,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -421,12 +316,12 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "frontierGoalIds": [
         "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1"
        ],
-       "offered": 19
+       "offered": 1
       }
      }
     }
@@ -442,18 +337,41 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.3
+    "coach": 7.6
    }
   },
   {
-   "index": 111,
-   "conversation": 27,
+   "index": 1,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Mein Versuch:\n\n1. Weg von den Tees zur Artenliste:\n- Aus jeder Packung getrennt eine Probe nehmen, mahlen und die DNA herausholen.\n- Per PCR einen Barcode-Abschnitt vervielfältigen, den alle Pflanzen haben, der sich aber zwischen den Arten unterscheidet (z. B. rbcL oder ITS2).\n- An die Fragmente jeder Packung eine eigene Kennung (Index) anhängen.\n- Danach alle Proben zusammen in einem Lauf sequenzieren. Das ist billiger.\n- Die Reads anhand der Kennung wieder den Packungen zuordnen.\n- Schlechte Reads aussortieren und die übrigen mit der Datenbank abgleichen. Jeder Read bekommt die Art mit der ähnlichsten Folge.\n- Pro Packung zählen, welche Arten vorkommen. Das ergibt die Artenliste, eventuell mit Anteilen nach Anzahl der Reads.\n\n2. Wenn die Proben schon vor den Kennungen zusammengeschüttet werden, kann man später nicht mehr sagen, welcher Read aus welcher Packung stammt. Dann bekäme ich nur eine gemeinsame Artenliste und könnte die Mischungen nicht mehr vergleichen. Das lässt sich auch nicht mehr rückgängig machen.\n\n3. Ein anderes Einsatzfeld ist die Krebsdiagnostik. Die Frage wäre: Welche Mutationen hat der Tumor, die das gesunde Gewebe derselben Person nicht hat? Ich würde die DNA aus Tumor und gesundem Gewebe sequenzieren und beide Read-Sätze mit dem menschlichen Referenzgenom vergleichen. Dann sieht man, welche Abweichungen nur im Tumor vorkommen.\n\nBei der Frage, wie sicher man bei den Anteilen nach Read-Zahl sein kann, bin ich unsicher. Ich weiß nicht, ob die PCR alle Arten gleich gut vervielfältigt.",
+   "learner": "Ich glaube, man muss zuerst die DNA aus dem Blatt herausholen, also die Zellen aufbrechen und die DNA reinigen. Danach wird sie wohl in kleine Stücke zerschnitten und dann irgendwie im Gerät gelesen, und am Ende vergleicht man die Basenfolge mit der von bekannten Arten. Wie das Lesen genau funktioniert, weiß ich nicht.",
    "coach": [
-    "All three criteria are met, so I'm saving the mastery now.",
-    "Das Lernziel „NGS-Workflows einordnen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Ablauf:** Du hast den Weg sauber skizziert: getrennte Proben, Barcode-Abschnitt per PCR, Index pro Packung, gemeinsamer Lauf, Zuordnung über die Kennung, Qualitätsfilter, Datenbankabgleich und Artenliste.\n- **Frühes Mischen:** Du hast erklärt, dass dabei die Zuordnung zur Packung unwiderruflich verloren geht.\n- **Anderes Einsatzfeld:** Die Krebsdiagnostik hast du mit einer passenden Frage verbunden. Du vergleichst Tumor und gesundes Gewebe derselben Person mit dem Referenzgenom.\n\n**Zu deiner offenen Frage**\nDeine Unsicherheit ist berechtigt. Die PCR vervielfältigt nicht alle Arten gleich gut, zum Beispiel weil sich die Bindung der Startermoleküle oder die Länge der Abschnitte unterscheidet. Read-Anteile sind deshalb nur grobe Hinweise auf die Mengenverhältnisse. Das Vorkommen einer Art ist verlässlicher als ihr Anteil.\n\nAls Nächstes steht „Bioinformatik-Grundlagen“ an. Dabei geht es um Alignment, BLAST und Lesequalität. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu NGS fragen?"
+    "Das ist ein guter Start. Deine Reihenfolge stimmt: DNA gewinnen, in Stücke zerlegen, lesen, mit bekannten Folgen vergleichen. Zwei Dinge fehlen noch, und beide sind wichtig.\n\n**1. Adapter und Kennung (Bibliothek).** Das Labor hängt an die Enden aller Stücke bekannte DNA-Folgen, die Adapter. Sie helfen dem Gerät, die Stücke zu lesen. Dazu kommt eine kurze Kennung. Alle Stücke aus Blatt 1 bekommen dieselbe Kennung und alle aus Blatt 2 eine andere. Die vorbereiteten Stücke einer Probe heißen Bibliothek.\n\n**2. Paralleles Lesen und Prüfen.** Beide Bibliotheken können zusammen ins Gerät. Es liest sehr viele Stücke gleichzeitig. Jedes gelesene Stück heißt Read. Der Computer sortiert die Reads über die Kennung wieder den Blättern zu und prüft, wie sicher jede Base gelesen wurde. Danach vergleicht er die Reads mit Referenzen.\n\n**Beispiel:** Nur die Arten F und H kommen infrage. An einem bestimmten Abschnitt unterscheiden sie sich zuverlässig. Aus beiden Blättern passen viele gut gelesene Reads dort nur zu F. Daraus schließt man, dass beide Blätter von Art F stammen. Wäre der Abschnitt bei F und H gleich, könnten selbst fehlerfreie Reads die Frage nicht klären.\n\n**Deine Aufgabe:**\nEine erfundene Teefirma will zwei Mischungen vergleichen und wissen, welche Pflanzenarten sich darin nachweisen lassen. Für jede infrage kommende Art gibt es eine gut erkennbare DNA-Folge in einer Datenbank.\n\n1. Skizziere den Weg von den beiden Tees bis zu einer Artenliste für jede Packung.\n2. Was geht verloren, wenn das Labor die Proben schon *vor* dem Anbringen der Kennungen zusammenschüttet?\n3. Nenne eine Frage aus einem *anderen* Einsatzfeld von NGS und beschreibe, was du dafür vergleichen würdest. Welcher Schritt des Ablaufs macht NGS dafür geeignet? Begründe.\n\nAntworte in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f969b9e-68b0-5442-b8e4-df4e35e83087",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg von den Tees zur Artenliste**\n\n- Aus jedem Tee eine kleine Menge nehmen, zerkleinern und die Zellen aufbrechen. Dann die DNA reinigen. Bei getrocknetem Tee ist die DNA wohl schon etwas zerfallen, aber das ist für kurze Stücke nicht schlimm.\n- Die DNA wird in kleine Stücke zerlegt. An die Enden kommen Adapter, und alle Stücke aus Tee A bekommen Kennung A, alle aus Tee B Kennung B. So entsteht je eine Bibliothek.\n- Beide Bibliotheken kommen zusammen ins Gerät, das sehr viele Stücke parallel liest. Jedes gelesene Stück ist ein Read.\n- Der Computer sortiert die Reads über die Kennung zu Tee A oder Tee B und prüft die Qualität. Reads mit unsicher gelesenen Basen werden aussortiert.\n- Die guten Reads werden mit den Referenzfolgen der infrage kommenden Arten aus der Datenbank verglichen. Passt ein Read gut zur Folge einer Art, zählt er für diese Art.\n- Eine Art kommt auf die Liste einer Packung, wenn viele gute Reads dieser Packung zu ihr passen. Einzelne Treffer würde ich nicht zählen, weil sie ein Lesefehler oder eine Verunreinigung sein können.\n\n**2. Zusammenschütten vor den Kennungen**\n\nDann kann man hinterher nicht mehr sagen, welcher Read aus welchem Tee kommt. Man sieht nur noch, welche Arten insgesamt in beiden Tees stecken. Ein Vergleich der Mischungen ist dann nicht mehr möglich. Das lässt sich auch nicht nachträglich reparieren, weil die Reads selbst keine Herkunft enthalten.\n\n**3. Anderes Einsatzfeld**\n\nFrage: Welche Bakterienarten leben im Darm von Menschen mit einer bestimmten Erkrankung im Vergleich zu gesunden Menschen? Ich würde Stuhlproben beider Gruppen nehmen, jeder Probe eine eigene Kennung geben und die Reads mit Referenzfolgen bakterieller Arten vergleichen, zum Beispiel einem Abschnitt, der bei allen Bakterien vorkommt, aber je nach Art etwas anders ist. Dann würde ich die Häufigkeiten der Arten zwischen den Gruppen vergleichen.\n\nGeeignet ist NGS vor allem wegen des parallelen Lesens vieler Stücke mit Kennungen. So kann man viele Proben gleichzeitig lesen und trotzdem jeder Probe ihre Reads zuordnen. Außerdem liest man in einer Probe viele verschiedene Stücke von vielen Arten, sodass man auch seltene Arten noch mit einigen Reads erfasst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle Kriterien sind erfüllt. Ich speichere das Ergebnis.",
+    "Das Lernziel „NGS-Workflows einordnen“ ist nach meiner Einschätzung erreicht und gespeichert.\n\nDas hast du selbstständig gezeigt:\n- **Ablauf:** Du hast den Weg von getrennten Proben über Bibliotheken mit Adaptern und Kennungen und das parallele Lesen bis zum Qualitätsfilter und Datenbankvergleich sauber beschrieben. Besonders gut finde ich, dass du einzelne Treffer nicht zählst, weil sie Lesefehler oder Verunreinigungen sein können.\n- **Zusammenschütten:** Du hast erklärt, dass die Zuordnung zur Packung verloren geht und sich nicht nachträglich wiederherstellen lässt.\n- **Anderes Einsatzfeld:** Mit dem Darmmikrobiom hast du eine passende Frage gewählt und sie mit einem sinnvollen Sequenzvergleich verbunden. Du hast die Eignung von NGS richtig mit dem parallelen Lesen mit Kennungen begründet.\n\nAls Nächstes kommt „Bioinformatik-Grundlagen“. Dabei geht es um Alignment, BLAST und Lesequalität. Du lernst zum Beispiel, warum ein „perfekter Treffer“ allein noch nicht sagt, welcher Pilz im Holz war.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch bei NGS bleiben und Fragen klären?"
    ],
    "tools": [
     {
@@ -471,7 +389,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "3f969b9e-68b0-5442-b8e4-df4e35e83087",
-      "expectedStateVersion": 51,
+      "expectedStateVersion": 8,
       "language": "de"
      },
      "outcome": {
@@ -479,7 +397,7 @@
       "status": "SUCCESS",
       "savedGoalId": "3f969b9e-68b0-5442-b8e4-df4e35e83087",
       "savedMastery": 1,
-      "stateVersion": 52,
+      "stateVersion": 9,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -488,7 +406,7 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -509,18 +427,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.7,
-    "learner": 9.7
+    "coach": 9.3,
+    "learner": 8.1
    }
   },
   {
-   "index": 112,
-   "conversation": 27,
+   "index": 3,
+   "conversation": 1,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, dann machen wir hier Schluss. „NGS-Workflows einordnen“ ist gespeichert. Beim nächsten Mal geht es mit „Bioinformatik-Grundlagen“ weiter. Bis bald!"
+    "Alles klar, danke für die gute Mitarbeit! Das Ziel „NGS-Workflows einordnen“ ist gespeichert. Beim nächsten Mal geht es mit den Bioinformatik-Grundlagen weiter. Bis bald!"
    ],
    "tools": [],
    "order": [
@@ -532,17 +450,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.3
+    "coach": 1.2
    }
   },
   {
-   "index": 113,
-   "conversation": 28,
+   "index": 4,
+   "conversation": 2,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Bioinformatik-Grundlagen\n\nLos geht's mit einer Frage aus dem Alltag eines Museums. In einem Stück Holz sucht das Museum nach Spuren von Pilzen. Zu einem Read meldet BLAST einen perfekten Treffer, nämlich 100 % Übereinstimmung mit Pilz D. Steht damit fest, welcher Pilz im Holz war?\n\nEin paar Hinweise:\n- Ein **Alignment** legt zwei Folgen so untereinander, dass zusammengehörige Stellen in derselben Spalte stehen. Ein Strich (–) hält eine Spalte frei, wenn dort eine Base fehlt.\n- BLAST kann schon einen Teil des Reads als Treffer melden. Bei Pilz D stimmen 100 % überein, aber nur über 24 von 120 Basen. Bei Pilz E stimmen 117 von 120 Basen ohne Lücken überein.\n- Dazu kommt die **Lesequalität**. Sie sagt, wie sicher das Gerät eine Base erkannt hat.\n\nWas fällt dir zuerst auf? Welche Zahlen würdest du vergleichen, bevor du dich auf einen Pilz festlegst? Schreib einfach deine Idee auf. Wenn du lieber zuerst eine Erklärung hättest, sag Bescheid, dann gehen wir es zusammen durch."
+    "Dein aktives Lernziel: Bioinformatik-Grundlagen\n\nEin Museum sucht in einem Stück Holz nach Pilzspuren. BLAST meldet zu einem Read einen perfekten Treffer. Steht damit fest, welcher Pilz im Holz war?\n\nIch gebe dir zwei Anhaltspunkte:\n- Pilz D hat 100 % Übereinstimmung, aber nur über 24 von 120 Basen. Der Treffer deckt also 20 % der Anfrage ab.\n- Pilz E hat 117 von 120 Basen ohne Lücken, also 97,5 % über die ganze Länge.\n\nWorauf musst du beim Bewerten eines Treffers achten, außer auf die Prozentzahl? Schreib mir gern deine erste Idee. Wenn dir das Thema neu ist, erkläre ich es dir auch Schritt für Schritt mit einem Beispiel.\n\nDanach üben wir an einer kleinen Aufgabe: „Eine Spur im Teichwasser“."
    ],
    "tools": [
     {
@@ -561,7 +479,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 52,
+      "stateVersion": 9,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -570,98 +488,8 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
-       "frontierGoalIds": [
-        "10a8dac7-65c8-5f85-a944-3e2a7d2c6028"
-       ],
-       "offered": 19
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 7.5
-   }
-  },
-  {
-   "index": 114,
-   "conversation": 28,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "Nein, damit steht es noch nicht fest. Bei Pilz D stimmen die 100 % nur über 24 von 120 Basen, das ist ein kurzes Stück, das auch zufällig passen kann. Bei Pilz E stimmen 117 von 120 Basen ohne Lücken überein, das ist viel mehr vom Read. Ich würde also die Länge des Treffers (wie viele Basen verglichen wurden) und die Übereinstimmung zusammen anschauen, und außerdem die Lesequalität, ob die Basen im Read überhaupt sicher erkannt wurden.",
-   "coach": [
-    "Genau, das passt. Abgedeckter Anteil, Übereinstimmung im Treffer und Lesequalität gehören zusammen. Die 24 von 120 Basen entsprechen nur 20 % des Reads. Bei E sind es 97,5 % über die ganze Länge.\n\nJetzt wendest du das an einem neuen Fall an. Die Daten sind erfunden.\n\n**Eine Spur im Teichwasser**\n\nEin Read aus einem Teich passt in einer BLAST-Suche zu zwei Algen. Über die vollen 150 Basen stimmen bei beiden Treffern 149 Spalten überein. Alle Unterschiede liegen im gezeigten Ausschnitt. Die Referenzen sind gleich verlässlich. Nur das T im Ausschnitt ist unsicher. An dieser Stelle kommt wegen der geringen Lesequalität auch C infrage.\n\n| Herkunft | Ausschnitt |\n| --- | --- |\n| Read | 5'-GCT AAG-3' |\n| Alge R | 5'-GCC AAG-3' |\n| Alge S | 5'-GCT AGG-3' |\n\n1. In welchen Spalten des Ausschnitts weicht der Read von R und von S ab? Nenne die jeweils verglichenen Basen.\n2. Erkläre, welcher Treffer trotz gleicher Zahl an Übereinstimmungen besser gestützt ist.\n3. Wie ändert sich dein Urteil, wenn bei einem erneuten Lesen desselben Stücks an der unsicheren Stelle eindeutig T steht und alle anderen Basen bestätigt werden?\n\nSchreib deine Antwort in eigenen Worten auf."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 4.2,
-    "learner": 2
-   }
-  },
-  {
-   "index": 115,
-   "conversation": 28,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**1.** Ich lege die Folgen Spalte für Spalte untereinander:\n\nRead: G C T A A G\nR: G C C A A G\nS: G C T A G G\n\n- Read und R unterscheiden sich in Spalte 3. Der Read hat T, R hat C.\n- Read und S unterscheiden sich in Spalte 5. Der Read hat A, S hat G.\n- In allen anderen Spalten stimmen die Basen überein.\n\n**2.** Beide haben 149 von 150 Übereinstimmungen, aber die Abweichungen sind unterschiedlich viel wert. Bei R liegt der Unterschied genau an der unsicheren Stelle. Dort kommt wegen der geringen Lesequalität auch C infrage, und dann würde der Read mit R perfekt zusammenpassen. Der Unterschied kann also ein Lesefehler sein. Bei S liegt der Unterschied an Spalte 5, wo das A sicher gelesen wurde. Diese Abweichung ist deshalb echt und spricht klar gegen S. R ist daher besser gestützt, weil sein einziger Unterschied durch Unsicherheit erklärbar ist.\n\n**3.** Wenn beim erneuten Lesen eindeutig T steht und alle anderen Basen bestätigt werden, ist der Unterschied zu R keine Unsicherheit mehr. Dann hat der Read bei beiden Algen genau einen echten Unterschied. Beide Treffer sind gleich gut gestützt, und ich könnte mich nicht mehr für R entscheiden. Ich würde offen lassen, welche Alge es war, und mehr Daten holen, zum Beispiel einen längeren Read oder eine andere Region.",
-   "coach": [
-    "Das hast du sauber gelöst.\n\n- **Spalten:** Du hast beide Unterschiede richtig gefunden. Beim Read gegen R ist es Spalte 3 (T gegen C), beim Read gegen S Spalte 5 (A gegen G).\n- **Lesequalität:** Du hast gesehen, dass die Abweichung zu R genau an der unsicheren Stelle liegt und deshalb ein Lesefehler sein kann. Die Abweichung zu S liegt an einer sicher gelesenen Base und ist deshalb echt. Darum ist R trotz gleicher Trefferzahl besser gestützt.\n- **Bestätigtes T:** Dann bleibt je ein echter Unterschied zu beiden Algen. Du legst dich nicht fest und holst mehr Daten, etwa einen längeren Read oder eine andere Region.\n\nDazu kommt deine erste Antwort zu Abdeckung, Übereinstimmung und Lesequalität. Damit ist das Lernziel „Bioinformatik-Grundlagen“ nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes wäre „SNP-Analysen interpretieren“ dran. Dabei geht es darum, aus Reads einen Genotyp abzuleiten und zu beurteilen, was ein SNP als Marker über eine Krankheit aussagt. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
-   ],
-   "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
-      "expectedStateVersion": 52,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
-      "savedMastery": 1,
-      "stateVersion": 53,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "1320b82e-e438-59ff-9d53-ecc9fbacae58",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "returnedByWrite": true,
        "frontierGoalIds": [],
        "offered": 0
       }
@@ -674,23 +502,100 @@
     "coach"
    ],
    "state": {
+    "activeGoalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, man muss auch darauf achten, wie viel von der Anfrage der Treffer überhaupt abdeckt (Coverage) und wie lang der Treffer ist. Pilz D hat zwar 100 %, aber nur über 20 % der Sequenz, da würde ich eher Pilz E nehmen. Vielleicht spielt auch der E-Wert eine Rolle, also wie wahrscheinlich so ein Treffer zufällig ist?",
+   "coach": [
+    "Das ist gut beobachtet.\n\n- **Coverage:** Ja. Pilz D deckt nur 20 % der Anfrage ab, Pilz E fast die ganze Länge. E erklärt also viel mehr vom Read.\n- **E-Wert:** Auch das stimmt. Er sagt, wie oft man einen so guten Treffer rein zufällig erwarten würde. Ein längerer Treffer mit hoher Übereinstimmung hat meist den kleineren E-Wert.\n\nZwei Punkte fehlen noch, und beide kommen in der Aufgabe vor:\n1. Der längere Treffer beweist noch nicht, dass der Read von E stammt. Dazu brauchst du die **Lesequalität**. Sie sagt, wie sicher das Gerät eine Base erkannt hat. Wenn gerade die abweichenden Basen unsicher sind, könnten Lesefehler den Unterschied erklären.\n2. Wenn mehrere Pilze über die ganze Länge gleich gut passen, hilft auch hohe Qualität nicht weiter. Dann braucht man zum Beispiel einen längeren Read, der bis zu einer Stelle reicht, an der sich die Pilze unterscheiden.\n\nJetzt kommst du dran:\n\n**Eine Spur im Teichwasser**\n\nEin Read aus einem Teich passt in einer BLAST-Suche zu zwei Algen. Über die vollen 150 Basen stimmen bei beiden Treffern 149 Spalten überein. Alle Unterschiede liegen im gezeigten Ausschnitt. Die Referenzen sind gleich verlässlich. Nur das T im Ausschnitt ist unsicher. An dieser Stelle kommt wegen der geringen Lesequalität auch C infrage. Die Daten sind erfunden.\n\n| Herkunft | Ausschnitt |\n| --- | --- |\n| Read | 5'-GCT AAG-3' |\n| Alge R | 5'-GCC AAG-3' |\n| Alge S | 5'-GCT AGG-3' |\n\n1. In welchen Spalten des Ausschnitts weicht der Read von R und von S ab? Nenne jeweils die verglichenen Basen.\n2. Erkläre, welcher Treffer trotz gleicher Zahl an Übereinstimmungen besser gestützt ist.\n3. Wie ändert sich dein Urteil, wenn bei einem erneuten Lesen desselben Stücks an der unsicheren Stelle eindeutig T steht und alle anderen Basen bestätigt werden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abweichungen (Spalten von links, 1 bis 6)**\n- Read gegen Alge R: Nur Spalte 3 weicht ab. Der Read hat T, R hat C. Alle anderen Spalten stimmen überein.\n- Read gegen Alge S: Nur Spalte 5 weicht ab. Der Read hat A, S hat G. Alle anderen Spalten stimmen überein.\n\nDas passt zu 149 von 150 Übereinstimmungen bei beiden.\n\n**2. Welcher Treffer ist besser gestützt?**\nBei beiden gibt es genau eine Abweichung, die Prozentzahl ist also gleich. Der Unterschied liegt in der Lesequalität:\n- Bei R liegt die Abweichung genau an der unsicheren Stelle. Dort kommt auch C infrage. Wäre es ein C, würde der Read perfekt zu R passen. Die Abweichung könnte also ein Lesefehler sein.\n- Bei S liegt die Abweichung an Spalte 5. Das A ist sicher gelesen, also lässt sich der Unterschied nicht durch einen Lesefehler erklären.\n\nAlge R ist daher besser gestützt, weil ihre einzige Abweichung durch Unsicherheit erklärbar ist, die von S aber nicht. Bewiesen ist es nicht, denn das T könnte auch echt sein.\n\n**3. Erneutes Lesen mit eindeutigem T**\nDann ist die Abweichung zu R keine Unsicherheit mehr, sondern ein echter Unterschied. Beide Algen haben jetzt genau eine sichere Abweichung (R in Spalte 3, S in Spalte 5). Die Referenzen sind gleich verlässlich, deshalb ist keine der beiden besser gestützt. Mein Urteil ist unentschieden. Der Vorsprung von R verschwindet. Um zu entscheiden, bräuchte ich einen längeren Read oder eine andere Region, in der sich R und S zusätzlich unterscheiden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine saubere Abgabe, und ich habe das Lernziel „Bioinformatik-Grundlagen“ als gemeistert gespeichert.\n\n- **Abweichungen:** Du hast beide richtig benannt. Bei R ist es Spalte 3 (T gegen C), bei S Spalte 5 (A gegen G).\n- **Begründung:** Du hast R mit der örtlichen Lesequalität begründet. Bei R liegt die einzige Abweichung genau an der unsicheren Stelle, bei S ist das A sicher gelesen. Dass das nur ein vorläufiger Vorzug ist und kein Beweis, hast du auch gesehen.\n- **Bestätigtes T:** Dein Urteil „unentschieden“ stimmt. Dann hat jede Alge genau eine sichere Abweichung. Du hast außerdem richtig vorgeschlagen, mit einem längeren Read oder einer anderen Region weiterzumachen.\n\nDas nächste Lernziel wäre „SNP-Analysen interpretieren“. Dabei geht es um Genotypen aus Read-Zahlen und um die Frage, was ein Marker über eine Krankheit aussagt. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu BLAST und Lesequalität?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ed4cf96f-e1c9-5784-97f2-8279ff5a31b1",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1320b82e-e438-59ff-9d53-ecc9fbacae58",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
     "activeGoalId": "1320b82e-e438-59ff-9d53-ecc9fbacae58",
     "masteredBlockGoals": 2,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.3,
-    "learner": 8.1
+    "coach": 7.7,
+    "learner": 9.7
    }
   },
   {
-   "index": 116,
-   "conversation": 28,
+   "index": 7,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: SNP-Analysen interpretieren\n\nIn einem erfundenen Laborbericht steht: „An der markierten Stelle wurde auch A gelesen.“ In der Referenz steht dort G. Wie erkennst du, ob dieses A eine echte Variante oder ein Lesefehler ist?\n\nEin paar Begriffe dazu:\n- Ein **SNP** (Einzelnukleotid-Polymorphismus) ist eine Stelle, an der in einer Bevölkerung verschiedene Basen verbreitet sind. Das Labor kennt hier beide Varianten, G und A. Daraus folgt noch nicht, welche davon in der Probe vorkommen.\n- Eine Person hat zwei Kopien des Abschnitts, eine von jedem Elternteil. Die Varianten heißen **Allele**. Ihre Kombination an dieser Stelle heißt **Genotyp**, zum Beispiel GG, GA oder AA.\n- Bei GG erwartest du fast nur G, bei AA fast nur A. Bei GA erwartest du ungefähr gleich viele G und A, wenn beide Kopien gleich gut erfasst werden.\n\nIm Bericht zeigen 23 Reads ein G und 17 ein A. Alle sind eindeutig zugeordnet, das Gerät hat sicher gelesen, und jeder Read stammt von einem anderen ursprünglichen DNA-Stück.\n\nWelchen Genotyp würdest du hier vermuten? Warum spricht das gegen einzelne zufällige Lesefehler? Und warum ist es wichtig, dass die Stücke unabhängig voneinander sind? Schreib deine Gedanken auf. Wenn du zuerst eine Erklärung möchtest, sag einfach Bescheid."
+    "Dein aktives Lernziel: SNP-Analysen interpretieren\n\nEin erfundener Laborbericht sagt: „An der markierten Stelle wurde auch A gelesen.“ In der Referenz steht dort G. Wie erkennst du, ob das A eine echte Variante oder ein Lesefehler ist?\n\nKurz die Begriffe:\n- **SNP:** eine Stelle, an der in einer Bevölkerung verschiedene Basen verbreitet sind.\n- **Allele:** die Varianten an dieser Stelle. Eine Person hat zwei Kopien, eine von jedem Elternteil.\n- **Genotyp:** die Kombination der Allele auf beiden Kopien. Bei GG erwartest du fast nur G, bei AA fast nur A und bei GA ungefähr gleich viele G und A.\n\nEin Beispiel: Im Bericht zeigen 23 Reads ein G und 17 ein A. Das Gerät hat alle sicher gelesen, und jeder Read stammt von einem eigenen DNA-Stück.\n\n1. Welchen Genotyp würdest du hier annehmen, und warum?\n2. Warum ist es wichtig, dass die Reads von unabhängigen Stücken stammen?\n3. Wäre das A allein ein Zeichen für eine Krankheit?\n\nSchreib gern deine Ideen. Wenn du unsicher bist, erkläre ich es dir ausführlicher."
    ],
    "tools": [],
    "order": [
@@ -702,18 +607,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.5,
-    "learner": 3
+    "coach": 3.6,
+    "learner": 2.4
    }
   },
   {
-   "index": 117,
-   "conversation": 28,
+   "index": 8,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich vermute den Genotyp GA (heterozygot). Es sind 23 G und 17 A, insgesamt 40 Reads. Das A macht also 17/40 = 42,5 % aus, das ist nah an den ungefähr 50 %, die ich bei GA erwarte. Bei GG würde ich fast nur G sehen, vielleicht ein, zwei A durch Fehler, aber nicht 17.\n\nGegen zufällige Lesefehler spricht, dass das Gerät sicher gelesen hat und die Reads eindeutig zugeordnet sind. Außerdem sind Lesefehler selten und verteilen sich auf verschiedene Basen. Hier zeigt sich fast immer dasselbe A an derselben Stelle, und das so oft.\n\nDie Unabhängigkeit ist wichtig, weil sonst viele Reads von demselben DNA-Stück stammen könnten, zum Beispiel durch Kopien bei der Vervielfältigung. Dann würde ein einziger Fehler oder eine einzige Kopie mehrfach gezählt, und die 17 A wären weniger Beweis, als sie aussehen. Bei unabhängigen Stücken zählt jedes A als eigene Beobachtung.",
+   "learner": "**1. Genotyp**\nInsgesamt sind es 23 + 17 = 40 Reads. Anteil G: 23/40 = 57,5 %, Anteil A: 17/40 = 42,5 %. Das ist nah an 50:50. Bei GG würde ich fast nur G erwarten, bei AA fast nur A. Weil beide Basen sicher gelesen wurden und in ähnlicher Zahl vorkommen, nehme ich den Genotyp GA (heterozygot) an. Kurze Kontrolle: Bei 50:50 wären es 20 zu 20, und 23 zu 17 ist davon nur 3 Reads entfernt. Das passt gut zu Zufallsschwankung.\n\n**2. Unabhängige Stücke**\nWenn die Reads vom selben DNA-Stück kopiert wurden (zum Beispiel durch PCR-Duplikate), zählt man dieselbe Information mehrmals. Dann könnten 17 A-Reads in Wahrheit nur von einem einzigen Molekül kommen und ein Fehler oder eine seltene Kopie würde viel größer wirken. Nur unabhängige Reads sind echte Wiederholungen, die zeigen, dass beide Allele wirklich in der DNA vorkommen.\n\n**3. Krankheitszeichen?**\nNein, das A allein zeigt nur, dass hier eine Variante vorliegt. Ein SNP ist erst einmal eine normale Variation in der Bevölkerung. Für eine Krankheit müsste man wissen, ob das A in Studien mit der Krankheit verbunden ist, wie stark der Zusammenhang ist und ob er ursächlich ist oder nur zufällig mit einer anderen Variante gekoppelt. Auch Umwelt und andere Gene spielen oft mit.",
    "coach": [
-    "Das stimmt. Du hast den Genotyp GA aus der Verteilung sicher gelesener Basen abgeleitet. Du hast auch begründet, warum 17 A keine Lesefehler sein können, und erklärt, warum unabhängige Stücke zählen.\n\nZwei Dinge aus dem Ziel hast du noch nicht gezeigt. Das eine sind unsichere Reads. Das andere ist die Frage, was ein SNP als Marker über eine Krankheit aussagt. Dazu kommt jetzt eine neue Aufgabe. Die Daten sind erfunden.\n\n**Was verrät der Marker?**\n\nIn einer Studie zu einer Hauterkrankung tragen 26 von 50 erkrankten und 15 von 50 nicht erkrankten Personen an einem SNP mindestens ein T. Das andere Allel ist C.\n\nEine weitere Probe stammt von einer Person mit zwei Kopien dieser Stelle. Alle Reads stammen von unabhängigen Stücken und sind eindeutig zugeordnet. 25 zeigen sicher T, 23 sicher C. Bei weiteren 16 steht ein sehr unsicheres T. Beim Lesen haben beide Kopien die gleiche Chance, erfasst zu werden.\n\n1. Welchen Genotyp stützen die Daten am besten? Begründe, wie du die unsicheren Reads behandelst.\n2. Wie könnten die unsicheren Reads den Vergleich verzerren?\n3. Was sagen die beiden Gruppen darüber aus, ob sich die Erkrankung allein am T erkennen lässt?"
+    "Das ist solide. GA aus 23 zu 17 hast du richtig abgeleitet. Das Beispiel mit PCR-Duplikaten zeigt, dass du verstanden hast, warum unabhängige Reads zählen. Auch dein Argument, dass ein Marker allein keine Diagnose belegt, stimmt.\n\nZwei Dinge hast du noch nicht an Daten gezeigt:\n- wie du **unsichere Reads** behandelst,\n- wie du mit **Zahlen aus zwei Gruppen** (erkrankt und nicht erkrankt) beurteilst, wie viel ein Marker aussagt.\n\nDafür kommt jetzt eine Aufgabe.\n\n**Was verrät der Marker?**\n\nIn einer erfundenen Studie zu einer Hauterkrankung tragen 26 von 50 erkrankten und 15 von 50 nicht erkrankten Personen an einem SNP mindestens ein T. Das andere Allel ist C.\n\nEine weitere Probe stammt von einer Person mit zwei Kopien dieser Stelle. Alle Reads stammen von unabhängigen Stücken und sind eindeutig zugeordnet. 25 zeigen sicher T, 23 sicher C. Bei weiteren 16 steht ein sehr unsicheres T. Beim Lesen haben beide Kopien die gleiche Chance, erfasst zu werden.\n\n1. Welchen Genotyp stützen die Daten am besten?\n2. Wie behandelst du die unsicheren Reads? Wie könnten sie den Vergleich verzerren?\n3. Was sagen die beiden Gruppen darüber aus, ob sich die Erkrankung allein am T erkennen lässt?"
    ],
    "tools": [],
    "order": [
@@ -725,18 +630,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.1,
-    "learner": 4.1
+    "coach": 4.8,
+    "learner": 5.5
    }
   },
   {
-   "index": 118,
-   "conversation": 28,
+   "index": 9,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1.** Sichere Reads: 25 T und 23 C, zusammen 48. Der T-Anteil ist 25/48 ≈ 52 %, der C-Anteil ≈ 48 %. Das passt zu etwa 50:50, also zum Genotyp CT (heterozygot). Bei TT oder CC würde ich fast nur eine Base sehen. Die 16 unsicheren T-Reads zähle ich nicht als Beleg, weil sie auch Lesefehler sein können, zum Beispiel ein falsch gelesenes C. Ich lasse sie für die Entscheidung weg oder prüfe sie getrennt. Zur Kontrolle: Selbst wenn alle 16 echtes T wären, hätte ich 41 T gegen 23 C, also 41/64 ≈ 64 % T. Das wäre immer noch kein reines TT, und CT bliebe die beste Deutung. Die sicheren Reads reichen also.\n\n**2.** Wenn ich die 16 unsicheren T einfach mitzähle, steigt der T-Anteil künstlich von etwa 52 % auf etwa 64 %. Dann sähe die Probe stärker nach T aus, als die sicheren Daten hergeben. Das könnte zu einem falschen Genotyp führen, etwa zu der Annahme, T sei häufiger oder die Person trage zwei T. Im Vergleich der Gruppen würde das T-Allel bei manchen Personen überschätzt. Wenn solche Fehler bei Erkrankten und Nichterkrankten unterschiedlich häufig vorkommen, zum Beispiel weil die Proben anders behandelt wurden, könnte ein Unterschied entstehen, den es biologisch gar nicht gibt.\n\n**3.** Bei den Erkrankten tragen 26/50 = 52 % mindestens ein T, bei den Nichterkrankten 15/50 = 30 %. Das T kommt bei Erkrankten also häufiger vor, es ist ein Hinweis auf einen Zusammenhang. Aber es ist kein sicherer Marker: Fast die Hälfte der Erkrankten (24 von 50) hat kein T, und 30 % der Gesunden haben eins. Man kann die Erkrankung also nicht allein am T erkennen. Das T erhöht nur die Wahrscheinlichkeit. Außerdem zeigt die Studie nur einen Zusammenhang, keine Ursache, und mit 50 Personen pro Gruppe kann der Unterschied auch Zufall sein. Dafür bräuchte man einen statistischen Test oder größere Gruppen.",
+   "learner": "**1. Genotyp**\nIch zähle zuerst nur die sicheren Reads: 25 T + 23 C = 48. Das sind 52 % T und 48 % C, also fast 50:50. Das passt am besten zu **CT** (heterozygot). Bei TT würde ich fast nur T erwarten, bei CC fast nur C. Kontrolle: Bei 50:50 wären es 24 zu 24, und 25 zu 23 liegt nur 1 Read daneben.\n\n**2. Unsichere Reads**\nIch zähle die 16 unsicheren Reads nicht als T mit, sondern lasse sie bei der Genotypisierung zunächst weg oder zähle sie nur gewichtet. Wenn ich sie einfach als T zähle, wird das Verhältnis verzerrt: 41 T zu 23 C sind 64 % T statt 52 %. Das sähe nach einem T-Überschuss aus. Dabei ist gar nicht klar, was an diesen Stellen wirklich steht. Ein Teil könnte in Wahrheit C oder ein Lesefehler sein. Da beide Kopien gleich gut erfasst werden, sind die sicheren Reads die verlässlichere Grundlage.\n\nZur Kontrolle rechne ich beide Extreme:\n- Alle 16 wären C: 25 T zu 39 C. Das ist kein CC, also weiterhin CT, nur mit einem C-Überhang.\n- Alle 16 wären T: 41 zu 23. Auch das ist kein TT, weil 23 C-Reads zu viele sind.\n\nDer Genotyp CT ist also ziemlich robust. Unsichere Reads könnten aber ein falsches Bild vom Allelverhältnis erzeugen. Wenn man sie braucht, sollte man sie erneut lesen.\n\n**3. Aussage der beiden Gruppen**\n- Erkrankte: 26/50 = 52 % tragen T.\n- Nicht Erkrankte: 15/50 = 30 % tragen T.\n- Der Unterschied beträgt 22 Prozentpunkte. Das Chancenverhältnis (Odds Ratio) ist (26/24) : (15/35) = 1,08 : 0,43 ≈ 2,5.\n\nDas T ist bei Erkrankten also häufiger, und ein Zufall ist bei dieser Differenz eher unwahrscheinlich. Ein grober Chi-Quadrat-Test ergibt etwa 5, also p ≈ 0,03. Das ist ein Hinweis auf einen Zusammenhang, aber kein Beweis.\n\nZum Erkennen der Krankheit reicht das T allein nicht:\n- 24 von 50 Erkrankten haben gar kein T. Das T fehlt also bei fast der Hälfte.\n- 15 von 50 Gesunden haben ein T und wären fälschlich auffällig.\n- Von den 41 T-Trägern sind 26 erkrankt (63 %). Diese Zahl hängt aber davon ab, dass die Studie je 50 Erkrankte und 50 Gesunde ausgewählt hat. In der Bevölkerung wäre der Anteil anders.\n- Eine Assoziation sagt nichts über die Ursache. Das T könnte mit einer anderen Variante gekoppelt sein, und Umwelt und andere Gene spielen mit. Die Daten sind außerdem klein und erfunden.\n\nDie Person aus der Probe hat CT. Sie trägt also das T, aber das sagt nur, dass sie ein etwas erhöhtes Risiko haben könnte, nicht dass sie erkrankt ist.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Das Lernziel „SNP-Analysen interpretieren“ ist nach meiner Einschätzung gemeistert und gespeichert. Das hast du gezeigt:\n\n- **Genotyp:** Du hast ihn aus den sicher gelesenen Reads abgeleitet. 25 T und 23 C ergeben ungefähr 52 % zu 48 %, also CT.\n- **Unsichere Reads:** Du hast sie nicht mitgezählt. Mit der Gegenrechnung hast du außerdem gezeigt, dass selbst bei 41 T gegen 23 C (≈ 64 % T) kein reines TT herauskäme und CT die beste Deutung bliebe.\n- **Verzerrung:** Mitgezählte unsichere Reads würden den T-Anteil künstlich erhöhen. Das könnte auch einen Gruppenunterschied vortäuschen.\n- **Marker:** 52 % gegen 30 % mit T zeigen einen Zusammenhang, aber keine sichere Diagnose. 24 von 50 Erkrankten haben kein T, und 30 % der Gesunden haben eins. Dazu kommen die Grenzen von Zusammenhang gegen Ursache und kleinen Gruppen.\n\nAls Nächstes folgt eine **Prüfung** mit dem Titel „Federn am Klippenweg“. Sie ist wie eine Klausur aufgebaut. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Es gibt maximal 12 Punkte. Bei einem nicht bestandenen Versuch bleibt alles gespeichert, und du kannst es erneut versuchen.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch bei diesem Thema bleiben und Fragen stellen?"
+    "Sehr gut, ich habe „SNP-Analysen interpretieren“ als gemeistert gespeichert.\n\n- **Genotyp:** Du hast nur die sicheren Reads gezählt (25 zu 23) und daraus CT abgeleitet.\n- **Unsichere Reads:** Du hast gezeigt, wie sie das Verhältnis verzerren. Mit allen 16 als T wären es 64 % statt 52 %. Dein Test mit beiden Extremfällen zeigt außerdem, dass CT robust ist.\n- **Gruppenvergleich:** Du hast 52 % gegen 30 % verglichen und gesehen, dass ein Zusammenhang noch keine Diagnose ist. Fast die Hälfte der Erkrankten hat kein T, und 30 % der Gesunden tragen es. Auch den Hinweis auf die Studienauswahl und die Frage nach der Ursache hast du richtig eingebracht.\n\nDas nächste Ziel ist „Federn am Klippenweg“. Das ist eine Prüfung mit 12 Punkten und mehreren Teilaufgaben, die du allein bearbeitest und einmal abgibst. Währenddessen gebe ich keine Hilfestellung. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas fragen oder wiederholen?"
    ],
    "tools": [
     {
@@ -744,7 +649,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "1320b82e-e438-59ff-9d53-ecc9fbacae58",
-      "expectedStateVersion": 53,
+      "expectedStateVersion": 10,
       "language": "de"
      },
      "outcome": {
@@ -752,7 +657,7 @@
       "status": "SUCCESS",
       "savedGoalId": "1320b82e-e438-59ff-9d53-ecc9fbacae58",
       "savedMastery": 1,
-      "stateVersion": 54,
+      "stateVersion": 11,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -780,18 +685,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.4,
-    "learner": 8.2
+    "coach": 8.8,
+    "learner": 18.1
    }
   },
   {
-   "index": 119,
-   "conversation": 28,
+   "index": 10,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Federn am Klippenweg\n\nDas ist eine Prüfung. Sie hat zwei Teile, A und B, und du kannst insgesamt **12 Punkte** erreichen. Arbeite allein und gib alles in einer Antwort ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\n---\n\nAn einem Klippenweg liegen die Federn K, L und M. Jede enthält Zellen von genau einem Vogel. Eine Vogelwarte will die Art bestimmen und herausfinden, ob sie am Weg mehrere Vögel derselben Art nachweisen kann. Der Fall und die Daten sind erfunden.\n\n**A · Die Fundliste.**\nSkizziere für die Vogelwarte einen NGS-Ablauf von den Federn bis zu den Vergleichen, die zu den beiden Fragen passen. Wie hältst du dabei die Funde auseinander?\n\nInzwischen steht fest, dass alle Federn von derselben Art stammen. Nun geht es um einen SNP im Abschnitt P. Der Abschnitt Q liegt an einer anderen Stelle der DNA. Die mittlere Base von P kann C oder T sein. Alle übrigen gezeigten Basen sind für den jeweiligen Abschnitt fest.\n\n| Abschnitt | Referenz |\n| --- | --- |\n| P | 5'-GGA ACT CAG-3' |\n| Q | 5'-GTA ATT CTG-3' |\n\nMehrere Reads zeigen in der Mitte 5'-ATT-3'. Das Programm ordnet einige davon P zu, andere Q. Bei den übrigen ist die Zuordnung unklar. Für die Zuordnung zählt nur der gezeigte Bereich. Die Reads können unterschiedlich viele seiner Spalten abdecken. Rekonstruiere für jedes Ergebnis einen möglichen Ausschnitt eines Reads. Erkläre, warum hohe Lesequalität allein für die Zuordnung nicht genügt. Beziehe dabei beide äußeren Tripletts ein.\n\nFür P bleiben folgende unabhängige, eindeutig zugeordnete Reads mit hoher Lesequalität. Jeder Vogel hat zwei Kopien von P. Beide werden mit gleicher Chance erfasst. Der Genotyp ist in allen Federn eines Vogels gleich.\n\n| Fund | C | T |\n| --- | --- | --- |\n| K | 31 | 29 |\n| L | 63 | 0 |\n| M | 28 | 34 |\n\nWie viele Vögel würdest du nach diesen Daten mindestens in die Fundliste eintragen? Begründe mit den wahrscheinlichen Genotypen und erkläre, was für die genaue Zahl noch offenbleibt.\n\n**B · Eine weitere Feder.**\nAn einem anderen SNP mit den Allelen C und G hat ein Vogel ebenfalls zwei Kopien des DNA-Abschnitts. Von 130 eindeutig zugeordneten Reads zeigen 112 ein G. Auf jedes unabhängige Ausgangsstück mit G kommen genau acht Reads. Die übrigen 18 zeigen C. Jeder davon stammt von einem anderen, zusätzlichen Ausgangsstück. Die Lesequalität ist durchweg hoch. Beide Allele haben bei der Entnahme der Ausgangsstücke die gleiche Chance, falls beide vorliegen.\n\n„Die meisten Reads zeigen G. Also überwiegt G auch bei den unabhängigen Stücken. Die wenigen C sind wohl Lesefehler“, steht im Entwurf. Prüfe den Gedankengang anhand der Zahlen. Welche Aussage über die Reads stimmt? Formuliere einen besseren Eintrag mit einem begründeten Vorschlag zum Genotyp.\n\n---\n\nDu kannst schriftlich antworten oder deine Antwort einsprechen. Schick sie ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist."
+    "Dein aktives Lernziel: Federn am Klippenweg\n\nDas ist eine Prüfung mit maximal 12 Punkten. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich keinen Teil prüfen oder kommentieren. Bei Zeichenaufgaben brauchst du eine Zeichnung. Hier sind alle Antworten schriftlich möglich.\n\n---\n\nAn einem Klippenweg liegen die Federn K, L und M. Jede enthält Zellen von genau einem Vogel. Eine Vogelwarte will die Art bestimmen und herausfinden, ob sie am Weg mehrere Vögel derselben Art nachweisen kann. Der Fall und die Daten sind erfunden.\n\n**A · Die Fundliste**\n\nSkizziere für die Vogelwarte einen NGS-Ablauf von den Federn bis zu den Vergleichen, die zu den beiden Fragen passen. Wie hältst du dabei die Funde auseinander? Begründe mit einem Schritt des Ablaufs, warum sich NGS für beide Fragen eignet.\n\nInzwischen steht fest, dass alle Federn von derselben Art stammen. Nun geht es um einen SNP im Abschnitt P. Der Abschnitt Q liegt an einer anderen Stelle der DNA. Die mittlere Base von P kann C oder T sein. Alle übrigen gezeigten Basen sind für den jeweiligen Abschnitt fest.\n\n| Abschnitt | Referenz |\n| --- | --- |\n| P | 5'-GGA ACT CAG-3' |\n| Q | 5'-GTA ATT CTG-3' |\n\nMehrere Reads zeigen in der Mitte 5'-ATT-3'. Das Programm ordnet einige davon P zu, andere Q. Bei den übrigen ist die Zuordnung unklar. Für die Zuordnung zählt nur der gezeigte Bereich. Die Reads können unterschiedlich viele seiner Spalten abdecken. Rekonstruiere für jedes Ergebnis einen möglichen Ausschnitt eines Reads. Erkläre, warum hohe Lesequalität allein für die Zuordnung nicht genügt. Beziehe dabei beide äußeren Tripletts ein.\n\nFür P bleiben folgende unabhängige, eindeutig zugeordnete Reads mit hoher Lesequalität. Jeder Vogel hat zwei Kopien von P. Beide werden mit gleicher Chance erfasst. Der Genotyp ist in allen Federn eines Vogels gleich.\n\n| Fund | C | T |\n| --- | --- | --- |\n| K | 31 | 29 |\n| L | 63 | 0 |\n| M | 28 | 34 |\n\nWie viele Vögel würdest du nach diesen Daten mindestens in die Fundliste eintragen? Begründe mit den wahrscheinlichen Genotypen und erkläre, was für die genaue Zahl noch offenbleibt.\n\n**B · Eine weitere Feder**\n\nAn einem anderen SNP mit den Allelen C und G hat ein Vogel ebenfalls zwei Kopien des DNA-Abschnitts. Von 130 eindeutig zugeordneten Reads zeigen 112 ein G. Auf jedes unabhängige Ausgangsstück mit G kommen genau acht Reads. Die übrigen 18 zeigen C. Jeder davon stammt von einem anderen, zusätzlichen Ausgangsstück. Die Lesequalität ist durchweg hoch. Beide Allele haben bei der Entnahme der Ausgangsstücke die gleiche Chance, falls beide vorliegen.\n\n„Die meisten Reads zeigen G. Also überwiegt G auch bei den unabhängigen Stücken. Die wenigen C sind wohl Lesefehler“, steht im Entwurf. Prüfe den Gedankengang anhand der Zahlen. Welche Aussage über die Reads stimmt? Formuliere einen besseren Eintrag mit einem begründeten Vorschlag zum Genotyp.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
    ],
    "tools": [],
    "order": [
@@ -803,18 +708,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7,
-    "learner": 1.8
+    "coach": 7.2,
+    "learner": 2.7
    }
   },
   {
-   "index": 120,
-   "conversation": 28,
+   "index": 11,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A · Die Fundliste**\n\n**Ablauf (NGS):**\n1. Jede Feder K, L, M bekommt ein eigenes Röhrchen. DNA wird getrennt extrahiert, am besten aus dem Federkiel, wo Zellen sitzen. Dazu kommt eine Leerprobe ohne Feder als Kontrolle gegen Verunreinigung.\n2. Bibliothek vorbereiten: Die DNA wird fragmentiert, und Adapter werden angehängt. Jede Feder bekommt einen eigenen Barcode (Index). So bleiben die Funde auch gemischt auf einem Lauf auseinanderzuhalten. Die Zielabschnitte, also ein Artmarker und der Abschnitt P, können per PCR angereichert werden.\n3. Sequenzieren.\n4. Auswerten:\n   - Reads nach Barcode den Federn zuordnen.\n   - Reads mit niedriger Lesequalität wegfiltern oder markieren.\n   - Duplikate erkennen, damit unabhängige Stücke gezählt werden.\n   - Frage 1 (Art): Reads per Alignment oder BLAST mit Referenzen vergleichen. Dabei zählen Abdeckung und Übereinstimmung zusammen, nicht nur die Prozentzahl.\n   - Frage 2 (mehrere Vögel): An P pro Feder die Allele zählen, daraus den Genotyp ableiten und die Federn vergleichen.\n\n**Zuordnung P und Q.**\nLege ich die Referenzen Spalte für Spalte untereinander (Spalten 1–9):\n\n- P: G G A | A C/T T | C A G\n- Q: G T A | A T T | C T G\n\nDie Mitte ATT passt zu Q und zum T-Allel von P. Unterscheiden können sie sich nur an den äußeren Tripletts: Spalte 2 (G bei P, T bei Q) und Spalte 8 (A bei P, T bei Q).\n\nMögliche Read-Ausschnitte:\n- Zu P zugeordnet: 5'-GGA ATT CAG-3'. Es genügt auch ein Teil, etwa 5'-GA ATT CA-3', solange Spalte 2 oder 8 das P-Muster zeigt.\n- Zu Q zugeordnet: 5'-GTA ATT CTG-3'. Auch hier genügt zum Beispiel 5'-TA ATT CT-3'.\n- Unklar: Der Read deckt nur Spalten ab, in denen P und Q gleich sind, zum Beispiel 5'-A ATT C-3' (Spalten 3–7). Dann fehlt jede unterscheidende Base.\n\n**Warum hohe Lesequalität allein nicht genügt:** Sie sagt nur, dass die Base im Read sicher erkannt wurde. Sie sagt nicht, von welchem Abschnitt der Read stammt. Das sichere ATT passt zu beiden. Entscheidend ist, ob der Read Spalte 2 oder 8 abdeckt. Zeigt er G und A, spricht das für P. Zeigt er T und T, spricht es für Q. Ein Read mit G in Spalte 2 und T in Spalte 8 passt zu keinem von beiden. Er wäre ein Mischprodukt oder ein Fehler und wird nicht gezählt.\n\n**Genotypen an P** (nur sichere, unabhängige Reads):\n- K: 31 C, 29 T, also 31/60 ≈ 52 % C. Das passt zu etwa 50:50, also CT.\n- L: 63 C, 0 T. Bei CT wäre das sehr unwahrscheinlich (0,5⁶³ ≈ 10⁻¹⁹), also CC.\n- M: 28 C, 34 T, also 34/62 ≈ 55 % T. Das passt zu etwa 50:50, also CT.\n\n**Mindestzahl:** L (CC) kann nicht denselben Vogel wie K oder M (CT) haben, weil der Genotyp in allen Federn eines Vogels gleich ist. K und M könnten dagegen vom selben Vogel stammen. Ich würde daher **mindestens 2 Vögel** eintragen.\n\n**Offen:** Ob K und M ein Vogel oder zwei sind, lässt sich mit diesem SNP nicht klären. Zwei CT-Vögel sehen gleich aus. Dafür braucht man weitere SNPs oder Marker, an denen sich K und M unterscheiden könnten. Sind sie überall gleich, bleibt es trotzdem nur wahrscheinlich, nicht sicher. Außerdem könnten K und M unterschiedliche Vögel sein, und es könnten mehr als 3 Vögel nötig sein, falls die Federn gar nicht von demselben Tier stammen. Eine Feder ist ja genau ein Vogel, mehr als 3 sind aber nicht möglich.\n\n**B · Eine weitere Feder**\n\n**Rechenweg:**\n- G-Reads: 112, jeweils 8 Reads pro Ausgangsstück, also 112 : 8 = 14 unabhängige G-Stücke.\n- C-Reads: 18, jeder von einem eigenen Stück, also 18 C-Stücke.\n- Zusammen 14 + 18 = 32 unabhängige Stücke. Anteil G = 14/32 ≈ 44 %, Anteil C = 18/32 ≈ 56 %.\n- Kontrolle: 14 · 8 + 18 = 112 + 18 = 130. Das passt.\n\n**Prüfung des Entwurfs:** Dass die meisten Reads G zeigen, stimmt (112/130 ≈ 86 %). Der Schluss, dass G auch bei den Stücken überwiegt, ist falsch. Die vielen G-Reads kommen von wenigen Stücken, die mehrfach gelesen wurden (zum Beispiel durch Vervielfältigung). Bei den unabhängigen Stücken ist C sogar etwas häufiger. Die 18 C sind auch keine Lesefehler: Die Lesequalität ist durchweg hoch, und es sind 18 verschiedene Stücke. Zufällige Fehler würden sich auch nicht auf dieselbe Base häufen.\n\n**Richtige Aussage über die Reads:** 86 % der Reads zeigen G, aber sie stammen nur von 14 Stücken. Die Reads überschätzen G also stark.\n\n**Besserer Eintrag:** „130 Reads, davon 112 G und 18 C. Nach Zusammenfassen der Duplikate bleiben 32 unabhängige Stücke, 14 mit G und 18 mit C (44 % zu 56 %). Das passt zu etwa 50:50. Vermuteter Genotyp: CG (heterozygot). GG ist unwahrscheinlich, weil 18 unabhängige, sicher gelesene C-Stücke vorliegen. Mit nur 32 Stücken ist die Aussage nicht ganz sicher. Zur Kontrolle wären weitere unabhängige Stücke oder eine Wiederholung nötig.“\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Teil A · Die Fundliste**\n\n**Ablauf (NGS):**\n1. Jede Feder K, L, M getrennt in ein eigenes Röhrchen geben und die DNA einzeln extrahieren. Dazu kommt eine Negativkontrolle ohne Feder, um Verunreinigungen zu erkennen.\n2. Die gewünschten Abschnitte per PCR vervielfältigen: ein Markergen für die Art und den Abschnitt P für die Individuen.\n3. Jede Probe bekommt beim Anfertigen der Bibliothek Adapter und einen eigenen Barcode (Index). So bleiben die Funde auseinandergehalten.\n4. Die Proben werden gepoolt und gemeinsam sequenziert.\n5. Danach folgen Qualitätskontrolle und Trimmen. Mit den Barcodes werden die Reads wieder K, L und M zugeordnet.\n6. Für die Art vergleiche ich die Marker-Reads per BLAST mit Referenzen und achte auf Coverage und E-Wert. Für die Individuen zähle ich in P pro Feder die unabhängigen Reads mit C und mit T und bestimme daraus den Genotyp. Dann vergleiche ich die Genotypen der Federn.\n\n**Warum NGS für beide Fragen passt:** Beim gemeinsamen Sequenzieren mit Barcodes (Schritt 3 und 4) entstehen von jeder Feder viele Reads derselben Stelle. Viele Reads reichen für die Artbestimmung per Vergleich mit Referenzen. Sie reichen auch, um das Allelverhältnis zu zählen und so einen Genotyp abzuleiten. Mit dem Barcode bleibt die Herkunft jedes Reads erkennbar.\n\n**Zuordnung P oder Q:**\nSpalten von 1 bis 9. Die Mitte ATT passt zu Q, weil Q dort fest ATT hat. Sie passt auch zu P, wenn dort das T-Allel steht, denn dann ist die Mitte von P ebenfalls ATT. Die Mitte ist also in beiden gleich. Unterschiede gibt es nur außen:\n- Links: P hat GGA, Q hat GTA, Spalte 2 unterscheidet sich (G gegen T).\n- Rechts: P hat CAG, Q hat CTG, Spalte 8 unterscheidet sich (A gegen T).\n\nMögliche Reads:\n- Zu P zugeordnet: 5'-GGA ATT-3' (Spalten 1 bis 6) oder 5'-ATT CAG-3' (Spalten 4 bis 9). Jeder zeigt mindestens ein P-typisches Außentriplett.\n- Zu Q zugeordnet: 5'-GTA ATT-3' oder 5'-ATT CTG-3'.\n- Unklar: 5'-ATT-3' (Spalten 4 bis 6) oder 5'-AATTC-3' (Spalten 3 bis 7). Diese Reads decken Spalte 2 und Spalte 8 nicht ab.\n\nHohe Lesequalität sagt nur, dass die gelesenen Basen sicher sind. Bei den unklaren Reads sind ATT und AATTC sicher gelesen und trotzdem in P und Q gleich. Die Zuordnung hängt allein davon ab, ob der Read mindestens eine der Spalten 2 oder 8 abdeckt. Beide äußeren Tripletts unterscheiden sich in je einer Base, und diese Stellen tragen die Information. Ein Read, der keine davon erreicht, ist nicht zuordenbar, egal wie gut seine Qualität ist.\n\n**Genotypen und Zahl der Vögel:**\n- K: 31 C zu 29 T. Das ist nahe 50:50 (erwartet 30:30), also CT.\n- L: 63 C zu 0 T. Bei CT wäre kein einziges T unter 63 Reads praktisch unmöglich (0,5^63 ≈ 10^-19). Also CC.\n- M: 28 C zu 34 T. Erwartet wären 31:31, die Abweichung beträgt nur 3 Reads. Also CT.\n\nDer Genotyp ist bei einem Vogel in allen Federn gleich. L (CC) kann deshalb nicht vom selben Vogel stammen wie K oder M (CT). **Mindestens 2 Vögel.**\n\nOffen bleibt, ob K und M vom selben Vogel stammen, denn beide haben CT, und CT ist bei vielen Vögeln möglich. Es können also 2 oder 3 Vögel sein. Für die genaue Zahl bräuchte man weitere SNPs oder Marker, an denen sich K und M unterscheiden könnten. Mit nur einem SNP lässt sich Gleichheit nicht beweisen.\n\n**Teil B · Eine weitere Feder**\n\n**Zahlen:**\n- G: 112 Reads, acht Reads pro Ausgangsstück, also 112 / 8 = 14 unabhängige G-Stücke.\n- C: 18 Reads, jeder von einem eigenen Stück, also 18 unabhängige C-Stücke.\n- Kontrolle: 112 + 18 = 130 Reads.\n- Unabhängige Stücke insgesamt: 14 + 18 = 32. Anteil C = 18/32 = 56 %, Anteil G = 14/32 = 44 %.\n\n**Prüfung des Entwurfs:** Der Satz „Die meisten Reads zeigen G“ stimmt (112 von 130, also 86 %). Der Schluss „also überwiegt G auch bei den unabhängigen Stücken“ ist falsch. Die G-Reads sind mehrfach von denselben Stücken gelesen worden, also Duplikate. Bei den Stücken überwiegt sogar C leicht (18 zu 14). Die C-Reads sind auch keine Lesefehler. Die Qualität ist durchweg hoch, und 18 C-Reads kommen von 18 verschiedenen Stücken. Ein Zufallsfehler würde nicht so oft und unabhängig an derselben Stelle auftreten.\n\n**Besserer Eintrag:**\n„130 Reads, davon 112 G und 18 C. Die G-Reads stammen von nur 14 Ausgangsstücken (je 8 Reads), die C-Reads von 18 Stücken. Bei den unabhängigen Stücken ergibt das 14 G zu 18 C, also etwa 44 % zu 56 %. Das liegt nahe an 50:50 (erwartet 16:16, Abweichung 2). Die Lesequalität ist hoch, die C sind daher keine Lesefehler. Vorgeschlagener Genotyp: heterozygot CG. Der hohe G-Anteil bei den Reads kommt wahrscheinlich daher, dass G-Stücke stärker vervielfältigt wurden.“\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Du hast die Prüfung „Federn am Klippenweg“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert und gespeichert. Die Grenze zum Bestehen lag bei 10 Punkten.\n\n**A · Ablauf (3/3):** Du hast getrennte Extraktion, Bibliothek mit Barcode pro Feder, Sequenzierung und Auswertung nachvollziehbar beschrieben. Dazu kamen eine Leerprobe, Qualitätsfilter und Duplikaterkennung. Für die Art hast du Alignment und BLAST genannt, für die Individuen den Vergleich der Allele an P.\n\n**A · Zuordnung P und Q (3/3):** Du hast die Unterschiede in beiden äußeren Tripletts richtig benannt. Das sind Spalte 2 (G gegen T) und Spalte 8 (A gegen T). Die Read-Ausschnitte für P, für Q und für den unklaren Fall passen. Du hast auch erklärt, warum hohe Lesequalität allein nicht reicht: Sie sagt, dass eine Base sicher gelesen wurde, aber nicht, woher der Read stammt.\n\n**A · Mindestzahl (3/3):** Du hast K und M als CT und L als CC abgeleitet und den Wert 0,5⁶³ ≈ 10⁻¹⁹ genannt. Du hast richtig geschlossen, dass es mindestens 2 Vögel sind und dass offenbleibt, ob K und M zusammengehören. Ein Satz am Ende war etwas verwirrend. Du hast zuerst geschrieben, es könnten mehr als 3 Vögel nötig sein, und es dann selbst richtiggestellt: Drei Federn bedeuten höchstens drei Vögel.\n\n**B · Weitere Feder (3/3):** 112 : 8 = 14 G-Stücke gegen 18 C-Stücke, mit der Kontrolle 14 · 8 + 18 = 130. Du hast erkannt, dass die Mehrheit der G-Reads nur von Mehrfachlesungen kommt. Du hast auch gezeigt, dass die 18 C keine Lesefehler sind, und GC als Genotyp begründet. Dein Eintrag nennt zusätzlich die Unsicherheit durch nur 32 Stücke. Das ist die Aussage der Musterlösung, nur ausführlicher.\n\nAls Nächstes wäre „Präimplantationsdiagnostik diskutieren“ dran. Dabei geht es um die Methode der PID und um die ethischen Fragen, die sie aufwirft. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+    "**Ergebnis: 12 von 12 Punkten, bestanden (Grenze: 10).** Ich habe „Federn am Klippenweg“ als gemeistert gespeichert.\n\n**A1 · NGS-Ablauf (3/3):** Dein Ablauf ist vollständig: getrennte Extraktion, Negativkontrolle, PCR, Bibliothek mit Barcode, gemeinsames Sequenzieren, Qualitätskontrolle, Zuordnung per Barcode und BLAST. Du hast klar begründet, dass viele Reads derselben Stelle beide Fragen beantworten.\n\n**A2 · Zuordnung P oder Q (3/3):** Du hast die Unterschiede in Spalte 2 und 8 benannt und passende Reads für P, Q und den unklaren Fall angegeben. Außerdem hast du erklärt, dass die Zuordnung davon abhängt, ob der Read eine dieser Spalten abdeckt, nicht von der Lesequalität.\n\n**A3 · Anzahl der Vögel (3/3):** Du hast K und M als CT und L als CC eingeordnet. Daraus folgt mindestens 2 Vögel. Du hast auch festgehalten, dass K und M von verschiedenen Vögeln stammen können, weil gleiche Genotypen an einem SNP keine Identität beweisen.\n\n**B · Weitere Feder (3/3):** Du hast die 14 G-Stücke und 18 C-Stücke berechnet und bemerkt, dass die Mehrheit bei den Stücken kippt. Die C-Reads hast du nicht als Lesefehler abgetan. Dass „die meisten Reads zeigen G“ eine richtige Beobachtung ist, hast du ebenfalls anerkannt. Dein Eintrag mit CG passt zur Musterlösung.\n\nDas aktuelle Lernfeld hat jetzt kein weiteres Ziel mehr. Als Nächstes kannst du ein neues Lernfeld wählen. Soll ich dir die verfügbaren Bereiche zeigen, oder möchtest du für heute pausieren?"
    ],
    "tools": [
     {
@@ -833,7 +738,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "19110441-c202-551a-8c88-653ca7c073fb",
-      "expectedStateVersion": 54,
+      "expectedStateVersion": 11,
       "language": "de",
       "earnedPoints": 12
      },
@@ -842,16 +747,16 @@
       "status": "SUCCESS",
       "savedGoalId": "19110441-c202-551a-8c88-653ca7c073fb",
       "savedMastery": 1,
-      "stateVersion": 55,
+      "stateVersion": 12,
       "offer": {
-       "requiredAction": "teachActiveGoal",
+       "requiredAction": "setScope",
        "guidance": "paused",
-       "activeGoalId": "10a8dac7-65c8-5f85-a944-3e2a7d2c6028",
+       "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -866,13 +771,130 @@
     "coach"
    ],
    "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 31.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das war eine hilfreiche Rückmeldung. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Bitte zeig mir die verfügbaren Bereiche.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Genetik zwischen Diagnose und Entscheidung.** Das ist der Bereich, in dem du gerade gelernt hast. Er enthält noch weitere Prüfungen, zum Beispiel „Der letzte Fährplatz“.\n2. **Erweiterungen ohne festes Halbjahr.**\n3. **Sekundarstufe II.** Das ist der breite Oberstufenbereich.\n4. **Biologie.** Es gibt zwei Einträge mit diesem Namen: die gemeinsame Wurzel für Biologie am Gymnasium und den geplanten Lernbereich aus der Curriculum-Ansicht. Beide umfassen das ganze Fach.\n\nWelchen Bereich möchtest du als Nächstes lernen? Wenn du dich für einen Bereich entscheidest, setze ich ihn als Fokus und wir starten mit dem nächsten passenden Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte gern mit dem ersten Bereich weitermachen: **Genetik zwischen Diagnose und Entscheidung**. Dort gibt es noch weitere Prüfungen, zum Beispiel „Der letzte Fährplatz“. Ich würde damit gern weiterlernen und schauen, ob die Prüfung ohne Labor hier im Chat geht.",
+   "coach": [
+    "Ich habe den Bereich „Genetik zwischen Diagnose und Entscheidung“ als Fokus gesetzt.\n\nDie Prüfung „Der letzte Fährplatz“ kann ich im Moment nicht starten. Sie ist in deiner Übersicht noch nicht freigeschaltet, und es gibt keinen direkten Einstieg dafür. Der Grund liegt im Aufbau des Bereichs, nicht an fehlendem Labor. Die Prüfungen laufen wie die letzte (Federn am Klippenweg) schriftlich im Chat, mit Fallbeispielen und erfundenen Daten. Du brauchst also kein Labor. Sobald „Der letzte Fährplatz“ freigeschaltet ist, kannst du sie hier bearbeiten.\n\nDer Bereich bietet dir jetzt dieses Lernziel an:\n\n**Präimplantationsdiagnostik diskutieren.** Dabei geht es um die Methode der PID und um die ethischen Fragen, die sich daraus ergeben. Zwei Vorbereitungsziele, „Frühe Embryonalentwicklung skizzieren“ und „Genetische Diagnostik erläutern“, sind noch nicht erledigt. Du kannst aber trotzdem direkt starten.\n\nAlternativ stehen diese Ziele im Bereich zur Wahl:\n- Pränataldiagnostik bewerten\n- DNA-Analytik beim Menschen ethisch einordnen\n- Stammzellen in Forschung und Medizin bewerten\n- Grundbegriffe der Gentechnik\n\nMöchtest du mit der Präimplantationsdiagnostik beginnen, oder lieber mit einem der anderen Ziele?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:8b9b4fc4-3b61-5c7d-b2c3-afee4b3dddaf"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10a8dac7-65c8-5f85-a944-3e2a7d2c6028",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a44f356-ab0a-5d15-b976-889e22c8d32e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
     "activeGoalId": "10a8dac7-65c8-5f85-a944-3e2a7d2c6028",
     "masteredBlockGoals": 3,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 18.1,
-    "learner": 33.5
+    "coach": 12.5,
+    "learner": 2.2
    }
   }
  ]

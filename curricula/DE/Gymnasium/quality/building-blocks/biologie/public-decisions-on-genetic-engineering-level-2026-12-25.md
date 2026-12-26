@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:ebaf145e42355f659bf4e57942ba4c5fa0ddf2201221b83f8a1e739165ce9829
+Edition: sha256:7f4d7b30d5d6ea5fa98dace4de9a627a37bacb1008f256bac52fd041e5ccb397
 
 Real tasks compared (IQB pool, biology):
 - "Tomaten als Kulturpflanzen", 2026, grundlegend, part 4 (pro/contra judgement from chosen values).

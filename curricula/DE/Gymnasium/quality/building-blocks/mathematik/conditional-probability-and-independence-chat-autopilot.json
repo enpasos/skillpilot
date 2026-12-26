@@ -1,0 +1,1265 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3bac4e51-888e-5fea-93d1-a1f5ead2d4ef",
+ "label": "conditional-probability-and-independence",
+ "title": "Bedingte Wahrscheinlichkeit und Unabhängigkeit",
+ "taskId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+ "contentSha256": "sha256:92e34ba038202a1056078935cc759ce45b5a3a57f8ee08ed3ba4940d3c790e0a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 213,
+   "firstGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+   "chosenBy": "backend",
+   "startedInTurn": 212
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+     "completed": true,
+     "turn": 216,
+     "conversation": 37,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+     "completed": true,
+     "turn": 218,
+     "conversation": 37,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c2831918-26f1-421e-90fb-ce707689594e",
+     "completed": true,
+     "turn": 222,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+     "completed": true,
+     "turn": 225,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 219,
+   "conversation": 37,
+   "stoppedAtGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 38,
+   "turn": 220,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b85871a94166e89f8035c9b84a1f3fac14f4a9d11f48f39b937f0b60a8182b7f",
+    "rubricRevision": "sha256:729b14b8a4a5337456dd91ff294ab6a3ef3f4c669b03ba679f1e04c00b629654",
+    "fingerprint": "sha256:69d886361b84a3a32ab2934c64ec02f17244ee9c1c26e4ca6ec14b8bf04d6d55",
+    "passedAt": "2026-12-25T17:43:09.335346Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 227,
+   "taskCoverage": 1,
+   "handedInTurn": 228,
+   "evaluatedInTurn": 228,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 228,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 228,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b85871a94166e89f8035c9b84a1f3fac14f4a9d11f48f39b937f0b60a8182b7f",
+    "rubricRevision": "sha256:729b14b8a4a5337456dd91ff294ab6a3ef3f4c669b03ba679f1e04c00b629654",
+    "fingerprint": "sha256:69d886361b84a3a32ab2934c64ec02f17244ee9c1c26e4ca6ec14b8bf04d6d55",
+    "passedAt": "2026-12-25T17:43:09.335346Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+   "toTitle": "Grundlegende Zählprinzipien anwenden",
+   "to": {
+    "block": "teams-roles-and-the-binomial-coefficient",
+    "unitId": "09213fc8-8e82-5af0-b6c8-a3281ff13953"
+   },
+   "turn": 228,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 212,
+   "goalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 216,
+   "goalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 218,
+   "goalId": "c2831918-26f1-421e-90fb-ce707689594e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 222,
+   "goalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 227,
+   "goalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 228,
+   "goalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 37,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:40:07.526Z",
+   "endedAt": "2026-12-25T17:41:13.416Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 38,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:41:14.180Z",
+   "endedAt": "2026-12-25T17:43:14.668Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "508292f2-671b-4fd3-acbf-53d705e44693": "Bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln bestimmen",
+  "c3b9c561-dd83-5903-9ec6-49c7f51bafd5": "Bedingte Wahrscheinlichkeiten berechnen",
+  "c2831918-26f1-421e-90fb-ce707689594e": "Bedingte und gemeinsame Wahrscheinlichkeiten im Kontext unterscheiden",
+  "dabff49b-d40a-4c81-a584-21408b2d4219": "Stochastische Unabhängigkeit an Baumdiagrammen und Vierfeldertafeln prüfen",
+  "c9710df6-4066-5c56-94f1-66751eb8c7f4": "Blühen im Schatten",
+  "122ab909-04ed-572b-a499-754f3bcc8ef0": "Grundlegende Zählprinzipien anwenden",
+  "04518f17-0f0f-5a1a-9b24-7386d7434ba0": "Solo oder Duett?",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.6991,
+  "learnerUsd": 0.1384,
+  "totalUsd": 0.8375
+ },
+ "startedAt": "2026-12-25T17:40:07.526Z",
+ "finishedAt": "2026-12-25T17:43:14.668Z",
+ "transcript": [
+  {
+   "index": 212,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Liste „endet mit Solo“**\n\n„Genau ein Solo“ heißt, dass entweder nur der Anfang oder nur das Ende ein Solo ist. Daraus folgt:\n- Titel aus A, die nicht in X stehen, haben auch am Ende ein Solo: A∖X = {D, H, J}\n- Titel mit mindestens einem Solo, die nicht in A stehen, haben es am Ende: U∖A = {F, L}\n\n**B = (A∖X) ∪ (U∖A) = {D, F, H, J, L}**\n\nProbe: A∪B = {C,D,F,H,J,L} = U. Genau ein Solo haben C (nur Anfang), F und L (nur Ende), das ergibt X.\n\nGegenereignis zu „mindestens ein Solo“ ist „kein Solo“: **Ā∩B̄ = Ω∖(A∪B) = {K, M, N}**\n\n„Höchstens ein Solo“ ist dafür falsch. Titel C hat genau ein Solo, gehört also zu „höchstens ein Solo“, aber auch zu „mindestens ein Solo“. Ein Gegenereignis darf sich damit nicht überschneiden. „Höchstens ein Solo“ ist das Gegenereignis zu „zwei Soli“.\n\n**Teil B: Baum**\n\n- Start → Anfangssolo 13/19 → Ende Solo 9/13 oder Ende Duett 4/13\n- Start → Anfangsduett 6/19 → Ende Solo 5/12 oder Ende Duett 7/12\n\nEin Wechsel passiert auf den Pfaden Solo–Duett und Duett–Solo. Entlang eines Pfades multipliziere ich. Die beiden Pfade schließen sich aus, deshalb addiere ich:\n\nP(Wechsel) = 13/19 · 4/13 + 6/19 · 5/12 = 4/19 + 5/38 = **13/38** ≈ 0,342\n\n**Teil C: zweite Fassung**\n\nEs ändert sich nur der Ast hinter dem Anfangsduett. Sei y die Wahrscheinlichkeit für ein Schlusssolo nach einem Anfangsduett. Der Pfad Solo–Duett bleibt bei 4/19 = 8/38.\n\n8/38 + 6/19 · y = 17/38\n6/19 · y = 9/38\ny = 9/38 · 19/6 = **3/4**\n\nProbe: 6/19 · 3/4 = 9/38, und 8/38 + 9/38 = 17/38. Das passt. Nach einem Anfangsduett endet das Lied dann noch mit 1/4 im Duett.\n\n**Teil D: Zugaben**\n\nDie Rechnung 2 · 17/31 · 14/30 beschreibt **Ziehen ohne Zurücklegen** (im zweiten Zug nur noch 30 Lose) und das Ereignis **„genau eine Solozugabe“**. Die Pfade Solo–Duett (17/31 · 14/30) und Duett–Solo (14/31 · 17/30) sind gleich groß, daher die 2. Der Pfad Solo–Solo fehlt.\n\nBerichtigt für „mindestens eine Solozugabe“, über das Gegenereignis „zweimal Duett“:\n\nP = 1 − 14/31 · 13/30 = 1 − 182/930 = **374/465** ≈ 0,804\n\nProbe über die Pfade: 476/930 (genau eine) + 17/31 · 16/30 = 272/930 ergibt 748/930 = 374/465.\n\nMit Zurücklegen und Mischen bleiben in beiden Zügen 31 Lose, das Duettlos hat also jedes Mal 14/31:\n\nP = 1 − (14/31)² = 1 − 196/961 = **765/961** ≈ 0,796\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Solo oder Duett?“ ist geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Listen und Gegenereignis | 3 / 3 | Endsololiste als Mengenausdruck und mit Titeln, Gegenereignis {K, M, N}, „höchstens ein Solo“ an Titel C widerlegt |\n| **B** Baum und Wechsel | 3 / 3 | Vollständig beschrifteter Baum, Summe zweier sich ausschließender Pfade, 13/38 |\n| **C** Fehlender Ast | 3 / 3 | Vom Gesamtanteil über den Pfad auf den Ast (3/4) zurückgerechnet und geprüft |\n| **D** Zugaben | 3 / 3 | Ziehregel und Ereignis richtig gedeutet, 374/465 und 765/961 |\n\n**Vergleich mit der Musterlösung**\n- **A:** Dort steht B = (U∖X) ∪ (X∖A). Du hast B = (A∖X) ∪ (U∖A) gewählt. Beides ergibt {D, F, H, J, L} und ist gleichwertig.\n- **B bis D:** Dein Weg stimmt im Wesentlichen mit der Musterlösung überein. Deine zusätzliche Probe in D über die Pfade ist eine gute Kontrolle.\n\nAls Nächstes folgen **bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+      "expectedStateVersion": 83,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 37,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln bestimmen\n\nDu kannst schon mit Baumdiagrammen und Pfadregeln rechnen. Jetzt geht es darum, **wie sich eine Wahrscheinlichkeit ändert, wenn du vorab etwas weißt.**\n\nIn einer Schublade liegen Lesezeichen. Du greifst blind hinein, jedes ist gleich wahrscheinlich.\n\n| | mit Band | ohne Band |\n|---|---|---|\n| **aus Stoff** | 14 | 7 |\n| **aus Papier** | 4 | 11 |\n\nNoch bevor du hinsiehst, verrät dir eine Freundin: **„Du hast eins aus Stoff in der Hand.“**\n\n**Wie groß ist jetzt die Chance, dass es ein Band hat? Und wie groß war sie vor diesem Hinweis?**\n\nSchreib mir, wie du darauf kommst, eine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3b9c561-dd83-5903-9ec6-49c7f51bafd5"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vor dem Hinweis zählen alle 36 Lesezeichen, davon haben 14 + 4 = 18 ein Band, also 18/36 = 1/2. Mit dem Hinweis „aus Stoff“ schaue ich nur noch auf die Stoffzeile mit 14 + 7 = 21 Stück, davon 14 mit Band, also 14/21 = 2/3 (die Chance ist also gestiegen).",
+   "coach": [
+    "**Genau richtig.** Die Bedingung „aus Stoff“ legt fest, was jetzt das Ganze ist: nicht mehr alle 36 Lesezeichen, sondern nur die 21 aus Stoff. Du hast auch beide Werte verglichen: Die Chance auf ein Band steigt von 1/2 auf 2/3.\n\nJetzt eine neue Situation, die du selbstständig löst:\n\n**Schon repariert?**\nIn einer Werkstatt liegen Jacken und Hosen. In der Zeile Jacken stehen 26 reparierte und 13 unreparierte Stücke, in der Zeile Hosen 22 reparierte und 33 unreparierte. Ein Stück wird unter allen gleichwahrscheinlich gewählt.\n\nDu weißt, dass es **noch nicht repariert** ist. **Wie wahrscheinlich ist es eine Hose?**\n\nNenne die Spalte, rechne und deute dein Ergebnis in einem Satz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich schaue nur auf die Spalte „noch nicht repariert“, denn das weiß ich schon. Dort liegen 13 Jacken und 33 Hosen, zusammen 13 + 33 = 46 Stücke.\n\nP(Hose | nicht repariert) = 33/46 ≈ 0,717, also etwa 71,7 %.\n\nKurze Probe: P(Jacke | nicht repariert) = 13/46, und 33/46 + 13/46 = 1.\n\n**Deutung:** Unter den noch nicht reparierten Stücken sind rund 72 % Hosen. Wenn ich also weiß, dass das gewählte Stück unrepariert ist, ist es mit etwa 72 % Wahrscheinlichkeit eine Hose.",
+   "coach": [
+    "**Alles richtig.** Diesmal legte die Bedingung eine **Spalte** fest, und du hast 33 durch 46 geteilt, nicht durch alle Jacken und Hosen. Auch deine Deutung passt.\n\nMit der Tafel klappt das sicher. Es fehlt noch das **Baumdiagramm**. Dort stehen Wahrscheinlichkeiten statt Anzahlen, und die Bedingung läuft diesmal „rückwärts“ durch den Baum.\n\n**Der Frühbus**\nLea nimmt an 30 % der Schultage das Rad und an 70 % den Bus. Mit dem Rad kommt sie in 10 % der Fälle zu spät, mit dem Bus in 20 % der Fälle.\n\nHeute ist Lea **zu spät** gekommen. **Wie wahrscheinlich ist es, dass sie den Bus genommen hat?**\n\nLöse das mit einem Baumdiagramm. Du kannst es skizzieren und als Foto schicken oder die Äste mit ihren Wahrscheinlichkeiten aufschreiben. Sag auch, was hier dein neues „Ganzes“ ist, und deute das Ergebnis."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Baumdiagramm** (erst das Verkehrsmittel, dann pünktlich oder zu spät):\n\n- Rad 0,3\n  - zu spät 0,1 → Pfad: 0,3 · 0,1 = **0,03**\n  - pünktlich 0,9 → Pfad: 0,3 · 0,9 = 0,27\n- Bus 0,7\n  - zu spät 0,2 → Pfad: 0,7 · 0,2 = **0,14**\n  - pünktlich 0,8 → Pfad: 0,7 · 0,8 = 0,56\n\n**Neues Ganzes:** Ich weiß, dass Lea zu spät ist. Also zählen nur die beiden „zu spät“-Pfade:\nP(zu spät) = 0,03 + 0,14 = 0,17\n\n**Gesucht:**\nP(Bus | zu spät) = 0,14 / 0,17 = 14/17 ≈ 0,824, also etwa 82,4 %.\n\n**Probe:** P(Rad | zu spät) = 3/17, und 14/17 + 3/17 = 1. Alle vier Pfade zusammen ergeben 0,03 + 0,27 + 0,14 + 0,56 = 1.\n\n**Deutung:** Wenn Lea zu spät kommt, hat sie mit etwa 82 % Wahrscheinlichkeit den Bus genommen. Anders gesagt: An ungefähr 82 von 100 Tagen, an denen sie zu spät ist, war sie mit dem Bus unterwegs. Das ist mehr als die 70 % vorher, weil man mit dem Bus häufiger zu spät kommt. Es ist auch nicht dasselbe wie die 20 %, denn das ist P(zu spät | Bus), also die andere Richtung.",
+   "coach": [
+    "**Sehr stark gelöst.** Dein Baum ist vollständig, und du hast erkannt, dass nur die beiden „zu spät“-Pfade das neue Ganze bilden: 0,14 / 0,17 = 14/17. Besonders gut ist, dass du P(Bus | zu spät) klar von P(zu spät | Bus) = 20 % unterschieden hast. Genau diese beiden werden leicht verwechselt.\n\nDas Lernziel **„Bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln bestimmen“ ist damit gemeistert und gespeichert.** ✅\n\nAls Nächstes steht **„Bedingte Wahrscheinlichkeiten berechnen“** an. Es baut direkt darauf auf: Du stellst die Tafel oder den Baum selbst aus Angaben im Text auf, mit Anzahlen oder Anteilen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bedingte Wahrscheinlichkeiten berechnen\n\nBisher waren Tafel oder Äste weitgehend vorgegeben. Jetzt **baust du sie selbst aus einem Text** und achtest darauf, auf welche Gruppe sich jeder Anteil bezieht.\n\n**Wo hängen die Nistkästen?**\n\nEin Verein betreut 126 Nistkästen. Zwei Siebtel hängen im Park. Von den Parkkästen sind fünf Sechstel belegt. Insgesamt sind 81 Kästen belegt.\n\n1. Stelle die Vierfeldertafel mit Rändern auf.\n2. Ein belegter Kasten wird gleichwahrscheinlich ausgewählt. Wie groß ist die Wahrscheinlichkeit für „außerhalb des Parks“?\n3. Zeichne oder notiere einen Baum, der **zuerst nach Belegung** trennt, und beschrifte den Weg, der zu Frage 2 gehört.\n\n**Ein zweiter Verein**, von dem du nur Anteile kennst: 20 % seiner Kästen hängen am Waldrand. Davon sind 90 % belegt, von den übrigen 40 %.\n\n4. Wie wahrscheinlich hängt ein zufällig gewählter belegter Kasten dieses Vereins am Waldrand?\n\nDu kannst alles auf einmal oder Schritt für Schritt lösen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vierfeldertafel**\n\nPark: 2/7 · 126 = 36. Davon belegt: 5/6 · 36 = 30. Der Rest ergibt sich durch Abziehen.\n\n| | belegt | nicht belegt | Summe |\n|---|---|---|---|\n| **Park** | 30 | 6 | 36 |\n| **außerhalb** | 51 | 39 | 90 |\n| **Summe** | 81 | 45 | 126 |\n\nProbe: 30 + 6 + 51 + 39 = 126.\n\n**2.** Ich weiß, dass der Kasten belegt ist, also sind die 81 belegten Kästen das Ganze:\nP(außerhalb | belegt) = 51/81 = 17/27 ≈ 63,0 %\n\n**3. Baum, zuerst nach Belegung**\n\n- belegt 81/126 = 9/14\n  - Park 30/81 = 10/27\n  - **außerhalb 51/81 = 17/27** ← gehört zu Frage 2\n- nicht belegt 45/126 = 5/14\n  - Park 6/45 = 2/15\n  - außerhalb 39/45 = 13/15\n\nZu Frage 2 gehört der Weg „belegt → außerhalb“, und die gesuchte Zahl steht am zweiten Ast. Der ganze Pfad wäre 9/14 · 17/27 = 51/126. Das ist der Anteil „belegt und außerhalb“ an allen Kästen, also etwas anderes.\n\n**4. Zweiter Verein**\n\n- Waldrand und belegt: 0,2 · 0,9 = 0,18\n- übrige und belegt: 0,8 · 0,4 = 0,32\n- belegt insgesamt: 0,18 + 0,32 = 0,50\n\nP(Waldrand | belegt) = 0,18 / 0,50 = **0,36 = 36 %**\n\nProbe: 0,32 / 0,50 = 0,64, und 0,36 + 0,64 = 1.\n\nDeutung: Von den belegten Kästen hängen 36 % am Waldrand. Das ist mehr als die 20 % unter allen Kästen, weil die Kästen am Waldrand häufiger belegt sind.",
+   "coach": [
+    "**Alles richtig, alle vier Teile.**\n\n- **Tafel:** Die fünf Sechstel hast du auf die 36 Parkkästen bezogen, nicht auf alle 126. Die Ränder stimmen.\n- **Bedingung und Baum:** Du hast durch die 81 belegten Kästen geteilt und den Astwert 17/27 klar vom ganzen Pfad 51/126 getrennt.\n- **Zweiter Verein:** Du hast beide Anteile erst auf alle Kästen bezogen (0,18 und 0,32) und dann geteilt. 36 % ist richtig.\n\n**„Bedingte Wahrscheinlichkeiten berechnen“ ist damit gemeistert und gespeichert.** ✅\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig, die wäre als Nächstes dran. Danach folgt „Bedingte und gemeinsame Wahrscheinlichkeiten im Kontext unterscheiden“.\n\nWollen wir so weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3b9c561-dd83-5903-9ec6-49c7f51bafd5",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 37,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine Ergebnisse sind gespeichert.\n\nWenn du weitermachen möchtest und dieser Zugang abgelaufen ist (er gilt 24 Stunden), klick auf [skillpilot.com](https://skillpilot.com/) einfach wieder auf „Lernen starten“.\n\nSchöne Weihnachtstage und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 38,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist gerade **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "122ab909-04ed-572b-a499-754f3bcc8ef0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q1",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 86,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "c2831918-26f1-421e-90fb-ce707689594e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 221,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die fällige Lernkarte geübt. Jetzt können wir mit meinem Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Bedingte und gemeinsame Wahrscheinlichkeiten im Kontext unterscheiden\n\nDie entscheidende Frage dabei ist immer: **Auf welche Gruppe bezieht sich der Anteil?** Auf alle oder nur auf die, die schon eine bestimmte Eigenschaft haben?\n\n**Welcher Ast gehört wohin?**\n\nEin Archiv zieht eine Aufnahme gleichwahrscheinlich. Der Baum beginnt mit „live“ oder „im Studio“. Von $150$ Aufnahmen sind $54$ live, davon $36$ ohne Gesang. Im Studio entstanden $24$ Aufnahmen ohne Gesang.\n\n1. Beschreibe den vollständigen **umgekehrten** Baum mit Wahrscheinlichkeiten.\n2. Formuliere für „live“ und „ohne Gesang“ die gemeinsame Wahrscheinlichkeit und beide bedingten Wahrscheinlichkeiten jeweils in einem Satz.\n\nDen Baum kannst du einfach in Worten oder Zeilen aufschreiben. Wenn du lieber erst eine Erklärung an einem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "122ab909-04ed-572b-a499-754f3bcc8ef0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c2831918-26f1-421e-90fb-ce707689594e",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 222,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Anzahlen (Vierfeldertafel):**\n- Live: 54, davon 36 ohne Gesang, also 54 − 36 = 18 mit Gesang.\n- Studio: 150 − 54 = 96, davon 24 ohne Gesang, also 72 mit Gesang.\n- Ohne Gesang insgesamt: 36 + 24 = 60. Mit Gesang: 18 + 72 = 90.\n\n**1. Umgekehrter Baum (zuerst Gesang, dann Aufnahmeort)**\n\n- ohne Gesang: 60/150 = 0,4\n  - live: 36/60 = 0,6 → Pfad: 0,4 · 0,6 = 0,24\n  - Studio: 24/60 = 0,4 → Pfad: 0,4 · 0,4 = 0,16\n- mit Gesang: 90/150 = 0,6\n  - live: 18/90 = 0,2 → Pfad: 0,6 · 0,2 = 0,12\n  - Studio: 72/90 = 0,8 → Pfad: 0,6 · 0,8 = 0,48\n\nProbe: 0,24 + 0,16 + 0,12 + 0,48 = 1. Außerdem ist live insgesamt 0,24 + 0,12 = 0,36 = 54/150. Passt.\n\n**2. Die drei Sätze**\n\n- Gemeinsam: Von **allen** Aufnahmen sind 36/150 = 24 % live und ohne Gesang.\n- Bedingt: Von den **Live-Aufnahmen** sind 36/54 = 2/3 ≈ 66,7 % ohne Gesang.\n- Bedingt: Von den **Aufnahmen ohne Gesang** sind 36/60 = 60 % live.\n\nDer Zähler ist jedes Mal 36, nur die Bezugsgruppe im Nenner ändert sich.",
+   "coach": [
+    "Das ist alles richtig. Du hast die Anzahlen in einer Vierfeldertafel geordnet, den Baum vollständig umgekehrt und bei der gemeinsamen und den beiden bedingten Wahrscheinlichkeiten jeweils die passende Bezugsgruppe genannt. Stark ist auch deine Probe: Der Anteil der Live-Aufnahmen bleibt nach dem Umkehren bei 0,36.\n\nDamit ist **„Bedingte und gemeinsame Wahrscheinlichkeiten im Kontext unterscheiden“** aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes käme **„Stochastische Unabhängigkeit an Baumdiagrammen und Vierfeldertafeln prüfen“**. Passt es, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c2831918-26f1-421e-90fb-ce707689594e",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c2831918-26f1-421e-90fb-ce707689594e",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 223,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stochastische Unabhängigkeit an Baumdiagrammen und Vierfeldertafeln prüfen\n\nDu hast eben bedingte Wahrscheinlichkeiten auseinandergehalten. Jetzt geht es darum, ob eine Bedingung überhaupt etwas ändert: **Zwei Ereignisse sind unabhängig, wenn das Wissen über das eine die Wahrscheinlichkeit des anderen nicht verändert.**\n\nProbier es direkt aus:\n\n**Wann hilft die Farbe beim Raten?**\n\nJede von $91$ Spielmarken wird gleichwahrscheinlich gezogen. Davon sind $39$ grün, und insgesamt $35$ haben einen Stern.\n\n1. Wie viele grüne Marken müssen einen Stern haben, damit „Grün“ und „Stern“ unabhängig sind? Begründe.\n2. Prüfe deine Lösung an den übrigen Marken.\n3. Widerlege die Behauptung: „Bei Unabhängigkeit kann keine grüne Marke einen Stern haben.“\n\nSchreib deine erste Idee ruhig auf, auch wenn du noch unsicher bist. Wenn du lieber zuerst ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 224,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anzahl der grünen Sternmarken**\n\nBei Unabhängigkeit darf das Wissen „grün“ die Wahrscheinlichkeit für „Stern“ nicht ändern. Unter den grünen Marken muss der Sternanteil also so groß sein wie insgesamt:\n\n35/91 = 5/13\n\nVon 39 grünen Marken sind das 39 · 5/13 = **15 Marken**.\n\nGegenprobe mit der Produktregel: P(Grün) · P(Stern) = 39/91 · 35/91 = 3/7 · 5/13 = 15/91 = P(Grün und Stern). Passt.\n\n**2. Prüfung an den übrigen Marken**\n\n| | Stern | kein Stern | Summe |\n|---|---|---|---|\n| grün | 15 | 24 | 39 |\n| nicht grün | 20 | 32 | 52 |\n| Summe | 35 | 56 | 91 |\n\nBei den nicht grünen Marken ist der Sternanteil 20/52 = 5/13, also genauso groß wie bei den grünen (15/39 = 5/13) und insgesamt (35/91 = 5/13). Die Farbe hilft beim Raten also nicht.\n\n**3. Widerlegung der Behauptung**\n\nDie Lösung ist selbst ein Gegenbeispiel: „Grün“ und „Stern“ sind unabhängig, und trotzdem haben 15 grüne Marken einen Stern.\n\nIch glaube, die Behauptung verwechselt „unabhängig“ mit „schließen sich aus“. Wenn keine grüne Marke einen Stern hätte, wäre P(Stern | Grün) = 0 statt 5/13. Dann würde „grün“ sehr wohl etwas verraten, nämlich dass es sicher kein Stern ist. Die Ereignisse wären also abhängig.",
+   "coach": [
+    "Alle drei Teile stimmen. Du hast die 15 aus dem unveränderten Anteil hergeleitet, mit der Produktregel bestätigt und an den nicht grünen Marken geprüft. Besonders gut ist deine Unterscheidung zwischen „unabhängig“ und „schließen sich aus“.\n\nEines möchte ich noch sehen: wie du an **gegebenen Daten** selbst entscheidest, ob Unabhängigkeit vorliegt, ohne dass sie schon vorausgesetzt ist.\n\n**Verlängerte Ausleihen**\n\nEine Bücherei wählt aus $120$ Ausleihen eine gleichwahrscheinlich aus. $48$ davon sind Romane, und $18$ dieser Romane wurden verlängert. Insgesamt wurden $30$ Ausleihen verlängert.\n\n1. Sind „Roman“ und „verlängert“ unabhängig? Prüfe rechnerisch.\n2. Beschreibe den Baum, der mit „Roman“ oder „kein Roman“ beginnt, und erkläre, woran man dein Ergebnis dort erkennt.\n3. Was bedeutet das Ergebnis in einem Satz für die Bücherei?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 225,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Unabhängigkeit prüfen**\n\n- P(Roman) = 48/120 = 0,4\n- P(verlängert) = 30/120 = 0,25\n- P(Roman und verlängert) = 18/120 = 0,15\n\nBei Unabhängigkeit müsste P(Roman und verlängert) = 0,4 · 0,25 = 0,1 sein, also 12 Ausleihen. Es sind aber 0,15, also 18. Die Ereignisse sind **nicht unabhängig**.\n\n**2. Baum (zuerst Roman, dann Verlängerung)**\n\nKein Roman: 120 − 48 = 72 Ausleihen, davon 30 − 18 = 12 verlängert.\n\n- Roman: 0,4\n  - verlängert: 18/48 = 0,375 → Pfad: 0,15\n  - nicht verlängert: 30/48 = 0,625 → Pfad: 0,25\n- kein Roman: 0,6\n  - verlängert: 12/72 = 1/6 → Pfad: 0,1\n  - nicht verlängert: 60/72 = 5/6 → Pfad: 0,5\n\nProbe: 0,15 + 0,25 + 0,1 + 0,5 = 1\n\nMan erkennt die Abhängigkeit an den Ästen der zweiten Stufe: Bei Unabhängigkeit müsste nach „Roman“ und nach „kein Roman“ dieselbe Wahrscheinlichkeit für „verlängert“ stehen, nämlich 0,25. Es stehen dort aber 37,5 % und etwa 16,7 %.\n\n**3. Für die Bücherei**\n\nUnter diesen 120 Ausleihen wurden Romane deutlich häufiger verlängert (37,5 %) als andere Ausleihen (etwa 16,7 %). Das heißt aber noch nicht, dass „Roman sein“ die Ursache für die Verlängerung ist.",
+   "coach": [
+    "Alles richtig. Du hast die Abhängigkeit rechnerisch nachgewiesen (0,15 statt 0,1), sie im Baum an den verschiedenen Ästen der zweiten Stufe erkannt (37,5 % gegenüber etwa 16,7 %) und im Sachzusammenhang gedeutet, ohne daraus eine Ursache zu machen.\n\nDamit ist **„Stochastische Unabhängigkeit an Baumdiagrammen und Vierfeldertafeln prüfen“** aus meiner Sicht gemeistert und gespeichert.\n\nJetzt ist zunächst **1 Lernkarte** dieser Einheit fällig. Danach könntest du zum Beispiel mit der Prüfungsaufgabe **„Blühen im Schatten“** zur Unabhängigkeit weitermachen oder mit **„Grundlegende Zählprinzipien anwenden“**.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dabff49b-d40a-4c81-a584-21408b2d4219",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c9710df6-4066-5c56-94f1-66751eb8c7f4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 226,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist gerade **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach, dann geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q1",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 89,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 227,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die fällige Lernkarte geübt. Jetzt können wir mit dem nächsten Lernziel weitermachen.",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, hier ist sie.\n\nDein aktives Lernziel: Blühen im Schatten\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal zusammen** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\nIn einem Schulgarten wurde jede Pflanze am selben Tag genau einmal erfasst. Eine Pflanze wird aus dieser Liste gleichwahrscheinlich ausgewählt.\n\n**A.** Wie sieht die vollständige Vierfeldertafel für diese Zählung aus? Von $312$ Pflanzen stehen drei Viertel im Schatten, die übrigen in der Sonne. Zwei Listen nennen alle Schattenpflanzen beziehungsweise alle blühenden Pflanzen. Zusammen erfassen sie $286$ verschiedene Pflanzen. Auf der Blühliste stehen $169$ Pflanzen. Gib auch die Zeilen- und Spaltensummen an. Die gezogene Pflanze steht in der Sonne. Wie wahrscheinlich blüht sie?\n\n**B.** Ein Schild behauptet: „Im Schatten blühen mehr Pflanzen als in der Sonne. Wer eine Schattenpflanze zieht, erwischt deshalb häufiger eine blühende Pflanze als beim Ziehen aus dem ganzen Garten. Der Schatten fördert also die Blüte.“ Prüfe die Anzahl, den Vergleich und den Schluss auf eine Ursache anhand der Zählung.\n\n**C.** Eine Schlagzeile lautet: „Die Hälfte der blühenden Pflanzen steht im Schatten.“ Beschreibe für die Redaktion den vollständigen Baum, der zuerst nach Blüte trennt. Erkläre in Sätzen, welchen Anteil ihr Wortlaut beschreibt, zu welchem Anteil die Zahl „die Hälfte“ wirklich gehört und wie groß der gemeinsame Anteil an der gesamten Liste ist.\n\n**D.** In einem anderen Garten stehen im Schatten $51$ blühende und $34$ nicht blühende Pflanzen. In der Sonne stehen $68$ nicht blühende Pflanzen. Der Eintrag „blühend in der Sonne“ ist unlesbar. Wie muss er lauten, damit Schatten und Blüte beim gleichwahrscheinlichen Ziehen aus dieser Liste exakt unabhängig sind? Begründe die Eindeutigkeit. Zeige an der fertigen Liste, ob unabhängig hier auch unvereinbar heißen kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c9710df6-4066-5c56-94f1-66751eb8c7f4"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c9710df6-4066-5c56-94f1-66751eb8c7f4"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "122ab909-04ed-572b-a499-754f3bcc8ef0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 228,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vierfeldertafel**\n\n- Schatten: ¾ · 312 = 234, Sonne: 312 − 234 = 78\n- Die 286 Pflanzen sind alle, die im Schatten stehen *oder* blühen. Wer auf beiden Listen steht, wird bei 234 + 169 = 403 doppelt gezählt. Also blühend im Schatten: 403 − 286 = 117.\n\n| | blüht | blüht nicht | Summe |\n|---|---|---|---|\n| Schatten | 117 | 117 | 234 |\n| Sonne | 52 | 26 | 78 |\n| Summe | 169 | 143 | 312 |\n\nProbe: Weder im Schatten noch blühend sind 312 − 286 = 26 Pflanzen. Passt.\n\nP(blüht | Sonne) = 52/78 = **2/3 ≈ 66,7 %**\n\n**B. Das Schild**\n\n- Anzahl: Das stimmt, im Schatten blühen 117 Pflanzen, in der Sonne 52.\n- Vergleich: Das ist falsch. P(blüht | Schatten) = 117/234 = 50 %, im ganzen Garten sind es P(blüht) = 169/312 = 13/24 ≈ 54,2 %. Aus dem Schatten zieht man also *seltener* eine blühende Pflanze. Die größere Anzahl kommt daher, dass viel mehr Pflanzen im Schatten stehen.\n- Ursache: Der Schluss ist nicht zulässig. In der Zählung ist der Blühanteil im Schatten sogar kleiner (50 % gegenüber 66,7 %). Aber auch das beweist nicht, dass Schatten die Blüte hemmt. Es wurde nur an einem Tag beobachtet, und z. B. könnten im Schatten andere Arten mit anderer Blütezeit stehen.\n\n**C. Baum, zuerst nach Blüte**\n\n- blüht: 169/312 = 13/24\n  - Schatten: 117/169 = 9/13 → Pfad: 117/312 = 3/8\n  - Sonne: 52/169 = 4/13 → Pfad: 52/312 = 1/6\n- blüht nicht: 143/312 = 11/24\n  - Schatten: 117/143 = 9/11 → Pfad: 117/312 = 3/8\n  - Sonne: 26/143 = 2/11 → Pfad: 26/312 = 1/12\n\nProbe: 9/24 + 4/24 + 9/24 + 2/24 = 1\n\nDer Wortlaut „Die Hälfte der blühenden Pflanzen steht im Schatten“ beschreibt den Anteil der Schattenpflanzen unter den blühenden. Dieser ist aber 9/13 ≈ 69,2 % und nicht die Hälfte. Die Zahl „die Hälfte“ gehört zum Anteil der blühenden unter den Schattenpflanzen (117/234). Richtig wäre: „Die Hälfte der Schattenpflanzen blüht.“ Der gemeinsame Anteil an der ganzen Liste, also blühend und im Schatten, ist 117/312 = 37,5 %.\n\n**D. Der unlesbare Eintrag**\n\nx = Anzahl „blühend in der Sonne“. Bei Unabhängigkeit muss der Blühanteil in Sonne und Schatten gleich sein. Im Schatten ist er 51/85 = 0,6.\n\nx/(x + 68) = 0,6\nx = 0,6x + 40,8\n0,4x = 40,8\n**x = 102**\n\nEindeutigkeit: Für x ≥ 0 ist die Gleichung zu dieser linearen Gleichung äquivalent, und die hat genau eine Lösung. Jeder andere Wert ergibt also Abhängigkeit.\n\n| | blüht | blüht nicht | Summe |\n|---|---|---|---|\n| Schatten | 51 | 34 | 85 |\n| Sonne | 102 | 68 | 170 |\n| Summe | 153 | 102 | 255 |\n\nProbe: P(Schatten) · P(blüht) = 85/255 · 153/255 = 1/3 · 3/5 = 1/5 = 51/255. Passt.\n\nUnvereinbar sind die beiden Ereignisse hier nicht: 51 Pflanzen stehen im Schatten und blühen, also ist P(Schatten und blüht) = 0,2 ≠ 0. Weil P(Schatten) und P(blüht) beide größer als 0 sind, ist auch ihr Produkt größer als 0. Unabhängig kann hier deshalb nicht zugleich unvereinbar heißen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (nötig waren 10). Die Prüfung **„Blühen im Schatten“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Vierfeldertafel | 3 / 3 | Du hast die Überschneidung der Listen richtig als 117 bestimmt, die Tafel mit allen Summen aufgestellt und P(blüht \\| Sonne) = 2/3 berechnet. |\n| **B** Schild | 3 / 3 | Du hast die Anzahl bestätigt, den Vergleich mit 50 % gegenüber etwa 54,2 % widerlegt und den Schluss auf eine Ursache zurückgewiesen. |\n| **C** Schlagzeile | 3 / 3 | Dein Baum ist vollständig. Du hast 9/13, 1/2 und den gemeinsamen Anteil 3/8 den richtigen Bezugsgruppen zugeordnet. |\n| **D** Unlesbarer Eintrag | 3 / 3 | Du hast x = 102 eindeutig hergeleitet und mit den 51 Pflanzen belegt, dass „unabhängig“ hier nicht „unvereinbar“ heißt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In D argumentiert sie über das Verhältnis: Auf 3 blühende kommen 2 nicht blühende Pflanzen, also 68 · 3/2 = 102. Deine Gleichung führt genauso sicher zum Ziel. Deine Proben in A, C und D waren nicht verlangt, sichern die Ergebnisse aber gut ab.\n\nAls Nächstes käme **„Grundlegende Zählprinzipien anwenden“**. Passt es, damit weiterzumachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+      "expectedStateVersion": 91,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9710df6-4066-5c56-94f1-66751eb8c7f4",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122ab909-04ed-572b-a499-754f3bcc8ef0",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 14.8
+   }
+  }
+ ]
+}

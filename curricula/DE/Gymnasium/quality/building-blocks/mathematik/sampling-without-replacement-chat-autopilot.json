@@ -1,0 +1,750 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e5894a3a-e65a-572d-a542-f84b9c25b2aa",
+ "label": "sampling-without-replacement",
+ "title": "Ziehen ohne Zurücklegen",
+ "taskId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+ "contentSha256": "sha256:94b435c61d4feeff906af55160b7b3fe8b0f380a9da14287f5cf8f8a401a88d3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 70,
+   "firstGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+   "chosenBy": "backend",
+   "startedInTurn": 69
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+     "completed": true,
+     "turn": 71,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+     "completed": true,
+     "turn": 75,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 11,
+   "stoppedAtGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a540e1e691a654d67efad059138e7fc43a3fd7c475ba412d6bd935368ade24e4",
+    "rubricRevision": "sha256:7d02c03276d4f70defd93ddd61a063c40d02fe6df68925f7d1cfff0ed3778de1",
+    "fingerprint": "sha256:b47f24b7868be51f60219a609ae0274c5e4fb7362af39213f3bf63c3734de33d",
+    "passedAt": "2026-12-25T20:31:34.795731Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a540e1e691a654d67efad059138e7fc43a3fd7c475ba412d6bd935368ade24e4",
+    "rubricRevision": "sha256:7d02c03276d4f70defd93ddd61a063c40d02fe6df68925f7d1cfff0ed3778de1",
+    "fingerprint": "sha256:b47f24b7868be51f60219a609ae0274c5e4fb7362af39213f3bf63c3734de33d",
+    "passedAt": "2026-12-25T20:31:34.795731Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+   "toTitle": "Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen",
+   "to": {
+    "block": "when-comparisons-between-groups-are-misleading",
+    "unitId": "0754ca83-096a-5f07-a3ae-a6215e94292c"
+   },
+   "turn": 77,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 69,
+   "goalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 75,
+   "goalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:29:57.438Z",
+   "endedAt": "2026-12-25T20:30:26.149Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:30:26.680Z",
+   "endedAt": "2026-12-25T20:31:39.633Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1462c189-8679-5f32-bf58-6e81e99e4635": "Laplace-Wahrscheinlichkeiten ohne Zurücklegen (hypergeometrisch)",
+  "bd63c0fc-50ef-55aa-ae6c-25cf73d02636": "Modelle vergleichen: Ziehen ohne vs. mit Zurücklegen",
+  "9b23ec69-4ab8-56f5-9708-cade407440a8": "Schlüsselmarken für die Bibliothek",
+  "3e974075-b2fd-43e6-88d9-5f596ad053ec": "Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen",
+  "d6a5942b-33ba-53dd-bcd8-22d88d06ef76": "Schnitte beim Edelsteinschliff"
+ },
+ "cost": {
+  "coachUsd": 0.3866,
+  "learnerUsd": 0.0855,
+  "totalUsd": 0.4721
+ },
+ "startedAt": "2026-12-25T20:29:57.438Z",
+ "finishedAt": "2026-12-25T20:31:39.633Z",
+ "transcript": [
+  {
+   "index": 69,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Liegen T und U auf demselben Schnitt?**\n\n- AB = B − A = (14 | −28 | 42), AT = (4 | −8 | 12) = 2/7 · AB\n- CD = D − C = (14 | −28 | 42), CU = (4 | −8 | 12) = 2/7 · CD\n\nBeide Marken teilen ihre Kante von der Grundfläche aus bei 2/7, also im Verhältnis 2 : 5.\n\n**Ja, sie liegen auf demselben Schnitt.** Eine Ebene parallel zur Grundfläche (und damit zur Deckfläche) teilt alle Seitenkanten im selben Verhältnis. Die z-Koordinaten dürfen verschieden sein, weil die Grundfläche schräg liegt: A hat z = 13, C hat z = 19.\nProbe: U − T = (9 | 4 | 6) = C − A. Die Strecke TU ist also parallel zur Grundfläche.\n\n**B. Zweiter Schnitt beim Prisma**\n\nBeim Prisma sind alle Querschnitte parallel zur Grundfläche gleich groß. Deshalb ist der Volumenanteil gleich dem Höhenanteil, und dieser ist gleich dem Anteil auf der Kante.\n\n- Unteres Stück: 2/7, Rest: 5/7\n- Mittleres Stück: 7/10 · 5/7 = 1/2\n- Deckelstück: 3/10 · 5/7 = 3/14\n\nDer zweite Schnitt liegt bei **2/7 + 1/2 = 11/14** der Kante, von A aus.\nV = A + 11/14 · AB = (17 | 43 | 13) + (11 | −22 | 33) = **(28 | 21 | 46)**\n\nProbe: 1 − 11/14 = 3/14, und 1/2 : 3/14 = 7 : 3.\n\n**C. Vorschlag bei der Pyramide**\n\nDie Marke teilt die Kante von der Grundfläche aus im Verhältnis 3 : 8. Von der Spitze aus gemessen ist der Anteil also k = 8/11.\n\nDie abgeschnittene Spitze ist eine verkleinerte Kopie der ganzen Pyramide mit dem Faktor k. Ihre Grundfläche ist k²-mal und ihre Höhe k-mal so groß, ihr Volumen also k³-mal.\n\n- Spitze: (8/11)³ = 512/1331\n- Rest: 1 − 512/1331 = 819/1331\n- **Spitze : Rest = 512 : 819**\n\nDer Vorschlag 8 : 3 ist falsch, denn er überträgt das Streckenverhältnis direkt auf die Volumina. Danach hätte die Spitze 8/11 ≈ 72,7 % des Volumens, tatsächlich sind es nur etwa 38,5 %. Er **überschätzt** den Anteil der Spitze.\n\n**D. Neue Pyramide**\n\nSpitze V, Rest V + 215, zusammen 2V + 215 = 343. Also ist V = 64 mm³ und der Rest 279 mm³.\n\nk³ = 64/343, also k = 4/7, von S aus gemessen. Der Kantenanteil ist gleich dem Höhenanteil, weil die parallele Ebene beide im selben Verhältnis teilt (Strahlensatz).\n\nSH = H − S = (−21 | 35 | −35)\nX = S + 4/7 · SH = (37 | 20 | 47) + (−12 | 20 | −20) = **(25 | 40 | 27)**\n\nDie Schnittebene ist parallel zu x + y + z = 83, hat also die Form x + y + z = c. Mit X folgt c = 25 + 40 + 27 = 92.\n\n**Schnittebene: x + y + z = 92**\n\nProbe: S liefert 104 und H liefert 83. Von 104 aus sind 4/7 · 21 = 12 abzuziehen, das ergibt 92.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Schnitte beim Edelsteinschliff“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast **beide** Kanten einzeln berechnet (2/7, also 2 : 5) und daraus auf denselben Schnitt geschlossen. |\n| **B** | 3 / 3 | Du hast das 7 : 3 auf das Restprisma bezogen, den Punkt (28 \\| 21 \\| 46) hergeleitet und den Anteil 11/14 genannt. |\n| **C** | 3 / 3 | Du hast 512 : 819 aus der Verkleinerung mit k³ begründet und die Überschätzung erkannt. |\n| **D** | 3 / 3 | Du hast aus dem Volumenunterschied 64 mm³ und k = 4/7 gewonnen, von der Spitze aus abgetragen und die Ebene x + y + z = 92 angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In A war wichtig, dass du die Teilung bei U nachgerechnet hast. Hätte man sie nur aus der Regel über parallele Schnitte gefolgert, hätte man die Antwort schon vorausgesetzt. Deine Proben in A, B und D sind eine gute Gewohnheit.\n\nAls Nächstes käme **„Laplace-Wahrscheinlichkeiten ohne Zurücklegen (hypergeometrisch)“**, also ein Wechsel von der Geometrie zur Stochastik. Sollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Laplace-Wahrscheinlichkeiten ohne Zurücklegen (hypergeometrisch)\n\nDie Leitfrage ist: Wie berechnet man Chancen, wenn Gezogenes nicht zurückkommt, und warum darf man dabei Gruppen abzählen? Falls du dazu schon etwas gelöst hast, sag mir kurz was, denn frühere Gespräche sehe ich nicht. Sonst starte mit dieser Aufgabe:\n\n**Zwei Farben im Fundbüro**\n\nIm Fundbüro liegen auf einem Tablett sieben schwarze und vier grüne Einzelhandschuhe. Für ein Foto werden zwei zufällig ohne Zurücklegen gewählt.\n\n1. Wie wahrscheinlich sind verschiedene Farben?\n2. Begründe deine Zählung, auch warum die Möglichkeiten, die du zählst, gleich wahrscheinlich sind.\n3. Prüfe das Ergebnis über die Reihenfolge, also mit beiden möglichen Farbfolgen.\n\nSchreib mir deinen Lösungsweg, auch wenn er noch unfertig ist. Wenn dir das Thema neu ist oder du hängst, erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3e974075-b2fd-43e6-88d9-5f596ad053ec"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe mir die Handschuhe durchnummeriert gedacht (S1 bis S7 und G1 bis G4), damit man jeden einzeln unterscheiden kann.\n\n**1. Wahrscheinlichkeit**\n- Alle möglichen Paare: (11 über 2) = 11 · 10 / 2 = 55\n- Günstig (ein schwarzer und ein grüner): 7 · 4 = 28\n- P(verschiedene Farben) = 28/55 ≈ 0,509\n\n**2. Begründung**\nIch zähle Paare ohne Reihenfolge, weil es für das Foto egal ist, welcher Handschuh zuerst genommen wird. Durch 2 teile ich, weil sonst z. B. (S1, G1) und (G1, S1) doppelt gezählt wären. Alle 55 Paare sind gleich wahrscheinlich, weil zufällig gezogen wird und kein Handschuh bevorzugt ist: Jedes Paar entsteht in genau 2 Reihenfolgen, und jede davon hat die Wahrscheinlichkeit 1/11 · 1/10. Also hat jedes Paar 2/110 = 1/55.\nFür die günstigen Paare kann ich jeden der 7 schwarzen mit jedem der 4 grünen kombinieren, deshalb 7 · 4.\n\nDie Farbpaare selbst (beide schwarz, beide grün, gemischt) sind dagegen *nicht* gleich wahrscheinlich, deshalb darf man nicht einfach 1/3 rechnen.\n\n**3. Probe über die Reihenfolge**\n- erst schwarz, dann grün: 7/11 · 4/10 = 28/110\n- erst grün, dann schwarz: 4/11 · 7/10 = 28/110\n- zusammen: 56/110 = 28/55 ✓\n\nZusätzliche Kontrolle: beide schwarz sind 21/55, beide grün 6/55, und 21 + 6 + 28 = 55.",
+   "coach": [
+    "**Alles richtig: Die Chance auf verschiedene Farben ist 28/55.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **Zählen:** 55 Paare insgesamt und 7 · 4 = 28 günstige, sauber angesetzt.\n- **Begründung:** Du hast gezeigt, dass jedes Paar aus 2 Reihenfolgen entsteht und deshalb die Chance 2/110 = 1/55 hat. Genau das rechtfertigt das Abzählen.\n- **Stark:** Du hast erkannt, dass die drei Farbkombinationen *nicht* gleich wahrscheinlich sind.\n- **Probe:** Beide Farbfolgen ergeben zusammen 28/55, und 21 + 6 + 28 = 55 bestätigt die Zählung zusätzlich.\n\nAls Nächstes käme **„Modelle vergleichen: Ziehen ohne vs. mit Zurücklegen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Lernziel zum Ziehen ohne Zurücklegen ist gespeichert, und beim nächsten Mal kann es mit dem Vergleich „ohne vs. mit Zurücklegen“ weitergehen. Starte dafür einfach wieder über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/).\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modelle vergleichen: Ziehen ohne vs. mit Zurücklegen\n\nDie Frage dahinter: Wie stark ändert es eine Wahrscheinlichkeit, ob du Gezogenes zurücklegst, und wann darfst du den Unterschied vernachlässigen?\n\nProbier es gleich aus:\n\n**In einer Lostrommel liegen 4 Gewinne und 6 Nieten. Du ziehst zweimal zufällig.**\n\n1. Wie groß ist die Wahrscheinlichkeit für zwei Gewinne, wenn du das erste Los **zurücklegst** und neu mischst?\n2. Wie groß ist sie, wenn du es **nicht zurücklegst**?\n3. Was vermutest du: Wird der Unterschied größer oder kleiner, wenn in der Trommel 400 Gewinne und 600 Nieten liegen? Warum?\n\nSchreib deinen Rechenweg dazu, eine erste Idee reicht auch. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3e974075-b2fd-43e6-88d9-5f596ad053ec"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Rechnung:\n\n**1. Mit Zurücklegen:** Beim zweiten Zug ist alles wie beim ersten.\nP(GG) = 4/10 · 4/10 = 16/100 = **0,16**\n\n**2. Ohne Zurücklegen:** Nach einem Gewinn sind noch 3 Gewinne unter 9 Losen.\nP(GG) = 4/10 · 3/9 = 12/90 = 2/15 ≈ **0,133**\n\nDer Unterschied ist 0,16 − 0,133 ≈ 0,027, also knapp 3 Prozentpunkte.\n\n**3. Vermutung:** Bei 400 Gewinnen und 600 Nieten wird der Unterschied kleiner, weil ein fehlendes Los unter 1000 den Anteil der Gewinne kaum ändert.\nZur Probe: 400/1000 · 399/999 ≈ 0,4 · 0,3994 ≈ 0,1598. Das liegt nur noch etwa 0,0002 unter 0,16.\n\nAb wann darf man den Unterschied denn vernachlässigen? Gibt es dafür eine Regel?",
+   "coach": [
+    "**Alles richtig.** Beide Modelle sind sauber gerechnet, für dasselbe Ereignis verglichen, und deine Begründung stimmt: Bei 1000 Losen ändert eine Entnahme die Zusammensetzung kaum.\n\n**Zu deiner Frage:** Eine feste mathematische Grenze gibt es nicht. Es hängt davon ab, **wie genau** deine Vorhersage sein muss. Reicht dir „auf 1 Prozentpunkt genau“, wäre die Näherung bei 10 Losen zu grob (knapp 3 Prozentpunkte daneben), bei 1000 Losen aber locker gut genug (etwa 0,02 Prozentpunkte).\n\nAls **Faustregel** gilt oft: Man zieht höchstens etwa **5 % des Bestands**. Das ist nur ein Anhaltspunkt und garantiert keine bestimmte Genauigkeit.\n\nWende das jetzt selbst an:\n\n**a)** Auf einem Teller liegen neun Aprikosen und sechs Pflaumen. Zwei Früchte werden zufällig ohne Zurücklegen genommen. Jemand sagt für **mindestens eine Pflaume** dieselbe Chance voraus wie beim Ziehen mit Zurücklegen und Mischen. Berechne beide Chancen. Genügt die Näherung für eine Vorhersage auf einen Prozentpunkt genau? Begründe.\n\n**b)** Jemand behauptet: „Bei 100 000 Losen ist das Modell mit Zurücklegen immer gut, egal wie viele Lose man zieht.“ Stimmt das? Begründe ohne große Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Mindestens eine Pflaume** (15 Früchte, davon 9 Aprikosen und 6 Pflaumen)\n\nIch rechne über das Gegenereignis „zwei Aprikosen“.\n\n- Ohne Zurücklegen: 1 − 9/15 · 8/14 = 1 − 12/35 = 23/35 ≈ **0,657**\n- Mit Zurücklegen: 1 − (9/15)² = 1 − 0,36 = **0,640**\n\nDer Unterschied ist 0,657 − 0,640 ≈ 0,017, also etwa 1,7 Prozentpunkte. Die Näherung **genügt nicht**, weil das mehr als 1 Prozentpunkt ist. Das passt auch zur Faustregel: 2 von 15 sind etwa 13 % des Bestands, also deutlich mehr als 5 %.\n\n**b) Die Behauptung stimmt nicht.** Es kommt nicht nur darauf an, wie viele Lose es gibt, sondern auch, welchen Anteil davon man zieht. Wenn man z. B. 50 000 von 100 000 Losen zieht, ändert sich der Bestand unterwegs stark. Im Extremfall zieht man alle Lose: Ohne Zurücklegen bekommt man dann sicher genau alle Gewinne. Mit Zurücklegen kann man manche Lose mehrfach ziehen und andere gar nicht, sodass die Anzahl der Gewinne zufällig bleibt.",
+   "coach": [
+    "**Sehr gut, beides stimmt.**\n\n- **a)** Beide Chancen sind richtig (23/35 ≈ 65,7 % gegenüber 64,0 %), und du hast die Abweichung von rund 1,7 Prozentpunkten an der geforderten Genauigkeit gemessen. Deshalb genügt die Näherung hier nicht.\n- **b)** Du hast den entscheidenden Punkt getroffen: Ein großer Bestand allein reicht nicht, es kommt auf den gezogenen Anteil an. Dein Extremfall, alle Lose zu ziehen, widerlegt die Behauptung sehr anschaulich.\n\nDamit ist das Lernziel **„Modelle vergleichen: Ziehen ohne vs. mit Zurücklegen“ gemeistert und gespeichert**.\n\nAls Nächstes steht die Prüfungsaufgabe **„Schlüsselmarken für die Bibliothek“** an (12 Punkte). Sie läuft wie eine Klausur: Du bekommst alle Teile auf einmal, bearbeitest sie ohne Hilfen und gibst einmal gesammelt ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Ziehen mit und ohne Zurücklegen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schlüsselmarken für die Bibliothek\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nDie Bibliothek hat rote und graue Schlüsselmarken. Vor jedem Griff werden die Marken gemischt. Jede verbliebene Marke hat dieselbe Chance und gezogene Marken bleiben bis zum Ende der Ziehung draußen.\n\n**A.** Die erste Schublade enthält $23$ Marken. Die Chance, bei zwei Griffen mindestens eine graue Marke zu erhalten, beträgt genau $217/253$. Wie viele rote Marken liegen anfangs darin? Leite die Anzahl her und erkläre, warum sie eindeutig ist.\n\n**B.** Aus derselben gefüllten Schublade bekommt ein Team vier Marken. Eine rote Marke öffnet den Lesesaal, jede weitere rote wird woanders gebraucht. Wie wahrscheinlich erhält das Team genau eine rote Marke? Begründe, welche Gruppen du zählst und weshalb sie gleich wahrscheinlich sind.\n\n**C.** Eine andere Schublade enthält sieben rote und elf graue Marken. Zwei werden entnommen. Ein Aushang soll genau dann vor einem rein grauen Paar warnen, wenn seine Chance über $37\\,\\%$ liegt. Jemand rechnet $(11/18)^2$. Entscheide anhand beider Chancen über den Aushang und erkläre die Bedeutung des Quadrats.\n\n**D.** Im Zentrallager liegen $161$ rote und $253$ graue Marken. Für die zweite Entnahme soll die ursprüngliche Rotchance nach jeder möglichen ersten Farbe auf $0{,}2$ Prozentpunkte genau stimmen. Prüfe, ob die Genauigkeit ausreicht. Gib dazu für beide ersten Farben die Abweichung in Prozentpunkten an. Erkläre, welche Rolle der entnommene Anteil am Bestand dabei spielt.\n\n---\n\nBearbeite alle vier Teile selbstständig und schick mir deine Lösung mit Rechenwegen und Begründungen **einmal vollständig**. Vorher gebe ich keine Hinweise und prüfe keine Zwischenergebnisse. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anzahl der roten Marken**\n\nEs seien r rote Marken unter 23. Das Gegenereignis zu „mindestens eine graue“ ist „zwei rote“:\n\nP(RR) = 1 − 217/253 = 36/253\n\nOhne Zurücklegen gilt:\n\nr/23 · (r−1)/22 = 36/253\n\nWegen 23 · 22 = 506 und 36/253 = 72/506 folgt r(r−1) = 72, also r² − r − 72 = 0. Die Lösungen sind r = 9 und r = −8.\n\n**Es sind 9 rote Marken** (und 14 graue). Die Anzahl ist eindeutig, weil −8 als Anzahl nicht möglich ist. Außerdem wird r(r−1) für r ≥ 1 mit wachsendem r immer größer und trifft die 72 nur einmal.\n\nProbe: 1 − 9/23 · 8/22 = 1 − 36/253 = 217/253 ✓\n\n**B. Genau eine rote Marke bei vier**\n\nIch zähle Vierergruppen von Marken, bei denen die Reihenfolge egal ist. Jede Marke denke ich mir einzeln unterscheidbar.\n\n- Alle Gruppen: C(23,4) = 8855\n- Günstige Gruppen: 1 rote aus 9 und 3 graue aus 14, also C(9,1) · C(14,3) = 9 · 364 = 3276\n\nP = 3276/8855 = 468/1265 ≈ **0,370 (37,0 %)**\n\nGleich wahrscheinlich sind die Gruppen, weil bei jedem Griff jede verbliebene Marke dieselbe Chance hat. Jede bestimmte Reihenfolge von vier Marken hat deshalb die Chance 1/(23 · 22 · 21 · 20), und jede Vierergruppe kann in genau 4! = 24 Reihenfolgen entstehen.\n\n**C. Aushang** (7 rote, 11 graue, zusammen 18)\n\n- Ohne Zurücklegen (so wird hier gezogen): 11/18 · 10/17 = 55/153 ≈ **35,9 %**\n- Rechnung mit dem Quadrat: (11/18)² = 121/324 ≈ **37,3 %**\n\n**Es wird kein Warnaushang angebracht**, denn 35,9 % liegt nicht über 37 %.\n\nDas Quadrat beschreibt Ziehen mit Zurücklegen: Die erste Marke käme zurück, es würde neu gemischt, und die Chance auf Grau wäre wieder 11/18. Hier bleibt die Marke aber draußen, sodass nach Grau nur noch 10 von 17 grau sind. Mit dem Quadrat käme man zur falschen Entscheidung.\n\n**D. Zentrallager** (161 rote, 253 graue, zusammen 414)\n\nDie ursprüngliche Rotchance ist 161/414 = 7/18 ≈ 38,889 %.\n\n- Erste Marke rot: 160/413 ≈ 38,741 %. Die Abweichung ist 7/18 − 160/413 = 11/7434, also etwa **0,148 Prozentpunkte** nach unten.\n- Erste Marke grau: 161/413 ≈ 38,983 %. Die Abweichung ist 161/413 − 7/18 = 7/7434, also etwa **0,094 Prozentpunkte** nach oben.\n\nBeide Abweichungen sind kleiner als 0,2 Prozentpunkte, also **reicht die Genauigkeit aus**.\n\nZur Rolle des Anteils: Vor der zweiten Entnahme fehlt nur 1 von 414 Marken, also etwa 0,24 % des Bestands. Deshalb ändert sich die Zusammensetzung kaum. In C fehlt dagegen 1 von 18 Marken (etwa 5,6 %), und der Unterschied ist deutlich spürbar. Ob eine geforderte Genauigkeit erreicht wird, zeigt aber erst der Vergleich der Abweichungen. Eine feste Grenze für den Anteil gibt es nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3/3 | Du hast 9 rote Marken richtig aus der Chance für zwei rote hergeleitet. Die Eindeutigkeit ist begründet: Die negative Lösung scheidet aus, und r(r−1) wächst streng. |\n| **B** | 3/3 | 3276/8855 ≈ 37,0 % stimmt. Du hast die Gruppen klar benannt und ihre Gleichwahrscheinlichkeit über die 24 Reihenfolgen begründet. |\n| **C** | 3/3 | Du hast beide Chancen mit der 37-%-Grenze verglichen, richtig entschieden und das Quadrat als Ziehen mit Zurücklegen gedeutet. |\n| **D** | 3/3 | Beide Abweichungen (0,148 und 0,094 Prozentpunkte) stimmen, ebenso das Urteil und die Erklärung zum entnommenen Anteil. |\n\n**Zum Vergleich mit der Musterlösung:** In A rechnet sie mit ungeordneten Paaren: 253 − 217 = 36 rote Paare, also r(r−1)/2 = 36. Du hast mit der Zugreihenfolge gerechnet, das ist gleichwertig. In C zeigt sich, warum die Modellwahl zählt: Die Grenze von 37 % liegt genau zwischen 35,9 % und 37,3 %. Mit dem falschen Modell wäre der Aushang ausgelöst worden.\n\nDie Prüfung **„Schlüsselmarken für die Bibliothek“ ist damit gemeistert und gespeichert**.\n\nAls nächstes Thema folgt **„Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b23ec69-4ab8-56f5-9708-cade407440a8",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e974075-b2fd-43e6-88d9-5f596ad053ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 13.1
+   }
+  }
+ ]
+}

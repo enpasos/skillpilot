@@ -1,0 +1,867 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "c1f3840f-7194-5d0a-9f60-7053eee55aa4",
+ "label": "finding-detection-probabilities-from-the-wave-function",
+ "title": "Nachweiswahrscheinlichkeit aus der Wellenfunktion",
+ "taskId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+ "contentSha256": "sha256:9ecf68673c005a9b1b09af5f0ad30740e0395d76196d3301db116dab8129e7e0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 112,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/autopilot/walk-autopilot-transcript-112.json",
+   "finalSha256": "sha256:f509dfc44050949aa5b4a9786c02b6346033a51481ca50ce4ad66259e298b0c9",
+   "sha256": "sha256:c2385a8e58ecdfda125e7001479a645a6584dffd8fc77526e9f05897170c3622",
+   "bytes": 352569,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 41,
+   "firstGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+   "chosenBy": "backend",
+   "startedInTurn": 40
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+     "completed": true,
+     "turn": 46,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 43,
+   "conversation": 9,
+   "stoppedAtGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 44,
+   "newLearningSession": true,
+   "resumedAtGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3f8cd0a371ac1ed1a2512b9be8d9d7e32ffad0ea9c5d28aa7fca5bc34b5f6f07",
+    "rubricRevision": "sha256:7dcad36751894ac0d46b70e6c8052ddf5347b3fc79867c481583534d62e2a94d",
+    "fingerprint": "sha256:3ce321a2835eedd7819c36b544ff40966dd5249fe8d38d3879a8f3af3f4babbd",
+    "passedAt": "2026-12-25T19:16:31.327571Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 48,
+   "taskCoverage": 1,
+   "handedInTurn": 49,
+   "evaluatedInTurn": 49,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 49,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 49,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3f8cd0a371ac1ed1a2512b9be8d9d7e32ffad0ea9c5d28aa7fca5bc34b5f6f07",
+    "rubricRevision": "sha256:7dcad36751894ac0d46b70e6c8052ddf5347b3fc79867c481583534d62e2a94d",
+    "fingerprint": "sha256:3ce321a2835eedd7819c36b544ff40966dd5249fe8d38d3879a8f3af3f4babbd",
+    "passedAt": "2026-12-25T19:16:31.327571Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+   "toTitle": "Orts-Impuls-Unbestimmtheit",
+   "to": {
+    "block": "uncertainty-in-position-and-momentum",
+    "unitId": "cd687ce1-45e1-53ae-a0e9-bd3b5fcb2a34"
+   },
+   "turn": 49,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 40,
+   "goalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 10
+  },
+  {
+   "turn": 49,
+   "goalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:14:36.474Z",
+   "endedAt": "2026-12-25T19:15:02.678Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:15:03.373Z",
+   "endedAt": "2026-12-25T19:16:37.503Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "51bc5513-6879-548f-b19a-9746b667f1a3": "Wellenfunktion und Wahrscheinlichkeitsdeutung",
+  "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb": "Welche Ortsverteilung passt zur Ausstellung?",
+  "9e881b3b-68cd-5f52-819f-c2e33b5ba631": "Orts-Impuls-Unbestimmtheit",
+  "0efff197-a406-5fb6-b5cb-847e03db5e0b": "Der verdeckte Schalter beim Besuchertag",
+  "f6e5929f-d52a-42a4-a5d2-ff498ee7083f": "Orts-Impuls-Unbestimmtheit und Grenzen des Bahnbegriffs begründen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.5697,
+  "learnerUsd": 0.0731,
+  "totalUsd": 0.6428
+ },
+ "startedAt": "2026-12-25T19:14:36.474Z",
+ "finishedAt": "2026-12-25T19:16:37.503Z",
+ "transcript": [
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aufbau am Ausgang**\n\n- **Rot:** Bei der ersten Einstellung sind es 432 : 0, bei der zweiten 0 : 432. Die Verteilung hängt also vollständig vom Wegunterschied ab. Das ist Interferenz, also steht bei Rot ein **zweiter Strahlteiler** im Strahlengang. Beide Wege tragen zu jedem Detektor bei. Am einen Ausgang verstärken sich die Beiträge, am anderen löschen sie sich aus.\n- **Grau:** 215 : 217 und 219 : 213, also beide Male etwa halb und halb (je 432 Photonen, Abweichung von 216 nur 1 bzw. 3). Der Wegunterschied wirkt sich nicht erkennbar aus. Bei Grau ist also **kein zweiter Strahlteiler** drin, und jeder Weg führt zu seinem eigenen Detektor.\n\nNur bei **Grau** verrät ein einzelner Klick den Weg, weil jeder Detektor nur über einen der beiden Wege erreichbar ist. Bei Rot enthält der Klick nichts, woran man die Wege unterscheiden könnte.\n\n**B. Behauptung des Besuchers**\n\nDer erste Strahlteiler ist ausgeglichen. Bei fester Wahl wären also im Mittel 432 / 2 = **216 Photonen** auf dem unveränderten Weg.\n\nFür diese Photonen ändert sich beim Wechsel der Einstellung nichts, weil nur der andere Weg verlängert wird. Sie kämen in beiden Fällen nur von einer Seite am zweiten Strahlteiler an und würden dort halb und halb verteilt, also etwa 108 links und 108 rechts, bei beiden Einstellungen gleich. Dasselbe gilt nach dieser Vorstellung für die anderen 216, denn auch sie kommen nur von einer Seite. Erwartet wären also beide Male etwa 216 : 216.\n\nGemessen wurde aber ein Wechsel von 432 : 0 zu 0 : 432. Auch die Photonen, die angeblich auf dem unveränderten Weg waren, müssten den Ausgang gewechselt haben. Die Behauptung in dieser Form (fester Weg, der andere spielt keine Rolle) passt nicht zu den Daten.\n\n**C. Schluss der Besucherin**\n\nIhr Schluss folgt nicht. Das Protokoll sagt für jedes Photon nur „eingetreten“, und zwar gleich für Rot und Grau. Es steht darin keine Wegwahl, die man später mit etwas vergleichen könnte. Man kann also nicht zeigen, dass etwas Früheres geändert wurde. Die Zählungen zeigen nur, dass das Ergebnis am Ausgang vom Aufbau beim Nachweis abhängt. Dafür braucht man keine Rückwirkung: Die späte Schalterstellung legt fest, ob die Beiträge beider Wege überlagert werden (Rot) oder ob sie getrennt zu den Detektoren laufen (Grau).\n\nMessbar wird der Unterschied erst **an den Detektoren am Ausgang**, und zwar in den Häufigkeiten vieler Photonen: Bei Rot kippt die Verteilung mit dem Wegunterschied, bei Grau bleibt sie etwa halb und halb. An einem einzelnen Klick sieht man das nicht.\n\n**D. Vorhersage bei der zweiten Einstellung**\n\nNach Stellung sortiert:\n\n| Stellung | Anteil der Durchgänge | links | rechts |\n|---|---|---|---|\n| Rot | 5/7 | 0 | 1 |\n| Grau | 2/7 | 1/2 | 1/2 |\n\nGemeinsame Liste:\n\n- links: 5/7 · 0 + 2/7 · 1/2 = **1/7** (ca. 14,3 %)\n- rechts: 5/7 · 1 + 2/7 · 1/2 = 5/7 + 1/7 = **6/7** (ca. 85,7 %)\n\nProbe: 1/7 + 6/7 = 1. Bei 700 Photonen wären das etwa 500 Rot (alle rechts) und 200 Grau (100 links, 100 rechts), zusammen 100 links und 600 rechts.\n\nDie gemeinsame Verteilung ist eine **gewichtete Mischung** der beiden Einzelverteilungen. Jedes Photon durchläuft nur eine der beiden Anordnungen, deshalb addiert man die Wahrscheinlichkeiten mit den Gewichten 5/7 und 2/7. Zwischen Rot- und Grau-Durchgängen gibt es keine Interferenz. Alle linken Treffer stammen dabei aus Grau. Die Anteile gelten im Mittel, bei endlich vielen Photonen schwanken die Zahlen etwas.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Der verdeckte Schalter beim Besuchertag“ ist damit nach meiner Bewertung gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Aufbau am Ausgang | 3 / 3 | Aus dem Kippen von 432 : 0 zu 0 : 432 hast du auf die Zusammenführung bei Rot geschlossen. Bei Grau hast du die Weginformation damit begründet, dass jeder Weg seinen eigenen Detektor hat. |\n| **B** Feste Bahn | 3 / 3 | Du hast die 216 Photonen angegeben und gezeigt, dass sie den Wechsel nicht mitmachen könnten. |\n| **C** Rückwirkung | 3 / 3 | Du hast erkannt, dass das Eingangsprotokoll keine Wegwahl enthält, die geändert werden könnte, und den Unterschied in den nach Stellung verglichenen Ausgangszählungen verortet. |\n| **D** Gemischte Liste | 3 / 3 | Beide sortierten Verteilungen stimmen, und die Gewichtung mit 5/7 und 2/7 ergibt 1/7 links und 6/7 rechts. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen vier Teilen. In D wäre es auch richtig gewesen, bei Grau statt 1/2 den gemessenen Anteil 219/432 einzusetzen.\n\nBesonders gut ist, dass du in B den Geltungsbereich eingegrenzt hast: Widerlegt ist der feste Weg, bei dem der andere keine Rolle spielt. Auch dein Hinweis in D, dass die Anteile nur im Mittel gelten, ist richtig.\n\nAls Nächstes käme **„Wellenfunktion und Wahrscheinlichkeitsdeutung“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0efff197-a406-5fb6-b5cb-847e03db5e0b",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 14.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wellenfunktion und Wahrscheinlichkeitsdeutung\n\nDie Leitfrage dazu: **Wo wird ein Elektron nachgewiesen, wenn man vorher nur seine Wellenfunktion $\\psi(x)$ kennt?** Für einen einzelnen Versuch lässt sich der Ort nicht vorhersagen. Bei sehr vielen gleich vorbereiteten Elektronen kann man aber angeben, welcher Anteil in einem bestimmten Bereich landet.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was davon hast du bereits selbst gelöst? Frühere Gespräche kann ich nicht sehen.\n\nFalls du neu einsteigst, probier es mit einer ersten Vermutung. An einer Stelle ist $\\psi = +0{,}3$, an einer anderen $\\psi = -0{,}3$ (jeweils in $\\mathrm{nm}^{-1/2}$). **Wo erwartest du in einem gleich schmalen Detektor mehr Treffer, und warum?**\n\nWenn dir das noch nichts sagt, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6e5929f-d52a-42a4-a5d2-ff498ee7083f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, an beiden Stellen gibt es gleich viele Treffer, weil es für die Wahrscheinlichkeit wohl auf $|\\psi|^2$ ankommt, und das ist beide Male $0{,}09\\,\\mathrm{nm}^{-1}$. Das Vorzeichen spielt dabei, glaube ich, keine Rolle, auch wenn mir noch nicht ganz klar ist, wozu es dann gut ist.",
+   "coach": [
+    "**Deine Vermutung stimmt, und die Begründung auch.** $(+0{,}3)^2 = (-0{,}3)^2 = 0{,}09$, deshalb erwartest du in zwei gleich schmalen Detektoren gleich viele Treffer. Gemeint ist „im Mittel“: In einem echten Versuch schwanken die Zählungen etwas.\n\n**Wozu ist das Vorzeichen dann gut?** Es zählt, sobald sich Beiträge überlagern, etwa von zwei Spalten. Dann addierst du **zuerst** die Wellenfunktionen und quadrierst **danach**. Nimm an, an einem Ort kommen zwei Beiträge der Größe $0{,}3$ an:\n\n- gleiches Vorzeichen: $(0{,}3 + 0{,}3)^2 = 0{,}36$, also viele Treffer\n- entgegengesetztes Vorzeichen: $(0{,}3 - 0{,}3)^2 = 0$, also keine Treffer\n\nSo entstehen die hellen und dunklen Streifen der Interferenz.\n\n**Jetzt ein Schritt weiter.** Wir haben zwei unterschiedlich breite Detektoren:\n\n- **A** ist $2\\,\\mathrm{nm}$ breit, dort ist überall $\\psi = +0{,}3\\,\\mathrm{nm}^{-1/2}$.\n- **B** ist $5\\,\\mathrm{nm}$ breit, dort ist überall $\\psi = -0{,}2\\,\\mathrm{nm}^{-1/2}$.\n\n**In welchem Detektor erwartest du mehr Treffer?** Rechne die Nachweiswahrscheinlichkeiten aus. Erkläre auch in eigenen Worten, warum $|\\psi|^2$ allein noch nicht die Wahrscheinlichkeit ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wellenfunktion und Wahrscheinlichkeitsdeutung\n\nDie Frage dahinter: Viele Elektronen werden völlig gleich vorbereitet, und trotzdem tauchen sie bei der Ortsmessung an verschiedenen Stellen auf. **Was sagt uns dann die Wellenfunktion $\\psi(x)$ darüber, wo man ein Elektron findet?** Am Ende sollst du erklären können, wie man daraus die Nachweiswahrscheinlichkeit für einen ganzen Bereich bekommt.\n\nWas du früher dazu bearbeitet hast, sehe ich hier nicht. **Was weißt oder vermutest du schon darüber, wie $\\psi(x)$ mit dem Ort der Treffer zusammenhängt, und hast du dazu schon Aufgaben gelöst?**\n\nEine grobe Idee reicht. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6e5929f-d52a-42a4-a5d2-ff498ee7083f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass $|\\psi(x)|^2$ angibt, wie wahrscheinlich man das Elektron an einer Stelle findet, also wie dicht die Treffer dort liegen, und dass man für einen Bereich darüber integrieren muss. Richtige Aufgaben dazu habe ich aber noch nicht gerechnet.",
+   "coach": [
+    "Deine Vermutung stimmt im Kern. Eine Sache solltest du genau auseinanderhalten:\n\n- $|\\psi(x)|^2$ ist eine **Wahrscheinlichkeitsdichte**, also Wahrscheinlichkeit *pro Längeneinheit*, und noch keine Wahrscheinlichkeit. An einem exakten Punkt ohne Breite ist die Chance null.\n- Eine Wahrscheinlichkeit bekommst du erst für einen Bereich, und zwar, wie du sagst, durch Integrieren: $P(a \\le x \\le b) = \\int_a^b |\\psi(x)|^2\\,\\mathrm{d}x$. Anschaulich ist das die **Fläche unter der Dichtekurve**.\n\nIst die Dichte in einem Streifen konstant oder als Mittelwert gegeben, brauchst du kein Integral, denn dann ist die Fläche einfach Dichte mal Breite.\n\nProbier das gleich selbst aus:\n\n**Was ein breiter Streifen mitzählt**\n\nIn einem Laborbuch stehen mittlere Dichten für zwei benachbarte Streifen: links $0{,}09\\,\\mathrm{nm}^{-1}$ bei $6\\,\\mathrm{nm}$ Breite, rechts $0{,}23\\,\\mathrm{nm}^{-1}$ bei $2\\,\\mathrm{nm}$ Breite.\n\n1. Wo erwartest du mehr Elektronen? Begründe mit den Nachweischancen.\n2. Könnte die reelle Wellenfunktion im rechten Streifen überall negativ sein? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Wahrscheinlichkeit ist hier Dichte mal Breite:\n- links: $P_L = 0{,}09\\,\\mathrm{nm}^{-1} \\cdot 6\\,\\mathrm{nm} = 0{,}54$\n- rechts: $P_R = 0{,}23\\,\\mathrm{nm}^{-1} \\cdot 2\\,\\mathrm{nm} = 0{,}46$\n\nIch erwarte also links mehr Elektronen (etwa 54 von 100, rechts 46 von 100), obwohl die Dichte rechts höher ist, weil der linke Streifen dreimal so breit ist. Kontrolle: $0{,}54 + 0{,}46 = 1$, in den beiden Streifen liegen also zusammen alle Elektronen.\n\n2. Ja, das geht. In die Wahrscheinlichkeit geht nur $|\\psi(x)|^2$ ein, und das Quadrat einer negativen Zahl ist positiv. $\\psi$ und $-\\psi$ im rechten Streifen geben dieselbe Dichte und damit dieselbe Chance von 0,46. Negativ kann also $\\psi$ sein, die Dichte $|\\psi|^2$ aber nicht.",
+   "coach": [
+    "Beides ist richtig.\n\n- **Vergleich der Streifen:** Du hast aus Dichte und Breite $0{,}54$ und $0{,}46$ berechnet und daraus die erwarteten Treffer abgeleitet. Vor allem hast du erkannt, dass die höhere Dichte rechts nicht reicht, weil die Breite mitzählt. Auch deine Kontrolle mit der Summe $1$ ist gut.\n- **Vorzeichen:** $\\psi$ darf negativ sein, $|\\psi|^2$ nicht. $\\psi$ und $-\\psi$ im rechten Streifen liefern dieselbe Nachweischance.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.\n\nIn dieser Lerneinheit ist außerdem **1 Karteikarte** fällig. Die wäre als Nächstes dran, danach geht es mit einem neuen Thema weiter. **Ist es okay, wenn wir so weitermachen, oder möchtest du erst noch Fragen zur Wellenfunktion klären?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51bc5513-6879-548f-b19a-9746b667f1a3",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 4
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Karteikarte** dieser Einheit ist fällig. Bearbeite sie in der Kartenansicht und schreib danach „weiter“, dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "c1f3840f-7194-5d0a-9f60-7053eee55aa4",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, und ich habe dir das nächste Ziel geöffnet. Es ist eine Prüfung.\n\nDein aktives Lernziel: Welche Ortsverteilung passt zur Ausstellung?\n\nEs sind höchstens **12 Punkte** zu erreichen. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\n**A.** In einer Ausstellung zählt ein Ortsdetektor bei jeder Wiederholung genau ein Elektron. Von $960$ Treffern liegen $192$ in einem $8\\,\\mathrm{nm}$ breiten Streifen und $288$ in einem $24\\,\\mathrm{nm}$ breiten Nachbarstreifen. Rekonstruiere aus der Messreihe die mittlere Wahrscheinlichkeitsdichte in beiden Streifen. Vergleiche, welcher Streifen die größere Dichte und welcher mehr Treffer hat, und erkläre das Ergebnis.\n\n**B.** Für eine andere Vorbereitung ist der Verlauf der Dichte bis auf eine Höhe bekannt. Außerhalb eines $12\\,\\mathrm{nm}$ breiten Streifens liegt insgesamt die Wahrscheinlichkeit $0{,}28$. Im Streifen steigt die Dichte geradlinig von $0{,}04\\,\\mathrm{nm}^{-1}$ an. Bestimme die Höhe am rechten Rand. Prüfe dein Ergebnis am ganzen Verlauf der Dichte.\n\n**C.** Auf dem Entwurf eines Ausstellungstexts steht: „In einem Streifen mit negativer reeller Wellenfunktion muss man die dort gemessenen Treffer von der Gesamtzahl abziehen.“ Beurteile diese Anweisung für die Auswertung einer Ortsmessung. Begründe dein Urteil damit, wie sich die Nachweischance aus der Wellenfunktion ergibt. Könnte man zwei Wellenfunktionen, die sich nur durch ein überall umgekehrtes Vorzeichen unterscheiden, an solchen Zählungen auseinanderhalten? Begründe kurz.\n\n**D.** Der Detektor fasst die ganze Breite eines weiteren Streifens in einer einzigen Zählung zusammen. Ein Modell lässt die Dichte von null am linken Rand geradlinig ansteigen. Ein anderes kehrt diesen Verlauf von links nach rechts um. Entwirf eine Ortszählung, die zwischen diesen Modellen unterscheiden kann. Begründe die erwartete Beobachtung und erkläre, warum die bisherige Zählung dafür nicht ausreicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e881b3b-68cd-5f52-819f-c2e33b5ba631"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Dichten aus der Messreihe**\n\nIch nehme die relative Häufigkeit als Schätzwert für die Wahrscheinlichkeit und teile durch die Breite.\n\n- Schmaler Streifen: P₁ = 192/960 = 0,20, also ρ₁ = 0,20 / 8 nm = 0,025 nm⁻¹\n- Breiter Streifen: P₂ = 288/960 = 0,30, also ρ₂ = 0,30 / 24 nm = 0,0125 nm⁻¹\n\nDer schmale Streifen hat die doppelte Dichte, der breite aber mehr Treffer. Das passt zusammen, weil die Trefferzahl von Dichte mal Breite abhängt: Der breite Streifen ist dreimal so breit, bei halber Dichte ergibt das das 1,5-Fache an Treffern (288 = 1,5 · 192).\n\nProbe: 0,025 · 8 = 0,20 und 0,0125 · 24 = 0,30.\n\n**B. Höhe am rechten Rand**\n\nIm Streifen liegt die Wahrscheinlichkeit 1 − 0,28 = 0,72. Die Fläche unter der geradlinigen Dichte ist ein Trapez:\n\n(0,04 nm⁻¹ + h)/2 · 12 nm = 0,72\n0,04 nm⁻¹ + h = 0,12 nm⁻¹\nh = 0,08 nm⁻¹\n\nPrüfung:\n- Die Dichte steigt von 0,04 auf 0,08 nm⁻¹, ist also im ganzen Streifen positiv.\n- Fläche zerlegt: Rechteck 0,04 · 12 = 0,48, Dreieck ½ · 0,04 · 12 = 0,24, zusammen 0,72.\n- Mit dem Anteil außerhalb ergibt sich 0,72 + 0,28 = 1.\n\n**C. Negative Wellenfunktion**\n\nDie Anweisung ist falsch. Die Nachweischance ist P = ∫|ψ(x)|² dx. Weil ψ quadriert wird, ist der Beitrag auch bei negativem ψ nicht negativ. Jeder gemessene Treffer ist ein Elektron, das dort nachgewiesen wurde, und wird ganz normal mitgezählt. Beim Abziehen würden die Anteile aller Bereiche zusammen auch nicht mehr 1 ergeben.\n\nψ und −ψ kann man mit solchen Ortszählungen nicht unterscheiden, denn |−ψ|² = |ψ|². Beide sagen für jeden Streifen dieselbe Chance voraus.\n\n**D. Unterscheidung der beiden Modelle**\n\nDie bisherige Zählung erfasst nur die Fläche unter der Dichte über die ganze Breite. Spiegelt man den Verlauf, bleibt diese Fläche gleich. Beide Modelle sagen also dieselbe Trefferzahl voraus.\n\nMein Entwurf: Ich teile den Streifen in der Mitte und zähle linke und rechte Hälfte getrennt, bei gleicher Vorbereitung der Elektronen und vielen Wiederholungen.\n\nBeim ansteigenden Modell ist die linke Hälfte ein kleines Dreieck mit halber Breite und halber Höhe, also ¼ der Gesamtfläche. Rechts bleiben ¾.\n\n- Ansteigendes Modell: links zu rechts etwa 1 : 3\n- Umgekehrtes Modell: links zu rechts etwa 3 : 1\n\nBeispiel: Bei 400 Treffern im Streifen erwarte ich etwa 100 links und 300 rechts, beim umgekehrten Modell 300 links und 100 rechts. Die Zahlen schwanken zufällig, aber bei so vielen Treffern ist ein Unterschied von 200 viel größer als die übliche Schwankung. Bei nur wenigen Treffern wäre die Entscheidung unsicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du dieses Ziel, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A.** Dichten aus der Messreihe | 3 / 3 | $0{,}025\\,\\mathrm{nm}^{-1}$ und $0{,}0125\\,\\mathrm{nm}^{-1}$ sind richtig aus den Trefferanteilen bestimmt. Den scheinbaren Widerspruch erklärst du über die Fläche: halbe Dichte, aber dreifache Breite. |\n| **B.** Randhöhe | 3 / 3 | Der Trapezansatz liefert $h = 0{,}08\\,\\mathrm{nm}^{-1}$. Du hast ihn mit Rechteck plus Dreieck und der Gesamtwahrscheinlichkeit $1$ geprüft. |\n| **C.** Vorzeichen | 3 / 3 | Du weist das Abziehen mit $\\lvert\\psi\\rvert^2$ zurück und begründest, warum $\\psi$ und $-\\psi$ bei Ortszählungen gleich aussehen. |\n| **D.** Unterscheidende Messung | 3 / 3 | Die getrennte Zählung der Hälften mit $1:3$ gegen $3:1$ ist richtig, ebenso die Begründung, warum die Gesamtzählung nicht reicht. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Kern denselben Weg. In B rechnet sie über die mittlere Höhe $0{,}06\\,\\mathrm{nm}^{-1}$, die genau zwischen den Randhöhen liegen muss, was deiner Trapezgleichung entspricht. In D verlangt sie nur, dass beim Anstieg rechts mehr Treffer zu erwarten sind. Dein Verhältnis und der Hinweis auf zufällige Schwankungen gehen darüber hinaus.\n\nAls Nächstes käme das Thema **Orts-Impuls-Unbestimmtheit**. **Ist es okay, wenn wir damit weitermachen, oder möchtest du erst noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+      "expectedStateVersion": 29,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04d0b2bd-0248-5d25-ab2e-a14a0a7f37fb",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 11.6
+   }
+  }
+ ]
+}

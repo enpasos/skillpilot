@@ -1,0 +1,749 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b82ce573-cdd7-5cca-bc64-02bf6f5200fe",
+ "label": "the-chain-rule-when-the-inner-derivative-varies",
+ "title": "Die Kettenregel bei veränderlicher innerer Steigung",
+ "taskId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+ "contentSha256": "sha256:01c4372fca3a0f12198e5caf46e473161c3f3ecfce587463345d271b9571ef40",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7fbe87646182825923431d5aeec4a1989cd710a6e191668457d4aba828921ff4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "long-term-behaviour-of-exponential-and-power-functions",
+   "stationary-distributions-and-limits-of-matrix-powers",
+   "reading-sums-and-products-from-two-graphs",
+   "the-chain-rule-when-the-inner-derivative-varies",
+   "linear-independence-of-vectors",
+   "the-centroid-as-the-average-of-three-vertex-positions",
+   "the-natural-logarithm-and-the-boundary-of-its-domain",
+   "strictly-increasing-functions-and-horizontal-tangents",
+   "two-growth-forecasts-based-on-uncertain-measurements"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 115,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-lk/autopilot/walk-autopilot-transcript-115.json",
+   "finalSha256": "sha256:3b256c35169ebf38225b32182174eaf2c9d5465003f69543b24e08eca84c8744",
+   "sha256": "sha256:ca24d6a49a18bcebcb84521c82d1529b62274343ee2e8fbe0be9e514135d7fa8",
+   "bytes": 362561,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 135,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+   "chosenBy": "backend",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+     "completed": true,
+     "turn": 54,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+     "completed": true,
+     "turn": 57,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 7,
+   "stoppedAtGoalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:936a2ba0f1811385d50f7de83292405ba71fd271278bee615c074f07e804b2a3",
+    "rubricRevision": "sha256:4ce42f2afb266ef2eb722713be51d819ebf985036e9e483a5731d92b9c2bfa24",
+    "fingerprint": "sha256:7720ab00b1bcd4805ade4b41ca719f2d5bb99eda47630266991505583c1ffd6c",
+    "passedAt": "2026-12-25T18:19:58.127131Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 58,
+   "taskCoverage": 0.986,
+   "handedInTurn": 59,
+   "evaluatedInTurn": 59,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 59,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 59,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:936a2ba0f1811385d50f7de83292405ba71fd271278bee615c074f07e804b2a3",
+    "rubricRevision": "sha256:4ce42f2afb266ef2eb722713be51d819ebf985036e9e483a5731d92b9c2bfa24",
+    "fingerprint": "sha256:7720ab00b1bcd4805ade4b41ca719f2d5bb99eda47630266991505583c1ffd6c",
+    "passedAt": "2026-12-25T18:19:58.127131Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+   "toTitle": "Lineare Abhängigkeit und Unabhängigkeit von Vektoren prüfen",
+   "to": {
+    "block": "linear-independence-of-vectors",
+    "unitId": "c667e107-2e83-5983-a410-f1ae78e047a1"
+   },
+   "turn": 59,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 57,
+   "goalId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:18:16.186Z",
+   "endedAt": "2026-12-25T18:18:57.511Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:18:58.659Z",
+   "endedAt": "2026-12-25T18:20:03.822Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "91311908-9209-58e4-8429-99dad9df546d": "Eigenschaften von Funktionsverkettungen graphisch begründen (LK)",
+  "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75": "Kettenregel beim Ableiten anwenden (LK)",
+  "3d1a89d8-8993-599c-89cb-f53a4603ba9e": "Was zeigt die zweite Skala?",
+  "6fc9246a-9448-4cdb-b627-cf20ea1c65d3": "Lineare Abhängigkeit und Unabhängigkeit von Vektoren prüfen",
+  "acf1f175-13e9-5f7d-ab81-06ca890298a7": "Zwei Spuren eines Mischpults"
+ },
+ "cost": {
+  "coachUsd": 0.4491,
+  "learnerUsd": 0.1097,
+  "totalUsd": 0.5588
+ },
+ "startedAt": "2026-12-25T18:18:16.186Z",
+ "finishedAt": "2026-12-25T18:20:03.822Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Summe S = f + g**\n\n| t | 31 | 37 | 43 | 49 |\n|---|---|---|---|---|\n| S(t) | 0 | 25 | 18 | 9 |\n\nZwischen den Spalten wird **geradlinig** verbunden, denn die Summe zweier linearer Stücke ist wieder linear. Der Graph steigt also von 0 auf 25 und fällt dann über 18 auf 9.\n\nDas **Maximum ist 25 bei t = 37 s**. Bei geraden Stücken liegen die größten Werte an den Stückenden, und 25 ist der größte Tabellenwert.\n\n**B. Produkt P = f · g** (Einheit zum Quadrat)\n\nAn den Spalten ist P = −324, 144, 72, −90. Zwischen den Spalten ist P **nicht** geradlinig, sondern stückweise quadratisch. Deshalb bestimme ich die Vorzeichen über die Faktoren.\n\n- g steigt auf [31; 37] von −18 auf 9, also um 4,5 je Sekunde. Nullstelle: t = 35.\n- f fällt auf [43; 49] von 6 auf −6. Nullstelle: t = 46.\n- Sonst wechselt keiner der beiden das Vorzeichen.\n\n| Bereich | f | g | Produktgraph |\n|---|---|---|---|\n| 31 ≤ t < 35 | + | − | unter der Achse |\n| t = 35 | + | 0 | auf der Achse |\n| 35 < t < 46 | + | + | über der Achse |\n| t = 46 | 0 | + | auf der Achse |\n| 46 < t ≤ 49 | − | + | unter der Achse |\n\nDie Summe ist nur bei **t = 31** null, denn danach ist sie laut A immer mindestens 9. Dort ist **P = 18 · (−18) = −324**.\n\n**C. Fehlende zweite Spur**\n\n- Das Protokoll liefert den Anfangswert der Summe: S(51) = 19 + 8 = 27. Damit ist die unbeschriftete Skala an einer Stelle festgelegt.\n- Der Graph liefert Form und Änderung: S(57) = 27 + 12 = 39 und S(63) = 27.\n- Die Tabelle liefert f, und g = S − f.\n\n| t | 51 | 57 | 63 |\n|---|---|---|---|\n| S | 27 | 39 | 27 |\n| f | 19 | 7 | 13 |\n| g | 8 | 32 | 14 |\n\ng verläuft **geradlinig** zwischen diesen Punkten, weil S und f auf denselben Abschnitten linear sind und damit auch ihre Differenz. g steigt also von 8 auf 32 (+4 je Sekunde) und fällt dann auf 14 (−3 je Sekunde).\n\n**D. Darstellung: nötiger Faktor über der Zeit**\n\nDie Beiträge heben sich auf, wenn f(t) + k·g(t) = 0, also k = −f(t)/g(t) (für g ≠ 0).\n\n- x-Achse: t von 31 bis 49 s. y-Achse: k von 0 bis 1.\n- Eingezeichnet wird nur, wo k zwischen 0 und 1 liegt:\n  - ein einzelner Punkt (31 | 1),\n  - eine durchgezogene, leicht gekrümmte Kurve durch (46 | 0), (47 | 0,14), (48 | 0,28) und (49 | 0,4).\n- Sonst bleibt das Diagramm leer. Zwischen 31 und 35 wäre k > 1, zwischen 35 und 46 wäre k negativ (bei 46 ist k = 0). Bei t = 35 ist g = 0 und f ≠ 0, also gibt es dort keine Aufhebung.\n\n**Lesen:** Man zieht eine waagerechte Linie in Höhe der Einstellung k. Jeder Schnitt mit dem Graphen ist ein Aufhebezeitpunkt.\n\n- **k = 0,25:** Schnitt bei etwa t = 47,8. Rechnerisch gilt auf [43; 49] mit u = t − 43: 6 − 2u + 0,25·(12 + 0,5u) = 0, also u = 4,8 und t = 47,8. Probe: f = −3,6 und 0,25·g = 0,25 · 14,4 = 3,6.\n- **k = 1:** nur der Punkt bei t = 31. Probe: 18 + (−18) = 0.\n\nAllgemein sieht man: Für 0 ≤ k ≤ 0,4 gibt es genau einen Zeitpunkt, ebenso für k = 1. Für 0,4 < k < 1 gibt es keinen.\n\n**Nicht direkt ablesbar:** wie stark die beiden Spuren sind, also die Höhen von f und g.\n\n**E. Schnittzeitpunkt**\n\n**Gesichert:**\n- Die wahre Höhe liegt bei 71 s zwischen 95 und 97 und bei 79 s zwischen 103 und 105.\n- Sie ist also um 6 bis 10 Einheiten gestiegen, erst unter 100 und später über 100.\n- Wenn das Signal ohne Sprünge verläuft, wird 100 irgendwann zwischen 71 s und 79 s erstmals überschritten. Auch bei einem Sprung läge die erste Überschreitung in diesem Zeitraum.\n\n**Sekunde 75 ist nicht gesichert.** Die Strecke ist nur gezeichnet. Das Signal könnte 100 schon bei 72 s überschreiten, wieder fallen oder erst kurz vor 79 s ansteigen. Selbst wenn der Verlauf wirklich geradlinig wäre, läge der Zeitpunkt wegen des Messfehlers irgendwo zwischen 74 s (Werte 97 und 105) und 76 s (Werte 95 und 103). Der Achsenbeginn bei 95 lässt den Anstieg nur steil wirken und ändert daran nichts.\n\n**Verbesserung:** die Aufnahme zwischen 71 s und 79 s dicht abtasten, am besten alle digitalen Samples auslesen, und das mit möglichst kleinem Messfehler. Dann sucht man den ersten Wert, der 100 überschreitet. Die Grenze: Solange ein Fehler bleibt, sind Werte nahe 100 nicht eindeutig einzuordnen, und zwischen zwei Abtastungen bleibt der Verlauf unbekannt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 14,5 von 15 Punkten** (Bestehensgrenze 12,5). Nach meiner Bewertung ist **„Zwei Spuren eines Mischpults“** damit gemeistert und gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A | 3 / 3 | Summenwerte, geradlinige Verbindung und Maximum 25 bei t = 37 s sind richtig begründet. |\n| B | 3 / 3 | Nullstellen 35 und 46, die Vorzeichenbereiche und P = −324 stimmen. |\n| C | 3 / 3 | Du hast alle drei Quellen verknüpft, g = 8, 32, 14 rekonstruiert und die Geradlinigkeit begründet. |\n| D | 3 / 3 | Darstellung, beide Ablesebeispiele und die nicht ablesbare Information passen. |\n| E | 2,5 / 3 | Siehe unten. |\n\n**Der Abzug in E:** Sekunde 75 hast du zu Recht als nicht gesichert verworfen. Falsch ist aber, dass die *erste* Überschreitung sicher zwischen 71 s und 79 s liegt. Über die Zeit **vor** 71 s sagen die zwei Punkte nichts. Das Signal könnte schon früher über 100 gelegen haben und wieder gefallen sein. Gesichert ist nur: bei 71 s liegt es unter 100 und bei 79 s darüber. Deshalb sollte man die digitale Folge **ab Aufnahmebeginn** prüfen, nicht nur zwischen 71 s und 79 s.\n\n**Kleine Ungenauigkeit in B, ohne Abzug:** Die Summe ist nach t = 31 zwar immer positiv, aber nicht immer mindestens 9. Kurz nach 31 s liegt sie noch nahe null.\n\n**Vergleich mit der Musterlösung bei D:** Sie zeichnet für mehrere Einstellungen k die Kurven f(t) + k·g(t) und liest die Schnittstellen mit der Zeitachse ab. Dein Diagramm „k über t“ ist gleichwertig und zeigt sogar alle Einstellungen auf einmal.\n\nAls Nächstes kommt **„Eigenschaften von Funktionsverkettungen graphisch begründen (LK)“**. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+      "expectedStateVersion": 25,
+      "earnedPoints": 14.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 27
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften von Funktionsverkettungen graphisch begründen (LK)\n\n**Die Idee:** Bei h(x) = f(g(x)) wird eine **Höhe zur neuen Eingabe**:\n\n1. Du liest am inneren Graphen über der Stelle x die Höhe g(x) ab.\n2. Diese Zahl suchst du auf der **waagerechten** Achse des äußeren Graphen von f.\n3. Die Höhe von f an dieser Stelle ist h(x).\n\nSo kannst du einen Graphen von h skizzieren, ohne einen Funktionsterm zu kennen. Spannend wird es bei der Frage, wo h steigt oder fällt und wo Hoch- und Tiefpunkte liegen.\n\n**Zum Einstieg:**\n- Der innere Graph g hat bei x = 2 einen **Hochpunkt** mit der Höhe 5.\n- Der äußere Graph f **fällt** rund um die Eingabe 5 streng und hat dort die Höhe f(5) = 1.\n\nWas passiert mit h(x) = f(g(x)) bei x = 2? Welcher Punkt liegt dort, ist er ein Hoch- oder Tiefpunkt, und warum?\n\nSchreib einfach deine erste Idee auf. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das und was du dabei gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei x = 2 hat h einen **Tiefpunkt** bei (2 | 1).\n\n**Höhe:** h(2) = f(g(2)) = f(5) = 1.\n\n**Art des Punktes:**\n- g hat bei x = 2 einen Hochpunkt. Links und rechts davon sind die Werte g(x) also etwas kleiner als 5.\n- f fällt rund um 5 streng. Eine etwas kleinere Eingabe als 5 liefert deshalb eine größere Höhe als f(5) = 1.\n- Also gilt in der Nähe von x = 2 (außer bei 2 selbst): h(x) > 1.\n\n**Kurz geprüft mit dem Steigungsverhalten:** Links von 2 steigt g, und f dreht das um, also fällt h. Rechts von 2 fällt g, also steigt h. Erst fallen und dann steigen ergibt einen Tiefpunkt.",
+   "coach": [
+    "**Richtig, und sauber begründet.** h hat bei (2 | 1) einen Tiefpunkt. Du hast beides gezeigt: Werte in der Nähe liegen über 1, und h fällt erst und steigt dann. Aus dem inneren Hochpunkt wird also ein Tiefpunkt, weil die äußere Funktion dort fällt.\n\nJetzt geht es darum, einen **ganzen Graphen** einer Verkettung zu skizzieren.\n\n**Eine Mulde durchlaufen**\n\n- Der innere Graph ist die Gerade u = g(x) = 35 − x für 20 ≤ x ≤ 30.\n- Der äußere Graph f verbindet die Punkte (5 | 4), (10 | −6) und (15 | 4) durch Strecken.\n\nSkizziere h(x) = f(g(x)) und beschreibe die Skizze:\n\n1. Welche Eckpunkte hat sie?\n2. Wo liegen die **beiden** Nullstellen?\n3. Warum kommen die Punkte in dieser Reihenfolge?\n\nDu kannst die Skizze beschreiben oder ein Foto davon schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Eckpunkte:** Ich habe jeweils x eingesetzt, u = 35 − x berechnet und dann f(u) abgelesen:\n- x = 20: u = 15, h = f(15) = 4, also **(20 | 4)**\n- x = 25: u = 10, h = f(10) = −6, also **(25 | −6)**\n- x = 30: u = 5, h = f(5) = 4, also **(30 | 4)**\n\nDen Knick bei x = 25 bekomme ich aus 35 − x = 10. Weil g eine Gerade ist und f stückweise gerade, ist h auch stückweise gerade. Die Skizze ist also ein V: von (20 | 4) geradlinig runter nach (25 | −6) und dann geradlinig hoch nach (30 | 4).\n\n**Nullstellen:** Erst suche ich, wo f null ist, dann rechne ich auf x zurück.\n- Zwischen 10 und 15: f(u) = −6 + 2(u − 10) = 0, also u = 13 und damit **x = 22**.\n- Zwischen 5 und 10: f(u) = 4 − 2(u − 5) = 0, also u = 7 und damit **x = 28**.\n\n**Reihenfolge:** g fällt, wenn x von 20 bis 30 wächst, läuft u von 15 bis 5. Der Graph von f wird also **von rechts nach links** durchlaufen. Deshalb gehört die Nullstelle u = 13 zum früheren x = 22 und u = 7 zum späteren x = 28. Weil g die Steigung −1 hat, wird nichts gestreckt oder gestaucht, sondern nur gespiegelt und verschoben. Bei diesem f sieht man die Spiegelung an der Form nicht, weil die Mulde symmetrisch ist.",
+   "coach": [
+    "**Alles richtig: Dieses Ziel ist gemeistert und gespeichert.**\n\n- **Eckpunkte und Nullstellen:** (20 | 4), (25 | −6), (30 | 4) sowie x = 22 und x = 28 stimmen.\n- **Begründung:** Du hast erkannt, dass f rückwärts durchlaufen wird und die symmetrische Mulde das in der Form verbirgt.\n- **Zusammen mit deiner ersten Antwort:** Du kannst auch begründen, warum aus einem inneren Hochpunkt ein Tiefpunkt der Verkettung werden kann.\n\nAls Nächstes käme **„Kettenregel beim Ableiten anwenden (LK)“**. Dort berechnest du, *wie schnell* sich eine Verkettung ändert.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Verkettungsgraphen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Ziel zu den Verkettungsgraphen ist gespeichert, und du hast dabei sauber begründet.\n\nWenn du weitermachst, ist die **Kettenregel beim Ableiten** dran. Falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Kettenregel beim Ableiten anwenden (LK)**\n\nHier geht es um Änderungen über zwei Stationen: Die Zeit verändert eine Einstellung, und die Einstellung verändert einen Anzeigewert. Wie schnell ändert sich dann die Anzeige mit der Zeit? Das beantwortet die Kettenregel.\n\n**Ein unbekanntes Tempo**\n\nEine Anzeige liefert bei der Einstellung $u$ den Wert $F(u)=e^{u/4}$.\n\n1. Zuerst gilt für die zeitabhängige Einstellung $u(t)=t^2-5$. Leite den Anzeigewert nach der Zeit ab und kennzeichne beide Funktionen.\n2. In einem anderen Lauf ist bei der Einstellung $12$ die Anzeigerate $7e^3$. Wie schnell ändert sich dort die Einstellung?\n\nProbier es einfach mit deiner ersten Idee und schreib deinen Rechenweg dazu. Wenn dir die Kettenregel noch neu ist oder du unsicher bist, sag Bescheid, dann erkläre ich sie dir zuerst an einem anderen Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6fc9246a-9448-4cdb-b627-cf20ea1c65d3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es direkt.\n\n**1.** Die innere Funktion ist $u(t)=t^2-5$, die äußere ist $F(u)=e^{u/4}$.\n\n- Äußere Ableitung: $F'(u)=\\frac14 e^{u/4}$\n- Innere Ableitung: $u'(t)=2t$\n\nBeides multipliziert, mit $u(t)$ eingesetzt:\n\n$$\\frac{d}{dt}F(u(t))=\\frac14 e^{(t^2-5)/4}\\cdot 2t=\\frac t2\\, e^{(t^2-5)/4}$$\n\nKurze Probe: Bei $t=0$ ist die Rate $0$. Das passt, weil sich die Einstellung dort gerade nicht ändert.\n\n**2.** Hier ist es ein anderer Lauf, also darf ich $u(t)=t^2-5$ nicht benutzen. Es gilt:\n\n$$\\text{Anzeigerate}=F'(u)\\cdot u'(t)$$\n\nBei $u=12$ ist $F'(12)=\\frac14 e^3$. Also:\n\n$$7e^3=\\frac14 e^3\\cdot u'(t)\\quad\\Rightarrow\\quad u'(t)=28$$\n\nDie Einstellung steigt dort mit $28$ Einheiten pro Zeiteinheit. Probe: $\\frac14 e^3\\cdot 28=7e^3$ ✓",
+   "coach": [
+    "Beides ist richtig. **„Kettenregel beim Ableiten anwenden“ ist damit nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Teil 1:** Du hast innere und äußere Funktion klar benannt und die äußere Ableitung an der Stelle $u(t)$ genommen. Das Ergebnis $\\frac t2\\, e^{(t^2-5)/4}$ stimmt.\n- **Teil 2:** Du hast erkannt, dass $u(t)=t^2-5$ in diesem Lauf nicht gilt, und die Kettenregel rückwärts nach $u'(t)=28$ aufgelöst. Die Probe passt auch.\n\nAls Nächstes käme **„Was zeigt die zweite Skala?“**. Das ist eine Prüfungsaufgabe: Du bearbeitest alle Teile selbstständig und gibst sie einmal gesammelt ab, ohne Hinweise zwischendurch.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Kettenregel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Was zeigt die zweite Skala?** (15 Punkte, jeder Teil zählt 3 Punkte)\n\n**A.** Eine Anzeige übersetzt die Einstellung eines Schiebers in einen Wert. Der Zeitgraph der Einstellung verbindet die Punkte $(32\\mid11)$, $(41\\mid20)$ und $(50\\mid11)$ geradlinig, mit Sekunden waagerecht. Die Skala der Anzeige verbindet in den Koordinaten (Einstellung, Anzeigewert) die Punkte $(11\\mid3)$, $(14\\mid-6)$ und $(20\\mid6)$ geradlinig. Skizziere den Zeitgraphen der Anzeige mit allen Richtungswechseln und bestimme, wann er die Nullhöhe passiert. Eine Beschreibung genügt.\n\n**B.** Eine andere, glatte Skala hat die Funktion $F$. Bei Einstellung $20$ verläuft ihre Tangente durch $(20\\mid42)$ und $(27\\mid37)$. Der Schieber folgt in der Nähe der achten Sekunde dem Gesetz $u(t)=29-(t-11)^2$. Ermittle die momentane Anzeigerate bei $t=8$. Kennzeichne im Ableitungsweg die innere und die äußere Funktion und deute das Vorzeichen.\n\n**C.** Eine dritte Skala liefert $H(u)=u^3/27$. In einem Lauf steigt die Einstellung zuerst bei $u=6$ mit neun und später bei $u=15$ mit vier Einstellungseinheiten pro Sekunde. Eine Kollegin schließt daraus, die Anzeige steige beim späteren Zeitpunkt langsamer. Prüfe ihren Schluss für diese beiden Zeitpunkte und erkläre, was sich am Schieber und was sich an der Skala geändert hat.\n\n**D.** Bei einer weiteren Skala $J(u)=(u-33)^2+14$ speichert das Protokoll nur den Anzeigewert $63$ und die momentane Anzeigerate von $-21$ Einheiten pro Sekunde. Alle reellen Einstellungen sind möglich. Rekonstruiere alle dazu passenden Einstellraten in Einstellungseinheiten pro Sekunde und ordne jeder ihre Einstellung zu.\n\n**E.** Eine letzte Anzeige zeigt $t$ Sekunden nach dem Start den Wert $D(t)=5e^{(t^2-8t)/16}$. Kennzeichne innere und äußere Funktion und bestimme einen Term für die momentane Anzeigerate. Im Begleitheft steht: „Die e-Funktion steigt überall, also steigt auch diese Anzeige ständig.“ Prüfe das. Zu welchem Zeitpunkt ist die Rate pro Sekunde genau halb so groß wie der Anzeigewert?\n\nBearbeite alle Teile selbstständig und schick mir deine Lösung als Text in einer gesammelten Abgabe. Hinweise oder Rückmeldungen zu einzelnen Teilen gibt es erst nach der Bewertung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Meine Abgabe\n\n### A. Zeitgraph der Anzeige\n\n**Einstellung:**\n- Für $32\\le t\\le 41$ gilt $u=t-21$ (Steigung $+1$, von $11$ auf $20$).\n- Für $41\\le t\\le 50$ gilt $u=61-t$ (Steigung $-1$, von $20$ auf $11$).\n\n**Skala:**\n- Für $11\\le u\\le 14$ ist die Steigung $-3$.\n- Für $14\\le u\\le 20$ ist die Steigung $+2$.\n\nDer Knick der Skala bei $u=14$ wird bei $t=35$ und $t=47$ erreicht. Der Knick des Schiebers liegt bei $t=41$.\n\n**Skizze (Beschreibung):** Geradlinig verbunden werden\n$$(32|3)\\to(35|-6)\\to(41|6)\\to(47|-6)\\to(50|3)$$\n\nDie Steigungen sind nacheinander $-3,\\ +2,\\ -2,\\ +3$. Richtungswechsel gibt es bei $t=35$ (Tiefpunkt), $t=41$ (Hochpunkt) und $t=47$ (Tiefpunkt).\n\n**Nullhöhe:** Die Anzeige ist $0$ bei $u=12$ (aus $3-3(u-11)=0$) und bei $u=17$ (aus $-6+2(u-14)=0$). Das passiert bei $t=33,\\ 38,\\ 44$ und $49$ Sekunden.\n\n### B. Anzeigerate bei $t=8$\n\nDie innere Funktion ist $u(t)=29-(t-11)^2$, die äußere ist $F(u)$.\n\n- $u(8)=29-9=20$\n- $u'(t)=-2(t-11)$, also $u'(8)=6$\n- $F'(20)$ ist die Tangentensteigung: $\\frac{37-42}{27-20}=-\\frac57$\n\n$$\\frac{d}{dt}F(u(t))\\Big|_{t=8}=F'(u(8))\\cdot u'(8)=-\\frac57\\cdot 6=-\\frac{30}{7}\\approx-4{,}29$$\n\nDas Vorzeichen ist negativ, also fällt die Anzeige in diesem Moment um etwa $4{,}29$ Einheiten pro Sekunde. Der Schieber steigt zwar, aber die Skala fällt an dieser Stelle.\n\n### C. Schluss der Kollegin\n\nEs ist $H'(u)=\\frac{u^2}{9}$, und die Anzeigerate ist $H'(u)\\cdot u'$.\n\n- Früher: $H'(6)\\cdot 9=4\\cdot 9=36$\n- Später: $H'(15)\\cdot 4=25\\cdot 4=100$\n\nDer Schluss ist falsch, die Anzeige steigt später schneller. Der Schieber ist zwar langsamer geworden (Faktor $\\frac49$), aber die Skala reagiert an der neuen Stelle viel empfindlicher (Faktor $\\frac{25}{4}$). Zusammen ergibt das den Faktor $\\frac49\\cdot\\frac{25}4=\\frac{25}{9}$, und $36\\cdot\\frac{25}9=100$ ✓.\n\n### D. Einstellraten\n\n$(u-33)^2+14=63 \\Rightarrow (u-33)^2=49 \\Rightarrow u=40$ oder $u=26$\n\nMit $J'(u)=2(u-33)$ und $J'(u)\\cdot u'=-21$:\n\n- $u=40$: $14\\cdot u'=-21$, also $u'=-1{,}5$ Einheiten pro Sekunde\n- $u=26$: $-14\\cdot u'=-21$, also $u'=+1{,}5$ Einheiten pro Sekunde\n\n### E. Letzte Anzeige\n\nDie innere Funktion ist $v(t)=\\frac{t^2-8t}{16}$, die äußere ist $g(v)=5e^v$.\n\n$$D'(t)=g'(v(t))\\cdot v'(t)=5e^{(t^2-8t)/16}\\cdot\\frac{t-4}{8}$$\n\n**Begleitheft:** Die Aussage ist falsch. Die e-Funktion steigt zwar mit ihrem Exponenten, der Exponent selbst fällt aber für $0\\le t<4$. Da der e-Term immer positiv ist, gilt dort $D'(t)<0$, die Anzeige fällt also. Erst für $t>4$ steigt sie. Bei $t=4$ liegt das Minimum mit $D(4)=5e^{-1}$.\n\n**Rate halb so groß wie der Wert:** $D'(t)=\\frac12 D(t)$. Wegen $D(t)>0$ kann ich durch $D(t)$ teilen:\n$$\\frac{t-4}{8}=\\frac12\\quad\\Rightarrow\\quad t=8$$\n\nProbe: $D(8)=5e^0=5$ und $D'(8)=5\\cdot\\frac48=2{,}5$ ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten, bestanden.** Nach meiner Bewertung ist **„Was zeigt die zweite Skala?“ gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | Du hast die Umkehr der Skala ($t=35$ und $47$) von der Umkehr des Schiebers ($t=41$) unterschieden. Alle fünf Eckpunkte und alle vier Nullzeiten stimmen. |\n| **B** | 3/3 | Die Tangentensteigung bei $u=20$ und die innere Rate bei $t=8$ sind richtig verknüpft. Das Ergebnis $-\\frac{30}{7}$ ist korrekt als Fallen gedeutet. |\n| **C** | 3/3 | Du hast beide Raten berechnet ($36$ und $100$) und erklärt, dass die steilere Skala den langsameren Schieber mehr als ausgleicht. |\n| **D** | 3/3 | Du hast beide Einstellungen gefunden und jeder die richtige Rate zugeordnet. |\n| **E** | 3/3 | Der Ableitungsterm stimmt, die Behauptung ist über das Vorzeichen der inneren Rate widerlegt, und $t=8$ ist richtig. |\n\n**Zur Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. In C vergleicht sie die beiden Raten direkt. Deine zusätzliche Zerlegung in die Faktoren $\\frac49$ und $\\frac{25}{4}$ zeigt sehr schön, welcher Einfluss überwiegt.\n\nBevor es mit dem nächsten Thema, der linearen Abhängigkeit von Vektoren, weitergeht, ist noch **1 Lernkarte** aus dieser Einheit fällig.\n\nIst es okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+      "expectedStateVersion": 28,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d1a89d8-8993-599c-89cb-f53a4603ba9e",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6fc9246a-9448-4cdb-b627-cf20ea1c65d3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 14.9
+   }
+  }
+ ]
+}

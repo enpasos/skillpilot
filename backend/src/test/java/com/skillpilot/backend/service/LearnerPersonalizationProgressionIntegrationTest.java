@@ -38,6 +38,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
     private static final String ROOT_ID = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String BIOLOGY_ID = "08a43a1b-d97e-522c-9dfa-c950a493364e";
+    private static final String INFORMATICS_ID = "7d51b38c-a149-5407-bddc-d2ce7878b020";
     private static final String MATH_SEK_TWO_ORIENTATION_ID = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
     private static final String Q43_OPENING_ID = "d21d3651-bec2-5511-a63b-379438f8d648";
     private static final String MATH_SEK_TWO_LK_SCOPE_ID =
@@ -141,6 +142,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
                         "Mathematik",
                         "Physik",
                         "Chemie",
+                        "Biologie",
                         "Geschichte",
                         "Deutsch");
         assertThat(subjectPlan.displayOptions())
@@ -167,8 +169,8 @@ class LearnerPersonalizationProgressionIntegrationTest {
                         "Musik",
                         "Wirtschaftswissenschaften");
 
-        PersonalizationPlan.Option unavailableBiology = subjectPlan.displayOptions().stream()
-                .filter(option -> BIOLOGY_ID.equals(option.landscapeId()))
+        PersonalizationPlan.Option unavailableInformatics = subjectPlan.displayOptions().stream()
+                .filter(option -> INFORMATICS_ID.equals(option.landscapeId()))
                 .findFirst()
                 .orElseThrow();
         JsonNode beforeUnavailableSelection = persistedConfig(learner.getSkillpilotId());
@@ -177,7 +179,7 @@ class LearnerPersonalizationProgressionIntegrationTest {
                 Map.of(),
                 List.of(),
                 List.of(),
-                unavailableBiology.optionId()));
+                unavailableInformatics.optionId()));
         assertThat(persistedConfig(learner.getSkillpilotId()))
                 .isEqualTo(beforeUnavailableSelection);
 

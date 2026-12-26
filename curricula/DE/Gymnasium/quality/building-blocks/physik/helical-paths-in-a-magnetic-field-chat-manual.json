@@ -1,0 +1,883 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "012af17b-1c0a-5fab-90cf-adc5d849be11",
+ "label": "helical-paths-in-a-magnetic-field",
+ "title": "Schraubenbahnen im Magnetfeld",
+ "taskId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+ "contentSha256": "sha256:8469af9c64b01ed9bf0501180233f62441e3fcc8fffec8bb964bab81fe6f7557",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/manual/walk-manual-transcript-128.json",
+   "finalSha256": "sha256:114bd144d5772314d52d5efb351d973a7d86e1940b407b56f59bb7cf3356b4b5",
+   "sha256": "sha256:55961c3f1ea00e5c0c212a0ed0911f724a35a81a005efff81157c80af517a32b",
+   "bytes": 439849,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 105,
+   "firstGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 104
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+     "completed": true,
+     "turn": 111,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 108,
+   "conversation": 17,
+   "stoppedAtGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 109,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:3ace17d86c53e114414d9eebbc990ffa4e79c886033c618ffc053485e930d12e",
+    "rubricRevision": "sha256:3e17db60d6e3fe41d4b6db2ff0b1d4d3ec25ad9c2aedf2388c37ec384c0ec14f",
+    "fingerprint": "sha256:474dd6fe89e1e8c844897bf08e7a149493272cbee941935c4ccd1f600109f01c",
+    "passedAt": "2026-12-25T17:40:34.963638Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 112,
+   "taskCoverage": 1,
+   "handedInTurn": 113,
+   "evaluatedInTurn": 113,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 113,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 113,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:3ace17d86c53e114414d9eebbc990ffa4e79c886033c618ffc053485e930d12e",
+    "rubricRevision": "sha256:3e17db60d6e3fe41d4b6db2ff0b1d4d3ec25ad9c2aedf2388c37ec384c0ec14f",
+    "fingerprint": "sha256:474dd6fe89e1e8c844897bf08e7a149493272cbee941935c4ccd1f600109f01c",
+    "passedAt": "2026-12-25T17:40:34.963638Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+   "toTitle": "Hall-Effekt anwenden",
+   "to": {
+    "block": "measuring-magnetic-fields-using-the-hall-effect",
+    "unitId": "cb96cf3d-b9e7-52cd-8b19-0cbf61bcf25a"
+   },
+   "turn": 114,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 104,
+   "goalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 112,
+   "goalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 114,
+   "goalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:38:16.522Z",
+   "endedAt": "2026-12-25T17:39:07.684Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:39:08.386Z",
+   "endedAt": "2026-12-25T17:40:55.333Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a": "Ladungsträger in Magnetfeldern bei beliebigem Eintrittswinkel beschreiben",
+  "6b985612-8ced-5a76-a6cc-f734b92ec7da": "Passt der Ionenstrahl durch die Öffnung?",
+  "b39ae8fb-4358-5866-8adf-3d5365368eeb": "Hall-Effekt anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.5806,
+  "learnerUsd": 0.1005,
+  "totalUsd": 0.6811
+ },
+ "startedAt": "2026-12-25T17:38:16.522Z",
+ "finishedAt": "2026-12-25T17:40:55.333Z",
+ "transcript": [
+  {
+   "index": 104,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ladungsträger in Magnetfeldern bei beliebigem Eintrittswinkel beschreiben\n\n**Zuerst zur Wiederholung:** In dieser Einheit ist **1 Karteikarte** fällig. Wenn du sie machen möchtest, schreib **„Karte“**.\n\n**Oder du steigst direkt ein.** Im Massenspektrometer traten die Ionen immer senkrecht ins Magnetfeld ein. Jetzt tritt ein geladenes Teilchen **schräg** in ein homogenes, zeitlich konstantes Magnetfeld ein, und es wirken keine weiteren Kräfte.\n\n**Deine erste Idee:** Was für eine Bahn beschreibt es, und warum? Überlege dir dafür, wie du die Geschwindigkeit sinnvoll zerlegen kannst und welcher Anteil eine Lorentzkraft erzeugt.\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b39ae8fb-4358-5866-8adf-3d5365368eeb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ladungsträger in Magnetfeldern bei beliebigem Eintrittswinkel beschreiben\n\n**In dieser Einheit ist 1 Lernkarte fällig.** Wenn du möchtest, fangen wir damit an.\n\nOder wir steigen direkt ins Thema ein. Die Leitfrage ist: Was für eine Bahn beschreibt ein geladenes Teilchen, das **schräg** in ein homogenes Magnetfeld eintritt, und warum?\n\nWas du dazu in früheren Gesprächen schon bearbeitet hast, sehe ich hier nicht. **Was hast du zu diesem Thema schon selbst gelöst, zum Beispiel die Zerlegung der Geschwindigkeit, die Bahnformen, den Radius oder die Ganghöhe?** Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b39ae8fb-4358-5866-8adf-3d5365368eeb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Selbst gerechnet habe ich zum schrägen Eintritt noch nichts. Ich vermute, es wird eine Schraubenbahn, weil man v in einen Anteil senkrecht zu B (Kreisbewegung durch die Lorentzkraft) und einen parallel zu B (gleichförmig weiter) zerlegen kann. Erklär es mir bitte an einem Beispiel, vor allem, wie man Radius und Ganghöhe bekommt.",
+   "coach": [
+    "Deine Vermutung stimmt, und die Begründung auch. Zu ergänzen ist, **warum** die beiden Anteile sich unabhängig verhalten: Die Lorentzkraft steht immer senkrecht zu $\\vec B$ und zu $\\vec v$. Längs des Feldes wirkt also keine Kraft, und da sie auch senkrecht zu $\\vec v$ steht, bleibt das Tempo gleich.\n\n## Beispiel\n\nEin Proton ($m = 1{,}67\\cdot10^{-27}\\,\\mathrm{kg}$, $q = 1{,}60\\cdot10^{-19}\\,\\mathrm C$) tritt mit $v = 1{,}0\\cdot10^{6}\\,\\mathrm{m/s}$ unter $\\alpha = 60^\\circ$ zur Feldrichtung in ein Feld mit $B = 0{,}20\\,\\mathrm T$ ein.\n\n**1. Geschwindigkeit zerlegen**\n\n$$v_\\parallel = v\\cos\\alpha = 5{,}0\\cdot10^{5}\\,\\mathrm{m/s}\\qquad v_\\perp = v\\sin\\alpha \\approx 8{,}7\\cdot10^{5}\\,\\mathrm{m/s}$$\n\n**2. Radius: nur $v_\\perp$ zählt**\n\nDie Lorentzkraft liefert die Kraft zum Kreismittelpunkt:\n\n$$|q|\\,v_\\perp B = \\frac{m v_\\perp^2}{r} \\;\\Rightarrow\\; r = \\frac{m v_\\perp}{|q|B} \\approx 4{,}5\\,\\mathrm{cm}$$\n\n**3. Umlaufzeit**\n\n$$T = \\frac{2\\pi r}{v_\\perp} = \\frac{2\\pi m}{|q|B} \\approx 3{,}3\\cdot10^{-7}\\,\\mathrm s$$\n\n$v_\\perp$ kürzt sich heraus: Ein schnelleres Teilchen fährt einen größeren Kreis, braucht dafür aber gleich lang.\n\n**4. Ganghöhe: nur $v_\\parallel$ zählt**\n\nDie Ganghöhe ist der Weg längs des Feldes während eines Umlaufs:\n\n$$h = v_\\parallel\\, T \\approx 16\\,\\mathrm{cm}$$\n\n## Jetzt du\n\nDasselbe Proton tritt in dasselbe Feld ein, nun mit $v = 2{,}0\\cdot10^{6}\\,\\mathrm{m/s}$ unter $\\alpha = 150^\\circ$.\n\n1. Bestimme $v_\\parallel$ und $v_\\perp$, dann Radius und Ganghöhe. Was bedeutet das Vorzeichen von $v_\\parallel$ für die Bahn?\n2. Welche Bahn ergibt sich bei $\\alpha = 90^\\circ$ und welche bei $\\alpha = 180^\\circ$? Begründe beides mit der Lorentzkraft.\n\nRechne und begründe selbst. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. α = 150°**\n\n- v∥ = v·cos 150° = 2,0·10⁶ m/s · (−0,866) ≈ −1,73·10⁶ m/s\n- v⊥ = v·sin 150° = 2,0·10⁶ m/s · 0,5 = 1,0·10⁶ m/s\n- r = m·v⊥/(|q|·B) = (1,67·10⁻²⁷ · 1,0·10⁶)/(1,60·10⁻¹⁹ · 0,20) m ≈ 5,2 cm\n- T = 2πm/(|q|·B) ≈ 3,3·10⁻⁷ s (wie im Beispiel, weil T nicht von v abhängt)\n- h = |v∥|·T = 1,73·10⁶ m/s · 3,28·10⁻⁷ s ≈ 57 cm\n\nDas Minuszeichen heißt, dass das Proton sich entgegen der Feldrichtung bewegt. Die Bahn ist trotzdem eine Schraube, sie läuft nur \"rückwärts\" zu B. Die Ganghöhe als Länge nehme ich positiv. Der Drehsinn um die Feldlinien bleibt gleich, weil er nur von der Ladung und der Richtung von B abhängt.\n\nKontrolle: h/(2πr) = 57 cm / 33 cm ≈ 1,73 = |v∥|/v⊥, das passt.\n\n**2. Sonderfälle**\n\n- α = 90°: v∥ = 0 und v⊥ = v. Die Lorentzkraft F = |q|vB steht immer senkrecht zu v und liegt in der Ebene senkrecht zu B. Sie ist konstant im Betrag und wirkt als Zentripetalkraft, also entsteht eine Kreisbahn (h = 0). Hier wäre r ≈ 10 cm.\n- α = 180°: v⊥ = 0, das Proton fliegt antiparallel zu B. Wegen F = |q|vB·sin 180° = 0 wirkt keine Lorentzkraft, also fliegt es geradlinig und gleichförmig entgegen der Feldrichtung weiter.",
+   "coach": [
+    "**Alles richtig.** Du hast die Vorzeichen sauber behandelt, Radius und Ganghöhe korrekt berechnet (etwa 5,2 cm und 57 cm) und beide Sonderfälle über die Lorentzkraft begründet. Deine Kontrolle über $h/(2\\pi r)$ ist eine gute Idee, und auch die Aussage zum Drehsinn stimmt.\n\nEin Punkt fehlt noch: der **Rückweg**, also von der beobachteten Bahn auf Feld und Eintrittswinkel zu schließen.\n\n## Aufgabe\n\nEin Ion mit $m/|q| = 4{,}0\\cdot10^{-8}\\,\\mathrm{kg/C}$ durchläuft in einem homogenen Magnetfeld eine Schraubenbahn:\n\n- Der Durchmesser des Kreises, den man entlang der Feldachse sieht, ist $D = 10\\,\\mathrm{cm}$.\n- Pro Umlauf kommt das Ion $20\\,\\mathrm{cm}$ weit, und zwar **entgegen** der Feldrichtung.\n- Der Betrag seiner Geschwindigkeit längs des Feldes ist $4{,}0\\cdot10^{5}\\,\\mathrm{m/s}$.\n\n1. Wie groß ist $B$?\n2. Unter welchem Winkel zur Feldrichtung ist das Ion eingetreten?\n3. Kurz begründet: Könnte dieses Feld ein anfangs **ruhendes** Ion auf eine Schraubenbahn bringen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel ist noch offen und nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. In einem neuen Gespräch sehe ich deine heutigen Antworten nicht. Sag dann einfach, dass dir noch der Rückweg von der Schraubenbahn zu $B$ und zum Eintrittswinkel fehlt.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ladungsträger in Magnetfeldern bei beliebigem Eintrittswinkel beschreiben\n\n**Zuerst zur Wahl:** In dieser Einheit ist 1 Lernkarte fällig. Wenn du sie zuerst wiederholen möchtest, schreib einfach „Karten“.\n\n**Oder wir machen direkt mit dem Lernziel weiter.** Was du dazu früher schon bearbeitet hast, sehe ich hier nicht. Was davon hast du bereits selbst gelöst?\n\nDu kannst auch gleich diese Aufgabe versuchen:\n\n**Zwei Ansichten desselben Umlaufs**\n\nEin langsames Ion bewegt sich allein unter dem Einfluss eines homogenen, zeitlich konstanten Magnetfeldes. Entlang der Feldachse siehst du einen Kreis von $9\\,\\mathrm{mm}$ Radius. Von der Seite erkennst du, dass das Ion in einem Umlauf $81\\,\\mathrm{mm}$ in Feldrichtung weiterkommt.\n\n1. Ist der Eintrittswinkel zur Feldrichtung größer oder kleiner als $45^\\circ$? Begründe ohne Winkelmessung.\n2. Welche Ansicht sähe beim rein senkrechten Eintritt mit unverändertem Queranteil genauso aus? Begründe.\n3. Welche Bahn ergäbe sich, wenn das Ion nur den Längsanteil hätte? Begründe mit der Lorentzkraft.\n\nWenn dir etwas unklar ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b39ae8fb-4358-5866-8adf-3d5365368eeb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mit dem Lernziel habe ich noch nichts sicher im Kopf, ich probiere direkt die Aufgabe.\n\n**1. Winkel:** Er ist **kleiner als 45°**.\nIn einer Umlaufzeit T legt das Ion quer den Kreisumfang zurück und längs die Ganghöhe:\n- quer: 2π · 9 mm ≈ 56,5 mm\n- längs: 81 mm\n\nBeides passiert in derselben Zeit, also ist v∥/v⊥ = 81/56,5 ≈ 1,43 > 1. Der Längsanteil ist größer als der Queranteil, deshalb liegt v näher an der Feldrichtung. Bei genau 45° wären beide gleich groß.\nKurzer Check: Man darf nicht 81 mm direkt mit dem Radius von 9 mm vergleichen, sondern mit dem Umfang.\n\n**2. Gleiche Ansicht:** Die **Ansicht entlang der Feldachse**, also der Kreis mit 9 mm Radius. Es gilt r = m·v⊥/(|q|·B), der Radius hängt also nur vom Queranteil ab. Auch die Umlaufzeit bleibt gleich. Von der Seite sähe es dagegen anders aus: Statt der auseinandergezogenen Schraube sähe man nur eine Strecke von 18 mm Länge, hin und her.\n\n**3. Nur Längsanteil:** Das Ion fliegt **geradlinig mit konstanter Geschwindigkeit** entlang der Feldlinien. v ist parallel (oder antiparallel) zu B, und wegen F = |q|·v·B·sin α ist bei α = 0° bzw. 180° die Lorentzkraft null. Ohne Kraft ändert sich weder der Betrag noch die Richtung der Geschwindigkeit.",
+   "coach": [
+    "Alles richtig und gut begründet. Du hast Längsstrecke und Umfang verglichen statt Längsstrecke und Radius, den Kreis über den Queranteil erklärt und die Gerade sauber mit F = 0 begründet. Bei Teil 2 stimmt auch dein Zusatz mit der 18-mm-Strecke in der Seitenansicht des reinen Kreises.\n\nDamit ist diese Aufgabe erledigt. Fürs Lernziel fehlt noch, eine Eintrittsgeschwindigkeit selbst aus dem Winkel zu zerlegen und die Schraubenbahn mit der Lorentzkraft zu erklären. Beides steckt hier drin:\n\n**Schräg gegen das Feld**\n\nEin positiv geladenes Ion tritt mit v = 40 km/s in ein homogenes, zeitlich konstantes Magnetfeld ein. Seine Geschwindigkeit bildet mit der Feldrichtung einen Winkel von 150°. Weitere Kräfte wirken nicht.\n\n1. Berechne den Anteil längs des Feldes (mit Vorzeichen) und den Betrag quer dazu.\n2. Erkläre mit der Lorentzkraft, warum eine Schraubenbahn entsteht: Was passiert quer zum Feld, was längs, und was geschieht mit dem Tempo?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Zerlegung**\n- längs: v∥ = 40 km/s · cos 150° = 40 · (−0,866) ≈ **−34,6 km/s**. Das Minus heißt, dass sich das Ion entgegen der Feldrichtung bewegt.\n- quer: v⊥ = 40 km/s · sin 150° = 40 · 0,5 = **20 km/s**\n\nCheck: √(34,6² + 20²) = √(1197 + 400) ≈ 40 km/s, passt.\n\n**2. Warum eine Schraubenbahn?**\nDie Lorentzkraft F = q · v × B steht immer senkrecht auf v und auf B.\n\n- **Quer zum Feld:** Nur v⊥ trägt zur Kraft bei, mit F = q · v⊥ · B. Die Kraft liegt in der Ebene senkrecht zum Feld und steht senkrecht auf v⊥. Sie ändert also nur die Richtung von v⊥, nicht den Betrag. Weil v⊥ und B gleich groß bleiben, ist auch die Kraft konstant groß und wirkt als Zentripetalkraft. Die Querbewegung ist deshalb ein Kreis.\n- **Längs zum Feld:** Die Kraft hat keine Komponente in Feldrichtung, weil sie senkrecht auf B steht. Also bleibt v∥ = −34,6 km/s konstant, und das Ion läuft gleichförmig entgegen der Feldrichtung.\n- **Zusammen:** Ein Kreis quer plus gleichförmiges Vorrücken längs ergibt eine Schraubenbahn mit konstanter Ganghöhe.\n- **Tempo:** Es bleibt bei 40 km/s. Die Kraft steht immer senkrecht zur Geschwindigkeit und verrichtet deshalb keine Arbeit, sodass sich die kinetische Energie nicht ändert. Nur die Richtung von v ändert sich.",
+   "coach": [
+    "Das stimmt vollständig. Du hast die Komponenten mit richtigem Vorzeichen berechnet und über den Betrag geprüft. Auch die Schraubenbahn hast du sauber begründet: Die Kraft lenkt quer zum Feld auf eine Kreisbahn, längs bleibt v∥ konstant, und ohne Arbeit bleibt das Tempo gleich. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\nIn dieser Einheit ist 1 Lernkarte fällig. Danach wäre die Prüfungsaufgabe „Passt der Ionenstrahl durch die Öffnung?“ an der Reihe.\n\nMöchtest du zuerst die Karte wiederholen und dann weitermachen, oder hast du noch Fragen zu den Schraubenbahnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6b985612-8ced-5a76-a6cc-f734b92ec7da"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Passt der Ionenstrahl durch die Öffnung?\n\nDas ist eine **Prüfungsaufgabe mit maximal 15 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab.\n\n---\n\nEine Simulation prüft den Platzbedarf eines schmalen Ionenstrahls in einem zeitlich konstanten homogenen Magnetfeld nach rechts. Die Ionen sind viel langsamer als das Licht, und keine weiteren Kräfte wirken auf sie.\n\n**A.** Mit welchen Geschwindigkeitsanteilen längs und quer zum Feld ist das Ion eingetreten? In der Ansicht entlang der Feldachse läuft es in $3{,}3\\,\\mu\\mathrm s$ anderthalbmal um einen Kreis mit Durchmesser $28\\,\\mathrm{mm}$. In derselben Zeit wandert es in der Seitenansicht $66\\,\\mathrm{mm}$ nach links. Rekonstruiere daraus auch den ungefähren Winkel zur Feldrichtung.\n\n**B.** Bei einem anderen Ion ergibt der rein senkrechte Eintritt einen Bahndurchmesser von $68\\,\\mathrm{mm}$. Dasselbe Ion soll bei unverändertem Gesamttempo im selben Feld schräg durch eine runde Öffnung von $65\\,\\mathrm{mm}$ Durchmesser fliegen. Die Öffnung liegt quer zum Feld und ist auf die Schraubenachse zentriert. Der Längsanteil beträgt nun fünf Dreizehntel des Gesamttempos. Entscheide mit einer Rechnung, ob das Ion den Rand berührt. Wie groß ist der kleinste Abstand zum Rand in der Öffnungsebene?\n\n**C.** Eine längere Anordnung hat drei Öffnungen. Ein Ion passiert die ersten beiden im Abstand von genau einem Umlauf und legt dabei axial $39\\,\\mathrm{mm}$ zurück. Die dritte liegt axial weitere $46\\,\\mathrm{mm}$ in derselben Richtung. „Das Magnetfeld zieht das Ion mit der Zeit stärker vorwärts. Auch die dritte Öffnung erreicht es genau einen Umlauf später.“ Prüfe beide Aussagen im Modell und begründe dein Urteil. Wie weit vor oder hinter der dritten Öffnung ist das Ion nach diesem Umlauf, gemessen längs der Achse?\n\n**D.** Bei der Endkontrolle zeigen zwei bewegte Ionen in der Ansicht entlang des Feldes verschiedene Spuren: eines bleibt während der ganzen Beobachtung ein Punkt, das andere zeichnet einen Kreis. Welche räumliche Bahn ist damit schon eindeutig? Begründe für beide Spuren die möglichen Bahnformen über die Lorentzkraft. Welche einzelne Beobachtung von der Seite würde beim zweiten Ion die Mehrdeutigkeit auflösen?\n\n**E.** Das Ion aus C hat $m/|q|=1{,}04\\cdot10^{-7}\\,\\mathrm{kg/C}$ und längs des Feldes das Tempo $30\\,\\mathrm{km/s}$. Wie groß ist die Flussdichte? Auf welchen Wert müsste man sie einstellen, damit dasselbe Ion bei gleicher Eintrittsgeschwindigkeit je Umlauf $52\\,\\mathrm{mm}$ vorankommt? Begründe, warum das Feld dafür stärker oder schwächer sein muss."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b39ae8fb-4358-5866-8adf-3d5365368eeb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Geschwindigkeitsanteile und Winkel**\n- Umlaufzeit: 3,3 µs / 1,5 = 2,2 µs\n- Radius: 14 mm, Umfang: 2π · 14 mm ≈ 87,96 mm\n- quer: v⊥ = 87,96 mm / 2,2 µs ≈ **40,0 km/s**\n- längs: v∥ = −66 mm / 3,3 µs = **−20 km/s** (nach links, also gegen das Feld)\n- Winkel: tan β = 40/20 = 2, also β ≈ 63,4° zur Richtung nach links. Zur Feldrichtung (rechts) ist **α = 180° − 63,4° ≈ 117°**.\n- Check: α liegt über 90°, das passt zur Bewegung gegen das Feld.\n\n**B. Öffnung**\n- Senkrechter Eintritt: r₀ = 34 mm = m·v/(|q|B)\n- v∥ = 5/13 · v, also v⊥ = √(1 − 25/169) · v = 12/13 · v\n- r ist proportional zu v⊥: r = 12/13 · 34 mm ≈ 31,4 mm\n- Radius der Öffnung: 32,5 mm. Die Schraubenachse geht durch die Mitte.\n- Abstand zum Rand: 32,5 mm − 31,4 mm ≈ **1,1 mm**\n\nDas Ion **berührt den Rand nicht** (als punktförmig betrachtet).\n\n**C. Drei Öffnungen**\n- „Zieht stärker vorwärts“ ist **falsch**. F = q·v×B steht immer senkrecht auf B und hat daher keine Komponente längs des Feldes. v∥ bleibt konstant. Die Kraft verrichtet auch keine Arbeit, das Tempo bleibt also gleich.\n- „Dritte Öffnung genau einen Umlauf später“ ist **falsch**. Bei konstantem B und v ist die Umlaufzeit konstant und das Ion kommt pro Umlauf immer 39 mm voran. Die dritte Öffnung ist aber 46 mm entfernt.\n- Nach einem weiteren Umlauf ist das Ion **7 mm vor der dritten Öffnung** (46 mm − 39 mm).\n\n**D. Endkontrolle**\n- **Punkt:** Eindeutig ist hier die Bahn, nämlich eine Gerade parallel zur Feldachse. Das Ion bewegt sich, aber nicht quer, also ist v⊥ = 0. Damit ist v parallel oder antiparallel zu B, F = |q|·v·B·sin α = 0, und es fliegt geradlinig gleichförmig. Die Flugrichtung (mit oder gegen das Feld) ist damit noch offen.\n- **Kreis:** Hier ist v⊥ ≠ 0, und die Lorentzkraft |q|·v⊥·B wirkt als Zentripetalkraft. Längs wirkt keine Kraft, v∥ ist konstant und kann null oder ungleich null sein. Möglich sind also ein **ebener Kreis** (v∥ = 0) oder eine **Schraubenbahn** (v∥ ≠ 0).\n- **Beobachtung von der Seite:** Ich prüfe, ob sich die axiale Position nach einem vollen Umlauf verschoben hat. Ohne Verschiebung ist es ein Kreis, mit Verschiebung eine Schraube.\n\n**E. Flussdichte**\n- Aus C: T = 39 mm / 30 km/s = 1,3 µs\n- T = 2π·m/(|q|·B), also B = 2π · 1,04·10⁻⁷ kg/C / 1,3·10⁻⁶ s ≈ **0,503 T**\n- Für 52 mm: T' = 52 mm / 30 km/s ≈ 1,733 µs\n- B' = 2π · 1,04·10⁻⁷ / 1,733·10⁻⁶ T ≈ **0,377 T**\n- Das Feld muss **schwächer** sein. v∥ bleibt bei gleicher Eintrittsgeschwindigkeit gleich, für mehr Weg je Umlauf braucht das Ion also eine längere Umlaufzeit. Wegen T ~ 1/B heißt das kleineres B.\n- Check: B'/B = 39/52 = 3/4, passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Einschätzung hast du die Prüfung sicher gemeistert, und sie ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Eintrittsbewegung | 3/3 | Quer die durchlaufene Kreisstrecke genutzt, v⊥ ≈ 40 km/s, v∥ = −20 km/s, α ≈ 117° zur Feldrichtung |\n| **B** Öffnung | 3/3 | Radius mit dem Queranteil 12/13 skaliert, ca. 1,1 mm Abstand zum Rand |\n| **C** Drei Öffnungen | 3/3 | Beide Aussagen mit dem kraftfreien Längsvorschub widerlegt, 7 mm *vor* der Öffnung |\n| **D** Endkontrolle | 3/3 | Gerade, Kreis und Schraube über die Lorentzkraft unterschieden und eine passende Seitenbeobachtung genannt |\n| **E** Flussdichte | 3/3 | B ≈ 0,503 T und B′ ≈ 0,377 T, mit Begründung für das schwächere Feld |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen damit überein. In B vergleicht sie die Durchmesser (etwa 62,8 mm gegen 65 mm) und halbiert die Differenz, du hast die Radien verglichen. In D genügt ihr der Vergleich der axialen Position zu zwei verschiedenen Zeiten. Dein voller Umlauf erfüllt das.\n\nIn dieser Einheit ist 1 Lernkarte fällig. Danach würde es mit „Hall-Effekt anwenden“ weitergehen.\n\nPasst das so für dich, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+      "expectedStateVersion": 74,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b39ae8fb-4358-5866-8adf-3d5365368eeb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 16.3
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hall-Effekt anwenden\n\nHier geht es darum, wie ein kleines stromdurchflossenes Plättchen ein Magnetfeld messen kann.\n\n**Die Kernidee:** Die Lorentzkraft drängt die driftenden Ladungsträger zu einer Seitenkante. Dort sammelt sich Ladung, und es entsteht ein elektrisches Querfeld, das dagegenhält. Sind beide Kräfte gleich groß, bleibt zwischen den Kanten eine konstante Spannung, die **Hall-Spannung**.\n\n**Probier dich an dieser Aufgabe: Eine breitere Hall-Probe**\n\nEin Hall-Plättchen mit einer beweglichen Trägersorte hat die Dicke $0{,}24\\,\\mathrm{mm}$, die Breite $3{,}6\\,\\mathrm{mm}$ und die Trägerdichte $8{,}0\\cdot10^{21}\\,\\mathrm{m^{-3}}$. Bei $I=14\\,\\mathrm{mA}$ liegt ein homogenes Feld von $0{,}28\\,\\mathrm T$ senkrecht zur Platte. Der Ladungsbetrag ist $1{,}60\\cdot10^{-19}\\,\\mathrm C$.\n\n1. Wie groß ist die Spannung zwischen den Seitenkanten?\n2. Eine breitere Probe aus demselben Material hat die gleiche Dicke. Wird die Spannung bei gleichem Strom und Feld größer? Erkläre.\n\nVersuch es gern vom Kräftegleichgewicht aus. Wenn dir das neu ist, erkläre ich dir die Herleitung zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2
+   }
+  }
+ ]
+}

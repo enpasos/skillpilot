@@ -1,0 +1,1380 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ac9ab65e-c414-5550-b78a-edda0cc002b4",
+ "label": "the-period-of-a-mass-on-a-spring",
+ "title": "Der Takt eines Federpendels",
+ "taskId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+ "contentSha256": "sha256:f3045235ecb9e3b9368bb4d2b900f3b4c9ab1721b8349dfe23a74b8f4cd17192",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:362d873780a5a68bd90a8e464ade1288ffab63b82535e5de0a2e9123bd5f0d20"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 21,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 10,
+  "sequence": [
+   "induction-in-a-moving-loop-of-wire",
+   "induced-emf-and-lenz-s-law",
+   "the-period-of-a-mass-on-a-spring",
+   "elastic-potential-energy-and-the-motion-of-a-trolley-on-a-spring",
+   "energy-transfers-in-an-oscillating-circuit",
+   "how-a-wave-travels",
+   "wavefronts-at-boundaries-and-openings",
+   "destructive-interference-and-standing-waves",
+   "the-electromagnetic-spectrum",
+   "linear-polarisation-of-light"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 126,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q2-gk/manual/walk-manual-transcript-126.json",
+   "finalSha256": "sha256:61d0470decbfe272d4105a6b031c842877cf1efa947aef2b7733ed1c2231b966",
+   "sha256": "sha256:d0a2e1caa9d3df4a28a8e729b12d034069894c122c5c6d846a385260fc6333bd",
+   "bytes": 400349,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 113,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+     "completed": true,
+     "turn": 28,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+     "completed": true,
+     "turn": 34,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+     "completed": true,
+     "turn": 39,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 30,
+   "conversation": 5,
+   "stoppedAtGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 31,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:b3b172fcf45542c0c91487ac8d7ae32d29f8dfbadb005dce92fde9b236ae6a8f",
+    "rubricRevision": "sha256:a4bf6c9458d5a874636600ccbd29a9b1f5461939a5d3b80cee69d4dafe7677d2",
+    "fingerprint": "sha256:9eb43c185e5f92069fdd2d5ebb77d242732ef6ee7b883b4165bd96db6a1b8a2e",
+    "passedAt": "2026-12-25T17:53:05.079143Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:b3b172fcf45542c0c91487ac8d7ae32d29f8dfbadb005dce92fde9b236ae6a8f",
+    "rubricRevision": "sha256:a4bf6c9458d5a874636600ccbd29a9b1f5461939a5d3b80cee69d4dafe7677d2",
+    "fingerprint": "sha256:9eb43c185e5f92069fdd2d5ebb77d242732ef6ee7b883b4165bd96db6a1b8a2e",
+    "passedAt": "2026-12-25T17:53:05.079143Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+   "toTitle": "Energie und Energieerhaltung in Schwingungen",
+   "to": {
+    "block": "elastic-potential-energy-and-the-motion-of-a-trolley-on-a-spring",
+    "unitId": "4c092e35-2727-52c4-8a84-0b8afc66e102"
+   },
+   "turn": 43,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 29,
+   "goalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:49:53.791Z",
+   "endedAt": "2026-12-25T17:50:46.875Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:50:47.352Z",
+   "endedAt": "2026-12-25T17:53:20.743Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d03f1cb6-c224-53db-ad91-76cc7827978d": "Harmonische Schwingung verstehen",
+  "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e": "Charakteristische Schwingungsgrößen",
+  "e5843313-d5b4-590c-95c0-e770c7d8ad67": "Die Periodendauer eines Federpendels bestimmen",
+  "47643ee5-69da-5ea7-9dff-530bbd0b5ac2": "Fährt der Wagen im Takt des Metronoms?",
+  "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d": "Energie und Energieerhaltung in Schwingungen",
+  "4a7cbe83-b694-57d3-85ce-1eeca418daaf": "Spektrum elektromagnetischer Wellen",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2",
+  "bf559969-a05c-58b5-82c5-3d719d96555d": "Erzeugung und Ausbreitung harmonischer mechanischer Wellen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8114,
+  "learnerUsd": 0.1393,
+  "totalUsd": 0.9507
+ },
+ "startedAt": "2026-12-25T17:49:53.791Z",
+ "finishedAt": "2026-12-25T17:53:20.743Z",
+ "transcript": [
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Harmonische Schwingung verstehen\n\n**Periodisch** ist eine Bewegung, die sich immer nach derselben Zeit wiederholt, der **Periodendauer** $T$. **Harmonisch** ist sie erst, wenn die Auslenkung $s$ (der Abstand von der Ruhelage, mit Vorzeichen) dabei einer Sinuskurve folgt:\n\n- Start in der Mitte: $s(t) = \\hat{s}\\cdot\\sin\\!\\left(360^\\circ\\cdot\\dfrac{t}{T}\\right)$\n- Start am Umkehrpunkt: dasselbe mit dem Kosinus\n\n$\\hat{s}$ ist die größte Auslenkung, die Amplitude. Die Sinuskurve ist ein Modell. Ob eine wirkliche Bewegung dazu passt, entscheiden Messwerte **zwischen** den Umkehrpunkten, denn dieselbe Periodendauer allein beweist nichts.\n\n**Aufgabe: Ungleichmäßig und trotzdem harmonisch?**\n\nIm Foyer eines Museums schwingt ein Fadenpendel, eine schwere Kugel an einem langen Seil, mit kleinen Winkeln. Ein Video zeigt sie vor einem Maßstab, abgelesen wurde auf $1\\,\\mathrm{cm}$ genau. Bei $0\\,\\mathrm s$ geht die Kugel nach rechts durch die Mitte, bei $2{,}0\\,\\mathrm s$ kehrt sie rechts um, bei $8{,}0\\,\\mathrm s$ geht sie wieder nach rechts durch die Mitte.\n\n| Zeit in $\\mathrm s$ | $0$ | $0{,}5$ | $1{,}0$ | $1{,}5$ | $2{,}0$ |\n|---|---:|---:|---:|---:|---:|\n| Auslenkung in $\\mathrm{cm}$ | $0$ | $15$ | $28$ | $37$ | $40$ |\n\nEine Besucherin meint: „In der ersten halben Sekunde schafft die Kugel $15\\,\\mathrm{cm}$, in der letzten vor der Umkehr nur $3\\,\\mathrm{cm}$. So ungleichmäßig schwingt nichts harmonisch.“\n\n1. Prüfe das mit dem Sinusmodell.\n2. Was zeigt die Messung noch nicht?\n\nHilfswerte: $\\sin(22{,}5^\\circ)\\approx0{,}38$, $\\sin(45^\\circ)\\approx0{,}71$, $\\sin(67{,}5^\\circ)\\approx0{,}92$\n\nWenn dir etwas davon neu ist, frag gern, dann rechne ich es dir erst an einem anderen Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a7cbe83-b694-57d3-85ce-1eeca418daaf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Harmonische Schwingung verstehen\n\n**Die Ausgangsfrage:** Ein Wagen hängt an einer Feder und rollt fast reibungsfrei waagerecht hin und her. Die Auslenkung $s$ ist sein Abstand von der Ruhelage, nach rechts positiv. In einem Video ist er alle $2{,}4\\,\\mathrm s$ wieder ganz rechts, bei $s = 60\\,\\mathrm{mm}$.\n\nEr bewegt sich also **periodisch**: Alles wiederholt sich nach derselben Zeit. **Harmonisch** heißt die Schwingung aber erst, wenn $s$ über der Zeit $t$ einer Sinuskurve folgt.\n\n**Deine erste Idee:** Ein zweiter Wagen wird von einem Motor mit gleichbleibendem Tempo zwischen denselben Umkehrpunkten hin- und hergefahren, ebenfalls mit $2{,}4\\,\\mathrm s$ pro Durchgang.\n\n1. Wie sieht sein $t$-$s$-Diagramm im Vergleich zu einer Sinuskurve aus?\n2. Was würdest du messen, um die beiden Wagen zu unterscheiden?\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann gehen wir es zuerst zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a7cbe83-b694-57d3-85ce-1eeca418daaf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Beim Motorwagen ist das t-s-Diagramm eine Zickzacklinie aus geraden Stücken mit spitzen Ecken an den Umkehrpunkten, weil er gleich schnell fährt. Eine Sinuskurve ist dagegen oben und unten rund und in der Mitte am steilsten.\n\nZum Unterscheiden würde ich die Geschwindigkeit nahe der Ruhelage und nahe den Umkehrpunkten messen, oder die Auslenkung nach einer Achtelperiode, also nach 0,3 s. Beim Motorwagen wäre man von der Mitte aus dann bei 30 mm, beim Federwagen schon weiter, ungefähr bei 42 mm.",
+   "coach": [
+    "**Das stimmt, und gut begründet.** Der Motorwagen ergibt eine Zickzacklinie, die Sinuskurve ist an den Umkehrpunkten rund und in der Mitte am steilsten. Auch deine Zahlen passen: $0{,}3\\,\\mathrm s$ nach der Mitte ist der Motorwagen bei $30\\,\\mathrm{mm}$, das Sinusmodell liefert $60\\,\\mathrm{mm}\\cdot\\sin 45^\\circ\\approx 42\\,\\mathrm{mm}$. Gleiche Periodendauer und gleiche Umkehrpunkte reichen also nicht, erst die Werte dazwischen entscheiden.\n\n**Jetzt prüfst du selbst eine echte Messung.**\n\nIm Foyer eines Museums schwingt ein Fadenpendel, eine schwere Kugel an einem langen Seil, mit kleinen Winkeln. Ein Video zeigt sie vor einem Maßstab, abgelesen wurde auf $1\\,\\mathrm{cm}$ genau. Bei $0\\,\\mathrm s$ geht die Kugel nach rechts durch die Mitte, bei $2{,}0\\,\\mathrm s$ kehrt sie rechts um, bei $8{,}0\\,\\mathrm s$ geht sie wieder nach rechts durch die Mitte.\n\n| Zeit in $\\mathrm s$ | $0$ | $0{,}5$ | $1{,}0$ | $1{,}5$ | $2{,}0$ |\n|---|---:|---:|---:|---:|---:|\n| Auslenkung in $\\mathrm{cm}$ | $0$ | $15$ | $28$ | $37$ | $40$ |\n\nEine Besucherin meint: „In der ersten halben Sekunde schafft die Kugel $15\\,\\mathrm{cm}$, in der letzten vor der Umkehr nur $3\\,\\mathrm{cm}$. So ungleichmäßig schwingt nichts harmonisch.“\n\n1. Prüfe das mit dem Sinusmodell.\n2. Was zeigt die Messung noch **nicht**?\n\nHilfswerte: $\\sin(22{,}5^\\circ)\\approx0{,}38$, $\\sin(45^\\circ)\\approx0{,}71$, $\\sin(67{,}5^\\circ)\\approx0{,}92$"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Prüfung mit dem Sinusmodell**\n\nVon der Mitte (0 s) bis zur Umkehr (2,0 s) vergeht eine Viertelperiode, also ist T = 8,0 s. Das passt dazu, dass die Kugel bei 8,0 s wieder nach rechts durch die Mitte geht. Die Amplitude ist A = 40 cm.\n\nModell: s(t) = 40 cm · sin(360° · t / 8,0 s), also 22,5° je halbe Sekunde.\n\n| t in s | Modell | gemessen |\n|---|---|---|\n| 0 | 0 cm | 0 cm |\n| 0,5 | 40 · 0,38 ≈ 15,2 cm | 15 cm |\n| 1,0 | 40 · 0,71 ≈ 28,4 cm | 28 cm |\n| 1,5 | 40 · 0,92 ≈ 36,8 cm | 37 cm |\n| 2,0 | 40 cm | 40 cm |\n\nAlle Abweichungen sind kleiner als die Ablesegenauigkeit von 1 cm. Die Besucherin hat also nicht recht: Dass die Kugel erst 15 cm und am Ende nur noch 3 cm in einer halben Sekunde schafft, ist genau das, was eine Sinuskurve erwarten lässt. Sie ist in der Mitte am steilsten und wird zur Umkehr hin flach. Ungleichmäßige Geschwindigkeit spricht also nicht gegen harmonisch.\n\n**2. Was die Messung noch nicht zeigt**\n\n- Gemessen wurde nur die erste Viertelperiode. Ob der Rückweg und die linke Seite auch zum Sinus passen, ist nicht geprüft. Vom Rest kennen wir nur den Mittendurchgang bei 8,0 s.\n- Ob die Amplitude über viele Perioden gleich bleibt oder durch Dämpfung kleiner wird, sieht man nicht.\n- Die Werte passen nur im Rahmen von etwa 1 cm. Kleinere Abweichungen vom Sinus könnten unbemerkt bleiben.",
+   "coach": [
+    "**Sehr gut gelöst: „Harmonische Schwingung verstehen“ ist geschafft und gespeichert.**\n\n- **Modell aufgestellt:** $T = 8{,}0\\,\\mathrm s$ hast du richtig aus der Viertelperiode erschlossen und mit dem Mittendurchgang bei $8{,}0\\,\\mathrm s$ abgeglichen.\n- **Mit der Messung verglichen:** Alle Abweichungen liegen unter $1\\,\\mathrm{cm}$, das Sinusmodell passt also im Rahmen der Ablesegenauigkeit.\n- **Aussage widerlegt:** Eine ungleichmäßige Geschwindigkeit gehört zur harmonischen Schwingung: schnell in der Mitte, langsam an der Umkehr.\n- **Grenzen erkannt:** Nur eine Viertelperiode, keine Aussage zur Dämpfung, begrenzte Genauigkeit.\n\nAls Ergänzung: Die Messung gilt auch nur für diese **kleinen Winkel**. Bei großen Auslenkungen folgt ein Fadenpendel dem Sinusmodell nicht mehr so gut.\n\nAls Nächstes kommen die **charakteristischen Schwingungsgrößen**: Auslenkung, Amplitude, Periodendauer und Frequenz. Einiges davon hast du eben schon benutzt. Wollen wir damit weitermachen, oder hast du noch Fragen zur harmonischen Schwingung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Charakteristische Schwingungsgrößen\n\nVier Größen beschreiben eine harmonische Schwingung: **Auslenkung, Amplitude, Periodendauer und Frequenz**. Amplitude und Periodendauer hast du eben schon benutzt. Jetzt geht es darum, sie genau zu fassen.\n\n**Ein Beispiel:** Ein Federwagen fährt nach rechts durch die Mitte und ist $0{,}7\\,\\mathrm s$ später zum ersten Mal wieder dort. Sein rechter Umkehrpunkt liegt $45\\,\\mathrm{mm}$ von der Mitte entfernt.\n\n1. Ist nach diesen $0{,}7\\,\\mathrm s$ eine volle Schwingung vorbei? Bestimme die Periodendauer $T$.\n2. Erkläre in eigenen Worten, was **Auslenkung** und **Amplitude** sind und worin sie sich unterscheiden.\n3. Was gibt die **Frequenz** $f$ an? Berechne sie und begründe, warum $f = \\frac1T$ gilt.\n\nDanach schauen wir uns an, wie diese Größen in der Gleichung $s(t)$ stecken. Wenn du bei einem Begriff unsicher bist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a7cbe83-b694-57d3-85ce-1eeca418daaf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Charakteristische Schwingungsgrößen\n\nEs gehört zur Einheit „Der Takt eines Federpendels“. Falls du daran schon gearbeitet hast: Frühere Gespräche sehe ich nicht. Was hast du dazu bereits selbst gelöst?\n\nWenn du neu einsteigst, beginnen wir mit diesem Beispiel:\n\nEin Federwagen schwingt harmonisch hin und her. Er fährt **nach rechts** durch die Mitte und ist 0,7 s später wieder in der Mitte.\n\n**Ist damit eine ganze Schwingung vorbei? Wie lang ist die Periodendauer T, und warum?**\n\nSag einfach deine erste Idee, auch wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung zu Auslenkung, Amplitude, Periodendauer und Frequenz möchtest, gebe ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a7cbe83-b694-57d3-85ce-1eeca418daaf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Nein, das ist erst eine halbe Schwingung, denn nach 0,7 s fährt der Wagen wieder durch die Mitte, aber jetzt nach links. Eine ganze Schwingung ist erst vorbei, wenn er wieder in derselben Richtung durch die Mitte kommt, also ist T = 2 · 0,7 s = 1,4 s.",
+   "coach": [
+    "Genau richtig, und gut begründet. Nach 0,7 s ist der Ort zwar derselbe, die Fahrtrichtung aber nicht. Erst wenn beides wieder stimmt, ist eine Schwingung vollständig, hier also nach **T = 1,4 s**.\n\nJetzt nimmst du eine Gleichung dazu:\n\n**Was sagt die Gleichung über die Schwingtür?**\n\nEine Schwingtür pendelt nach einem Stoß harmonisch zwischen Flur und Zimmer, Reibung vernachlässigen wir. Für die Auslenkung ihrer Kante aus der geschlossenen Stellung gilt\n\n$$s(t)=30\\,\\mathrm{cm}\\cdot\\sin\\left(\\frac{2\\pi}{2{,}6\\,\\mathrm s}\\cdot t\\right)$$\n\nzum Flur hin positiv.\n\n1. Erkläre, was 30 cm und 2,6 s für die Tür bedeuten.\n2. Wann steht die Kante zum ersten Mal am weitesten im Zimmer?\n3. Jemand sieht die Tür alle 1,3 s durch die geschlossene Stellung gehen und nennt als Frequenz $\\frac{1}{1{,}3\\,\\mathrm s}\\approx 0{,}77\\,\\mathrm{Hz}$. Prüfe das.\n\nSchreib jeweils kurz dazu, wie du darauf kommst. Wenn dir an der Gleichung etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **30 cm** ist die Amplitude: So weit kommt die Kante höchstens aus der geschlossenen Stellung, zum Flur und auch ins Zimmer. Der Sinus liegt ja nur zwischen -1 und +1. Von ganz außen im Flur bis ganz außen im Zimmer sind es also 60 cm.\n**2,6 s** ist die Periodendauer: Bei t = 2,6 s steht im Sinus genau 2π, dann ist eine ganze Schwingung vorbei und die Tür bewegt sich wieder wie am Anfang.\n\n2. Zum Flur ist positiv, also heißt \"am weitesten im Zimmer\" s = -30 cm. Dafür muss der Sinus -1 sein, das ist zum ersten Mal beim Winkel 3π/2 der Fall:\n(2π / 2,6 s) · t = 3π/2, also t = ¾ · 2,6 s = **1,95 s**.\nProbe: Bei 0,65 s ist sie ganz im Flur, bei 1,3 s wieder zu, bei 1,95 s ganz im Zimmer. Passt.\n\n3. Das stimmt nicht. Alle 1,3 s geht die Tür zwar durch die geschlossene Stellung, aber abwechselnd in Richtung Zimmer und in Richtung Flur. Das ist wie beim Federwagen nur eine halbe Schwingung. Also ist T = 2,6 s und f = 1/2,6 s ≈ **0,38 Hz**, halb so viel wie behauptet.",
+   "coach": [
+    "Alle drei Teile stimmen, auch die Begründungen. Stark ist vor allem deine Probe bei Teil 2 und dass du bei Teil 3 mit der Bewegungsrichtung argumentiert hast.\n\nZum Abschluss des Ziels fehlen mir nur noch zwei Dinge von dir: was **Auslenkung** und **Frequenz** allgemein bedeuten und warum **f = 1/T** gilt.\n\n**Die Boje im Hafen**\n\nEine Boje schwingt harmonisch auf und ab, mit einer Amplitude von 20 cm. Nach oben zählt positiv. In 10 s macht sie genau 4 volle Schwingungen. In einem bestimmten Moment ist s = −12 cm.\n\n1. Was sagt s = −12 cm über die Boje? Worin unterscheidet sich die Auslenkung allgemein von der Amplitude?\n2. Was gibt die Frequenz an, und wie groß ist sie hier?\n3. Erkläre in eigenen Worten, warum f = 1/T gilt. Du kannst dafür die Zahlen der Boje benutzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **s = −12 cm** heißt, dass die Boje in diesem Moment 12 cm **unter** ihrer Ruhelage ist (nach oben zählt positiv). Ob sie gerade steigt oder sinkt, sagt der Wert allein nicht.\nDie **Auslenkung** ist der momentane Abstand von der Ruhelage mit Vorzeichen für die Richtung, sie ändert sich also ständig. Die **Amplitude** ist die größte Auslenkung, hier fest 20 cm und immer positiv. s liegt also immer zwischen −20 cm und +20 cm.\n\n2. Die **Frequenz** gibt an, wie viele volle Schwingungen pro Sekunde passieren:\nf = 4 / 10 s = **0,4 Hz**.\n\n3. 4 Schwingungen dauern 10 s, also dauert eine T = 10 s / 4 = 2,5 s. Die Frequenz fragt umgekehrt, wie oft diese 2,5 s in eine Sekunde passen: 1 s / 2,5 s = 0,4 Schwingungen pro Sekunde. Allgemein: Wenn eine Schwingung die Zeit T braucht, schafft man in 1 s genau 1 s / T Schwingungen, deshalb ist **f = 1/T**.\nProbe: f · T = 0,4 Hz · 2,5 s = 1. Passt.",
+   "coach": [
+    "**Das Lernziel „Charakteristische Schwingungsgrößen“ ist geschafft und gespeichert.** 🎉\n\nDu hast selbstständig gezeigt, dass du Folgendes kannst:\n- **Auslenkung und Amplitude** klar trennen. Dein Hinweis, dass s = −12 cm allein noch nicht verrät, ob die Boje steigt oder sinkt, war besonders gut.\n- **Periodendauer und Frequenz** bestimmen und **f = 1/T** begründen.\n- **Die Schwingungsgleichung deuten**, also Amplitude und Periodendauer ablesen und den Zeitpunkt der größten Auslenkung ins Zimmer finden.\n\nIn dieser Einheit sind jetzt **2 Lernkarten fällig**. Danach geht es mit „Die Periodendauer eines Federpendels bestimmen“ weiter.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e5843313-d5b4-590c-95c0-e770c7d8ad67"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 2 fälligen Lernkarten sind bereit. Bearbeite sie in der Kartenansicht: erst selbst antworten, dann aufdecken und bewerten.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit der Periodendauer eines Federpendels weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "physics-q2",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Periodendauer eines Federpendels bestimmen\n\nEin Wagen hängt an einer Feder und schwingt reibungsfrei hin und her. Seine Periodendauer hängt von zwei Größen ab:\n\n- der **Masse m**, also wie träge der Wagen ist,\n- der **Federkonstante D**, also wie hart die Feder ist (Kraft pro Auslenkung).\n\nEs gilt\n\n$$T = 2\\pi\\sqrt{\\frac{m}{D}}$$\n\nBevor du damit rechnest, eine Frage zum Überlegen:\n\n**Du gibst dem Wagen die vierfache Masse, Feder und Auslenkung bleiben gleich. Wie ändert sich die Periodendauer, und kannst du das mit Kraft und Trägheit erklären?**\n\nSag einfach deine Idee. Wenn du lieber erst eine ausführliche Erklärung mit Beispiel möchtest, gebe ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e5843313-d5b4-590c-95c0-e770c7d8ad67"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Die Periodendauer verdoppelt sich. Bei gleicher Auslenkung zieht die Feder mit derselben Kraft, aber die vierfache Masse ist viermal so träge, also ist die Beschleunigung an jeder Stelle nur ein Viertel so groß.\n\nFür dieselbe Strecke braucht der Wagen dann doppelt so lange, weil bei s = ½·a·t² ein Viertel von a mit dem Doppelten von t ausgeglichen wird. Das passt zur Formel: √(4m/D) = 2·√(m/D).\n\n(Die Beschleunigung ist ja nicht konstant, deshalb ist das mit ½·a·t² nur ein anschauliches Argument, oder?)",
+   "coach": [
+    "Ja, die Verdopplung stimmt, und dein Einwand auch: **s = ½·a·t² gilt nur bei konstanter Beschleunigung.** Dein Ergebnis lässt sich aber auch ohne diese Formel streng begründen.\n\nStell dir die ursprüngliche Bewegung in halbem Tempo abgespielt vor, wie in Zeitlupe. Der Wagen durchläuft dieselben Orte, hat überall die halbe Geschwindigkeit und ein Viertel der Beschleunigung. Genau dieses Viertel verlangt die vierfache Masse bei unveränderter Federkraft. Die Zeitlupe ist also die tatsächliche Bewegung des schweren Wagens, und T verdoppelt sich. Dass sich a unterwegs ändert, stört dabei nicht.\n\nJetzt kannst du das anwenden:\n\n**Was ändert sich, wenn das Kind schwerer wird?**\n\nEine Babywippe federt auf und ab, Reibung vernachlässigen wir. Dafür darfst du dieselbe Gleichung benutzen wie für den Federwagen. Kind und Sitz haben zusammen die Masse 6,0 kg, und eine Schwingung dauert 0,90 s.\n\n1. Bestimme die Federkonstante.\n2. Einige Monate später sind es 9,0 kg. Ein Vater erwartet: „Anderthalbfache Masse, also anderthalbfache Zeit.“ Prüfe das und erkläre mit Kraft und Trägheit, warum die Schwingung länger dauert.\n3. Hilft es, die Wippe weiter auszulenken, damit eine Schwingung wieder so kurz dauert wie früher? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich stelle T = 2π·√(m/D) nach D um:\nT² = 4π²·m/D, also D = 4π²·m/T²\nD = 4π² · 6,0 kg / (0,90 s)² ≈ **292 N/m**, also rund 2,9 · 10² N/m.\nProbe: 2π·√(6,0/292) s ≈ 0,90 s. Passt.\n\n2. Der Vater hat nicht recht. T wächst nur mit der Wurzel der Masse:\nT_neu = 0,90 s · √1,5 ≈ **1,10 s**. Anderthalbfache Zeit wären 1,35 s.\n\nMit Kraft und Trägheit: Die Wippe ist dieselbe, also ist bei gleicher Auslenkung aus der Ruhelage die rücktreibende Kraft gleich. Die Masse ist aber 1,5-mal so groß, deshalb ist die Beschleunigung an jeder Stelle nur 1/1,5 = 2/3 so groß. Darum dauert es länger. Wie bei deiner Zeitlupe: Läuft die Bewegung √1,5-mal so langsam ab, ist die Beschleunigung 1/(√1,5)² = 1/1,5 so groß, genau wie verlangt. Die Zeit wächst also um √1,5 ≈ 1,22 und nicht um 1,5.\n\n(Die Ruhelage liegt mit dem schwereren Kind tiefer, die Auslenkung messe ich von der neuen Ruhelage aus.)\n\n3. Nein, das hilft nicht. In der Formel kommt die Amplitude nicht vor. Lenkt man z. B. doppelt so weit aus, ist der Weg doppelt so lang, aber an entsprechenden Stellen sind auch Kraft und Beschleunigung doppelt so groß. Der Wagen bzw. die Wippe ist dann überall doppelt so schnell und braucht für eine Schwingung genauso lange. Das gilt, solange die Feder sich harmonisch verhält (Kraft proportional zur Auslenkung).",
+   "coach": [
+    "Alles richtig. Du hast sauber nach D umgestellt, die Erwartung des Vaters mit Rechnung und Begründung widerlegt und die Amplitude gut erklärt. Sehr aufmerksam ist auch dein Hinweis auf die tiefere Ruhelage.\n\nEin Punkt fehlt mir noch von dir, nämlich was eine **härtere Feder** bewirkt.\n\n**Der Motorroller**\n\nEin Roller federt mit Fahrer auf und ab, reibungsfrei idealisiert als Federpendel. Die gefederte Masse beträgt 150 kg, die Federkonstante 12 000 N/m.\n\n1. Wie lange dauert eine Schwingung?\n2. Die Federung wird auf 18 000 N/m härter gestellt. Wird die Periodendauer länger oder kürzer? Erkläre das **mit Kraft und Trägheit**, also nicht nur mit der Formel.\n3. Um welchen Faktor ändert sich T?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** T = 2π·√(m/D) = 2π·√(150 kg / 12 000 N/m) = 2π·√(0,0125 s²) ≈ **0,70 s**.\nEinheiten: kg / (N/m) = kg / (kg/s²) = s², passt.\n\n**2.** Die Periodendauer wird **kürzer**. Bei gleicher Auslenkung aus der Ruhelage zieht oder drückt die härtere Feder mit der 1,5-fachen Kraft zurück (18 000 / 12 000 = 1,5). Die Masse und damit die Trägheit bleibt gleich, also ist die Beschleunigung an jeder Stelle 1,5-mal so groß. Der Roller wird für denselben Weg schneller in Bewegung gesetzt und abgebremst, deshalb dauert eine Schwingung weniger lang.\n\n**3.** T ist proportional zu 1/√D, also\n\nT_neu / T_alt = √(12 000 / 18 000) = √(2/3) ≈ **0,82**.\n\nDie Schwingung dauert also rund 18 % kürzer, nicht um ein Drittel.\nProbe: T_neu = 2π·√(150/18 000) s ≈ 0,57 s, und 0,57 / 0,70 ≈ 0,82. Passt auch zur Zeitlupe andersherum: Läuft alles √1,5-mal so schnell ab, ist die Beschleunigung 1,5-mal so groß.",
+   "coach": [
+    "**„Die Periodendauer eines Federpendels bestimmen“ ist geschafft und gespeichert.** 🎉\n\nDu hast selbstständig gezeigt, dass du\n- **T berechnen** und die Gleichung nach D umstellen kannst,\n- mit Kraft und Trägheit begründen kannst, warum **mehr Masse** die Schwingung verlängert und eine **härtere Feder** sie verkürzt,\n- erklären kannst, warum die **Amplitude** im linearen Bereich keine Rolle spielt.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach kommt die Prüfungsaufgabe **„Fährt der Wagen im Takt des Metronoms?“**, die du allein und ohne Hilfen bearbeitest.\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5843313-d5b4-590c-95c0-e770c7d8ad67",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "47643ee5-69da-5ea7-9dff-530bbd0b5ac2"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Beantworte sie in der Kartenansicht zuerst selbst, dann deck sie auf und bewerte dich.\n\nWenn du fertig bist, schreib **„weiter“**. Dann kommt die Prüfungsaufgabe. Plane dafür etwas Ruhe ein, denn du gibst alle Teile zusammen und ohne Hilfen ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "physics-q2",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fährt der Wagen im Takt des Metronoms?\n\nDas ist eine Prüfungsaufgabe mit **maximal 15 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher prüfe und kommentiere ich nichts.\n\n---\n\n**A.** Vor einem Konzertsaal fahren ein roter und ein blauer Wagen waagerecht hin und her, beide mit der Frequenz $0{,}75\\,\\mathrm{Hz}$. Bei jedem sitzt ein Sensor auf halbem Weg zwischen der Mitte und dem rechten Umkehrpunkt. Er misst auf $0{,}02\\,\\mathrm s$ genau, wie lange der Wagen in jeder Schwingung rechts vom Sensor ist: beim roten $0{,}57\\,\\mathrm s$, beim blauen $0{,}44\\,\\mathrm s$. Im Programmheft steht: „Beide kehren gleichzeitig um, also schwingen beide harmonisch.“ Prüfe das für beide Wagen mit den gemessenen Zeiten. Was weiß man über einen Wagen, der die Prüfung besteht, trotzdem noch nicht?\n\n**B.** Ein Federwagen rollt waagerecht an einer Feder, die auf Zug und Druck gleich reagiert. Er schwingt harmonisch. Reibung vernachlässigen wir hier und in allen weiteren Teilen. Beim Schlag eines Metronoms wird er $15\\,\\mathrm{cm}$ rechts der Mitte losgelassen, beim nächsten Schlag nach $0{,}55\\,\\mathrm s$ soll er erstmals durch die Mitte fahren. Im Entwurf steht $s(t)=15\\,\\mathrm{cm}\\cdot\\cos\\left(\\frac{2\\pi}{1{,}10\\,\\mathrm s}\\cdot t\\right)$, dabei zählt rechts positiv. Wo wäre der Wagen nach dieser Gleichung beim nächsten Schlag? Berichtige die Gleichung, begründe die Änderung und gib die Frequenz an, mit der er schwingen muss.\n\n**C.** Ein zweiter Wagen dieser Art hat leer die Masse $0{,}27\\,\\mathrm{kg}$ und braucht für eine volle Schwingung $1{,}2\\,\\mathrm s$. Das Metronom schlägt jetzt alle $0{,}40\\,\\mathrm s$. Bei einem Schlag wird der Wagen rechts losgelassen, genau beim zweiten Schlag danach soll er zum ersten Mal links umkehren. Wie viel Masse musst du zuladen?\n\n**D.** Auf den beladenen Wagen aus C kommt eine Figur, die seine Masse verdoppelt. Zugleich wird eine Feder mit doppelter Federkonstante eingebaut. Jemand erwartet: „Der Wagen ist jetzt träger, also dauert eine Schwingung länger.“ Prüfe das mit Kraft und Trägheit, ohne $T$ auszurechnen. Wie wäre es, wenn man nur die Feder getauscht hätte?\n\n**E.** Für die Zugabe wird eine neue Feder geprüft. Die Tabelle zeigt die Kraft, mit der sie den Wagen zur Mitte zurücktreibt, rechts und links gleich groß.\n\n| Auslenkung in cm | 5 | 10 | 15 | 20 |\n|---|---:|---:|---:|---:|\n| Kraft in N | 0,8 | 1,6 | 2,4 | 4,2 |\n\nIn der Probe war die Amplitude $10\\,\\mathrm{cm}$, bei der Aufführung sollen es $15\\,\\mathrm{cm}$ sein. Jemand will das Metronom deshalb langsamer stellen, weil der Weg länger wird. Prüfe das und erkläre mit Kraft und Tempo, wie sich der längere Weg auf die Dauer einer Schwingung auswirkt. Gilt dein Ergebnis auch für $20\\,\\mathrm{cm}$?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "47643ee5-69da-5ea7-9dff-530bbd0b5ac2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A. Die Sensorzeiten**\n\nT = 1 / 0,75 Hz ≈ 1,333 s.\n\nHarmonisch heißt s(t) = A·cos(2πt/T), der Sensor sitzt bei s = A/2. Rechts davon ist der Wagen, solange cos(φ) > ½ ist, also für φ zwischen −60° und +60°. Das sind 120° von 360°, also **T/3 ≈ 0,44 s**.\n\n- **Blau:** 0,44 s passt innerhalb von 0,02 s. Er besteht die Prüfung.\n- **Rot:** 0,57 s weicht um etwa 0,13 s ab, viel mehr als die Messungenauigkeit. Er schwingt **nicht harmonisch**.\n\nDas Programmheft liegt also falsch: Gleichzeitiges Umkehren zeigt nur, dass beide im gleichen Takt fahren, aber nicht, *wie* sie sich zwischen den Umkehrpunkten bewegen.\n\nBeim blauen Wagen weiß man trotzdem noch nicht sicher, dass er harmonisch schwingt. Geprüft wurde nur eine Stelle. Eine andere Bewegung könnte dort zufällig auch T/3 ergeben und an anderen Stellen vom Sinus abweichen.\n\n**B. Die Gleichung zum Metronom**\n\nNach dem Entwurf ist bei t = 0,55 s: s = 15 cm · cos(π) = **−15 cm**. Der Wagen wäre also schon ganz links und nicht in der Mitte.\n\nVon ganz rechts bis zum ersten Durchgang durch die Mitte vergeht nur eine Viertelperiode. Also ist T/4 = 0,55 s und **T = 2,20 s**. Im Entwurf wurde 0,55 s als halbe Periode behandelt.\n\n**s(t) = 15 cm · cos(2π/(2,20 s) · t)**\n\nDer Cosinus bleibt, weil der Wagen bei t = 0 ganz rechts ist.\n\n**f = 1/2,20 s ≈ 0,45 Hz**\n\nProbe: s(0,55 s) = 15 cm · cos(π/2) = 0.\n\n**C. Zuladung**\n\nDer zweite Schlag nach dem Loslassen kommt bei 0,80 s. Von rechts bis zum ersten Umkehren links ist es eine halbe Periode, also T = 1,6 s.\n\nWegen T = 2π·√(m/D) ist bei gleicher Feder m proportional zu T²:\n\nm = 0,27 kg · (1,6/1,2)² = 0,27 kg · 16/9 = 0,48 kg\n\nZuladen: 0,48 kg − 0,27 kg = **0,21 kg**\n\n**D. Doppelte Masse und doppelte Federkonstante**\n\nDie Erwartung ist falsch. Der Wagen ist zwar doppelt so träge, aber die neue Feder zieht bei gleicher Auslenkung auch doppelt so stark. Die Beschleunigung a = F/m ist damit an jeder Stelle so groß wie vorher. Bei gleichem Start läuft die Bewegung genauso ab, **die Schwingungsdauer bleibt gleich**.\n\nNur die Feder getauscht: doppelte Kraft bei gleicher Masse, also an jeder Stelle doppelte Beschleunigung. Der Wagen wird schneller in Bewegung gesetzt und abgebremst, **die Schwingung dauert kürzer** (um den Faktor 1/√2).\n\n**E. Die neue Feder**\n\nKraft durch Auslenkung: 0,8/5 = 1,6/10 = 2,4/15 = 0,16 N/cm. Bis 15 cm ist die Kraft also proportional zur Auslenkung (D = 16 N/m), und der Wagen schwingt dort harmonisch.\n\nVon 10 auf 15 cm Amplitude wird der Weg 1,5-mal so lang. An entsprechenden Stellen (z. B. auf halbem Weg nach außen) sind aber auch Kraft und damit Beschleunigung 1,5-mal so groß. Der Wagen ist dort also 1,5-mal so schnell. Weg · 1,5 bei Tempo · 1,5 ergibt **dieselbe Zeit**. Das Metronom darf **nicht** langsamer gestellt werden.\n\n**Für 20 cm gilt das nicht.** Proportional wären 3,2 N, gemessen sind 4,2 N. Außen zieht die Feder stärker zurück, als es zum längeren Weg „passt“. Der Wagen wird dort stärker abgebremst und wieder beschleunigt, als es für gleiche Dauer nötig wäre. Deshalb ist zu erwarten, dass eine Schwingung **kürzer** dauert und die Bewegung nicht mehr harmonisch ist. Wie viel kürzer, kann man aus der Tabelle nicht bestimmen, weil man den Kraftverlauf zwischen 15 und 20 cm nicht kennt. Ich nehme dabei an, dass die Kraft dort nirgends unter die Proportionalität fällt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** 🎉 Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Sensorzeiten | 3 / 3 | Den Vergleichswert T/3 ≈ 0,44 s hergeleitet, nur Blau gelten lassen und benannt, dass bloß eine Stelle geprüft ist. |\n| **B** Gleichung | 3 / 3 | Den alten Ort (−15 cm) angegeben, mit der Viertelperiode auf T = 2,20 s berichtigt, f ≈ 0,45 Hz. |\n| **C** Zuladung | 3 / 3 | T = 1,6 s richtig aus den Schlägen abgelesen, m ∝ T² genutzt, 0,21 kg zugeladen. |\n| **D** Masse und Feder | 3 / 3 | Mit Kraft und Trägheit gezeigt, dass sich beides ausgleicht, und den Fall „nur Feder“ geklärt. |\n| **E** Neue Feder | 3 / 3 | Mit Kraft und Tempo begründet, warum die Dauer gleich bleibt, und bei 20 cm den linearen Bereich verlassen. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen inhaltlich überein. In C rechnet sie zusätzlich über D ≈ 7,40 N/m, dein direkter Weg über das Quadrat ist kürzer und genauso gut. In E warst du sogar etwas genauer: Damit die Schwingung bei 20 cm sicher kürzer wird, muss man etwas über den Kraftverlauf zwischen den Messpunkten annehmen, und das hast du ausdrücklich gesagt.\n\nAls Nächstes käme **„Energie und Energieerhaltung in Schwingungen“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+      "expectedStateVersion": 34,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47643ee5-69da-5ea7-9dff-530bbd0b5ac2",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 18.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energie und Energieerhaltung in Schwingungen\n\nBei einem reibungsfrei schwingenden Federwagen auf waagerechter Bahn sind zwei Energien beteiligt:\n\n- die **Spannenergie** der Feder: $E_\\mathrm{sp}=\\frac12 Ds^2$\n- die **Bewegungsenergie** des Wagens: $E_\\mathrm{k}=\\frac12 mv^2$\n\nOhne Reibung und Antrieb bleibt ihre Summe gleich.\n\nÜberlege zum Einstieg:\n\n**Beschreibe, wie sich die beiden Energien während einer Schwingung ineinander umwandeln. Und warum ist der Wagen an derselben Stelle auf dem Hin- und auf dem Rückweg gleich schnell?**\n\nSag einfach deine Idee. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, zeige ich dir eines."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf559969-a05c-58b5-82c5-3d719d96555d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.3
+   }
+  }
+ ]
+}

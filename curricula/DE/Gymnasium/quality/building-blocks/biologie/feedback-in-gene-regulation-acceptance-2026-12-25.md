@@ -1,7 +1,7 @@
 Verdict: confirmed
-Edition: sha256:7fe7ab452ce1db7ac9edba3cc89f0621fa4075093cf673dad1606a4035ad8cee
+Edition: sha256:3771a2e9783df13f2e10ab4f2097cea7a0d8900f141519510c28decff843799a
 
-Task and rubric: ask for the same (path and feedback type, gene comparison, diagnosis with exclusions, claim test and minimum number).
+Task and rubric: ask for the same.
 
 Omission scripts:
 - `describe-how-a-salt-signal-leads`: 9 of 12, pass mark 10, fails.
@@ -9,8 +9,8 @@ Omission scripts:
 - `infer-the-fault-in-the-network`: 9 of 12, fails.
 - `check-a-conclusion-about-protein-production`: 9 of 12, fails.
 
-Typical misconception: "gene activity falls, so that alone is negative feedback" costs A1; "same total means same molecules / gene off stops translation at once" costs B. Each leaves at most 9.
-
-Fair pass: everything understood, half a mark lost in every step: 4 x 2.5 = 10, passes.
+Typical misconception: gene off means protein production stops at once; B's core rejects it (9, fails).
+Also "a fall in transcription proves feedback": rejected in A1.
+Fair pass: half a mark lost in each step gives 10, passes. Other valid reasons are admitted.
 
 Remaining must fix: none.

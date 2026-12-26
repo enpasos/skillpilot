@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:015cd53331ce373f758c010a62c08ba12fe3225aebc3a5cb0433f97011e68412
+Edition: sha256:a0d57da97d72fe1cd5ac49a3b1cc60a666004c0f676f4c2595735cc9d1f884d7
 
 Real tasks compared (IQB pool, biology):
 - Die Eisenspeicherkrankheit, 2026, basic level, parts 1 and 4.

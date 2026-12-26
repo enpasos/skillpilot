@@ -1,23 +1,21 @@
 Verdict: confirmed
-Edition: sha256:da87aed4fb466dd8662488e2175a81a19cae0b7060d5eb58bedc201e6b074806
+Edition: sha256:766ae4deaa8208e0a042381cf5245fb2ebb94b524be4b550dafdcf32c1b2e899
 
 Path:
-- Goal 1: self-renewal, pluripotent vs. multipotent, lab vs. clinical trial and the source question are correct and factual.
-- Exercise (epidermis): renewal, benefit for a burn patient, separate consent; follows from the lesson. German and English agree.
-- Image fits and gives away no closing solution.
+- Goal 1: division and self-renewal, pluripotent against multipotent, lab comparison, clinical trial with comparison group and origin ethics are taught; the skin exercise practises them. Passable.
 
 Closing task:
-- A1: research value of one sample and its limit; transfer is small (the lesson's sentence applied to a horse).
-- A2 (reverse): barrier experiment; soluble substance, no contact; real transfer.
-- A3: 21 vs 12 (difference 9, lame 9 vs 18) and 24 vs 24 (0); correct.
-- B (interpreting a given argument): time gain against animal pain; transfer from the consent case.
+- A1: goal 1 (origin and research question); transfer is fat against embryonic horse cells and one donor against many.
+- A2: goal 1 (lab comparison); transfer is stem cells acting on other cells across a barrier. Inverse question.
+- A3: goal 1 (medical application); transfer is two group differences over time. 21-12 = 9 and 24-24 = 0 checked.
+- B: goal 1 (ethical evaluation); transfer is pain to a donor animal against waiting. Judges a given argument.
 
 Must fix:
-- None.
+- none
 
 Should improve:
-- A part should use pluripotent/multipotent or the embryonic source; the block's big question is never assessed.
-- Practise one small group comparison at two times before A3, for example in the lesson on clinical trials.
-- Lesson: add that German law restricts work with human embryonic stem cells (permit needed, only certain imported lines).
-- Image: the scales say "Verantwortung für die Zukunft" with a globe; the lesson weighs protection of early life.
-- English package shows the goal image description in German; check that an English alt text exists.
+- No part asks about the ethics of origin (embryo destroyed) that lesson and big question stress; e.g. let A or B also require naming this objection to the horse embryo cells.
+- Lesson or exercise never reads a small group table at two times or names animal pain as a value; one sentence each would prepare A3 and B.
+- A3: say that all horses were lame at the start.
+- B: say that the new samples are again for obtaining stem cells.
+- Goal image shows only embryonic cells; a bone marrow cell would match the big question, and the early embryo could be drawn as a blastocyst with a cavity.

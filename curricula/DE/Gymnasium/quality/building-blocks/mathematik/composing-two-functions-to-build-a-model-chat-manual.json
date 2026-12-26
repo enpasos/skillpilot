@@ -1,0 +1,861 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "1e144cff-1d3f-542b-84b2-9afa5c793f07",
+ "label": "composing-two-functions-to-build-a-model",
+ "title": "Zwei Funktionen zu einem Modell verketten",
+ "taskId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+ "contentSha256": "sha256:9f68ad498e3579d7c98dd8a9d783e824276907bc7d6fe0b5420bdd1e7cfd05ae",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 306,
+   "firstGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 305
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+     "completed": true,
+     "turn": 311,
+     "conversation": 46,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 308,
+   "conversation": 45,
+   "stoppedAtGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 46,
+   "turn": 309,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1cf691c59b62dec53cb614734c20c2a18f68d011af28f963ee423494f38bbfe1",
+    "rubricRevision": "sha256:5a6a321e860cf11fcfa42eb9fe1eb28dc9120f357a81ea100253d23104311141",
+    "fingerprint": "sha256:9e9ab013af8b886428f84cd3116aefe22fdd1349c2f555026aca76a4e2464c56",
+    "passedAt": "2026-12-25T18:04:36.013794Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 312,
+   "taskCoverage": 0.964,
+   "handedInTurn": 313,
+   "evaluatedInTurn": 313,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 313,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 313,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1cf691c59b62dec53cb614734c20c2a18f68d011af28f963ee423494f38bbfe1",
+    "rubricRevision": "sha256:5a6a321e860cf11fcfa42eb9fe1eb28dc9120f357a81ea100253d23104311141",
+    "fingerprint": "sha256:9e9ab013af8b886428f84cd3116aefe22fdd1349c2f555026aca76a4e2464c56",
+    "passedAt": "2026-12-25T18:04:36.013794Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9634bfe1-39ea-5428-a042-c3f970f811a3",
+   "toTitle": "Exponentialfunktionen und Ableitungsregeln anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 314,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 305,
+   "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 312,
+   "goalId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 314,
+   "goalId": "9634bfe1-39ea-5428-a042-c3f970f811a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 45,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:02:48.771Z",
+   "endedAt": "2026-12-25T18:03:19.010Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 46,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T18:03:20.128Z",
+   "endedAt": "2026-12-25T18:04:52.322Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d8f1fd06-785e-5d15-a8e5-7d8b36f91287": "Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen",
+  "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e": "Wann liegt das Uferstück frei?",
+  "9634bfe1-39ea-5428-a042-c3f970f811a3": "Exponentialfunktionen und Ableitungsregeln anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.4383,
+  "learnerUsd": 0.0867,
+  "totalUsd": 0.525
+ },
+ "startedAt": "2026-12-25T18:02:48.771Z",
+ "finishedAt": "2026-12-25T18:04:52.322Z",
+ "transcript": [
+  {
+   "index": 305,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen\n\nZum Einstieg eine Situation, in der zwei Zusammenhänge hintereinandergeschaltet sind:\n\nEine Wandergruppe startet auf $600\\,\\text{m}$ Höhe und steigt gleichmäßig um $300$ Höhenmeter pro Stunde. Ihre Höhe in Metern nach $t$ Stunden ist\n$$H(t)=600+300t$$\n\nDie Lufttemperatur in Grad Celsius hängt im Modell von der Höhe $h$ in Metern ab:\n$$T(h)=18-0{,}006\\,(h-600)$$\n\n**Was glaubst du:**\n1. Wie findest du die Temperatur, die die Gruppe nach $2$ Stunden erlebt?\n2. Welche der beiden Funktionen ist dabei die **innere** und welche die **äußere**, und was bedeuten sie hier?\n3. Warum wäre es falsch, einfach $T(2)$ auszurechnen?\n\nEine erste Idee reicht. Wenn dir Verkettungen noch neu sind, erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "expectedStateVersion": 187,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 188
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 188,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9634bfe1-39ea-5428-a042-c3f970f811a3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "expectedStateVersion": 188,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 306,
+   "conversation": 45,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen\n\nDie Idee dahinter: Manchmal hängt eine Größe nicht direkt von der anderen ab, sondern über einen Zwischenschritt. Dann schaltet man zwei Zuordnungen hintereinander, und die Ausgabe der ersten ist die Eingabe der zweiten.\n\n**Aufgabe: Vom Weg zur Zahl der Stiche**\n\nEine Nähmaschine setzt im Modell vier Stiche je Zentimeter Naht. Die waagerechte Zeitachse zählt Sekunden, der bis dahin genähte Weg in Zentimetern steht senkrecht darüber. Der Weggraph verbindet geradlinig $(0\\mid0)$, $(6\\mid18)$ und $(14\\mid26)$.\n\nBetrachte nur Zeitpunkte mit vollständig ausgeführten Stichen.\n\n1. Wie erhältst du die Stichzahl aus der Zeit? Erkläre die Reihenfolge der beiden Zuordnungen und was die innere und die äußere Funktion hier bedeuten.\n2. Wie viele Stiche sind nach zehn Sekunden fertig?\n3. Wann ist der sechsundneunzigste Stich fertig? Gehe dabei über die Nahtlänge, die zu diesem Stich gehört.\n\nProbier es gern direkt und schreib deinen Rechenweg dazu, auch wenn er noch unfertig ist. Wenn dir Funktionsverkettungen noch neu sind, erkläre ich sie dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 188,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9634bfe1-39ea-5428-a042-c3f970f811a3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "expectedStateVersion": 188,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 307,
+   "conversation": 45,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reihenfolge**\n\nZuerst bestimme ich aus der Zeit t den genähten Weg s(t), dann aus dem Weg die Stichzahl N(s) = 4s. Zusammen ist das n(t) = N(s(t)) = 4 · s(t).\n\n- Die innere Funktion s ordnet der Zeit (in s) die Nahtlänge (in cm) zu.\n- Die äußere Funktion N ordnet der Nahtlänge (in cm) die Stichzahl zu.\n\nDie Ausgabe von s ist also die Eingabe von N. Andersherum ginge es nicht, weil N eine Länge braucht und keine Zeit.\n\nAus dem Graphen:\n- Von (0|0) bis (6|18) ist die Steigung 18/6 = 3, also s(t) = 3t für 0 ≤ t ≤ 6.\n- Von (6|18) bis (14|26) ist die Steigung 8/8 = 1, also s(t) = 18 + (t − 6) = t + 12 für 6 ≤ t ≤ 14.\n\nDamit ist n(t) = 12t im ersten Abschnitt und n(t) = 4t + 48 im zweiten. Das gilt nur für Zeitpunkte, an denen eine ganze Zahl herauskommt, weil nur vollständige Stiche betrachtet werden.\n\n**2. Nach 10 Sekunden**\n\n10 liegt im zweiten Abschnitt: s(10) = 10 + 12 = 22 cm, und N(22) = 4 · 22 = **88 Stiche**.\n\n**3. Der 96. Stich**\n\nDie Nahtlänge ist 96 : 4 = 24 cm. Weil 24 > 18 ist, liegt das im zweiten Abschnitt: t + 12 = 24, also **t = 12 s**.\n\nProbe: n(12) = 4 · 12 + 48 = 96. Das passt.",
+   "coach": [
+    "Alles richtig: **88 Stiche** nach 10 Sekunden, und der 96. Stich ist nach **12 Sekunden** fertig.\n\nBesonders gut ist, dass du die Reihenfolge mit den Einheiten begründet hast: Die Stichfunktion braucht eine Länge als Eingabe, keine Zeit. Auch die abschnittsweise Verkettung n(t) = 12t bzw. 4t + 48 und die Einschränkung auf vollständige Stiche stimmen.\n\nDamit ist diese Aufgabe abgeschlossen. Für das ganze Lernziel fehlen mir noch zwei Fälle, die hier nicht vorkamen:\n\n- Die äußere Funktion gilt nur für bestimmte Eingaben, sodass du **die erlaubten Zeiten einschränken** musst.\n- Die innere Funktion steigt und fällt wieder, sodass beim Rückwärtsrechnen **mehrere Zeitpunkte** passen können.\n\nBeides passt in eine einzige neue Aufgabe. Wollen wir die machen, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 308,
+   "conversation": 45,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf skillpilot.com wieder mit „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 309,
+   "conversation": 46,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen\n\nBei einer Verkettung schaltest du zwei Zuordnungen hintereinander: **Die Ausgabe der ersten Funktion ist die Eingabe der zweiten.** Probier das gleich an diesem Beispiel aus.\n\n**Vom Weg zur Zahl der Stiche**\n\nEine Nähmaschine setzt im Modell vier Stiche je Zentimeter Naht. Die waagerechte Zeitachse zählt Sekunden, der bis dahin genähte Weg in Zentimetern steht senkrecht darüber. Der Weggraph verbindet geradlinig $(0\\mid0)$, $(6\\mid18)$ und $(14\\mid26)$.\n\n1. Gib an, wie du die Stichzahl aus der Zeit erhältst. Welche Funktion ist dabei die innere, welche die äußere, und was bedeuten sie hier?\n2. Wie viele Stiche sind nach zehn Sekunden fertig?\n3. Wann ist der sechsundneunzigste Stich fertig?\n\nBetrachte nur Zeitpunkte mit vollständig ausgeführten Stichen.\n\nSchreib einfach deine Rechnung oder auch erst eine Idee auf. Wenn dir die Verkettung noch neu ist, erkläre ich sie dir gern vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 188,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9634bfe1-39ea-5428-a042-c3f970f811a3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "expectedStateVersion": 188,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 310,
+   "conversation": 46,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Erst lese ich aus der Zeit den Weg ab und rechne dann den Weg in Stiche um.\n- Innere Funktion ist s(t): Sie gibt zur Zeit t (in s) den genähten Weg (in cm) an.\n- Äußere Funktion ist n(s) = 4s: Sie gibt zum Weg s die Anzahl der Stiche an.\n- Zusammen: N(t) = n(s(t)) = 4 · s(t)\n\nAus den Punkten im Graphen:\n- von 0 bis 6 s: Steigung 18/6 = 3, also s(t) = 3t\n- von 6 bis 14 s: Steigung (26 − 18)/(14 − 6) = 1, also s(t) = 18 + (t − 6) = t + 12\n\nDamit ist N(t) = 12t für 0 ≤ t ≤ 6 und N(t) = 4t + 48 für 6 ≤ t ≤ 14.\n\n2. s(10) = 10 + 12 = 22 cm, also N(10) = 4 · 22 = **88 Stiche**.\n\n3. Hier rechne ich rückwärts: 4s = 96, also s = 24 cm. 24 cm liegt zwischen 18 und 26, also im zweiten Abschnitt: t + 12 = 24, also t = **12 s**.\n\nProbe: N(12) = 4 · 12 + 48 = 96. Bei t = 6 liefern beide Terme 72, das passt also zusammen.",
+   "coach": [
+    "**Alles richtig.** Du hast die Verkettung sauber aufgebaut und gesagt, was innere und äußere Funktion bedeuten. Auch der Rückweg von der Stichzahl über den Weg zur Zeit stimmt.\n\nZwei Dinge fehlen noch: Was passiert, wenn die äußere Funktion nicht für jede Ausgabe der inneren gilt? Und was, wenn ein Wert mehr als einmal erreicht wird?\n\n**Der Temperatursensor**\n\nEine Flüssigkeit wird erwärmt und kühlt dann wieder ab. $T(t)$ ist ihre Temperatur in °C nach $t$ Minuten. Der Graph verbindet geradlinig $(0\\mid10)$, $(10\\mid50)$ und $(30\\mid10)$.\n\nEin Sensor wandelt die Temperatur in eine Spannung in Volt um:\n$$U(T)=0{,}1\\cdot T+1$$\nDiese Formel gilt aber **nur für $20 \\le T \\le 40$**.\n\n1. Für welche Zeiten $t$ liefert das Modell $U(T(t))$ eine Spannung? Begründe kurz.\n2. Wann zeigt der Sensor 4 V an?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 311,
+   "conversation": 46,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Für welche Zeiten gibt es eine Spannung?**\n\nDie innere Funktion ist T(t), die äußere U(T). U(T(t)) gibt es also nur, wenn die Temperatur 20 ≤ T(t) ≤ 40 erfüllt.\n\nZuerst die Terme aus dem Graphen:\n- 0 ≤ t ≤ 10: Steigung (50 − 10)/10 = 4, also T(t) = 10 + 4t\n- 10 ≤ t ≤ 30: Steigung (10 − 50)/20 = −2, also T(t) = 50 − 2(t − 10) = 70 − 2t\n\nDann die Bedingung in beiden Abschnitten:\n- Erwärmen: 20 ≤ 10 + 4t ≤ 40, also **2,5 ≤ t ≤ 7,5**\n- Abkühlen: 20 ≤ 70 − 2t ≤ 40. Beim Teilen durch −2 drehen sich die Zeichen um, also **15 ≤ t ≤ 25**\n\nEine Spannung gibt es also für t ∈ [2,5; 7,5] und für t ∈ [15; 25]. Dazwischen ist die Flüssigkeit wärmer als 40 °C, davor und danach kälter als 20 °C. Dort gilt die Sensorformel nicht.\n\n**2. Wann zeigt der Sensor 4 V an?**\n\n0,1 · T + 1 = 4, also T = 30 °C. Das liegt im erlaubten Bereich.\n- Erwärmen: 10 + 4t = 30, also t = 5\n- Abkühlen: 70 − 2t = 30, also t = 20\n\nDer Sensor zeigt **zweimal** 4 V an: nach **5 Minuten** und nach **20 Minuten**. Das geht, weil die Temperatur erst steigt und dann wieder fällt. Beide Zeiten liegen in den Intervallen aus Teil 1.",
+   "coach": [
+    "**Beides stimmt vollständig. Das Lernziel „Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen“ ist damit gemeistert und gespeichert.**\n\n- **Definitionsbereich:** Du hast erkannt, dass die Temperatur, also die Ausgabe der inneren Funktion, zum erlaubten Bereich der äußeren passen muss. Daraus hast du beide Zeitintervalle richtig bestimmt, auch mit den umgedrehten Ungleichheitszeichen.\n- **Rückwärtsrechnen:** Du hast beide Zeitpunkte gefunden und erklärt, warum es zwei sind.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Wann liegt das Uferstück frei?“** vor. Darin verknüpfst du eine Wasserstandskurve mit dem Flächenplan eines Ufers, das passt gut zu dem, was du gerade gemacht hast. Du bearbeitest sie selbstständig und ohne Hilfen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Verkettung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "expectedStateVersion": 188,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "savedMastery": 1,
+      "stateVersion": 189,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 312,
+   "conversation": 46,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann liegt das Uferstück frei?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie zusammen in einer Nachricht ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nFür ein Uferstück gelten zwei Modelltabellen. Im Graphen einer Tabelle steht die erste Zeile waagerecht und die zweite senkrecht. Zwischen benachbarten Spalten verläuft er geradlinig, die Einträge gelten im Modell exakt.\n\n**A.** Wie findest du die trockene Fläche zu einer bestimmten Zeit? Die erste Tabelle zeigt die Zeit $t$ in Minuten und darunter den Wasserstand $H$ in Zentimetern:\n\n$$\\begin{array}{c|rrrrr}t&0&48&96&144&192\\\\\\hline H&68&92&116&92&68\\end{array}$$\n\nDie zweite zeigt den Wasserstand $h$ in Zentimetern und darunter die trockene Fläche $A$ in Quadratmetern:\n\n$$\\begin{array}{c|rrrr}h&77&89&101&107\\\\\\hline A&83&65&41&23\\end{array}$$\n\nBeschreibe die Rolle jeder Funktion, zeige deinen Weg durch beide Graphen für Minute $63$ und gib die trockene Fläche mit Einheit an.\n\n**B.** Ein Foto soll genau dann entstehen, wenn $53$ Quadratmeter trockenliegen. Zu welchen Zeiten gelingt das nach den Tabellen? Zeige, dass du alle passenden Zeiten gefunden hast.\n\n**C.** Eine Anzeige soll die trockene Fläche über der Zeit zeigen, aber nur zu Zeiten, für die beide Tabellen zusammen eine Fläche liefern. Bestimme alle Zeitabschnitte einschließlich ihrer Grenzen. Warum kann es auch mitten zwischen zwei zulässigen Zeiten eine Lücke geben?\n\n**D.** Für Minute $42$ nimmt jemand den Mittelwert der trockenen Flächen in Minute $24$ und Minute $60$. Die Begründung lautet, die Zeit liege genau in der Mitte und die Tabellen bestünden aus geraden Stücken. Berechne den vorgeschlagenen Wert und prüfe, ob die Anzeige ihn verwenden darf. Erkläre, was dabei auf dem Graphen der zweiten Tabelle geschieht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+      "expectedStateVersion": 189,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 190
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 190,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9634bfe1-39ea-5428-a042-c3f970f811a3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 313,
+   "conversation": 46,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Trockene Fläche in Minute 63**\n\nH(t) gibt zur Zeit t (in min) den Wasserstand in cm an und ist die innere Funktion. A(h) gibt zum Wasserstand h (in cm) die trockene Fläche in m² an und ist die äußere Funktion. Gesucht ist also A(H(t)).\n\n- Erster Graph: 63 liegt zwischen 48 und 96. H(63) = 92 + 15 · 24/48 = 99,5 cm\n- Zweiter Graph: 99,5 liegt zwischen 89 und 101. Die Steigung ist (41 − 65)/12 = −2. A = 65 − 2 · 10,5 = **44 m²**\n\n**B. Wann liegen 53 m² trocken?**\n\nA(h) fällt auf allen Abschnitten (Steigungen −1,5, −2 und −3). Deshalb gehört zu 53 m² genau ein Wasserstand. Er liegt zwischen 89 und 101 cm:\n65 − 2(h − 89) = 53, also h = 95 cm.\n\nDer Wasserstand steigt von 0 bis 96 min mit H(t) = 68 + 0,5t und fällt von 96 bis 192 min mit H(t) = 164 − 0,5t.\n- Steigend: 68 + 0,5t = 95, also **t = 54 min**\n- Fallend: 164 − 0,5t = 95, also **t = 138 min**\n\nDas sind alle Zeiten, denn auf jedem der beiden streng monotonen Abschnitte wird 95 cm genau einmal erreicht.\n\n**C. Wann liefert die Anzeige eine Fläche?**\n\nDie zweite Tabelle gilt nur für 77 ≤ h ≤ 107, also muss 77 ≤ H(t) ≤ 107 sein.\n- Steigend: 77 ≤ 68 + 0,5t ≤ 107, also 18 ≤ t ≤ 78\n- Fallend: 77 ≤ 164 − 0,5t ≤ 107, also 114 ≤ t ≤ 174\n\nDie Anzeige gibt es für **t ∈ [18; 78] und t ∈ [114; 174]**.\n\nEine Lücke in der Mitte ist möglich, weil zulässige Zeiten nicht bedeuten, dass auch alle Wasserstände dazwischen im erlaubten Bereich bleiben. Zum Beispiel sind t = 60 und t = 132 zulässig (beide H = 98 cm). Genau in der Mitte, bei t = 96, ist aber H = 116 cm > 107 cm. Dafür hat die zweite Tabelle keinen Wert.\n\n**D. Mittelwert für Minute 42**\n\n- t = 24: H = 80 cm, A = 83 − 1,5 · 3 = 78,5 m²\n- t = 60: H = 98 cm, A = 65 − 2 · 9 = 47 m²\n- Mittelwert: (78,5 + 47)/2 = **62,75 m²**\n\nRichtig ist aber: H(42) = 89 cm, also A = **65 m²**. Die Anzeige darf den Mittelwert **nicht** verwenden.\n\nDer Wasserstand ist zwischen Minute 24 und 60 linear, deshalb liegt 89 cm genau in der Mitte zwischen 80 und 98 cm. Der zweite Graph hat aber bei h = 89 cm einen Knick, weil sich die Steigung von −1,5 auf −2 ändert. Der Mittelwert ist der Punkt auf der geraden Verbindungsstrecke von (80 | 78,5) nach (98 | 47). Der Graph selbst verläuft über den Punkt (89 | 65), also 2,25 m² oberhalb dieser Strecke. Dass die Tabelle aus geraden Stücken besteht, reicht also nicht: Beide Werte müssten auf demselben Stück liegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (zum Bestehen reichen 10). Die Prüfung „Wann liegt das Uferstück frei?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Verkettung | 3/3 | Beide Funktionen richtig zugeordnet, über $H(63)=99{,}5$ cm zu $44$ m² gerechnet. |\n| **B** Fotozeiten | 3/3 | Von $53$ m² auf $95$ cm zurückgerechnet, beide Zeiten ($54$ und $138$ min) gefunden und begründet, dass es keine weiteren gibt. |\n| **C** Anzeigezeiten | 3/3 | Beide Intervalle mit Grenzen richtig bestimmt und die Lücke erklärt. |\n| **D** Mittelwert | 3/3 | $62{,}75$ m² berechnet, mit dem richtigen Wert $65$ m² widerlegt und den Knick bei $89$ cm als Ursache erkannt. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt mit ihr überein. In B begründet sie zusätzlich ausdrücklich, dass die Fläche durchgehend streng abnimmt, und genau das hast du mit den Steigungen auch getan. In D beschreibt sie den Knick so: Links von $89$ cm nimmt die Fläche um $1{,}5$ m² je Zentimeter ab, rechts davon um $2$ m². Dein Vergleich mit der Verbindungsstrecke zeigt dasselbe anschaulich.\n\nAls Nächstes steht die Prüfungsaufgabe **„Exponentialfunktionen und Ableitungsregeln anwenden“** an, mit exponentiellen Modellen sowie Produkt- und Kettenregel. Wollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+      "expectedStateVersion": 190,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6a97ea6a-b4ec-5226-998a-73d5cbc3d08e",
+      "savedMastery": 1,
+      "stateVersion": 191,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9634bfe1-39ea-5428-a042-c3f970f811a3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 13
+   }
+  },
+  {
+   "index": 314,
+   "conversation": 46,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Zur Bewertung habe ich keine Fragen mehr. Ich habe heute noch Zeit und möchte gern weiterlernen, also machen wir mit **„Exponentialfunktionen und Ableitungsregeln anwenden“** weiter.",
+   "coach": [
+    "Dein aktives Lernziel: Exponentialfunktionen und Ableitungsregeln anwenden\n\nDas ist eine **Prüfungsaufgabe mit maximal 24 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie zusammen in einer Nachricht ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nDie Temperatur eines Werkstücks nach dem Erhitzen wird durch\n\n$$T(t)=20+60\\cdot 0{,}8^t \\quad (t\\ge 0)$$\n\nmodelliert. Dabei ist $t$ die Zeit in Minuten und $T(t)$ die Temperatur in Grad Celsius.\n\n**1.** Deuten Sie die Parameter $20$, $60$ und $0{,}8$ im Sachzusammenhang. Bestimmen Sie die Halbwertszeit der Temperaturdifferenz zur Umgebungstemperatur.\n\n**2.** Schreiben Sie das Modell in der Form $T(t)=20+60e^{kt}$ und bestimmen Sie $k$. Berechnen Sie, wann erstmals $T(t)=35$ gilt.\n\n**3.** Vergleichen Sie das Temperaturmodell qualitativ mit einem linearen und einem quadratischen Modell für dieselbe Anfangssituation.\n\n**4.** Gegeben ist zusätzlich $g(x)=(2x+1)e^{0{,}4x}$. Zerlegen Sie $g$ in Produkt und Verkettung geeigneter Teilfunktionen und bestimmen Sie $g'(x)$ mit Produkt- und Kettenregel. Erläutern Sie an diesem Beispiel, woran man die beiden Regeln erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9634bfe1-39ea-5428-a042-c3f970f811a3",
+      "expectedStateVersion": 191,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 192
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 192,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9634bfe1-39ea-5428-a042-c3f970f811a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "9634bfe1-39ea-5428-a042-c3f970f811a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.5
+   }
+  }
+ ]
+}

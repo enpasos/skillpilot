@@ -1,0 +1,954 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7cbe2a0a-03bf-5973-ba26-be55a8bcbb16",
+ "label": "gravity-in-a-circular-orbit",
+ "title": "Gravitation auf einer Kreisbahn",
+ "taskId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+ "contentSha256": "sha256:f112ce5681b45bf0e4ec21f90389f865dcc38e6c0823746486df337352a28769",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 204,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/manual/walk-manual-transcript-204.json",
+   "finalSha256": "sha256:c8da2980304045aa0fcee3fca17c6ce5164901c40dcfb581c6ad607358424c79",
+   "sha256": "sha256:b1a9876b43f73f82d7aa764345fe6282dc01f71a82e14f9eb1655b1d26aa11cf",
+   "bytes": 633648,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 126,
+   "firstGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 125
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+     "completed": true,
+     "turn": 132,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 128,
+   "conversation": 17,
+   "stoppedAtGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 129,
+   "newLearningSession": true,
+   "resumedAtGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:92311ca3eb6df6023303447e87187626a07ebe7ca032c2a2aea506763925046a",
+    "rubricRevision": "sha256:3eaadbd86e14ae08614cf94e3e16fd13524602a9d45d806c7c93acb45d27e418",
+    "fingerprint": "sha256:7f0622cf3ef613ebe273ec4938a7b720c5c2527cee5b862e11362a97532dae37",
+    "passedAt": "2026-12-25T16:18:14.632039Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 134,
+   "taskCoverage": 1,
+   "handedInTurn": 135,
+   "evaluatedInTurn": 135,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 135,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 135,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:92311ca3eb6df6023303447e87187626a07ebe7ca032c2a2aea506763925046a",
+    "rubricRevision": "sha256:3eaadbd86e14ae08614cf94e3e16fd13524602a9d45d806c7c93acb45d27e418",
+    "fingerprint": "sha256:7f0622cf3ef613ebe273ec4938a7b720c5c2527cee5b862e11362a97532dae37",
+    "passedAt": "2026-12-25T16:18:14.632039Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+   "toTitle": "Methode: Modellbildung mit Tabellenkalkulation",
+   "to": {
+    "block": "simulating-motion-with-friction",
+    "unitId": "de164106-6c41-5d9f-8ff7-a747e0f4280b"
+   },
+   "turn": 136,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 125,
+   "goalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 134,
+   "goalId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 136,
+   "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:16:14.061Z",
+   "endedAt": "2026-12-25T16:16:35.789Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:16:36.412Z",
+   "endedAt": "2026-12-25T16:18:35.748Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "60211ac1-cbe1-5182-87ef-673a068c5b0a": "Planetenbewegungen deuten",
+  "c4b0e421-9878-5e4b-aad6-e0ab74928a28": "Wo fehlt der Stern auf der Bahnkarte?",
+  "ac25ffe3-fd42-592d-a937-79cc13460313": "Methode: Modellbildung mit Tabellenkalkulation",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "88d07c80-5d7d-5c70-b385-b22769381e44": "Wärmeenergie als innere Energie deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6119,
+  "learnerUsd": 0.0907,
+  "totalUsd": 0.7026
+ },
+ "startedAt": "2026-12-25T16:16:14.061Z",
+ "finishedAt": "2026-12-25T16:18:35.748Z",
+ "transcript": [
+  {
+   "index": 125,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Planetenbewegungen deuten\n\nIn der Prüfung hast du schon gezeigt, dass eine quer startende Kapsel nicht der Feldlinie folgt, sondern zum Mond hin gekrümmt wird. Das führt direkt zur Leitfrage: **Warum stürzt ein Planet auf einer Kreisbahn trotz der Anziehung nicht in die Sonne?**\n\nStell dir vor, du schaust von außen auf die Bahn. Norden ist oben, Osten rechts. Der Planet läuft im Uhrzeigersinn um die Sonne und befindet sich gerade am westlichsten Punkt.\n\n**Deine erste Erklärung:**\n1. In welche Richtung zeigen hier die Geschwindigkeit und die Gravitationskraft?\n2. Was macht die Kraft mit dem Geschwindigkeitsvektor? Ändert sich sein Betrag, seine Richtung oder beides, und warum?\n3. Warum fällt der Planet nicht in die Sonne? Und welche Rolle spielt dabei die Zentripetalkraft?\n\nDu darfst gern in eigenen Worten vermuten. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ac25ffe3-fd42-592d-a937-79cc13460313"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Planetenbewegungen deuten\n\nGravitationsgesetz und Zentripetalkraft hast du schon nachgewiesen. Jetzt bringst du beides zusammen, um eine Frage zu klären:\n\n**Die Sonne zieht die Erde ständig an. Warum stürzt die Erde dann nicht hinein?**\n\nStell dir vor, du schaust von außen auf eine kreisförmige Bahn. Norden ist oben, Osten rechts, die Sonne steht in der Mitte, und der Planet läuft im Uhrzeigersinn. Gerade ist er am westlichsten Punkt.\n\n1. In welche Richtung zeigt dort seine Geschwindigkeit, und in welche die Kraft auf ihn?\n2. Was bewirkt diese Kraft am Geschwindigkeitsvektor: Ändert sie sein Tempo, seine Richtung oder beides? Warum?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ac25ffe3-fd42-592d-a937-79cc13460313"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Am westlichsten Punkt zeigt die Geschwindigkeit nach Norden (Uhrzeigersinn) und die Kraft nach Osten zur Sonne, also stehen beide senkrecht aufeinander. Deshalb ändert die Kraft nur die Richtung und nicht das Tempo, weil sie keinen Anteil in Bewegungsrichtung hat, und die Erde wird ständig „um die Kurve gezogen“, statt hineinzustürzen.",
+   "coach": [
+    "Das stimmt, und gut begründet: Die Kraft steht senkrecht zur Geschwindigkeit, hat also keinen Anteil in Bewegungsrichtung und dreht nur den Geschwindigkeitsvektor. Man kann auch sagen: Die Erde „fällt“ ständig zur Sonne hin, bewegt sich dabei aber so schnell seitwärts, dass ihr Abstand gleich bleibt.\n\nJetzt wendest du das auf eine neue Situation an, diesmal auch mit Zahlen.\n\n**Eine Marke auf der Südhälfte der Bahn**\n\nVon außen siehst du einen kleinen Mond im Uhrzeigersinn um einen Planeten kreisen. Norden ist oben und Osten rechts. Am südlichsten Punkt beträgt sein Tempo $0{,}75\\,\\mathrm{km/s}$ und die einzige Kraft auf ihn $6{,}0\\cdot10^{15}\\,\\mathrm N$. Der Bahnradius beträgt $2{,}0\\cdot10^8\\,\\mathrm m$. Verwende $G=6{,}67\\cdot10^{-11}\\,\\mathrm{N\\,m^2/kg^2}$.\n\n1. Beschreibe dort die Geschwindigkeits- und Kraftpfeile bei $1\\,\\mathrm{cm}$ je $0{,}25\\,\\mathrm{km/s}$ beziehungsweise je $1{,}5\\cdot10^{15}\\,\\mathrm N$ (Anfang, Richtung, Länge).\n2. Was änderte sich am weiteren Weg, wenn die Kraft in diesem Augenblick ganz entfiele? Begründe.\n3. Bestimme die Masse des Planeten und die Umlaufdauer. Schreib dazu, warum dein Ansatz gilt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Planetenbewegungen deuten\n\nDie Leitfrage dazu: **Warum stürzt ein Planet nicht in die Sonne, obwohl sie ihn ständig anzieht?**\n\nStell dir vor, du schaust von oben auf eine kreisförmige Bahn, mit Norden oben und Osten rechts. Die Sonne sitzt in der Mitte, und der Planet läuft im Uhrzeigersinn. Gerade ist er am westlichsten Punkt der Bahn.\n\nWas denkst du:\n\n1. In welche Richtung zeigt dort seine Geschwindigkeit, und in welche die Gravitationskraft?\n2. Was macht diese Kraft mit der Geschwindigkeit, und was würde ohne sie passieren?\n\nEine erste Vermutung in eigenen Worten reicht völlig. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ac25ffe3-fd42-592d-a937-79cc13460313"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Am westlichsten Punkt zeigt die Geschwindigkeit nach Norden (im Uhrzeigersinn), und die Gravitationskraft zeigt nach Osten zur Sonne, also senkrecht zur Geschwindigkeit. Die Kraft ändert deshalb nur die Richtung und biegt die Bahn zur Sonne hin. Ohne sie würde der Planet geradeaus nach Norden weiterfliegen.",
+   "coach": [
+    "Genau, das stimmt alles. Die Kraft steht auf der Kreisbahn immer senkrecht zur Geschwindigkeit, deshalb ändert sie nur die **Richtung** und nicht das Tempo. Der Planet „fällt“ also ständig zur Sonne hin: Er weicht von der geraden Linie nach innen ab, kommt ihr auf dem Kreis aber nicht näher.\n\nJetzt eine neue Situation. Derselbe Planet ist am **südlichsten** Punkt der Bahn. Jemand aus deinem Kurs sagt:\n\n> „Er bleibt auf dem Kreis, weil sich die Gravitation nach innen und die Zentripetalkraft nach außen gegenseitig aufheben.“\n\n1. Wohin zeigen dort Geschwindigkeit und Gravitationskraft?\n2. Was stimmt an der Aussage nicht? Erkläre, welche Rolle die Zentripetalkraft hier wirklich spielt, aus Sicht eines ruhenden Beobachters von außen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Am südlichsten Punkt zeigt die Geschwindigkeit nach **Westen**. Im Uhrzeigersinn geht es ja von Westen über Norden und Osten nach Süden und dann wieder nach Westen. Die Gravitationskraft zeigt nach **Norden** zur Sonne.\n\n2. Die Zentripetalkraft ist keine zusätzliche Kraft und zeigt auch nicht nach außen. Sie ist nur der Name für die nach innen gerichtete Gesamtkraft, die man für die Kreisbahn braucht. Hier übernimmt die Gravitation genau diese Rolle: F_G = F_Z = m·v²/r. Für den ruhenden Beobachter wirkt auf den Planeten also nur eine Kraft, nämlich die Gravitation nach Norden.\n\nKurze Probe: Würden sich zwei Kräfte wirklich aufheben, wäre die Gesamtkraft null. Dann würde der Planet nach dem Trägheitsgesetz geradeaus nach Westen weiterfliegen und nicht auf dem Kreis bleiben.",
+   "coach": [
+    "Sehr gut, das ist vollständig richtig. Besonders stark ist deine Probe mit dem Trägheitsgesetz: Sie zeigt, warum sich die Kräfte gar nicht aufheben *können*.\n\nZum Abschluss fehlt noch das Rechnen mit deinem Ansatz und der Fall, dass das Tempo nicht zur Bahn passt.\n\n**Ein kleiner Mond** kreist, von oben gesehen, im Uhrzeigersinn um einen Planeten (Norden oben, Osten rechts). Am südlichsten Punkt gilt:\n\n- Tempo: $0{,}75\\,\\mathrm{km/s}$\n- einzige Kraft auf den Mond: $6{,}0\\cdot10^{15}\\,\\mathrm N$\n- Bahnradius: $2{,}0\\cdot10^{8}\\,\\mathrm m$\n- $G=6{,}67\\cdot10^{-11}\\,\\mathrm{N\\,m^2/kg^2}$\n\n1. **Pfeile:** Wie zeichnest du dort Geschwindigkeit und Kraft? Nenne Anfangspunkt, Richtung und Länge. Maßstäbe: $1\\,\\mathrm{cm}$ für $0{,}25\\,\\mathrm{km/s}$ und $1\\,\\mathrm{cm}$ für $1{,}5\\cdot10^{15}\\,\\mathrm N$.\n2. **Rechnung:** Bestimme die Masse des Planeten und die Umlaufdauer des Mondes.\n3. **Gedankenexperiment:** Am selben Ort wird das Tempo plötzlich halbiert, die Richtung bleibt gleich. Bleibt der Mond auf dem Kreis? Begründe mit den Kräften, wie sich die Bahn zunächst verändert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Pfeile** (beide beginnen am Mond, also am südlichsten Punkt der Bahn)\n\n- Geschwindigkeit: nach **Westen**, tangential. Länge 0,75 / 0,25 = **3,0 cm**.\n- Kraft: nach **Norden** zum Planeten. Länge 6,0·10¹⁵ / 1,5·10¹⁵ = **4,0 cm**.\n\n**2. Rechnung**\n\nDie Gravitation ist die einzige Kraft und wirkt als Zentripetalkraft:\nG·M·m/r² = m·v²/r\n\nDie Mondmasse m kürzt sich heraus:\nM = v²·r/G = (750 m/s)² · 2,0·10⁸ m / 6,67·10⁻¹¹ N m²/kg²\n**M ≈ 1,69·10²⁴ kg**\n\nUmlaufdauer:\nT = 2πr/v = 2π · 2,0·10⁸ m / 750 m/s ≈ 1,68·10⁶ s, also **etwa 19,4 Tage**\n\nProbe: Aus F = m·v²/r folgt m = F·r/v² ≈ 2,13·10¹⁸ kg. Damit ergibt G·M·m/r² wieder etwa 6,0·10¹⁵ N. Das passt.\n\n**3. Halbes Tempo**\n\nNein, der Mond bleibt nicht auf dem Kreis. Die Gravitation hängt nur von den Massen und dem Abstand ab, sie ist im ersten Moment also weiterhin 6,0·10¹⁵ N. Für den Kreis mit diesem Radius bräuchte man bei halbem Tempo aber nur ein Viertel davon (wegen v²), also 1,5·10¹⁵ N.\n\nDie Kraft ist damit größer als für diesen Kreis nötig. Die Bahn krümmt sich stärker nach innen, und der Mond läuft zunächst nach Westen und dabei näher an den Planeten heran als auf dem Kreis. Dann steht die Kraft nicht mehr senkrecht zur Geschwindigkeit, sondern hat auch einen Anteil in Bewegungsrichtung, sodass der Mond schneller wird. Ich vermute, dass daraus eine Ellipse wird und er nicht unbedingt auf den Planeten stürzt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle drei Teile sind richtig: Pfeile, Planetenmasse (≈ 1,69·10²⁴ kg), Umlaufdauer (≈ 19,4 Tage) und deine Begründung zum halben Tempo.\n\nAuch deine Vermutung stimmt: Es entsteht eine **Ellipse**, und der Startpunkt ist ihr planetenfernster Punkt. Der nächste Punkt liegt nur bei etwa einem Siebtel des bisherigen Radius, also rund 29 000 km vom Planetenmittelpunkt. Ob der Mond aufschlägt, hängt deshalb davon ab, wie groß der Planet ist.\n\n**„Planetenbewegungen deuten“ ist damit aus meiner Sicht gemeistert und gespeichert.** 🎉\n\nIn dieser Einheit ist außerdem **1 Lernkarte** fällig. Danach wäre als Nächstes die Prüfungsaufgabe **„Wo fehlt der Stern auf der Bahnkarte?“** dran.\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c4b0e421-9878-5e4b-aad6-e0ab74928a28"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht bereit. Deck sie dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit „Wo fehlt der Stern auf der Bahnkarte?“ weiter. Das ist eine Prüfungsaufgabe, die du allein bearbeitest und am Stück abgibst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 91,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo fehlt der Stern auf der Bahnkarte?\n\n**Prüfungsaufgabe, 15 Punkte.** Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\nIn einem Planetarium fehlt auf einer Karte der Stern. Ein Planet der Masse $1{,}8\\cdot10^{24}\\,\\mathrm{kg}$ umkreist ihn gegen den Uhrzeigersinn mit konstantem Tempo $24\\,\\mathrm{km/s}$. Schau senkrecht auf die Bahnebene aus einem ruhenden Bezugssystem, Osten rechts, Norden oben. Der Stern ruht im Mittelpunkt. Seine Gravitation ist die einzige Kraft auf den Planeten. Für die Konstruktion sind nur die beiden Marken P und Q mit ihren Bewegungsrichtungen überliefert. Beschreibe deine Konstruktion und deine Antworten in Worten.\n\n**A.** Bei P bewegt sich der Planet genau nach Osten, bei Q genau nach Norden. Von P aus liegt Q um $9{,}6\\cdot10^{10}\\,\\mathrm m$ weiter im Osten und um dieselbe Strecke weiter im Norden. Rekonstruiere den Ort des Sterns relativ zu beiden Marken und den Radius der Bahn. Begründe, wie du den Mittelpunkt festlegst.\n\n**B.** Am westlichsten Punkt W hat das Sternfeld die Stärke $0{,}0060\\,\\mathrm{N/kg}$. Beschreibe Anfang und Richtung des Geschwindigkeits- und des Kraftpfeils. Wie lang ist der Kraftpfeil bei $1\\,\\mathrm{cm}$ je $3{,}6\\cdot10^{21}\\,\\mathrm N$? Begründe, ob die gemessene Feldstärke genau zu dem in A gefundenen Kreis und diesem Tempo passt.\n\n**C.** Der Begleittext sagt: „Gleiches Tempo bei P und Q beweist Kräftegleichgewicht. Auch ohne den Stern würde der Planet von P aus auf demselben Kreis Q erreichen.“ Erkläre den gleichbleibenden Sternabstand bei wirkender Gravitation und beschreibe den Weg ab P, wenn die Gravitation dort plötzlich entfiele. Prüfe damit den Begleittext.\n\n**D.** In einer zweiten Modellrechnung erhält derselbe Planet bei W einmalig ein größeres tangentiales Tempo von $30\\,\\mathrm{km/s}$ in seiner bisherigen Bewegungsrichtung. Danach wirkt wieder nur die unveränderte Gravitation. Bleibt er auf dem eingezeichneten Kreis? Vergleiche den neuen Kraftbedarf mit dem bisherigen auch zahlenmäßig. Begründe, ob der Abstand zum Stern unmittelbar danach zunimmt oder abnimmt.\n\n**E.** Wie hängt das Tempo auf einer Kreisbahn um diesen Stern vom Bahnradius ab? Leite den Zusammenhang her und bestimme damit die Masse des Sterns. Ein zweiter Planet umkreist ihn im Abstand $3{,}84\\cdot10^{11}\\,\\mathrm m$. Bestimme sein Tempo und seine Umlaufdauer. Spielt seine eigene Masse dabei eine Rolle? Verwende $G=6{,}67\\cdot10^{-11}\\,\\mathrm{N\\,m^2/kg^2}$.\n\n---\n\nDu kannst tippen oder ein gut lesbares Foto deiner Lösung schicken. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c4b0e421-9878-5e4b-aad6-e0ab74928a28"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac25ffe3-fd42-592d-a937-79cc13460313"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Stern und Radius**\n\nBei einer Kreisbahn steht die Geschwindigkeit tangential, also senkrecht zum Radius. Der Stern als Mittelpunkt liegt deshalb auf der Senkrechten zur Bewegungsrichtung.\n\n- P bewegt sich nach Osten, also liegt der Stern auf der Nord-Süd-Linie durch P.\n- Q bewegt sich nach Norden, also liegt der Stern auf der Ost-West-Linie durch Q.\n\nIch zeichne beide Linien ein, ihr Schnittpunkt ist der Stern. Er liegt **9,6·10¹⁰ m nördlich von P** und **9,6·10¹⁰ m westlich von Q**. Der Radius ist damit **r = 9,6·10¹⁰ m**.\n\nProbe: Beide Abstände sind gleich, und der Umlauf von P (unten) nach Q (rechts) ist gegen den Uhrzeigersinn.\n\n**B. Punkt W**\n\nBeide Pfeile beginnen am Planeten in W, also 9,6·10¹⁰ m westlich vom Stern.\n\n- Die Geschwindigkeit zeigt tangential nach **Süden**.\n- Die Kraft zeigt nach **Osten** zum Stern.\n\nF = m·g = 1,8·10²⁴ kg · 0,0060 N/kg = 1,08·10²² N\n\nPfeillänge: 1,08·10²² / 3,6·10²¹ = **3,0 cm**\n\nPasst das zum Kreis? Nötig ist v²/r = (24 000 m/s)² / 9,6·10¹⁰ m = 0,0060 m/s². Das ist genau die Feldstärke, also **passt es**.\n\n**C. Begleittext**\n\nDie Gravitation zeigt immer zum Mittelpunkt und steht senkrecht zur Geschwindigkeit. Sie ändert nur die Richtung, nicht das Tempo. Sie ist gerade so groß, wie es für diesen Kreis nötig ist (m·v²/r), deshalb bleibt der Abstand gleich. Der Planet „fällt“ ständig von der geraden Linie nach innen.\n\nGleiches Tempo beweist **kein** Kräftegleichgewicht: Die Richtung ändert sich, also wird der Planet beschleunigt, und die Gesamtkraft ist nicht null.\n\nOhne Gravitation ab P würde er mit 24 km/s **geradlinig nach Osten** weiterfliegen (Trägheitsgesetz). Sein Abstand zum Sternort würde wachsen, und Q würde er nie erreichen, weil Q 9,6·10¹⁰ m weiter nördlich liegt. Beide Aussagen im Text sind also falsch.\n\n**D. Tempo 30 km/s bei W**\n\nNeuer Kraftbedarf für den Kreis: F = m·v²/r = 1,8·10²⁴ · (30 000)² / 9,6·10¹⁰ ≈ 1,69·10²² N\n\nBisher waren es 1,08·10²² N. Das Verhältnis ist (30/24)² ≈ 1,56.\n\nDie Gravitation liefert in W weiterhin nur 1,08·10²² N. Das ist zu wenig für diesen Kreis, also **bleibt er nicht darauf**. Die Bahn krümmt sich schwächer als der Kreis, und der **Abstand zum Stern nimmt** unmittelbar danach **zu**.\n\n**E. Tempo und Radius**\n\nG·M·m/r² = m·v²/r, daraus folgt **v = √(G·M/r)**. Das Tempo ist also proportional zu 1/√r.\n\nSternmasse: M = v²·r/G = (24 000)² · 9,6·10¹⁰ / 6,67·10⁻¹¹ ≈ **8,29·10²⁹ kg**\n\nZweiter Planet: Sein Radius 3,84·10¹¹ m ist genau 4r, also ist sein Tempo halb so groß: **v₂ = 12 km/s**.\n\nT = 2π·r₂/v₂ = 2π · 3,84·10¹¹ / 12 000 ≈ 2,01·10⁸ s ≈ 2330 Tage ≈ **6,4 Jahre**\n\nDie Masse des zweiten Planeten spielt **keine Rolle**, weil sie sich in der Gleichung herauskürzt (vorausgesetzt, sie ist viel kleiner als die Sternmasse und die Planeten stören sich nicht).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten, bestanden.** Die Prüfungsaufgabe ist damit aus meiner Sicht gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Sternort | 3/3 | Mittelpunkt als Schnittpunkt der beiden Senkrechten, mit r = 9,6·10¹⁰ m |\n| **B** Punkt W | 3/3 | Beide Pfeile richtig, Länge 3,0 cm, Feldstärke mit v²/r verglichen |\n| **C** Begleittext | 3/3 | Kräftegleichgewicht widerlegt, Tangentenweg beschrieben, Lage von Q eingeordnet |\n| **D** Höheres Tempo | 3/3 | Kraftbedarf 1,69·10²² N statt 1,08·10²² N, Abstand wächst zunächst |\n| **E** Sternmasse, zweiter Planet | 3/3 | v = √(GM/r) hergeleitet, M ≈ 8,29·10²⁹ kg, v₂ = 12 km/s, T ≈ 6,4 Jahre |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen Teilen. Besonders elegant war in E der Schluss „vierfacher Radius, also halbes Tempo“, weil du dafür die Sternmasse gar nicht brauchst.\n\nEine Ergänzung zu D: Dass sich der Planet vom Stern entfernt, braucht keine nach außen gerichtete Kraft. Die Gravitation zieht weiter nach innen, sie krümmt die schnellere Bahn nur weniger stark.\n\nAls Nächstes steht **„Methode: Modellbildung mit Tabellenkalkulation“** an. Dort berechnest du Bewegungen Schritt für Schritt selbst.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+      "expectedStateVersion": 93,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c4b0e421-9878-5e4b-aad6-e0ab74928a28",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ac25ffe3-fd42-592d-a937-79cc13460313"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Methode: Modellbildung mit Tabellenkalkulation\n\n**Die Idee:** Du rechnest eine Bewegung in kleinen Zeitschritten $\\Delta t$ durch, eine Tabellenzeile pro Zeitpunkt. Innerhalb eines Schritts tust du so, als blieben die alten Werte gültig (**Euler-Schritt**):\n\n$$s_{n+1}=s_n+v_n\\,\\Delta t,\\qquad v_{n+1}=v_n+a_n\\,\\Delta t$$\n\n**Kurzes Beispiel:** Bei $s=0$, $v=2\\,\\mathrm{m/s}$, $a=-1\\,\\mathrm{m/s^2}$ und $\\Delta t=0{,}5\\,\\mathrm s$ ist nach einem Schritt $s=1\\,\\mathrm m$ und $v=1{,}5\\,\\mathrm{m/s}$.\n\n**Jetzt du:** Ein Seil zieht einen gleitenden Kasten auf dem Hallenboden mit $4{,}8\\,\\mathrm N$ nach rechts. Die Gleitreibung wirkt mit $1{,}2\\,\\mathrm N$ entgegen, die Masse beträgt $1{,}8\\,\\mathrm{kg}$. Rechts zählt positiv.\n\nDeine Tabelle hat in Zeile 2 diese Startwerte:\n\n| Zelle | Größe | Wert |\n|---|---|---|\n| A2 | Zeit | $0\\,\\mathrm s$ |\n| B2 | Ort | $0{,}3\\,\\mathrm m$ |\n| C2 | Geschwindigkeit | $0{,}4\\,\\mathrm{m/s}$ |\n| D2 | Beschleunigung | noch zu bestimmen |\n| E2 | Schrittweite | $0{,}3\\,\\mathrm s$ |\n\nE3 übernimmt E2, D3 übernimmt D2.\n\n1. Bestimme D2.\n2. Gib für A3, B3 und C3 Formeln an, die man nach unten kopieren kann.\n3. Berechne die nächsten zwei Zeilen.\n4. Ändere nur die Reibung auf $3{,}0\\,\\mathrm N$. Welche Größe reagiert schon in der ersten Folgezeile anders, welche erst später? Begründe.\n\nWenn du vorher eine Frage zu den Tabellenformeln hast, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "88d07c80-5d7d-5c70-b385-b22769381e44"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

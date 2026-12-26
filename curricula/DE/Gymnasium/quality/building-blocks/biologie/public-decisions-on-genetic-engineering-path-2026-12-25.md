@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:ebaf145e42355f659bf4e57942ba4c5fa0ddf2201221b83f8a1e739165ce9829
+Edition: sha256:7f4d7b30d5d6ea5fa98dace4de9a627a37bacb1008f256bac52fd041e5ccb397
 
 Path:
+- Goal text: confirmed. Goal 4 (legislation and participation on genetic engineering) is taught as the statutory procedure, practised and tested in B. EN matches.
 - Goal 1 (applications): maize comparison and dye-works exercise are walkable; all figures recomputed (7, 3, 72, 38, 34 L).
 - Goal 2 (risks): frost/pollination chain and turf exercise are sound; a fair comparison is practised.
 - Goal 3 (ethics): finding, value and criterion are separated; both exercise solutions are tenable.

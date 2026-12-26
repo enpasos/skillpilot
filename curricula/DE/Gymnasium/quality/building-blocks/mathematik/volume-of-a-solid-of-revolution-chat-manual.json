@@ -1,0 +1,1532 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "51a5fc0f-40ad-5472-af55-a5a257505942",
+ "label": "volume-of-a-solid-of-revolution",
+ "title": "Das Volumen eines Rotationskörpers",
+ "taskId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+ "contentSha256": "sha256:fbba5b2b791f519448e5f45e251e1e6b13ee6121a317ecaf098f63bf3fab4ee1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:b924f9d0d05f74e0931f7e0c42bf389ce06b491d6b3ae17d2ee5616bfcee0640",
+   "sha256": "sha256:2c544ed66ab920c3017ae0032511d3380dc9660518fb9a7ee90e0b2a7bcc9491",
+   "bytes": 323119,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+     "completed": true,
+     "turn": 35,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+     "completed": true,
+     "turn": 39,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+     "completed": true,
+     "turn": 45,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e9181209-1506-59df-9053-17f36b91bb06",
+     "completed": true,
+     "turn": 48,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 42,
+   "conversation": 7,
+   "stoppedAtGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 43,
+   "newLearningSession": true,
+   "resumedAtGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:b278a53e212cd48164761a575214307c0bd5df1cf5b9ec27d1fb4e97d91117e0",
+    "rubricRevision": "sha256:07f1cd619a7246622da8a710f39aedd805d541b795c37bdfeb747d6fcecbdfd1",
+    "fingerprint": "sha256:58ee481a5991c5d5f51d28e6d14941e6f64f7190f2ed504e09f7fbe3b7f3b582",
+    "passedAt": "2026-12-25T20:02:34.073854Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 49,
+   "taskCoverage": 0.988,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:b278a53e212cd48164761a575214307c0bd5df1cf5b9ec27d1fb4e97d91117e0",
+    "rubricRevision": "sha256:07f1cd619a7246622da8a710f39aedd805d541b795c37bdfeb747d6fcecbdfd1",
+    "fingerprint": "sha256:58ee481a5991c5d5f51d28e6d14941e6f64f7190f2ed504e09f7fbe3b7f3b582",
+    "passedAt": "2026-12-25T20:02:34.073854Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+   "toTitle": "Lagebeziehung zweier Ebenen untersuchen (LK)",
+   "to": {
+    "block": "relative-positions-of-two-planes",
+    "unitId": "196e674f-05dc-5eff-b17b-956d78478028"
+   },
+   "turn": 51,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 41,
+   "goalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 46,
+   "goalId": "e9181209-1506-59df-9053-17f36b91bb06",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:58:22.976Z",
+   "endedAt": "2026-12-25T20:00:35.869Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:00:36.594Z",
+   "endedAt": "2026-12-25T20:02:53.634Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0f180645-37ce-5b6b-8a36-ad7b31168b1a": "Rotationskörper mit Integralen untersuchen (LK)",
+  "19481f5d-94de-4a74-b765-cbebd1525994": "Volumina von Rotationskörpern um die Abszisse ermitteln (LK)",
+  "281e0c6e-d06d-580f-8443-4369f0ea524b": "Reale Gegenstände als Rotationskörper zur Volumenbestimmung modellieren (LK)",
+  "e9181209-1506-59df-9053-17f36b91bb06": "Volumenformeln räumlicher Körper herleiten (LK)",
+  "38c905c1-3bf2-5423-bb51-6014da00c8e9": "Glaskragen und Verpackung",
+  "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd": "Lagebeziehung zweier Ebenen untersuchen (LK)",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie",
+  "fcf9af67-7abd-5f69-a22a-b436297d44c5": "Ganzrationale Funktionenscharen untersuchen"
+ },
+ "cost": {
+  "coachUsd": 1.0076,
+  "learnerUsd": 0.1705,
+  "totalUsd": 1.1781
+ },
+ "startedAt": "2026-12-25T19:58:22.976Z",
+ "finishedAt": "2026-12-25T20:02:53.634Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rotationskörper mit Integralen untersuchen (LK)\n\nIn dieser Lerneinheit sind **4 Karteikarten fällig**. Möchtest du mit den Karten starten oder direkt ins neue Thema einsteigen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19481f5d-94de-4a74-b765-cbebd1525994"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rotationskörper mit Integralen untersuchen (LK)\n\n**Zuerst zur Wahl:** In dieser Einheit sind 4 Lernkarten fällig. Möchtest du mit ihnen starten?\n\n**Oder direkt ins Thema:** Ein Drechsler formt eine Holzschale oder eine Vase, und jeder Querschnitt ist ein Kreis. Wie kommt man an das Volumen, wenn sich der Radius ständig ändert?\n\nStell dir vor, der Graph einer Funktion $f$ dreht sich zwischen $x=a$ und $x=b$ um die $x$-Achse. Schneide in Gedanken eine sehr dünne Scheibe der Breite $\\Delta x$ heraus.\n\n- Welche Form hat diese Scheibe ungefähr, und wie groß ist ihr Volumen?\n- Wie könnte daraus das Volumen des ganzen Körpers werden?\n\nEine erste Vermutung reicht völlig. Wenn dir das neu ist, erkläre ich es dir auch gern an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19481f5d-94de-4a74-b765-cbebd1525994"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die dünne Scheibe ist ungefähr ein flacher Zylinder mit dem Radius $f(x)$ und der Höhe $\\Delta x$, also $V \\approx \\pi \\cdot f(x)^2 \\cdot \\Delta x$. Addiert man alle Scheiben und lässt $\\Delta x$ gegen 0 gehen, wird aus der Summe ein Integral: $V = \\pi \\int_a^b f(x)^2\\,dx$.",
+   "coach": [
+    "Das ist richtig und gut aufgebaut: Scheibe als flacher Zylinder, Summe über alle Scheiben, Grenzübergang zum Integral.\n\nOffen ist noch das „ungefähr“: Warum liefert der Grenzwert **genau** das Volumen und nicht nur eine gute Näherung? Probier das an diesem Beispiel aus:\n\n**Was erfassen zwei kurze Zylinder?**\n\nEin Glasstück hat auf $0\\le x\\le8$ kreisrunde Querschnitte mit Radius $r(x)=2+\\frac{x}{4}$ in Millimetern, auch $x$ zählt Millimeter.\n\n1. Teile es bei $x=4$. Schließe sein Volumen mit je zwei Zylindern nach unten und oben ein.\n2. Erkläre, weshalb feinere Unterteilungen den genauen Wert liefern. Argumentiere dabei über die Querschnittsflächen.\n3. Berechne das genaue Volumen mit dem Integral."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einschließen mit zwei Zylindern**\n\nDie Radien sind r(0) = 2, r(4) = 3 und r(8) = 4. Der Radius wächst, also nehme ich für unten jeweils den linken Radius und für oben den rechten. Jeder Zylinder ist 4 mm hoch.\n\n- Unten: V_u = π·2²·4 + π·3²·4 = 52π ≈ 163,4 mm³\n- Oben: V_o = π·3²·4 + π·4²·4 = 100π ≈ 314,2 mm³\n\n**2. Warum feiner den genauen Wert liefert**\n\nDie Querschnittsfläche ist Q(x) = π·(2 + x/4)². Sie ist stetig und steigt auf [0; 8]. In jedem Teilstück der Breite Δx liegt Q(x) also zwischen dem Wert am linken und am rechten Rand. Deshalb gilt immer V_u ≤ V ≤ V_o.\n\nBeim Abziehen V_o − V_u heben sich die mittleren Werte gegenseitig auf. Übrig bleibt:\n\nV_o − V_u = (Q(8) − Q(0))·Δx = (16π − 4π)·Δx = 12π·Δx\n\nZur Probe: Für Δx = 4 ergibt das 48π = 100π − 52π, das passt.\n\nFür Δx → 0 geht der Unterschied gegen 0. Untersumme und Obersumme laufen also auf denselben Wert zu, nämlich das Integral über Q(x). V liegt immer dazwischen und muss deshalb genau dieser Wert sein.\n\n**3. Genaues Volumen**\n\nV = π∫₀⁸ (2 + x/4)² dx = π∫₀⁸ (4 + x + x²/16) dx = π·[4x + x²/2 + x³/48]₀⁸ = π·(32 + 32 + 32/3) = 224π/3 ≈ 234,6 mm³\n\nKontrolle: Der Wert liegt zwischen 163,4 und 314,2 mm³.",
+   "coach": [
+    "Alle drei Teile stimmen. Besonders stark ist Teil 2: Du hast die Einschließung begründet, die Differenz $12\\pi\\cdot\\Delta x$ berechnet und daraus geschlossen, dass nur ein Wert für $V$ übrig bleibt.\n\nBisher wuchs der Radius überall, deshalb lagen kleinster und größter Radius immer an den Rändern. Eine Variante fehlt noch:\n\n**Ein Glasstück mit Bauch**\n\nFür $0\\le x\\le 8$ (in mm) ist der Radius $r(x)=1+\\dfrac{x(8-x)}{8}$. Er wächst von $r(0)=1$ bis $r(4)=3$ und fällt dann wieder bis $r(8)=1$. Teile das Stück diesmal **bei $x=2$**; dort ist $r(2)=2{,}5$.\n\n1. Schließe das Volumen mit je zwei Zylindern nach unten und oben ein.\n2. Begründe deine Wahl der Radien. Warum führt das Einschließen auch bei einem solchen Profil zum Integral, wenn man immer feiner teilt?\n\nDas genaue Volumen musst du hier nicht ausrechnen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einschließen**\n\nDie Teilstücke sind [0; 2] (2 mm breit) und [2; 8] (6 mm breit). Diesmal darf ich nicht einfach die Randwerte nehmen, sondern brauche auf jedem Stück den kleinsten und den größten Radius.\n\n| Stück | kleinster Radius | größter Radius |\n|---|---|---|\n| [0; 2] | r(0) = 1 | r(2) = 2,5 |\n| [2; 8] | r(8) = 1 | r(4) = 3 (liegt im Inneren) |\n\n- Unten: V_u = π·1²·2 + π·1²·6 = 8π ≈ 25,1 mm³\n- Oben: V_o = π·2,5²·2 + π·3²·6 = 12,5π + 54π = 66,5π ≈ 208,9 mm³\n\n**2. Begründung**\n\nDer untere Zylinder muss in jedem Stück ganz im Glas liegen, der obere muss es ganz umschließen. Deshalb nehme ich das Minimum und das Maximum des Radius. Nur mit den Randwerten hätte ich auf [2; 8] oben 2,5 genommen, und der Bauch mit Radius 3 hätte herausgeragt.\n\nBeim Verfeinern gilt auf jedem Stück Q_min·Δx ≤ Teilvolumen ≤ Q_max·Δx mit Q(x) = π·r(x)². Also ist immer V_u ≤ V ≤ V_o.\n\nDer Unterschied geht auch hier gegen 0: Von 0 bis 4 steigt Q von π auf 9π, von 4 bis 8 fällt es wieder auf π. Wenn x = 4 eine Teilungsstelle ist und alle Stücke Δx breit sind, heben sich wie vorhin die mittleren Werte auf, in jeder Hälfte getrennt:\n\nV_o − V_u = 8π·Δx + 8π·Δx = 16π·Δx → 0\n\nLiegt x = 4 mitten in einem Stück, kommt höchstens ein kleiner Beitrag in der Größenordnung von Δx dazu, der auch verschwindet. Allgemein: Q ist stetig, deshalb unterscheiden sich Maximum und Minimum auf sehr schmalen Stücken kaum.\n\nDamit bleibt zwischen allen Unter- und Obersummen nur eine Zahl übrig, und das ist V = π∫₀⁸ r(x)² dx.",
+   "coach": [
+    "Sehr gut, auch der Bauch ist sauber gelöst. Du hast gesehen, dass die Randwerte hier nicht reichen, und Minimum und Maximum pro Stück richtig gewählt. Auch deine Begründung für den Grenzübergang trägt, einschließlich des Falls, dass $x=4$ keine Teilungsstelle ist.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Rotationskörper mit Integralen untersuchen“, und es ist gespeichert.** Du hast die Volumenformel über Unter- und Obersummen begründet und ein Volumen mit dem Integral berechnet.\n\nIn dieser Einheit sind 4 Lernkarten fällig. Danach ginge es mit „Volumina von Rotationskörpern um die Abszisse ermitteln“ weiter.\n\nMöchtest du mit den Karten weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "19481f5d-94de-4a74-b765-cbebd1525994"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder „weiter“, dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-q2",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumina von Rotationskörpern um die Abszisse ermitteln (LK)\n\nEs sind noch 2 Lernkarten dieser Einheit fällig. Wenn du die zuerst machen möchtest, sag Bescheid, sonst legen wir direkt los.\n\nNeu ist jetzt, dass der Körper auch ein **Loch** haben kann und die Randfunktionen Wurzeln enthalten.\n\n**Welcher Teil ist Glas?**\n\nDie Fläche zwischen $r_a(x)=\\sqrt{45-x}$ und $r_i(x)=\\sqrt{x+9}$ auf $3\\le x\\le 9$ rotiert um die waagerechte $x$-Achse. Alle Längen stehen in Millimetern.\n\n1. Ermittle das Volumen der Glashülse.\n2. Jemand schlägt vor, dafür mit dem Quadrat der Differenz beider Radien zu rechnen, also mit $(r_a-r_i)^2$. Prüfe das an einem Querschnitt.\n\nVersuch es zunächst selbst. Wenn du lieber erst eine Erklärung am Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "19481f5d-94de-4a74-b765-cbebd1525994"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumen der Glashülse**\n\nZuerst prüfe ich, welche Funktion außen liegt: Auf [3; 9] ist 45 − x > x + 9 (das gilt für alle x < 18), also ist r_a der Außenradius und r_i der Radius des Lochs.\n\nJeder Querschnitt ist ein Kreisring mit der Fläche Außenkreis minus Lochkreis:\n\nQ(x) = π·(r_a² − r_i²) = π·((45 − x) − (x + 9)) = π·(36 − 2x)\n\nV = π∫₃⁹ (36 − 2x) dx = π·[36x − x²]₃⁹ = π·(243 − 99) = 144π ≈ 452,4 mm³\n\nKontrolle: Q ist linear, mit Q(3) = 30π und Q(9) = 18π. Der Mittelwert 24π mal die Länge 6 ergibt auch 144π.\n\n**2. Der Vorschlag mit (r_a − r_i)²**\n\nIch prüfe das am Querschnitt bei x = 3, mit r_a = √42 ≈ 6,48 und r_i = √12 ≈ 3,46:\n\n- Richtig (Kreisring): π·(42 − 12) = 30π ≈ 94,2 mm²\n- Vorschlag: π·(√42 − √12)² ≈ π·3,02² ≈ 28,6 mm²\n\nDer Vorschlag ist also falsch. (r_a − r_i) ist die Wandstärke, und damit berechnet man nur eine volle Kreisscheibe mit der Wandstärke als Radius. Der Ring liegt aber weiter außen und ist deshalb viel größer. Man muss erst beide Radien quadrieren und dann subtrahieren, denn (r_a − r_i)² = r_a² − 2·r_a·r_i + r_i² ist nicht dasselbe wie r_a² − r_i².",
+   "coach": [
+    "Beides stimmt. Du hast zuerst geprüft, welche Funktion außen liegt, die Ringfläche richtig aufgestellt und den Vorschlag an einem konkreten Schnitt widerlegt.\n\nOffen ist noch, mit solchen Volumina **rückwärts und im Vergleich** zu arbeiten. Dazu eine neue Hülse:\n\nAuf $0\\le x\\le 8$ (in mm) ist der Außenradius $r_a(x)=\\sqrt{20+x}$ und der Lochradius konstant $r_i(x)=4$.\n\n1. Wie groß sind Glasvolumen und Lochvolumen? Welchen **Anteil am massiven Außenkörper** hat das Loch?\n2. Vom linken Rand $x=0$ bis zur Stelle $u$ sollen $10\\pi\\ \\mathrm{mm}^3$ Glas liegen. Bestimme $u$.\n3. **Rechts** von der Stelle $v$, also bis $x=8$, sollen $40\\pi\\ \\mathrm{mm}^3$ Glas liegen. Bestimme $v$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumen und Anteil**\n\nAußen liegt r_a, denn √(20+x) ≥ √20 > 4. Die Ringfläche ist Q(x) = π·((20 + x) − 16) = π·(4 + x).\n\n- Glas: V_G = π∫₀⁸ (4 + x) dx = π·[4x + x²/2]₀⁸ = π·(32 + 32) = 64π ≈ 201,1 mm³\n- Loch (Zylinder): V_L = π·4²·8 = 128π ≈ 402,1 mm³\n- Massiver Außenkörper: V_A = π∫₀⁸ (20 + x) dx = π·(160 + 32) = 192π ≈ 603,2 mm³\n\nDer Anteil des Lochs ist 128π / 192π = 2/3 ≈ 66,7 %. Probe: 64π + 128π = 192π.\n\n**2. Stelle u**\n\nπ·(4u + u²/2) = 10π\nu² + 8u − 20 = 0\nu = −4 ± 6, also u = 2 oder u = −10.\n\nNur **u = 2** liegt in [0; 8]. Probe: 4·2 + 2²/2 = 10.\n\n**3. Stelle v**\n\nRechts von v sollen 40π liegen, insgesamt sind es 64π. Links von v liegen also 24π:\n\nπ·(4v + v²/2) = 24π\nv² + 8v − 48 = 0\nv = −4 ± 8, also v = 4 oder v = −12.\n\nNur **v = 4** liegt in [0; 8]. Probe: ∫₄⁸ (4 + x) dx = 64 − 24 = 40.",
+   "coach": [
+    "Alle drei Teile sind richtig, mit sauberen Proben und jeweils nur der passenden Lösung.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Volumina von Rotationskörpern um die Abszisse ermitteln“, und es ist gespeichert.** Du hast Volumina mit Wurzelrandfunktionen und mit Loch berechnet, Anteile verglichen und von einem vorgegebenen Volumen auf die Schnittstelle zurückgerechnet.\n\nIn dieser Einheit sind noch 2 Lernkarten fällig. Danach ginge es damit weiter, reale Gegenstände als Rotationskörper zu modellieren.\n\nMöchtest du mit den Karten weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "281e0c6e-d06d-580f-8443-4369f0ea524b"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Bearbeite und bewerte sie in der Kartenansicht.\n\nWenn du fertig bist, schreib „weiter“, dann geht es mit dem Modellieren realer Gegenstände weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "math-q2",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reale Gegenstände als Rotationskörper zur Volumenbestimmung modellieren (LK)\n\nNeu ist jetzt, dass dir niemand mehr die Randfunktion vorgibt. Du baust sie aus Messwerten selbst und beurteilst, wie gut dein Modell ist.\n\n**Wie viel passt in die Vase?**\n\nEine runde Keramikvase ist innen $20\\,\\mathrm{cm}$ tief. Außen misst du drei Durchmesser:\n\n| Höhe über dem Innenboden | Außendurchmesser |\n|---|---|\n| $0\\,\\mathrm{cm}$ (Innenboden) | $5\\,\\mathrm{cm}$ |\n| $7\\,\\mathrm{cm}$ | $11\\,\\mathrm{cm}$ |\n| $20\\,\\mathrm{cm}$ (oberer Rand) | $17\\,\\mathrm{cm}$ |\n\nDie Wand ist überall $0{,}5\\,\\mathrm{cm}$ dick, waagerecht gemessen.\n\n1. Modelliere den Innenradius in der Höhe $x$ über dem Innenboden durch $r(x)=\\sqrt{p+qx}$, beide Längen in Zentimetern. Prüfe dein Profil an allen drei Messungen.\n2. Wie viel Wasser passt in die Vase?\n3. Was weißt du über die Wand zwischen den Messhöhen? Was bedeutet es für dein Ergebnis, wenn sie dort weiter innen liegt als deine Kurve?\n4. Ein Zylinder soll innen genauso hoch sein und genauso viel fassen wie dein Modell. Wie groß muss seine Grundfläche sein?\n\nVersuch es zunächst selbst. Wenn du vorher eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "281e0c6e-d06d-580f-8443-4369f0ea524b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e9181209-1506-59df-9053-17f36b91bb06"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Wenn du weitermachen möchtest und diese Sitzung abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) einfach neu mit „Lernen starten“.\n\nSchöne Feiertage und bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Reale Gegenstände als Rotationskörper zur Volumenbestimmung modellieren (LK)**\n\nDie Leitfrage ist: Wie viel passt in ein Gefäß, für das es keine fertige Volumenformel gibt, etwa in eine bauchige Flasche? Dafür beschreibst du die Innenwand durch eine Randfunktion und lässt sie um die Mittelachse rotieren. Volumina um die x-Achse kannst du schon berechnen. Neu ist, die passende Funktion selbst aus Messwerten zu gewinnen und zu begründen, wie gut das Modell ist.\n\n**Zum Einstieg:** Ein Trinkbecher hat kreisrunde Querschnitte und ist innen 10 cm hoch. Der Innenradius beträgt am Boden 3 cm und am oberen Rand 4 cm.\n\nWie würdest du sein Fassungsvermögen bestimmen? Überlege:\n\n1. Welche Funktion r(x) könnte den Innenradius in der Höhe x über dem Boden beschreiben?\n2. Welches Integral gehört dazu?\n3. Was nimmst du dabei über den Becher an, das die Angaben allein nicht verraten?\n\nEine erste Idee oder ein Teil davon reicht. Wenn dir das Vorgehen noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e9181209-1506-59df-9053-17f36b91bb06"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde r(x) = 3 + 0,1x ansetzen (x und r in cm) und V = π·∫₀¹⁰ (3 + 0,1x)² dx berechnen, das sind 370π/3 ≈ 387 cm³. Dabei nehme ich an, dass die Wand gerade verläuft, also der Radius gleichmäßig zunimmt, obwohl wir nur Boden und Rand kennen und der Becher dazwischen auch gewölbt sein könnte.",
+   "coach": [
+    "**Alles richtig.** Randfunktion, Integral und Ergebnis stimmen: V = 370π/3 cm³ ≈ 387 cm³, also rund 387 ml. Gut ist auch, dass du die gerade Wand ausdrücklich als Annahme benennst, die aus den beiden Messwerten nicht folgt.\n\nJetzt ein Schritt weiter, mit einer gewölbten Wand und Messungen von außen:\n\n**Wie viel passt in die Vase?**\n\nEine runde Keramikvase ist innen 20 cm tief. Außen misst du drei Durchmesser:\n\n| Höhe über dem Innenboden | Außendurchmesser |\n|---|---|\n| 0 cm (Innenboden) | 5 cm |\n| 7 cm | 11 cm |\n| 20 cm (oberer Rand) | 17 cm |\n\nDie Wand ist überall 0,5 cm dick, waagerecht gemessen.\n\n1. Modelliere den Innenradius in der Höhe x über dem Innenboden durch r(x) = √(p + qx), beide Längen in cm. Prüfe dein Profil an allen drei Messungen.\n2. Wie viel Wasser passt in die Vase?\n3. Was weißt du über die Wand zwischen den Messhöhen? Was bedeutet es für dein Ergebnis, wenn sie dort weiter innen liegt als deine Kurve?\n4. Ein Zylinder soll innen genauso hoch sein und genauso viel fassen wie dein Modell. Wie groß muss seine Grundfläche sein?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Profil bestimmen und prüfen**\nInnenradius = halber Außendurchmesser minus 0,5 cm Wand. Das ergibt bei x = 0, 7, 20 die Radien 2 cm, 5 cm und 8 cm, also r² = 4, 25 und 64.\n\n- x = 0: p = 4\n- x = 7: 4 + 7q = 25, also q = 3\n- Probe bei x = 20: 4 + 3·20 = 64, also r = 8 ✓\n\nAlso r(x) = √(4 + 3x). Die Kurve passt zu allen drei Messungen.\n\n**2. Volumen**\nV = π·∫₀²⁰ (4 + 3x) dx = π·[4x + 1,5x²]₀²⁰ = π·(80 + 600) = 680π ≈ 2136 cm³, also etwa 2,14 Liter.\n\n**3. Wand zwischen den Messhöhen**\nDarüber weiß ich aus den Messungen nichts, außer dass sie 0,5 cm dick ist. Dass sie genau meiner Kurve folgt, ist eine Annahme. Liegt sie dort weiter innen, sind die Querschnitte kleiner, und in die Vase passt weniger als 680π cm³. Mein Ergebnis wäre dann zu groß. Prüfen könnte man das mit weiteren Außenmessungen, z. B. bei x = 13,5 cm. Laut Modell müsste der Außendurchmesser dort 2·(√44,5 + 0,5) ≈ 14,3 cm sein.\n\n**4. Zylinder**\nG·20 = 680π, also G = 34π ≈ 106,8 cm². Das entspricht einem Radius von √34 ≈ 5,83 cm und liegt zwischen 2 cm und 8 cm, das passt.",
+   "coach": [
+    "**Sehr gut, alle vier Teile stimmen.**\n\n- **Profil:** Du hast die Außendurchmesser richtig in Innenradien umgerechnet und die dritte Messung als Probe genutzt.\n- **Volumen:** 680π cm³ ≈ 2,14 l ist korrekt.\n- **Modellannahme:** Du trennst sauber zwischen Gemessenem und Angenommenem und begründest die Richtung des Fehlers mit den kleineren Querschnitten. Die Kontrollmessung bei x = 13,5 cm ist eine gute eigene Idee.\n- **Zylinder:** G = 34π cm² stimmt. Das ist zugleich die mittlere Querschnittsfläche der Vase.\n\nDamit ist das Lernziel **„Reale Gegenstände als Rotationskörper zur Volumenbestimmung modellieren“ gemeistert und gespeichert**.\n\nAls Nächstes käme **„Volumenformeln räumlicher Körper herleiten“**. Dabei geht es darum, eine Volumenformel durch Zerlegung oder ein Integral herzuleiten und geometrisch zu begründen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Vase?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "281e0c6e-d06d-580f-8443-4369f0ea524b",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e9181209-1506-59df-9053-17f36b91bb06"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Volumenformeln räumlicher Körper herleiten (LK)**\n\nBisher hast du Körper berechnet, die durch Rotation entstehen. Jetzt ist die Frage: Woher kommen Volumenformeln, etwa das Drittel bei Spitzkörpern, und geht das auch ohne Drehachse?\n\nDie Idee: Du schneidest den Körper in dünne Scheiben. Hat die Schnittfläche im Abstand y den Inhalt A(y), dann summierst du die Scheiben zu V = ∫ A(y) dy auf. Die eigentliche Arbeit ist, A(y) geometrisch zu begründen.\n\n**Zum Einstieg:** Eine gerade Pyramide hat eine quadratische Grundfläche mit der Seitenlänge a und die Höhe h. Miss y von der Spitze aus senkrecht nach unten.\n\n1. Welche Form und welche Seitenlänge hat der Querschnitt im Abstand y von der Spitze? Begründe das.\n2. Welche Volumenformel ergibt sich daraus?\n\nEine erste Idee reicht. Wenn du lieber zuerst ein vollständiges Beispiel am Kegel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9181209-1506-59df-9053-17f36b91bb06",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9181209-1506-59df-9053-17f36b91bb06",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9181209-1506-59df-9053-17f36b91bb06",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9181209-1506-59df-9053-17f36b91bb06",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Querschnitt:** Ich schneide parallel zur Grundfläche, dann ist der Querschnitt wieder ein Quadrat. Es entsteht durch eine zentrische Streckung der Grundfläche mit der Spitze als Zentrum und dem Faktor y/h. Nach dem Strahlensatz gilt für die Seitenlänge s(y)/a = y/h, also s(y) = a·y/h und damit A(y) = a²·y²/h².\n\n**2. Volumen:**\nV = ∫₀ʰ (a²/h²)·y² dy = (a²/h²)·h³/3 = ⅓·a²·h\n\nProbe: Bei y = 0 ist A = 0 (Spitze), bei y = h ist A = a² (Grundfläche). Das Drittel kommt also vom Integrieren von y², weil die Querschnittsfläche quadratisch mit dem Abstand von der Spitze wächst.",
+   "coach": [
+    "**Vollständig und richtig hergeleitet.** Du begründest die Seitenlänge geometrisch über die zentrische Streckung, erhältst daraus A(y), und das Integral liefert V = ⅓·a²·h. Auch deine Erklärung für das Drittel trifft es: Beide Seiten wachsen mit, deshalb steht y² im Integral.\n\nBei der Pyramide sind alle Querschnitte ähnlich zueinander. Die nächste Aufgabe prüft, was passiert, wenn das nicht so ist:\n\n**Ein Fach unter einem schrägen Deckel**\n\nEin Verpackungsfach hat senkrecht zur Längsachse rechtwinklige Dreiecke als Querschnitte. Entlang der Länge L bleibt die waagerechte Kathete b konstant. Die senkrechte Kathete wächst geradlinig von d auf 3d. Alle Maße sind positiv.\n\n1. Leite eine Formel für das Volumen her.\n2. Ist die Schnittfläche am Ende neunmal so groß wie am Anfang? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9181209-1506-59df-9053-17f36b91bb06",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumen**\nIch messe x entlang der Längsachse, vom Ende mit der Höhe d aus. Die senkrechte Kathete wächst geradlinig von d auf 3d:\n\nh(x) = d + (2d/L)·x (Probe: h(0) = d, h(L) = 3d)\n\nDer Querschnitt ist ein rechtwinkliges Dreieck mit den Katheten b und h(x):\n\nA(x) = ½·b·h(x) = ½·b·d·(1 + 2x/L)\n\nV = ∫₀ᴸ A(x) dx = ½·b·d·[x + x²/L]₀ᴸ = ½·b·d·2L = **b·d·L**\n\nKurze Probe: A(0) = ½bd und A(L) = 3/2·bd. Weil A linear wächst, ist V = Mittelwert · Länge = bd·L. Das passt.\n\n**2. Neunmal so groß?**\nNein, nur dreimal so groß: A(L)/A(0) = (3/2·bd)/(½·bd) = 3. Neunmal wäre es, wenn beide Katheten mit dem Faktor 3 wachsen würden, die Dreiecke also ähnlich wären. Hier bleibt b aber gleich und nur die Höhe wird verdreifacht. Deshalb wächst A linear und nicht quadratisch wie bei der Pyramide, und im Ergebnis steht auch kein Drittel.",
+   "coach": [
+    "**Beides ist richtig und gut begründet.**\n\n- **Volumen:** Höhenfunktion, Querschnittsfläche und Integral führen korrekt auf V = b·d·L, und deine Probe über die mittlere Fläche bestätigt das.\n- **Flächenfaktor:** Die Fläche wird nur verdreifacht, weil sich allein eine Kathete ändert. Du hast das klar vom ähnlichen Vergrößern abgegrenzt, bei dem der Faktor quadriert wird.\n\nDamit ist **„Volumenformeln räumlicher Körper herleiten“ gemeistert und gespeichert**.\n\nAls Nächstes käme die **Prüfungsaufgabe „Glaskragen und Verpackung“**. Darin bestimmst du Glasvolumen und Fassungsvermögen und leitest eine Formel für ein Verpackungsteil her. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein, ohne Hilfen, und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9181209-1506-59df-9053-17f36b91bb06",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9181209-1506-59df-9053-17f36b91bb06",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "38c905c1-3bf2-5423-bb51-6014da00c8e9"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Glaskragen und Verpackung**\n\nDies ist eine Prüfung mit maximal **15 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Bis dahin prüfe und kommentiere ich nichts und gebe keine Hinweise.\n\n---\n\nEine Glashütte plant runde Glasteile und passende Verpackungen. In allen Längsschnitten liegt die Längsachse waagerecht nach rechts. Längen stehen in Millimetern.\n\n**A.** Ein massives rundes Stück hat ein welliges Radiusprofil r(x) ohne Sprünge und die Länge 37. Die Werkstatt kennt in jedem Teilstück den kleinsten und den größten Radius. Lässt sich daraus das Volumen bis auf eine Spanne von höchstens 23 mm³ eingrenzen, wenn sich die zugehörigen Kreisflächen in keinem Teilstück um mehr als 0,6 mm² unterscheiden? Begründe dein Verfahren auch für Verdickungen zwischen den Schnittstellen und leite daraus das Volumenintegral her.\n\n**B.** Ein Glaskragen hat bei Drehung um die x-Achse das Außenprofil y = √(7x + 12) für 11 ≤ x ≤ 17. Nur ab x = 14 bis zum rechten Ende gibt es eine Vertiefung mit Innenradius √(2x + 9). Für die Glasbestellung wird vorgeschlagen, die Wanddicke als Scheibenradius zu verwenden. Bestimme das benötigte Glasvolumen und prüfe diesen Ansatz anhand der Querschnittsfläche.\n\n**C.** Ein Vorratsglas hat zwischen Innenboden und Füllmarke eine Höhe von 35. Laut Bauplan beträgt der Außendurchmesser am Innenboden 32 und an der Füllmarke 46. Die radial gemessene Wandstärke beträgt überall 2,5. Stelle ein begründetes Modellintegral für den Inhalt bis zur Marke auf. Was bedeutet es für deine Schätzung, wenn die wirkliche Innenwand zwischen den Endquerschnitten überall weiter außen liegt als im Modell?\n\n**D.** Ein rundes Glasstück reicht von x = 0 bis x = 18. Vom rechten Ende aus hat es eine Vertiefung mit ebenem Grund. Zwischen Grund und rechtem Ende beträgt ihr Innenradius √(2x + 8). Das massive Stück vor dem Aushöhlen hatte ein Volumen von 1408π Kubikmillimetern. Das Loch fasst drei Achtel des verbliebenen Glasvolumens. Wie tief reicht das Loch, vom rechten Ende aus gemessen? Begründe die Wahl der Lösung.\n\n**E.** Eine Verpackungseinlage hat einen linsenförmigen, nicht kreisrunden Anfangsquerschnitt der Fläche G. Im Abstand x vom Anfang ist der Schnitt senkrecht zur Achse dazu ähnlich. Jede seiner Längen ist das (1 − (x/H)³)-Fache der entsprechenden Anfangslänge, bis zur Spitze bei x = H. Leite eine Formel für das Volumen allein aus G und H her und begründe den Übergang von Längen zu Schnittflächen.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken. Schreib dazu, wenn das deine vollständige Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Volumen eingrenzen**\n\nIch zerlege die Länge [0; 37] in Teilstücke der Breite Δxᵢ. In jedem sei mᵢ der kleinste und Mᵢ der größte Radius.\n\n- Das Teilstück enthält einen Zylinder mit Radius mᵢ und liegt in einem Zylinder mit Radius Mᵢ. Also gilt π·mᵢ²·Δxᵢ ≤ Vᵢ ≤ π·Mᵢ²·Δxᵢ.\n- Verdickungen zwischen den Schnittstellen sind mit erfasst, weil mᵢ und Mᵢ für das ganze Teilstück gelten und nicht nur an den Schnitträndern.\n- Summiert: Σπmᵢ²Δxᵢ ≤ V ≤ ΣπMᵢ²Δxᵢ.\n- Spanne: Σπ(Mᵢ² − mᵢ²)Δxᵢ ≤ 0,6 · ΣΔxᵢ = 0,6 · 37 = 22,2 mm³ ≤ 23 mm³.\n\nJa, das reicht. Weil r keine Sprünge hat (stetig ist), lässt sich der Unterschied bei immer feinerer Zerlegung beliebig klein machen. Unter- und Obersumme streben dann gegen denselben Wert:\n\n**V = π·∫₀³⁷ r(x)² dx**\n\n**B. Glaskragen**\n\nGlas = Außenkörper minus Vertiefung:\n\nV = π∫₁₁¹⁷ (7x+12) dx − π∫₁₄¹⁷ (2x+9) dx\n= π[3,5x² + 12x]₁₁¹⁷ − π[x² + 9x]₁₄¹⁷\n= 660π − 120π = **540π ≈ 1696,5 mm³**\n\nZum Ansatz mit der Wanddicke: Mit R = √(7x+12) und r = √(2x+9) ist die Glasfläche ein Kreisring, A = π(R² − r²). Der Vorschlag rechnet mit π(R − r)². Die Differenz ist π(R² − r²) − π(R − r)² = 2πr(R − r) > 0.\n\nBeispiel x = 14: Der Ring hat π(110 − 37) = 73π ≈ 229,3 mm². Die Scheibe mit der Wanddicke als Radius hat nur etwa π · 4,405² ≈ 61,0 mm².\n\nDer Ansatz ist also falsch und liefert zu wenig Glas. Man muss die Radien einzeln quadrieren und dann subtrahieren.\n\n**C. Vorratsglas**\n\nInnenradius = halber Außendurchmesser − 2,5:\n- Boden: 16 − 2,5 = 13,5\n- Füllmarke: 23 − 2,5 = 20,5\n\nAnnahme: Die Wand verläuft dazwischen gerade. Gegeben sind nur die beiden Enden.\n\nr(x) = 13,5 + 0,2x für 0 ≤ x ≤ 35\n\n**V = π∫₀³⁵ (13,5 + 0,2x)² dx** ≈ 32 226 mm³ ≈ 32,2 ml\n\nLiegt die wirkliche Innenwand dazwischen überall weiter außen, sind alle inneren Querschnitte größer. Dann passt mehr hinein, und meine Schätzung ist zu klein.\n\n**D. Lochtiefe**\n\nSei G das verbliebene Glasvolumen. Das Loch hat (3/8)·G, also (11/8)·G = 1408π. Damit ist G = 1024π und das Lochvolumen 384π.\n\nBei der Tiefe t reicht das Loch von x = 18 − t bis 18:\n\nπ∫₁₈₋ₜ¹⁸ (2x+8) dx = π[x² + 8x]₁₈₋ₜ¹⁸ = π(44t − t²)\n\n44t − t² = 384, also t² − 44t + 384 = 0, also t = 22 ± 10. Das ergibt t = 12 oder t = 32.\n\nt = 32 ist unmöglich, weil das Stück nur 18 mm lang ist. **Das Loch ist 12 mm tief.** Probe: Von x = 6 bis 18 ergibt sich π(468 − 84) = 384π ✓\n\n**E. Verpackungseinlage**\n\nDer Längenfaktor ist k(x) = 1 − (x/H)³. Flächen ähnlicher Figuren ändern sich mit k². Begründung: Man kann die Anfangsfläche mit kleinen Quadraten auslegen. Bei jedem werden beide Seiten mit k gestreckt, sein Inhalt also mit k². Bei immer feinerem Raster gilt das auch für die ganze Linsenform.\n\nA(x) = G·(1 − (x/H)³)²\n\nV = G∫₀ᴴ (1 − 2x³/H³ + x⁶/H⁶) dx = G·(H − H/2 + H/7) = **(9/14)·G·H**\n\nProbe: A(0) = G, A(H) = 0, und das Ergebnis liegt zwischen 0 und G·H.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 15 von 15 Punkten 🎉\n\nNach meiner Bewertung ist die Prüfung **„Glaskragen und Verpackung“ gemeistert und gespeichert**. Zum Bestehen waren 12,5 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Einschluss durch inneren und äußeren Zylinder auf jedem ganzen Teilstück, auch bei Verdickungen. Spanne 22,2 mm³ ≤ 23 mm³, gemeinsamer Grenzwert ergibt das Integral. |\n| **B** | 3 / 3 | 540π mm³ ist richtig. Den Vorschlag widerlegst du allgemein am Kreisring und zusätzlich an einem Zahlenbeispiel. |\n| **C** | 3 / 3 | Richtige Innenradien, die gerade Wand ausdrücklich als Annahme, Fehlerrichtung korrekt. |\n| **D** | 3 / 3 | Glas und Loch richtig aufgeteilt (384π), unzulässige Lösung begründet verworfen, Tiefe 12 mm. |\n| **E** | 3 / 3 | Flächenfaktor k² mit kleinen Quadraten begründet, V = 9/14 · G · H. |\n\n**Vergleich mit der Musterlösung**\n\nDeine Ergebnisse stimmen überein. Zwei Unterschiede im Weg:\n- **B:** Die Musterlösung integriert abschnittsweise (Vollkreis bis x = 14, danach Kreisring). Du ziehst die Vertiefung vom Außenkörper ab, was gleichwertig ist.\n- **D:** Sie setzt die Koordinate u des Lochgrunds an, du direkt die Tiefe t.\n\n**Zwei Feinheiten für künftige Klausuren** (ohne Punktabzug):\n- **A:** Schreib den letzten Schritt ruhig aus: Die Spanne ist höchstens die größte Differenz der Kreisflächen mal 37. Diese Differenz geht bei feiner Teilung gegen 0.\n- **C:** Nenne neben der geraden Wand auch die Annahme kreisrunder Querschnitte mit gemeinsamer Mittelachse.\n\nAls Nächstes käme **„Lagebeziehung zweier Ebenen untersuchen“**, also ein Wechsel in die Analytische Geometrie. Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "38c905c1-3bf2-5423-bb51-6014da00c8e9",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 20.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Lagebeziehung zweier Ebenen untersuchen (LK)**\n\nDie Leitfrage ist: Zwei Dachflächen oder Wände im Raum, haben sie gemeinsame Punkte, und wenn ja, welche? Geraden kannst du schon miteinander vergleichen. Bei Ebenen steckt die Antwort in der Lösungsmenge eines Gleichungssystems mit zwei Gleichungen und drei Unbekannten.\n\n**Zum Einstieg:**\n\nE: x + 2y − z = 4\nF: 2x + 2y + z = 5\n\n1. Woran erkennst du schon vor dem Rechnen, wie die beiden Ebenen zueinander liegen können?\n2. Bestimme alle gemeinsamen Punkte und deute die Lösungsmenge geometrisch.\n\nEine erste Idee reicht. Wenn du lieber zuerst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcf9af67-7abd-5f69-a22a-b436297d44c5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2
+   }
+  }
+ ]
+}

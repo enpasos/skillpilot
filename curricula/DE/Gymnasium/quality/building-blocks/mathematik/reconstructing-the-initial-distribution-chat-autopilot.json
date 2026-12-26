@@ -1,0 +1,753 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "a3ab424b-b372-52b7-b772-454669a994b3",
+ "label": "reconstructing-the-initial-distribution",
+ "title": "Den Ausgangszustand einer Verteilung rekonstruieren",
+ "taskId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+ "contentSha256": "sha256:e646eb0e92a4d2a5dd74642279356b2b748a0f7be0617484aab8cb17aaa793c8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 197,
+   "firstGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+   "chosenBy": "backend",
+   "startedInTurn": 196
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+     "completed": true,
+     "turn": 198,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+     "completed": true,
+     "turn": 201,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 199,
+   "conversation": 33,
+   "stoppedAtGoalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 200,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4ade462a04a25ddefb81c5a340efde2f054ffebdd26f1eecf501348bc4d24884",
+    "rubricRevision": "sha256:75b0e3008e21e5b805c2537644f4388b072aa8d47fd2dcfc3c376ea32d7c2b9a",
+    "fingerprint": "sha256:8222834fec3915fb75aa177748e6fe57d7c47fe106ceb1125ab9784e0bd103f8",
+    "passedAt": "2026-12-25T17:38:04.789484Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 202,
+   "taskCoverage": 1,
+   "handedInTurn": 203,
+   "evaluatedInTurn": 203,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 203,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 203,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4ade462a04a25ddefb81c5a340efde2f054ffebdd26f1eecf501348bc4d24884",
+    "rubricRevision": "sha256:75b0e3008e21e5b805c2537644f4388b072aa8d47fd2dcfc3c376ea32d7c2b9a",
+    "fingerprint": "sha256:8222834fec3915fb75aa177748e6fe57d7c47fe106ceb1125ab9784e0bd103f8",
+    "passedAt": "2026-12-25T17:38:04.789484Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+   "toTitle": "Ereignisse als Mengen verknüpfen",
+   "to": {
+    "block": "events-as-sets-and-paths",
+    "unitId": "6951b525-2bf2-5251-9e49-fe87c8704d60"
+   },
+   "turn": 203,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 196,
+   "goalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 198,
+   "goalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 201,
+   "goalId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 203,
+   "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:36:36.139Z",
+   "endedAt": "2026-12-25T17:37:05.996Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:37:06.544Z",
+   "endedAt": "2026-12-25T17:38:09.970Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3d4d510c-0fd7-55ea-9b79-1db8d640758f": "Rückwärtsrechnen in Markov-Ketten auf Zulässigkeit und Eindeutigkeit prüfen",
+  "ce198bc9-b014-52ba-814f-25cc3e020668": "Einfache inverse Matrizen bestimmen",
+  "5c3af33f-c7e6-5292-9967-8f38ec599663": "Das Wiegeprotokoll der Kompostplätze",
+  "71d1fd4d-8471-5f25-94a0-4c531a74783c": "Ereignisse als Mengen verknüpfen",
+  "1e03e07e-1588-5ff5-8ce6-08ce6adbce09": "Welche Regel lief zuletzt in der Hör-App?"
+ },
+ "cost": {
+  "coachUsd": 0.4089,
+  "learnerUsd": 0.0867,
+  "totalUsd": 0.4956
+ },
+ "startedAt": "2026-12-25T17:36:36.139Z",
+ "finishedAt": "2026-12-25T17:38:09.970Z",
+ "transcript": [
+  {
+   "index": 196,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe zur Prüfung „Welche Regel lief zuletzt in der Hör-App?“**\n\n**A. Nachtprogramm**\n\nDer Startvektor (Wort ; Musik) für Platz 1 ist v₁ = (3/16 ; 13/16).\n\nPlatz 2: v₂ = P · v₁\n- Wort: (7·3 + 3·13)/128 = 60/128 = 15/32\n- Musik: (1·3 + 5·13)/128 = 68/128 = 17/32\n- Summe: 15/32 + 17/32 = 1\n\nPlatz 3: v₃ = P · v₂\n- Wort: (7·15 + 3·17)/256 = 156/256 = 39/64\n- Musik: (1·15 + 5·17)/256 = 100/256 = 25/64\n- Summe: 39/64 + 25/64 = 1\n\nAuf Platz 2 ist Musik noch wahrscheinlicher (17/32 > 15/32). **Auf Platz 3 ist Wort erstmals wahrscheinlicher** (39/64 > 25/64).\n\n**B. Tagesprogramm**\n\nU hat das Format 3×2 (von Wort/Musik zu drei Zwischenzuständen), V das Format 2×3 (von den drei Zwischenzuständen zu Wort/Musik). Erst wirkt U, dann V, also lautet das Produkt **V · U**. Es passt, weil V drei Spalten und U drei Zeilen hat, und zwar in derselben Bedeutung (Lesung, Gespräch, Lied). Das Ergebnis hat das Format **2×2**.\n\nV · U = 1/128 · (7·9+3·5+1·2  7·1+3·5+1·10 ; 1·9+5·5+7·2  1·1+5·5+7·10)\n= 1/128 · (80  32 ; 48  96)\n= **(5/8  1/4 ; 3/8  3/4)**\n\nDie Spaltensummen sind beide 1.\n\nEintrag von Musik nach Wort (1. Zeile, 2. Spalte):\n- über Lesung: 1/16 · 7/8 = 7/128\n- über Gespräch: 5/16 · 3/8 = 15/128\n- über Lied: 10/16 · 1/8 = 10/128\n\nZusammen sind das 32/128 = **1/4**.\n\n**C. Sonderprogramm**\n\nA = (p  p ; 1−p  1−p), B = (5/7  2/7 ; 2/7  5/7)\n\n- **Falls B zuletzt lief:** Nach A ist der Wortanteil p. Nach B ist er 5/7 · p + 2/7 · (1−p) = 2/7 + 3/7 · p. Für 0 ≤ p ≤ 1 liegt das zwischen 2/7 und 5/7. Wegen 13/16 > 5/7 (91/112 > 80/112) ist das unmöglich.\n- **Also lief A zuletzt:** Der Wortanteil ist dann p, unabhängig davon, was vorher war. Damit ist **p = 13/16**.\n\nDie Reihenfolge ist erst B, dann A: **A · B · v**\n\n**Tausch (B · A · v):** Der Wortanteil wäre 2/7 + 3/7 · 13/16 = 32/112 + 39/112 = 71/112. Das ist nicht 13/16 = 91/112. Ein Tausch ändert also das Ergebnis.\n\n**D. Abendprogramm**\n\nEintrag oben links in R · R (von Nachricht nach Nachricht in zwei Wechseln), 1. Zeile mal 1. Spalte:\n- Nachricht → Nachricht → Nachricht: 0 · 0 = 0\n- Nachricht → Musik → Nachricht: 1 · 0 = 0\n- Nachricht → Hörspiel → Nachricht: 0 · 1/4 = 0\n\nJeder Weg enthält einen unmöglichen Schritt. **Genau zwei Plätze** nach einer Nachricht kann also keine Nachricht kommen.\n\nDer Satz „nie wieder“ ist aber **falsch**. Die Null sagt nur etwas über zwei Wechsel. Nach drei Wechseln gibt es zum Beispiel den Weg Nachricht → Musik → Hörspiel → Nachricht mit 1 · 3/8 · 1/4 = 3/32 > 0.\n\nEintrag in der 1. Zeile und 2. Spalte: (0, 0, 1/4) · (0, 5/8, 3/8) = **3/32**. Läuft gerade Musik, kommt zwei Plätze später mit Wahrscheinlichkeit 3/32 eine Nachricht. Der einzige Weg dafür ist Musik → Hörspiel → Nachricht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was deine Lösung zeigt |\n|---|---|---|\n| **A** | 3 / 3 | Du hast Platz 3 aus Platz 2 entwickelt, beide Summen geprüft und richtig entschieden: Wort überwiegt erstmals auf Platz 3 ($39/64$). |\n| **B** | 3 / 3 | $V\\cdot U$ ist vollständig und korrekt, mit allen drei Wegen für den Eintrag $1/4$, passender Begründung und Format $2\\times2$. |\n| **C** | 3 / 3 | Du hast $B$ als letzte Regel ausgeschlossen, $p=13/16$ und $A\\cdot B\\cdot\\vec v$ bestimmt und den Tausch mit $71/112$ geprüft. |\n| **D** | 3 / 3 | Du hast die Null über alle Zwischenzustände erklärt, „nie wieder“ mit einem Gegenweg widerlegt und $3/32$ berechnet und gedeutet. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg. In C nennt sie den Wertebereich $2/7$ bis $5/7$ ein gewichtetes Mittel der beiden Übergangswahrscheinlichkeiten. Deine Form $2/7+3/7\\cdot p$ zeigt dasselbe.\n\nAls Nächstes käme „Rückwärtsrechnen in Markov-Ketten auf Zulässigkeit und Eindeutigkeit prüfen“. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+      "expectedStateVersion": 77,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rückwärtsrechnen in Markov-Ketten auf Zulässigkeit und Eindeutigkeit prüfen\n\nDie Leitfrage ist: **Welche Verteilungen von gestern passen zu einer Angabe für heute?** Eine Rechnung kann dabei eine Lösung liefern, die es in Wirklichkeit gar nicht geben kann.\n\n**Welche Füllstände sind erreichbar?**\n\nEine Werkstatt verteilt insgesamt $84$ Liter Öl auf zwei Wannen. Vom Öl in der linken Wanne bleiben genau $2/3$ links, aus der rechten Wanne gelangen $1/6$ nach links. Nimm gleichbleibende Dichte und verlustfreies Umfüllen an.\n\n1. Welche heutigen Volumina links sind erreichbar?\n2. Der Zettel nennt $63$ Liter links. Bestimme den rechnerischen Vorgänger und beurteile Eindeutigkeit und Zulässigkeit.\n3. Was wäre bei einer anderen Regel, die aus jeder Wanne ein Drittel nach links leitet?\n\nBegründe deine Antworten kurz. Versuch es gern direkt, auch mit einer ersten Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ce198bc9-b014-52ba-814f-25cc3e020668"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nenne x die Liter links gestern, dann waren rechts 84 − x, mit 0 ≤ x ≤ 84.\n\n**1.** Heute links: h = 2/3·x + 1/6·(84 − x) = 14 + x/2.\nFür x = 0 ergibt das 14, für x = 84 ergibt es 56. Weil h linear wächst, sind genau **14 bis 56 Liter** links erreichbar.\n\n**2.** 14 + x/2 = 63 ergibt x = 98, also rechts 84 − 98 = −14.\nProbe: 2/3·98 + 1/6·(−14) = 196/3 − 7/3 = 63. ✓\nRechnerisch gibt es genau einen Vorgänger (98 | −14). Er ist aber nicht zulässig, weil eine Wanne keine negative Menge enthalten kann. Die 63 Liter auf dem Zettel können also nicht stimmen, was auch zu Teil 1 passt (63 > 56).\n\n**3.** h = 1/3·x + 1/3·(84 − x) = 28.\nHeute sind links immer 28 Liter (rechts 56), egal wie gestern verteilt war.\n- Steht heute 28 da, passt jedes x von 0 bis 84. Der Vorgänger ist also nicht eindeutig, es gibt unendlich viele zulässige.\n- Jeder andere Wert, auch 63, hat gar keinen Vorgänger, nicht einmal einen rechnerischen mit negativen Zahlen.",
+   "coach": [
+    "Alles richtig. **Das Lernziel ist damit gemeistert und gespeichert.**\n\n- **Erreichbarer Bereich:** Du hast h = 14 + x/2 aufgestellt und aus 0 ≤ x ≤ 84 sauber auf 14 bis 56 Liter geschlossen.\n- **63 Liter:** Du hast Eindeutigkeit und Zulässigkeit getrennt beurteilt. Es gibt genau eine rechnerische Lösung, aber wegen −14 Litern keine mögliche. Deine Probe zeigt auch, dass eine aufgehende Rechnung allein nicht reicht.\n- **Geänderte Regel:** Du hast beide Fälle erkannt: unendlich viele zulässige Vorgänger bei 28 Litern und sonst gar keine Lösung.\n\nAls Nächstes wäre **„Einfache inverse Matrizen bestimmen“** dran. Das knüpft an die Frage an, wann sich ein Schritt eindeutig rückgängig machen lässt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Rückwärtsrechnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg beim Rückwärtsrechnen ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache inverse Matrizen bestimmen\n\nHier geht es um den **Rückweg**: Eine Matrix $A$ macht aus Eingaben Ausgaben. Die Inverse $A^{-1}$ gewinnt aus den Ausgaben die Eingaben zurück. Ob das stimmt, prüfst du mit $A\\cdot A^{-1}=I$. So kann man zum Beispiel aus einer neuen Verteilung auf den Ausgangszustand zurückschließen.\n\n**Deine Aufgabe: Zwei Rechenblätter rückgängig machen**\n\nZwei Rechenblätter verarbeiten beliebige Zahlenpaare. Ihre Matrizen lauten\n\n$$\nF=\\begin{pmatrix}3&2\\\\1&1\\end{pmatrix},\\qquad D=\\begin{pmatrix}6&0\\\\0&11\\end{pmatrix}\n$$\n\n1. Bestimme beide Inversen und prüfe sie durch Multiplizieren.\n2. Was ginge bei der zweiten Rückrechnung verloren, wenn der letzte Diagonaleintrag null würde?\n\nSchreib mir deinen Rechenweg, auch wenn er noch unfertig ist. Ist dir das Thema neu, erkläre ich es dir zuerst an einem anderen Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "71d1fd4d-8471-5f25-94a0-4c531a74783c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probier's direkt.\n\n**1. Inverse von F**\n\ndet F = 3·1 − 2·1 = 1. Dann Diagonaleinträge tauschen, die anderen beiden mit Minus versehen und durch die Determinante teilen:\n\n$$F^{-1}=\\begin{pmatrix}1&-2\\\\-1&3\\end{pmatrix}$$\n\nProbe:\n\n$$F\\cdot F^{-1}=\\begin{pmatrix}3\\cdot1+2\\cdot(-1) & 3\\cdot(-2)+2\\cdot3\\\\ 1\\cdot1+1\\cdot(-1) & 1\\cdot(-2)+1\\cdot3\\end{pmatrix}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$$\n\n**Inverse von D**\n\nD multipliziert die erste Zahl mit 6 und die zweite mit 11. Rückwärts muss ich also durch 6 und durch 11 teilen:\n\n$$D^{-1}=\\begin{pmatrix}\\frac16&0\\\\0&\\frac1{11}\\end{pmatrix}$$\n\nProbe: D·D⁻¹ hat auf der Diagonalen 6·1/6 = 1 und 11·1/11 = 1, sonst 0. Das ist also I.\n\n**2. Letzter Eintrag null**\n\nDann wird aus (x, y) die Ausgabe (6x, 0). Die zweite Ausgabe ist immer 0, egal was y war. x bekomme ich noch zurück (erste Ausgabe durch 6), aber y geht verloren. Zum Beispiel ergeben (1, 2) und (1, 5) beide (6, 0). Deshalb gibt es dann keine Inverse. Das passt auch zur Determinante: 6·0 = 0.",
+   "coach": [
+    "**Alles richtig, und nach meiner Einschätzung beherrschst du dieses Lernziel. Ich habe es als erreicht gespeichert.**\n\n- **F:** Determinante, Inverse und Probe stimmen. Das Tauschen und Vorzeichenwechseln mit Teilen durch die Determinante ist ein guter Weg für $2\\times2$-Matrizen.\n- **D:** Du hast richtig durch die Diagonaleinträge geteilt und die Probe gemacht.\n- **Nulleintrag:** Du hast genau erklärt, dass $y$ verloren geht. Dein Beispiel mit $(1,2)$ und $(1,5)$ zeigt, warum es keinen eindeutigen Rückweg gibt.\n\nAls Nächstes kommt eine **Prüfungsaufgabe: „Das Wiegeprotokoll der Kompostplätze“**. Sie hat vier Teile, die du selbstständig bearbeitest und zusammen abgibst.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Inversen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce198bc9-b014-52ba-814f-25cc3e020668",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Wiegeprotokoll der Kompostplätze\n\nDas ist eine Prüfungsaufgabe. Bearbeite alle vier Teile allein und gib sie zusammen ab. Vor der Abgabe gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\nBeim Umschichten zwischen Nord- und Südplatz geht im Modell keine Masse verloren. Die Spaltenvektoren geben Kilogramm in der Reihenfolge Nord, Süd an. Bei einer Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an, jede Spalte ergibt $1$.\n\n**A.** Welche Nordmassen kann die Maschine aus insgesamt $242$ Kilogramm erzeugen? Beim ersten Verfahren verteilt sie beliebig teilbare Massen genau nach\n\n$$\nM=\\frac1{11}\\begin{pmatrix}8&2\\\\3&9\\end{pmatrix}\n$$\n\nPrüfe den Protokolleintrag „danach $188$ Kilogramm im Norden“: Was erzwingt er für beide früheren Massen, und könnte er stimmen? Wie viele Kilogramm müssten im Endprotokoll gegebenenfalls mindestens von Nord nach Süd umgebucht werden, damit ein früherer Bestand möglich wird?\n\n**B.** Für beliebige Gesamtmassen soll das Wiegeblatt aus den beiden Endmassen wieder die beiden Anfangsmassen des ersten Verfahrens berechnen. Bestimme seine Rückmatrix und belege mit einem Matrixprodukt, dass sie den Schritt rückgängig macht. Auf dem Blatt steht „auch als stochastische Übergangsmatrix verwendbar“. Beurteile diesen Zusatz.\n\n**C.** Bei einer zweiten Methode kommt von jedem Platz derselbe Anteil $4/11$ in den Norden. Nach dem Umschichten liegen genau $88$ Kilogramm im Norden und $154$ im Süden. Welche früheren Aufteilungen passen dazu? Welche bleibt übrig, wenn eine zusätzliche Wägung vor dem Umschichten im Süden genau $22$ Kilogramm mehr als im Norden belegt? Begründe, welche Information die Maschine verloren hat.\n\n**D.** Für Proben wird an jedem Platz ein fester Anteil der dortigen Masse getrennt gewogen. Bei der Kalibrierung lieferten $91$ Kilogramm im Norden eine Probe von $21$ Kilogramm und $119$ Kilogramm im Süden eine Probe von $35$ Kilogramm. Entwickle eine Rückmatrix, die aus den beiden Probenmassen die Bestände beider Plätze vor der Probenahme liefert. Prüfe sie durch ein Matrixprodukt. Würde ein einziger gemeinsamer Rückrechnungsfaktor für beide Waagen ausreichen?\n\nBegründe deine Antworten. Du kannst alles als Text abgeben. Jeder Teil zählt $3$ Punkte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nAlter Bestand: n im Norden, s = 242 − n im Süden, mit 0 ≤ n ≤ 242.\n\nNeue Nordmasse: N = (8n + 2s)/11 = (8n + 2(242 − n))/11 = (6n + 484)/11\n\nN wächst mit n. Für n = 0 ist N = 44, für n = 242 ist N = 176. Weil die Massen beliebig teilbar sind, kann die Maschine also **jede Nordmasse von 44 kg bis 176 kg** erzeugen.\n\nProtokoll N = 188: 6n + 484 = 2068, also n = 264 und s = 242 − 264 = −22. Eine negative Masse gibt es nicht, **der Eintrag kann also nicht stimmen**.\n\nMindestumbuchung: 188 − 176 = **12 kg von Nord nach Süd**. Im Endprotokoll stehen dann 176 kg Nord und 66 kg Süd. Das passt zum Anfangsbestand (242, 0), denn 242 · 8/11 = 176 und 242 · 3/11 = 66. Weniger als 12 kg reicht nicht, weil N dann noch über 176 läge.\n\n**Teil B**\n\ndet M = (8·9 − 2·3)/121 = 66/121 = 6/11 ≠ 0\n\nM⁻¹ = (11/6) · (1/11) · [[9, −2], [−3, 8]] = **(1/6) · [[9, −2], [−3, 8]]** (Zeilen nacheinander)\n\nProbe:\nM⁻¹ · M = (1/66) · [[9·8 − 2·3, 9·2 − 2·9], [−3·8 + 8·3, −3·2 + 8·9]] = (1/66) · [[66, 0], [0, 66]] = I\n\nAus den Endmassen erhält man also wieder die Anfangsmassen.\n\nZum Zusatz: **Er ist falsch.** Die Spaltensummen sind zwar 1 ((9 − 3)/6 = 1 und (−2 + 8)/6 = 1), aber es gibt negative Einträge, und Anteile dürfen nicht negativ sein. Beispiel: Aus (0, 11) macht M⁻¹ den Vektor (−11/3, 44/3). Als Umschichtung ist das unmöglich. M⁻¹ rechnet nur zurück, und das ergibt nur für Endbestände sinnvolle Massen, die wirklich durch M entstanden sein können.\n\n**Teil C**\n\nMatrix: B = (1/11) · [[4, 4], [7, 7]], denn was nicht nach Norden geht (7/11), bleibt bzw. kommt in den Süden.\n\n(4/11)(n + s) = 88 ergibt n + s = 242. Die Südgleichung (7/11)(n + s) = 154 liefert dasselbe.\n\nEs passen also **alle Aufteilungen (n, 242 − n) mit 0 ≤ n ≤ 242**.\n\nMit der Zusatzwägung s = n + 22: 2n + 22 = 242, also **n = 110 kg und s = 132 kg**. Probe: Die Summe ist 242, und 4/11 · 242 = 88.\n\nVerlorene Information: Die Maschine behält nur die Gesamtmasse. Wie sie vorher auf Nord und Süd verteilt war, geht verloren, weil beide Plätze gleich behandelt werden. Die beiden Spalten sind gleich, det B = (4·7 − 4·7)/121 = 0, es gibt also keine Inverse.\n\n**Teil D**\n\nAnteil Nord: 21/91 = 3/13\nAnteil Süd: 35/119 = 5/17\n\nProbenmatrix: P = [[3/13, 0], [0, 5/17]]\n\nRückmatrix: **P⁻¹ = [[13/3, 0], [0, 17/5]]**\n\nProbe: P⁻¹ · P = [[13/3 · 3/13, 0], [0, 17/5 · 5/17]] = I\nMit den Kalibrierwerten: 21 · 13/3 = 91 und 35 · 17/5 = 119.\n\nVorausgesetzt ist, dass die Anteile auch bei späteren Proben so bleiben.\n\n**Ein gemeinsamer Faktor reicht nicht**, weil 13/3 ≈ 4,33 und 17/5 = 3,4 verschieden sind. Mit 13/3 bekäme man im Süden zum Beispiel 35 · 13/3 ≈ 151,7 kg statt 119 kg.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du das Lernziel „Das Wiegeprotokoll der Kompostplätze“, und ich habe es als erreicht gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Bereich 44 kg bis 176 kg begründet, den Eintrag 188 kg mit $n=264$ und $s=-22$ ausgeschlossen, Mindestumbuchung 12 kg |\n| **B** | 3 / 3 | Inverse bestimmt, mit $M^{-1}M=I$ geprüft, den Zusatz mit den negativen Einträgen widerlegt |\n| **C** | 3 / 3 | Alle Aufteilungen $(n,\\,242-n)$ erkannt, den Informationsverlust erklärt, 110 kg Nord und 132 kg Süd bestimmt |\n| **D** | 3 / 3 | Getrennte Anteile $\\tfrac{3}{13}$ und $\\tfrac{5}{17}$, Rückmatrix mit Probe, gemeinsamen Faktor begründet ausgeschlossen |\n\n**Vergleich mit der Musterlösung**\n- Deine Wege stimmen im Wesentlichen mit ihr überein. In B nutzt sie das Gleichungssystem statt der Determinantenformel, beides ist gleichwertig.\n- Stark war in A, dass du mit dem Anfangsbestand $(242,\\,0)$ gezeigt hast, dass 176 kg wirklich erreicht werden.\n- In B und D hast du zusätzlich gesagt, unter welcher Voraussetzung die Rückrechnung sinnvoll ist. Das war nicht verlangt und ist gut mitgedacht.\n\nAls nächstes Thema steht **„Ereignisse als Mengen verknüpfen“** an, ein Einstieg in die Stochastik. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+      "expectedStateVersion": 80,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c3af33f-c7e6-5292-9967-8f38ec599663",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 15.2
+   }
+  }
+ ]
+}

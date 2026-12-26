@@ -47,7 +47,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:f7658577fb1b47d7a387fa5732a8b2ea3ae2309c9f9439727503a232075888a5");
+                .isEqualTo("sha256:d4ddd726ece87c833caaae44ffc0a069aa0050bcdd6ffd2657053fd78ca9e55b");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);

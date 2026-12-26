@@ -1,0 +1,696 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b8eec949-a14b-5a23-9691-8079f0d94a95",
+ "label": "normal-approximation-for-the-number-of-successes",
+ "title": "Trefferzahlen durch eine Normalverteilung annähern",
+ "taskId": "6678033f-28f1-514a-8e44-d78dc426b809",
+ "contentSha256": "sha256:2768c7df9217c2655fed57f453d85fac98743abbfcdd72e30b4aa9f13ad520c4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 187,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/autopilot/walk-autopilot-transcript-187.json",
+   "finalSha256": "sha256:b1bba947d12cf212cde2a8e7a764ec1cd49e9df8c50f533fdc1f0e9eedd75334",
+   "sha256": "sha256:2d0c7ceef30d2b24345a680f3e08950de7fee6b8754d69b379816b53d1794da1",
+   "bytes": 582757,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 113,
+   "firstGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+   "chosenBy": "backend",
+   "startedInTurn": 112
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+     "completed": true,
+     "turn": 118,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 115,
+   "conversation": 19,
+   "stoppedAtGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 116,
+   "newLearningSession": true,
+   "resumedAtGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6678033f-28f1-514a-8e44-d78dc426b809",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:721f7585f0d1b818cb050d24bcd2bfe951865d28af96fd19a891f078aa8a2b00",
+    "rubricRevision": "sha256:6984e2aa8800d9978542d38103234375e449a6bf5d038d92ababe944ac24aea0",
+    "fingerprint": "sha256:682ac7f98f7b116fbc4f55aa81739e444259fea0063537ae5b0ac00801a702f8",
+    "passedAt": "2026-12-25T21:17:51.535095Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 119,
+   "taskCoverage": 1,
+   "handedInTurn": 120,
+   "evaluatedInTurn": 120,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 120,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 120,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:721f7585f0d1b818cb050d24bcd2bfe951865d28af96fd19a891f078aa8a2b00",
+    "rubricRevision": "sha256:6984e2aa8800d9978542d38103234375e449a6bf5d038d92ababe944ac24aea0",
+    "fingerprint": "sha256:682ac7f98f7b116fbc4f55aa81739e444259fea0063537ae5b0ac00801a702f8",
+    "passedAt": "2026-12-25T21:17:51.535095Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+   "toTitle": "Normalverteilung zur Modellierung von Messdaten verwenden (LK)",
+   "to": {
+    "block": "fitting-a-normal-model-to-measurements",
+    "unitId": "35cf4b5a-666f-5b18-a86e-f839303a635a"
+   },
+   "turn": 120,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 112,
+   "goalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 118,
+   "goalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 120,
+   "goalId": "5dbf149c-d335-552c-a918-768a12e09201",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:16:13.693Z",
+   "endedAt": "2026-12-25T21:16:43.665Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:16:44.287Z",
+   "endedAt": "2026-12-25T21:17:58.131Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "44dba16e-2e86-56be-974b-a62093ef9211": "Normalverteilung als Approximation binomialer Modelle (LK)",
+  "6678033f-28f1-514a-8e44-d78dc426b809": "Nachwägungen am Paketschalter",
+  "5dbf149c-d335-552c-a918-768a12e09201": "Normalverteilung zur Modellierung von Messdaten verwenden (LK)",
+  "0a47917c-dc8f-5a46-874f-cbae75fdee66": "Pegelmarken für zwei Flussabschnitte"
+ },
+ "cost": {
+  "coachUsd": 0.4329,
+  "learnerUsd": 0.0835,
+  "totalUsd": 0.5164
+ },
+ "startedAt": "2026-12-25T21:16:13.693Z",
+ "finishedAt": "2026-12-25T21:17:58.131Z",
+ "transcript": [
+  {
+   "index": 112,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Mitte und Standardabweichung**\n\n- Unter 52,36 cm liegen 2,5 %. Zum zentralen 95-%-Band gehört auf jeder Seite ein Rand von 2,5 %, also ist 52,36 = μ − 1,96σ.\n- Über 61,24 cm liegen 15,85 %. Das ist (100 % − 68,3 %) : 2, also ist 61,24 = μ + σ.\n\nDie Differenz ist 61,24 − 52,36 = 8,88 = 2,96σ. Daraus folgt **σ = 3 cm** und **μ = 61,24 − 3 = 58,24 cm**.\n\nProbe: 58,24 − 1,96 · 3 = 52,36. Das passt.\n\nDer Mittelwert der Marken wäre 56,8 cm. Von dort wären beide Marken gleich weit entfernt (je 4,44 cm). Bei einer symmetrischen Verteilung müssten dann auch beide Randanteile gleich sein. Sie sind aber 2,5 % und 15,85 %. Die wirklichen Abstände sind 5,88 cm (1,96σ) nach unten und 3 cm (1σ) nach oben.\n\n**Teil B: Band von μ − 1,64σ bis μ + 2,58σ**\n\nDer Ansatz „99 %, weil oben 2,58σ“ ist falsch. Die 99 % gelten nur für das symmetrische Band μ ± 2,58σ. Unten reicht das Band aber nur bis 1,64σ. Ich teile es deshalb bei μ:\n\n- untere Hälfte: 90 % : 2 = 45 %\n- obere Hälfte: 99 % : 2 = 49,5 %\n\n**Unauffällig sind also etwa 94,5 % der Tage** (in cm: von 53,32 bis 65,98).\n\nAußerhalb liegen unten 5 % und oben 0,5 %, zusammen 5,5 %. **Der untere Rand löst häufiger eine Meldung aus**, etwa zehnmal so oft.\n\n**Teil C: Histogrammtabelle**\n\nDie Grenze 1,96σ liegt mitten in der Klasse von 1,64σ bis 2σ. Wie sich deren 17 Werte verteilen, ist unbekannt.\n\n- Mindestens im Band: 216, das sind 216 : 240 = 90 %.\n- Höchstens im Band: 216 + 17 = 233, das sind 233 : 240 ≈ 97,1 %.\n- Nötig für 95 %: 0,95 · 240 = 228.\n\n**Das lässt sich nicht entscheiden.** Dafür müssten mindestens 12 der 17 Werte unter 1,96σ liegen. Bei zum Beispiel 5 Werten wären es nur 221 (92,1 %), bei 15 Werten dagegen 231 (96,25 %).\n\n**Teil D: zweiter Flussabschnitt**\n\nBeide Werte haben den Anteil 50 %.\n\n- μ = 0,5 · 126 + 0,5 · 142 = 134 cm\n- σ = √(0,5 · 8² + 0,5 · 8²) = 8 cm\n\n| Band | Bereich in cm | tatsächlicher Anteil | Sigma-Regel |\n|---|---|---:|---:|\n| 1σ | 126 bis 142 | 100 % | 68,3 % |\n| 2σ | 118 bis 150 | 100 % | 95,4 % |\n| 3σ | 110 bis 158 | 100 % | 99,7 % |\n\n**Die Pegelwache sollte die Sigma-Regel dort nicht nutzen.** Vor allem im 1σ-Band weicht sie stark ab. Dass die Werte bei 2σ und 3σ ungefähr passen, reicht nicht.\n\nDer Grund: Die Verteilung ist zwar symmetrisch, aber nicht glockenförmig. Sie besteht nur aus zwei einzelnen Werten, und in der Mitte, wo eine Glockenkurve am höchsten wäre, liegt gar nichts. Beide Werte liegen genau auf den Grenzen des 1σ-Bands. Ohne die Grenzen wäre der Anteil dort sogar 0 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Pegelmarken für zwei Flussabschnitte“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| A | 3 / 3 | Du hast beiden Marken die richtigen Abstände (1,96σ und 1σ) zugeordnet und σ = 3 cm sowie μ = 58,24 cm bestimmt. Den Mittelpunkt 56,8 cm hast du mit den ungleichen Abständen widerlegt. |\n| B | 3 / 3 | Du hast das asymmetrische Band bei μ geteilt (94,5 %), den 99-%-Ansatz begründet verworfen und den unteren Rand als häufigeren Auslöser erkannt. |\n| C | 3 / 3 | Du hast den Anteil zwischen 90 % und etwa 97,1 % eingegrenzt und die nötigen 228 Messungen genannt. Dein Urteil „nicht entscheidbar“ ist richtig. |\n| D | 3 / 3 | Du hast in allen drei Bändern 100 % den Werten der Sigma-Regel gegenübergestellt und das mit den zwei Einzelwerten ohne Mitte erklärt. |\n\n**Zur Musterlösung:** Sie kommt in allen vier Teilen zu denselben Ergebnissen. In D betont sie, dass bei einer Glockenkurve der Anteil mit jedem breiteren Band wachsen müsste (68,3 %, dann 95,4 %, dann 99,7 %). Bei den zwei Pegelständen bleibt er dagegen konstant bei 100 %. Das ergänzt deine Begründung gut.\n\nAls Nächstes käme „Normalverteilung als Approximation binomialer Modelle“. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a47917c-dc8f-5a46-874f-cbae75fdee66",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Normalverteilung als Approximation binomialer Modelle (LK)\n\n**Worum geht's?** Eine Binomialverteilung mit vielen Versuchen hat sehr viele schmale Säulen. Statt sie einzeln zu berechnen und zu addieren, kann man oft die Fläche unter einer passenden Glockenkurve nehmen. Spannend ist, wann das erlaubt ist und wo genau die Fläche beginnt und endet.\n\n**Probier es an diesem Beispiel:**\n\n**Die letzte markierte Säule**\n\nBei $144$ unabhängigen Trainingsläufen beträgt die Chance auf eine persönliche Zielzeit jeweils $0{,}5$. Im Histogramm werden alle Trefferzahlen unter $68$ markiert. Begründe die Wahl einer passenden Glocke und schätze die Wahrscheinlichkeit für die markierten Säulen.\n\nBeide Tabellenspalten sind gerundet.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-1{,}0833$ | $0{,}1393$ |\n| $-0{,}9167$ | $0{,}1797$ |\n| $-0{,}7500$ | $0{,}2266$ |\n| $-0{,}5833$ | $0{,}2798$ |\n\nSchreib mir deinen Ansatz, auch wenn er noch unvollständig ist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem anderen Beispiel. Falls du schon früher an diesem Lernziel gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5dbf149c-d335-552c-a918-768a12e09201"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Ansatz:\n\n**Modell:** X = Anzahl der Läufe mit Zielzeit. Die Läufe sind unabhängig, p = 0,5 bleibt gleich, also ist X binomialverteilt mit n = 144 und p = 0,5.\n\n**Passende Glocke:**\n- μ = n·p = 144 · 0,5 = 72\n- σ = √(n·p·(1−p)) = √36 = 6\n\nWegen σ = 6 > 3 ist die Laplace-Bedingung erfüllt. Ich nehme also die Normalverteilung mit μ = 72 und σ = 6.\n\n**Grenze:** „Unter 68“ heißt X ≤ 67, die 68 gehört nicht dazu. Die Säule bei 67 reicht von 66,5 bis 67,5, deshalb geht die Fläche bis 67,5.\n\n**Rechnung:**\nz = (67,5 − 72) / 6 = −4,5 / 6 = −0,75\n\nP(X ≤ 67) ≈ Φ(−0,75) ≈ 0,2266\n\nDie Wahrscheinlichkeit ist also etwa **22,7 %**.\n\n**Kontrolle:** Die Grenze liegt unter dem Erwartungswert, also muss der Wert kleiner als 0,5 sein. Das passt.",
+   "coach": [
+    "**Alles richtig, sauber begründet.** Parameter, Stetigkeitskorrektur bis 67,5 und Ergebnis stimmen, und deine Plausibilitätskontrolle ist sinnvoll. Zur Begründung gehört auch: Bei vielen unabhängigen Versuchen nähert sich die Form des standardisierten Histogramms einer Glocke, und σ > 3 ist die Faustregel dafür, dass das gut genug ist.\n\nOffen ist noch der Bezug zu den Sigma-Regeln. Dazu eine neue Aufgabe:\n\n**Keimende Samen**\n\nEin Samen keimt im Modell unabhängig von den anderen mit der Wahrscheinlichkeit $p=0{,}2$.\n\n**a)** Es werden $400$ Samen ausgesät, $X$ ist die Anzahl der keimenden. Schätze $P(64\\le X\\le 96)$ **ohne Φ-Tabelle** mit einer Sigma-Regel. Erkläre, welche Fläche unter der Glocke zu den Säulen gehört, und ob der wahre Näherungswert eher etwas über oder unter deinem Regelwert liegt.\n\n**b)** Jemand will bei nur $50$ Samen mit $p=0{,}04$ genauso vorgehen. Was hältst du davon? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel bleibt noch offen. Wenn du weitermachen möchtest, starte auf skillpilot.com wieder über „Lernen starten“.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Normalverteilung als Approximation binomialer Modelle (LK)\n\n**Worum geht es?** Eine Binomialverteilung mit vielen Versuchen sieht als Histogramm fast wie eine Glockenkurve aus. Dann kannst du statt vieler einzelner Binomialwahrscheinlichkeiten eine Fläche unter der Glocke bestimmen.\n\n**Ein Beispiel zum Einstieg:** Eine Bäckerei hat 80 Brote. Im Modell wird jedes unabhängig von den anderen mit Wahrscheinlichkeit $p=0{,}5$ bis zur Pause verkauft. $X$ ist die Anzahl der verkauften Brote.\n\nWas denkst du:\n\n1. Welche Glockenkurve passt zu diesem Histogramm, also mit welchem $\\mu$ und welchem $\\sigma$? Und warum darf man hier überhaupt nähern?\n2. Im Histogramm ist jeder Balken 1 breit. Welche Fläche unter der Glocke würdest du für $P(36 \\le X \\le 44)$ nehmen, von wo bis wo?\n\nEine erste Idee genügt, auch wenn du unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5dbf149c-d335-552c-a918-768a12e09201"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde μ = 80 · 0,5 = 40 und σ = √(80 · 0,5 · 0,5) = √20 ≈ 4,47 nehmen, und nähern darf man, weil n groß ist und σ > 3 gilt (Laplace-Bedingung). Weil jeder Balken 1 breit ist und um seine Zahl herum zentriert ist, würde ich die Fläche von 35,5 bis 44,5 nehmen.",
+   "coach": [
+    "Das stimmt alles: $\\mu=40$, $\\sigma=\\sqrt{20}\\approx4{,}47>3$, und die Grenzen $35{,}5$ und $44{,}5$ sitzen genau an den äußeren Balkenkanten. Diese Verschiebung um einen halben Schritt heißt **Stetigkeitskorrektur**.\n\n**Jetzt eine neue Situation, die du selbst löst:**\n\nBei 144 unabhängigen Trainingsläufen wird eine persönliche Zielzeit jeweils mit Wahrscheinlichkeit $0{,}5$ erreicht. $X$ ist die Anzahl der Läufe mit erreichter Zielzeit.\n\n**a)** Schätze mit der Normalverteilung die Wahrscheinlichkeit, dass es **weniger als 68** solche Läufe sind. Begründe kurz dein Modell und deine Grenze.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-1{,}0833$ | $0{,}1393$ |\n| $-0{,}9167$ | $0{,}1797$ |\n| $-0{,}7500$ | $0{,}2266$ |\n| $-0{,}5833$ | $0{,}2798$ |\n\n**b)** Schätze **ohne Tabelle**, nur mit den Sigma-Regeln: Wie groß ist ungefähr $P(66\\le X\\le 78)$? Erkläre auch, was diese Regel mit den Säulen des Histogramms zu tun hat und ob der wahre Wert eher etwas über oder unter deiner Schätzung liegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Jeder Lauf hat nur zwei Ausgänge, die Läufe sind unabhängig und p ist immer gleich. Also ist X binomialverteilt mit n = 144 und p = 0,5.\n\n- μ = 144 · 0,5 = 72\n- σ = √(144 · 0,5 · 0,5) = √36 = 6 > 3, also darf man mit der Normalverteilung nähern.\n\n\"Weniger als 68\" heißt X ≤ 67. Der Balken bei 67 endet bei 67,5, deshalb ist das meine Grenze.\n\nz = (67,5 − 72) / 6 = −0,75\n\n**P(X < 68) ≈ Φ(−0,75) = 0,2266**, also etwa 22,7 %. Das passt, weil die Grenze unter dem Mittelwert liegt und der Wert deshalb unter 50 % sein muss.\n\n**b)** 66 = 72 − 6 = μ − σ und 78 = 72 + 6 = μ + σ. Nach der 1σ-Regel ist also **P(66 ≤ X ≤ 78) ≈ 68,3 %**.\n\nZu den Säulen: Die Regel gibt die Fläche unter der Glocke von 66 bis 78 an. Die Säulen von 66 bis 78 reichen aber von 65,5 bis 78,5, das sind 13 Säulen mit Gesamtbreite 13 statt 12. An beiden Rändern fehlt in der Regel also je eine halbe Säule. **Der wahre Wert liegt deshalb über 68,3 %.**\n\nGrob abgeschätzt: Die Glocke hat bei μ ± σ etwa die Höhe 0,24 / 6 = 0,04. Zweimal eine halbe Breite sind zusammen 1, das gibt etwa 4 Prozentpunkte mehr, also ungefähr 72 %.",
+   "coach": [
+    "Beides ist richtig.\n\n- **a)** Modell, Bedingung, Balkenkante $67{,}5$ und Ergebnis $\\approx 22{,}7\\,\\%$ passen.\n- **b)** Du hast die $1\\sigma$-Regel mit den Säulen verknüpft und richtig erkannt, dass die 13 Säulen von $65{,}5$ bis $78{,}5$ reichen. Der wahre Wert liegt deshalb über $68{,}3\\,\\%$. Auch deine Abschätzung von rund $72\\,\\%$ ist sehr gut.\n\n**Das Lernziel „Normalverteilung als Approximation binomialer Modelle“ ist damit gemeistert und gespeichert.** 🎉\n\nAls Nächstes steht die Prüfungsaufgabe **„Nachwägungen am Paketschalter“** an (12 Punkte). Du bearbeitest sie allein und gibst alle Teile einmal gemeinsam ab; Rückmeldung gibt es erst danach.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zur Näherung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "44dba16e-2e86-56be-974b-a62093ef9211",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nachwägungen am Paketschalter\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab (getippt oder als gut lesbares Foto).\n\n---\n\nAm Paketschalter muss jede Sendung unabhängig von den anderen mit der gleichen Wahrscheinlichkeit $p=0{,}25$ nochmals gewogen werden. Bei $n=192$ Sendungen je Schicht zählt die Zufallsgröße $X$ die Nachwägungen.\n\n### A\n\nEine Kollegin schätzt die Wahrscheinlichkeit für $46$ bis einschließlich $50$ Nachwägungen durch die Glockenfläche von $46$ bis $50$. Prüfe ihren Ansatz an den Randbalken. Gib eine begründete bessere Schätzung an und entscheide, in welche Richtung ihre Rechnung von deiner abweicht.\n\nBeide Tabellenspalten sind gerundet.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-0{,}4167$ | $0{,}3385$ |\n| $-0{,}3333$ | $0{,}3694$ |\n| $-0{,}2500$ | $0{,}4013$ |\n| $0{,}2500$ | $0{,}5987$ |\n| $0{,}3333$ | $0{,}6306$ |\n| $0{,}4167$ | $0{,}6615$ |\n\n### B\n\nFür die Schicht stehen Wagen mit je vier Plätzen für die nachzuwägenden Pakete bereit. Wie viele ganze Wagen braucht man mindestens, damit der Platz in der Normalnäherung mit höchstens $8{,}5\\,\\%$ Wahrscheinlichkeit nicht reicht? Weise nach, dass ein Wagen weniger das Ziel verfehlt.\n\nBeide Tabellenspalten sind gerundet.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $0{,}7500$ | $0{,}7734$ |\n| $1{,}0833$ | $0{,}8607$ |\n| $1{,}2500$ | $0{,}8944$ |\n| $1{,}3333$ | $0{,}9088$ |\n| $1{,}3700$ | $0{,}9147$ |\n| $1{,}3800$ | $0{,}9162$ |\n| $1{,}4167$ | $0{,}9217$ |\n| $1{,}5833$ | $0{,}9433$ |\n\n### C\n\nDas Team nennt eine Schicht typisch, wenn ihre Trefferzahl um **weniger** als eine Standardabweichung vom Mittel abweicht. Eine Kollegin erwartet den Anteil aus der einfachen Sigma-Regel. Erkläre anhand der Balkenkanten, ob die Normalnäherung für diese Definition über oder unter dem Regelwert liegt, und schätze den Anteil.\n\nBeide Tabellenspalten sind gerundet.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-1{,}0833$ | $0{,}1393$ |\n| $-0{,}9167$ | $0{,}1797$ |\n| $-0{,}7500$ | $0{,}2266$ |\n| $0{,}7500$ | $0{,}7734$ |\n| $0{,}9167$ | $0{,}8203$ |\n| $1{,}0833$ | $0{,}8607$ |\n\n### D\n\nAn einem zweiten Schalter bleibt die Zahl der Sendungen gleich, aber $p=1/384$. Um Schichten ohne Nachwägung zu planen, braucht das Team die Wahrscheinlichkeit für null Nachwägungen auf fünf Prozentpunkte genau. Prüfe, ob die Glockennäherung dafür taugt, und ordne den Befund anhand der Streuung ein. Als Rechenhilfe gilt $(383/384)^{192}\\approx0{,}6061$.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-1{,}4161$ | $0{,}0784$ |\n| $-1{,}0000$ | $0{,}1587$ |\n| $0{,}0000$ | $0{,}5000$ |\n| $0{,}5000$ | $0{,}6915$ |\n| $1{,}4161$ | $0{,}9216$ |"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\nModell: Jede Sendung wird nachgewogen oder nicht, unabhängig und mit festem p. Also ist X binomialverteilt mit n = 192 und p = 0,25.\nμ = 192 · 0,25 = 48 und σ = √(192 · 0,25 · 0,75) = √36 = 6 > 3, die Näherung ist also erlaubt.\n\nDie Balken 46 bis 50 reichen von 45,5 bis 50,5. Die Kollegin beginnt erst in der Mitte von Balken 46 und hört in der Mitte von Balken 50 auf. Ihr fehlen an beiden Rändern halbe Balken, sie hat nur die Breite 4 statt 5.\n\n- Besser: z = ±2,5/6 = ±0,4167, also P ≈ 0,6615 − 0,3385 = **0,3230**\n- Kollegin: z = ±2/6 = ±0,3333, also 0,6306 − 0,3694 = 0,2612\n\nIhr Wert ist **zu klein**, um etwa 6,2 Prozentpunkte.\n\n**B**\n\nBei k Wagen gibt es 4k Plätze. Der Platz reicht nicht, wenn X ≥ 4k + 1 ist, die Grenze ist also 4k + 0,5.\n\n- k = 14 (56 Plätze): z = (56,5 − 48)/6 = 1,4167, P ≈ 1 − 0,9217 = 0,0783 ≤ 0,085. Das Ziel ist erreicht.\n- k = 13 (52 Plätze): z = (52,5 − 48)/6 = 0,75, P ≈ 1 − 0,7734 = 0,2266 > 0,085. Das Ziel ist verfehlt.\n\nDie Wahrscheinlichkeit sinkt mit wachsendem k, also braucht man **mindestens 14 Wagen**.\n\n**C**\n\n\"Weniger als eine Standardabweichung\" heißt |X − 48| < 6, also 43 ≤ X ≤ 53. Die Werte 42 und 54 gehören nicht dazu.\n\nDie Balken reichen von 42,5 bis 53,5. Das ist die Breite 11, während die 1σ-Regel die Fläche von 42 bis 54 nimmt (Breite 12). An jedem Rand fehlt gegenüber der Regel ein halber Balken, der Anteil liegt also **unter 68,3 %**.\n\nz = ±5,5/6 = ±0,9167, also P ≈ 0,8203 − 0,1797 = **0,6406**, etwa 64,1 %.\n\n**D**\n\nμ = 192/384 = 0,5 und σ = √(0,5 · 383/384) ≈ 0,706. Das ist viel kleiner als 3, die Laplace-Bedingung ist nicht erfüllt.\n\n- Exakt: P(X = 0) = (383/384)^192 ≈ 0,6061\n- Glocke nur für den Balken 0 (−0,5 bis 0,5): z von −1,4161 bis 0, also 0,5 − 0,0784 = 0,4216. Die Abweichung ist etwa 18,4 Prozentpunkte.\n- Glocke mit allem bis 0,5: Φ(0) = 0,5. Die Abweichung ist etwa 10,6 Prozentpunkte.\n\nIn beiden Fällen ist der Fehler größer als 5 Prozentpunkte, die **Näherung taugt hier nicht**.\n\nEinordnung: Die Streuung ist so klein, dass sich fast alles auf die wenigen Werte 0, 1 und 2 verteilt. Das Histogramm ist schief, weil es links bei 0 abgeschnitten ist, die Glocke dagegen ist symmetrisch. Sie legt sogar etwa 7,8 % auf den Bereich unter −0,5, der gar nicht vorkommen kann. Das Team sollte deshalb den exakten Wert von etwa **60,6 %** nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Nachwägungen am Paketschalter“ ist damit gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Balkengruppe | 3 / 3 | Grenzen $45{,}5$ und $50{,}5$, Ergebnis $0{,}3230$, und die Kollegin unterschätzt den Wert. |\n| **B** Wagen | 3 / 3 | Grenze $4k+0{,}5$ und richtige Randfläche. 14 Wagen genügen ($0{,}0783$), 13 nicht ($0{,}2266$). |\n| **C** Typische Schicht | 3 / 3 | Bei „weniger als“ gehören nur 43 bis 53 dazu. Deshalb liegt der Anteil ($0{,}6406$) unter dem Regelwert. |\n| **D** Seltene Treffer | 3 / 3 | Abweichung weit über 5 Prozentpunkte, begründet mit der kleinen Streuung $\\sigma\\approx0{,}706$. |\n\n**Zum Vergleich mit der Musterlösung:**\n- Deine Wege stimmen mit ihr überein.\n- Zu B nennt sie noch die exakten Binomialwerte: etwa $0{,}0801$ bei 14 Wagen und $0{,}2248$ bei 13. Die Näherung führt hier also zur selben Entscheidung.\n- Schön ist der Kontrast zwischen **C** und deinem Beispiel mit den Trainingsläufen: Mit „$\\le$“ lag der Anteil **über** $68{,}3\\,\\%$, mit „weniger als“ liegt er **darunter**. Entscheidend ist, welche Säulen wirklich dazugehören.\n\nAls Nächstes käme **„Normalverteilung zur Modellierung von Messdaten verwenden“**. Dabei gewinnst du $\\mu$ und $\\sigma$ aus Messwerten und prüfst, ob die Glocke als Modell taugt.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 14.3
+   }
+  }
+ ]
+}

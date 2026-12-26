@@ -1,0 +1,1783 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ddbee8bc-ade6-5eda-b1e8-04cd1734e765",
+ "label": "distinguishing-area-from-net-change",
+ "title": "Fläche und Bestandsänderung unterscheiden",
+ "taskId": "bfa19370-32ad-5902-b780-c62381e819c5",
+ "contentSha256": "sha256:da42f8cc5762a6b858478c3b291e3bdb6572bea2fe4bfeb0e56c2f95a1695275",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cc8d049972db90d27924dd7feae48b1f7cb620ed173e7247a3a4147b5722635f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3687f62f",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "distinguishing-area-from-net-change"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 24,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-3687f62f/manual/walk-manual-transcript-24.json",
+   "finalSha256": "sha256:87b7d754b1d61848a3bfd871e586d0a1c10c422d5a450a043575222c47ac5720",
+   "sha256": "sha256:e83069c2c9ff418042309ce7a41516bfc871a4a620189183988564b4edf10a6d",
+   "bytes": 79087,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 78,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+     "completed": true,
+     "turn": 4,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+     "completed": true,
+     "turn": 7,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+     "completed": true,
+     "turn": 18,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 9,
+   "conversation": 1,
+   "stoppedAtGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 10,
+   "newLearningSession": true,
+   "resumedAtGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bfa19370-32ad-5902-b780-c62381e819c5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:3613950a827df9160a1557bf6587f952146351d34ccbe6eaa46700534f02159e",
+    "rubricRevision": "sha256:1bb799203e52e538d2b1e4f737024128ad9e4d1733ac1323976062109884fe26",
+    "fingerprint": "sha256:47f7152344ab4a7a5cafa83249357f2267a7cb3189d45155ecb2e75ce6f47b01",
+    "passedAt": "2026-12-25T19:56:56.781365Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 19,
+   "taskCoverage": 1,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:3613950a827df9160a1557bf6587f952146351d34ccbe6eaa46700534f02159e",
+    "rubricRevision": "sha256:1bb799203e52e538d2b1e4f737024128ad9e4d1733ac1323976062109884fe26",
+    "fingerprint": "sha256:47f7152344ab4a7a5cafa83249357f2267a7cb3189d45155ecb2e75ce6f47b01",
+    "passedAt": "2026-12-25T19:56:56.781365Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+   "toTitle": "Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 19,
+   "goalId": "bfa19370-32ad-5902-b780-c62381e819c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 23,
+   "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:52:17.329Z",
+   "endedAt": "2026-12-25T19:54:30.094Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T19:54:31.038Z",
+   "endedAt": "2026-12-25T19:57:38.446Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5042fd2b-bab2-50be-8144-c9ccf5618615": "Graphen von Integrand und Integralfunktion wechselseitig deuten",
+  "9441bb35-2a2f-4edc-9d8a-bc58c257054d": "Graphen von Flächeninhaltsfunktionen skizzieren",
+  "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd": "Flächen mit Integralen berechnen",
+  "34604a97-0c64-5b06-81e2-6ac818732d60": "Integralterme interpretieren und begründen",
+  "23c8b5f9-ab35-4071-a3d4-b76a669a0995": "Gesamtbestände und Gesamteffekte aus Änderungsraten oder Randfunktionen ermitteln",
+  "647888d2-8e23-52b2-a2ec-fad3f31cb1a6": "Integrationsgrenzen und Parameter bestimmen",
+  "bfa19370-32ad-5902-b780-c62381e819c5": "Was zählt das Fahrradparkhaus?",
+  "21676dae-8619-59d1-89e3-a35bb2297e2c": "Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln",
+  "85eda551-cfc1-52c6-a252-4c7394c1f7e6": "Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren"
+ },
+ "cost": {
+  "coachUsd": 1.111,
+  "learnerUsd": 0.2109,
+  "totalUsd": 1.3219
+ },
+ "startedAt": "2026-12-25T19:52:17.329Z",
+ "finishedAt": "2026-12-25T19:57:38.446Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein Lernstand ist geladen, wir starten direkt.\n\n**Dein aktives Lernziel: Graphen von Integrand und Integralfunktion wechselseitig deuten**\n\nDie Leitfrage: *Eine Bilanz zeigt zweimal denselben Stand. Was verrät dir das über die Änderungsrate dazwischen?*\n\n**Die Idee**\n\nDie Integralfunktion $I_a(x)=\\int_a^x f(t)\\,\\mathrm dt$ sammelt ab der Startstelle $a$ den orientierten Flächeninhalt unter $f$. Flächen oberhalb der x-Achse zählen positiv, Flächen darunter negativ. Ist $f$ stetig, gilt $I_a'(x)=f(x)$. Daraus folgt:\n\n| Integrand $f$ | Integralfunktion $I_a$ |\n|---|---|\n| positiv | steigt |\n| negativ | fällt |\n| Nullstelle mit Vorzeichenwechsel | Hoch- oder Tiefpunkt |\n\nAußerdem ist am Start immer $I_a(a)=0$.\n\n**Dein erster Versuch**\n\nDer Graph von $f$ ist die Gerade $f(x)=x-3$. Sie steigt, schneidet die x-Achse bei $3$ und die y-Achse bei $-3$. Die Startstelle ist $a=1$.\n\nBeschreibe den Graphen von $I_1$, ohne zuerst eine Stammfunktion auszurechnen:\n\n1. Wo fällt er, wo steigt er, und was passiert bei $x=3$?\n2. Wo liegen seine Nullstellen? Begründe mit den Flächen.\n3. Ist der Funktionswert bei $x=3$ positiv oder negativ, und wie groß ist er?\n\nDu kannst in eigenen Worten antworten oder ein Foto deiner Skizze schicken. Wenn dir etwas unklar ist, frag einfach, dann erkläre ich es zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5042fd2b-bab2-50be-8144-c9ccf5618615"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9441bb35-2a2f-4edc-9d8a-bc58c257054d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Fallen und Steigen:** Für x < 3 ist f negativ, also fällt I₁. Für x > 3 ist f positiv, also steigt I₁. Bei x = 3 wechselt f das Vorzeichen von minus nach plus, deshalb hat I₁ dort einen Tiefpunkt.\n\n**2. Nullstellen:**\n- x = 1 ist eine Nullstelle, weil dort der Start ist: I₁(1) = 0.\n- Von 1 bis 3 liegt f unter der x-Achse. Das ist ein Dreieck mit Breite 2 und Höhe 2 (f(1) = −2), also Fläche 2, die negativ zählt.\n- Ab 3 liegt f oberhalb. Bis x = 5 entsteht ein gleich großes Dreieck (Breite 2, f(5) = 2), das +2 zählt. Zusammen ist das −2 + 2 = 0, also ist x = 5 die zweite Nullstelle.\n\nMehr Nullstellen gibt es nicht, weil I₁ erst nur fällt und dann nur steigt.\n\n**3. Wert bei x = 3:** I₁(3) = −2, also negativ (das ist das erste Dreieck).\n\nDer Graph sieht also wie eine nach oben geöffnete Parabel durch (1|0) und (5|0) mit Tiefpunkt (3|−2) aus.\n\nZur Leitfrage: Wenn die Bilanz zweimal denselben Stand zeigt (hier bei 1 und 5), dann haben sich Zunahme und Abnahme dazwischen genau ausgeglichen. Die Änderungsrate muss also nicht überall null gewesen sein.",
+   "coach": [
+    "**Alles richtig, und sauber begründet.** Du hast den Tiefpunkt aus dem Vorzeichenwechsel abgeleitet und beide Nullstellen über die Flächen erklärt. Auch deine Parabel stimmt: Es ist $I_1(x)=\\tfrac12(x-3)^2-2$.\n\nZur Leitfrage noch eine Ergänzung: Hat sich die Bilanz zwischendurch überhaupt geändert, dann muss die Rate zeitweise positiv **und** zeitweise negativ gewesen sein.\n\n**Jetzt die Gegenrichtung**\n\nDiesmal kennst du nur den Graphen einer Integralfunktion $J$ mit stetigem Integranden $f$, für $0\\le x\\le 8$. Eine Funktionsgleichung bekommst du nicht. $J$ verläuft glatt so:\n\n- Start bei $(0\\,|\\,{-1})$, dort mit der Tangentensteigung $4{,}5$\n- Anstieg bis zum Hochpunkt $(2\\,|\\,3)$\n- Gefälle bis zum Tiefpunkt $(6\\,|\\,{-1})$. Am steilsten fällt der Graph im Wendepunkt $(4\\,|\\,1)$, mit der Steigung $-1{,}5$.\n- danach wieder Anstieg bis $(8\\,|\\,3)$, dort mit der Steigung $4{,}5$\n- Die x-Achse schneidet er ungefähr bei $0{,}2$, $4{,}7$ und $7{,}1$, die y-Achse bei $-1$.\n\n**Deine Aufgabe:**\n\n1. Skizziere oder beschreibe den Graphen von $f$: Nullstellen, Vorzeichen, Hoch- oder Tiefpunkte und die Werte, die du sicher angeben kannst. Begründe jeweils mit dem Verlauf von $J$.\n2. Welche unteren Grenzen $a$ kommen für $J(x)=\\int_a^x f(t)\\,\\mathrm dt$ infrage? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Graph von f**\n\nEs gilt f = J′, also ist f an jeder Stelle die Steigung von J.\n\n- **Nullstellen:** x = 2 und x = 6, weil J dort Hoch- bzw. Tiefpunkt hat (waagerechte Tangente).\n- **Vorzeichen:**\n  - 0 ≤ x < 2: f > 0, weil J steigt.\n  - 2 < x < 6: f < 0, weil J fällt.\n  - 6 < x ≤ 8: f > 0, weil J wieder steigt.\n  - Bei x = 2 wechselt f also von plus nach minus, bei x = 6 von minus nach plus.\n- **Sichere Werte:** f(0) = 4,5, f(2) = 0, f(4) = −1,5, f(6) = 0, f(8) = 4,5.\n- **Tiefpunkt von f:** (4 | −1,5), weil J dort am steilsten fällt (Wendepunkt von J).\n- **Verlauf:** f fällt von 4,5 bei x = 0 bis −1,5 bei x = 4 und steigt dann wieder bis 4,5. Das sieht wie eine nach oben geöffnete Parabel aus. Passen würde f(x) = 3/8 · (x − 4)² − 1,5, denn damit ist f(2) = 0 und f(0) = 4,5. Sicher weiß ich die Form zwischen den Punkten aber nicht.\n\n**Kontrolle mit den Flächen:** Von 0 bis 2 ist die orientierte Fläche J(2) − J(0) = +4, von 2 bis 6 ist sie −4 und von 6 bis 8 wieder +4.\n\n**2. Untere Grenzen a**\n\nEs muss J(a) = 0 sein, denn das Integral von a bis a ist immer 0. Also kommen nur die Nullstellen von J infrage: **a ≈ 0,2, a ≈ 4,7 oder a ≈ 7,1**.\n\nAlle drei liefern dieselbe Funktion J, weil die orientierte Fläche zwischen je zwei dieser Stellen 0 ist. a = 0 geht nicht, weil J(0) = −1 und nicht 0 ist.",
+   "coach": [
+    "**Vollständig richtig. Das Lernziel „Graphen von Integrand und Integralfunktion wechselseitig deuten“ ist damit gemeistert und gespeichert.**\n\n- **Gegenrichtung:** Du hast Nullstellen, Vorzeichen und den Tiefpunkt von $f$ sauber aus dem Verlauf von $J$ abgelesen.\n- **Form von $f$:** Gut, dass du zwischen sicheren Werten und deiner Vermutung zur Parabel unterschieden hast. Dein Term passt zu den Angaben, aber die Beschreibung allein legt ihn nicht sicher fest.\n- **Untere Grenzen:** Alle drei Stellen sind richtig, und du hast begründet, warum sie dieselbe Funktion $J$ liefern.\n- **Flächenkontrolle:** $+4$, $-4$, $+4$ stimmt und war eine schöne zusätzliche Probe.\n\nAls Nächstes schlage ich **„Graphen von Flächeninhaltsfunktionen skizzieren“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9441bb35-2a2f-4edc-9d8a-bc58c257054d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Graphen von Flächeninhaltsfunktionen skizzieren**\n\nEine orientierte Flächeninhaltsfunktion führt Buch: Am Start steht sie bei null, und die **Randfunktion** gibt an, was unterwegs hinzukommt. Neu gegenüber eben ist, dass du die Zwischenstände selbst aus den Flächen berechnest.\n\n**Kurzes Beispiel:** Die Randfunktion verbindet geradlinig $(11\\,|\\,6)$, $(13\\,|\\,6)$, $(15\\,|\\,0)$ und $(21\\,|\\,{-6})$. Gestartet wird bei $11$.\n\n| Abschnitt | Beitrag | Stand am Ende | Form der Bilanzkurve |\n|---|---|---|---|\n| 11 bis 13 | Rechteck $+12$ | 12 | steigt geradlinig |\n| 13 bis 15 | Dreieck $+6$ | 18 | steigt immer flacher |\n| 15 bis 21 | Dreieck $-18$ | 0 | fällt immer steiler |\n\n**Links vom Start** gehst du rückwärts. Dabei dreht sich das Vorzeichen des Beitrags um. Würdest du zum Beispiel bei $13$ starten, wäre der Stand bei $11$ gleich $-12$.\n\n**Jetzt du: Eine Zählung beginnt in der Mitte**\n\nDer Graph der Randfunktion besteht aus geraden Strecken durch $(24\\,|\\,{-4})$, $(27\\,|\\,{-4})$, $(31\\,|\\,4)$ und $(34\\,|\\,4)$. Die orientierte Flächeninhaltsfunktion **startet bei $27$**.\n\n1. Skizziere sie, auch links vom Start.\n2. Gib ihre Höhen an den angegebenen Stellen und an jeder inneren Extremstelle an.\n3. Beschreibe den Verlauf dazwischen: Wo ist er gerade, wo gekrümmt, und wie?\n\nDu kannst ein Foto deiner Skizze schicken oder den Graphen in Worten beschreiben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorgehen:** Die Steigung der Bilanzkurve F ist der Wert der Randfunktion f. Die Höhen bekomme ich aus den Flächen, ausgehend von F(27) = 0.\n\n**Höhen**\n- **x = 27:** F = 0 (Start).\n- **x = 24 (links vom Start):** Von 24 bis 27 ist die orientierte Fläche 3 · (−4) = −12. Rückwärts dreht sich das Vorzeichen, also F(24) = +12.\n- **x = 29:** Dort hat f eine Nullstelle (in der Mitte der Strecke von −4 nach 4). Das Dreieck von 27 bis 29 hat Breite 2 und Höhe 4 und liegt unter der Achse, also F(29) = −4.\n- **x = 31:** Das Dreieck von 29 bis 31 zählt +4, also F(31) = 0.\n- **x = 34:** Das Rechteck zählt 3 · 4 = +12, also F(34) = 12.\n\n**Extremstelle:** Bei x = 29 wechselt f von minus nach plus, also ist (29 | −4) ein Tiefpunkt. Andere innere Extremstellen gibt es nicht.\n\n**Verlauf**\n- **24 bis 27:** gerade, fällt mit Steigung −4 von 12 auf 0.\n- **27 bis 29:** fällt immer flacher bis −4, weil f negativ ist und gegen 0 steigt. Die Kurve ist linksgekrümmt.\n- **29 bis 31:** steigt immer steiler bis 0, ebenfalls linksgekrümmt.\n- **31 bis 34:** gerade, steigt mit Steigung 4 von 0 auf 12.\n\nBei 27 und 31 gibt es keinen Knick, weil f dort stetig ist und die Steigungen (−4 bzw. 4) zusammenpassen.\n\n**Kontrolle:** Das Stück von 27 bis 31 ist die Parabel F(x) = (x − 29)² − 4. Sie ergibt F(27) = 0 und F(31) = 0, und F′(27) = −4 sowie F′(31) = 4 stimmen auch. Der ganze Graph ist achsensymmetrisch zu x = 29.",
+   "coach": [
+    "**Alles richtig. „Graphen von Flächeninhaltsfunktionen skizzieren“ ist damit gemeistert und gespeichert.**\n\n- **Links vom Start:** Du hast das Vorzeichen korrekt umgedreht: $F(24)=+12$, obwohl die Randfunktion dort negativ ist.\n- **Höhen und Tiefpunkt:** $F(29)=-4$, $F(31)=0$ und $F(34)=12$ stimmen. Den Tiefpunkt hast du mit dem Vorzeichenwechsel begründet.\n- **Verlauf:** Gerade und gekrümmte Stücke sind richtig beschrieben, ebenso die knickfreien Übergänge.\n- **Kontrolle:** Die Parabel $(x-29)^2-4$ passt genau. Nur eine Kleinigkeit: Die Achsensymmetrie zu $x=29$ gilt für den gezeichneten Bereich von $24$ bis $34$, denn beide Enden liegen $5$ Einheiten entfernt und haben die Höhe $12$.\n\nAls Nächstes schlage ich **„Flächen mit Integralen berechnen“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9441bb35-2a2f-4edc-9d8a-bc58c257054d",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Flächen mit Integralen berechnen**\n\nDie Leitfrage: *Zwei Graphen liegen unterhalb der x-Achse. Kann zwischen ihnen trotzdem eine Fläche liegen?*\n\nJa. Bisher hast du Flächen **orientiert** gezählt. Beim **Flächeninhalt** zählt jedes Stück positiv:\n\n1. Schnittstellen der Graphen im betrachteten Bereich bestimmen.\n2. Auf jedem Teilstück prüfen, welcher Graph oben liegt.\n3. Jeweils „oben minus unten“ integrieren und die Ergebnisse addieren.\n\n**Beispiel:** $f(x)=x-14$ und $g(x)=-6$ zwischen $x=5$ und $x=10$. Die Graphen schneiden sich bei $x=8$. Links davon liegt $g$ oben, rechts davon $f$:\n\n$$A=\\int_5^8(8-x)\\,\\mathrm dx+\\int_8^{10}(x-8)\\,\\mathrm dx=\\tfrac92+2=\\tfrac{13}{2}$$\n\nEin einziges Integral über die ganze Strecke würde die beiden Stücke gegeneinander verrechnen.\n\n**Jetzt du: Zwei Straßenränder im Lageplan**\n\nIn einem maßstäblichen Plan, beide Achsen in Metern, liegen zwei alte Markierungslinien bei $y=x^2-18$ und $y=-9$. Zwischen $x=-4$ und $x=4$ soll der ganze Streifen zwischen ihnen entfernt werden.\n\nBestimme seine Fläche mit passenden Integralen und erkläre die Wahl der Grenzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "23c8b5f9-ab35-4071-a3d4-b76a669a0995"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Schnittstellen:** x² − 18 = −9 ⟺ x² = 9, also x = −3 und x = 3. Beide liegen zwischen −4 und 4.\n\n**Welche Linie liegt oben?** Ich setze Testwerte ein:\n- x = 0: Die Parabel liegt bei −18, also ist die Gerade y = −9 oben.\n- x = ±3,5: x² − 18 = −5,75, also ist die Parabel oben.\n\n**Grenzen:** −4 und 4 sind die Enden des Streifens. Bei −3 und 3 tauschen oben und unten, deshalb muss ich dort teilen.\n\n**Integrale (oben minus unten):**\n- Mitte: ∫ von −3 bis 3 über (9 − x²) dx = [9x − x³/3] = 18 − (−18) = 36\n- Rechts: ∫ von 3 bis 4 über (x² − 9) dx = [x³/3 − 9x] = −44/3 − (−18) = 10/3\n- Links: wegen der Symmetrie zur y-Achse ebenfalls 10/3\n\n**Fläche:** A = 36 + 2 · 10/3 = **128/3 m² ≈ 42,67 m²**\n\nDie Einheit ist m², weil beide Achsen in Metern angegeben sind.\n\n**Kontrolle:** Ein einziges Integral von −4 bis 4 über (9 − x²) ergibt 88/3. Das ist genau 36 − 20/3, weil sich die äußeren Stücke dort abziehen, statt dazuzuzählen. Dass die Linien unter der x-Achse liegen, spielt keine Rolle, weil nur der Abstand zwischen ihnen zählt.",
+   "coach": [
+    "**Alles richtig: $A=\\tfrac{128}{3}\\ \\text{m}^2$.** Du hast die Teilung mit Schnittstellen und Testwerten begründet, die Symmetrie genutzt und die Einheit angegeben. Deine Kontrolle zeigt gut, warum ein einziges Integral zu wenig liefert.\n\nEin Fall fehlt noch: eine Fläche, die von **mehreren Graphen zusammen** begrenzt wird und bei der dir die Grenzen nicht vorgegeben sind.\n\n**Deine Aufgabe**\n\nIm ersten Quadranten ($x\\ge0$, $y\\ge0$) wird ein Flächenstück vollständig begrenzt von\n\n- der Parabel $y=x^2$,\n- der Geraden $y=6-x$ und\n- der x-Achse.\n\nDie Parabel beginnt im Ursprung und steigt. Die Gerade fällt von $(0\\,|\\,6)$ nach $(6\\,|\\,0)$.\n\nBerechne den Flächeninhalt mit passenden Integralen und erkläre, wie du die Grenzen und die jeweils obere Linie bestimmst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Schnittpunkte und Grenzen**\n- Parabel und Gerade: x² = 6 − x ⟺ x² + x − 6 = 0, also x = 2 oder x = −3. Im ersten Quadranten zählt nur x = 2, der Punkt ist (2 | 4).\n- Parabel und x-Achse: x = 0.\n- Gerade und x-Achse: 6 − x = 0, also x = 6.\n\nDas Flächenstück geht also von x = 0 bis x = 6.\n\n**Welche Linie ist oben?**\nUnten ist überall die x-Achse (y = 0). Der obere Rand wechselt bei x = 2:\n- Von 0 bis 2 begrenzt die Parabel oben. Bei x = 1 ist x² = 1 kleiner als 6 − x = 5. Die Gerade liegt zwar höher, gehört dort aber nicht zum Rand, weil das Stück zwischen Parabel, Gerade und x-Achse *unter* der Parabel liegen muss.\n- Von 2 bis 6 begrenzt die Gerade oben. Bei x = 3 ist 6 − x = 3 kleiner als x² = 9.\n\nOben ist also immer die niedrigere der beiden Linien.\n\n**Integrale**\n- A₁ = ∫ von 0 bis 2 über x² dx = [x³/3] = 8/3\n- A₂ = ∫ von 2 bis 6 über (6 − x) dx = [6x − x²/2] = 18 − 10 = 8\n\n**A = 8/3 + 8 = 32/3 ≈ 10,67** (Flächeneinheiten)\n\n**Kontrolle:** A₂ ist ein Dreieck mit Grundseite 4 und Höhe 4, also 8. Das passt.",
+   "coach": [
+    "**Alles richtig: $A=\\tfrac{32}{3}$. „Flächen mit Integralen berechnen“ ist damit gemeistert und gespeichert.**\n\n- **Grenzen:** Du hast alle drei Schnittpunkte selbst bestimmt und $x=-3$ zu Recht ausgeschlossen.\n- **Oberer Rand:** Deine Beobachtung „oben ist immer die niedrigere der beiden Linien“ trifft genau den Punkt. Hier teilt man, weil die begrenzende Linie wechselt, nicht weil die Graphen die Plätze tauschen.\n- **Rechnung:** Beide Integrale stimmen, und die Dreiecksprobe für $A_2$ passt.\n\nAls Nächstes schlage ich **„Integralterme interpretieren und begründen“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "34604a97-0c64-5b06-81e2-6ac818732d60"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Integralterme interpretieren und begründen**\n\nJetzt geht es weniger ums Rechnen und mehr darum, was ein Integral **aussagt**.\n\n**Beispiel:** $f(t)$ und $g(t)$ sind die Fahrzeuge pro Minute an zwei Zählstellen, und im Protokoll steht\n\n$$\\int_{14}^{26}\\big(f(t)-g(t)\\big)\\,\\mathrm dt=0.$$\n\n- **In Worten:** Zwischen Minute $14$ und $26$ sind an beiden Stellen insgesamt gleich viele Fahrzeuge vorbeigekommen.\n- **Im Bild:** Zwischen den Kurven sind die Flächen mit „$f$ oben“ zusammen so groß wie die mit „$g$ oben“.\n- **Nicht belegt:** dass die Raten zu jedem Zeitpunkt gleich waren oder dass die Straßen leer waren.\n\n**Jetzt du: Eine Behauptung über die Radspur**\n\nAuf zwei Radspuren gelten stetige Durchfahrtsraten $r$ und $s$ in Fahrrädern pro Stunde, die Zeit $t$ ist in Stunden angegeben. Ein Bericht nennt\n\n$$\\int_6^9\\big(r(t)-s(t)\\big)\\,\\mathrm dt>0$$\n\nund behauptet, auf der ersten Spur sei die Rate **jederzeit** größer.\n\n1. Deute den Term in Worten.\n2. Beschreibe ein Flächenbild, das die Folgerung widerlegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "23c8b5f9-ab35-4071-a3d4-b76a669a0995"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Heute hast du drei Lernziele gemeistert und gespeichert:\n\n- Graphen von Integrand und Integralfunktion wechselseitig deuten\n- Graphen von Flächeninhaltsfunktionen skizzieren\n- Flächen mit Integralen berechnen\n\n„Integralterme interpretieren und begründen“ ist noch offen. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Integralterme interpretieren und begründen\n\nDu kannst schon Flächen mit Integralen berechnen. Jetzt geht es darum, was ein Integralterm **aussagt**, auch wenn du gar nichts ausrechnen kannst.\n\n**Zum Einstieg:** In einem Verkehrsmodell geben $f(t)$ und $g(t)$ an, wie viele Fahrzeuge pro Minute an zwei Zählstellen vorbeifahren ($t$ in Minuten). Im Protokoll steht:\n\n$$\\int_{14}^{26}\\big(f(t)-g(t)\\big)\\,\\mathrm dt=0$$\n\n**Was verrät dir dieser Eintrag über den Verkehr, ohne dass du die Funktionsterme kennst?** Beschreib es in deinen Worten und, wenn du magst, auch, wie die beiden Graphen dazu verlaufen könnten.\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst am Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "23c8b5f9-ab35-4071-a3d4-b76a669a0995"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass zwischen Minute 14 und 26 an beiden Zählstellen insgesamt gleich viele Fahrzeuge vorbeigefahren sind, auch wenn die Raten zwischendurch verschieden sein können. Die Graphen könnten sich also schneiden, sodass die Flächen dazwischen, in denen f oben liegt, zusammen genauso groß sind wie die, in denen g oben liegt.",
+   "coach": [
+    "Das stimmt, und du hast die beiden wichtigen Punkte selbst genannt: Gleich sind die **Gesamtzahlen** im Zeitraum, nicht unbedingt die Raten zu jedem Zeitpunkt. Und im Bild gleichen sich die Flächenstücke mit $f$ oben und mit $g$ oben aus.\n\nJetzt sollst du mit so einem Term **argumentieren**:\n\n**Eine Behauptung über die Radspur**\n\nAuf zwei Radspuren gelten stetige Durchfahrtsraten $r$ und $s$ in Fahrrädern pro Stunde ($t$ in Stunden). Ein Bericht nennt\n\n$$\\int_6^9\\big(r(t)-s(t)\\big)\\,\\mathrm dt>0$$\n\nund behauptet, auf der ersten Spur sei die Rate **jederzeit** größer.\n\n1. Deute den Term in Worten.\n2. Beschreibe ein Flächenbild, das diese Folgerung widerlegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Deutung:** Der Term gibt an, um wie viel größer die Gesamtzahl der Fahrräder auf der ersten Spur zwischen t = 6 und t = 9 ist als auf der zweiten. Da er positiv ist, fuhren in diesen drei Stunden insgesamt mehr Räder auf Spur 1 durch. Das heißt aber nicht, dass die Rate dort jederzeit größer war.\n\n2. **Flächenbild gegen die Behauptung:** Der Graph von r liegt von 6 bis 8 Uhr deutlich über dem von s und von 8 bis 9 Uhr darunter. Die Fläche mit r oben ist dabei größer als die mit s oben.\n\nAls Zahlenbeispiel: s(t) = 50 und r(t) = 50 + 20·(8 − t).\n- Bei t = 6 ist r − s = 40, bei t = 8 ist es 0, bei t = 9 ist es −20.\n- Die Fläche oberhalb ist ein Dreieck: ½·2·40 = 40. Die Fläche unterhalb ist ½·1·20 = 10.\n- Das Integral ist 40 − 10 = 30 > 0.\n\nTrotzdem ist zwischen 8 und 9 Uhr die Rate auf Spur 2 größer. Damit ist die Behauptung widerlegt.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Integralterme interpretieren und begründen“ ist gemeistert und gespeichert.**\n\n- **Deutung:** Du hast den Integralwert richtig als Unterschied der **Gesamtzahlen** von 6 bis 9 Uhr gelesen und klar von den momentanen Raten getrennt.\n- **Widerlegung:** Dein Gegenbeispiel stimmt. Das Integral ist $40-10=30>0$, und trotzdem gilt zwischen 8 und 9 Uhr $s>r$. Auch beide Raten bleiben nie negativ, es passt also zur Situation.\n\nAls Nächstes käme **„Gesamtbestände und Gesamteffekte aus Änderungsraten oder Randfunktionen ermitteln“**. Dort rechnest du solche Gesamtänderungen aus und berücksichtigst auch einen Anfangsbestand.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "34604a97-0c64-5b06-81e2-6ac818732d60",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "23c8b5f9-ab35-4071-a3d4-b76a669a0995"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesamtbestände und Gesamteffekte aus Änderungsraten oder Randfunktionen ermitteln\n\nBisher hast du Integralterme gedeutet. Jetzt rechnest du damit aus, wie viel sich insgesamt ändert und wie viel am Ende da ist.\n\n**Was verrät die Waage?**\n\nZu Beginn sind 12 kg Mehl im Silo. In den nächsten fünf Minuten fließt Mehl mit der Rate $z(t)=7-t$ hinein. Die Abfüllanlage entnimmt es mit der Rate $a(t)=3+t$. Beide Raten sind in kg/min angegeben, $t$ in Minuten. Sonst gelangt kein Mehl ins Silo oder heraus.\n\n1. Wie schnell und in welche Richtung ändert sich der Vorrat bei $t=1$ und bei $t=3$?\n2. Prüfe mit bestimmten Integralen, ob die Waage nach vier Minuten tatsächlich wieder 12 kg zeigt.\n3. Erkläre, was in der Zwischenzeit passiert ist.\n4. Wie groß sind nach fünf Minuten die Änderung seit Beginn und der Vorrat?\n\nProbier es erst einmal selbst, gern auch nur teilweise. Wenn du irgendwo hängst, erkläre ich dir den Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "647888d2-8e23-52b2-a2ec-fad3f31cb1a6"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Änderungsrate des Vorrats ist Zufluss minus Entnahme: z(t) − a(t) = (7 − t) − (3 + t) = 4 − 2t.\n- t = 1: +2 kg/min, der Vorrat nimmt zu.\n- t = 3: −2 kg/min, der Vorrat nimmt ab.\n\n2. ∫₀⁴ (4 − 2t) dt = [4t − t²]₀⁴ = 16 − 16 = 0. Der Vorrat ist also nach vier Minuten wieder 12 kg + 0 kg = **12 kg**.\n\n3. Bei t = 2 wechselt die Rate das Vorzeichen.\n- Von 0 bis 2: ∫₀² (4 − 2t) dt = 8 − 4 = +4. Der Vorrat steigt auf 16 kg.\n- Von 2 bis 4: ∫₂⁴ (4 − 2t) dt = 0 − 4 = −4. Er sinkt wieder auf 12 kg.\n\nEs ist also nicht so, dass nichts passiert ist: Zunahme und Abnahme heben sich nur auf.\n\n4. ∫₀⁵ (4 − 2t) dt = 20 − 25 = **−5 kg** Änderung. Der Vorrat ist dann 12 − 5 = **7 kg**.\n\nProbe: Zugeflossen sind ∫₀⁵ (7 − t) dt = 35 − 12,5 = 22,5 kg und entnommen wurden ∫₀⁵ (3 + t) dt = 15 + 12,5 = 27,5 kg. Die Differenz ist −5 kg, das passt.",
+   "coach": [
+    "Alles richtig. Du hast aus beiden Raten die Änderungsrate gebildet, mit dem Vorzeichenwechsel bei $t=2$ erklärt, warum die Waage wieder 12 kg zeigt, und den Anfangsbestand genau einmal berücksichtigt. Deine Probe über Zufluss und Entnahme ist ein guter Zusatz.\n\nZu diesem Lernziel fehlt noch die zweite Seite: **einen Flächeninhalt aus einer Randfunktion bestimmen.**\n\n**Das Torbogenfenster**\n\nEin Fenster ist unten gerade und wird oben von einem Bogen begrenzt. Legt man die x-Achse auf die Unterkante, mit dem Ursprung in ihrer Mitte, dann gibt\n\n$$h(x)=3-\\tfrac13x^2,\\qquad -3\\le x\\le 3$$\n\ndie Höhe des Bogens an ($x$ und $h(x)$ in Metern).\n\n1. Wie groß ist die Glasfläche? Der Rahmen wird vernachlässigt.\n2. Erkläre, was $h(x)$ im Integral bedeutet und warum das Ergebnis eine Fläche ist.\n3. Ein Angebot rechnet vereinfacht mit einem Rechteck aus voller Breite und größter Höhe. Ein Quadratmeter Glas kostet 80 €. Wie viel zu viel würde man damit bezahlen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Glasfläche:**\nA = ∫₋₃³ (3 − ⅓x²) dx = [3x − x³/9]₋₃³ = (9 − 3) − (−9 + 3) = 6 + 6 = **12 m²**\n\n2. **Bedeutung:** h(x) ist die Höhe des Fensters an der Stelle x, in Metern. h(x)·dx kann man sich als schmalen senkrechten Streifen vorstellen, mit Höhe h(x) und Breite dx, beides in Metern. Das Integral addiert alle Streifen von x = −3 bis x = 3. Deshalb kommt m · m = m² heraus, also eine Fläche. Da h(x) ≥ 0 im ganzen Intervall ist (an den Rändern genau 0), wird nichts negativ verrechnet.\n\n3. **Vergleich mit dem Rechteck:** Die Breite ist 6 m, die größte Höhe h(0) = 3 m. Das Rechteck hat also 18 m². Das sind 18 − 12 = 6 m² zu viel, und 6 · 80 € = **480 € zu viel**.\n\nProbe: Ein Parabelbogen füllt ⅔ des umschließenden Rechtecks, und ⅔ · 18 = 12. Das passt.",
+   "coach": [
+    "Sehr gut, alle drei Teile stimmen. **Das Lernziel „Gesamtbestände und Gesamteffekte aus Änderungsraten oder Randfunktionen ermitteln“ ist gemeistert und gespeichert.**\n\n- **Glasfläche:** $12\\,\\mathrm{m^2}$ ist richtig.\n- **Bedeutung:** Die Erklärung mit den Streifen der Höhe $h(x)$ und Breite $\\mathrm dx$, samt Einheiten und $h(x)\\ge 0$, trifft es genau.\n- **Angebot:** 480 € zu viel stimmt. Deine Probe mit den $\\tfrac23$ des Rechtecks ist eine schnelle Kontrolle.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Danach käme **„Integrationsgrenzen und Parameter bestimmen“**: Dort drehst du die Frage um und suchst die Grenze oder den Parameter, mit dem eine vorgegebene Fläche oder ein Bestand herauskommt.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch direkt mit dem neuen Thema weitermachen oder noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "23c8b5f9-ab35-4071-a3d4-b76a669a0995",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "647888d2-8e23-52b2-a2ec-fad3f31cb1a6"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Integrationsgrenzen und Parameter bestimmen\n\nJetzt läuft die Rechnung rückwärts: Das Ergebnis des Integrals ist vorgegeben, und du suchst die Grenze oder den Parameter, der dazu passt.\n\n**Wann endet der Sonderfahrplan?**\n\nAb dem Start gilt für höchstens $18$ Minuten die modellierte Abfahrtsrate $r(t)=t+7$ in Personen pro Minute ($t$ in Minuten).\n\n1. Beim Ende des Sonderfahrplans sind seit dem Start $144$ Personen abgefahren. Bestimme die Dauer und prüfe jede rechnerische Lösung.\n2. Am nächsten Tag hat die Rate die Form $s(t)=ct+5$, und in den ersten vier Minuten fahren $52$ Personen ab. Wie groß ist $c$?\n\nVersuch es erst einmal selbst. Wenn du hängst, rechne ich dir den Ansatz an einem anderen Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Dauer:** Gesucht ist die obere Grenze T mit 0 ≤ T ≤ 18:\n\n∫₀ᵀ (t + 7) dt = ½T² + 7T = 144\n\nDas ergibt T² + 14T − 288 = 0, also T = −7 ± √(49 + 288) = −7 ± √337.\n\n- T₁ = −7 + √337 ≈ **11,36 min**. Das liegt zwischen 0 und 18 und ist gültig.\n- T₂ = −7 − √337 ≈ −25,36. Eine negative Dauer gibt es nicht, also fällt diese Lösung weg.\n\nProbe: ½ · 11,358² + 7 · 11,358 ≈ 64,50 + 79,50 = 144. Der Sonderfahrplan endet also nach etwa 11,36 Minuten (ca. 11 min 21 s).\n\n2. **Parameter c:**\n\n∫₀⁴ (ct + 5) dt = [½ct² + 5t]₀⁴ = 8c + 20 = 52, also **c = 4**.\n\nProbe: s(t) = 4t + 5 ist von 0 bis 4 nie negativ, und 8 · 4 + 20 = 52. Das passt.",
+   "coach": [
+    "Beides stimmt. Du hast die Gleichung für die aufsummierte Anzahl richtig aufgestellt, die negative Lösung am Gültigkeitsbereich aussortiert und $c=4$ korrekt bestimmt.\n\nZwei Fälle fehlen noch: eine gesuchte **untere** Grenze und eine Vorgabe als **Flächeninhalt**. Die nächste Aufgabe deckt beides ab.\n\n**Der Anstrich unter der Dachschräge**\n\nEine Wand unter einer Dachschräge hat an der Stelle $x$ die Höhe $h(x)=8-x$, mit $0\\le x\\le 6$ ($x$ und $h(x)$ in Metern). Unten liegt sie auf der x-Achse.\n\nGestrichen werden soll ein Streifen vom Boden bis zur Schräge, der rechts bei $x=6$ endet. Die Farbe reicht genau für $16\\,\\mathrm{m^2}$.\n\n**Bei welcher Stelle $a$ muss der Anstrich beginnen?** Prüfe auch hier alle rechnerischen Lösungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Gesucht ist die untere Grenze a mit 0 ≤ a ≤ 6. Weil h(x) = 8 − x auf [0; 6] mindestens 2 ist, also positiv, entspricht das Integral direkt der Fläche:\n\n∫ₐ⁶ (8 − x) dx = 16\n\n**Rechnung:**\n[8x − ½x²]ₐ⁶ = (48 − 18) − (8a − ½a²) = 30 − 8a + ½a² = 16\n\nDas ergibt ½a² − 8a + 14 = 0, also a² − 16a + 28 = 0.\na = 8 ± √(64 − 28) = 8 ± 6\n\n**Prüfung der Lösungen:**\n- a₁ = 2 liegt zwischen 0 und 6 und ist gültig.\n- a₂ = 14 liegt außerhalb der Wand und rechts von der Grenze 6, fällt also weg. Die Gleichung stimmt dort nur rechnerisch, weil die Grenzen vertauscht sind und h zum Teil negativ ist.\n\n**Der Anstrich muss bei a = 2 m beginnen.**\n\n**Probe:** Der Streifen ist ein Trapez mit den Höhen h(2) = 6 m und h(6) = 2 m und der Breite 4 m. Seine Fläche ist (6 + 2)/2 · 4 = 16 m². Das passt.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Integrationsgrenzen und Parameter bestimmen“ ist gemeistert und gespeichert.**\n\n- **Ansatz:** $\\int_a^6 (8-x)\\,\\mathrm dx=16$ mit der Begründung, dass $h>0$ ist und das Integral deshalb die Fläche angibt.\n- **Lösungen:** $a=2$ ist gültig, $a=14$ hast du zu Recht verworfen. Deine Erklärung, warum die Gleichung dort trotzdem aufgeht, stimmt.\n- **Probe:** Die Kontrolle über das Trapez bestätigt das Ergebnis ohne Integral.\n\nIn dieser Einheit ist **1 Karteikarte fällig**. Danach käme die Abschlussaufgabe der Einheit, **„Was zählt das Fahrradparkhaus?“**. Das ist eine Prüfungsaufgabe, die du allein bearbeitest und einmal abgibst.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch direkt zur Abschlussaufgabe gehen oder noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "647888d2-8e23-52b2-a2ec-fad3f31cb1a6",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bfa19370-32ad-5902-b780-c62381e819c5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was zählt das Fahrradparkhaus?\n\nDas ist eine **Prüfungsaufgabe mit maximal 15 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und kommentiere keine Teilergebnisse. Eine Skizze kannst du als Foto schicken.\n\n---\n\n**A.** In einem Fahrradparkhaus erhöhen Rückgaben den Bestand, Ausleihen senken ihn. Von einem Testtag ist die Bilanzkurve $J(t)=\\dfrac{(t-45)^2}{4}-9$ für $37\\le t\\le53$ erhalten, mit der Zeit in Minuten auf der waagerechten Achse. Die modellierte Ausleihrate lag konstant bei $23$ Fahrrädern pro Minute. Rekonstruiere den Graphen der Rückgaberate für diesen Zeitraum und gib seine beiden Randpunkte an.\n\n**B.** An einem anderen Tag verbindet der Graph der Nettorate, also Rückgaberate minus Ausleihrate in Fahrrädern pro Minute, geradlinig $(30\\mid-6)$, $(33\\mid0)$, $(36\\mid6)$ und $(41\\mid6)$. Eine Anzeige zählt die Bilanz seit Minute $30$. Skizziere ihren Verlauf oder beschreibe ihn mit einer Wertetabelle. Gib dabei an, wo die Kurve fällt oder steigt und wo sie gekrümmt oder gerade ist. In welchem Zeitabschnitt steigt die Anzeige, obwohl sie noch unter ihrem Startwert liegt?\n\n**C.** Nach einem Stadtfest liegt die Ausleihrate konstant bei $30$ Fahrrädern pro Stunde. Die Rückgaberate $t$ Stunden nach dem Ende des Fests beträgt $z(t)=3t^2-30t+78$ Fahrräder pro Stunde, gültig für $0\\le t\\le5$. Für die Personalplanung zählt jeder Überschuss, gleich ob Rückgaben oder Ausleihen überwiegen. Bestimme den gesamten Flächeninhalt zwischen den Graphen der beiden Raten. Wie viel davon entfällt allein auf den Rückgabeüberschuss?\n\n**D.** Zu Beginn einer Schicht stehen $137$ Fahrräder im Parkhaus. Danach ändern nur Rückgaben mit der Rate $z(t)$ und Ausleihen mit der Rate $a(t)$ den Bestand. Das Protokoll nennt für $t$ in Minuten seit Schichtbeginn\n\n$$\\int_0^{40}(z(t)-a(t))\\,\\mathrm dt=26\\quad\\text{und}\\quad\\int_{40}^{90}(a(t)-z(t))\\,\\mathrm dt=43.$$\n\nJemand meldet daraufhin $206$ Fahrräder nach $90$ Minuten. Prüfe die Meldung und bestimme den Bestand nach $40$ und nach $90$ Minuten. Begründe mit den Flächen zwischen den Graphen der beiden Raten.\n\n**E.** Nach einer Radtour kommen in sechs Minuten insgesamt $90$ Fahrräder zurück. Ihre Rückgaberate in Fahrrädern pro Minute hat die Form $r(t)=k\\,t\\,(6-t)$ für $0\\le t\\le6$. Bestimme $k$. Am Eingang können höchstens $20$ Fahrräder pro Minute angenommen werden. Reicht das die ganze Zeit? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bfa19370-32ad-5902-b780-c62381e819c5",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bfa19370-32ad-5902-b780-c62381e819c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bfa19370-32ad-5902-b780-c62381e819c5",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A. Rückgaberate**\n\nDie Bilanzkurve hat als Steigung die Nettorate (Rückgabe minus Ausleihe):\n\nJ′(t) = (t − 45)/2\n\nDie Rückgaberate ist also z(t) = J′(t) + 23 = (t − 45)/2 + 23 = **0,5t + 0,5** für 37 ≤ t ≤ 53.\n\nDer Graph ist eine steigende Strecke mit den Randpunkten **(37 | 19)** und **(53 | 27)**.\n\nKontrolle: J′(37) = −4 und 23 − 4 = 19. J′(53) = 4 und 23 + 4 = 27. Die Konstante −9 in J spielt für die Rate keine Rolle.\n\n**B. Anzeige seit Minute 30**\n\nB(t) ist das Integral der Nettorate von 30 bis t.\n- Für 30 ≤ t ≤ 36 ist n(t) = 2(t − 33), also B(t) = (t − 33)² − 9.\n- Für 36 ≤ t ≤ 41 ist n(t) = 6, also B(t) = 6(t − 36).\n\n| t | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 39 | 41 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| B(t) | 0 | −5 | −8 | −9 | −8 | −5 | 0 | 6 | 18 | 30 |\n\n- Von 30 bis 33 fällt die Kurve, weil die Nettorate negativ ist.\n- Von 33 bis 41 steigt sie. Bei (33 | −9) liegt der Tiefpunkt.\n- Von 30 bis 36 ist sie gekrümmt (nach oben geöffnete Parabel, Linkskurve).\n- Von 36 bis 41 ist sie gerade mit Steigung 6. Der Übergang bei 36 hat keinen Knick.\n\n**Sie steigt und liegt noch unter dem Startwert 0 für 33 < t < 36.**\n\n**C. Fläche zwischen den Raten**\n\nd(t) = z(t) − 30 = 3t² − 30t + 48 = 3(t − 2)(t − 8)\n\nIn [0; 5] liegt nur die Nullstelle t = 2. Davor ist d positiv, danach negativ.\n\nStammfunktion: D(t) = t³ − 15t² + 48t, mit D(0) = 0, D(2) = 44, D(5) = −10.\n- ∫₀² d dt = 44\n- ∫₂⁵ d dt = −10 − 44 = −54\n\n**Gesamter Flächeninhalt: 44 + 54 = 98** (Fahrräder). **Davon Rückgabeüberschuss: 44** (von t = 0 bis 2 h).\n\n**D. Bestand**\n\n- Nach 40 min: 137 + 26 = **163 Fahrräder**.\n- Das zweite Integral ist a − z. Die Bestandsänderung ist also ∫(z − a) dt = −43.\n- Nach 90 min: 163 − 43 = **120 Fahrräder**.\n\n**Die Meldung 206 ist falsch.** Sie entsteht, wenn man 137 + 26 + 43 rechnet, also das Vorzeichen beim zweiten Integral übersieht.\n\nBegründung mit Flächen: Von 0 bis 40 ist die Fläche, in der z über a liegt, um 26 größer als die, in der a über z liegt. Von 40 bis 90 ist die Fläche, in der a über z liegt, um 43 größer als die andere, der Bestand sinkt also. Die Integrale geben nur diese Differenzen an, nicht die einzelnen Flächen. Die Raten dürfen sich deshalb innerhalb eines Abschnitts auch schneiden.\n\n**E. Radtour**\n\n∫₀⁶ k(6t − t²) dt = k [3t² − t³/3]₀⁶ = k (108 − 72) = 36k = 90, also **k = 2,5**.\n\nDer Graph von r ist eine nach unten geöffnete Parabel. Das Maximum liegt in der Mitte bei t = 3: r(3) = 2,5 · 3 · 3 = 22,5.\n\n**Es reicht nicht die ganze Zeit**, denn 22,5 > 20. Aus 2,5t(6 − t) = 20 folgt t² − 6t + 8 = 0, also t = 2 und t = 4. Zwischen Minute 2 und 4 kommen mehr Räder an, als angenommen werden können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 15 von 15 Punkten, bestanden\n\n**„Was zählt das Fahrradparkhaus?“ ist gemeistert und gespeichert.** Damit sind alle 7 Ziele der Einheit „Fläche und Bestandsänderung unterscheiden“ geschafft.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Rückgaberate | 3/3 | $z(t)=23+J'(t)=0{,}5t+0{,}5$, beide Randpunkte $(37\\mid19)$ und $(53\\mid27)$ |\n| **B** Anzeige | 3/3 | erst fallend, dann steigend, gekrümmtes und gerades Stück unterschieden, Abschnitt $33<t<36$ |\n| **C** Fläche | 3/3 | beide Überschüsse getrennt berechnet: $44+54=98$, davon $44$ Rückgaben |\n| **D** Bestand | 3/3 | vertauschte Differenz erkannt, $163$ und $120$ Fahrräder, Meldung widerlegt |\n| **E** Radtour | 3/3 | $k=2{,}5$, Spitze von $22{,}5>20$ Fahrrädern pro Minute |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. Bei E hast du mit dem Zeitraum von Minute 2 bis 4 sogar mehr gezeigt als verlangt, denn ein einziger Zeitpunkt über der Grenze hätte genügt. Zwei Gedanken zum Mitnehmen:\n- **Zu A:** Bei $t=45$ sind beide Raten gleich groß, dort hat die Bilanzkurve ihren Tiefpunkt.\n- **Zu E:** Im Schnitt kommen nur $90/6=15$ Räder pro Minute. Der Durchschnitt verdeckt also die Spitze.\n\nIn der Einheit ist **1 Karteikarte fällig**. Danach kannst du dir den nächsten Lernbereich aussuchen.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch direkt einen neuen Lernbereich wählen oder noch Fragen zur Prüfung stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bfa19370-32ad-5902-b780-c62381e819c5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bfa19370-32ad-5902-b780-c62381e819c5",
+      "expectedStateVersion": 22,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bfa19370-32ad-5902-b780-c62381e819c5",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 15.1
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung, das freut mich! Ich habe noch Zeit und möchte gern weiterlernen. Die Karte können wir gern zuerst machen, und danach nehme ich den Lernbereich, den du empfiehlst.",
+   "coach": [
+    "Gern! Die Karteikarte ist bereit. Dreh sie in der Kartenansicht um und bewerte, wie gut du sie wusstest.\n\nSchreib mir danach **„weiter“**. Dann schaue ich, welche Lernbereiche zur Wahl stehen, und stelle den ein, den ich dir empfehle."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "ddbee8bc-ade6-5eda-b1e8-04cd1734e765",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 23,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dir den Lernbereich **„Von der Rate zur Bilanz“** eingestellt. Er knüpft direkt an deine letzte Einheit an, und von seinen 28 Zielen hast du schon 15 gemeistert.\n\nIn diesem Bereich ist **1 Karteikarte fällig**. Danach würde ich mit **„Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren“** weitermachen. Dort schließt du vom Verlauf von $f$ auf den Verlauf einer Stammfunktion $F$.\n\nMöchtest du zuerst die Karte wiederholen? Mit „weiter“ gehen wir direkt zum neuen Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-math-gk:structure:8dcbf549-a528-5b29-855d-632b57049a4f"
+      ],
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "21676dae-8619-59d1-89e3-a35bb2297e2c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren\n\nDu kennst an jeder Stelle die Steigung und willst daraus die Höhe skizzieren. Der gegebene Graph $f$ sagt dir also, wie steil die gesuchte Stammfunktion $F$ verläuft, denn $F'=f$.\n\n**Ein Bachbett mit flacher Stelle**\n\nDie waagerechte Strecke entlang eines Bachbetts wächst nach rechts. Der Graph seiner **Steigung** verläuft von links nach rechts so:\n- Er liegt zunächst unter der Achse.\n- Er steigt bei der ersten Markierung bis auf null.\n- Er fällt wieder bis zu einem negativen Tiefpunkt.\n- Er steigt dann durch null bis über die Achse.\n\n1. Skizziere in Worten (oder als Foto) eine mögliche **Höhe** des Bachbetts.\n2. Begründe den Unterschied zwischen den beiden Stellen mit Steigung null.\n3. Wie ändert sich deine Skizze, wenn du den Anfangswert um $16$ Zentimeter erhöhst? Warum?\n\nProbier es erst einmal selbst. Wenn du hängst, erkläre ich dir den Gedanken an einem anderen Verlauf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "85eda551-cfc1-52c6-a252-4c7394c1f7e6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.3
+   }
+  }
+ ]
+}

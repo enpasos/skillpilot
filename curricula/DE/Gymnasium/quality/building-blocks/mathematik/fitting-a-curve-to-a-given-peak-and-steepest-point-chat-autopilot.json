@@ -1,0 +1,896 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0b1f04fd-488e-5f9b-a431-b0331eb4c5f4",
+ "label": "fitting-a-curve-to-a-given-peak-and-steepest-point",
+ "title": "Gipfel und steilste Stelle als Vorgaben für eine Kurve",
+ "taskId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+ "contentSha256": "sha256:540107f2a1c66190bbc4b48de781a603573de6cd69e3358629f814cd2dafda6e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 114,
+   "firstGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+   "chosenBy": "backend",
+   "startedInTurn": 113
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+     "completed": true,
+     "turn": 116,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+     "completed": true,
+     "turn": 120,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+     "completed": true,
+     "turn": 122,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 117,
+   "conversation": 19,
+   "stoppedAtGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 118,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bf2ffb77abe050d4ecbe648a5787c5835c87d471ffc89aaa523c16704412b02d",
+    "rubricRevision": "sha256:7b016a746010db229407ae0e4f2a12478f13f8093ed0bf30752932d4cfa53caf",
+    "fingerprint": "sha256:99e601781145c560932d03bda639a669cd681aa012ebb4a110393f45d08c29c5",
+    "passedAt": "2026-12-25T17:21:34.104444Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 123,
+   "taskCoverage": 1,
+   "handedInTurn": 124,
+   "evaluatedInTurn": 124,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 124,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 124,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bf2ffb77abe050d4ecbe648a5787c5835c87d471ffc89aaa523c16704412b02d",
+    "rubricRevision": "sha256:7b016a746010db229407ae0e4f2a12478f13f8093ed0bf30752932d4cfa53caf",
+    "fingerprint": "sha256:99e601781145c560932d03bda639a669cd681aa012ebb4a110393f45d08c29c5",
+    "passedAt": "2026-12-25T17:21:34.104444Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+   "toTitle": "Anschlussbedingungen ohne Sprung und Knick modellieren",
+   "to": {
+    "block": "joining-curves-without-jumps-or-sharp-corners",
+    "unitId": "07f61693-6509-522c-9dd9-9d551295608e"
+   },
+   "turn": 124,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 113,
+   "goalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 116,
+   "goalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 120,
+   "goalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 122,
+   "goalId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 124,
+   "goalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:19:04.745Z",
+   "endedAt": "2026-12-25T17:19:48.357Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:19:48.916Z",
+   "endedAt": "2026-12-25T17:21:38.816Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "71683f37-24de-4e0f-badd-858b56fa4d64": "Parameter einer Funktion aus Kontextbedingungen bestimmen",
+  "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb": "Sachzusammenhänge mit Extremstellen modellieren",
+  "b88cbf71-5e3e-55e3-ba94-6789408d38d6": "Sachzusammenhänge mit Wendestellen modellieren",
+  "7749e0a9-54f6-5a4b-9101-647d55368c1d": "Zwei Ansichten eines Erdwalls",
+  "4b16fce6-84cc-52ae-98ca-f88cc518cc28": "Anschlussbedingungen ohne Sprung und Knick modellieren",
+  "99cc88c3-757b-52d3-98a8-9d4c871a4e73": "Verschiebungen in einem Vermessungsplan",
+  "a9fde754-51b4-58d7-85e5-5e36160581e6": "Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.5064,
+  "learnerUsd": 0.1397,
+  "totalUsd": 0.6461
+ },
+ "startedAt": "2026-12-25T17:19:04.745Z",
+ "finishedAt": "2026-12-25T17:21:38.816Z",
+ "transcript": [
+  {
+   "index": 113,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Verschiebung (−9, 6, 23)**\n\nAus a·(1,2,3) + b·(2,3,1) + c·(−1,1,2) = (−9,6,23) wird:\n\n- I: a + 2b − c = −9\n- II: 2a + 3b + c = 6\n- III: 3a + b + 2c = 23\n\nStufenrechnung:\n\n- II' = II − 2·I: −b + 3c = 24\n- III − 3·I: −5b + 5c = 50, durch 5 geteilt III': −b + c = 10\n- II' − III': 2c = 14, also c = 7\n\nRückwärts einsetzen: b = c − 10 = −3 und a = −9 − 2b + c = 4.\n\n**(a, b, c) = (4, −3, 7)**, also wird der zweite Pfeil umgekehrt.\n\nProbe: I: 4 − 6 − 7 = −9 ✓, II: 8 − 9 + 7 = 6 ✓, III: 12 − 3 + 14 = 23 ✓\n\nEindeutig ist das, weil die Stufenform c festlegt und damit nacheinander auch b und a. Es bleibt kein freier Parameter.\n\nEs geht keine Lösung verloren und es kommt keine dazu, weil ich nur ein Vielfaches einer Gleichung von einer anderen abgezogen (die abgezogene bleibt erhalten) und durch 5 ≠ 0 geteilt habe. Beides lässt sich rückgängig machen, die Systeme sind also äquivalent.\n\n**B. Nur die Unterschiede**\n\nDie Zielkoordinaten sind x = a + 2b − c, y = 2a + 3b + c und z = 3a + b + 2c.\n\n- y − x = 15: a + b + 2c = 15\n- z − y = 17: a − 2b + c = 17\n\nErste minus zweite Gleichung: 3b + c = −2. Mit b = t ist c = −2 − 3t und a = 15 − t − 2c = 19 + 5t.\n\n**(a, b, c) = (19, 0, −2) + t·(5, 1, −3), t ∈ ℝ**\n\nProbe: Das Ziel ist (21 + 10t, 36 + 10t, 53 + 10t). Die Unterschiede sind immer 15 und 17 ✓.\n\nEs fehlt keine Möglichkeit: b darf jeden Wert t haben, und dann sind c und a durch die Gleichungen zwingend bestimmt. Alle Umformungen sind umkehrbar. Jede Lösung hat also diese Form, und jedes t liefert eine Lösung.\n\n**C. Nur zweiter und dritter Pfeil (a = 0)**\n\nDie Verschiebung ist (19, m, 17):\n\n- 2b − c = 19\n- 3b + c = m\n- b + 2c = 17\n\nAus der ersten Gleichung folgt c = 2b − 19. In die dritte eingesetzt: 5b − 38 = 17, also b = 11 und c = 3.\n\nDie mittlere Gleichung verlangt dann m = 33 + 3 = **36**, mit den Faktoren b = 11 und c = 3.\n\nProbe: 11·(2,3,1) + 3·(−1,1,2) = (19, 36, 17) ✓\n\nBei jedem anderen m gibt es keine Lösung: Die erste und dritte Gleichung erzwingen b = 11 und c = 3, die mittlere würde dann 36 = m verlangen, was ein Widerspruch ist.\n\n**D. Ersatzplan**\n\nDer Ersatzpfeil ist (1,2,3) + (2,3,1) = **(3, 5, 4)**.\n\n- I: a + 2b + 3c = 11\n- II: 2a + 3b + 5c = 18\n- III: 3a + b + 4c = 18\n\nUmformen:\n\n- II' = II − 2·I: −b − c = −4\n- III' = III − 3·I: −5b − 5c = −15\n- III' − 5·II': 0 = 5\n\nDie Zeile 0 = 5 stimmt also, aber die Folgerung im Protokoll ist falsch. II' verlangt b + c = 4, III' verlangt b + c = 3. Das widerspricht sich, daher ist die Lösungsmenge **leer**. Die Zeile sagt nichts über c aus. Auch mit c = 0 ist das Ziel nicht erreichbar.\n\n**Bei 0 = 0** (bei sonst gleichen ersten beiden Gleichungen) wäre die dritte Gleichung überflüssig und es gäbe unendlich viele Lösungen. c wäre frei und nicht null:\n\nb = 4 − c und a = 11 − 2b − 3c = 3 − c, also (a, b, c) = (3, 4, 0) + c·(−1, −1, 1), c ∈ ℝ.\n\nDas wäre zum Beispiel beim Ziel (11, 18, 13) so: III − 3·I gibt dann −5b − 5c = −20, passend zu II'.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** In meiner Einschätzung ist die Prüfung damit gemeistert. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Gleichungen richtig aufgestellt und vollständig eliminiert: (4, −3, 7). Eindeutigkeit und Umkehrbarkeit der Schritte begründet. |\n| **B** | 3 / 3 | Aus den Unterschieden das unterbestimmte System gebildet: (19, 0, −2) + t·(5, 1, −3). Erklärt, warum keine Lösung fehlt. |\n| **C** | 3 / 3 | Verträglichkeitsbedingung m = 36 mit b = 11 und c = 3 hergeleitet und den Widerspruch für alle anderen m begründet. |\n| **D** | 3 / 3 | Ersatzpfeil (3, 5, 4) angegeben, 0 = 5 nachgeprüft, den Fehlschluss im Protokoll widerlegt und vom Fall 0 = 0 abgegrenzt. |\n\n**Vergleich mit der Musterlösung:** Alle Ergebnisse stimmen überein. In A eliminiert sie etwas anders und kommt auf die letzte Zeile −10c = −70. Du hast III vorher durch 5 geteilt und bist auf 2c = 14 gekommen, was genauso gut ist.\n\nBesonders gelungen ist in D dein Beispielziel (11, 18, 13). Es zeigt konkret, dass der Fall 0 = 0 wirklich eintreten kann, obwohl das nicht verlangt war.\n\nAls Nächstes folgt **„Parameter einer Funktion aus Kontextbedingungen bestimmen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99cc88c3-757b-52d3-98a8-9d4c871a4e73",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 18
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameter einer Funktion aus Kontextbedingungen bestimmen\n\nDie Idee dahinter: Eine Funktion hat noch unbekannte Zahlen, und jede Angabe aus der Situation liefert dir eine Gleichung für sie. Spannend ist dabei, ob eine Angabe wirklich etwas Neues verrät.\n\nProbier es an dieser Aufgabe:\n\n**Zwei Sorten in einer Schale**\n\nIn einer Schale liegen ständig $d$ weiße Steine. Vor dem ersten Spielzug liegen außerdem $a$ schwarze darin. Bei jedem Zug wird jeder schwarze Stein durch zwei schwarze ersetzt. Nach dem zweiten Zug sind es insgesamt $35$ Steine, nach dem dritten $59$.\n\n1. Bestimme die beiden Anfangsbestände.\n2. Die Spielleitung notiert zusätzlich den Zuwachs zwischen diesen beiden Zügen. Erkläre, ob das eine dritte unabhängige Angabe ist.\n\nSchreib mir deinen Lösungsweg mit Begründung. Wenn du lieber erst ein erklärtes Beispiel sehen möchtest oder irgendwo hängst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nach jedem Zug verdoppelt sich die Zahl der schwarzen Steine, die weißen bleiben gleich. Nach n Zügen sind es also insgesamt\n**S(n) = a · 2ⁿ + d**\n\n**1. Anfangsbestände**\n\n- Nach dem 2. Zug: 4a + d = 35\n- Nach dem 3. Zug: 8a + d = 59\n\nIch ziehe die erste Gleichung von der zweiten ab. Dann fällt d weg: 4a = 24, also **a = 6**.\nEingesetzt: d = 35 − 4 · 6 = **11**.\n\nAm Anfang liegen also 6 schwarze und 11 weiße Steine in der Schale.\n\nProbe: 6 · 4 + 11 = 35 ✓ und 6 · 8 + 11 = 59 ✓\n\n**2. Zuwachs**\n\nDer Zuwachs ist 59 − 35 = 24. Das ist **keine** dritte unabhängige Angabe, weil er sich direkt aus den beiden Gesamtzahlen ergibt. Als Gleichung ist es (8a + d) − (4a + d) = 4a = 24, also genau die Differenz, die ich oben schon gebildet habe. Er liefert deshalb nichts Neues über a oder d.\n\nMan könnte mit dem Zuwachs aber eine der beiden Gesamtzahlen ersetzen: Aus 35 und dem Zuwachs 24 bekommt man ebenfalls a und d.",
+   "coach": [
+    "Das ist vollständig richtig. Du hast das Modell S(n) = a · 2ⁿ + d selbst aus den Spielregeln aufgestellt und a und d sauber bestimmt. Auch deine Begründung trifft den Punkt: Der Zuwachs folgt aus den beiden Gesamtzahlen, kann aber eine von ihnen ersetzen.\n\nZum Lernziel fehlt noch ein Fall: Die Parameter hängen nicht so einfach zusammen, und du musst prüfen, welche Lösungen zur Situation passen.\n\n**Der Wasserstrahl**\n\nAus einer Düse in 3 m Höhe tritt ein Wasserstrahl aus. Er steigt zunächst an, erreicht eine größte Höhe von 4 m und trifft 6 m von der Düse entfernt (waagerecht gemessen) auf den Boden.\n\nModelliert wird die Höhe durch\n\n$$h(x) = a\\,(x-d)^2 + 4$$\n\nDabei ist x der waagerechte Abstand von der Düse in Metern und h(x) die Höhe in Metern.\n\nBestimme a und d. Begründe dabei, warum deine Lösung zur Situation passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich übersetze zuerst die Angaben in Gleichungen:\n\n- Düse in 3 m Höhe: h(0) = 3, also a·d² + 4 = 3, das heißt **a·d² = −1**\n- Auftreffen nach 6 m: h(6) = 0, also a·(6 − d)² + 4 = 0, das heißt **a·(6 − d)² = −4**\n\nDie größte Höhe 4 steckt schon im Funktionsterm. Dafür muss a < 0 sein, damit die Parabel nach unten geöffnet ist.\n\n**Lösen**\n\nIch teile die zweite Gleichung durch die erste. Das geht, weil a·d² = −1 nicht null ist. Dann fällt a weg:\n\n(6 − d)² / d² = 4\n\nAlso ist (6 − d)/d = 2 oder (6 − d)/d = −2.\n\n- 6 − d = 2d ergibt d = 2, dann ist a = −1/4.\n- 6 − d = −2d ergibt d = −6, dann ist a = −1/36.\n\n**Welche Lösung passt?**\n\nd ist die Stelle, an der der Strahl am höchsten ist. Er steigt nach der Düse erst an, also muss der Scheitel rechts von x = 0 liegen: d > 0. Bei d = −6 läge der Scheitel 6 m hinter der Düse, und der Strahl würde ab der Düse nur fallen. Das widerspricht der Situation, obwohl beide Gleichungen erfüllt sind.\n\nErgebnis: **a = −1/4 und d = 2**, also h(x) = −¼ (x − 2)² + 4 für 0 ≤ x ≤ 6.\n\n**Probe**\n\nh(0) = −¼ · 4 + 4 = 3 ✓\nh(6) = −¼ · 16 + 4 = 0 ✓\nDie größte Höhe ist 4 m bei x = 2, innerhalb von 0 bis 6 ✓",
+   "coach": [
+    "Sehr stark gelöst. **Das Lernziel „Parameter einer Funktion aus Kontextbedingungen bestimmen“ hast du gemeistert, und das ist gespeichert.**\n\n- Du hast beide Angaben richtig in Gleichungen übersetzt und a durch Division eliminiert.\n- Beim Wurzelziehen hast du beide Vorzeichen berücksichtigt und so beide Lösungen gefunden.\n- d = −6 hast du mit der Situation ausgeschlossen: Die Lösung erfüllt zwar die Gleichungen, aber der Strahl würde nicht zuerst ansteigen.\n\nAls Nächstes käme **„Sachzusammenhänge mit Extremstellen modellieren“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71683f37-24de-4e0f-badd-858b56fa4d64",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Erfolg von heute ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis dann und noch schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Sachzusammenhänge mit Extremstellen modellieren**\n\nHeute geht es darum, aus Angaben wie „hier liegt der höchste (oder tiefste) Punkt“ eine Funktionsgleichung zu bauen. Der Kern: Ein solcher Punkt $(x_E \\mid y_E)$ im Inneren liefert dir **zwei** Bedingungen:\n\n- $f(x_E)=y_E$: Der Graph geht durch den Punkt.\n- $f'(x_E)=0$: Die Tangente ist dort waagerecht.\n\nEine waagerechte Tangente allein sagt noch nicht, ob es ein Hoch- oder Tiefpunkt ist. Das musst du zusätzlich prüfen.\n\nProbier es gleich an dieser Aufgabe:\n\n**Eine Mulde im Querschnitt**\n\nEine längs aufgeschnittene Holzschale soll innen eine Parabel zeigen. Beide Achsen sind in Millimetern skaliert, die Höhe zählt nach oben. Der tiefste Punkt liegt bei $(13\\mid7)$. Vom tiefsten Punkt aus steigt die Innenfläche auf einem waagerechten Weg von sechs Millimetern nach rechts um neun Millimeter an.\n\n1. Bestimme das Modell.\n2. Belege, dass es eine Mulde beschreibt.\n3. Welche Höhe gehört zur Stelle sieben Millimeter links vom tiefsten Punkt?\n\nSchreib deinen Rechenweg mit kurzen Begründungen auf. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a9fde754-51b4-58d7-85e5-5e36160581e6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe daran noch nichts Eigenes gelöst und probiere es direkt.\n\n**1. Modell**\nAnsatz: f(x) = ax² + bx + c, also f′(x) = 2ax + b (x und f(x) in mm).\n\nBedingungen:\n- Tiefpunkt liegt auf dem Graphen: f(13) = 7\n- Tangente dort waagerecht: f′(13) = 0\n- 6 mm rechts davon 9 mm höher: f(19) = 16\n\nAus f′(13) = 0 folgt 26a + b = 0, also b = −26a.\nf(19) − f(13) = 361a + 19b − 169a − 13b = 192a + 6b = 9\nMit b = −26a: 192a − 156a = 36a = 9, also a = 0,25 und b = −6,5.\nf(13) = 42,25 − 84,5 + c = 7, also c = 49,25.\n\n**f(x) = 0,25x² − 6,5x + 49,25**\n\nProbe: f(19) = 90,25 − 123,5 + 49,25 = 16 ✓\n\n**2. Nachweis Mulde**\nf′(x) = 0,5x − 6,5, also f′(13) = 0.\nf″(x) = 0,5 > 0, der Graph ist also linksgekrümmt (Parabel nach oben geöffnet). Damit ist (13 | 7) wirklich ein Tiefpunkt.\n\n**3. Höhe 7 mm links vom tiefsten Punkt**\nx = 13 − 7 = 6\nf(6) = 9 − 39 + 49,25 = 19,25\n\nDie Höhe beträgt dort **19,25 mm**.\nKontrolle über den Abstand zum Tiefpunkt: 7 + 0,25 · 7² = 19,25 ✓",
+   "coach": [
+    "**Alles richtig.** Du hast die drei Angaben sauber in Gleichungen übersetzt, das Modell bestimmt und mit $f''(13)=0{,}5>0$ zusammen mit $f'(13)=0$ den Tiefpunkt belegt. Auch die Höhe von 19,25 mm stimmt.\n\nEin kleiner Tipp: Mit der Scheitelform $f(x)=a(x-13)^2+7$ wärst du schneller gewesen. Dann bleibt nur $36a=9$. Deine Kontrollrechnung nutzt genau diese Idee.\n\nJetzt kommt ein neuer Fall mit einem Höchstwert und ohne Parabel, diesmal ganz ohne Vorlage:\n\n**Das Regenbecken**\n\nWährend eines Unwetters wird der Wasserstand in einem Rückhaltebecken 6 Stunden lang beobachtet. Er soll durch eine ganzrationale Funktion dritten Grades beschrieben werden ($t$ in Stunden, Wasserstand in Zentimetern).\n\n- Zu Beginn steht das Wasser 20 cm hoch und ändert sich in diesem Moment gerade nicht.\n- Nach 4 Stunden erreicht es mit 52 cm seinen höchsten Stand.\n\n1. Bestimme die Funktion.\n2. Prüfe, ob sie nach 4 Stunden wirklich ein Maximum hat.\n3. Berechne den Wert für $t=6$ und beschreibe, wie sich der Wasserstand über den gesamten Beobachtungszeitraum entwickelt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Funktion bestimmen**\nAnsatz: f(t) = at³ + bt² + ct + d, also f′(t) = 3at² + 2bt + c (t in h, f(t) in cm).\n\nBedingungen:\n- Anfangsstand: f(0) = 20, also d = 20\n- Anfangs keine Änderung: f′(0) = 0, also c = 0\n- Höchststand liegt auf dem Graphen: f(4) = 52, also 64a + 16b + 20 = 52\n- Waagerechte Tangente dort: f′(4) = 0, also 48a + 8b = 0\n\nAus der letzten Gleichung folgt b = −6a. Eingesetzt: 64a − 96a = 32, also a = −1 und b = 6.\n\n**f(t) = −t³ + 6t² + 20**\n\nProbe: f(4) = −64 + 96 + 20 = 52 ✓\n\n**2. Maximum prüfen**\nf′(t) = −3t² + 12t, also f′(4) = −48 + 48 = 0.\nf″(t) = −6t + 12, also f″(4) = −12 < 0. Bei t = 4 liegt also wirklich ein Maximum.\n\n**3. Wert bei t = 6 und Verlauf**\nf(6) = −216 + 216 + 20 = **20 cm**\n\nf′(t) = −3t(t − 4):\n- Für 0 < t < 4 ist f′(t) > 0, der Wasserstand steigt von 20 cm auf 52 cm.\n- Für 4 < t ≤ 6 ist f′(t) < 0, er fällt von 52 cm wieder auf 20 cm.\n\nf″(t) = 0 bei t = 2 (Vorzeichenwechsel von + nach −), mit f(2) = 36. Dort steigt das Wasser am schnellsten, nämlich mit f′(2) = 12 cm pro Stunde. Am Ende fällt es am schnellsten, mit f′(6) = −36 cm pro Stunde.\n\nInsgesamt ist 52 cm der höchste Stand im Zeitraum, und der niedrigste Stand von 20 cm tritt am Anfang und am Ende auf.",
+   "coach": [
+    "**Alles richtig, und damit hast du das Lernziel „Sachzusammenhänge mit Extremstellen modellieren“ gemeistert. Das ist gespeichert.**\n\n- **Übersetzen:** Du hast aus dem Text alle vier Bedingungen herausgeholt. Auch „ändert sich gerade nicht“ hast du richtig als $f'(0)=0$ gelesen.\n- **Modell und Prüfung:** $f(t)=-t^3+6t^2+20$ stimmt. Mit $f'(4)=0$ und $f''(4)<0$ ist das Maximum belegt.\n- **Deuten:** Du hast den Verlauf vollständig beschrieben, einschließlich der Randwerte. So ist klar, dass 52 cm im ganzen Zeitraum der höchste Stand ist und nicht nur in der Nähe von $t=4$.\n\nDie Stelle $t=2$, an der das Wasser am schnellsten steigt, hattest du gar nicht liefern müssen. Sie ist eine gute Brücke zum nächsten Thema.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4f2d4e2-a831-5ee2-b9c6-bb9e79986aeb",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Sachzusammenhänge mit Wendestellen modellieren**\n\nBeim Regenbecken hast du es schon gesehen: Bis $t=2$ stieg das Wasser immer schneller, danach immer langsamer, obwohl es noch bis $t=4$ weiter stieg. Bei $t=2$ liegt eine **Wendestelle**. Dort ändert sich die Krümmung, und die Steigung ist (lokal) am größten oder am kleinsten.\n\nBisher hast du die Wendestelle aus einer fertigen Funktion abgelesen. Jetzt drehst du das um: Die Angabe über die Wendestelle ist vorgegeben, und du suchst die Funktion.\n\n**Wo wird ein Schriftzug am schnellsten breiter?**\n\nEntlang eines Schriftzugs zählt $x$ waagerecht nach rechts, die Strichbreite $B$ senkrecht dazu, beides in Millimetern. Auf $0\\le x\\le7$ soll die Breite einem kubischen Polynom folgen.\n\n- Sie beginnt mit einem Millimeter und ändert sich anfangs mit Steigung null.\n- Bei $x=4$ soll die Breite am schnellsten zunehmen, und zwar um lokal $\\tfrac34$ Millimeter je Millimeter.\n\n1. Bestimme den Term.\n2. Prüfe, wie sich das Breiterwerden beiderseits dieser Stelle verändert.\n3. Erkläre kurz, was das für den Schriftzug bedeutet.\n\nVersuch es gern direkt. Wenn du vorher ein durchgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Term bestimmen**\nAnsatz: B(x) = ax³ + bx² + cx + d, also B′(x) = 3ax² + 2bx + c und B″(x) = 6ax + 2b (x und B in mm).\n\nBedingungen:\n- Startbreite 1 mm: B(0) = 1, also d = 1\n- Anfangssteigung null: B′(0) = 0, also c = 0\n- Bei x = 4 nimmt die Breite am schnellsten zu, also Wendestelle: B″(4) = 0, also 24a + 2b = 0\n- Steigung dort: B′(4) = ¾, also 48a + 8b = ¾\n\nAus der dritten Gleichung folgt b = −12a. Eingesetzt: 48a − 96a = ¾, also a = −1/64 und b = 3/16.\n\n**B(x) = −(1/64)x³ + (3/16)x² + 1**\n\nProbe: B′(4) = −¾ + 3/2 = ¾ ✓\n\n**2. Verhalten beiderseits von x = 4**\nB″(x) = −(3/32)x + 3/8\n- Für 0 ≤ x < 4 ist B″(x) > 0: Die Zunahme der Breite wird größer (linksgekrümmt).\n- Für 4 < x ≤ 7 ist B″(x) < 0: Die Zunahme wird kleiner (rechtsgekrümmt).\n\nB″ wechselt bei 4 von + nach −, also hat B′ dort wirklich ein Maximum. Da B′ bis 4 steigt und danach fällt, ist es sogar das größte im ganzen Intervall.\n\nB′(x) = (3/64)·x·(8 − x) ist für 0 < x ≤ 7 positiv. Die Breite nimmt also überall weiter zu: B′(0) = 0, B′(4) = 0,75, B′(7) = 21/64 ≈ 0,33.\n\n**3. Bedeutung für den Schriftzug**\nDer Strich beginnt 1 mm breit und wird zunächst kaum breiter. Dann wächst die Breite immer schneller, am stärksten bei x = 4 mm (dort ist er 3 mm breit). Danach wird er weiterhin breiter, aber immer langsamer, bis er bei x = 7 mm etwa 4,83 mm breit ist. Die Wendestelle ist also nicht die breiteste Stelle, sondern die mit dem schnellsten Breiterwerden.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Sachzusammenhänge mit Wendestellen modellieren“ ist damit gemeistert und gespeichert.**\n\n- **Übersetzen:** „Nimmt am schnellsten zu“ hast du richtig als $B''(4)=0$ gelesen und die angegebene Zunahme als $B'(4)=\\tfrac34$.\n- **Modell:** $B(x)=-\\tfrac1{64}x^3+\\tfrac3{16}x^2+1$ stimmt.\n- **Prüfung:** Du hast den Vorzeichenwechsel von $B''$ gezeigt und dich nicht mit $B''(4)=0$ begnügt. Damit ist auch klar, dass die Zunahme bei $x=4$ im ganzen Abschnitt am größten ist.\n- **Deuten:** Deine Unterscheidung zwischen „breiteste Stelle“ und „schnellstes Breiterwerden“ trifft den Kern.\n\nAls Nächstes kommt eine **Prüfungsaufgabe**. Du bearbeitest sie allein und gibst einmal vollständig ab; Rückmeldung bekommst du erst danach.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b88cbf71-5e3e-55e3-ba94-6789408d38d6",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwei Ansichten eines Erdwalls**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab.\n\n---\n\nFür einen Erdwall gibt es eine Draufsicht und zwei Entwürfe im Längsschnitt. In den Schnitten läuft die Strecke waagerecht nach rechts, die Höhe senkrecht nach oben, beides in Dezimetern.\n\n**A.** Welche Parameter hat das Breitenmodell? In der Draufsicht ist die Breite im Querschnitt mit Nummer $s$ durch $W(s)=a+b/(s+1)$ in Dezimetern gegeben. Im Querschnitt mit Nummer $11$ ist der Wall um $7$ Dezimeter breiter als im Querschnitt mit Nummer $23$. Im breiteren der beiden misst er $34$ Dezimeter. Leite die Parameter her. Welche zusätzliche Größe müsste man messen, wenn für diese beiden Querschnitte nur noch der Unterschied mit Betrag und Richtung bekannt wäre? Begründe.\n\n**B.** Der erste Höhenentwurf sollte einen vorgegebenen Gipfel haben. Erhalten ist nur diese Rechnung: „$q(x)=x^2-26x+188$. Aus $2x-26=0$ folgt $x=13$ und $q(13)=19$. Damit ist der geforderte Gipfel nachgewiesen.“ Welche Lage und Höhe waren gefordert? Prüfe den Nachweis. Ersetze den Entwurf durch eine Parabel mit dem geforderten Gipfel, die bei $x=16$ auf Höhe $16$ liegt. Weise nach, dass deine Parabel diesen Gipfel wirklich hat.\n\n**C.** Für den zweiten Höhenentwurf gilt $24\\le x\\le46$. Die Kuppe soll bei $x=39$ auf Höhe $47$ liegen. Der Anstieg soll bei $x=31$ am steilsten sein und dort je waagerechtem Dezimeter lokal um $3/8$ Dezimeter steigen. Entwirf eine ganzrationale Funktion dritten Grades für diesen Abschnitt. Zeige, wie die Angaben ihren Term festlegen, und weise den Gipfel nach.\n\n**D.** Eine Prüferin will den steilsten Anstieg im zweiten Entwurf dort markieren, wo der Betrag der Steigung am größten ist. Ist ihre Markierung für den Aufstieg richtig? Belege am ganzen Abschnitt, wo beim Aufstieg das Steilerwerden in ein Flacherwerden übergeht. Begründe auch, auf welcher Seite des Gipfels ihre Regel die Markierung setzt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Breitenmodell**\n\nW(11) = a + b/12 und W(23) = a + b/24\n\nQuerschnitt 11 ist um 7 dm breiter:\nW(11) − W(23) = b/12 − b/24 = b/24 = 7, also **b = 168**.\n\nDer breitere Querschnitt ist also Nr. 11:\nW(11) = a + 168/12 = a + 14 = 34, also **a = 20**.\n\n**W(s) = 20 + 168/(s + 1)**\nProbe: W(11) = 34, W(23) = 27, Unterschied 7 ✓\n\nWäre nur der Unterschied mit Richtung bekannt (Nr. 11 ist 7 dm breiter als Nr. 23), läge b = 168 fest, a aber nicht, weil a beim Subtrahieren wegfällt. Man müsste zusätzlich **eine absolute Breite** messen, zum Beispiel W(11) oder W(23). Dann folgt a.\n\n**B. Erster Höhenentwurf**\n\nAus der Rechnung erschließe ich die Forderung: Gipfel bei **x = 13 dm mit Höhe 19 dm**.\n\nPrüfung: q′(13) = 0 und q(13) = 169 − 338 + 188 = 19 stimmen. Daraus folgt aber nur eine waagerechte Tangente in diesem Punkt. Wegen q″(x) = 2 > 0 ist (13 | 19) ein **Tiefpunkt**. Der Nachweis ist also falsch.\n\nNeue Parabel in Scheitelform: p(x) = a(x − 13)² + 19\np(16) = 9a + 19 = 16, also a = −1/3.\n\n**p(x) = −(1/3)(x − 13)² + 19**\n\nNachweis: p′(x) = −(2/3)(x − 13), also p′(13) = 0. p″(x) = −2/3 < 0, also Maximum. p(13) = 19 und p(16) = 16 ✓\n\n**C. Zweiter Höhenentwurf (24 ≤ x ≤ 46)**\n\nAnsatz um die Stelle 31: h(x) = a(x − 31)³ + b(x − 31)² + c(x − 31) + d\n\nBedingungen:\n- Steilster Anstieg bei 31, also Wendestelle: h″(31) = 2b = 0, also b = 0\n- Steigung dort: h′(31) = c = 3/8\n- Kuppe, waagerechte Tangente: h′(39) = 3a · 64 + 3/8 = 0, also a = −1/512\n- Kuppe, Höhe: h(39) = −512/512 + 3 + d = 47, also d = 45\n\n**h(x) = −(1/512)(x − 31)³ + (3/8)(x − 31) + 45**\n\nGipfelnachweis:\nh′(x) = −(3/512)(x − 31)² + 3/8 = −(3/512)(x − 23)(x − 39)\nh″(x) = −(3/256)(x − 31)\n\nh′(39) = 0 und h″(39) = −3/32 < 0, also lokales Maximum. Außerdem ist h′ > 0 für 24 ≤ x < 39 und h′ < 0 für 39 < x ≤ 46. Daher ist (39 | 47) auch der höchste Punkt im ganzen Abschnitt.\n\n**D. Markierung der Prüferin**\n\nNein, für den Aufstieg ist ihre Markierung nicht richtig.\n\nAufstieg (24 ≤ x < 39):\nh″ > 0 für 24 ≤ x < 31, der Anstieg wird steiler.\nh″ < 0 für 31 < x < 39, der Anstieg wird flacher.\nDer Übergang liegt also bei **x = 31** (Höhe 45 dm). Dort ist der steilste Anstieg mit h′(31) = 3/8. h″ bleibt auch bis 46 negativ, es gibt keinen weiteren Wechsel.\n\nGrößter Betrag der Steigung:\nh′ steigt auf [24; 31] und fällt auf [31; 46]. Deshalb reicht der Vergleich von drei Stellen:\n- h′(24) = 45/512 ≈ 0,09\n- h′(31) = 3/8 = 192/512 ≈ 0,38\n- h′(46) = −483/512 ≈ −0,94\n\nDer Betrag ist also bei **x = 46** am größten. Ihre Regel setzt die Markierung damit **rechts vom Gipfel**, auf die abfallende Seite am Rand des Abschnitts. Dort ist das stärkste Gefälle, nicht der steilste Anstieg. Der Grund: Beim Aufstieg ist die Steigung höchstens 3/8, hinter dem Gipfel wird sie immer negativer, und ihr Betrag wächst bis auf etwa 0,94. Der Betrag beachtet das Vorzeichen nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). Die Prüfung ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Breitenmodell | 3 / 3 | $a=20$ und $b=168$ sind richtig hergeleitet. Du hast erklärt, dass $a$ in der Differenz wegfällt und deshalb eine absolute Breite nötig ist. |\n| **B** Erster Entwurf | 3 / 3 | Du hast den geforderten Gipfel $(13\\mid19)$ genannt, den falschen Nachweis als Tiefpunkt entlarvt und eine Parabel mit belegtem Hochpunkt durch $(16\\mid16)$ aufgestellt. |\n| **C** Zweiter Entwurf | 3 / 3 | Alle vier Bedingungen und der Term stimmen, und der Gipfel ist am fertigen Term nachgewiesen. |\n| **D** Steilster Anstieg | 3 / 3 | Du hast den Krümmungswechsel bei $x=31$ belegt und mit den Randsteigungen gezeigt, dass die Regel der Prüferin bei $x=46$ im Gefälle landet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Die Verschiebung $u=x-31$, die du in C genutzt hast, verwendet sie auch, und sie macht die Rechnung deutlich kürzer. In A nennt sie als Ergänzung, dass auch die **Summe** der beiden Breiten statt einer einzelnen Breite genügen würde.\n\nAls Nächstes geht es um Übergänge zwischen zwei Kurvenstücken. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7749e0a9-54f6-5a4b-9101-647d55368c1d",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b16fce6-84cc-52ae-98ca-f88cc518cc28",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 18.6
+   }
+  }
+ ]
+}

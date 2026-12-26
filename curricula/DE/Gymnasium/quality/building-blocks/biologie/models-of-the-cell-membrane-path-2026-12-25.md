@@ -4,6 +4,7 @@ Edition: sha256:a00f457236eb8f2421bed52c71384cbb912ad17bb85de294b064f8861ee62f3c
 Path:
 - Goal 1: passable; bilayer, oxygen vs. ion, channel; exercise transfers to the vacuole membrane.
 - Goal 2: passable; sandwich vs. fluid mosaic, structural and mobility evidence, limits; exercise interprets a contact label.
+- Prior knowledge: The cell-type goal asks to classify cells as prokaryotic, plant or animal cells and justify it by their features; this gives the block its cells and membrane-bounded compartments such as the vacuole; it carries the path.
 
 Closing task:
 - A1: goals 1 and 2; transfer is two channel models with three ions.

@@ -1,0 +1,931 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "d2f009c6-671b-5d7a-845f-db2631b64ae7",
+ "label": "shortest-paths-to-lines-in-3d",
+ "title": "Kürzeste Verbindungen zu Geraden im Raum",
+ "taskId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+ "contentSha256": "sha256:99fab8d514f4f07c684e4fe9a44dd630fb722b5d78f71bb07a65fe723a1cbffc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 187,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/autopilot/walk-autopilot-transcript-187.json",
+   "finalSha256": "sha256:b1bba947d12cf212cde2a8e7a764ec1cd49e9df8c50f533fdc1f0e9eedd75334",
+   "sha256": "sha256:2d0c7ceef30d2b24345a680f3e08950de7fee6b8754d69b379816b53d1794da1",
+   "bytes": 582757,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 17,
+   "firstGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+   "chosenBy": "backend",
+   "startedInTurn": 16
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+     "completed": true,
+     "turn": 19,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+     "completed": true,
+     "turn": 24,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+     "completed": true,
+     "turn": 27,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 20,
+   "conversation": 3,
+   "stoppedAtGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 21,
+   "newLearningSession": true,
+   "resumedAtGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0912189d6fe72dbd27f8dd56d3414974d8b930a9b74e3918027bad8354cea9fd",
+    "rubricRevision": "sha256:31a184fdf509ad454ab89de751eeadfefd56e3e8f7762acdba0b63125ac06c62",
+    "fingerprint": "sha256:a8c5727a5c4bf920b27ef36bc4235d99bc5495d83afccaae0865f6a8c3801910",
+    "passedAt": "2026-12-25T20:57:21.328676Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0912189d6fe72dbd27f8dd56d3414974d8b930a9b74e3918027bad8354cea9fd",
+    "rubricRevision": "sha256:31a184fdf509ad454ab89de751eeadfefd56e3e8f7762acdba0b63125ac06c62",
+    "fingerprint": "sha256:a8c5727a5c4bf920b27ef36bc4235d99bc5495d83afccaae0865f6a8c3801910",
+    "passedAt": "2026-12-25T20:57:21.328676Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+   "toTitle": "Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)",
+   "to": {
+    "block": "distances-to-planes-using-hesse-normal-form",
+    "unitId": "e9ab0ef7-1baa-539f-92a5-856281cd6b1c"
+   },
+   "turn": 29,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 16,
+   "goalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:54:21.214Z",
+   "endedAt": "2026-12-25T20:55:01.220Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:55:01.901Z",
+   "endedAt": "2026-12-25T20:57:27.271Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3256476b-ec65-4038-9f5a-a8808fbcf207": "Punkt-Gerade-Abstände im Raum bestimmen",
+  "509ae03b-96b1-4bb1-b015-b83d14569dae": "Gerade-Gerade-Abstände im Raum bestimmen",
+  "fac75b4a-4ec2-5d38-bbce-9b002c8a4904": "Abstandsverfahren im Raum auswählen und anwenden",
+  "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599": "Kürzeste Verbindungen bei der Höhlenvermessung",
+  "36e0de23-1e3b-5c69-888f-e5e19e79cbbe": "Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)",
+  "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb": "Führungen im Laserschneider"
+ },
+ "cost": {
+  "coachUsd": 0.6136,
+  "learnerUsd": 0.1594,
+  "totalUsd": 0.773
+ },
+ "startedAt": "2026-12-25T20:54:21.214Z",
+ "finishedAt": "2026-12-25T20:57:27.271Z",
+ "transcript": [
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Einsetzen in $E$:\n$3(11+4t)+2(h-kt)-(9-2t)=44$\n$24+2h+(14-2k)t=44$\n$(14-2k)\\,t+2h-20=0$\n\nGanz in $E$ liegt die Führung, wenn die Gleichung für jedes $t$ gilt. Dafür muss $14-2k=0$ **und** $2h-20=0$ sein, also $k=7$ und $h=10$.\n\nAlle übrigen Einstellungen:\n- $k=7,\\ h\\neq10$: kein Treffer, die Gerade ist echt parallel zu $E$.\n- $k\\neq7$ ($h$ beliebig): genau ein Schnittpunkt, bei $t=\\frac{10-h}{7-k}$.\n\nBeispiel ohne Treffer: $k=7,\\ h=0$ führt auf $-20=0$, das ist falsch.\n\n**B.** Gerade: $X(7+5s\\mid 6+2s\\mid 14-s)$, dabei ist $s=0$ der Punkt $A$ und $s=1$ der Punkt $B$.\n$3(7+5s)+2(6+2s)-(14-s)=44$\n$19+20s=44 \\Rightarrow s=1{,}25$\n\nTreffpunkt: $T(13{,}25\\mid 8{,}5\\mid 12{,}75)$. Probe: $39{,}75+17-12{,}75=44$. Passt.\n\nLänge: $|\\overline{AB}|=\\sqrt{25+4+1}=\\sqrt{30}$. Der Treffer liegt wegen $s=1{,}25>1$ hinter $B$, um $0{,}25$ Weglängen. Weil beide Enden gleich weit verlängert werden, muss auch vor $A$ um $0{,}25$ verlängert werden, der Bereich ist also mindestens $-0{,}25\\le s\\le 1{,}25$.\n\nMindestlänge: $1{,}5\\cdot\\sqrt{30}\\approx 8{,}22$ cm.\n\n**C.** Gleichsetzen:\n(1) $14+8r+4q=16+3t$\n(2) $7+12q=17-2t$\n(3) $11+4r+4q=14+t$\n\nAus (2): $q=\\frac{5-t}{6}$.\n(1) minus $2\\cdot$(3): $-8-4q=-12+t$, also $q=1-\\frac t4$.\nGleichsetzen: $10-2t=12-3t$, also $t=2$. Damit $q=0{,}5$, und aus (3): $4r=16-11-2=3$, also $r=0{,}75$.\n\nSchnittpunkt: $S(22\\mid13\\mid16)$. Probe mit $r,q$: $14+6+2=22$, $7+6=13$, $11+3+2=16$. Passt.\n\nLage: $0\\le r,q\\le1$, also liegt $S$ im Parallelogramm. Die Verbindung der Nachbarecken ($r=1,q=0$ und $r=0,q=1$) ist die Strecke mit $r+q=1$. Hier ist $r+q=1{,}25>1$. Also liegt $S$ **im Dreieck, das dem Eckpunkt $r=q=0$ gegenüberliegt** (mit der Ecke $r=q=1$), nicht im Dreieck an diesem Eckpunkt.\n\n**D.** Rechnung prüfen:\n$2(11+2t)-(8+3t)+(12-t)=26$\n$22+4t-8-3t+12-t=26$\n$26=26$, also $0=0$.\n\nDie Rechnung stimmt, die Deutung im Protokoll ist aber falsch. $0=0$ gilt für **jedes** $t$, also liegt die ganze Gerade in $H$. Es sind unendlich viele Punkte gemeinsam, nicht nur der Stützpunkt (der gehört zu $t=0$ und ist nur einer davon).\n\nAndere Führung: Sie ist eine Gerade, $t$ kommt also nur linear vor, und die linke Seite hat die Form $m\\cdot t+c$. Aus $m+c=23$ und $4m+c=23$ folgt durch Subtrahieren $3m=0$, also $m=0$ und $c=23$. Die linke Seite ist damit für jedes $t$ gleich $23$ und nie $26$. Die Führung kann $H$ **nirgends** treffen, sie verläuft echt parallel zu $H$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und die Prüfung ist als bestanden gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Wertepaar $h=10,\\ k=7$ aus beiden Bedingungen hergeleitet, alle übrigen Fälle vollständig eingeordnet, passendes Beispiel ohne Treffer. |\n| **B** | 3 / 3 | Schnittpunkt $T(13{,}25\\mid8{,}5\\mid12{,}75)$ richtig. Du hast $s=1{,}25$ nicht als Länge gelesen, sondern beidseitig verlängert: $1{,}5\\sqrt{30}\\approx8{,}22$ cm. |\n| **C** | 3 / 3 | $S(22\\mid13\\mid16)$ mit $r=0{,}75$, $q=0{,}5$. Wegen $r+q>1$ richtig dem Dreieck gegenüber der Ausgangsecke zugeordnet. |\n| **D** | 3 / 3 | $0=0$ geprüft und richtig gedeutet. Für die zweite Führung allgemein begründet, dass die linke Seite konstant $23$ ist. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt im Kern überall mit ihr überein. In D argumentiert sie mit „drei Schritte, also $3m=0$“, was genau deiner Subtraktion entspricht.\n\nAls Nächstes käme **„Punkt-Gerade-Abstände im Raum bestimmen“**: Wie findest du die kürzeste Verbindung von einem Punkt zu einer Geraden?\n\nSollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 15.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Punkt-Gerade-Abstände im Raum bestimmen\n\nStarten wir mit einer Situation aus der Höhlenvermessung:\n\n> **Eine Verbindung zur Messlinie**\n>\n> In einer Höhle liegen $P(15\\mid4\\mid23)$ und die Messlinie mit den Punkten $X(5+3t\\mid 9-4t\\mid 11)$, alle Angaben in Metern.\n>\n> 1. An welchem Punkt der Linie endet die kürzeste Verbindung von $P$ zur Linie?\n> 2. Wie lang ist diese Verbindung?\n> 3. Begründe, warum sie die kürzeste ist.\n\nProbier es gern direkt, auch eine erste Idee zum Ansatz reicht. Wenn dir das Vorgehen noch neu ist oder du hängst, erkläre ich es dir zuerst an einem anderen Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst? Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "509ae03b-96b1-4bb1-b015-b83d14569dae"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich suche den Punkt F auf der Linie, bei dem die Verbindung von P senkrecht zur Linie steht.\n\n**1. Fußpunkt**\n\nRichtungsvektor: u = (3 | −4 | 0)\n\nVektor von P zu einem Linienpunkt: X − P = (−10+3t | 5−4t | −12)\n\nSenkrecht heißt, das Skalarprodukt ist null:\n3·(−10+3t) + (−4)·(5−4t) + 0·(−12) = 0\n−30 + 9t − 20 + 16t = 0\n25t = 50, also t = 2\n\nDamit ist F(11 | 1 | 11).\n\n**2. Länge**\n\nF − P = (−4 | −3 | −12)\n|PF| = √(16 + 9 + 144) = √169 = 13\n\nDie Verbindung ist 13 m lang.\n\nProbe: (−4)·3 + (−3)·(−4) + (−12)·0 = −12 + 12 = 0 ✓\n\n**3. Warum ist das die kürzeste?**\n\nNimmt man irgendeinen anderen Punkt X auf der Linie, dann ist PFX ein Dreieck mit rechtem Winkel bei F. PX ist darin die Hypotenuse, also gilt |PX|² = |PF|² + |FX|². Weil |FX|² > 0 ist, ist PX länger als PF.",
+   "coach": [
+    "Alles richtig, und sauber aufgeschrieben. Du hast die Lotbedingung korrekt aufgestellt, Fußpunkt und Länge stimmen, und deine Begründung mit dem rechtwinkligen Dreieck zeigt genau, warum es keine kürzere Verbindung gibt. Nur ein Detail: |FX|² > 0 gilt, weil X ein **anderer** Punkt als F ist, was du mit „anderer Punkt“ auch so gemeint hast.\n\nZum Lernziel gehört außerdem der Weg über eine **Projektion**. Den probieren wir jetzt:\n\n> Eine Gerade g verläuft durch A(1 | 2 | 0) und B(3 | 3 | 2). Außerhalb davon liegt P(8 | 4 | 1).\n>\n> 1. Zerlege den Vektor von A nach P in einen Anteil **parallel** zu g und einen Anteil **senkrecht** zu g. Bestimme den parallelen Anteil durch Projektion, also ohne wie eben eine Gleichung für t aufzustellen.\n> 2. Gib damit den Fußpunkt F und den Abstand von P zu g an.\n> 3. Deute geometrisch: Wo liegt F im Vergleich zu den Punkten A und B?\n\nWenn dir die Projektion eines Vektors noch nichts sagt, frag einfach. Dann erkläre ich sie dir an einem anderen Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zerlegung**\n\nRichtungsvektor: u = AB = (2 | 1 | 2)\n\nVektor zum Punkt: v = AP = (7 | 2 | 1)\n\nDer parallele Anteil ist die Projektion von v auf u:\nv∥ = (v·u)/(u·u) · u\n\nv·u = 14 + 2 + 2 = 18 und u·u = 4 + 1 + 4 = 9\n\nAlso v∥ = 2·u = (4 | 2 | 4).\n\nDer senkrechte Anteil ist der Rest:\nv⊥ = v − v∥ = (3 | 0 | −3)\n\nProbe: v⊥·u = 6 + 0 − 6 = 0 ✓\n\n**2. Fußpunkt und Abstand**\n\nF = A + v∥ = (5 | 4 | 4)\n\nDer Abstand ist die Länge des senkrechten Anteils:\nd = |v⊥| = √(9 + 0 + 9) = √18 = 3√2 ≈ 4,24\n\n**3. Lage von F**\n\nEs ist AF = 2·AB. F liegt also auf der Geraden hinter B, nicht zwischen A und B. B ist genau der Mittelpunkt von AF. Würde g nur die Strecke AB sein, wäre F nicht der nächste Punkt, sondern B.",
+   "coach": [
+    "Auch das ist vollständig richtig. **„Punkt-Gerade-Abstände im Raum bestimmen“ hast du damit gemeistert, und das ist gespeichert.**\n\nDu hast zwei Wege selbst sicher angewendet:\n- **Lotbedingung:** t aus dem Skalarprodukt bestimmt und die Minimalität mit Pythagoras begründet.\n- **Projektion:** AP in einen parallelen und einen senkrechten Anteil zerlegt und daraus Fußpunkt und Abstand abgelesen.\n\nStark ist auch deine letzte Bemerkung: Bei der **Strecke** AB wäre B der nächste Punkt, weil der Lotfußpunkt außerhalb der Strecke liegt.\n\nAls Nächstes kämen die **Gerade-Gerade-Abstände im Raum**, vor allem bei windschiefen Geraden. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Punkt-Gerade-Abstand ist als gemeistert gespeichert. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Weihnachtstage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gerade-Gerade-Abstände im Raum bestimmen\n\nStell dir zwei gerade Leitungen in einem Schiff vor, gedacht als unendlich lange Geraden. Wie nah kommen sie sich, und wo genau?\n\n- **Schneiden sie sich**, ist der Abstand null.\n- **Sind sie parallel**, genügt das Lot von einem beliebigen Punkt der einen Geraden auf die andere.\n- **Sind sie windschief** (weder parallel noch mit gemeinsamem Punkt), musst du auf *beiden* Geraden den passenden Endpunkt finden. Das ist der spannende Fall.\n\n**Deine erste Idee:** P liegt auf der einen Gerade, Q auf der anderen, und beide darfst du verschieben. Woran würdest du erkennen, dass die Strecke PQ die kürzestmögliche ist? Und wie könntest du das als Rechenbedingung aufschreiben?\n\nEine Vermutung reicht. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag einfach „erklär's mir“. Falls du zu diesem Ziel früher schon Aufgaben gelöst hast, schreib mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fac75b4a-4ec2-5d38-bbce-9b002c8a4904"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: PQ ist am kürzesten, wenn die Strecke auf beiden Geraden senkrecht steht, sonst könnte man P oder Q noch ein Stück verschieben und sie würde kürzer. Als Rechenbedingung wäre das PQ · u = 0 und PQ · v = 0 (u und v sind die Richtungsvektoren), also zwei Gleichungen für die zwei Parameter.",
+   "coach": [
+    "Das trifft es, und deine Begründung stimmt auch: Steht PQ auf einer der Geraden nicht senkrecht, kannst du den Endpunkt dort verschieben und die Strecke verkürzen. Die kürzeste Verbindung *muss* also PQ · u = 0 und PQ · v = 0 erfüllen.\n\nEine feine Unterscheidung bleibt: Damit ist gezeigt, dass die Bedingungen *notwendig* sind. Dass eine Strecke, die beide erfüllt, auch wirklich die kürzeste ist, ist noch ein eigener Schritt.\n\n**Jetzt du: Die nächste Verbindung im Schiff**\n\nZwei unbegrenzte Leitungsachsen haben die Punkte (Maße in Dezimetern)\n\n- P(6 + s | 5 + 2s | 13)\n- Q(5 | 11 + t | 17 − t)\n\n1. Bestimme die Lage der beiden Achsen zueinander und begründe sie.\n2. Bestimme die kürzeste Verbindung mit ihren Endpunkten und ihrer Länge.\n3. Begründe, warum genau diese Verbindung die kürzeste ist, also warum keine andere Wahl von P und Q eine kürzere Strecke liefert.\n\nSchreib deinen Rechenweg mit auf. Ein Foto deiner Rechnung geht auch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lage**\n\nRichtungsvektoren: u = (1 | 2 | 0), v = (0 | 1 | −1). Sie sind keine Vielfachen voneinander (u hat x = 1, v hat x = 0), also sind die Achsen nicht parallel.\n\nSchnittprüfung:\n- x: 6 + s = 5, also s = −1\n- y: 5 + 2·(−1) = 3 = 11 + t, also t = −8\n- z: links 13, rechts 17 − (−8) = 25\n\nDas ist ein Widerspruch, also gibt es keinen gemeinsamen Punkt. Die Achsen sind **windschief**.\n\n**2. Kürzeste Verbindung**\n\nPQ = Q − P = (−1 − s | 6 + t − 2s | 4 − t)\n\n- PQ · u = −1 − s + 12 + 2t − 4s = 11 − 5s + 2t = 0\n- PQ · v = 6 + t − 2s − 4 + t = 2 − 2s + 2t = 0, also t = s − 1\n\nEingesetzt: 11 − 5s + 2s − 2 = 0, also s = 3 und t = 2.\n\n**P(9 | 11 | 13), Q(5 | 13 | 15)**, PQ = (−4 | 2 | 2)\n\nLänge: √(16 + 4 + 4) = √24 = 2·√6 ≈ **4,90 dm**\n\nProbe: PQ · u = −4 + 4 + 0 = 0 und PQ · v = 0 + 2 − 2 = 0. Passt.\n\n**3. Warum das die kürzeste ist**\n\nIch nehme beliebige andere Punkte P' = P + a·u und Q' = Q + b·v. Dann ist\n\nP'Q' = PQ + (b·v − a·u).\n\nPQ steht senkrecht auf u und v, also auch auf w = b·v − a·u. Beim Quadrieren fällt deshalb der gemischte Term 2·PQ·w weg:\n\n|P'Q'|² = |PQ|² + |w|² = 24 + |w|² ≥ 24\n\nKeine andere Strecke ist also kürzer. Gleich lang wäre sie nur bei w = 0, also b·v = a·u. Weil u und v nicht parallel sind, geht das nur mit a = b = 0. Die kürzeste Verbindung ist damit sogar eindeutig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, alle drei Teile. Du hast die Windschiefe sauber nachgewiesen, die Endpunkte und die Länge 2√6 dm korrekt berechnet und die Minimalität vollständig begründet, sogar mit Eindeutigkeit. Damit hast du auch den Schritt von „notwendig“ zu „wirklich am kürzesten“ geschlossen.\n\nFür das Lernziel fehlen mir noch die anderen Lagen. Die habe ich dir vorhin nur erzählt, selbst gezeigt hast du sie noch nicht.\n\n**Nächste Aufgabe**\n\nGegeben sind\n\n- g mit den Punkten P(1 + 2s | 2 + s | 3 + 2s)\n- h mit den Punkten Q(4 − 4t | 5 − 2t | 3 − 4t)\n\n1. Untersuche die Lage von g und h und bestimme ihren Abstand, mit den Endpunkten einer kürzesten Verbindungsstrecke.\n2. Gibt es nur *eine* kürzeste Verbindung? Begründe, was hier anders ist als bei deinen windschiefen Achsen.\n3. Kurz zum Schluss: Welchen Abstand haben zwei Geraden, die sich schneiden, und warum passt das zur Deutung als kürzeste Verbindungsstrecke?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lage und Abstand**\n\nRichtungsvektoren: u = (2 | 1 | 2) und v = (−4 | −2 | −4) = −2·u. Die Geraden sind also parallel oder identisch.\n\nLiegt (4 | 5 | 3) auf g? Aus x folgt 1 + 2s = 4, also s = 1,5. Dann ist y = 3,5 ≠ 5. Der Punkt liegt nicht auf g, die Geraden sind also **echt parallel**.\n\nPQ = (3 − 4t − 2s | 3 − 2t − s | −4t − 2s)\n\nMit k = s + 2t wird daraus PQ = (3 − 2k | 3 − k | −2k).\n\nPQ · u = 6 − 4k + 3 − k − 4k = 9 − 9k = 0, also k = 1.\n\nDamit ist PQ = (1 | 2 | −2), und der **Abstand ist √(1 + 4 + 4) = 3**.\n\nFür t = 0 ist s = 1, also sind die Endpunkte **P(3 | 3 | 5) und Q(4 | 5 | 3)**.\n\nProbe: PQ · u = 2 + 2 − 4 = 0. Passt, und wegen v = −2u ist PQ auch zu v senkrecht.\n\n**2. Eindeutigkeit**\n\nNein, es gibt unendlich viele kürzeste Verbindungen. Jedes Paar mit s + 2t = 1 liefert denselben Vektor (1 | 2 | −2). Zum Beispiel gehören zu t = 1 und s = −1 die Punkte P(−1 | 1 | 1) und Q(0 | 3 | −1), wieder mit Länge 3.\n\nDas sind alle: Für beliebige Punkte ist der Verbindungsvektor (1 | 2 | −2) + w mit w = (1 − k)·(2 | 1 | 2). Weil (1 | 2 | −2) senkrecht auf w steht, ist die Länge² = 9 + |w|² ≥ 9, mit Gleichheit genau für k = 1.\n\nDer Unterschied zu den windschiefen Achsen: Dort waren u und v nicht parallel, deshalb ging b·v = a·u nur mit a = b = 0. Hier kann man P und Q gemeinsam um denselben Vektor entlang der Geraden verschieben, ohne dass sich PQ ändert. Die zwei Senkrecht-Bedingungen sind hier auch nur eine einzige Gleichung für zwei Parameter.\n\n**3. Schneidende Geraden**\n\nDer Abstand ist 0. Sie haben einen gemeinsamen Punkt S, und mit P = Q = S hat die Verbindungsstrecke die Länge 0. Kürzer geht es nicht, weil Längen nie negativ sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch das stimmt vollständig. Du hast echt parallel sauber nachgewiesen, den Abstand 3 mit den Endpunkten P(3 | 3 | 5) und Q(4 | 5 | 3) bestimmt und schön erklärt, warum es hier unendlich viele kürzeste Verbindungen gibt. Auch der Fall sich schneidender Geraden ist richtig begründet.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, **Gerade-Gerade-Abstände im Raum bestimmen**, und es ist so gespeichert. Du hast windschiefe, parallele und schneidende Geraden selbst behandelt und den Abstand jeweils als kürzeste Verbindung gedeutet.\n\nIst es für dich in Ordnung, zum nächsten Thema weiterzugehen, oder möchtest du noch bei diesem bleiben, etwa für Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "509ae03b-96b1-4bb1-b015-b83d14569dae",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abstandsverfahren im Raum auswählen und anwenden\n\nBisher kanntest du die Objekte: zwei Geraden. Jetzt kommen Punkte und Ebenen dazu, und die erste Frage lautet jedes Mal: **Wie liegen die Objekte zueinander?** Davon hängt ab, welches Verfahren passt. Haben sie einen gemeinsamen Punkt, ist der Abstand null. Wenn nicht, überlegst du, welche Verbindung die kürzeste ist.\n\n**Welche Wand kommt näher?**\n\nEine unbegrenzte Leitungsachse geht durch A(4 | 8 | 6) mit Richtung (2 | 1 | −1). Zwei Wände werden als Ebenen modelliert:\n\n- E₁: 2x − 3y + z = 19\n- E₂: 2x − 3y − z = 19\n\nWähle für jede Wand ein Verfahren, begründe die Wahl mit der Lage und bestimme den Abstand der Achse.\n\nProbier es ruhig direkt. Wenn du vorher ein Beispiel zum Abstand zwischen Gerade und Ebene sehen möchtest, sag einfach „erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Wand E₁: 2x − 3y + z = 19**\n\nLage: n₁ = (2 | −3 | 1) und u = (2 | 1 | −1). Es ist n₁ · u = 4 − 3 − 1 = 0, die Achse läuft also parallel zur Ebene oder liegt in ihr.\nA eingesetzt: 8 − 24 + 6 = −10 ≠ 19. Die Achse ist also **echt parallel** zu E₁.\n\nVerfahren: Weil jeder Punkt der Achse gleich weit von der Wand entfernt ist, reicht der Abstand von A zur Ebene (Hesse-Form):\n\nd = |−10 − 19| / √(4 + 9 + 1) = 29/√14 ≈ **7,75**\n\nProbe mit dem Lotfußpunkt: F = A + λ·n₁ mit −10 + 14λ = 19, also λ = 29/14. Dann ist |AF| = 29/14 · √14 = 29/√14. Passt.\n\n**Wand E₂: 2x − 3y − z = 19**\n\nLage: n₂ = (2 | −3 | −1), also n₂ · u = 4 − 3 + 1 = 2 ≠ 0. Die Achse ist nicht parallel und **schneidet** die Ebene in genau einem Punkt.\n\nVerfahren: Man braucht keine Abstandsformel, denn es gibt einen gemeinsamen Punkt. Der **Abstand ist 0**.\n\nSchnittpunkt zur Kontrolle: A eingesetzt ergibt 8 − 24 − 6 = −22, also −22 + 2r = 19 und r = 20,5. Damit ist S(45 | 28,5 | −14,5).\nProbe: 90 − 85,5 + 14,5 = 19. Passt.\n\n**Ergebnis:** Die Achse kommt der Wand E₂ näher, sie trifft sie sogar. Von E₁ bleibt sie überall 29/√14 entfernt. Hier wäre der Stützpunkt A allein irreführend gewesen: Bei E₂ hat A selbst einen Abstand von 22/√14 > 0, die Achse aber nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Beide Abstände stimmen, und auch deine Begründungen. E₁ hast du sauber auf den Punktabstand zurückgeführt, und bei E₂ hast du richtig erkannt, dass die Schnittlage allein schon den Abstand 0 liefert.\n\nEin Rechenfehler steckt in der Schlussbemerkung: A hat von E₂ den Abstand |−22 − 19| / √14 = **41/√14** ≈ 10,96, nicht 22/√14. Am Ergebnis ändert das nichts, und dein Argument wird dadurch sogar deutlicher.\n\nDamit ist diese Aufgabe gelöst. Für das Lernziel fehlen mir noch zwei Konstellationen: Ebene mit Ebene und Punkt mit Gerade.\n\n**Nächste Aufgabe**\n\nGegeben sind\n\n- die Ebene E: x + 2y − 2z = 3\n- die Ebene F: −2x − 4y + 4z = 12\n- die Ebene G: x + 2y + 2z = 3\n- der Punkt P(6 | 4 | 0)\n- die Gerade g durch B(1 | 0 | 2) mit Richtung (2 | 1 | −2)\n\nBestimme die Abstände **E zu F**, **E zu G** und **P zu g**. Begründe jeweils zuerst mit der Lage, warum dein Verfahren passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. E zu F**\n\nLage: n_E = (1 | 2 | −2) und n_F = (−2 | −4 | 4) = −2·n_E, die Ebenen sind also parallel oder identisch. F durch −2 geteilt ergibt x + 2y − 2z = −6. Die linke Seite ist wie bei E, die rechte ist anders (−6 ≠ 3), also sind sie **echt parallel**.\n\nVerfahren: Alle Punkte von E sind gleich weit von F entfernt, daher reicht ein Punktabstand. Ich nehme A(3 | 0 | 0) aus E:\n\nd = |3 − (−6)| / √(1 + 4 + 4) = 9/3 = **3**\n\n**2. E zu G**\n\nLage: n_E = (1 | 2 | −2) und n_G = (1 | 2 | 2) sind keine Vielfachen voneinander. Die Ebenen schneiden sich also in einer Geraden.\n\nVerfahren: Es gibt gemeinsame Punkte, deshalb ist der **Abstand 0**. Zur Kontrolle: (3 | 0 | 0) erfüllt beide Gleichungen (3 = 3).\n\n**3. P zu g**\n\nLage: Aus 1 + 2t = 6 folgt t = 2,5. Dann wäre y = 2,5 ≠ 4, also liegt P nicht auf g.\n\nVerfahren: Die kürzeste Verbindung von P zu g ist das Lot. Ich suche F auf g mit PF · u = 0.\n\nF = (1 + 2t | t | 2 − 2t), PF = (2t − 5 | t − 4 | 2 − 2t)\n\nPF · u = 4t − 10 + t − 4 − 4 + 4t = 9t − 18 = 0, also t = 2.\n\nF(5 | 2 | −2), PF = (−1 | −2 | −2), **Abstand √9 = 3**\n\nProbe: PF · u = −2 − 2 + 4 = 0. Passt.\n\nDass das wirklich am kürzesten ist: Für jeden anderen Punkt F' = F + a·u gilt |PF'|² = 9 + a²·9 ≥ 9, weil PF senkrecht auf u steht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle drei Abstände sind richtig und gut begründet:\n\n- **E zu F:** echt parallel nachgewiesen, F richtig umgeformt und auf einen Punktabstand zurückgeführt, d = 3.\n- **E zu G:** Schnittlage an den Normalenvektoren erkannt, d = 0.\n- **P zu g:** Lotfußpunkt F(5 | 2 | −2) bestimmt, d = 3, Minimalität begründet.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **Abstandsverfahren im Raum auswählen und anwenden**, und es ist so gespeichert.\n\nAls Nächstes steht eine **Prüfungsaufgabe** an. Die bearbeitest du allein wie in einer Klausur und gibst sie einmal vollständig ab, Hinweise und Rückmeldung gibt es erst danach. Nimm dir dafür also am besten etwas Ruhe.\n\nMöchtest du jetzt damit weitermachen, oder hast du noch Fragen zum letzten Thema (oder willst eine Pause)?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fac75b4a-4ec2-5d38-bbce-9b002c8a4904",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kürzeste Verbindungen bei der Höhlenvermessung\n\n**Prüfungsaufgabe, maximal 12 Punkte**\n\nEin Höhlenplan mit Längen in Metern stellt Messlinien als unbegrenzte Geraden und eine glatte Felswand als Ebene dar.\n\n**A.** Die Marken A(17 | 11 | 8) und B(21 | 13 | 12) legen eine Messlinie fest. Gesucht ist der Abstand von P(26 | 20 | 8) zur ganzen Linie, doch für die Messung ist nur die Strecke zwischen den Marken zugänglich. Wie groß ist die Abweichung zwischen der kürzesten dort messbaren Länge und dem gesuchten Abstand? Begründe dein Ergebnis und gib den Lotfußpunkt auf der ganzen Linie an.\n\n**B.** Eine neue Marke soll in der Mitte der kürzesten Verbindung zwischen zwei windschiefen Messlinien liegen. Die Linien haben Punkte X(19 + 2s | 19 + s | 16 + s) und Y(19 − t | 9 + t | 11 + 2t). Bestimme die Lage der Marke und begründe, warum sie zur kürzesten Verbindung gehört. Wie lang ist diese Verbindung?\n\n**C.** Eine andere Messlinie verläuft durch U(9 | 13 | 11) in Richtung (3 | −1 | 2), eine zweite durch W(10 | 18 | 12) in Richtung (1 | 3 | 1). Jemand hält die Strecke UW für die kürzeste Verbindung der beiden Linien, weil sie bei U senkrecht auf der ersten steht. Prüfe den genannten rechten Winkel und entscheide mit Beleg, ob der Vorschlag trägt.\n\n**D.** Die Höhe k einer Messlinie mit Punkten X(10 + 3t | 11 + 3t | k) ist noch offen. Für welche Höhen beträgt ihr Abstand von der Wand E: 4x − 4y + 7z = 52 genau 14 Meter? Leite alle Höhen her und begründe deine Verfahrenswahl mit der Lage der Objekte. Liegt die Messlinie jeweils auf der Seite der Wand, in die der Normalenvektor (4 | −4 | 7) zeigt, oder auf der anderen?\n\nBearbeite alle vier Teile allein und gib sie zusammen in einer Abgabe ab, getippt oder als gut lesbares Foto. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Abstand von P zur Messlinie**\n\nB − A = (4 | 2 | 4), also u = (2 | 1 | 2). Die Strecke AB ist damit g: A + t·u mit 0 ≤ t ≤ 2.\n\nLotfußpunkt auf der ganzen Geraden: AP = (9 | 9 | 0), AP · u = 27, |u|² = 9, also t = 3.\n**F(23 | 14 | 14)**, PF = (−3 | −6 | 6), Abstand = √81 = 9 m.\nProbe: PF · u = −6 − 6 + 12 = 0.\n\nF liegt wegen t = 3 > 2 nicht auf der Strecke. Es ist |P, A + t·u|² = 81 + 9·(t − 3)². Für 0 ≤ t ≤ 2 ist das bei t = 2 am kleinsten, also bei B.\nPB = (−5 | −7 | 4), |PB| = √90 ≈ 9,49 m.\n\n**Abweichung: √90 − 9 ≈ 0,49 m** (die messbare Länge ist zu groß).\n\n**B. Neue Marke**\n\nu = (2 | 1 | 1) und v = (−1 | 1 | 2) sind keine Vielfachen, die Linien sind also nicht parallel.\nXY = (−t − 2s | −10 + t − s | −5 + 2t − s)\n\n- XY · u = t − 6s − 15 = 0\n- XY · v = 6t − s − 20 = 0\n\nDaraus folgt s = −2 und t = 3. Also X(15 | 17 | 14), Y(16 | 12 | 17) und XY = (1 | −5 | 3).\nProbe: XY · u = 2 − 5 + 3 = 0, XY · v = −1 − 5 + 6 = 0.\n\n**Marke M(15,5 | 14,5 | 15,5)**, Länge der Verbindung **√35 ≈ 5,92 m**.\n\nBegründung: Für andere Punkte ist der Verbindungsvektor XY + w mit w = b·v − a·u. XY steht senkrecht auf w, also ist die Länge² = 35 + |w|² ≥ 35. Gleichheit gilt nur für w = 0, also a = b = 0. Die kürzeste Verbindung ist eindeutig, und M ist ihr Mittelpunkt. Weil sie länger als 0 ist, schneiden sich die Linien nicht, sie sind also windschief.\n\n**C. Vorschlag UW**\n\nUW = (1 | 5 | 1), u = (3 | −1 | 2), v = (1 | 3 | 1)\n\n- UW · u = 3 − 5 + 2 = 0: Der rechte Winkel bei U stimmt.\n- UW · v = 1 + 15 + 1 = 17 ≠ 0: Bei W steht die Strecke nicht senkrecht.\n\n**Der Vorschlag trägt nicht.** Als Beleg eine kürzere Strecke: Ich fälle das Lot von U auf die zweite Linie. (UW + b·v) · v = 17 + 11b = 0, also b = −17/11. Die Länge² ist dann 27 − 17²/11 = 8/11, die Länge also ≈ 0,85 m. Das ist viel kürzer als |UW| = √27 ≈ 5,20 m.\n\nAuch diese Strecke ist noch nicht die kürzeste. Mit beiden Bedingungen (−14a + 2b = 0 und −2a + 11b + 17 = 0) folgt a = −17/75 und b = −119/75, und die kürzeste Länge ist 2/√150 ≈ 0,16 m.\n\n**D. Höhe k**\n\nLage: Richtung (3 | 3 | 0), n = (4 | −4 | 7), und n · (3 | 3 | 0) = 12 − 12 + 0 = 0. Die Linie ist also für jedes k parallel zur Wand oder liegt in ihr. Deshalb haben alle ihre Punkte denselben Abstand, und ich kann den Punktabstand von (10 | 11 | k) nehmen.\n\n|n| = √81 = 9, eingesetzt: 40 − 44 + 7k − 52 = 7k − 56\n\n|7k − 56| / 9 = 14, also 7k − 56 = ±126\n\n- **k = 26:** 7k − 56 = +126 > 0. Die Linie liegt auf der Seite, **in die der Normalenvektor zeigt**.\n- **k = −10:** 7k − 56 = −126 < 0. Die Linie liegt auf der **anderen Seite**.\n\nIn beiden Fällen ist sie echt parallel zur Wand (in der Wand läge sie nur für k = 8).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist diese Prüfung geschafft, und sie ist so gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Lotfußpunkt F(23 \\| 14 \\| 14) liegt außerhalb der Strecke, B ist dort am nächsten, Abweichung √90 − 9 ≈ 0,49 m |\n| **B** | 3 / 3 | Beide Lotbedingungen, M(15,5 \\| 14,5 \\| 15,5), Länge √35 m, Minimalität begründet |\n| **C** | 3 / 3 | Rechten Winkel bei U bestätigt, den Vorschlag mit dem zweiten Winkel und einer kürzeren Strecke widerlegt |\n| **D** | 3 / 3 | Parallelität zuerst geprüft, k = 26 und k = −10, beide Seiten richtig zugeordnet |\n\n**Vergleich mit der Musterlösung**\n\n- **A:** Dort wird mit (4 | 2 | 4) als Richtung gerechnet, also t = 3/2 statt deiner t = 3. Der Punkt ist derselbe.\n- **C:** Die Musterlösung widerlegt schneller: Ein einziger Schritt entgegen der zweiten Richtung führt von W zu (9 | 15 | 11), das nur 2 m von U entfernt ist. Du hast zusätzlich die tatsächlich kürzeste Länge √(2/75) ≈ 0,16 m berechnet. Das war nicht verlangt, stimmt aber.\n\nAls Nächstes geht es um die **Normalenform und die Hessesche Normalenform einer Ebene**. Du hast die Formel in D und schon vorher benutzt, jetzt geht es darum, sie selbst aufzubauen und zu deuten.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b7aab7b-a7c6-5d7b-9bfb-9b7d7b196599",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 16.8
+   }
+  }
+ ]
+}

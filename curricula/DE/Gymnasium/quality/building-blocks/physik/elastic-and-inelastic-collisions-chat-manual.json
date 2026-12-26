@@ -1,0 +1,1165 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "07139786-446c-5f8f-a848-cf274613eb77",
+ "label": "elastic-and-inelastic-collisions",
+ "title": "Elastische und unelastische Stöße",
+ "taskId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+ "contentSha256": "sha256:5517b62178cf18e473a7cf8112f5615a0df76d9204bb9e65f7c03b5d228d08d1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 204,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/manual/walk-manual-transcript-204.json",
+   "finalSha256": "sha256:c8da2980304045aa0fcee3fca17c6ce5164901c40dcfb581c6ad607358424c79",
+   "sha256": "sha256:b1a9876b43f73f82d7aa764345fe6282dc01f71a82e14f9eb1655b1d26aa11cf",
+   "bytes": 633648,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 97,
+   "firstGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 96
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+     "completed": true,
+     "turn": 99,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+     "completed": true,
+     "turn": 104,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+     "completed": true,
+     "turn": 106,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 101,
+   "conversation": 13,
+   "stoppedAtGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 102,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5a5e0be4c9b07465b5aaffa3c75b002b58f78a6b1ca722202ec093d25b5d1992",
+    "rubricRevision": "sha256:1e52574c2d72c209fdc085f594e70e1a6ee7bfd0f9a675fce6fb7d3b4a4052f7",
+    "fingerprint": "sha256:1a832a375cf447aa613739a5da4f0dd2a40a9fbfd9d904805ae91b861c77f0b6",
+    "passedAt": "2026-12-25T16:12:28.189009Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 107,
+   "taskCoverage": 1,
+   "handedInTurn": 108,
+   "evaluatedInTurn": 108,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 108,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 108,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5a5e0be4c9b07465b5aaffa3c75b002b58f78a6b1ca722202ec093d25b5d1992",
+    "rubricRevision": "sha256:1e52574c2d72c209fdc085f594e70e1a6ee7bfd0f9a675fce6fb7d3b4a4052f7",
+    "fingerprint": "sha256:1a832a375cf447aa613739a5da4f0dd2a40a9fbfd9d904805ae91b861c77f0b6",
+    "passedAt": "2026-12-25T16:12:28.189009Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "92d8f398-0c9f-523c-88d7-44165b6b4768",
+   "toTitle": "Massenanziehung qualitativ beschreiben",
+   "to": {
+    "block": "gravitational-force-and-field-strength",
+    "unitId": "be672805-3b6e-5490-badd-77fbcc9db956"
+   },
+   "turn": 109,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 96,
+   "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 100,
+   "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 105,
+   "goalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 107,
+   "goalId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 109,
+   "goalId": "92d8f398-0c9f-523c-88d7-44165b6b4768",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:09:41.335Z",
+   "endedAt": "2026-12-25T16:10:39.939Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:10:40.688Z",
+   "endedAt": "2026-12-25T16:12:45.441Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0da13365-02c2-44f1-8a81-d524ca0ac3ae": "Inelastische Stöße",
+  "d168ae5d-f36f-4ad4-b070-d5931f8d70d1": "Elastische Stöße",
+  "2eecd0e2-a7ca-4568-9b12-3d47706c65fb": "Einfache Stoßvorgänge mit Impuls- und Energieerhaltung analysieren",
+  "36dc966c-9f15-5437-a815-44cc257a7c29": "Was verrät der Wechsel der Stoßkappen?",
+  "92d8f398-0c9f-523c-88d7-44165b6b4768": "Massenanziehung qualitativ beschreiben",
+  "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff": "Gravitationsgesetz und Gewichtskraft anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.8049,
+  "learnerUsd": 0.1109,
+  "totalUsd": 0.9158
+ },
+ "startedAt": "2026-12-25T16:09:41.335Z",
+ "finishedAt": "2026-12-25T16:12:45.441Z",
+ "transcript": [
+  {
+   "index": 96,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Inelastische Stöße\n\nBisher hast du Trennungen untersucht, jetzt geht es um das Gegenstück: Körper stoßen **zusammen**. Dabei verfolgst du neben dem Impuls auch, was mit der Bewegungsenergie passiert.\n\nStell dir vor, zwei Güterwagen kuppeln beim Rangieren. Der erste rollt nach Osten auf den zweiten zu, der ruht. Der äußere Kraftstoß in Fahrtrichtung ist beim Stoß vernachlässigbar, und danach rollen beide gemeinsam weiter.\n\n**Was vermutest du: Ist danach noch genauso viel Impuls und genauso viel Bewegungsenergie in der Bewegung der Wagen wie vorher? Warum?**\n\nEine erste Idee genügt. Du kannst auch „Erklär es mir“ schreiben, dann gehen wir das Beispiel zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d168ae5d-f36f-4ad4-b070-d5931f8d70d1"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Inelastische Stöße\n\nDie Grundidee: Stoßen zwei Körper zusammen und wirkt dabei kein nennenswerter äußerer Kraftstoß, bleibt ihr **Gesamtimpuls** erhalten. Bei einem inelastischen Stoß geht aber ein Teil der **Bewegungsenergie** in andere Energieformen über. Die Gesamtenergie bleibt trotzdem erhalten.\n\nProbier es gleich an diesem Fall:\n\n**Zwei Rollbretter kuppeln ein**\nEin Rollbrett von 3,6 kg rollt mit +0,55 m/s auf ein ruhendes Brett von 6,3 kg. Rechts ist positiv. Beim Kontakt haften beide aneinander. Der äußere Kraftstoß auf das Paar ist vernachlässigbar.\n\n1. Bestimme die gemeinsame Geschwindigkeit nach dem Stoß.\n2. Bestimme, wie viel Bewegungsenergie in andere Formen übergeht.\n3. Nenne einen möglichen Verbleib dieser Energie.\n\nSchreib deinen Rechenweg mit kurzer Begründung dazu, auch wenn du noch unsicher bist. Wenn du lieber erst ein vorgerechnetes Beispiel sehen oder eine Frage klären möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d168ae5d-f36f-4ad4-b070-d5931f8d70d1"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gemeinsame Geschwindigkeit**\n\nDer äußere Kraftstoß ist vernachlässigbar, also bleibt der Gesamtimpuls erhalten. Weil die Bretter aneinander haften, haben beide danach dieselbe Geschwindigkeit v'.\n\nm₁·v₁ + m₂·0 = (m₁ + m₂)·v'\n\n3,6 kg · 0,55 m/s = 1,98 kg·m/s\n\nv' = 1,98 kg·m/s / 9,9 kg = **+0,20 m/s** (also nach rechts)\n\n**2. Umgewandelte Bewegungsenergie**\n\nVorher: E = ½ · 3,6 kg · (0,55 m/s)² = 0,5445 J\n\nNachher: E' = ½ · 9,9 kg · (0,20 m/s)² = 0,198 J\n\nΔE = 0,5445 J − 0,198 J = 0,3465 J ≈ **0,35 J**\n\nKurze Probe: E'/E = 0,198 / 0,5445 ≈ 0,364, und das passt zu m₁/(m₁+m₂) = 3,6/9,9.\n\n**3. Verbleib**\n\nDie Energie geht zum Beispiel beim Einkuppeln in die Verformung der Kupplung und wird dabei zu innerer Energie, die Teile werden also minimal wärmer. Ein Teil kann auch als Schall (das Klacken) weggehen. Sie ist also nicht verschwunden, sondern nur keine Bewegungsenergie der Bretter mehr.",
+   "coach": [
+    "Alles richtig: **v' = +0,20 m/s** und **ΔE ≈ 0,35 J**. Du hast die Impulserhaltung begründet angesetzt und sauber erklärt, dass die Energie nicht verschwindet, sondern ihre Form ändert. Auch deine Probe über m₁/(m₁+m₂) stimmt. Sie gilt, weil ein Brett vorher ruht und beide danach zusammenbleiben.\n\nEin Fall fehlt noch, dann ist das Ziel rund:\n\n**Zwei Wagen auf einer Schiene**\nWagen A (2,0 kg) fährt mit +3,0 m/s auf den ruhenden Wagen B (4,0 kg). Nach dem Stoß trennen sich die beiden, und A fährt noch mit +0,50 m/s nach rechts. Der äußere Kraftstoß ist vernachlässigbar.\n\n1. Welche Geschwindigkeit hat B nach dem Stoß?\n2. Ist der Stoß elastisch oder inelastisch? Begründe deine Entscheidung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Geschwindigkeit von B**\n\nDer äußere Kraftstoß ist vernachlässigbar, also bleibt der Gesamtimpuls erhalten:\n\nm_A·v_A = m_A·v_A' + m_B·v_B'\n\n2,0 kg · 3,0 m/s = 2,0 kg · 0,50 m/s + 4,0 kg · v_B'\n\n6,0 kg·m/s = 1,0 kg·m/s + 4,0 kg · v_B'\n\nv_B' = 5,0 kg·m/s / 4,0 kg = **+1,25 m/s** (nach rechts)\n\n**2. Elastisch oder inelastisch?**\n\nIch vergleiche die Bewegungsenergie vorher und nachher.\n\nVorher: E = ½ · 2,0 kg · (3,0 m/s)² = 9,0 J\n\nNachher: E' = ½ · 2,0 kg · (0,50 m/s)² + ½ · 4,0 kg · (1,25 m/s)² = 0,25 J + 3,125 J ≈ 3,4 J\n\nDer Stoß ist **inelastisch**, weil etwa 5,6 J Bewegungsenergie in andere Formen übergegangen sind (Verformung, Wärme, Schall). Dass sich die Wagen wieder trennen, heißt also noch nicht, dass der Stoß elastisch war. Er ist nur nicht vollständig inelastisch, denn dafür müssten beide aneinander haften.\n\nProbe: B ist nachher schneller als A (1,25 > 0,50 m/s), A fährt also nicht durch B hindurch.",
+   "coach": [
+    "Richtig: **v_B' = +1,25 m/s**, und der Stoß ist **inelastisch**. Die Bewegungsenergie sinkt von 9,0 J auf etwa 3,4 J, rund 5,6 J gehen in andere Formen über. Besonders gut: Du hast erkannt, dass sich die Körper auch nach einem inelastischen Stoß wieder trennen können.\n\n**„Inelastische Stöße“ ist damit gemeistert und gespeichert.**\n\nIn dieser Einheit ist außerdem **1 Lernkarte fällig**. Magst du sie jetzt machen? Danach wäre **„Elastische Stöße“** dran. Du kannst auch erst noch Fragen zu den inelastischen Stößen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d168ae5d-f36f-4ad4-b070-d5931f8d70d1"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elastische Stöße\n\nDu kennst den Kontrast schon. Bei einem **elastischen** Stoß bleibt ohne äußeren Kraftstoß nicht nur der Gesamtimpuls erhalten, sondern auch die **gesamte Bewegungsenergie**. Einzelne Körper können dabei trotzdem Energie abgeben oder gewinnen.\n\n**Zwei Messkanäle am Billardtisch**\n\n**a)** Zwei gleich schwere Billardkugeln von je 0,17 kg stoßen zentral. Der äußere Kraftstoß ist vernachlässigbar. Rechts zählt positiv. Vorher betragen die Geschwindigkeiten +0,84 und −0,26 m/s. Danach zeigen die Kanäle −0,3 und +0,8 m/s, **gerundet auf Zehntel**. Prüfe, ob die Anzeigen einen elastischen Stoß zulassen.\n\n**b)** Sage danach einen anderen Stoß voraus: Ein Wagen von 0,50 kg trifft mit +0,90 m/s elastisch auf einen ruhenden Wagen von 0,25 kg. Bestimme beide Endgeschwindigkeiten.\n\nBegründe deine Schritte kurz. Wenn du zuerst eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2eecd0e2-a7ca-4568-9b12-3d47706c65fb"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elastische Stöße\n\n**Zuerst zur Wahl:** In dieser Einheit ist 1 Lernkarte fällig. Magst du sie jetzt machen?\n\n**Oder wir steigen direkt ein:** Zwei Gleiter prallen auf einer geraden Bahn zusammen und trennen sich wieder. Woran würdest du mit Messwerten prüfen, ob der Stoß elastisch war? Und was wäre bei einem unelastischen Stoß anders?\n\nEine erste Idee genügt. Wenn dir das Thema noch neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2eecd0e2-a7ca-4568-9b12-3d47706c65fb"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Massen und die Geschwindigkeiten vor und nach dem Stoß messen: Beim elastischen Stoß müsste neben dem Gesamtimpuls auch die gesamte Bewegungsenergie ½mv² gleich bleiben. Beim unelastischen Stoß bleibt der Impuls zwar auch erhalten, aber ein Teil der Bewegungsenergie geht in Verformung und Wärme, sodass nachher weniger davon da ist.",
+   "coach": [
+    "Genau, der Kern stimmt: Beim elastischen Stoß bleiben Gesamtimpuls **und** gesamte Bewegungsenergie erhalten. Beim unelastischen geht ein Teil der Bewegungsenergie in innere Energie über, etwa durch Verformung und Erwärmung.\n\nEine Bedingung gehört noch dazu: Der Gesamtimpuls bleibt nur dann gleich, wenn der **äußere Kraftstoß** auf das System null oder vernachlässigbar ist, also z. B. keine nennenswerte Reibung während des Stoßes wirkt.\n\nJetzt wendest du das selbst an:\n\n**Zwei Messkanäle am Billardtisch**\n\n**a)** Zwei gleich schwere Billardkugeln von je 0,17 kg stoßen zentral. Der äußere Kraftstoß ist vernachlässigbar. Rechts zählt positiv. Vorher betragen die Geschwindigkeiten +0,84 und −0,26 m/s. Danach zeigen die Kanäle −0,3 und +0,8 m/s, gerundet auf Zehntel. Prüfe, ob die Anzeigen einen elastischen Stoß zulassen.\n\n**b)** Sage danach einen anderen Stoß voraus: Ein Wagen von 0,50 kg trifft mit +0,90 m/s elastisch auf einen ruhenden Wagen von 0,25 kg. Bestimme beide Endgeschwindigkeiten.\n\nSchreib deinen Rechenweg mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Vorher:\n- Impuls: p = 0,17 kg · (0,84 − 0,26) m/s ≈ 0,099 kg·m/s\n- Energie: E = ½ · 0,17 kg · (0,84² + 0,26²) m²/s² ≈ 0,066 J\n\nBei gleichen Massen und einem zentralen elastischen Stoß tauschen die Kugeln ihre Geschwindigkeiten. Erwartet werden also v₁' = −0,26 m/s und v₂' = +0,84 m/s. Auf Zehntel gerundet ist das genau −0,3 und +0,8 m/s.\n\nSetzt man die gerundeten Werte direkt ein, erhält man p ≈ 0,085 kg·m/s und E ≈ 0,062 J. Das sieht erst nach Verlust aus. Die wahren Werte können aber zwischen −0,35 und −0,25 m/s bzw. 0,75 und 0,85 m/s liegen, und die erwarteten Werte liegen in diesen Bereichen.\n\nDie Anzeigen **lassen also einen elastischen Stoß zu**. Sie beweisen ihn aber nicht, weil dafür die Rundung zu grob ist.\n\n**b)** Impulserhaltung: 0,50 · 0,90 = 0,50 · v₁' + 0,25 · v₂'\n\nBeim elastischen Stoß bleibt außerdem der Betrag der Relativgeschwindigkeit gleich, die Richtung kehrt sich um: v₂' − v₁' = 0,90 m/s, also v₂' = v₁' + 0,90.\n\nEingesetzt: 0,45 = 0,75 · v₁' + 0,225, also **v₁' = +0,30 m/s** und **v₂' = +1,20 m/s**.\n\nProbe mit der Energie: vorher ½ · 0,50 · 0,90² = 0,2025 J. Nachher ½ · 0,50 · 0,30² + ½ · 0,25 · 1,20² = 0,0225 + 0,18 = 0,2025 J. Das passt.",
+   "coach": [
+    "Sehr gut gelöst. **„Elastische Stöße“ ist aus meiner Sicht sicher beherrscht und gespeichert.**\n\n- **a)** Du hast nicht vorschnell aus den gerundeten Werten auf einen Energieverlust geschlossen. Du hast ein Wertepaar innerhalb der Rundungsbereiche angegeben, nämlich −0,26 und +0,84 m/s. Es erfüllt beim zentralen elastischen Stoß gleicher Massen beide Bilanzen. Richtig ist auch deine Einschränkung, dass die Anzeigen den elastischen Stoß zulassen, aber nicht beweisen.\n- **b)** Beide Endgeschwindigkeiten stimmen (+0,30 und +1,20 m/s), und deine Energieprobe bestätigt sie. Die Beziehung für die Relativgeschwindigkeit folgt aus Impuls- und Energieerhaltung zusammen und ist eine elegante Abkürzung.\n\nIn dieser Einheit sind jetzt **2 Lernkarten fällig**, die kannst du als Nächstes machen. Danach ginge es mit „Einfache Stoßvorgänge mit Impuls- und Energieerhaltung analysieren“ weiter.\n\nIst das Weitergehen für dich in Ordnung, mit den Karten zuerst, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2eecd0e2-a7ca-4568-9b12-3d47706c65fb"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Stoßvorgänge mit Impuls- und Energieerhaltung analysieren\n\nVieles davon hast du eben schon gezeigt. Jetzt geht es vor allem darum, an Zahlen zu entscheiden, welcher Ausgang überhaupt möglich ist und um welche Stoßart es sich handelt.\n\n**Zwei Einträge für denselben Kontakt**\n\nZwei Gleiter von je 0,25 kg bewegen sich vor einem Stoß mit +0,90 und −0,50 m/s. Rechts ist positiv. Sie haben keinen Antrieb und setzen keine gespeicherte Energie frei. Der äußere Kraftstoß auf das Paar ist null.\n\n- Modell A gibt als Endwerte −0,10 und +0,50 m/s aus.\n- Modell B gibt −0,90 und +1,30 m/s aus.\n\n**a)** Prüfe beide Ausgaben und ordne ein, welcher Ausgang plausibel ist und welche Stoßart dann vorliegt. Begründe deine Entscheidung.\n\n**b)** Wie die Kräfte während des Kontakts verlaufen, weißt du nicht. Warum kannst du trotzdem etwas über das Ergebnis des Stoßes sagen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "92d8f398-0c9f-523c-88d7-44165b6b4768"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Vorher:\n- p = 0,25 kg · (0,90 − 0,50) m/s = 0,10 kg·m/s\n- E = ½ · 0,25 kg · (0,90² + 0,50²) m²/s² = 0,1325 J\n\n**Modell A** (−0,10 und +0,50 m/s):\n- p = 0,25 · (−0,10 + 0,50) = 0,10 kg·m/s, der Impuls bleibt erhalten.\n- E = 0,125 · (0,01 + 0,25) = 0,0325 J, also 0,10 J weniger als vorher.\n\n**Modell B** (−0,90 und +1,30 m/s):\n- p = 0,25 · (−0,90 + 1,30) = 0,10 kg·m/s, der Impuls passt auch.\n- E = 0,125 · (0,81 + 1,69) = 0,3125 J, also 0,18 J mehr als vorher.\n\n**Entscheidung:** B ist nicht möglich, weil ohne Antrieb oder gespeicherte Energie keine Bewegungsenergie dazukommen kann. A ist plausibel und beschreibt einen unelastischen Stoß, da etwa 0,10 J in innere Energie übergehen. Er ist aber nicht vollkommen unelastisch, denn die Gleiter haben danach verschiedene Geschwindigkeiten und trennen sich. Bei vollkommen unelastischem Stoß hätten beide +0,20 m/s.\n\n**b)** Die Kräfte der Gleiter aufeinander sind nach dem 3. Newtonschen Gesetz in jedem Moment entgegengesetzt gleich groß. Ihre Kraftstöße heben sich also im System auf, egal wie der Kraftverlauf aussieht. Ohne äußeren Kraftstoß bleibt deshalb der Gesamtimpuls gleich, und man muss nur vorher und nachher vergleichen. Die Energie liefert zusätzlich eine Grenze: Die Bewegungsenergie kann hier höchstens gleich bleiben. Allein aus diesen Bilanzen ist der Ausgang aber noch nicht eindeutig festgelegt. Dafür muss man z. B. wissen, ob der Stoß elastisch ist oder die Gleiter aneinander haften.",
+   "coach": [
+    "Stark, das war vollständig und sauber begründet. **„Einfache Stoßvorgänge mit Impuls- und Energieerhaltung analysieren“ ist aus meiner Sicht sicher beherrscht und gespeichert.**\n\n- **a)** Alle Bilanzen stimmen. B schließt du richtig aus, denn der passende Impuls allein reicht nicht. A ordnest du als unelastisch ein, aber nicht vollkommen unelastisch, und dein Vergleichswert von +0,20 m/s ist richtig.\n- **b)** Du hast erklärt, warum sich die inneren Kraftstöße unabhängig vom Kraftverlauf aufheben. Du hast auch die Grenze benannt: Ohne Zusatzangabe zur Stoßart legen die Bilanzen den Ausgang nicht eindeutig fest.\n\nIn dieser Einheit sind jetzt **3 Lernkarten fällig**, die kannst du zuerst machen. Danach folgt als Abschluss der Einheit die Prüfungsaufgabe **„Was verrät der Wechsel der Stoßkappen?“**. Die bearbeitest du allein, ohne Hilfen, und gibst sie einmal vollständig ab.\n\nIst das Weitergehen in dieser Reihenfolge für dich in Ordnung, oder möchtest du noch bei Fragen zum Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "36dc966c-9f15-5437-a815-44cc257a7c29"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was verrät der Wechsel der Stoßkappen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile A bis D **zusammen in einer Nachricht** in Textform ab. Bis dahin gebe ich keine Hinweise oder Zwischenrückmeldungen.\n\n---\n\nEin Lehrmittelhersteller prüft auswechselbare Stoßkappen an zwei Wagen auf einer geraden, ebenen Bahn. Die Massen einschließlich Kappen bleiben 0,24 kg für L und 0,36 kg für R. Rechts ist positiv, gemessen vom Labor aus. Der äußere Kraftstoß auf beide Wagen ist null. Die Kappen sind passiv und anfangs entspannt. In den Teilen A bis C starten die Wagen immer gleich. Antworte in Textform.\n\n**A.** Für den ersten Kappensatz liefert das Modell nach der Trennung −0,35 m/s für L und +0,40 m/s für R. Vor dem Kontakt fuhr L mit +0,70 m/s. Der Anfangswert von R fehlt. Rekonstruiere ihn und erkläre, welche Eigenschaft des Versuchs diesen Rückschluss erlaubt. Behandle diese Modellwerte als exakt.\n\n**B.** Für den zweiten Satz zeigt die Anzeige nach der Trennung −0,5 und +0,5 m/s, gerundet auf Zehntel. Die Wagennamen fehlen. Ordne die Werte begründet zu. Prüfe an einem passenden Wertepaar, ob dieser Satz elastisch sein könnte und wie sicher das Urteil ist.\n\n**C.** Der Hersteller nennt den ersten Kappensatz ebenfalls elastisch, weil die Wagen sich trennen. Prüfe diese Begründung für den ersten Satz mit den Modellwerten. Bestimme, wie viel Bewegungsenergie gegebenenfalls in andere Formen übergeht, und nenne einen möglichen Verbleib.\n\n**D.** Ein dritter Kappensatz arbeitet im Modell vollkommen elastisch. Diesmal ruht R, und L kommt mit +0,70 m/s an. Bestimme die Geschwindigkeiten beider Wagen nach dem Stoß und prüfe dein Ergebnis. Die Bilanzen lassen rechnerisch noch eine zweite Lösung zu. Warum scheidet sie aus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "92d8f398-0c9f-523c-88d7-44165b6b4768"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anfangsgeschwindigkeit von R**\n\nDer äußere Kraftstoß auf beide Wagen ist null, deshalb ist der Gesamtimpuls vor und nach dem Stoß gleich. Das gilt unabhängig davon, ob der Stoß elastisch ist und wie die Kappen wirken.\n\n- Nachher: p = 0,24 · (−0,35) + 0,36 · 0,40 = −0,084 + 0,144 = 0,060 kg·m/s\n- Vorher: 0,060 = 0,24 · 0,70 + 0,36 · u_R, also 0,36 · u_R = −0,108\n- **u_R = −0,30 m/s**, R fuhr also nach links auf L zu.\n\n**B. Zweiter Kappensatz**\n\n*Zuordnung:* Der Start ist derselbe, also ist p = 0,060 kg·m/s.\n\n- L = −0,5 und R = +0,5: p = −0,12 + 0,18 = +0,06 kg·m/s, passt.\n- L = +0,5 und R = −0,5: p = −0,06 kg·m/s. Das passt auch unter Berücksichtigung der Rundung nicht, weil das Vorzeichen falsch ist. Außerdem müsste L dafür durch R hindurchfahren.\n\nAlso **L: −0,5 m/s, R: +0,5 m/s**.\n\n*Elastizität am Wertepaar −0,50 und +0,50 m/s:*\n\n- Vorher: E = 0,12 · 0,70² + 0,18 · 0,30² = 0,0588 + 0,0162 = 0,075 J\n- Nachher: E = 0,12 · 0,50² + 0,18 · 0,50² = 0,075 J\n\nImpuls und Bewegungsenergie bleiben erhalten, der Satz **könnte elastisch sein**.\n\n*Sicherheit:* Bewiesen ist das nicht. Die Werte sind gerundet, und auch z. B. L = −0,46 m/s passt zur Anzeige. Aus der Impulserhaltung folgt dann R = (0,060 + 0,24 · 0,46) / 0,36 ≈ 0,473 m/s, was ebenfalls als +0,5 angezeigt wird. Die Energie ist dann 0,0254 + 0,0403 ≈ 0,066 J, also kleiner als 0,075 J. Die Anzeige passt daher auch zu einem leicht unelastischen Stoß.\n\n**C. Ist der erste Satz elastisch?**\n\n- Vorher: E = 0,075 J\n- Nachher: E = 0,12 · 0,35² + 0,18 · 0,40² = 0,0147 + 0,0288 = 0,0435 J\n- **ΔE = 0,0315 J** (42 %) sind nicht mehr Bewegungsenergie.\n\nDer Satz ist **nicht elastisch**. Dass sich die Wagen trennen, zeigt nur, dass der Stoß nicht vollkommen unelastisch ist. Für „elastisch“ muss die gesamte Bewegungsenergie erhalten bleiben. Die fehlende Energie kann z. B. in innere Energie der Kappen übergegangen sein (Erwärmung beim Verformen), ein kleiner Teil auch in Schall.\n\n**D. Elastischer Stoß, R ruht**\n\n- Impuls: 0,24 · 0,70 = 0,24 · v_L + 0,36 · v_R\n- Elastisch: Die Relativgeschwindigkeit kehrt sich um, also v_R − v_L = 0,70 m/s.\n- Eingesetzt: 0,168 = 0,60 · v_L + 0,252\n- **v_L = −0,14 m/s, v_R = +0,56 m/s**\n\nProbe:\n- Impuls: −0,0336 + 0,2016 = 0,168 kg·m/s ✓\n- Energie: vorher 0,12 · 0,49 = 0,0588 J, nachher 0,12 · 0,0196 + 0,18 · 0,3136 = 0,0024 + 0,0564 = 0,0588 J ✓\n\nDie zweite Lösung ist v_L = +0,70 m/s und v_R = 0. Sie erfüllt beide Bilanzen, beschreibt aber den Zustand vor dem Stoß. Nach dem Kontakt hieße das, dass L ungebremst weiterfährt und R stehen bleibt. Dafür müsste L durch R hindurchfahren, was nicht möglich ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** „Was verrät der Wechsel der Stoßkappen?“ ist aus meiner Sicht sicher beherrscht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | u_R = −0,30 m/s aus dem erhaltenen Gesamtimpuls, begründet mit dem fehlenden äußeren Kraftstoß |\n| **B** | 3/3 | Werte richtig zugeordnet, beide Bilanzen am Wertepaar geprüft und mit einem Gegenbeispiel gezeigt, dass die Anzeige nichts beweist |\n| **C** | 3/3 | „Trennung heißt elastisch“ widerlegt, 0,0315 J beziffert und den Verbleib genannt |\n| **D** | 3/3 | −0,14 und +0,56 m/s, geprüft und die zweite Lösung richtig ausgeschlossen |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Besonders stark ist in B dein Beispiel mit −0,46 und +0,473 m/s: Es wird genauso angezeigt, hat aber weniger Bewegungsenergie.\n\nEine Ergänzung zu B, ohne Punktabzug: Dass die umgekehrte Zuordnung auch mit Rundung nicht passt, kann man nachrechnen. Selbst im günstigsten Fall (L = +0,55 und R = −0,45 m/s) ist der Impuls nur −0,030 kg·m/s und damit nie +0,060 kg·m/s. Dein Argument, dass die Wagen nicht durcheinander hindurchfahren können, reicht aber bereits.\n\nIn dieser Einheit sind jetzt **3 Lernkarten fällig**, die kannst du zuerst machen. Danach ginge es mit „Massenanziehung qualitativ beschreiben“ weiter.\n\nIst das Weitergehen in dieser Reihenfolge für dich in Ordnung, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+      "expectedStateVersion": 74,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36dc966c-9f15-5437-a815-44cc257a7c29",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "92d8f398-0c9f-523c-88d7-44165b6b4768"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Massenanziehung qualitativ beschreiben\n\nNach den Stößen geht es jetzt um eine Kraft, die ganz ohne Berührung wirkt.\n\n**Ein Apfel fällt vom Ast.** Dass die Erde ihn anzieht, ist vertraut. Aber zieht der Apfel auch die Erde an? Wenn ja, wie stark im Vergleich, und warum sieht man nur den Apfel fallen?\n\nSag mir deine erste Idee, auch wenn du unsicher bist. Wenn du lieber erst eine Erklärung mit einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "92d8f398-0c9f-523c-88d7-44165b6b4768",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "92d8f398-0c9f-523c-88d7-44165b6b4768",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "92d8f398-0c9f-523c-88d7-44165b6b4768",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92d8f398-0c9f-523c-88d7-44165b6b4768",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

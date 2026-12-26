@@ -1,0 +1,1121 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e72dcb0e-1191-5822-9f75-5989dd2bd618",
+ "label": "testing-a-hypothesis-using-a-given-decision-rule",
+ "title": "Eine Annahme mit einer vorgegebenen Testregel prüfen",
+ "taskId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+ "contentSha256": "sha256:a908549ca3dbf2edd152327005482766b2ac6f26f70933457f374a64dc72865e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 134 the backend offered 269675a9-13cd-4a3a-ab75-63794f5c9710 with AutoPilot on but named no choice (18 unit cards due, card step offered); the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 122,
+   "firstGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "chosenBy": "backend",
+   "startedInTurn": 121
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+     "completed": true,
+     "turn": 127,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 124,
+   "conversation": 23,
+   "stoppedAtGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 125,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:254aea2234c094d965659e5ebf0eb94c189f55ae8308228a2269ed059fb0d54c",
+    "rubricRevision": "sha256:3a8af234455940dcab246067a600a247806180a5f47957c51666ee4ba0005b5a",
+    "fingerprint": "sha256:d139828d07fff1f562de3a50cebfd9aa97754f094a1a282826cd083b044daf41",
+    "passedAt": "2026-12-25T20:43:30.053878Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 129,
+   "taskCoverage": 1,
+   "handedInTurn": 130,
+   "evaluatedInTurn": 130,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 130,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 130,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:254aea2234c094d965659e5ebf0eb94c189f55ae8308228a2269ed059fb0d54c",
+    "rubricRevision": "sha256:3a8af234455940dcab246067a600a247806180a5f47957c51666ee4ba0005b5a",
+    "fingerprint": "sha256:d139828d07fff1f562de3a50cebfd9aa97754f094a1a282826cd083b044daf41",
+    "passedAt": "2026-12-25T20:43:30.053878Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+   "toTitle": "Produktsummen und orientierte Flächen im Sachkontext deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 134,
+   "by": "coach",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 121,
+   "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 129,
+   "goalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 134,
+   "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 18,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:41:39.440Z",
+   "endedAt": "2026-12-25T20:42:01.338Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T20:42:01.858Z",
+   "endedAt": "2026-12-25T20:44:19.831Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b": "Argumentationsmuster von Hypothesentests erläutern",
+  "dc630a1a-a44f-5db6-a1f7-09a24caa4d51": "Die Wahl unter verdeckten Bechern",
+  "269675a9-13cd-4a3a-ab75-63794f5c9710": "Produktsummen und orientierte Flächen im Sachkontext deuten",
+  "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c": "Wie lange reicht der Speicher der Ladestation?",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe",
+  "a91ccbba-c106-540f-a403-68fcbebacdef": "Nähern sich die Boote gerade?",
+  "77259806-add7-5fcb-b89c-376e1b0c88d6": "Lernkarten - Funktionen und Gleichungen"
+ },
+ "cost": {
+  "coachUsd": 0.6601,
+  "learnerUsd": 0.1157,
+  "totalUsd": 0.7758
+ },
+ "startedAt": "2026-12-25T20:41:39.440Z",
+ "finishedAt": "2026-12-25T20:44:19.831Z",
+ "transcript": [
+  {
+   "index": 121,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Spitzenleistung**\n\nDie momentan angeforderte Leistung ist die Ableitung von Q:\n\nq(t) = Q'(t) = 60 + 18t − t² (in kW)\n\nq'(t) = 18 − 2t = 0 ergibt t = 9.\n\nFür t < 9 ist q' > 0 (q steigt), für t > 9 ist q' < 0 (q fällt). Also ist t = 9 das Maximum auf dem ganzen Intervall [0; 12].\n\nq(9) = 60 + 162 − 81 = **141 kW, neun Stunden nach Betriebsbeginn**\n\nKontrolle der Ränder: q(0) = 60 kW und q(12) = 132 kW, beide sind kleiner.\n\n**B. Anfangsbestand**\n\nDer Speicher deckt nur den Rest, seine Entladerate ist also\n\nq(t) − p(t) = (60 + 18t − t²) − (53 + 16t − t²) = 7 + 2t (in kW)\n\nDas ist immer positiv, der Speicher wird also nur entladen. Der Zeitraum ist [0; 3], weil der Anfangsbestand gesucht und der Stand bei t = 3 bekannt ist.\n\n∫₀³ (7 + 2t) dt = [7t + t²]₀³ = 30 kWh\n\nAnfangsbestand: 68 + 30 = **98 kWh**\n\nDer Speicher war in dieser Zeit nie leer, denn der Stand ist nur gefallen und beträgt am Ende noch 68 kWh.\n\n**C. Messung**\n\nLadekurve (solange S ≥ 0): S(t) = 98 − 7t − t²\n\nS(5) = 38 kWh und S(6) = 20 kWh\n\nDie Messung bedeutet 26,5 bis 29,5 kWh. S ist stetig und fällt von 38 auf 20, nimmt also jeden Wert dazwischen an. **Messung und Kurve sind daher vereinbar.** Nach dem Modell müsste die Messung ungefähr bei 5,49 ≤ t ≤ 5,65 stattgefunden haben (aus S(t) = 29,5 und S(t) = 26,5).\n\nDass 28 nicht an einer der Zeitgrenzen liegt, ist kein Widerspruch, weil der genaue Messzeitpunkt nicht bekannt ist.\n\nWas belegt die Messung? Nur, dass dieser eine Wert zum Modell passen kann. Sie beweist nicht, dass der Speicher bis dahin genau dieser Kurve gefolgt ist. Ein anderer Verlauf könnte auch bei etwa 28 kWh ankommen, und ohne genauen Zeitpunkt ist der Test noch schwächer.\n\n**D. Ab wann versagt die Fortschreibung?**\n\nS(t) = 0: t² + 7t − 98 = 0\n\nt = (−7 + √(49 + 392)) / 2 = (−7 + 21) / 2 = 7 (die Lösung −14 entfällt)\n\nVorher war der Speicher nicht leer: S'(t) = −7 − 2t < 0, S fällt also streng, und damit ist S(t) > 0 für alle t < 7.\n\n**Bei t = 7 ist der Speicher leer, für t > 7 versagt die Fortschreibung.** Sie würde negative Bestände liefern, zum Beispiel S(11) = 98 − 77 − 121 = −100 kWh.\n\n**Tatsächlicher Stand nach 11 h: 0 kWh.** Auch nach t = 7 ist der Bedarf höher als die Zuleitung (q − p = 7 + 2t > 0). Es gibt also keinen Überschuss, mit dem der Speicher wieder geladen werden könnte. Die 100 kWh sind Bedarf, der nicht erfüllt wurde: ∫₇¹¹ (7 + 2t) dt = 176 − 98 = 78 kWh wäre der Anteil nach t = 7.\n\nKorrektur zum letzten Satz: [7t + t²]₇¹¹ = 198 − 98 = 100 kWh. Die unerfüllte Energie zwischen 7 h und 11 h ist also **100 kWh**, nicht 78 kWh. Das passt auch zu S(11) = −100.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Wie lange reicht der Speicher der Ladestation?“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Spitzenleistung | 3/3 | Leistung als $Q'(t)$ gebildet, Maximum über den Vorzeichenwechsel von $q'$ begründet, 141 kW bei $t=9$ |\n| **B** Anfangsbestand | 3/3 | Nettorate und Zeitraum begründet, 30 kWh zurückgerechnet, 98 kWh |\n| **C** Messung | 3/3 | Vereinbarkeit mit der Stetigkeit gezeigt, Werte 38 und 20 kWh an den Zeitgrenzen, Aussagekraft richtig begrenzt |\n| **D** Gültigkeitsgrenze | 3/3 | $t=7$ als ersten Leerstand über die strenge Monotonie begründet, tatsächlicher Stand 0 kWh |\n\n**Zum Vergleich mit der Musterlösung**\n- Dein Weg stimmt im Kern mit ihr überein. In B rechnet sie mit der Änderung $p-Q'=-7-2t$, du mit der Entladerate $7+2t$. Beides ist gleichwertig.\n- In C nennt sie als Beispiel $B(5{,}5)=29{,}25$. Du hast sogar das passende Zeitfenster von etwa 5,49 h bis 5,65 h bestimmt.\n- Deine Korrektur in D von 78 auf 100 kWh ist richtig und zählt in der Endfassung. Dass du das selbst bemerkt hast, ist gut.\n\nAls Nächstes käme **„Argumentationsmuster von Hypothesentests erläutern“**. Dort geht es darum, wie man anhand einer vorher festgelegten Regel über eine Annahme entscheidet.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c3bc5fe-89fb-5b58-be2e-afaab9d1927c",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Argumentationsmuster von Hypothesentests erläutern\n\nEs geht um die Frage: **Wann reicht ein Ergebnis aus, um an einer Annahme nicht mehr festzuhalten, und was ist damit wirklich gezeigt?**\n\n**Ein Beispiel zum Einstieg:** Du willst prüfen, ob eine Münze fair ist, und wirfst sie 100-mal. Deine Annahme (die Nullhypothese H₀) lautet: Kopf kommt mit der Wahrscheinlichkeit p = 1/2.\n\n**Vor** dem ersten Wurf legst du fest: Bei mindestens 59-mal Kopf verwirfst du H₀, sonst behältst du sie bei. Die Trefferzahlen von 59 bis 100 bilden den **kritischen Bereich**.\n\nDann fällt die Münze 60-mal auf Kopf.\n\n**Deine erste Idee:** Was folgt daraus nach der Regel, und ist damit bewiesen, dass die Münze nicht fair ist? Begründe kurz in eigenen Worten. Eine Vermutung reicht.\n\nFalls du an diesem Ziel schon gearbeitet hast, schreib mir auch, was du bereits gelöst hast. Wenn dir das Thema neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nach der Regel verwerfe ich H₀, weil 60 ≥ 59 ist und damit im kritischen Bereich liegt. Bewiesen ist aber nicht, dass die Münze unfair ist, denn auch eine faire Münze kann zufällig 59-mal oder öfter Kopf zeigen. Das ist nur selten, deshalb spricht das Ergebnis eher gegen p = 1/2.",
+   "coach": [
+    "Richtig, und gut begründet. Du hast nach der Regel entschieden und klar getrennt: H₀ verwerfen heißt nicht, dass die Unfairness bewiesen ist.\n\nDein „nur selten“ können wir noch in eine Zahl fassen. Und offen ist, was gilt, wenn das Ergebnis *nicht* im kritischen Bereich liegt. Probier beides an einer neuen Situation:\n\n**Eine verdeckte Hörprobe**\n\nBei 16 unabhängigen Hörproben soll Tia jeweils erkennen, welche von zwei Stimmen sie gerade gehört hat. Die Annahme H₀ lautet: Sie rät nur, beide Antworten sind also gleich wahrscheinlich.\n\nVorher ist festgelegt: **Ab 12 richtigen Antworten** wird H₀ verworfen.\n\nX zählt die richtigen Antworten. Wenn Tia nur rät, ist P(X ≤ 11) ≈ 0,9616.\n\n1. Tia hat **12** richtig. Wie entscheidest du, und warum?\n2. Wie groß ist die **Irrtumswahrscheinlichkeit** dieser Regel? Erkläre in einem Satz, was die Zahl bedeutet.\n3. Was würde ein Ergebnis von nur **11** richtigen Antworten aussagen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 3
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Bis zum nächsten Mal und noch schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Argumentationsmuster von Hypothesentests erläutern\n\nEs geht darum, wie man mit einer vorher festgelegten Regel über eine Annahme entscheidet, und was diese Entscheidung aussagt und was nicht.\n\n**Eine verdeckte Hörprobe**\n\nTia soll bei 16 unabhängigen Hörproben jeweils erkennen, welche von zwei Stimmen sie gerade gehört hat.\n\n- **Annahme:** Sie rät nur, beide Antworten sind also gleich wahrscheinlich.\n- **Vorher festgelegte Regel:** Ab 12 richtigen Antworten verwerfen wir diese Annahme.\n- **Zufallsgröße:** X zählt die richtigen Antworten. Unter der Annahme gilt P(X ≤ 11) ≈ 0,9616.\n\nTia hat **12** richtig.\n\n1. Wie entscheidest du, und warum?\n2. Wie groß ist die Irrtumswahrscheinlichkeit dieser Regel, und was bedeutet sie in diesem Beispiel?\n3. Was würde dagegen ein Ergebnis von **11** richtigen Antworten aussagen?\n\nAntworte in deinen eigenen Worten, gern auch erst mit einer unfertigen Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Entscheidung:** Tia hat 12 richtige Antworten. Die Regel sagt „ab 12 verwerfen“, also verwerfe ich die Annahme, dass sie nur rät. So viele Treffer wären beim reinen Raten sehr selten. Bewiesen ist damit aber nicht, dass sie die Stimmen unterscheiden kann.\n\n**2. Irrtumswahrscheinlichkeit:**\nP(X ≥ 12) = 1 − P(X ≤ 11) ≈ 1 − 0,9616 = 0,0384, also etwa 3,8 %.\n\nZur Kontrolle: (1820 + 560 + 120 + 16 + 1) / 2¹⁶ = 2517/65536 ≈ 0,0384.\n\nDas bedeutet: Wenn Tia wirklich nur rät, verwerfen wir die Annahme trotzdem mit etwa 3,8 % Wahrscheinlichkeit, also fälschlicherweise. Es ist **nicht** die Wahrscheinlichkeit, dass Tia nach ihren 12 Treffern doch nur geraten hat.\n\n**3. Bei 11 richtigen:** Dann verwerfen wir die Annahme nicht. Das heißt aber nicht, dass bewiesen ist, dass sie rät. Das Ergebnis reicht nach unserer Regel nur nicht aus, um das Raten auszuschließen. Vielleicht kann sie die Stimmen ein bisschen unterscheiden, und 16 Proben sind zu wenig, um das sicher zu merken.",
+   "coach": [
+    "Das ist alles richtig. Du hast nach der Regel entschieden, das Risiko korrekt berechnet und unter Annahme des Ratens gedeutet. Stark ist auch, dass du es nicht mit der Wahrscheinlichkeit verwechselst, dass Tia nach ihrem Ergebnis geraten hat.\n\nEine kleine Schärfung: Auch beim Verwerfen ist das Raten nicht *ausgeschlossen*. Bei 11 Treffern reicht das Ergebnis also nicht, um die Annahme nach unserer Regel zu *verwerfen*.\n\nZwei Dinge fehlen noch: wie man die Grenze selbst findet und warum sie vorher feststehen muss.\n\n**a) Grenze finden**\nJonas macht denselben Test mit **20** Hörproben. X zählt wieder die richtigen Antworten, und unter der Annahme reinen Ratens gilt:\n\n- P(X ≤ 12) ≈ 0,8684\n- P(X ≤ 13) ≈ 0,9423\n- P(X ≤ 14) ≈ 0,9793\n\nVerworfen werden soll bei vielen Treffern, die Irrtumswahrscheinlichkeit soll **höchstens 5 %** betragen. Ab wie vielen richtigen Antworten soll man verwerfen, wenn die Regel möglichst früh anschlagen soll? Begründe.\n\n**b) Warum vorher?**\nZurück zu Tias 16 Proben. Ben schlägt vor: „Wir schauen erst das Ergebnis an. Hat sie auffällig viele richtig (mindestens 12), verwerfen wir das Raten. Hat sie auffällig wenige richtig (höchstens 4), verwerfen wir es auch, denn dann verwechselt sie die Stimmen wohl.“\n\nWas passiert dadurch mit der Irrtumswahrscheinlichkeit, und was folgt daraus für das Festlegen der Regel?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Grenze finden**\nIch verwerfe ab k Treffern, also brauche ich P(X ≥ k) = 1 − P(X ≤ k−1) ≤ 0,05.\n\n- ab 13: 1 − 0,8684 = 0,1316, zu groß\n- ab 14: 1 − 0,9423 = 0,0577, auch noch knapp zu groß\n- ab 15: 1 − 0,9793 = 0,0207, das passt\n\nMan soll also **ab 15 richtigen Antworten** verwerfen. Das ist die kleinste Grenze, die die 5 % einhält. Die tatsächliche Irrtumswahrscheinlichkeit ist dann nur etwa 2,1 %. 14 darf man nicht nehmen, auch wenn 5,8 % nur wenig drüber ist.\n\n**b) Warum vorher?**\nBeim reinen Raten ist p = 0,5, die Verteilung ist also symmetrisch. Deshalb gilt P(X ≤ 4) = P(X ≥ 12) ≈ 0,0384.\n\nBens Regel verwirft in beiden Fällen, und beide können nicht gleichzeitig eintreten:\n0,0384 + 0,0384 = **0,0768, also etwa 7,7 %**\n\nDie Irrtumswahrscheinlichkeit verdoppelt sich. Wenn man erst das Ergebnis anschaut und dann die passende Seite wählt, sieht es so aus, als hätte man nur 3,8 % Risiko, in Wirklichkeit sind es aber 7,7 %.\n\nDeshalb muss man vorher festlegen, bei welchen Ergebnissen man verwirft, also auch, ob nur viele Treffer zählen oder auch sehr wenige. Zweiseitig wäre schon erlaubt, wenn man es vorher so beschließt. Dann muss man aber beide Seiten zusammenzählen und bei einer 5-%-Vorgabe die Grenzen strenger wählen.",
+   "coach": [
+    "Beides ist richtig und gut begründet.\n\n- **a)** Ab 15 ist die kleinste Grenze, die die 5 % einhält. Du hast auch sauber gezeigt, warum 14 mit 5,8 % nicht mehr geht.\n- **b)** Du hast die Verdopplung auf rund 7,7 % erkannt. Richtig ist auch, dass ein zweiseitiger Test in Ordnung ist, wenn er vorher festgelegt wird und beide Seiten zusammen die Vorgabe einhalten.\n\n**„Argumentationsmuster von Hypothesentests erläutern“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach steht die Prüfung „Die Wahl unter verdeckten Bechern“ an, die du starten kannst, wenn du möchtest.\n\nWollen wir mit den Karten weitermachen, oder hast du erst noch Fragen zum Hypothesentest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dc630a1a-a44f-5db6-a1f7-09a24caa4d51"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir einfach „weiter“, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q3",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 51,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfung geladen, hier kommt die vollständige Aufgabe.\n\nDein aktives Lernziel: Die Wahl unter verdeckten Bechern\n\n**Prüfung, maximal 12 Punkte**\n\nEine Spielerin sucht in 27 unabhängigen Runden ein Plättchen unter drei Bechern, wobei jedes Versteck gleich wahrscheinlich ist.\n\n**A.** Die Zufallsgröße X zählt Treffer, hohe Werte sollen gegen die Nullhypothese „reines Raten“ sprechen. Unter dieser Annahme gelten die gerundeten Tabellenwerte.\n\n| k | 11 | 12 | 13 | 14 |\n|---|---:|---:|---:|---:|\n| P(X ≤ k) | 0,8463 | 0,9210 | 0,9641 | 0,9856 |\n\nAb welcher kleinsten Trefferzahl darf die vor Spielbeginn festgelegte Regel anschlagen, wenn die Irrtumswahrscheinlichkeit höchstens 6 % betragen soll? Begründe, warum keine frühere Grenze genügt, und gib den gesamten kritischen Bereich an.\n\n**B.** Die Spielerin erzielt zwölf Treffer. Ein Zuschauer sagt: „Damit ist reines Raten bewiesen.“ Entscheide nach deiner Regel und beurteile den Beweisschluss. Nenne eine andere mögliche Erklärung für diese Trefferzahl.\n\n**C.** Bei einem weiteren Spiel mit derselben Regel landet das Ergebnis im kritischen Bereich. Eine Zuschauerin hält das in A berechnete Risiko für die Wahrscheinlichkeit, dass diese Person doch nur geraten hat. Erkläre an vielen gleichartigen Spielen, was die Zahl tatsächlich bedeutet und warum sie die Frage der Zuschauerin offenlässt. Welche Entscheidung gilt für dieses Spiel?\n\n**D.** Die Spielleitung will die Entscheidung vom beobachteten Ergebnis abhängig machen: Bei höchstens vier Treffern verschiebt sie den kritischen Bereich ans untere Ende und verwirft wegen zu weniger Treffer. Sonst wendet sie die Regel aus A an. Unter reinem Raten gilt P(X ≤ 4) ≈ 0,0275. Darf sie weiterhin die ursprüngliche Irrtumswahrscheinlichkeit angeben? Begründe und bestimme das Risiko des gesamten Vorgehens.\n\nBearbeite alle vier Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dc630a1a-a44f-5db6-a1f7-09a24caa4d51"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dc630a1a-a44f-5db6-a1f7-09a24caa4d51"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Grenze und kritischer Bereich**\n\nH₀: Die Spielerin rät nur, also p = 1/3. X ist binomialverteilt mit n = 27 und p = 1/3. Verworfen wird ab k Treffern, und es muss P(X ≥ k) = 1 − P(X ≤ k−1) ≤ 0,06 gelten.\n\n- k = 12: 1 − 0,8463 = 0,1537, zu groß\n- k = 13: 1 − 0,9210 = 0,0790, zu groß\n- k = 14: 1 − 0,9641 = 0,0359, passt\n\nDie Regel darf **ab 14 Treffern** anschlagen. Eine frühere Grenze genügt nicht, weil schon k = 13 mit 7,9 % über 6 % liegt. Noch kleinere k nehmen weitere Ergebnisse dazu, dort ist das Risiko also noch größer.\n\n**Kritischer Bereich: {14, 15, …, 27}**, Irrtumswahrscheinlichkeit etwa 3,6 %.\n\n**B. Zwölf Treffer**\n\n12 liegt nicht im kritischen Bereich, also **verwerfe ich H₀ nicht**.\n\nDer Satz „Damit ist reines Raten bewiesen“ ist falsch. Das Ergebnis reicht nur nicht aus, um das Raten zu verwerfen.\n\nEine andere mögliche Erklärung: Die Spielerin hat einen kleinen Vorteil, zum Beispiel weil sie manchmal beim Verstecken etwas mitbekommt. Dann wäre p größer als 1/3, etwa 0,45. Bei p = 0,45 wären im Mittel 27 · 0,45 ≈ 12 Treffer zu erwarten.\n\n**C. Ergebnis im kritischen Bereich**\n\nEntscheidung: **H₀ (reines Raten) wird verworfen.**\n\nDie 3,6 % bedeuten: Stellt man sich sehr viele Spiele vor, in denen wirklich nur geraten wird, dann landen etwa 36 von 1000 davon im kritischen Bereich, und das Raten wird dort fälschlich verworfen.\n\nDie Zuschauerin fragt umgekehrt: Bei wie vielen der Spiele, die im kritischen Bereich landen, wurde nur geraten? Das lässt die Zahl offen, weil man dafür wissen müsste, wie oft überhaupt geraten wird und wie gut die anderen sind.\n\n- Raten alle 1000, dann wurde in allen etwa 36 verworfenen Spielen nur geraten, der Anteil ist also 100 %.\n- Kann jede Person mehr als raten, dann ist der Anteil 0 %.\n\nIn beiden Fällen gilt dieselbe Regel mit denselben 3,6 % unter H₀.\n\n**D. Seite je nach Ergebnis wählen**\n\n**Nein**, die 3,6 % darf sie nicht mehr angeben. Das gesamte Vorgehen verwirft bei X ≤ 4 oder bei X ≥ 14. Beides kann beim reinen Raten passieren und schließt sich gegenseitig aus, also addiere ich:\n\nP(X ≤ 4) + P(X ≥ 14) ≈ 0,0275 + 0,0359 = **0,0634, also etwa 6,3 %**\n\nDas ist mehr als die angegebenen 3,6 % und auch mehr als die erlaubten 6 %. Dass im einzelnen Spiel nur eine Seite benutzt wird, hilft nicht, weil die Wahl erst nach dem Ergebnis fällt und damit beide Seiten zum Verwerfen führen können. Will man auch wenige Treffer werten, muss man das vor dem Spiel festlegen und die Grenzen so wählen, dass beide Bereiche zusammen höchstens 6 % ergeben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). „Die Wahl unter verdeckten Bechern“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast die Grenze 14 aus den Risiken an und unter der Grenze hergeleitet (3,6 % gegenüber 7,9 %) und den ganzen Bereich von 14 bis 27 angegeben. |\n| **B** | 3 / 3 | Du hast H₀ nicht verworfen, den Beweisschluss zurückgewiesen und eine konkrete Alternative genannt (kleiner Vorteil, etwa p = 0,45). |\n| **C** | 3 / 3 | Du hast die 3,6 % auf Spiele bezogen, in denen wirklich geraten wird, die vertauschte Bezugsgruppe benannt und für dieses Spiel entschieden. |\n| **D** | 3 / 3 | Du hast beide Verwerfungsbereiche addiert (etwa 6,3 %) und erkannt, dass damit die 6 % überschritten sind. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt auf denselben Wegen zu denselben Ergebnissen. Deine beiden Extremfälle in C (alle raten gegenüber niemand rät nur) gehen über sie hinaus. Sie zeigen sehr anschaulich, warum die 3,6 % die Frage der Zuschauerin nicht beantworten.\n\nDamit sind **alle 51 Ziele in Q3 geschafft**. Möchtest du als Nächstes einen neuen Lernbereich auswählen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+      "expectedStateVersion": 54,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc630a1a-a44f-5db6-a1f7-09a24caa4d51",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich habe dazu keine Fragen mehr. Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns einen neuen Lernbereich auswählen. Welche stehen zur Wahl, und welchen empfiehlst du als nächsten Schritt?",
+   "coach": [
+    "Zur Wahl stehen derzeit diese Bereiche:\n\n1. **Sekundarstufe II**: dein Oberstufenstoff in Mathematik, über Q3 hinaus.\n2. **Mathematik (Oberstufenansicht)**: das Fach, wie es in deiner Curriculum-Ansicht geordnet ist.\n3. **Mathematik (Sekundarstufe I und II)**: der breitere Gesamtbereich, der auch die Mittelstufe umfasst.\n\n**Ich empfehle Sekundarstufe II.** Das passt zu deinem Grundkurs, und du hast Q3 gerade abgeschlossen. Den breiteren Gesamtbereich würde ich nur wählen, wenn du gezielt Grundlagen aus der Mittelstufe wiederholen möchtest.\n\nEin einzelnes Halbjahr wie Q1 oder Q2 wird hier gerade nicht separat angeboten. Welche Lernziele als Nächstes anstehen, sehen wir nach deiner Wahl.\n\nSoll ich **Sekundarstufe II** einstellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, stell bitte **Sekundarstufe II** ein. Ich nehme deine Empfehlung.",
+   "coach": [
+    "Sekundarstufe II ist eingestellt. Bevor es mit neuem Stoff weitergeht, sind Wiederholungskarten dran: In diesem Lernbereich sind **20 Lernkarten** fällig, die jetzt geöffnete Kartenansicht beginnt mit **2** davon.\n\nÜbe sie direkt dort und schreib mir danach „weiter“. Dann suchen wir dein nächstes Lernziel aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-math-gk:structure:sek-ii"
+      ],
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 20,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a91ccbba-c106-540f-a403-68fcbebacdef"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "77259806-add7-5fcb-b89c-376e1b0c88d6",
+      "practiceScopeId": "sek-ii",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 56,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In diesem Lernbereich sind noch **18 Lernkarten** fällig. Du kannst jetzt eine weitere Runde üben oder direkt mit einem neuen Lernziel anfangen.\n\nFür den Einstieg ins Lernziel stehen unter anderem diese zur Wahl:\n\n1. **Produktsummen und orientierte Flächen im Sachkontext deuten** (mein Vorschlag)\n2. **Lokale Differenzierbarkeit am Graphen beurteilen**\n3. **Definitionsmenge einer Funktion bestimmen**\n4. **Exponentialgleichungen lösen**\n5. **Nähern sich die Boote gerade?** (eine Prüfungsaufgabe zu Änderungsraten und Tangenten)\n\n**Ich empfehle Nummer 1.** Es ist ein anschaulicher Einstieg in die Integralrechnung: Du deutest an einem Sachbeispiel, wie sich positive und negative Beiträge zu einer Gesamtwirkung addieren.\n\nEs gibt noch weitere Ziele, zum Beispiel zu trigonometrischen Funktionen und zur Raumgeometrie. Womit möchtest du weitermachen: mit einem der Ziele, einem anderen Thema oder erst den Karten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 18,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a91ccbba-c106-540f-a403-68fcbebacdef"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich mache mit deinem Vorschlag weiter: **Nummer 1, „Produktsummen und orientierte Flächen im Sachkontext deuten“**. Die Karten kann ich später noch üben.",
+   "coach": [
+    "Dein aktives Lernziel: Produktsummen und orientierte Flächen im Sachkontext deuten\n\nDie Leitfrage: Du kennst nur, wie schnell sich etwas ändert. Was lässt sich daraus über den Endstand sagen?\n\n**Wo endet das Band?**\n\nEine Markierung auf einem Förderband ist anfangs 4 Meter rechts vom Nullpunkt.\n\n- Zuerst fährt das Band **3 Sekunden** lang mit **2 m/s nach rechts**.\n- Danach fährt es nach links. Schon zu Beginn der Rückfahrt bewegt es sich mit **4 m/s**, dann fällt das Tempo in **2 Sekunden** geradlinig auf null.\n\nDie Zeit für den Richtungswechsel vernachlässigen wir.\n\n1. Wo hält die Markierung an?\n2. Wie weit ist sie insgesamt gefahren?\n3. Erkläre beides an den zwei Teilflächen im Geschwindigkeitsdiagramm (nach rechts positiv): Welche Form und Lage hat jede Fläche, und was bedeutet sie?\n\nVersuch es gern direkt, auch mit einer unfertigen Idee. Wenn du lieber erst eine Erklärung an einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 18,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a91ccbba-c106-540f-a403-68fcbebacdef"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2
+   }
+  }
+ ]
+}

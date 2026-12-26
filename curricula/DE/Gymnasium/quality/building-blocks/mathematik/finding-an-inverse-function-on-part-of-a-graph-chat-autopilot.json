@@ -1,0 +1,799 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "8453e54e-8b8b-5bcd-a62e-1062ce725027",
+ "label": "finding-an-inverse-function-on-part-of-a-graph",
+ "title": "Umkehrfunktionen auf einem Teil des Graphen",
+ "taskId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+ "contentSha256": "sha256:2192f21da28957bfddd9d8554672c8ab060cc93e93cfa0cd45eb5f81f8fde9ea",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 19,
+   "firstGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+   "chosenBy": "backend",
+   "startedInTurn": 18
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+     "completed": true,
+     "turn": 21,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+     "completed": true,
+     "turn": 25,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 22,
+   "conversation": 3,
+   "stoppedAtGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 23,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2064d4e84963d0a83fa4698ac8007494501abec079c3c459cbc622ad9247918a",
+    "rubricRevision": "sha256:edbece8d5931ff7a7d40b94071cfd7f87e6ec0bb450e5773e631f11347f61f4c",
+    "fingerprint": "sha256:915d0a70c951e7e965d79c2cb24d00e95da2fe78221fef836f18df10141af829",
+    "passedAt": "2026-12-25T16:59:35.093997Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 26,
+   "taskCoverage": 1,
+   "handedInTurn": 27,
+   "evaluatedInTurn": 27,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 27,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 27,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2064d4e84963d0a83fa4698ac8007494501abec079c3c459cbc622ad9247918a",
+    "rubricRevision": "sha256:edbece8d5931ff7a7d40b94071cfd7f87e6ec0bb450e5773e631f11347f61f4c",
+    "fingerprint": "sha256:915d0a70c951e7e965d79c2cb24d00e95da2fe78221fef836f18df10141af829",
+    "passedAt": "2026-12-25T16:59:35.093997Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+   "toTitle": "Ableitungen von $e^x$ und $a^x$ verwenden",
+   "to": {
+    "block": "the-inner-derivative-when-differentiating-exponentials",
+    "unitId": "3827bb10-a789-53cd-9b6c-9721c0f15435"
+   },
+   "turn": 27,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 18,
+   "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 25,
+   "goalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:57:35.358Z",
+   "endedAt": "2026-12-25T16:58:10.331Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:58:10.944Z",
+   "endedAt": "2026-12-25T16:59:40.547Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c15fe32d-1c83-4127-b1a4-9125af3d8f5d": "Umkehrbarkeit untersuchen und Umkehrfunktionen bestimmen",
+  "dbc13bb0-963b-49a8-a441-2183f4b64c8e": "Zusammenhang von Funktionsgraph und Umkehrgraph erläutern",
+  "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1": "Wo liegt die Messlinie auf dem Blech?",
+  "c3c057a3-caf9-44a5-ae60-639e3119e94a": "Ableitungen von $e^x$ und $a^x$ verwenden",
+  "e44319d8-c8f9-5903-bb39-e68e18e84361": "Wie viel Schall lässt ein Vlies durch?"
+ },
+ "cost": {
+  "coachUsd": 0.4445,
+  "learnerUsd": 0.1119,
+  "totalUsd": 0.5564
+ },
+ "startedAt": "2026-12-25T16:57:35.358Z",
+ "finishedAt": "2026-12-25T16:59:40.547Z",
+ "transcript": [
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Natürliche Basis**\n\nFür y = 11·aˣ ist die Steigung bei 0 gleich 11 mal die Steigung von aˣ bei 0. Bei der natürlichen Basis ist dieser Faktor genau 1, die Tangentensteigung muss also **11** sein.\n\nIn der Tabelle gilt 10,995 < 11 < 11,011. Die Steigung wächst mit a, also liegt die natürliche Basis **zwischen 2,717 und 2,721**. Beide Werte runden auf 2,72, also **e ≈ 2,72**.\n\n**B. Tangente**\n\nf(s) = 11eˢ und f′(s) = 11eˢ\n\nTangente: t(x) = 11eˢ + 11eˢ·(x − s) = 11eˢ·(x − s + 1)\n\nNullstelle: Wegen 11eˢ > 0 muss x − s + 1 = 0 sein, also **x = s − 1**. Die Tangente trifft die Achse bei (s − 1 | 0).\n\nDer waagerechte Abstand zur Berührstelle ist s − (s − 1) = **1**, für jedes s. Der Grund: Höhe und Steigung sind gleich groß, also ist Höhe geteilt durch Steigung immer 1.\n\n**C. Y(x) = 11 + e^(−x)**\n\n- Es ist e^(−x) > 0, also immer Y(x) > 11.\n- Y′(x) = −e^(−x) < 0, der Graph fällt überall.\n- Für x → ∞ geht e^(−x) → 0, also Y → 11 (wird nie erreicht).\n- Für x → −∞ wird e^(−x) beliebig groß, also Y → ∞.\n\nDer Graph ist ohne Sprünge und nimmt daher jeden Wert über 11 an, wegen des ständigen Fallens nur einmal.\n\n- **Genau ein Schnittpunkt für c > 11** (bei x = −ln(c − 11))\n- **Kein Schnittpunkt für c ≤ 11**\n\nAnzeige bei null: **Y(0) = 12**\n\n**D. Vlies**\n\nI(x) = I₀·aˣ (x in mm, I in mW/m²)\n\na³ = 0,343, also a = 0,7 je Millimeter.\n\nIm ersten Millimeter gehen 30 % verloren: 0,3·I₀ = 17,1, also **I₀ = 57 mW/m²**.\n\n**I(x) = 57·0,7ˣ = 57·e^(ln(0,7)·x)** mit k = ln(0,7) ≈ −0,3567 pro mm\n\nProbe: I(1) = 39,9 (Verlust 17,1) und I(3) = 19,551 = 34,3 % von 57 ✓\n\nAnnahme: Gegeben sind nur Werte bei 0, 1 und 3 mm. Dass die relative Rate auch dazwischen überall konstant ist (das Vlies also gleichmäßig wirkt), wird im Modell vorausgesetzt und ist durch die Angaben nicht bewiesen.\n\n**E. Exponent des Technikers**\n\nEr nimmt k = −0,3. Das passt **nicht**: e^(−0,3) ≈ 0,741, also blieben nach 1 mm etwa 74,1 % statt 70 % übrig (nach 3 mm 40,7 % statt 34,3 %). Die 30 % sind der Verlust über einen ganzen Millimeter, k ist dagegen die momentane relative Rate. Richtig ist k = ln(0,7).\n\nIntensität bei einer Abnahme von 5,7 mW/m² pro mm:\n\nI′(x) = ln(0,7)·I(x) = −5,7, also **I = 5,7 / (−ln 0,7) ≈ 15,98 mW/m²**\n\nDas folgt, weil die momentane Änderung immer das k-Fache der vorhandenen Intensität ist.\n\nTiefe:\n\n57·0,7ˣ = 5,7 / (−ln 0,7)\n0,7ˣ = 0,1 / (−ln 0,7) ≈ 0,2804\n**x = ln(0,1 / (−ln 0,7)) / ln(0,7) ≈ 3,57 mm**\n\nProbe: 57·0,7^3,57 ≈ 15,96, und mal 0,3567 ergibt etwa 5,69 ✓ (Abweichung durch das Runden von x)\n\nDiese Tiefe liegt hinter den 3 mm aus den Angaben. Sie gilt also nur, wenn das Vlies dick genug ist und sich dort genauso verhält.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 15 von 15 Punkten.** Die Prüfung „Wie viel Schall lässt ein Vlies durch?“ ist aus meiner Sicht erreicht und gespeichert. 🎉\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| **A** Natürliche Basis | 3 / 3 | Du hast die Einheitssteigung auf 11 übertragen, zwischen 2,717 und 2,721 eingegrenzt und die gemeinsame Rundung 2,72 angegeben. |\n| **B** Tangente | 3 / 3 | Die Gleichung ist richtig, der Schnitt liegt bei $s-1$, und du hast den festen Abstand 1 allgemein aus „Höhe = Steigung“ begründet. |\n| **C** Waagerechte Geraden | 3 / 3 | Die Einteilung $c>11$ und $c\\le 11$ ist vollständig begründet, auch für die Grenzhöhe 11, und $Y(0)=12$ stimmt. |\n| **D** Vlies | 3 / 3 | $a=0{,}7$, $I_0=57$ und beide Darstellungen sind richtig, die Annahme ist klar benannt. |\n| **E** Exponent des Technikers | 3 / 3 | Du hast den Fehler widerlegt, $I\\approx 15{,}98$ aus $I'=kI$ bestimmt und die Tiefe $x\\approx 3{,}57\\,\\mathrm{mm}$ gefunden. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. Zwei Dinge gehen sogar darüber hinaus:\n- In C hast du die Schnittstelle $x=-\\ln(c-11)$ angegeben.\n- In E hast du bemerkt, dass 3,57 mm hinter dem durch die Angaben erfassten Bereich liegen.\n\nAls Nächstes käme das Thema **Umkehrbarkeit und Umkehrfunktionen**. Ist es für dich okay weiterzugehen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+      "expectedStateVersion": 14,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e44319d8-c8f9-5903-bb39-e68e18e84361",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Umkehrbarkeit untersuchen und Umkehrfunktionen bestimmen\n\nDie Leitfrage dazu: **Warum verrät dir die Höhe eines Balls nicht immer seine Flugzeit?**\n\nEin Wurf lässt sich vereinfacht so beschreiben:\n\n$$h(t)=21-5(t-2)^2,\\qquad 0\\le t\\le 4$$\n\nDabei ist $t$ die Zeit in Sekunden seit dem Abwurf und $h(t)$ die Höhe in Metern.\n\n**Deine erste Idee:**\n1. Du misst eine Höhe von $16\\,\\text{m}$. Kannst du daraus eindeutig schließen, wie viel Zeit seit dem Abwurf vergangen ist? Warum oder warum nicht?\n2. Wie könntest du den betrachteten Zeitraum einschränken, damit zu jeder erreichten Höhe genau eine Zeit gehört?\n\nEine Vermutung reicht völlig. Wenn das Thema neu für dich ist, sag einfach „erklär's mir“, dann gehen wir es zusammen am Ball-Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, eindeutig geht das nicht, weil der Ball 16 m zweimal erreicht: nach 1 s beim Hochfliegen und nach 3 s beim Runterfallen, denn $21-5\\cdot 1^2=16$. Ich würde nur den Steigflug $0\\le t\\le 2$ betrachten (oder nur den Fall $2\\le t\\le 4$), dann gehört zu jeder erreichten Höhe genau eine Zeit.",
+   "coach": [
+    "Genau richtig. $16\\,\\text{m}$ gehört zu zwei Zeiten, deshalb ist $h$ auf $[0;4]$ nicht umkehrbar. Auf $[0;2]$ steigt der Ball streng, auf $[2;4]$ fällt er streng. Auf jedem dieser Abschnitte ist die Zuordnung also umkehrbar.\n\n**Nächster Schritt: die Rückrechnung.** Nimm den **Sinkflug** $2\\le t\\le 4$.\n\n1. Löse $y=21-5(t-2)^2$ nach $t$ auf, und begründe, welches Vorzeichen bei der Wurzel passt.\n2. Gib die Definitionsmenge und die Wertemenge an, sowohl für $h$ auf diesem Abschnitt als auch für die Umkehrfunktion $h^{-1}$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "$y=21-5(t-2)^2 \\;\\Rightarrow\\; (t-2)^2=\\dfrac{21-y}{5} \\;\\Rightarrow\\; t-2=\\pm\\sqrt{\\dfrac{21-y}{5}}$\n\nIm Sinkflug ist $t\\ge 2$, also $t-2\\ge 0$. Deshalb passt nur das Plus:\n\n$$h^{-1}(y)=2+\\sqrt{\\dfrac{21-y}{5}}$$\n\nFür die Mengen rechne ich die Randwerte aus: $h(2)=21$ und $h(4)=21-5\\cdot 4=1$. Dazwischen fällt $h$ streng.\n\n- $h$: Definitionsmenge $[2;4]$, Wertemenge $[1;21]$\n- $h^{-1}$: Definitionsmenge $[1;21]$, Wertemenge $[2;4]$\n\nProbe: $h^{-1}(16)=2+\\sqrt{1}=3$, das passt zu den 3 s von vorhin. Auch die Ränder stimmen: $h^{-1}(21)=2$ und $h^{-1}(1)=2+\\sqrt{4}=4$.",
+   "coach": [
+    "**Sehr sauber gelöst.** Du hast alles Wesentliche selbst gezeigt:\n\n- **Umkehrbarkeit:** Du hast begründet, warum $h$ auf $[0;4]$ nicht umkehrbar ist, und den Bereich passend eingeschränkt.\n- **Umkehrfunktion:** Du hast richtig nach $t$ aufgelöst und das Pluszeichen mit $t\\ge 2$ begründet.\n- **Mengen:** Definitions- und Wertemenge tauschen beim Umkehren die Rollen, genau wie du es angegeben hast.\n- **Kontrolle:** Deine Probe mit $16\\,\\text{m}$ und den Randwerten passt.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\nAls Nächstes käme **„Zusammenhang von Funktionsgraph und Umkehrgraph erläutern“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu den Umkehrfunktionen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zu den Umkehrfunktionen ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zusammenhang von Funktionsgraph und Umkehrgraph erläutern\n\nEs geht darum, wie aus dem Graphen einer umkehrbaren Funktion der Graph ihrer Umkehrfunktion wird und warum das eine Spiegelung an y = x ist.\n\nFalls du schon daran gearbeitet hast, sehe ich das hier nicht. **Was hast du dazu schon gelöst, oder ist das Thema noch neu für dich?**\n\nWenn du direkt loslegen willst, probier diese Aufgabe:\n\n**Ein fehlendes Stück des Umkehrgraphen**\n\nBeide Achsen sind gleich geteilt. Ein streng fallendes, gekrümmtes Graphenstück verläuft von (8 | 23) über (11 | 17) bis (15 | 13).\n\n1. Beschreibe das zugehörige Stück des Umkehrgraphen von links nach rechts.\n2. Begründe für jeden Punkt, warum er und sein Bild an y = x gespiegelt liegen.\n3. Gib auch den Mittelpunkt zwischen (11 | 17) und seinem Bildpunkt an.\n\nDu kannst in eigenen Worten antworten, auch mit ersten Ideen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Umkehrgraph**\n\nBei der Umkehrfunktion werden x und y vertauscht, denn aus f(a) = b wird f⁻¹(b) = a:\n\n- (8 | 23) → (23 | 8)\n- (11 | 17) → (17 | 11)\n- (15 | 13) → (13 | 15)\n\nVon links nach rechts verläuft das Stück also von (13 | 15) über (17 | 11) bis (23 | 8). Es ist auch streng fallend und gekrümmt. Von 13 bis 17 ist die durchschnittliche Steigung −4/4 = −1, von 17 bis 23 nur −3/6 = −0,5. Es wird also nach rechts flacher (linksgekrümmt).\n\n**2. Warum gespiegelt?**\n\nIch nehme einen Punkt P(a | b) und sein Bild P'(b | a).\n\n- Der Mittelpunkt ist ((a+b)/2 | (a+b)/2). Beide Koordinaten sind gleich, also liegt er auf y = x.\n- Die Steigung von P nach P' ist (a − b)/(b − a) = −1. Die Gerade y = x hat die Steigung 1, und 1 · (−1) = −1, also steht die Verbindung senkrecht auf y = x.\n\nP und P' liegen damit auf verschiedenen Seiten, gleich weit von der Geraden weg und auf einer Senkrechten zu ihr. Das ist genau eine Spiegelung. Das geht nur so, weil beide Achsen gleich geteilt sind.\n\nFür die drei Punkte:\n\n| Punktepaar | Mittelpunkt | Steigung der Verbindung |\n|---|---|---|\n| (8 \\| 23), (23 \\| 8) | (15,5 \\| 15,5) | −15/15 = −1 |\n| (11 \\| 17), (17 \\| 11) | (14 \\| 14) | −6/6 = −1 |\n| (15 \\| 13), (13 \\| 15) | (14 \\| 14) | 2/(−2) = −1 |\n\n**3. Mittelpunkt**\n\nZwischen (11 | 17) und (17 | 11): ((11+17)/2 | (17+11)/2) = **(14 | 14)**. Er liegt auf y = x, das passt.",
+   "coach": [
+    "Sehr gut, deine Rechnungen stimmen alle. Du hast erklärt, warum man die Koordinaten vertauscht, und die Spiegelung allgemein begründet, nicht nur an den drei Punkten. Richtig ist auch, dass dafür beide Achsen gleich geteilt sein müssen.\n\nEine kleine Ergänzung: „Linksgekrümmt“ passt zu deinen Steigungen. Drei Punkte allein beweisen die Krümmung des ganzen Stücks aber nicht.\n\n**Ein Fall fehlt noch.** Dein Kurvenstück liegt bei x = 11 oberhalb der Geraden y = x und bei x = 15 unterhalb. Dazwischen schneidet es die Gerade also.\n\n**Was passiert mit diesem Schnittpunkt beim Übergang zum Umkehrgraphen, und funktioniert deine Begründung aus Teil 2 dort noch genauso?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Schnittpunkt liegt auf y = x, hat also die Form S(s | s). Beim Vertauschen der Koordinaten kommt wieder (s | s) heraus. Er bleibt also liegen und gehört zum ursprünglichen Graphen und zum Umkehrgraphen. Die beiden schneiden sich dort auf y = x.\n\nMeine Begründung aus Teil 2 funktioniert hier **nicht ganz genauso**:\n\n- Der Mittelpunkt ist ((s+s)/2 | (s+s)/2) = (s | s). Er liegt weiterhin auf y = x.\n- Die Steigung der Verbindung wäre (s − s)/(s − s) = 0/0, und das ist nicht definiert. P und P' sind derselbe Punkt, es gibt also gar keine Verbindungsstrecke, die senkrecht stehen könnte.\n\nMan braucht deshalb einen eigenen Fall: Ein Punkt auf der Spiegelachse ist sein eigenes Spiegelbild, weil sein Abstand zur Achse 0 ist. Die Aussage \"Der Umkehrgraph ist das Spiegelbild an y = x\" gilt also auch dort.\n\nZur Lage: Bei x = 11 ist 17 > 11 und bei x = 15 ist 13 < 15. Wenn das Stück ohne Sprung durchgezogen ist, liegt s zwischen 11 und 15. Den genauen Wert kann ich aus den drei Punkten nicht bestimmen. Weil die Funktion streng fallend ist, kann sie y = x auch nur einmal schneiden.",
+   "coach": [
+    "**Das Lernziel ist erreicht und gespeichert.** 🎉\n\n- **Sonderfall erkannt:** Du hast gesehen, dass bei S(s | s) die Steigung 0/0 wäre, und den Fall getrennt begründet. Ein Punkt auf der Spiegelachse ist sein eigenes Bild.\n- **Allgemein argumentiert:** Mittelpunkt und Senkrechte zusammen begründen die Spiegelung für jeden anderen Punkt.\n- **Sauber abgegrenzt:** Du hast richtig gesagt, dass s zwischen 11 und 15 liegt (bei durchgezogenem Stück), es wegen des strengen Fallens nur einen solchen Punkt geben kann und sein genauer Wert aus den drei Punkten nicht folgt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wo liegt die Messlinie auf dem Blech?“** (12 Punkte). Die bearbeitest du allein und gibst sie einmal vollständig ab, erst danach gibt es Rückmeldung.\n\n**Ist es okay, damit weiterzumachen, oder hast du erst noch Fragen zum Umkehrgraphen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo liegt die Messlinie auf dem Blech?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer vollständigen Abgabe ab. Rückmeldung gibt es erst danach.\n\n---\n\nEin Messgerät fährt auf einer runden Blechscheibe vom linken Rand aus waagerecht nach rechts und misst die Breite senkrecht zur Fahrtrichtung. Im idealisierten Modell gilt für Fahrstrecke $x$ und Breite $w(x)$, beide in Millimetern,\n\n$$w(x)=2\\sqrt{625-(x-25)^2}\\quad\\text{für } 0\\le x\\le 40.$$\n\n**A.** Im Protokoll steht nur die Breite $48\\,\\mathrm{mm}$. Wo kann das Gerät gewesen sein? Gib hier und in den folgenden Teilen exakte Ergebnisse an. Zeige, dass du alle Stellen gefunden hast. Welche zusätzliche Beobachtung könnte die Stelle eindeutig festlegen? Begründe das und zeige an einem möglichen Ergebnis, wie du entscheiden würdest.\n\n**B.** Für jede der beiden Fahrphasen soll das Gerät aus jeder zulässigen Breite die Fahrstrecke anzeigen. Entwickle beide Rückrechnungen mit ihren Eingabe- und Ausgabebereichen. Beurteile den Vorschlag, dafür einfach den Kehrwert der Breitenfunktion zu verwenden.\n\n**C.** Ein Plan zeigt die Breite über der Fahrstrecke für die Fahrphase, in der die Breite abnimmt. Auf beiden Achsen steht ein Kästchen für $5\\,\\mathrm{mm}$. Beschreibe den Umkehrgraphen mit seinen Achsen, seinen Endpunkten und dem Punkt zur Messung aus A. Jemand will ihn gewinnen, indem er den Plan an der Geraden $y=x$ faltet. Begründe mit einem beliebigen Kurvenpunkt $(a\\mid b)$, ob das gelingt. Zeige dabei auch, warum das Vertauschen der Koordinaten eine Spiegelung an dieser Geraden ist.\n\n**D.** Von einem zweiten Durchlauf ist nur eine einzige Messung erhalten. Die Breite lag dabei zwischen $30$ und $40$ Millimetern einschließlich. Jemand markiert dafür ein einziges durchgehendes Stück der Fahrstrecke. Prüfe das anhand aller passenden Stellen. Erkläre, was am rechten Ende des Fahrwegs geschieht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wo war das Gerät bei w = 48?**\n\n2·√(625 − (x−25)²) = 48\n√(625 − (x−25)²) = 24\n625 − (x−25)² = 576 (beide Seiten sind nicht negativ, also gehen beim Quadrieren keine Lösungen dazu)\n(x−25)² = 49\nx − 25 = ±7, also **x = 18 mm oder x = 32 mm**\n\nBeide liegen in [0; 40]. Die quadratische Gleichung hat genau diese zwei Lösungen, also sind das alle Stellen.\n\n**Zusatzbeobachtung:** Wird die Breite beim Weiterfahren größer oder kleiner? Unter der Wurzel wird (x−25)² abgezogen. Deshalb steigt w streng auf [0; 25] und fällt streng auf [25; 40]. In jeder Phase kommt 48 also nur einmal vor.\n\n*Beispiel:* Nach 1 mm Weiterfahrt ist die Breite größer als 48. Dann war das Gerät bei **x = 18** (w(19) = 2·√589 ≈ 48,5). Wäre sie kleiner, dann bei x = 32 (w(33) = 2·√561 ≈ 47,4).\n\n**B. Rückrechnungen**\n\nNach x auflösen: (w/2)² = 625 − (x−25)², also (x−25)² = 625 − w²/4.\nDas Vorzeichen der Wurzel ergibt sich aus der Phase.\n\n| Phase | Rückrechnung | Eingabe w | Ausgabe x |\n|---|---|---|---|\n| zunehmend | x = 25 − √(625 − w²/4) | [0; 50] | [0; 25] |\n| abnehmend | x = 25 + √(625 − w²/4) | [40; 50] | [25; 40] |\n\nDie Eingabebereiche folgen aus w(0) = 0, w(25) = 50 und w(40) = 40.\nProbe: w = 48 ergibt 18 und 32. Bei w = 50 liefern beide 25, das ist der Umkehrpunkt.\n\n**Kehrwert:** Der Vorschlag ist falsch. 1/w(x) kehrt die Zuordnung nicht um, sondern bildet nur den Kehrwert der Breite, mit der Einheit 1/mm. Setzt man 48 in die Rückrechnung ein, soll 18 oder 32 herauskommen, aber 1/w(18) = 1/48. Außerdem ist 1/w bei x = 0 nicht definiert, obwohl die Rückrechnung zu w = 0 die Stelle 0 liefert.\n\n**C. Umkehrgraph der abnehmenden Phase**\n\n- Achsen: waagerecht die **Breite w in mm**, senkrecht die **Fahrstrecke x in mm**, beide mit 1 Kästchen = 5 mm.\n- Der Plan hat die Endpunkte (25 | 50) und (40 | 40) und den Messpunkt (32 | 48).\n- Der Umkehrgraph hat die Endpunkte **(40 | 40)** und **(50 | 25)** und den Messpunkt **(48 | 32)**, in Kästchen (9,6 | 6,4).\n- Er fällt streng, erst flacher, dann immer steiler (rechtsgekrümmt). Die mittlere Steigung ist von 40 bis 48 gleich −1 und von 48 bis 50 gleich −3,5. Er ist ein Ellipsenbogen mit (x−25)² + w²/4 = 625, der bei w = 50 senkrecht endet.\n\n**Falten an y = x:** Sei P(a | b) ein Kurvenpunkt und P'(b | a).\n\n- Für a ≠ b: Der Mittelpunkt ((a+b)/2 | (a+b)/2) liegt auf y = x. Die Steigung von PP' ist (a−b)/(b−a) = −1, also steht die Strecke senkrecht auf y = x (1·(−1) = −1). Somit ist P' das Spiegelbild von P.\n- Für a = b: P liegt auf der Faltgeraden und bleibt liegen. Hier betrifft das den Punkt (40 | 40).\n\n**Das Falten gelingt also**, weil beide Achsen gleich geteilt sind. Voraussetzung ist, dass beide auch beim selben Wert beginnen, damit die Faltlinie wirklich y = x ist. Die Achsen tauschen dabei mit: Die alte x-Achse liegt danach senkrecht. Die Beschriftung muss also mitwandern (zum Beispiel durchpausen und neu lesbar hinschreiben).\n\n**D. Breite zwischen 30 und 40 mm**\n\nGrenzstellen:\n- w = 30: (x−25)² = 400, also x = 5 (x = 45 liegt außerhalb).\n- w = 40: (x−25)² = 225, also x = 10 oder x = 40.\n\nZunehmende Phase: w steigt streng, also passt genau **5 ≤ x ≤ 10**.\nAbnehmende Phase: w fällt von 50 nur bis 40, also passt nur **x = 40**.\n\n**Passende Stellen: [5; 10] ∪ {40}**\n\nDie Behauptung mit einem durchgehenden Stück ist **falsch**. Für 10 < x < 40 ist die Breite größer als 40 mm. Am rechten Ende sinkt die Breite gerade erst wieder auf genau 40 mm, und dort endet der Fahrweg. Weil 40 mm eingeschlossen ist, zählt x = 40 als einzelne, getrennte Stelle. Würde das Gerät weiterfahren, käme dort ein zweites Intervall (bis x = 45), aber das gehört nicht zum Modell.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** 🎉 Die Prüfung ist gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Beide Stellen 18 und 32 vollständig hergeleitet, die Änderungsrichtung als Unterscheidung begründet und an einem Ergebnis entschieden. |\n| **B** | 3/3 | Beide Rückrechnungen mit den richtigen Bereichen, besonders [40; 50] für die abnehmende Phase. Den Kehrwert hast du mit Einheit und Gegenbeispiel widerlegt. |\n| **C** | 3/3 | Spiegelung mit beliebigem Punkt begründet, samt Fall a = b. Achsen, Endpunkte und Messpunkt stimmen. |\n| **D** | 3/3 | [5; 10] ∪ {40} mit dem einzelnen Randpunkt, und erklärt, warum er dazugehört. |\n\n**Vergleich mit der Musterlösung:** Du kommst in allen Teilen zu denselben Ergebnissen, und auch die Begründungen folgen im Kern demselben Weg. In D nennt sie zusätzlich die Scheibenmitte als Beispiel für die Lücke: Dort ist die Breite 50 mm, also sicher nicht zwischen 30 und 40 mm. Du hast das stärker gezeigt, nämlich für alle x zwischen 10 und 40.\n\nAls Nächstes käme das Lernziel **„Ableitungen von eˣ und aˣ verwenden“**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 22.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,1069 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "f1cfb82d-68a3-5a9f-a4bc-5961281d0f84",
+ "label": "intersections-and-special-cases-for-a-line-and-a-plane",
+ "title": "Schnitt und Sonderlagen von Gerade und Ebene",
+ "taskId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+ "contentSha256": "sha256:07db281241572462d1b54cf320e427955fdc52690bf6c4376248b3579d6d17cf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 187,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/autopilot/walk-autopilot-transcript-187.json",
+   "finalSha256": "sha256:b1bba947d12cf212cde2a8e7a764ec1cd49e9df8c50f533fdc1f0e9eedd75334",
+   "sha256": "sha256:2d0c7ceef30d2b24345a680f3e08950de7fee6b8754d69b379816b53d1794da1",
+   "bytes": 582757,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+     "completed": true,
+     "turn": 4,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+     "completed": true,
+     "turn": 7,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+     "completed": true,
+     "turn": 14,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 8,
+   "conversation": 1,
+   "stoppedAtGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 9,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6c6a9fb13599c261fd0c7e140d777597c76164f710bed9355d11e16edac0d4b2",
+    "rubricRevision": "sha256:10f7ce05200e362f95a9f11509c141c8a2c2d84edeaec4ef8ff288eb5f690967",
+    "fingerprint": "sha256:e75058f3bdb359a520551d7515e8ea1585339b13867085a21b687d321b04f228",
+    "passedAt": "2026-12-25T20:54:15.421268Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 15,
+   "taskCoverage": 1,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6c6a9fb13599c261fd0c7e140d777597c76164f710bed9355d11e16edac0d4b2",
+    "rubricRevision": "sha256:10f7ce05200e362f95a9f11509c141c8a2c2d84edeaec4ef8ff288eb5f690967",
+    "fingerprint": "sha256:e75058f3bdb359a520551d7515e8ea1585339b13867085a21b687d321b04f228",
+    "passedAt": "2026-12-25T20:54:15.421268Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+   "toTitle": "Punkt-Gerade-Abstände im Raum bestimmen",
+   "to": {
+    "block": "shortest-paths-to-lines-in-3d",
+    "unitId": "d2f009c6-671b-5d7a-845f-db2631b64ae7"
+   },
+   "turn": 16,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 4,
+   "goalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:50:58.333Z",
+   "endedAt": "2026-12-25T20:52:27.456Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:52:28.179Z",
+   "endedAt": "2026-12-25T20:54:20.579Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "24174bba-a654-5f81-8de3-ca5bd09d9b6f": "Lagebeziehung zwischen Gerade und Ebene untersuchen",
+  "baf7276f-60a0-4d96-b959-d63acfb929de": "Schnittpunkte von Geraden mit Ebenen berechnen",
+  "3def350a-c01c-51c3-be74-b3de20ee53e1": "Schnittpunkt von Gerade und Ebene berechnen",
+  "e75ec65a-9692-5871-b90b-fbebe38ae0c3": "Besondere Lagen von Geraden und Ebenen begründen",
+  "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb": "Führungen im Laserschneider",
+  "3256476b-ec65-4038-9f5a-a8808fbcf207": "Punkt-Gerade-Abstände im Raum bestimmen",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe"
+ },
+ "cost": {
+  "coachUsd": 0.6484,
+  "learnerUsd": 0.128,
+  "totalUsd": 0.7764
+ },
+ "startedAt": "2026-12-25T20:50:58.333Z",
+ "finishedAt": "2026-12-25T20:54:20.579Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten fällig**. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "baf7276f-60a0-4d96-b959-d63acfb929de"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q3",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lagebeziehung zwischen Gerade und Ebene untersuchen\n\nStell dir eine Höhlenvermessung vor. Noch bevor du einen Schnittpunkt ausrechnest, willst du wissen, ob eine Messlinie eine Gesteinsschicht überhaupt treffen kann.\n\n- **Schicht (Ebene):** E: 3x − y + 2z = 17\n- **Messlinie (Gerade):** g: x⃗ = (4 | 1 | 3) + t · (1 | 5 | 1)\n\n**Deine erste Idee:** Setz für t nacheinander 0, 1 und 2 ein und berechne für jeden dieser Punkte die linke Seite 3x − y + 2z. Was fällt dir auf, und was könnte das über die Lage von g zu E verraten?\n\nEine Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „erklär mir das“, dann gehen wir es gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "baf7276f-60a0-4d96-b959-d63acfb929de"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Für t = 0, 1, 2 bekomme ich die Punkte (4|1|3), (5|6|4) und (6|11|5), und 3x − y + 2z ergibt jedes Mal 17 (12−1+6, 15−6+8, 18−11+10). Ich vermute deshalb, dass g ganz in E liegt, weil alle drei Punkte die Ebenengleichung erfüllen.",
+   "coach": [
+    "Stimmt, alle drei Rechnungen passen, und deine Vermutung ist richtig: **g liegt ganz in E.**\n\nDeine Begründung lässt sich noch schärfen. Du hast drei Punkte geprüft, die Gerade hat aber unendlich viele. Das schauen wir uns jetzt an:\n\n1. Setz den **allgemeinen Geradenpunkt** (4 + t | 1 + 5t | 3 + t) in 3x − y + 2z ein und vereinfache. Was sagt dir das Ergebnis?\n2. Der Normalenvektor von E ist n⃗ = (3 | −1 | 2). Berechne das Skalarprodukt aus n⃗ und dem Richtungsvektor (1 | 5 | 1). Wie hängt das mit deinem Ergebnis aus 1. zusammen, und was bedeutet es geometrisch?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich setze den allgemeinen Punkt ein:\n3(4 + t) − (1 + 5t) + 2(3 + t) = 12 + 3t − 1 − 5t + 6 + 2t = 17 + 0·t = 17.\nDas t fällt weg, die Gleichung ist also für jedes t erfüllt. Damit liegt jeder Punkt von g in E, nicht nur die drei geprüften.\n\n2. n⃗ · (1 | 5 | 1) = 3·1 + (−1)·5 + 2·1 = 3 − 5 + 2 = 0.\nDas ist genau der Faktor vor t aus 1. Geometrisch steht der Richtungsvektor senkrecht auf dem Normalenvektor, g verläuft also parallel zu E. Weil zusätzlich der Stützpunkt (4|1|3) in E liegt (12 − 1 + 6 = 17), liegt g ganz in E. Läge er nicht in E, wäre g echt parallel und hätte keinen gemeinsamen Punkt mit E.",
+   "coach": [
+    "Das ist vollständig und sauber begründet. Du hast gezeigt, warum das t wegfällt, was das für die Richtung bedeutet und welche Rolle die Punktprobe spielt.\n\nJetzt ohne Hilfe und mit einer Ebene in **Parameterform**:\n\nE: x⃗ = (1 | 0 | 2) + r · (1 | 1 | 0) + s · (0 | 2 | 1)\n\nDazu zwei Geraden:\n\n- g: x⃗ = (2 | 1 | 0) + t · (2 | 1 | 1)\n- h: x⃗ = (3 | 1 | 4) + t · (1 | 3 | 1)\n\n**Welche Lage haben g und h jeweils zu E, und wie viele gemeinsame Punkte gibt es?** Begründe beides. Den Rechenweg wählst du selbst, und einen Schnittpunkt musst du nicht ausrechnen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bringe E zuerst in Koordinatenform, dafür bestimme ich n⃗ mit dem Kreuzprodukt der Spannvektoren:\n\nn⃗ = (1 | 1 | 0) × (0 | 2 | 1) = (1·1 − 0·2 | 0·0 − 1·1 | 1·2 − 1·0) = (1 | −1 | 2)\n\nKontrolle: n⃗ · (1 | 1 | 0) = 0 und n⃗ · (0 | 2 | 1) = 0, passt.\nMit dem Stützpunkt (1 | 0 | 2) ist 1 − 0 + 4 = 5, also **E: x − y + 2z = 5**.\n\n**Gerade g:**\nn⃗ · (2 | 1 | 1) = 2 − 1 + 2 = 3 ≠ 0.\nDie Richtung von g steht also nicht senkrecht auf n⃗, g ist damit nicht parallel zu E. **g schneidet E in genau einem Punkt.**\nProbe durch Einsetzen: (2 + 2t) − (1 + t) + 2t = 1 + 3t = 5 hat genau eine Lösung, t = 4/3.\n\n**Gerade h:**\nn⃗ · (1 | 3 | 1) = 1 − 3 + 2 = 0, also ist h parallel zu E oder liegt in E.\nPunktprobe mit (3 | 1 | 4): 3 − 1 + 8 = 10 ≠ 5. Der Stützpunkt liegt nicht in E.\n**h ist echt parallel zu E und hat keinen gemeinsamen Punkt mit E.**",
+   "coach": [
+    "Alles richtig: Normalenvektor, Koordinatenform, beide Lagen und die Anzahl der gemeinsamen Punkte. Besonders gut war, dass du bei h nach dem Skalarprodukt noch die Punktprobe gemacht hast, denn erst sie entscheidet zwischen „echt parallel“ und „liegt in E“.\n\n**„Lagebeziehung zwischen Gerade und Ebene untersuchen“ ist damit gemeistert und gespeichert.** 🎉\n\nAls Nächstes kommt **„Schnittpunkte von Geraden mit Ebenen berechnen“**. Bei g hast du mit t = 4/3 schon gut vorgearbeitet.\n\nWollen wir damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "24174bba-a654-5f81-8de3-ca5bd09d9b6f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schnittpunkte von Geraden mit Ebenen berechnen\n\nDie Idee kennst du schon: Du setzt den allgemeinen Geradenpunkt in die Ebenengleichung ein und löst nach t auf. Neu ist, das Ergebnis **geometrisch zu deuten**. Bei einem begrenzten Stück, etwa einer Leitung im Schiff, sagt dir der Wert von t auch, wo auf der Geraden der Treffpunkt liegt.\n\n**Von beiden Enden aus**\n\nEin gerades Leitungsstück im Schiff besteht aus den Punkten\n\nX(2 + 8t | 7 − 4t | 3 + 4t) mit 0 ≤ t ≤ 1.\n\n1. Wo trifft es die Wand E: 2x − y + z = 18?\n2. Welchen Anteil des Stücks legst du vom Ende bei t = 1 aus bis zur Wand zurück?\n\nSchreib deinen Rechenweg dazu und sag kurz, was dein t über die Lage des Treffpunkts verrät. Wenn du vorher ein Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich setze den allgemeinen Punkt in E ein:\n2(2 + 8t) − (7 − 4t) + (3 + 4t) = 18\n4 + 16t − 7 + 4t + 3 + 4t = 18\n24t = 18, also **t = 3/4**.\n\nEingesetzt ergibt das den Treffpunkt **S(8 | 4 | 6)**.\nProbe: 2·8 − 4 + 6 = 18, passt.\n\n2. Vom Ende bei t = 1 bis zur Wand ist es 1 − 3/4 = **1/4** des Stücks. Vom Anfang bei t = 0 aus wären es 3/4.\n\nZur Lage: Weil t = 3/4 zwischen 0 und 1 liegt, trifft das Leitungsstück selbst die Wand, nicht erst seine Verlängerung. Der Treffpunkt liegt näher am Ende bei t = 1.",
+   "coach": [
+    "Alles richtig: t = 3/4, S(8 | 4 | 6) und vom Ende aus ein Viertel des Stücks. Auch deine Deutung stimmt: Wegen 0 ≤ t ≤ 1 trifft schon das eingebaute Stück die Wand.\n\nJetzt noch eine zweite Situation, in der du genau hinschauen musst:\n\nEin gerades Leitungsstück beginnt bei **A(1 | 2 | 0)** und endet bei **B(3 | 3 | 2)**, alle Angaben in Dezimetern. Die Wand liegt in der Ebene **E: x + 2y + z = −4**.\n\n1. Wo trifft die Gerade durch A und B die Wand?\n2. Reicht das eingebaute Stück bis zur Wand? Falls nicht: An welchem Ende müsste man es verlängern, und um wie viele Dezimeter?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der Richtungsvektor ist B − A = (2 | 1 | 2), also hat die Gerade die Punkte X(1 + 2t | 2 + t | 2t). Eingesetzt in E:\n\n(1 + 2t) + 2(2 + t) + 2t = −4\n5 + 6t = −4, also **t = −3/2**\n\nDamit ist der Treffpunkt **S(−2 | 0,5 | −3)**.\nProbe: −2 + 2·0,5 − 3 = −4, passt.\n\n**2.** Nein, das Stück reicht nicht bis zur Wand. Zum eingebauten Stück gehören nur die Werte 0 ≤ t ≤ 1, und t = −3/2 liegt unter 0. Die Wand liegt also **hinter A**, von B aus gesehen in Gegenrichtung. Man muss deshalb am Ende A verlängern.\n\nDie Länge des Stücks ist |AB| = √(4 + 1 + 4) = 3 dm. Die Verlängerung ist das 1,5-Fache davon, also **4,5 dm**.\nKontrolle: S − A = (−3 | −1,5 | −3), und √(9 + 2,25 + 9) = √20,25 = 4,5.",
+   "coach": [
+    "Alles richtig: Schnittpunkt S(−2 | 0,5 | −3), Verlängerung am Ende A um 4,5 dm. Du hast sauber aus t = −3/2 abgelesen, auf welcher Seite die Wand liegt, und die Länge sogar auf zwei Wegen bestätigt.\n\n**„Schnittpunkte von Geraden mit Ebenen berechnen“ ist damit gemeistert und gespeichert.** 🎉\n\nAls Nächstes kommt **„Schnittpunkt von Gerade und Ebene berechnen“**. Dort geht es um lineare Gleichungssysteme und darum, ob ein Treffer in einer begrenzten Fläche liegt, etwa in einem Dreieck oder Parallelogramm.\n\nWollen wir weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "baf7276f-60a0-4d96-b959-d63acfb929de",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden Lernziele von heute sind gespeichert, das war richtig gute Arbeit.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, besonders wenn inzwischen mehr als 24 Stunden vergangen sind.\n\nBis bald und noch schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schnittpunkt von Gerade und Ebene berechnen\n\n**Die Frage dahinter:** Ein Laserschneider soll eine begrenzte Fläche treffen. Trifft der Strahl sie wirklich, oder nur die Ebene, in der sie liegt?\n\nDie Ebene hat die Punkte\n$$Y(7+8r \\mid 4+6q \\mid 8+4r+6q)$$\n\nDabei gehört $r=0,\\ q=0$ zum Eckpunkt $A(7\\mid4\\mid8)$. $r$ und $q$ geben an, welchen Anteil der beiden Kanten du von $A$ aus gehst.\n\nDer Strahl läuft auf der Geraden mit den Punkten\n$$X(9+t \\mid 9-t \\mid 10+2t)$$\n\n**Was ist deine erste Idee?**\n1. Wie würdest du den Punkt finden, an dem die Gerade die Ebene trifft?\n2. Woran könntest du danach an $r$ und $q$ erkennen, ob der Treffer im **Parallelogramm** liegt, das die beiden Kanten aufspannen?\n\nDu musst noch nichts fertig rechnen, eine Vermutung oder ein Ansatz reicht. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir es gemeinsam an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3256476b-ec65-4038-9f5a-a8808fbcf207"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Der Treffpunkt liegt auf beiden, also setze ich die Koordinaten gleich, $7+8r=9+t$, $4+6q=9-t$ und $8+4r+6q=10+2t$, und löse das Gleichungssystem nach $r$, $q$ und $t$. Im Parallelogramm liegt der Treffer vermutlich nur, wenn $r$ und $q$ beide zwischen 0 und 1 liegen (Ränder eingeschlossen), weil man dann höchstens eine ganze Kante weit geht.",
+   "coach": [
+    "**Genau richtig, beides.** Im Schnittpunkt liefern beide Darstellungen denselben Punkt, deshalb darfst du die Koordinaten gleichsetzen. So hast du drei Gleichungen für drei Unbekannte. Auch deine Bedingung stimmt, mit Rändern: $0\\le r\\le 1$ und $0\\le q\\le 1$, und zwar **beide gleichzeitig**.\n\nDann zieh deinen Plan jetzt durch:\n\n1. Löse dein System nach $t$, $r$ und $q$.\n2. Gib den Schnittpunkt $S$ an.\n3. Entscheide, ob $S$ im Parallelogramm liegt.\n4. Weitergedacht: Nimm statt des Parallelogramms nur das **Dreieck** aus dem Eckpunkt $A$ und den beiden Nachbarecken. Liegt $S$ auch darin? Überlege dir, welche Bedingung dafür an $r$ und $q$ gelten muss, und begründe sie kurz.\n\nSchick mir deinen Rechenweg, gern auch stichpunktartig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Aus den ersten beiden Gleichungen:\n- $7+8r=9+t \\Rightarrow r=\\frac{t+2}{8}$\n- $4+6q=9-t \\Rightarrow q=\\frac{5-t}{6}$\n\nIn die dritte eingesetzt:\n$8+4r+6q=10+2t$\n$8+\\frac{t+2}{2}+(5-t)=10+2t$\n$14-0{,}5t=10+2t$\n$4=2{,}5t \\Rightarrow t=1{,}6$\n\nDamit ist $r=\\frac{3{,}6}{8}=0{,}45$ und $q=\\frac{3{,}4}{6}=\\frac{17}{30}\\approx 0{,}567$.\n\n**Schnittpunkt:** $t$ in die Gerade eingesetzt gibt $S(10{,}6\\mid 7{,}4\\mid 13{,}2)$.\nProbe mit der Ebene: $7+8\\cdot0{,}45=10{,}6$, $4+6\\cdot\\frac{17}{30}=7{,}4$ und $8+1{,}8+3{,}4=13{,}2$. Passt.\n\n**Parallelogramm:** $r$ und $q$ liegen beide zwischen 0 und 1, also liegt $S$ darin.\n\n**Dreieck:** Hier muss $r\\ge0$, $q\\ge0$ und $r+q\\le1$ gelten. Die dritte Seite des Dreiecks verbindet die beiden Nachbarecken ($r=1,q=0$ und $r=0,q=1$), und auf dieser Strecke ist genau $r+q=1$. Auf der Seite von $A$ ist die Summe kleiner, dahinter größer.\nBei uns ist $r+q=\\frac{27}{60}+\\frac{34}{60}=\\frac{61}{60}>1$. Also liegt $S$ **nicht** im Dreieck, sondern ganz knapp hinter der dritten Seite, noch in der anderen Hälfte des Parallelogramms.",
+   "coach": [
+    "**Das war vollständig richtig.** Du hast:\n\n- den Ansatz selbst aufgestellt und sauber nach $t=1{,}6$, $r=0{,}45$ und $q=\\frac{17}{30}$ aufgelöst,\n- den Schnittpunkt $S(10{,}6\\mid7{,}4\\mid13{,}2)$ bestimmt und mit der Probe in der Ebene bestätigt,\n- den Treffer richtig gedeutet: im Parallelogramm, aber wegen $r+q=\\frac{61}{60}>1$ knapp außerhalb des Dreiecks,\n- die Bedingung $r+q\\le1$ mit der Seite zwischen den Nachbarecken begründet.\n\nBesonders gut ist, dass du sie nicht nur genannt, sondern auch erklärt hast. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.\n\nAls Nächstes käme **„Besondere Lagen von Geraden und Ebenen begründen“**: Was passiert, wenn es nicht genau einen Schnittpunkt gibt, oder wenn die Gerade besonders zur Ebene steht?\n\nSollen wir damit weitermachen, oder hast du noch Fragen zum Schnittpunkt?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3def350a-c01c-51c3-be74-b3de20ee53e1",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Besondere Lagen von Geraden und Ebenen begründen\n\nBisher gab es genau einen Treffer. Jetzt geht es um die Sonderfälle.\n\n**Beispiel:** Bei einer Führung im Laserschneider sollen **alle** Punkte der Geraden in der Ebene\n$$E:\\ 2x+3y-z=19$$\nliegen. Die Punkte der Führung sind\n$$X(5+3t \\mid 4-t \\mid h+3t)$$\n\nDie Höhe $h$ des Stützpunkts ist noch offen.\n\n**Probier es aus:**\n1. Setz die Geradenpunkte in die Ebenengleichung ein. Was passiert mit $t$?\n2. Für welches $h$ liegt die ganze Führung in der Ebene? Was sagt deine letzte Gleichung dann über $t$?\n3. Was bedeutet es geometrisch, wenn du ein anderes $h$ wählst, zum Beispiel $h=8$?\n\nSchreib deine Rechnung und deine Deutung in eigenen Worten auf. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einsetzen:**\n$2(5+3t)+3(4-t)-(h+3t)=19$\n$10+6t+12-3t-h-3t=19$\n$22-h=19$\n\nDas $t$ fällt komplett weg, weil $6t-3t-3t=0$.\n\n**2. Passendes $h$:** Die Gleichung stimmt genau für $h=3$. Dann steht da $19=19$. Das ist eine wahre Aussage ohne $t$, also erfüllt **jedes** $t$ die Ebenengleichung. Die ganze Führung liegt in $E$.\nProbe mit $t=1$: Der Punkt ist $(8\\mid3\\mid6)$, und $16+9-6=19$. Passt.\n\n**3. $h=8$:** Dann steht da $14=19$. Das ist für kein $t$ wahr, also gibt es keinen gemeinsamen Punkt. Die Gerade läuft echt parallel zur Ebene, neben ihr.\n\n**Begründung:** Dass $t$ wegfällt, liegt an der Richtung. Das Skalarprodukt aus Richtungsvektor und Normalenvektor ist\n$(3\\mid-1\\mid3)\\cdot(2\\mid3\\mid-1)=6-3-3=0$.\nDie Richtung steht also senkrecht auf dem Normalenvektor und verläuft damit parallel zur Ebene. $h$ verschiebt die Gerade nur nach oben oder unten und entscheidet, ob sie in der Ebene liegt ($h=3$) oder daneben (jedes $h\\neq3$).",
+   "coach": [
+    "**Alles richtig und gut begründet.** Du hast beide Fälle sauber getrennt ($19=19$ gilt für jedes $t$, $14=19$ für keines) und mit $\\vec u\\cdot\\vec n=0$ erklärt, warum $t$ wegfällt.\n\nDamit ist diese Aufgabe erledigt. Für das Lernziel fehlen noch ein paar Sonderlagen. Gegeben sind jetzt:\n\n$$E:\\ x+2y-2z=3 \\qquad\\text{und}\\qquad P(5\\mid11\\mid-6)$$\n\n**a)** Eine Gerade geht durch $P$ und hat den Richtungsvektor $\\begin{pmatrix}-2\\\\-4\\\\4\\end{pmatrix}$. Wie liegt sie zu $E$? Begründe das und bestimme den gemeinsamen Punkt bzw. die gemeinsamen Punkte.\n\n**b)** Eine zweite Gerade geht durch $P$ in Richtung $\\begin{pmatrix}4\\\\j\\\\3\\end{pmatrix}$. Für welches $j$ gibt es **nicht** genau einen Schnittpunkt? Wie liegt die Gerade dann zu $E$, und was gilt für alle anderen $j$?\n\n**c)** Kann irgendeine Gerade mit einer Ebene **genau zwei** Punkte gemeinsam haben? Begründe das allgemein, zum Beispiel an der Gleichung $m\\cdot t+b=0$, die beim Einsetzen entsteht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Richtungsvektor ist $(-2\\mid-4\\mid4)=-2\\cdot(1\\mid2\\mid-2)$, also ein Vielfaches des Normalenvektors von $E$. Die Gerade steht deshalb **senkrecht** auf $E$ und hat genau einen gemeinsamen Punkt mit der Ebene.\n\nEinsetzen von $(5-2t\\mid 11-4t\\mid -6+4t)$:\n$(5-2t)+2(11-4t)-2(-6+4t)=3$\n$39-18t=3 \\Rightarrow t=2$\n\nDer Schnittpunkt ist $(1\\mid3\\mid2)$. Probe: $1+6-4=3$. Passt.\n\n**b)** Einsetzen von $(5+4t\\mid 11+jt\\mid -6+3t)$:\n$(5+4t)+2(11+jt)-2(-6+3t)=3$\n$39+(2j-2)t=3$\n\nNicht genau eine Lösung gibt es nur, wenn der Faktor vor $t$ null ist, also für $j=1$. Dann steht da $39=3$. Das ist falsch, also gibt es keinen gemeinsamen Punkt, und die Gerade ist **echt parallel** zu $E$. Das passt zum Skalarprodukt $(4\\mid1\\mid3)\\cdot(1\\mid2\\mid-2)=4+2-6=0$.\n\nFür alle $j\\neq1$ gibt es genau einen Schnittpunkt, nämlich bei $t=\\frac{-36}{2j-2}=-\\frac{18}{j-1}$.\n\n**c)** Nein. Beim Einsetzen einer Geraden in eine Ebenengleichung kommt immer etwas der Form $m\\cdot t+b=0$ heraus, weil $t$ nur linear vorkommt. Dafür gibt es nur drei Fälle:\n- $m\\neq0$: genau eine Lösung $t=-\\frac{b}{m}$, also ein Schnittpunkt\n- $m=0$ und $b\\neq0$: keine Lösung, die Gerade ist echt parallel\n- $m=0$ und $b=0$: jedes $t$ ist Lösung, die Gerade liegt in der Ebene\n\nGenau zwei Lösungen kommen also nie vor. Wenn zwei verschiedene $t_1, t_2$ die Gleichung erfüllen, folgt durch Subtrahieren $m(t_1-t_2)=0$, also $m=0$ und damit auch $b=0$. Dann liegt schon die ganze Gerade in der Ebene.",
+   "coach": [
+    "**Sehr stark, alle drei Teile stimmen:**\n\n- **a)** Du hast die Richtung als $-2\\vec n$ erkannt, daraus die Senkrechte begründet und $t=2$ mit $S(1\\mid3\\mid2)$ bestimmt.\n- **b)** $j=1$ ist richtig, die Gerade ist dann echt parallel. Für alle anderen $j$ hast du den Schnittparameter $t=-\\frac{18}{j-1}$ angegeben.\n- **c)** Deine Begründung ist allgemein und lückenlos: Zwei Lösungen erzwingen $m=0$ und $b=0$.\n\nZusammen mit dem Führungsbeispiel beherrschst du dieses Lernziel nach meiner Einschätzung. Es ist gespeichert.\n\nAls Nächstes käme die **Prüfungsaufgabe „Führungen im Laserschneider“** mit 12 Punkten. Sie läuft wie eine schriftliche Arbeit: Du siehst alle Teile auf einmal, bearbeitest sie ohne Hilfen und gibst einmal komplett ab. Die Rückmeldung bekommst du danach.\n\nMöchtest du damit starten, oder hast du vorher noch Fragen zu den Sonderlagen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e75ec65a-9692-5871-b90b-fbebe38ae0c3",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Führungen im Laserschneider\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Vorher gibt es keine Hinweise und keine Zwischenkontrolle.\n\n---\n\nIm Modell eines Laserschneiders werden Führungen als Geraden betrachtet, alle Längen sind in Zentimetern angegeben.\n\n**A.** Zwei reelle Einstellungen $h$ und $k$ verändern die Führung mit Punkten $X(11+4t\\mid h-kt\\mid 9-2t)$. Bei welchen Einstellungen liegt sie ganz in $E: 3x+2y-z=44$? Leite das Wertepaar her und ordne die Lage für alle übrigen Einstellungen ein. Gib zur Kontrolle ein Beispiel für eine Einstellung ohne Treffer an.\n\n**B.** Der Arbeitsweg von $A(7\\mid6\\mid14)$ bis $B(12\\mid8\\mid13)$ verläuft geradlinig. Er lässt sich nur an beiden Enden gleich weit verlängern. Wo trifft seine Gerade die Ebene $E$? Leite her, welche Gesamtlänge der Arbeitsweg mindestens braucht, um den Treffer zu umfassen.\n\n**C.** Ein Parallelogramm hat Punkte $Y(14+8r+4q\\mid 7+12q\\mid 11+4r+4q)$ mit $0\\le r,q\\le1$. Vom Eckpunkt bei $r=q=0$ führen zwei Kanten zu den Nachbarecken. Die Verbindung dieser Nachbarecken teilt das Parallelogramm in zwei Dreiecke. Bestimme den Schnittpunkt der Geraden $X(16+3t\\mid 17-2t\\mid 14+t)$ mit der Ebene, in der das Parallelogramm liegt. Leite aus den gegebenen Koordinaten ab, in welchem der beiden Dreiecke er liegt oder ob er den begrenzten Bereich verfehlt.\n\n**D.** Für eine weitere Führung mit Punkten $X(11+2t\\mid 8+3t\\mid 12-t)$ und die Ebene $H: 2x-y+z=26$ steht im Protokoll nach dem Einsetzen $0=0$. Darunter steht: „Nur der Stützpunkt ist gemeinsam.“ Prüfe die Rechnung und deute ihr Ergebnis. Von einer anderen Führung sind nur zwei Werte bekannt: Bei $t=1$ und bei $t=4$ ergibt die linke Seite der Gleichung von $H$ jeweils $23$. Kann diese Führung die Ebene $H$ irgendwo treffen? Begründe.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Einsetzen in $E$:\n$3(11+4t)+2(h-kt)-(9-2t)=44$\n$24+2h+(14-2k)t=44$\n$(14-2k)\\,t+2h-20=0$\n\nGanz in $E$ liegt die Führung, wenn die Gleichung für jedes $t$ gilt. Dafür muss $14-2k=0$ **und** $2h-20=0$ sein, also $k=7$ und $h=10$.\n\nAlle übrigen Einstellungen:\n- $k=7,\\ h\\neq10$: kein Treffer, die Gerade ist echt parallel zu $E$.\n- $k\\neq7$ ($h$ beliebig): genau ein Schnittpunkt, bei $t=\\frac{10-h}{7-k}$.\n\nBeispiel ohne Treffer: $k=7,\\ h=0$ führt auf $-20=0$, das ist falsch.\n\n**B.** Gerade: $X(7+5s\\mid 6+2s\\mid 14-s)$, dabei ist $s=0$ der Punkt $A$ und $s=1$ der Punkt $B$.\n$3(7+5s)+2(6+2s)-(14-s)=44$\n$19+20s=44 \\Rightarrow s=1{,}25$\n\nTreffpunkt: $T(13{,}25\\mid 8{,}5\\mid 12{,}75)$. Probe: $39{,}75+17-12{,}75=44$. Passt.\n\nLänge: $|\\overline{AB}|=\\sqrt{25+4+1}=\\sqrt{30}$. Der Treffer liegt wegen $s=1{,}25>1$ hinter $B$, um $0{,}25$ Weglängen. Weil beide Enden gleich weit verlängert werden, muss auch vor $A$ um $0{,}25$ verlängert werden, der Bereich ist also mindestens $-0{,}25\\le s\\le 1{,}25$.\n\nMindestlänge: $1{,}5\\cdot\\sqrt{30}\\approx 8{,}22$ cm.\n\n**C.** Gleichsetzen:\n(1) $14+8r+4q=16+3t$\n(2) $7+12q=17-2t$\n(3) $11+4r+4q=14+t$\n\nAus (2): $q=\\frac{5-t}{6}$.\n(1) minus $2\\cdot$(3): $-8-4q=-12+t$, also $q=1-\\frac t4$.\nGleichsetzen: $10-2t=12-3t$, also $t=2$. Damit $q=0{,}5$, und aus (3): $4r=16-11-2=3$, also $r=0{,}75$.\n\nSchnittpunkt: $S(22\\mid13\\mid16)$. Probe mit $r,q$: $14+6+2=22$, $7+6=13$, $11+3+2=16$. Passt.\n\nLage: $0\\le r,q\\le1$, also liegt $S$ im Parallelogramm. Die Verbindung der Nachbarecken ($r=1,q=0$ und $r=0,q=1$) ist die Strecke mit $r+q=1$. Hier ist $r+q=1{,}25>1$. Also liegt $S$ **im Dreieck, das dem Eckpunkt $r=q=0$ gegenüberliegt** (mit der Ecke $r=q=1$), nicht im Dreieck an diesem Eckpunkt.\n\n**D.** Rechnung prüfen:\n$2(11+2t)-(8+3t)+(12-t)=26$\n$22+4t-8-3t+12-t=26$\n$26=26$, also $0=0$.\n\nDie Rechnung stimmt, die Deutung im Protokoll ist aber falsch. $0=0$ gilt für **jedes** $t$, also liegt die ganze Gerade in $H$. Es sind unendlich viele Punkte gemeinsam, nicht nur der Stützpunkt (der gehört zu $t=0$ und ist nur einer davon).\n\nAndere Führung: Sie ist eine Gerade, $t$ kommt also nur linear vor, und die linke Seite hat die Form $m\\cdot t+c$. Aus $m+c=23$ und $4m+c=23$ folgt durch Subtrahieren $3m=0$, also $m=0$ und $c=23$. Die linke Seite ist damit für jedes $t$ gleich $23$ und nie $26$. Die Führung kann $H$ **nirgends** treffen, sie verläuft echt parallel zu $H$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und die Prüfung ist als bestanden gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Wertepaar $h=10,\\ k=7$ aus beiden Bedingungen hergeleitet, alle übrigen Fälle vollständig eingeordnet, passendes Beispiel ohne Treffer. |\n| **B** | 3 / 3 | Schnittpunkt $T(13{,}25\\mid8{,}5\\mid12{,}75)$ richtig. Du hast $s=1{,}25$ nicht als Länge gelesen, sondern beidseitig verlängert: $1{,}5\\sqrt{30}\\approx8{,}22$ cm. |\n| **C** | 3 / 3 | $S(22\\mid13\\mid16)$ mit $r=0{,}75$, $q=0{,}5$. Wegen $r+q>1$ richtig dem Dreieck gegenüber der Ausgangsecke zugeordnet. |\n| **D** | 3 / 3 | $0=0$ geprüft und richtig gedeutet. Für die zweite Führung allgemein begründet, dass die linke Seite konstant $23$ ist. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt im Kern überall mit ihr überein. In D argumentiert sie mit „drei Schritte, also $3m=0$“, was genau deiner Subtraktion entspricht.\n\nAls Nächstes käme **„Punkt-Gerade-Abstände im Raum bestimmen“**: Wie findest du die kürzeste Verbindung von einem Punkt zu einer Geraden?\n\nSollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e2fa5f91-3bd1-5e0b-90e6-389acfefeeeb",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3256476b-ec65-4038-9f5a-a8808fbcf207",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 15.1
+   }
+  }
+ ]
+}

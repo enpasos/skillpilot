@@ -1,0 +1,1487 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "1c2e1d12-829f-588d-83c9-14acc7fda03b",
+ "label": "reading-sums-and-products-from-two-graphs",
+ "title": "Summen und Produkte aus zwei Graphen lesen",
+ "taskId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+ "contentSha256": "sha256:b85cde8e16362af038e0ca0102343b7ee08a665a6709e606a8a90eefe7ee35e7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7fbe87646182825923431d5aeec4a1989cd710a6e191668457d4aba828921ff4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "long-term-behaviour-of-exponential-and-power-functions",
+   "stationary-distributions-and-limits-of-matrix-powers",
+   "reading-sums-and-products-from-two-graphs",
+   "the-chain-rule-when-the-inner-derivative-varies",
+   "linear-independence-of-vectors",
+   "the-centroid-as-the-average-of-three-vertex-positions",
+   "the-natural-logarithm-and-the-boundary-of-its-domain",
+   "strictly-increasing-functions-and-horizontal-tangents",
+   "two-growth-forecasts-based-on-uncertain-measurements"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 131,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-lk/manual/walk-manual-transcript-131.json",
+   "finalSha256": "sha256:e530029b87af3a33234207351bc31519b27772a9e01ff45fc9fd11a67eb7675a",
+   "sha256": "sha256:0b664c37d25df501e84db08bde42c57312b9f18f51b6d6df8a56995ebe2eacc7",
+   "bytes": 450012,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 135,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 37,
+   "firstGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 36
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+     "completed": true,
+     "turn": 40,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+     "completed": true,
+     "turn": 43,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+     "completed": true,
+     "turn": 47,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+     "completed": true,
+     "turn": 49,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d0475ed5-cb6f-5694-9501-a1c94288d65a",
+     "completed": true,
+     "turn": 51,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 5,
+   "stoppedAtGoalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:a4322aaf4caac135186f5d8d93d0271324ad08cff84cda2ba732f0bb01182b56",
+    "rubricRevision": "sha256:df3efe0269e5ec51de55a71e2a38448fd5a12807c4088d6a2096eee3185f6b7b",
+    "fingerprint": "sha256:6eb3924bc2fbe051e6657b9a84fd286d073ed443eadc2f950865b1da4c37f2a3",
+    "passedAt": "2026-12-25T18:19:58.375945Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 52,
+   "taskCoverage": 0.988,
+   "handedInTurn": 53,
+   "evaluatedInTurn": 53,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 53,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 53,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:a4322aaf4caac135186f5d8d93d0271324ad08cff84cda2ba732f0bb01182b56",
+    "rubricRevision": "sha256:df3efe0269e5ec51de55a71e2a38448fd5a12807c4088d6a2096eee3185f6b7b",
+    "fingerprint": "sha256:6eb3924bc2fbe051e6657b9a84fd286d073ed443eadc2f950865b1da4c37f2a3",
+    "passedAt": "2026-12-25T18:19:58.375945Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+   "toTitle": "Eigenschaften von Funktionsverkettungen graphisch begründen (LK)",
+   "to": {
+    "block": "the-chain-rule-when-the-inner-derivative-varies",
+    "unitId": "b82ce573-cdd7-5cca-bc64-02bf6f5200fe"
+   },
+   "turn": 54,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 36,
+   "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 50,
+   "goalId": "d0475ed5-cb6f-5694-9501-a1c94288d65a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:15:13.375Z",
+   "endedAt": "2026-12-25T18:17:31.789Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:17:32.902Z",
+   "endedAt": "2026-12-25T18:20:17.849Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ebc41c8b-5754-5161-9b07-f4525b9fd9b4": "Eigenschaften von Funktionssummen graphisch begründen (LK)",
+  "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85": "Eigenschaften von Funktionsprodukten graphisch begründen (LK)",
+  "c23c4364-b5ea-513a-9d78-76bf7f113d1b": "Visualisierung für komplexe Situation entwerfen (LK)",
+  "55fa9261-c48e-5f0a-8821-20fe0ca6507d": "Mehrere Darstellungen kombinieren (LK)",
+  "d0475ed5-cb6f-5694-9501-a1c94288d65a": "Aussagekraft und Grenzen diskutieren (LK)",
+  "acf1f175-13e9-5f7d-ab81-06ca890298a7": "Zwei Spuren eines Mischpults",
+  "91311908-9209-58e4-8429-99dad9df546d": "Eigenschaften von Funktionsverkettungen graphisch begründen (LK)",
+  "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75": "Kettenregel beim Ableiten anwenden (LK)"
+ },
+ "cost": {
+  "coachUsd": 1.0574,
+  "learnerUsd": 0.2055,
+  "totalUsd": 1.2629
+ },
+ "startedAt": "2026-12-25T18:15:13.375Z",
+ "finishedAt": "2026-12-25T18:20:17.849Z",
+ "transcript": [
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften von Funktionssummen graphisch begründen (LK)\n\nHier geht es darum, aus zwei Graphen den Graphen ihrer Summe $h(x)=f(x)+g(x)$ zu entwickeln und seine Eigenschaften allein aus den beiden Verläufen zu begründen.\n\n**Wo liegt der Knick?**\n\nBeide Graphen verlaufen zwischen $x=12$ und $x=18$:\n\n- **$f$** fällt auf dem ganzen Abschnitt gleichmäßig, also geradlinig, von $15$ auf $-3$.\n- **$g$** bleibt bis $x=15$ auf der Höhe $-6$ und steigt dann gleichmäßig bis zur Höhe $9$ bei $x=18$.\n\n1. Zeichne $f$, $g$ und die Summe $h$ in ein gemeinsames Koordinatensystem.\n2. Gib die Eckpunkte des Summengraphen an und begründe, wie er dazwischen verläuft.\n3. Begründe, ob der Summengraph die $x$-Achse durchquert oder nur berührt.\n\nSchick mir am besten ein Foto deiner Skizze zusammen mit deinen Begründungen. Wenn du erst eine Idee besprechen oder eine Erklärung an einem anderen Beispiel haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c23c4364-b5ea-513a-9d78-76bf7f113d1b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Eigenschaften von Funktionssummen graphisch begründen (LK)**\n\nDie Leitfrage: Was kannst du über h(x) = f(x) + g(x) sagen, wenn du nur die Graphen von f und g kennst? Der Schlüssel ist, an **derselben Stelle x** die beiden Höhen **mit Vorzeichen** zu addieren.\n\nProbier das gleich aus. Beide Graphen verlaufen zwischen benachbarten Stellen geradlinig:\n\n| x | 4 | 6 | 8 |\n|---|---|---|---|\n| f(x) | 9 | 8 | 0 |\n| g(x) | −9 | 5 | 7 |\n\n1. Durch welche Eckpunkte verläuft der Graph von h, und wie sieht er dazwischen aus? Begründe das kurz.\n2. Wo ist h am größten? Kannst du das allein daran erkennen, wo f oder g am größten ist?\n3. Wo hat h eine Nullstelle, und was bedeutet das für die Höhen von f und g?\n\nDu kannst in Worten antworten oder deine Skizze als Foto schicken. Falls dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c23c4364-b5ea-513a-9d78-76bf7f113d1b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Höhen an jeder Stelle mit Vorzeichen addiert:\n\n**1. Eckpunkte**\n- h(4) = 9 + (−9) = 0\n- h(6) = 8 + 5 = 13\n- h(8) = 0 + 7 = 7\n\nh verläuft also durch (4|0), (6|13) und (8|7), und dazwischen geradlinig. Auf jedem Abschnitt ändern sich f und g gleichmäßig, also haben beide eine konstante Steigung. Die Steigung von h ist dann die Summe davon und damit auch konstant:\n- von 4 bis 6: −0,5 + 7 = 6,5 (Probe: 0 + 2 · 6,5 = 13 ✓)\n- von 6 bis 8: −4 + 1 = −3 (Probe: 13 − 2 · 3 = 7 ✓)\n\n**2. Größter Wert**\nh ist bei x = 6 am größten, mit 13, weil h davor steigt und danach fällt. An den Maxima von f und g allein kann man das nicht erkennen: f ist bei x = 4 am größten und g bei x = 8. Bei x = 6 hat keine der beiden ihr Maximum, aber die Summe ist dort am größten.\n\n**3. Nullstelle**\nh hat bei x = 4 eine Nullstelle. Dort sind f und g entgegengesetzt gleich, also f(4) = 9 und g(4) = −9. Sie müssen dafür nicht selbst null sein. Weitere Nullstellen gibt es zwischen 4 und 8 nicht, weil h nach x = 4 positiv bleibt. Über Stellen außerhalb dieses Bereichs weiß ich aus der Tabelle nichts.",
+   "coach": [
+    "Alles richtig, auch die Begründungen. Besonders gut: Du hast erklärt, warum h zwischen den Eckpunkten geradlinig verläuft, und dass die größten Werte von f und g nicht verraten, wo h am größten ist.\n\nJetzt ein Schritt weiter: Die Knicke liegen nicht mehr bei beiden Graphen offensichtlich an denselben Stellen, und am Ende rechnest du rückwärts.\n\n**Wo liegt der Knick?**\nDie erste Linie (f) fällt zwischen x = 12 und x = 18 gleichmäßig von 15 auf −3. Die zweite (g) bleibt bis x = 15 auf Höhe −6 und steigt dann gleichmäßig bis zur Höhe 9 bei x = 18.\n\n1. Beschreibe den Summengraphen h = f + g durch seine Eckpunkte. Begründe, ob er die Achse durchquert oder nur berührt.\n2. Skizziere f, g und h in ein gemeinsames Koordinatensystem und schick mir ein Foto davon.\n3. Nun eine andere Summe s = f + k, mit demselben f wie oben. Der Graph von s ist die Strecke von (12|11) nach (18|2). Wie verläuft k? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Summengraph h = f + g**\n\nf fällt von (12|15) nach (18|−3), die Steigung ist also −3. Damit ist f(15) = 6. g bleibt bis x = 15 bei −6 und steigt dann mit der Steigung 15 : 3 = 5.\n\n- h(12) = 15 + (−6) = 9\n- h(15) = 6 + (−6) = 0\n- h(18) = −3 + 9 = 6\n\nh verläuft geradlinig von (12|9) nach (15|0) und weiter nach (18|6). Der Knick liegt bei x = 15, weil g dort knickt. f hat keinen Knick, also kann sich nur dort die Steigung von h ändern.\n\nh **berührt** die x-Achse bei x = 15 nur und durchquert sie nicht. Links davon ist die Steigung −3, rechts −3 + 5 = 2. h fällt also auf 0 und steigt danach wieder, ohne negativ zu werden.\n\n**2. Skizze**\n\nEin Foto habe ich nicht, ich habe die Graphen stattdessen in GeoGebra gezeichnet. Eingegeben habe ich:\n\n- `f(x) = If(12 <= x <= 18, 15 - 3(x - 12))`\n- `g(x) = If(12 <= x < 15, -6, 15 <= x <= 18, -6 + 5(x - 15))`\n- `h(x) = f(x) + g(x)`\n\nZu sehen ist: f ist eine fallende Strecke und schneidet die Achse bei x = 17. g ist erst waagerecht bei −6, steigt ab x = 15 und schneidet die Achse bei x = 16,2. h sieht wie ein schiefes V aus, dessen Spitze bei (15|0) auf der Achse liegt.\n\n**3. Wie verläuft k?**\n\nEs ist k = s − f, also rechne ich an jeder Stelle die Höhen minus:\n\n- k(12) = 11 − 15 = −4\n- k(18) = 2 − (−3) = 5\n\ns und f sind beide auf dem ganzen Abschnitt geradlinig, also ist es auch ihre Differenz. k ist damit die Strecke von (12|−4) nach (18|5), ohne Knick. Probe mit den Steigungen: s hat −9 : 6 = −1,5, und −1,5 − (−3) = 1,5. Für k gilt ebenfalls 9 : 6 = 1,5 ✓",
+   "coach": [
+    "Auch das stimmt vollständig. Du hast den Knick richtig begründet, sauber erkannt, dass h die Achse nur berührt, und k korrekt zurückgerechnet. Die GeoGebra-Darstellung passt zu deinen Werten.\n\nEins fehlt noch: ein Fall, in dem **beide** Graphen knicken, und zwar an verschiedenen Stellen. Löse ihn bitte ohne GeoGebra.\n\nBeide Graphen bestehen aus zwei Strecken zwischen x = 0 und x = 8:\n\n- f verläuft von (0|2) nach (3|−1) und weiter nach (8|4).\n- g verläuft von (0|−4) nach (5|1) und weiter nach (8|−2).\n\n1. Skizziere h = f + g von Hand. Falls ein Foto nicht klappt, beschreibe deine Skizze mit Eckpunkten und dem Verlauf dazwischen.\n2. Wo ist h null? Welche Werte haben f und g dort?\n3. Jemand behauptet: „Wo f oder g knickt, hat auch h seinen höchsten oder tiefsten Punkt.“ Was sagst du dazu?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. h = f + g**\n\nZuerst brauche ich die Werte an allen Knickstellen, also auch die vom jeweils anderen Graphen:\n\n- Steigungen von f: −1 bis x = 3, danach +1. Also ist f(5) = 1.\n- Steigungen von g: +1 bis x = 5, danach −1. Also ist g(3) = −1.\n\n| x | 0 | 3 | 5 | 8 |\n|---|---|---|---|---|\n| f(x) | 2 | −1 | 1 | 4 |\n| g(x) | −4 | −1 | 1 | −2 |\n| h(x) | −2 | −2 | 2 | 2 |\n\nMeine Skizze: waagerecht auf Höhe −2 von (0|−2) bis (3|−2), dann geradlinig steigend bis (5|2), dann waagerecht auf Höhe 2 bis (8|2). Es sieht aus wie eine Stufe mit schräger Flanke.\n\nProbe mit den Steigungen: −1 + 1 = 0, dann 1 + 1 = 2, dann 1 − 1 = 0 ✓\n\n**2. Nullstelle**\n\nZwischen x = 3 und x = 5 gilt h(x) = −2 + 2(x − 3), also ist h(4) = 0. Das ist die einzige Nullstelle. Dort ist f(4) = −1 + 1 = 0 und g(4) = −4 + 4 = 0. Hier sind also beide selbst null. Das ist aber ein Sonderfall, denn für h = 0 reicht es, dass die Höhen entgegengesetzt gleich sind, wie beim ersten Beispiel mit 9 und −9.\n\n**3. Behauptung**\n\nAllgemein stimmt sie nicht. In diesem Beispiel hat h zwar bei x = 3 den tiefsten Wert −2 und bei x = 5 den höchsten Wert 2. Diese Werte nimmt h aber genauso auf den ganzen Abschnitten [0; 3] und [5; 8] an, also nicht nur an den Knickstellen.\n\nGegenbeispiel auf [−1; 1]: f ist bis x = 0 null und steigt danach mit Steigung 1, und g(x) = 2x. Dann ist h(−1) = −2, h(0) = 0 und h(1) = 3. f knickt bei x = 0, h steigt dort aber einfach weiter (erst mit Steigung 2, dann mit 3). Dort liegt also weder ein höchster noch ein tiefster Punkt. Entscheidend ist, ob die Summe der Steigungen ihr Vorzeichen wechselt, und nicht, ob f oder g knickt.",
+   "coach": [
+    "Alle drei Antworten stimmen. Du hast zuerst die fehlenden Werte g(3) und f(5) bestimmt, beide Nullwerte bei x = 4 als Sonderfall erkannt und die Behauptung mit einem passenden Gegenbeispiel widerlegt.\n\nNach meiner Einschätzung **beherrschst du „Eigenschaften von Funktionssummen graphisch begründen“, und das ist jetzt gespeichert.** 🎉\n\nAls Nächstes käme dasselbe für **Produkte**: „Eigenschaften von Funktionsprodukten graphisch begründen (LK)“. Da spielen Vorzeichen und Nullstellen eine ganz andere Rolle als bei der Summe.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen zu den Summen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eigenschaften von Funktionsprodukten graphisch begründen (LK)**\n\nJetzt geht es um p(x) = f(x) · g(x). Wieder rechnest du an jeder Stelle mit beiden Höhen, nur eben mal statt plus. Überleg dir dabei, was davon sich gegenüber der Summe ändert.\n\n**Zwei Faktoren wechseln das Vorzeichen**\nEine Gerade f hat bei x = 22 die Höhe null und steigt je Schritt nach rechts um eine Einheit. Eine zweite Gerade g schneidet die Achse bei x = 28 und fällt je Schritt nach rechts um eine halbe Einheit.\n\n1. Wie liegt der Produktgraph zur x-Achse: links von den Schnittstellen, zwischen ihnen und rechts davon? Begründe.\n2. Vergleiche bei x = 27 die Höhe des Produkts mit der Höhe der ersten Geraden. Was bewirkt der zweite Faktor dort?\n3. Skizziere den Produktgraphen. Welche Form hat er, und warum?\n\nDu kannst deine Skizze auch wieder in Worten beschreiben. Wenn du lieber zuerst ein Beispiel erklärt haben möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c23c4364-b5ea-513a-9d78-76bf7f113d1b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lage zur x-Achse**\n\nEs ist f(x) = x − 22 und g(x) = −0,5 · (x − 28). Beim Produkt kommt es auf die Vorzeichen an:\n\n| Bereich | f | g | p = f · g |\n|---|---|---|---|\n| x < 22 | − | + | − (unter der Achse) |\n| 22 < x < 28 | + | + | + (über der Achse) |\n| x > 28 | + | − | − (unter der Achse) |\n\nBei x = 22 und x = 28 ist p = 0, weil dort jeweils ein Faktor null ist. Anders als bei der Summe reicht das schon, der andere Graph ist dabei egal.\n\n**2. Stelle x = 27**\n\nf(27) = 5 und g(27) = 0,5, also p(27) = 2,5. Der zweite Faktor halbiert hier die Höhe von f. Er liegt zwischen 0 und 1 und staucht deshalb: p bleibt positiv, liegt aber näher an der Achse als f.\n\n**3. Skizze in Worten**\n\n| x | 20 | 22 | 24 | 25 | 26 | 28 | 30 |\n|---|---|---|---|---|---|---|---|\n| p(x) | −8 | 0 | 4 | 4,5 | 4 | 0 | −8 |\n\nDer Graph ist eine nach unten geöffnete Parabel mit den Nullstellen 22 und 28 und dem Scheitel (25|4,5).\n\nSie ist eine Parabel, weil p(x) = −0,5 · (x − 22)(x − 28) ist. Beim Ausmultiplizieren entsteht −0,5x², also ein quadratischer Term mit negativem Vorfaktor. Der Scheitel liegt aus Symmetriegründen in der Mitte zwischen den Nullstellen.\n\nProbe: Die Werte bei 24 und 26 sowie bei 20 und 30 sind jeweils gleich, das passt zur Symmetrie um x = 25.",
+   "coach": [
+    "Alles richtig: die Vorzeichenbereiche, die Stauchung bei x = 27 und die Begründung für die Parabel.\n\nEin paar Fälle hast du noch nicht gezeigt. Bearbeite dazu bitte diese Aufgabe, wieder ohne GeoGebra. Beide Graphen laufen von x = 0 bis x = 8:\n\n- f ist die Strecke von (0|−3) nach (8|1).\n- g verläuft waagerecht von (0|−2) nach (4|−2) und dann geradlinig weiter nach (8|2).\n\n1. Skizziere p = f · g von Hand oder beschreibe deine Skizze. Wo verläuft p geradlinig, wo gekrümmt, und warum?\n2. Wo ist p null, wo positiv, wo negativ? Durchquert p die Achse?\n3. An welchen Stellen ist p genauso hoch wie f? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verlauf von p = f · g**\n\nEs ist f(x) = 0,5x − 3. Für g gilt bis x = 4: g(x) = −2, danach g(x) = x − 6 (Steigung 1).\n\n- Von 0 bis 4: p(x) = −2 · (0,5x − 3) = 6 − x. Das ist geradlinig, weil ein Faktor konstant ist. f wird nur mit −2 gestreckt und gespiegelt.\n- Von 4 bis 8: p(x) = (0,5x − 3)(x − 6) = 0,5 · (x − 6)². Das ist gekrümmt (ein Parabelstück), weil sich beide Faktoren linear ändern und dabei x² entsteht.\n\n| x | 0 | 2 | 4 | 5 | 6 | 7 | 8 |\n|---|---|---|---|---|---|---|---|\n| f(x) | −3 | −2 | −1 | −0,5 | 0 | 0,5 | 1 |\n| g(x) | −2 | −2 | −2 | −1 | 0 | 1 | 2 |\n| p(x) | 6 | 4 | 2 | 0,5 | 0 | 0,5 | 2 |\n\nSkizze in Worten: Eine Strecke fällt von (0|6) nach (4|2). Daran schließt ein nach oben geöffneter Parabelbogen mit Scheitel (6|0) an, der bis (8|2) wieder steigt. Bei x = 4 ist ein leichter Knick, denn die Steigung ist links −1 und rechts beginnt die Parabel mit −2.\n\n**2. Nullstellen und Vorzeichen**\n\np ist nur bei x = 6 null, dort sind sogar f und g beide null. Überall sonst ist p positiv, weil f und g dasselbe Vorzeichen haben (links von 6 beide negativ, rechts beide positiv). p ist also nirgends negativ. Die Achse wird nur berührt und nicht durchquert, weil beide Faktoren bei x = 6 gleichzeitig das Vorzeichen wechseln.\n\n**3. Wo ist p genauso hoch wie f?**\n\nf · g = f heißt f · (g − 1) = 0. Also muss f = 0 oder g = 1 sein.\n\n- f = 0 bei x = 6 (p = f = 0)\n- g = 1 bei x = 7 (p = f = 0,5)\n\nBis x = 4 ist g = −2 und f nicht null, dort gibt es also keine solche Stelle. Probe: f(7) = 0,5 und p(7) = 0,5 · 1² = 0,5 ✓",
+   "coach": [
+    "Alles stimmt, auch der Knick bei x = 4 (Steigung links −1, rechts −2). Du hast sauber begründet, wann p geradlinig oder gekrümmt ist und warum p die Achse nur berührt. Deine Umformung zu f · (g − 1) = 0 ist eine elegante Lösung für die dritte Frage.\n\nNach meiner Einschätzung **beherrschst du „Eigenschaften von Funktionsprodukten graphisch begründen“, und das ist gespeichert.** 🎉\n\nAls Nächstes schlägt SkillPilot „Visualisierung für komplexe Situation entwerfen (LK)“ vor. Dabei entwirfst du für ein anspruchsvolles Problem selbst eine passende Darstellung und begründest deine Wahl.\n\nSollen wir damit weitermachen, oder möchtest du noch bei Summen und Produkten bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c5e2ed1-4efb-5bdb-a8e5-fe830eb92c85",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c23c4364-b5ea-513a-9d78-76bf7f113d1b"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Visualisierung für komplexe Situation entwerfen (LK)**\n\nHier gibt es selten die eine richtige Darstellung. Entscheidend ist, welche Frage sie beantworten soll, was dafür auf die Achsen gehört, was der Parameter ist und was die Darstellung *nicht* zeigt.\n\n**Welches Porto lohnt sich?**\nTarif A kostet je Brief 90 Cent. Tarif B gibt es in zwei Fassungen: Man zahlt einmalig 240 Cent und dazu je Brief entweder 50 Cent oder 60 Cent.\n\n1. Entwirf eine beschriftete Darstellung, an der man für beide Fassungen abliest, ab welcher Briefzahl B günstiger ist als A.\n2. Begründe, warum du diese Darstellung gewählt hast. Was wäre mit einer anderen schlechter oder gar nicht zu sehen?\n3. Nenne eine Information über die Briefe, die in deiner Darstellung nicht vorkommt.\n\nBeschreib den Entwurf so genau, dass man ihn nachzeichnen könnte (Achsen, Größen, Einheiten, Linien), oder schick eine Skizze. Wenn du erst ein Beispiel erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91311908-9209-58e4-8429-99dad9df546d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine beiden Ziele zu Summen und Produkten sind gespeichert. Die Porto-Aufgabe ist noch offen.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“, denn die jetzige Lernsitzung gilt nur 24 Stunden. Schöne Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Visualisierung für komplexe Situation entwerfen (LK)**\n\nEs geht darum, für eine Fragestellung die passende Darstellung zu entwerfen und deine Wahl zu begründen. Dieselbe Situation kann nämlich verschiedene Bilder brauchen.\n\n**Ein kurzes Beispiel:** Von 84 ungelesenen Seiten liest du täglich $k$ Seiten. Nach $t$ Tagen sind noch $B(t)=84-kt$ übrig.\n\n- **„Wie viele Seiten sind an einem bestimmten Tag noch da?“** Trage $t$ waagerecht und $B$ senkrecht auf, mit je einer beschrifteten Strecke pro Lesetempo $k$.\n- **„Wie hängt die Dauer vom Lesetempo ab?“** Trage $k$ waagerecht und die Dauer $\\frac{84}{k}$ senkrecht auf. Den Bestand an einzelnen Tagen sieht man dann nicht mehr.\n\n**Jetzt du: Welches Porto lohnt sich?**\n\nTarif A kostet je Brief 90 Cent. Tarif B gibt es in zwei Fassungen: einmalig 240 Cent und dazu je Brief entweder 50 Cent oder 60 Cent.\n\n1. Entwirf eine beschriftete Darstellung, an der man für **beide** Fassungen abliest, ab welcher Briefzahl B günstiger ist als A.\n2. Begründe daran die ersten günstigen Briefzahlen.\n3. Begründe kurz, warum du diese Darstellung gewählt hast.\n4. Nenne eine Information über die Briefe, die in deiner Darstellung nicht vorkommt.\n\nDu kannst eine Skizze als Foto schicken oder sie in Worten beschreiben (Achsen, Linien, markante Punkte). Wenn du erst eine Erklärung möchtest oder an diesem Ziel schon etwas gelöst hast, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91311908-9209-58e4-8429-99dad9df546d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Darstellung (Skizze in Worten):**\n- Waagerechte Achse: Briefzahl n von 0 bis 12. Senkrechte Achse: Gesamtkosten in Cent von 0 bis 1100.\n- Drei Punktreihen (nur ganze n, weil es keine halben Briefe gibt), zur besseren Sicht dünn gestrichelt verbunden:\n  - A(n) = 90n, Start bei (0 | 0)\n  - B50(n) = 240 + 50n, Start bei (0 | 240)\n  - B60(n) = 240 + 60n, Start bei (0 | 240)\n- Markiert sind die Schnittpunkte (6 | 540) für A und B50 sowie (8 | 720) für A und B60.\n\nB ist dort günstiger, wo seine Punkte **unter** denen von A liegen.\n\n**Erste günstige Briefzahlen:**\n- B50: 240 + 50n < 90n, also 240 < 40n und n > 6. Bei 6 Briefen kosten beide 540 Cent, **ab 7 Briefen** ist B günstiger (590 < 630).\n- B60: 240 + 60n < 90n, also 240 < 30n und n > 8. Bei 8 Briefen kosten beide 720 Cent, **ab 9 Briefen** ist B günstiger (780 < 810).\n\n**Warum diese Darstellung:** Beide Fassungen werden mit derselben Linie A verglichen, deshalb passen alle drei in ein Bild. Man sieht die Wechselstellen direkt und kann auch ablesen, was es jeweils kostet. Außerdem sieht man, dass der teurere Briefpreis bei B60 den Wechsel nach hinten schiebt, weil die Linie steiler ist.\n\n**Was nicht vorkommt:** Gewicht und Format der Briefe. Ich nehme an, dass alle Briefe in dieselbe Portostufe fallen. Auch der Zeitraum fehlt, also in welcher Zeit die Briefe verschickt werden und ob die 240 Cent z. B. jeden Monat neu fällig wären.",
+   "coach": [
+    "**Alles richtig. Nach meiner Einschätzung beherrschst du das Lernziel, und es ist so gespeichert.**\n\n- **Darstellung:** Achsen, Größen und Einheiten sind klar, beide Fassungen stehen gemeinsam mit A in einem Bild. Dass du nur ganze Briefzahlen zulässt und die gestrichelte Linie bloß als Sehhilfe nutzt, ist sehr sauber.\n- **Rechnung:** Die Wechselstellen stimmen. Du unterscheidest richtig zwischen Gleichstand (6 bzw. 8 Briefe) und „günstiger“ (ab 7 bzw. 9).\n- **Begründung:** Du erklärst, was die gemeinsame Darstellung leistet, nämlich den direkten Vergleich mit derselben Linie A.\n- **Grenzen:** Gewicht, Format und Zeitraum sind treffende offene Punkte, vor allem die Frage, ob die 240 Cent wiederholt fällig werden.\n\nAls Nächstes käme **Mehrere Darstellungen kombinieren (LK)**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum Porto-Beispiel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c23c4364-b5ea-513a-9d78-76bf7f113d1b",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "55fa9261-c48e-5f0a-8821-20fe0ca6507d"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Mehrere Darstellungen kombinieren (LK)**\n\nOft reicht eine Darstellung allein nicht. Du setzt die Informationen zusammen und sagst bei jedem Schluss, woher er stammt.\n\n**Ein kurzes Beispiel:** Eine Tabelle zeigt nach 6 und nach 14 Minuten jeweils die Höhe 11. Daraus allein folgt nicht, dass die Höhe gleich geblieben ist. Zeigt eine Skizze dazu einen Anstieg und dann ein Fallen, weißt du, dass es dazwischen höher hinaufging. Wie hoch, verrät erst eine Zahlenangabe, etwa im Begleittext.\n\n**Jetzt du: Wann beginnt der zweite Abschnitt?**\n\n- **Skizze (ohne Skalen):** Sie zeigt einen geraden Anstieg und anschließend ein waagerechtes Stück.\n- **Tabelle:** Nach 11 Minuten beträgt die Höhe 24, nach 23 Minuten 42.\n- **Begleittext:** Der Anstieg beträgt je Minute drei Höheneinheiten. Die letzte Ablesung liegt bereits auf dem waagerechten Stück.\n\nBestimme den Zeitpunkt des Knicks, also des Übergangs vom Anstieg ins waagerechte Stück. Erkläre dabei, was jede der drei Darstellungen dazu beiträgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91311908-9209-58e4-8429-99dad9df546d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Was jede Darstellung beiträgt:**\n- **Skizze:** Sie zeigt die Form: erst ein gerader Anstieg, dann ein waagerechtes Stück, ohne Sprung dazwischen. Zahlen kann ich aus ihr nicht ablesen, weil die Skalen fehlen.\n- **Tabelle:** Sie liefert zwei Punkte, (11 | 24) und (23 | 42). Allein sagt sie nicht, wo der Knick liegt.\n- **Begleittext:** Er gibt die Steigung 3 an und sagt, dass (23 | 42) schon auf dem waagerechten Stück liegt.\n\n**Schlüsse:**\n1. Aus Text (letzte Ablesung) und Skizze (waagerecht) folgt, dass die Endhöhe 42 ist.\n2. (11 | 24) liegt noch auf dem Anstieg. Auf dem waagerechten Stück wäre die Höhe nämlich 42 und nicht 24 (Tabelle und Skizze).\n3. Mit der Steigung aus dem Text und dem Punkt aus der Tabelle gilt auf dem Anstieg: h(t) = 24 + 3·(t − 11)\n4. Knick dort, wo die Endhöhe erreicht wird: 24 + 3·(t − 11) = 42, also 3·(t − 11) = 18 und damit **t = 17**.\n\n**Der zweite Abschnitt beginnt nach 17 Minuten**, bei der Höhe 42.\n\n**Probe:** Von Minute 11 bis 17 sind es 6 Minuten, 6 · 3 = 18 und 24 + 18 = 42. Das passt. Der Zeitpunkt liegt auch zwischen 11 und 23.",
+   "coach": [
+    "**Richtig: Der Knick liegt bei 17 Minuten. Nach meiner Einschätzung beherrschst du das Lernziel, und es ist so gespeichert.**\n\n- **Rollen der Darstellungen:** Du hast sauber getrennt, was die Skizze (Form), die Tabelle (zwei Punkte) und der Text (Steigung und Lage der letzten Ablesung) jeweils liefern und was nicht.\n- **Argumentation:** Bei jedem Schluss hast du angegeben, woher die Information stammt. Besonders gut ist die Begründung, warum (11 | 24) noch auf dem Anstieg liegen muss. Ohne diesen Schritt dürftest du die Geradengleichung dort gar nicht ansetzen.\n- **Probe:** Sie bestätigt das Ergebnis und auch die Lage zwischen den beiden Ablesungen.\n\nAls Nächstes käme **Aussagekraft und Grenzen diskutieren (LK)**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "55fa9261-c48e-5f0a-8821-20fe0ca6507d",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d0475ed5-cb6f-5694-9501-a1c94288d65a"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 6
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Aussagekraft und Grenzen diskutieren (LK)**\n\nEin Diagramm kann korrekt gezeichnet sein und trotzdem mehr nahelegen, als die Daten hergeben. Es lohnt sich, drei Dinge zu prüfen: die **Skala**, die **Genauigkeit der Werte** und das, was **zwischen den Messungen** passiert.\n\n**Ein kurzes Beispiel:** Eine Skala reicht von 70 bis 74, zwei Punkte liegen bei 71 und 73. Der Anstieg füllt das halbe Bild, obwohl sich der Wert keineswegs verdoppelt hat.\n\n**Jetzt du: Hat die Breite zugenommen?**\n\nEin Diagramm verbindet zwei Messpunkte einer Stoffbreite, 82 und 83 Millimeter, durch eine Strecke. Die senkrechte Skala beginnt bei 81 Millimetern. Jede Messung kann um bis zu einem Millimeter abweichen. Jemand wertet die steile Strecke als Beleg für eine durchgehende Zunahme.\n\n1. Prüfe diese Deutung. Gehe dabei auf die Skalierung und auf die Datenlage ein.\n2. Schlage eine Darstellung oder Messung vor, die eine Zunahme besser erkennen ließe, und erkläre ihren Nutzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d0475ed5-cb6f-5694-9501-a1c94288d65a",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0475ed5-cb6f-5694-9501-a1c94288d65a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91311908-9209-58e4-8429-99dad9df546d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d0475ed5-cb6f-5694-9501-a1c94288d65a",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0475ed5-cb6f-5694-9501-a1c94288d65a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Prüfung der Deutung**\n\n**Skala:** Weil die Achse bei 81 mm beginnt, liegt der erste Punkt 1 mm und der zweite 2 mm über dem unteren Rand. Das sieht nach einer Verdopplung aus, tatsächlich sind es aber nur 1/82 ≈ 1,2 % mehr. Wie steil die Strecke wirkt, hängt allein davon ab, wie man die Achsen wählt.\n\n**Messgenauigkeit:** Bei ±1 mm liegt der erste wahre Wert zwischen 81 und 83 mm, der zweite zwischen 82 und 84 mm. Die Bereiche überlappen von 82 bis 83 mm. Die wahre Änderung (zweiter minus erster Wert) kann also zwischen 82 − 83 = −1 mm und 84 − 81 = +3 mm liegen. Die Breite kann zugenommen haben, gleich geblieben sein oder sogar abgenommen haben.\n\n**Zwischen den Messungen:** Die Strecke verbindet nur zwei Punkte. Was dazwischen passiert ist, wurde nicht gemessen. Die Breite könnte z. B. erst gesunken und dann gestiegen sein. Eine „durchgehende“ Zunahme ist also selbst bei exakten Werten nicht belegt.\n\n**2. Besserer Vorschlag**\n\n- **Genauer messen**, z. B. mit einem Messschieber auf ±0,1 mm, immer an derselben Stelle und bei gleicher Spannung des Stoffs. Kämen wieder 82 und 83 mm heraus, wären die Bereiche [81,9; 82,1] und [82,9; 83,1]. Sie überlappen nicht, die Zunahme läge zwischen 0,8 und 1,2 mm und wäre damit belegt.\n- **Öfter messen**, also mehrere Zwischenwerte zwischen den beiden Messungen. So sieht man, ob die Werte wirklich nach und nach steigen. Lückenlos beweisen lässt sich das auch damit nicht, aber große Schwankungen würden eher auffallen.\n- **Darstellung:** Einzelne Punkte mit Fehlerbalken statt nur einer Verbindungsstrecke, und die verkürzte Achse deutlich kennzeichnen. Dann sieht man sofort, ob der Unterschied größer ist als die Messunsicherheit. Eine Achse ab 0 würde den optischen Eindruck zwar geraderücken, aber an der Unsicherheit nichts ändern.",
+   "coach": [
+    "**Sehr gründlich. Nach meiner Einschätzung beherrschst du das Lernziel, und es ist so gespeichert.**\n\n- **Skala:** Du hast den optischen Eindruck (scheinbare Verdopplung) der tatsächlichen Änderung von rund 1,2 % gegenübergestellt.\n- **Datenlage:** Mit dem Änderungsbereich von −1 bis +3 mm hast du gezeigt, dass selbst eine Abnahme möglich ist. Unabhängig davon hast du erkannt, dass zwei Punkte keine *durchgehende* Zunahme belegen.\n- **Verbesserungen:** Du hast den Nutzen jeweils erklärt und auch die Grenze genannt: Häufigeres Messen schließt nicht jede Schwankung aus, und eine Achse ab 0 ändert nichts an der Unsicherheit.\n\nAls Nächstes käme die **Prüfungsaufgabe „Zwei Spuren eines Mischpults“**, der Abschluss dieser Einheit. Sie läuft wie eine Klausur: Du bearbeitest sie allein, ohne Hilfen, und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d0475ed5-cb6f-5694-9501-a1c94288d65a",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d0475ed5-cb6f-5694-9501-a1c94288d65a",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "acf1f175-13e9-5f7d-ab81-06ca890298a7"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwei Spuren eines Mischpults**\n\nDas ist eine Prüfungsaufgabe. Bearbeite alle Teile allein und gib deine Lösung einmal vollständig als Text ab. Vorher gebe ich keine Hinweise und prüfe nichts. Jeder Teil zählt 3 Punkte, maximal 15.\n\n---\n\n**A.** Ein digitales Mischpult addiert zwei vorzeichenbehaftete Signale $f$ und $g$ in derselben Einheit. Die Tabelle gibt ihre exakten Höhen zu den Zeiten $t$ in Sekunden an, beide Graphen verlaufen zwischen benachbarten Spalten gerade. Skizziere die Summe als Verlauf in Worten oder als Tabelle mit Verbindungsregel und begründe, wo und wie hoch ihr Maximum ist.\n\n| $t$ | $31$ | $37$ | $43$ | $49$ |\n| --- | --- | --- | --- | --- |\n| $f(t)$ | $18$ | $16$ | $6$ | $-6$ |\n| $g(t)$ | $-18$ | $9$ | $12$ | $15$ |\n\n**B.** Eine zweite Anzeige zeigt das Produkt derselben Signale. Beschreibe für den ganzen Ausschnitt, wo der Produktgraph über, auf und unter der Achse liegt. Belege die Übergänge und gib für einen Zeitpunkt, an dem die Summe null ist, die Produkthöhe an.\n\n**C.** In einem anderen Ausschnitt fehlen alle Werte der zweiten Spur. Der Summengraph verläuft von Sekunde $51$ bis $57$ geradlinig um zwölf Einheiten nach oben und bis Sekunde $63$ geradlinig auf die Anfangshöhe zurück, die senkrechte Skala hat keine Zahlen. Die Tabelle der ersten Spur gibt für diese drei Zeiten $19$, $7$ und $13$ an, verbunden durch Strecken. Laut Protokoll lag die Summe zu Beginn acht Einheiten über der ersten Spur. Rekonstruiere den ganzen fehlenden Verlauf und erkläre, wie die drei Quellen zusammenwirken. Begründe auch, wie die zweite Spur zwischen diesen drei Zeiten verläuft.\n\n**D.** Beim Abmischen lässt sich die zweite Spur des ersten Ausschnitts mit einem festen Faktor $k$ von null bis einschließlich eins gewichten. Die Redaktion möchte verschiedene Einstellungen vergleichen und für jede sehen, wann sich die beiden Beiträge aufheben. Entwirf eine dafür brauchbare Darstellung als Text. Zeige an zwei selbst gewählten Einstellungen, wie man sie liest. Nenne eine Information über die beiden Spuren, die du an deiner Darstellung nicht direkt ablesen kannst.\n\n**E.** Ein ausgedrucktes Diagramm einer weiteren Aufnahme verbindet nur zwei Messpunkte. Bei Sekunde $71$ zeigt es $96$, bei Sekunde $79$ zeigt es $104$ Einheiten, jeweils mit höchstens einer Einheit Messfehler. Seine Höhenachse beginnt bei $95$. Die Redaktion will die Aufnahme dort schneiden, wo zum ersten Mal $100$ Einheiten überschritten werden, und liest dafür die Sekunde $75$ ab. Was ist trotz Messfehler gesichert? Beurteile die Zeitangabe für diesen Schnitt und schlage eine gezielte Verbesserung vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91311908-9209-58e4-8429-99dad9df546d"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Summe S = f + g**\n\n| t | 31 | 37 | 43 | 49 |\n|---|---|---|---|---|\n| S(t) | 0 | 25 | 18 | 9 |\n\nVerbindungsregel: Benachbarte Punkte werden geradlinig verbunden. Das ist erlaubt, weil f und g dort beide linear sind und ihre Summe dann auch linear ist.\n\n**Maximum:** S steigt von 31 bis 37 und fällt danach. Auf geraden Stücken liegen Extremwerte an den Enden, also ist das **Maximum 25 bei t = 37 s**.\n\n**B. Produkt P = f · g**\n\nNullstellen der Faktoren:\n- g wechselt zwischen 31 und 37 von −18 auf 9: −18 + 4,5·(t − 31) = 0, also t = 35.\n- f wechselt zwischen 43 und 49 von 6 auf −6: 6 − 2·(t − 43) = 0, also t = 46.\n\n| Bereich | f | g | Produktgraph |\n|---|---|---|---|\n| 31 ≤ t < 35 | + | − | unter der Achse |\n| t = 35 | + | 0 | auf der Achse |\n| 35 < t < 46 | + | + | über der Achse |\n| t = 46 | 0 | + | auf der Achse |\n| 46 < t ≤ 49 | − | + | unter der Achse |\n\nDie Summe ist nur bei t = 31 null. Dort ist **P = 18 · (−18) = −324**. Der Produktgraph ist zwischen den Spalten im Allgemeinen nicht gerade, sondern parabelförmig.\n\n**C. Fehlende Spur g**\n\n- Das Protokoll liefert die Höhe, die der Skala fehlt: S(51) = 19 + 8 = 27.\n- Der Summengraph liefert die Änderungen: S(57) = 27 + 12 = 39 und S(63) = 27.\n- Die Tabelle liefert f, und damit folgt g = S − f.\n\n| t | 51 | 57 | 63 |\n|---|---|---|---|\n| S | 27 | 39 | 27 |\n| f | 19 | 7 | 13 |\n| g | 8 | 32 | 14 |\n\ng verläuft **stückweise geradlinig**, denn S und f sind auf jedem Abschnitt linear, also auch ihre Differenz. Von 51 bis 57 steigt g um 4 je Sekunde, von 57 bis 63 fällt g um 3 je Sekunde.\n\n**D. Darstellung für den Faktor k**\n\nAufheben heißt f(t) + k·g(t) = 0, also k = −f(t)/g(t) (für g ≠ 0).\n\nIch zeichne ein t-k-Diagramm mit t von 31 bis 49 waagerecht und k von 0 bis 1 senkrecht. Eingetragen werden alle Paare, bei denen sich die Beiträge aufheben:\n- der **einzelne Punkt (31 | 1)**\n- ein **steigender, leicht gekrümmter Bogen** von (46 | 0) nach (49 | 0,4), mit den Zwischenpunkten (47 | 0,14) und (48 | 0,28)\n\nSonst gibt es nichts: Zwischen 31 und 35 wäre k > 1 (außer bei t = 31), und zwischen 35 und 46 wäre k negativ.\n\n**Ablesen:** Man zieht eine waagerechte Linie in Höhe k und liest am Schnittpunkt die Zeit ab.\n- k = 0,25: Schnitt bei t = 47,8 s. Probe: f = −3,6 und 0,25 · 14,4 = 3,6.\n- k = 1: Schnitt nur bei t = 31 s. Probe: 18 − 18 = 0.\n- Zusatz: Für 0,4 < k < 1 trifft die Linie nichts, die Beiträge heben sich dann nie auf.\n\n**Nicht direkt ablesbar:** wie groß die beiden Beiträge oder die Mischung sind. Man sieht nur, wann die Mischung null ist.\n\n**E. Schnittzeitpunkt**\n\n**Gesichert:** Bei 71 s liegt der wahre Wert zwischen 95 und 97, also unter 100. Bei 79 s liegt er zwischen 103 und 105, also über 100. Die Zunahme beträgt 6 bis 10 Einheiten. Wenn sich das Signal ohne Sprünge ändert (Annahme), wird 100 zwischen 71 s und 79 s mindestens einmal überschritten.\n\n**Zeitangabe 75 s:** Sie ist **nicht gesichert**. Sie beruht darauf, dass das Signal dazwischen geradlinig verläuft, und das wurde nicht gemessen. Es könnte 100 schon bei 72 s oder erst bei 78 s erstmals überschreiten, auch mehrmals.\n\nSelbst bei geradem Verlauf verschiebt der Messfehler den Zeitpunkt:\n- Werte 97 und 105: 71 + 8 · 3/8 = 74 s\n- Werte 95 und 103: 71 + 8 · 5/8 = 76 s\n\nEr läge also nur irgendwo zwischen 74 s und 76 s. Außerdem ist bei 75 s auf der gezeichneten Strecke 100 erst erreicht und noch nicht überschritten. Die bei 95 beginnende Achse ändert an alldem nichts.\n\n**Verbesserung:** Zwischen 71 s und 79 s dicht messen, z. B. jede halbe Sekunde oder durchgehend, und mit kleinerem Messfehler (etwa ±0,1). Man muss von 71 s an prüfen und darf nicht nur um 75 s messen, weil es um das **erste** Überschreiten geht. Geschnitten wird dann beim ersten Wert, der auch abzüglich des Messfehlers über 100 liegt. Kurz davor bleibt ein Unsicherheitsbereich, den man mit angeben sollte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Die Prüfungsaufgabe „Zwei Spuren eines Mischpults“ ist nach meiner Bewertung gemeistert und so gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Summe | 3/3 | Werte 0, 25, 18, 9 mit begründeter Verbindungsregel; Maximum 25 bei 37 s folgt aus dem Verlauf der Summe. |\n| **B** Produkt | 3/3 | Nullstellen 35 und 46 berechnet, alle Vorzeichenbereiche richtig, Produkt −324 bei t = 31. |\n| **C** Fehlende Spur | 3/3 | Protokoll, Graph und Tabelle sauber verknüpft zu g = 8, 32, 14, mit Begründung der geradlinigen Stücke. |\n| **D** Faktor k | 3/3 | Brauchbares t-k-Diagramm mit zwei nachgerechneten Ablesungen und dem Fall ohne Aufhebung. |\n| **E** Schnittzeit | 3/3 | Gesichertes von Angenommenem getrennt, 75 s zu Recht verworfen, gezielte Verbesserung. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Zu D:** Dort wird vor allem eine Kurvenschar $f(t)+k\\,g(t)$ über der Zeit vorgeschlagen, mit den Nullstellen als Aufhebezeiten. Dein t-k-Diagramm ist gleichwertig: Du liest die Aufhebezeit für *jedes* k direkt ab, siehst dafür aber keine Höhen der Mischung.\n- **Ein Feinschliff zu E:** Auch *vor* 71 s könnte 100 schon einmal überschritten worden sein. Für das **erste** Überschreiten müsste man deshalb die Messwerte ab Beginn der Aufnahme haben, nicht erst ab 71 s. Das kostet hier keine Punkte.\n\nDamit ist auch diese Einheit abgeschlossen. Als Nächstes käme **Eigenschaften von Funktionsverkettungen graphisch begründen (LK)**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+      "expectedStateVersion": 43,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "acf1f175-13e9-5f7d-ab81-06ca890298a7",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "91311908-9209-58e4-8429-99dad9df546d"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 25.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eigenschaften von Funktionsverkettungen graphisch begründen (LK)**\n\nBei $f(g(x))$ wird eine Höhe zur neuen Eingabe:\n1. Lies an der Stelle $x$ die Höhe $u=g(x)$ am **inneren** Graphen ab.\n2. Geh mit dieser Zahl auf die waagerechte Achse des **äußeren** Graphen. Die Höhe $f(u)$ ist das Ergebnis.\n\n**Ein kurzes Beispiel:** Innen sei $g(x)=x+1$, außen $f(u)=u^2$. Bei $x=1$ liefert $g$ die Höhe $2$, und $f$ macht daraus $4$. So entsteht eine um 1 nach links verschobene Parabel.\n\n**Jetzt du: Eine Mulde durchlaufen**\n\n- **Innerer Graph:** die Gerade $u=35-x$ für $20\\le x\\le30$.\n- **Äußerer Graph:** Er verbindet die Punkte $(5\\mid4)$, $(10\\mid-6)$ und $(15\\mid4)$ durch Strecken.\n\nBeschreibe die Skizze der Verkettung $f(g(x))$ mit ihren Eckpunkten und beiden Nullstellen. Begründe dabei die Reihenfolge."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91311908-9209-58e4-8429-99dad9df546d",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91311908-9209-58e4-8429-99dad9df546d",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  }
+ ]
+}

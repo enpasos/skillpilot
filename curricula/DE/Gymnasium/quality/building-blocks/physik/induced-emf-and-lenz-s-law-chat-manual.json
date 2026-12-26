@@ -1,0 +1,1091 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "0b6d4e54-71bc-53a1-9707-87d72e6b8fcb",
+ "label": "induced-emf-and-lenz-s-law",
+ "title": "Induktionsspannung und Lenzsche Regel",
+ "taskId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+ "contentSha256": "sha256:172410f4d784a121aab40f00cae15c58e97686e9d384ad9eefa7c42c012a862d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:362d873780a5a68bd90a8e464ade1288ffab63b82535e5de0a2e9123bd5f0d20"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 21,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 10,
+  "sequence": [
+   "induction-in-a-moving-loop-of-wire",
+   "induced-emf-and-lenz-s-law",
+   "the-period-of-a-mass-on-a-spring",
+   "elastic-potential-energy-and-the-motion-of-a-trolley-on-a-spring",
+   "energy-transfers-in-an-oscillating-circuit",
+   "how-a-wave-travels",
+   "wavefronts-at-boundaries-and-openings",
+   "destructive-interference-and-standing-waves",
+   "the-electromagnetic-spectrum",
+   "linear-polarisation-of-light"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 126,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q2-gk/manual/walk-manual-transcript-126.json",
+   "finalSha256": "sha256:61d0470decbfe272d4105a6b031c842877cf1efa947aef2b7733ed1c2231b966",
+   "sha256": "sha256:d0a2e1caa9d3df4a28a8e729b12d034069894c122c5c6d846a385260fc6333bd",
+   "bytes": 400349,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 113,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 14,
+   "firstGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 13
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+     "completed": true,
+     "turn": 22,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 19,
+   "conversation": 3,
+   "stoppedAtGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 20,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:12ce4bfaa078138af6cff96bfcc34c3992c2e4080814b2d8cece3e9ca46a5e86",
+    "rubricRevision": "sha256:868359573f887dba7cd23bdbee20030d27e964ee1e7545c074d0b3f48a0fad1c",
+    "fingerprint": "sha256:b472fa7c9c2d98ccc984387496b507e5cbca65c04f9906a24933028b4718d07c",
+    "passedAt": "2026-12-25T17:49:32.679800Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 1,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:12ce4bfaa078138af6cff96bfcc34c3992c2e4080814b2d8cece3e9ca46a5e86",
+    "rubricRevision": "sha256:868359573f887dba7cd23bdbee20030d27e964ee1e7545c074d0b3f48a0fad1c",
+    "fingerprint": "sha256:b472fa7c9c2d98ccc984387496b507e5cbca65c04f9906a24933028b4718d07c",
+    "passedAt": "2026-12-25T17:49:32.679800Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+   "toTitle": "Harmonische Schwingung verstehen",
+   "to": {
+    "block": "the-period-of-a-mass-on-a-spring",
+    "unitId": "ac9ab65e-c414-5550-b78a-edda0cc002b4"
+   },
+   "turn": 25,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 13,
+   "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 25,
+   "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:47:01.876Z",
+   "endedAt": "2026-12-25T17:48:08.855Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:48:09.355Z",
+   "endedAt": "2026-12-25T17:49:53.331Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "eb1ea150-ec6c-5000-bce3-f46c820dccf8": "Induktionsgesetz und Lenz’sche Regel",
+  "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c": "Technische Anwendungen des Induktionsgesetzes qualitativ erklären",
+  "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6": "Was verraten die Wicklungen auf der Prüfbank?",
+  "d03f1cb6-c224-53db-ad91-76cc7827978d": "Harmonische Schwingung verstehen",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2",
+  "4a7cbe83-b694-57d3-85ce-1eeca418daaf": "Spektrum elektromagnetischer Wellen"
+ },
+ "cost": {
+  "coachUsd": 0.637,
+  "learnerUsd": 0.1056,
+  "totalUsd": 0.7426
+ },
+ "startedAt": "2026-12-25T17:47:01.876Z",
+ "finishedAt": "2026-12-25T17:49:53.331Z",
+ "transcript": [
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Induktionsgesetz und Lenz’sche Regel\n\nBisher wusstest du, **wann** eine Spannung entsteht. Jetzt kommt dazu, **wie groß** sie ist und **in welche Richtung** der Strom fließt.\n\n**Induktionsgesetz** für eine Spule mit $N$ Windungen:\n\n$$U_\\mathrm{ind} = -N\\cdot\\frac{\\Delta\\Phi}{\\Delta t}$$\n\nEs zählt, wie **schnell** sich der Fluss durch eine Windung ändert. Die $N$ Windungen sind in Reihe geschaltet, ihre Spannungen addieren sich.\n\n*Beispiel:* $N = 100$, und der Fluss je Windung steigt in $0{,}10\\,\\mathrm s$ um $3\\,\\mathrm{mWb}$:\n\n$$U_\\mathrm{ind} = -100\\cdot\\frac{0{,}003\\,\\mathrm{Wb}}{0{,}10\\,\\mathrm s} = -3\\,\\mathrm V$$\n\n**Lenz’sche Regel:** Das steckt hinter dem Minuszeichen. Ist der Stromkreis geschlossen, fließt der Induktionsstrom so, dass sein eigenes Magnetfeld der **Änderung** des Flusses entgegenwirkt.\n\n**Deine erste Idee:** Du ziehst den Nordpol eines Stabmagneten von einem geschlossenen Metallring weg. Zieht der Ring den Magneten dabei an oder stößt er ihn ab? Und warum wäre es für die Energiebilanz seltsam, wenn es andersherum wäre?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Induktionsgesetz und Lenz’sche Regel\n\nDie Leitfrage dazu: **Warum lässt sich ein Dynamo schwerer drehen, wenn die Lampe leuchtet?** Am Ende kannst du das begründen und außerdem berechnen, wie groß die induzierte Spannung ist und in welche Richtung der Strom fließt.\n\nProbier gern direkt diese Aufgabe:\n\n> **Ein Feld wird schwächer**\n>\n> Du schaust von vorn auf eine Spule mit $88$ Windungen. Ein homogenes Feld zeigt senkrecht ins Blatt, jede Windung umschließt $0{,}0052\\,\\mathrm{m^2}$. Ins Blatt zählt der Fluss positiv, im Uhrzeigersinn der technische Strom. In $56\\,\\mathrm{ms}$ fällt die Flussdichte gleichmäßig von $180$ auf $110\\,\\mathrm{mT}$. Der Kreis ist über einen Widerstand geschlossen, die Selbstinduktion ist vernachlässigbar.\n>\n> Bestimme die mittlere Spannung mit Vorzeichen und begründe den Stromsinn durch seine Wirkung.\n\nSchreib deinen Ansatz auf, auch wenn er noch unvollständig ist. Wenn dir das Thema neu ist oder du unsicher bist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es direkt.\n\n**Flussänderung pro Windung** (ins Blatt positiv):\nΔΦ = A · ΔB = 0,0052 m² · (0,110 T − 0,180 T) = −3,64 · 10⁻⁴ Wb\n\n**Mittlere Spannung:**\nU = −N · ΔΦ/Δt = −88 · (−3,64 · 10⁻⁴ Wb) / 0,056 s = **+0,572 V**\n\n**Stromsinn:** Der Fluss ins Blatt nimmt ab. Nach Lenz wirkt der Induktionsstrom dieser Abnahme entgegen, er muss also in der Spule selbst ein Feld erzeugen, das auch ins Blatt zeigt und das schwächer werdende Feld teilweise ersetzt. Nach der Rechte-Hand-Regel (Daumen ins Blatt, Finger geben die Stromrichtung an) fließt der technische Strom **im Uhrzeigersinn**.\n\n**Kontrolle:** Das passt zum positiven Vorzeichen, weil der Uhrzeigersinn positiv zählt. Auch die Einheit stimmt, denn Wb/s = V.",
+   "coach": [
+    "**Alles richtig.** Flussänderung, Vorzeichen und Betrag stimmen ($U_\\text{ind}\\approx+0{,}57\\,\\mathrm V$). Auch die Begründung trifft den Kern: Der Strom wirkt der **Abnahme** des Flusses entgegen, nicht einfach dem Feld selbst.\n\nJetzt drehen wir das Ganze um, dann sehen wir, ob es auch in der Gegenrichtung sitzt.\n\n**Neue Aufgabe**\n\nDu schaust wieder von vorn auf eine Spule, diesmal mit $45$ Windungen. Ein homogenes Feld zeigt senkrecht ins Blatt. Ins Blatt zählt der Fluss positiv, im Uhrzeigersinn Spannung und technischer Strom. Der Stromkreis ist geschlossen, die Selbstinduktion vernachlässigbar.\n\nWährend $30\\,\\mathrm{ms}$ beträgt die mittlere Induktionsspannung $-0{,}60\\,\\mathrm V$. Am Ende dieser Zeit ist der Fluss durch jede Windung $+0{,}50\\,\\mathrm{mWb}$.\n\n- **a)** Wie groß war der Fluss durch jede Windung am Anfang?\n- **b)** In welche Richtung fließt der Strom? Begründe mit der Lenz’schen Regel.\n- **c)** Ein Dynamo lässt sich mit leuchtender Lampe schwerer drehen als bei unterbrochenem Stromkreis. Erkläre das mit der Lenz’schen Regel und der Energie."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anfangsfluss**\n\nAus U = −N · ΔΦ/Δt folgt:\nΔΦ = −U · Δt / N = −(−0,60 V) · 0,030 s / 45 = +4,0 · 10⁻⁴ Wb = +0,40 mWb\n\nΦ_Anfang = Φ_Ende − ΔΦ = 0,50 mWb − 0,40 mWb = **+0,10 mWb**\n\nProbe: −45 · 0,40 mWb / 30 ms = −0,60 V ✓\n\n**b) Stromrichtung**\n\nDer Fluss ins Blatt nimmt zu (von 0,10 auf 0,50 mWb). Der Induktionsstrom wirkt dieser Zunahme entgegen, sein eigenes Feld zeigt im Inneren der Spule also aus dem Blatt heraus. Mit der Rechte-Hand-Regel (Daumen zu mir) fließt der technische Strom **gegen den Uhrzeigersinn**. Das passt zum negativen Vorzeichen der Spannung.\n\n**c) Dynamo**\n\nBeim Drehen ändert sich der Fluss durch die Spule, deshalb wird eine Spannung induziert, egal ob der Kreis geschlossen ist oder nicht.\n\n- **Kreis offen:** Es fließt kein Strom, also entsteht auch keine magnetische Gegenkraft. Man muss nur die Reibung überwinden.\n- **Lampe leuchtet:** Es fließt ein Induktionsstrom. Nach Lenz wirkt er seiner Ursache entgegen, hier der Drehung. Zwischen seinem Magnetfeld und dem Feld des Dynamomagneten entstehen Kräfte, die die Drehung bremsen.\n\n**Energie:** Die Lampe gibt Energie als Licht und Wärme ab. Diese Energie muss irgendwoher kommen, nämlich aus der mechanischen Arbeit, die ich beim Drehen zusätzlich gegen die bremsende Kraft verrichte. Würde der Strom die Drehung stattdessen unterstützen, liefe der Dynamo von selbst immer schneller und würde Energie aus dem Nichts erzeugen. Das widerspräche der Energieerhaltung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, in allen drei Teilen.**\n\n- **a)** Du hast die Formel sauber nach $\\Delta\\Phi$ umgestellt, den Anfangsfluss von $+0{,}10\\,\\mathrm{mWb}$ bestimmt und mit der Probe bestätigt.\n- **b)** Bei zunehmendem Fluss zeigt das Feld des Induktionsstroms aus dem Blatt heraus, der Strom fließt also gegen den Uhrzeigersinn.\n- **c)** Du hast den wichtigen Unterschied getroffen: Spannung entsteht auch bei offenem Kreis, die bremsende Kraft aber erst, wenn Strom fließt. Die zusätzliche Arbeit beim Drehen liefert die Energie der Lampe.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Induktionsgesetz und Lenz’sche Regel“**, und es ist als erreicht gespeichert.\n\nIn dieser Einheit sind gerade **2 Lernkarten fällig**. Danach käme als nächstes Thema „Technische Anwendungen des Induktionsgesetzes qualitativ erklären“.\n\nMöchtest du mit den Lernkarten weitermachen? Du kannst auch direkt zum neuen Thema gehen oder erst noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir mit den **2 fälligen Lernkarten** zum Halbjahr Q2. Sie sind in der Kartenansicht bereit: Überleg dir jeweils zuerst selbst die Antwort, deck dann auf und bewerte dich dort.\n\nWenn du fertig bist, schreib einfach **„weiter“**, dann geht es mit den technischen Anwendungen des Induktionsgesetzes los. Falls bei dir keine Karten erscheinen oder du sie überspringen möchtest, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "physics-q2",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Technische Anwendungen des Induktionsgesetzes qualitativ erklären\n\nDie Rechnung von eben brauchst du hier nicht. Es geht darum, in ganz verschiedenen Geräten dieselbe Kette zu erkennen: **Was ändert den Fluss? Wo entsteht eine Spannung? Fließt ein Strom? Wozu dient das?**\n\n> **Zwei Spulen in der Türklingelversorgung**\n>\n> Zwei ruhende Spulen sitzen auf einem gemeinsamen Eisenkern. Die erste hängt an einer Wechselspannungsquelle. An die zweite sind eine Klingel und ein zunächst offener Taster in Reihe angeschlossen.\n>\n> 1. Erkläre, was vor und während des Drückens an der zweiten Spule geschieht und woher die Energie zum Klingeln kommt.\n> 2. Würde das bei dauernd gedrücktem Taster auch mit konstantem Strom in der ersten Spule funktionieren?\n\nErklär es in deinen eigenen Worten. Wenn du lieber erst ein Beispiel wie den Generator oder das Induktionskochfeld erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d03f1cb6-c224-53db-ad91-76cc7827978d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dahin, mach’s gut!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Technische Anwendungen des Induktionsgesetzes qualitativ erklären\n\nEs geht darum, bei einem Gerät immer denselben Weg zu verfolgen: **Was ändert den magnetischen Fluss? Wo entsteht eine Spannung? Fließt Strom? Wozu dient das?**\n\nHier ist eine Aufgabe dazu:\n\n**Zwei Spulen in der Türklingelversorgung**\n\nZwei ruhende Spulen sitzen auf einem gemeinsamen Eisenkern. Die erste hängt an einer Wechselspannungsquelle. An die zweite sind eine Klingel und ein zunächst offener Taster in Reihe angeschlossen.\n\n1. Erkläre, was an der zweiten Spule **vor** dem Drücken und **während** des Drückens geschieht.\n2. Woher kommt die Energie zum Klingeln?\n3. Würde das bei dauernd gedrücktem Taster auch mit konstantem Strom in der ersten Spule funktionieren? Begründe.\n\nAntworte in deinen eigenen Worten. Wenn du unsicher bist, erkläre ich es dir zuerst an einem Beispiel.\n\nFalls du an diesem Lernziel schon gearbeitet hast: Welche Geräte oder Fragen hast du bereits selbst gelöst? Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d03f1cb6-c224-53db-ad91-76cc7827978d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Vor dem Drücken:** In der ersten Spule fließt Wechselstrom, der im Eisenkern ein Magnetfeld erzeugt, das ständig seine Stärke und Richtung ändert. Dadurch ändert sich auch der magnetische Fluss durch die zweite Spule, und dort wird eine Wechselspannung induziert. Weil der Taster offen ist, ist der Stromkreis nicht geschlossen. Es liegt also Spannung an, aber es fließt kein Strom und die Klingel bleibt still.\n**Während des Drückens:** Der Stromkreis ist geschlossen, die induzierte Spannung treibt einen Wechselstrom durch die Klingel und sie läutet.\n\n2. Die Energie kommt aus der Wechselspannungsquelle. Sie wird über das Magnetfeld im Eisenkern von der ersten auf die zweite Spule übertragen, ohne dass die Spulen elektrisch verbunden sind. Der Kern selbst liefert keine Energie. Ich würde deshalb vermuten, dass die Quelle beim Klingeln mehr Energie abgeben muss als bei offenem Taster.\n\n3. Nein. Bei konstantem Strom ist das Magnetfeld auch konstant, und da sich die Spulen nicht bewegen, ändert sich der Fluss durch die zweite Spule nicht. Ohne Flussänderung gibt es keine Induktionsspannung, also auch keinen Strom, selbst wenn der Taster gedrückt ist. Nur beim Ein- oder Ausschalten des Gleichstroms gäbe es kurz einen Spannungsstoß, vielleicht hört man dann ein kurzes Zucken der Klingel.\n\nZu deiner Frage: Ich weiß nicht mehr sicher, welche Geräte ich dazu schon selbst bearbeitet habe.",
+   "coach": [
+    "Das ist alles richtig und gut begründet. Du hast sauber zwischen Spannung (auch bei offenem Taster vorhanden) und Strom (nur bei geschlossenem Kreis) unterschieden.\n\nAuch deine Vermutung bei 2. stimmt: Klingelt es, nimmt die erste Spule mehr Energie aus der Quelle auf als bei offenem Taster. Ergänzend zum Zweck: Ein solcher Klingeltransformator stellt aus der hohen Netzspannung eine kleine, ungefährlichere Spannung bereit. Das gelingt durch unterschiedliche Windungszahlen der Spulen.\n\nBeim Transformator ändert sich der Fluss, obwohl sich nichts bewegt. Jetzt kommen noch zwei andere Fälle:\n\n**A) Handkurbel-Lampe**\nIn der Lampe dreht man mit einer Kurbel eine Spule zwischen zwei festen Magnetpolen. An die Spule ist ein Glühlämpchen angeschlossen.\n- Wodurch ändert sich hier der Fluss durch die Spule, obwohl das Magnetfeld gleich bleibt?\n- Was für eine Spannung entsteht, und was passiert im Stromkreis?\n- Woher kommt die Energie für das Licht?\n\n**B) Induktionskochfeld**\nUnter der Glasplatte sitzt eine Spule, die mit Wechselstrom betrieben wird.\n- Warum wird der Boden eines Metalltopfs heiß, obwohl er an keine Leitung angeschlossen ist?\n- Warum bleibt eine leere Glasschüssel auf demselben Kochfeld praktisch kalt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Handkurbel-Lampe**\n- Das Magnetfeld bleibt gleich, aber die Spule dreht sich darin. Dadurch ändert sich ständig der Winkel zwischen Spulenfläche und Feldlinien, also wie viele Feldlinien durch die Spule gehen (Φ = B · A · cos α). Steht die Fläche senkrecht zum Feld, ist der Fluss maximal, liegt sie parallel dazu, ist er null. Nach einer halben Drehung gehen die Feldlinien von der anderen Seite durch.\n- Es entsteht eine Wechselspannung. Weil das Lämpchen den Stromkreis schließt, fließt ein Wechselstrom und es leuchtet. Wenn man schneller kurbelt, ändert sich der Fluss schneller, dann ist die Spannung größer und die Lampe heller.\n- Die Energie kommt von meiner Muskelkraft beim Kurbeln. Der Magnet liefert sie nicht. Ich vermute, dass sich die Kurbel bei angeschlossener Lampe schwerer drehen lässt als ohne, weil der induzierte Strom nach der Lenzschen Regel die Drehung bremst.\n\n**B) Induktionskochfeld**\n- Der Wechselstrom in der Spule erzeugt ein Magnetfeld, das sich ständig ändert. Ein Teil davon geht durch den Topfboden, dort ändert sich also der Fluss und es wird eine Spannung induziert. Der Boden ist aus Metall und damit selbst ein geschlossener Leiter, deshalb fließen darin Wirbelströme. Durch den Widerstand des Metalls wird der Boden heiß. Die Energie kommt aus der Steckdose.\n- Glas leitet praktisch nicht. Der Fluss ändert sich dort zwar auch, aber es kann kein nennenswerter Strom fließen, also entsteht auch kaum Wärme.\n\nEine Frage habe ich noch: Ich habe gehört, dass nicht jeder Metalltopf auf einem Induktionsfeld funktioniert, zum Beispiel manche aus Aluminium oder Kupfer. Die leiten doch besonders gut, woran liegt das dann?",
+   "coach": [
+    "Beides hast du vollständig erklärt. **In meiner Einschätzung beherrschst du „Technische Anwendungen des Induktionsgesetzes qualitativ erklären“, und das ist jetzt gespeichert.** Du hast das Prinzip auf Klingeltransformator, Kurbellampe und Kochfeld selbst angewendet. Deine Vermutung zur Kurbel stimmt auch: Mit angeschlossener Lampe dreht sie sich schwerer.\n\n**Zu deiner Frage nach Aluminium und Kupfer:** Entscheidend ist, dass im Topfboden die Leistung P = I² · R in Wärme umgesetzt wird. Gute Leitfähigkeit heißt kleines R, und dann entsteht bei begrenztem Strom wenig Wärme.\n\nBei Eisen und magnetisierbarem Edelstahl kommt Folgendes zusammen:\n- Sie leiten schlechter als Kupfer oder Aluminium.\n- Sie sind ferromagnetisch und bündeln das Magnetfeld im Boden.\n- Dadurch drängen sich die Wirbelströme in eine sehr dünne Schicht an der Unterseite (Skin-Effekt). Der Strom hat also wenig Querschnitt, und R wird deutlich größer.\n- Das ständige Ummagnetisieren erzeugt zusätzlich etwas Wärme.\n\nBei reinem Kupfer oder Aluminium ist R so klein, dass die Elektronik den Topf meist als ungeeignet erkennt und nicht heizt. Solche Töpfe funktionieren oft dann, wenn sie einen eingearbeiteten Boden aus magnetisierbarem Stahl haben.\n\nAls Nächstes ist die Prüfungsaufgabe **„Was verraten die Wicklungen auf der Prüfbank?“** vorgeschlagen. Darin wertest du Spannungen an Wicklungen aus und erklärst die Energieübertragung. Du bearbeitest sie allein, Rückmeldung gibt es erst nach der Abgabe.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Induktion bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was verraten die Wicklungen auf der Prüfbank?\n\nDies ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab.\n\n---\n\nDu blickst von vorn auf die Prüfbank, rechts und oben wie auf dem Blatt. Der Fluss je Windung zählt ins Blatt positiv, der Umlaufsinn für Spannung und technischen Strom im Uhrzeigersinn.\n\n**A.** Eine offene Wicklung hat $150$ Windungen, jede umschließt $0{,}0020\\,\\mathrm{m^2}$. Das homogene Feld eines Elektromagneten durchsetzt sie senkrecht und zeigt ins Blatt. Zwischen den Zeitpunkten der Tabelle ändert sich die Flussdichte $B$ gleichmäßig oder gar nicht.\n\n| Zeit $t$ in $\\mathrm{ms}$ | $0$ | $8$ | $14$ | $44$ |\n|---|---:|---:|---:|---:|\n| Flussdichte $B$ in $\\mathrm{mT}$ | $30$ | $90$ | $90$ | $15$ |\n\nBeschreibe den Verlauf der Spannung so genau, dass man ihn zeichnen kann, mit Wert und Vorzeichen in jedem Abschnitt. Prüfe damit die Aussage: „Wenn das Feld am stärksten ist, ist auch die Spannung am größten.“\n\n**B.** An einer anderen offenen Wicklung mit $112$ Windungen steht für eine Zeitspanne von $0{,}028\\,\\mathrm s$ nur die mittlere Spannung $+1{,}68\\,\\mathrm V$ im Protokoll. Am Ende beträgt der Fluss $+0{,}19\\,\\mathrm{mWb}$. Rekonstruiere den Anfangsfluss und entscheide mit Begründung, ob man aus diesem Eintrag einen durchgehend fallenden Fluss ableiten kann.\n\n**C.** Du ziehst einen Magneten gerade von einer ruhenden Leiterschleife weg. Sein Feld durchsetzt die Schleife ins Blatt und wird mit wachsendem Abstand schwächer. Die Schleife ist unten über eine kleine Lampe geschlossen, die Selbstinduktion ist vernachlässigbar. In welcher Richtung fließt der Strom unten durch die Lampe? Begründe und erkläre, weshalb die Hand bei gleichbleibendem Tempo gegenüber dem offenen Kreis zusätzliche Arbeit leisten muss.\n\n**D.** Eine Lötpistole enthält zwei ruhende Wicklungen auf einem gemeinsamen Kern. Die zweite Wicklung soll mit der leitenden Lötspitze einen geschlossenen Weg bilden. Beim Test bleibt die Spitze kalt. An den Enden der zweiten Wicklung liegt fortlaufend eine Wechselspannung, durch die Spitze fließt kein Strom. Beide Wicklungen sind intakt. Jemand führt den Befund auf konstanten Strom in der ersten Wicklung zurück. Erkläre, wo du den Fehler suchen würdest, weshalb er die Heizwirkung verhindert und ob ein konstanter Strom in der ersten Wicklung zur Messung passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d03f1cb6-c224-53db-ad91-76cc7827978d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Verlauf der Spannung**\n\nDer Umlaufsinn im Uhrzeigersinn passt nach der Rechte-Hand-Regel zur Flächenrichtung ins Blatt. Deshalb gilt U = −N · A · ΔB/Δt, mit N · A = 150 · 0,0020 m² = 0,30 m².\n\n- **0 bis 8 ms:** ΔB/Δt = +60 mT / 8 ms = +7,5 T/s, also **U = −2,25 V** (konstant)\n- **8 bis 14 ms:** B ändert sich nicht, also **U = 0 V**\n- **14 bis 44 ms:** ΔB/Δt = −75 mT / 30 ms = −2,5 T/s, also **U = +0,75 V** (konstant)\n\nIm t-U-Diagramm sind das drei waagerechte Stücke mit Sprüngen bei 8 ms und 14 ms.\n\nDie Aussage ist **falsch**. Von 8 bis 14 ms ist das Feld am stärksten (90 mT), die Spannung aber null. Es kommt nicht auf die Größe von B an, sondern darauf, wie schnell es sich ändert. Den größten Betrag hat die Spannung von 0 bis 8 ms.\n\n**B) Anfangsfluss**\n\nU_mittel = −N · ΔΦ/Δt, also ΔΦ = −U_mittel · Δt / N = −1,68 V · 0,028 s / 112 = −0,42 mWb\n\nΦ_Anfang = Φ_Ende − ΔΦ = 0,19 mWb + 0,42 mWb = **+0,61 mWb**\n\nProbe: −112 · (−0,42 mWb) / 0,028 s = +1,68 V, passt.\n\nEin **durchgehend** fallender Fluss folgt daraus **nicht**. Die mittlere Spannung legt nur den Unterschied zwischen Anfang und Ende fest. Der Fluss könnte zum Beispiel zuerst auf 0,70 mWb steigen (dabei wäre die Spannung negativ) und danach auf 0,19 mWb fallen. Der Mittelwert wäre derselbe.\n\n**C) Magnet wegziehen**\n\nDer Fluss ins Blatt nimmt ab. Nach der Lenzschen Regel wirkt der induzierte Strom dem entgegen, sein eigenes Feld zeigt innerhalb der Schleife also auch ins Blatt. Nach der Rechte-Hand-Regel fließt der technische Strom dann im Uhrzeigersinn: oben nach rechts, rechts nach unten und **unten durch die Lampe von rechts nach links**.\n\nArbeit: Die stromdurchflossene Schleife wirkt selbst wie ein Magnet, der den wegbewegten Magneten anzieht. Die Kraft zeigt also gegen die Bewegung. Die Hand muss bei gleichem Tempo gegen diese Kraft zusätzlich Arbeit verrichten, und diese Energie wird in der Lampe in Licht und Wärme umgewandelt. Beim offenen Kreis entsteht zwar eine Spannung, aber es fließt kein Strom. Deshalb gibt es diese Gegenkraft und die Zusatzarbeit nicht.\n\n**D) Lötpistole**\n\nDen Fehler würde ich im **Stromweg der zweiten Wicklung außerhalb der Wicklung** suchen, also an den Klemmschrauben (locker oder oxidiert), an den Zuleitungen zur Spitze oder an der Spitze selbst (gebrochen). Die Spannung ist da und die Wicklung ist intakt, aber es fließt kein Strom. Also muss der Kreis irgendwo unterbrochen sein. Prüfen würde ich das bei ausgeschaltetem Gerät mit einem Durchgangsprüfer.\n\nOhne Strom wird in der Spitze keine Leistung in Wärme umgesetzt (P = I² · R mit I = 0). Es wird dann auch keine Energie zur Spitze übertragen.\n\nEin konstanter Strom in der ersten Wicklung **passt nicht** zur Messung. Er würde ein konstantes Magnetfeld erzeugen, der Fluss durch die ruhende zweite Wicklung bliebe gleich und es gäbe keine Induktionsspannung. Gemessen wird aber fortlaufend eine Wechselspannung, also muss sich der Fluss ständig ändern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Bewertung beherrschst du „Was verraten die Wicklungen auf der Prüfbank?“, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3/3 | Alle drei Abschnitte mit richtigem Wert und Vorzeichen (−2,25 V, 0 V, +0,75 V), Windungszahl berücksichtigt und die Aussage am Abschnitt mit dem stärksten Feld widerlegt. |\n| **B** | 3/3 | Anfangsfluss +0,61 mWb mit richtigem Vorzeichen. Mit deinem Gegenbeispiel hast du belegt, dass der Mittelwert über den Zwischenverlauf nichts verrät. |\n| **C** | 3/3 | Strom unten durch die Lampe von rechts nach links, begründet mit der Lenzschen Regel. Die Zusatzarbeit hast du mit der Anziehung und der Energie für die Lampe erklärt. |\n| **D** | 3/3 | Die Unterbrechung richtig im Stromweg der Spitze gesucht und den konstanten Strom anhand der gemessenen Wechselspannung ausgeschlossen. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In C ergänzt sie ein Argument, das sich als Kontrolle eignet: Würde die Schleife den Magneten beim Wegziehen zusätzlich wegschieben, bekäme man Licht und Bewegungsarbeit ohne Energiequelle. Das kann nicht sein. In D weist sie außerdem darauf hin, dass die Messung allein nicht zeigt, *welcher* Kontakt unterbrochen ist. Dein Durchgangsprüfer wäre dafür der passende nächste Schritt.\n\nAls Nächstes ist **„Harmonische Schwingung verstehen“** vorgeschlagen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+      "expectedStateVersion": 23,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b00fe1fe-891a-5130-aac4-a6aee0b7f8b6",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d03f1cb6-c224-53db-ad91-76cc7827978d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Harmonische Schwingung verstehen\n\n**Periodisch** ist eine Bewegung, die sich immer nach derselben Zeit wiederholt, der **Periodendauer** $T$. **Harmonisch** ist sie erst, wenn die Auslenkung $s$ (der Abstand von der Ruhelage, mit Vorzeichen) dabei einer Sinuskurve folgt:\n\n- Start in der Mitte: $s(t) = \\hat{s}\\cdot\\sin\\!\\left(360^\\circ\\cdot\\dfrac{t}{T}\\right)$\n- Start am Umkehrpunkt: dasselbe mit dem Kosinus\n\n$\\hat{s}$ ist die größte Auslenkung, die Amplitude. Die Sinuskurve ist ein Modell. Ob eine wirkliche Bewegung dazu passt, entscheiden Messwerte **zwischen** den Umkehrpunkten, denn dieselbe Periodendauer allein beweist nichts.\n\n**Aufgabe: Ungleichmäßig und trotzdem harmonisch?**\n\nIm Foyer eines Museums schwingt ein Fadenpendel, eine schwere Kugel an einem langen Seil, mit kleinen Winkeln. Ein Video zeigt sie vor einem Maßstab, abgelesen wurde auf $1\\,\\mathrm{cm}$ genau. Bei $0\\,\\mathrm s$ geht die Kugel nach rechts durch die Mitte, bei $2{,}0\\,\\mathrm s$ kehrt sie rechts um, bei $8{,}0\\,\\mathrm s$ geht sie wieder nach rechts durch die Mitte.\n\n| Zeit in $\\mathrm s$ | $0$ | $0{,}5$ | $1{,}0$ | $1{,}5$ | $2{,}0$ |\n|---|---:|---:|---:|---:|---:|\n| Auslenkung in $\\mathrm{cm}$ | $0$ | $15$ | $28$ | $37$ | $40$ |\n\nEine Besucherin meint: „In der ersten halben Sekunde schafft die Kugel $15\\,\\mathrm{cm}$, in der letzten vor der Umkehr nur $3\\,\\mathrm{cm}$. So ungleichmäßig schwingt nichts harmonisch.“\n\n1. Prüfe das mit dem Sinusmodell.\n2. Was zeigt die Messung noch nicht?\n\nHilfswerte: $\\sin(22{,}5^\\circ)\\approx0{,}38$, $\\sin(45^\\circ)\\approx0{,}71$, $\\sin(67{,}5^\\circ)\\approx0{,}92$\n\nWenn dir etwas davon neu ist, frag gern, dann rechne ich es dir erst an einem anderen Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a7cbe83-b694-57d3-85ce-1eeca418daaf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d03f1cb6-c224-53db-ad91-76cc7827978d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.4
+   }
+  }
+ ]
+}

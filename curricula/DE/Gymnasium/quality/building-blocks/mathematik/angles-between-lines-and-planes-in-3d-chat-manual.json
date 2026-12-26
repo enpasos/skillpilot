@@ -1,0 +1,1025 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "679ac012-3935-5674-8cae-a28edef9745b",
+ "label": "angles-between-lines-and-planes-in-3d",
+ "title": "Winkel von Geraden und Ebenen im Raum",
+ "taskId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+ "contentSha256": "sha256:0f8a185a0dc1132f64ef305172d7661030fbfe16462b127843ae94ab7229145b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:54a24b4ea61702c5f1b18cefd756ccc8cc9e68a484aaaa311ec3e6a482ac0a48"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 22,
+  "sequence": [
+   "antiderivatives-and-their-gradients",
+   "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+   "how-differentiation-and-integration-fit-together",
+   "finding-antiderivatives-when-the-inner-function-is-linear",
+   "distinguishing-area-from-net-change",
+   "lengths-and-angles-using-the-scalar-product",
+   "directions-of-flight-and-angles-between-flight-paths",
+   "planes-and-bounded-regions-in-parametric-form",
+   "the-normal-to-a-plane-and-the-equation-of-the-plane",
+   "finding-a-plane-from-measured-points",
+   "angles-between-lines-and-planes-in-3d",
+   "from-random-outcomes-to-the-distribution-of-winnings",
+   "expected-value-and-spread-in-games-of-chance",
+   "from-trial-sequences-to-the-binomial-probability-formula",
+   "how-likely-is-a-given-range-of-successes",
+   "finding-the-required-number-of-trials",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "seeing-how-a-parameter-affects-a-family-of-curves",
+   "proving-a-statement-by-covering-all-cases",
+   "roots-and-extrema-in-terms-of-a-parameter",
+   "fitting-a-parameter-to-a-requirement",
+   "solutions-of-linear-systems-as-intersections"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 320,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-gk/manual/walk-manual-transcript-320.json",
+   "finalSha256": "sha256:71bd33721ffb3a7f18cf378427a3b039bd0db703e09556b755d4a70735d0077c",
+   "sha256": "sha256:23a349f9d8922831c1e3e6c178526955c19489fe625f799cbff9ab2bae028cac",
+   "bytes": 1105325,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 169,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 166,
+   "firstGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 165
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+     "completed": true,
+     "turn": 168,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+     "completed": true,
+     "turn": 174,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 170,
+   "conversation": 21,
+   "stoppedAtGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 171,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:18ab169f16b58d61dfd0dc13b1ccf3b04b04094da9058a0ee26eac2de2c1c486",
+    "rubricRevision": "sha256:5920be39a1b373e94e68a9e176106d002535d12eaa41040c10f86c5be39a8444",
+    "fingerprint": "sha256:b78bf8b6b7bf5249deb8499a1d4097ad1715849a5facf52741d72cf511d0cc68",
+    "passedAt": "2026-12-25T19:18:11.475536Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 175,
+   "taskCoverage": 1,
+   "handedInTurn": 176,
+   "evaluatedInTurn": 176,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 176,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 176,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:18ab169f16b58d61dfd0dc13b1ccf3b04b04094da9058a0ee26eac2de2c1c486",
+    "rubricRevision": "sha256:5920be39a1b373e94e68a9e176106d002535d12eaa41040c10f86c5be39a8444",
+    "fingerprint": "sha256:b78bf8b6b7bf5249deb8499a1d4097ad1715849a5facf52741d72cf511d0cc68",
+    "passedAt": "2026-12-25T19:18:11.475536Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+   "toTitle": "Zufallsgrößen als Zuordnungen einführen und beschreiben",
+   "to": {
+    "block": "from-random-outcomes-to-the-distribution-of-winnings",
+    "unitId": "4c5ee925-1b2c-5301-b852-9ab30f86fc46"
+   },
+   "turn": 177,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 165,
+   "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 169,
+   "goalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 175,
+   "goalId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 177,
+   "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:15:48.491Z",
+   "endedAt": "2026-12-25T19:16:35.697Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:16:36.462Z",
+   "endedAt": "2026-12-25T19:18:29.397Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5": "Schnittwinkel über Richtungs- und Normalenvektoren bestimmen",
+  "bda6a659-9640-53a5-8be0-24705ab623ef": "Winkel zwischen zwei Ebenen berechnen",
+  "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c": "Die Winkel am Lesepult",
+  "d711bc18-c27c-4739-8289-edac53dc8ba3": "Zufallsgrößen als Zuordnungen einführen und beschreiben",
+  "e495fa38-b198-5280-a405-9e41cafd6d17": "Bernoulli-Experimente und -Ketten identifizieren und parametrisieren"
+ },
+ "cost": {
+  "coachUsd": 0.5978,
+  "learnerUsd": 0.1107,
+  "totalUsd": 0.7085
+ },
+ "startedAt": "2026-12-25T19:15:48.491Z",
+ "finishedAt": "2026-12-25T19:18:29.397Z",
+ "transcript": [
+  {
+   "index": 165,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schnittwinkel über Richtungs- und Normalenvektoren bestimmen\n\nDie Normalenvektoren, die du gerade sicher bestimmt hast, liefern jetzt auch den Winkel, unter dem eine Gerade auf eine Ebene trifft. Überlege dabei, **welchen** Winkel deine Rechnung eigentlich ergibt.\n\n**Eine schräge Bezugsebene**\n\nEine Messgerade mit Richtung $\\vec u=\\begin{pmatrix}-2\\\\6\\\\3\\end{pmatrix}$ trifft eine Bezugsebene mit der Normalen $\\vec n=\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$.\n\n1. Bestimme den Schnittwinkel exakt.\n2. Erkläre anhand eines senkrecht auf die Ebene geworfenen Schattens, weshalb das Umkehren der Messrichtung den Winkel nicht ändert.\n\nEin erster Ansatz reicht zum Start. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 117
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bda6a659-9640-53a5-8be0-24705ab623ef"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schnittwinkel über Richtungs- und Normalenvektoren bestimmen\n\nStell dir einen geraden Stab vor, der schräg auf einen waagerechten Boden trifft. Der **Schnittwinkel α** liegt zwischen dem Stab und seinem Schatten auf dem Boden, wenn das Licht senkrecht von oben kommt.\n\nRechnerisch kennst du aber meist nur zwei Vektoren:\n- den **Richtungsvektor** $\\vec u$ der Geraden, also die Richtung des Stabs,\n- den **Normalenvektor** $\\vec n$ der Ebene, der senkrecht auf dem Boden steht.\n\n**Deine erste Idee:** Angenommen, der Stab bildet mit der senkrechten Richtung $\\vec n$ einen Winkel von 70°. Wie groß ist dann sein Winkel α zum Boden, und warum?\n\nWenn dir das noch neu ist, sag einfach „erklär mal“. Dann zeige ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bda6a659-9640-53a5-8be0-24705ab623ef"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, α = 20°, weil die Normale senkrecht (90°) auf dem Boden steht. Der Winkel zum Boden und der Winkel zur Senkrechten ergänzen sich also zu 90°, und 90° − 70° = 20°.",
+   "coach": [
+    "Genau, **α = 20°**, und deine Begründung trägt: Der Winkel zum Boden und der Winkel β zur Normalen ergänzen sich zu 90°.\n\nJetzt mit Vektoren und bei schräger Ebene:\n\n**Aufgabe:** Eine Messgerade mit Richtung $\\vec u=\\begin{pmatrix}-2\\\\6\\\\3\\end{pmatrix}$ trifft eine Bezugsebene mit Normalenvektor $\\vec n=\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$.\n\n1. Bestimme den Schnittwinkel α exakt. Schreib dazu, wie du von deiner Idee „90° − β“ zu deinem Rechenweg kommst.\n2. Erkläre mit einem Schatten, der senkrecht auf die Ebene fällt, warum sich α nicht ändert, wenn man die Messrichtung umkehrt.\n3. Prüfe kurz, ob die Größe deines Winkels geometrisch plausibel ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schnittwinkel**\n\nu · n = (−2)·2 + 6·1 + 3·(−2) = −4 + 6 − 6 = −4\n|u| = √(4 + 36 + 9) = 7, |n| = √(4 + 1 + 4) = 3\n\ncos β = (u · n) / (|u|·|n|) = −4/21, also β ≈ 101,0°.\n\nDas β ist stumpf, weil u hier auf die „andere Seite“ zeigt als n. Für den Winkel zwischen der Geraden und der Normalen nehme ich den spitzen Winkel, also den Betrag: cos β = 4/21, β ≈ 79,0°.\n\nMit α = 90° − β gilt sin α = sin(90° − β) = cos β. Also:\n\n**sin α = |u · n| / (|u|·|n|) = 4/21**, α = arcsin(4/21) ≈ **11,0°**\n\n**2. Umgekehrte Messrichtung**\n\nMit −u ist es immer noch derselbe Stab, also dieselbe Gerade. Wenn das Licht senkrecht auf die Ebene fällt, bleibt auch der Schatten derselbe, und damit der Winkel zwischen Stab und Schatten. Man läuft die Linie nur in die andere Richtung ab. Rechnerisch wird aus u · n = −4 dann +4, und durch den Betrag kommt wieder 4/21 heraus.\n\n**3. Plausibilität**\n\nα liegt zwischen 0° und 90°. Der Anteil von u in Normalenrichtung ist |u · n|/|n| = 4/3 ≈ 1,33, bei einer Gesamtlänge von 7. Die Gerade steigt also nur wenig aus der Ebene heraus, und ein flacher Winkel von etwa 11° passt dazu. Außerdem ist 79° + 11° = 90°.",
+   "coach": [
+    "Richtig gelöst: **α = arcsin(4/21) ≈ 11,0°**. Damit ist das Lernziel „Schnittwinkel über Richtungs- und Normalenvektoren bestimmen“ aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **Rechnung:** Du hast erkannt, dass das stumpfe β ≈ 101° nur an der Orientierung von $\\vec u$ liegt. Mit dem Betrag und α = 90° − β kommst du sauber auf die Sinusformel.\n- **Umkehrung:** Dieselbe Gerade hat denselben Schatten und damit denselben Winkel.\n- **Plausibilität:** Nur 4/3 von der Länge 7 zeigen in Normalenrichtung, also ist ein flacher Winkel zu erwarten.\n\nAls Nächstes käme **„Winkel zwischen zwei Ebenen berechnen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+      "savedMastery": 1,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bda6a659-9640-53a5-8be0-24705ab623ef"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Winkel zwischen zwei Ebenen berechnen\n\nStell dir ein schräges Dach über einem waagerechten Boden vor. Seine Neigung siehst du am besten im Querschnitt, also wenn du entlang der gemeinsamen Kante der beiden Ebenen schaust. Dann erscheinen Dach und Boden als zwei Geraden.\n\nRechnerisch hast du wieder nur die Normalenvektoren: $\\vec n$ für das Dach und $\\vec m$ für den Boden.\n\n**Deine erste Idee:** Wie hängt der Winkel zwischen den beiden **Normalen** mit dem Winkel zwischen den beiden **Ebenen** zusammen? Begründe das am Querschnitt. Welche Formel würdest du daraus für den Schnittwinkel φ machen, und worin unterscheidet sie sich von der beim letzten Lernziel?\n\nWenn du lieber erst ein Beispiel sehen möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 119
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d711bc18-c27c-4739-8289-edac53dc8ba3"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weiterlernen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis bald und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Winkel zwischen zwei Ebenen berechnen\n\n**Worum geht es?** Wie steil ist ein Dach? Das kannst du mit zwei Normalenvektoren beantworten: dem Lot auf dem Dach und dem Lot auf dem waagerechten Boden, also der Senkrechten. Kippst du das Dach, kippt sein Lot um denselben Winkel mit.\n\nNormalenvektoren und das Skalarprodukt zur Winkelberechnung hast du schon nachgewiesen. Hier setzt du beides zusammen.\n\n**Deine erste Idee:** Ein Dach hat die Normale $\\vec n=\\begin{pmatrix}-5\\\\0\\\\12\\end{pmatrix}$, die waagerechte Ebene hat $\\vec m=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$.\n\nWie würdest du die Neigung des Dachs berechnen? Und was würdest du tun, wenn eine der beiden Normalen in die Gegenrichtung zeigte?\n\nProbier es einfach, ein Ansatz reicht. Wenn du lieber zuerst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das kurz."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d711bc18-c27c-4739-8289-edac53dc8ba3"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde den Winkel zwischen den beiden Normalenvektoren mit dem Skalarprodukt berechnen:\n\ncos α = (n·m) / (|n|·|m|)\n\nn·m = (-5)·0 + 0·0 + 12·1 = 12, |n| = √(25 + 144) = 13 und |m| = 1. Also ist cos α = 12/13 und α ≈ 22,6°. Das ist die Neigung des Dachs. Zur Probe: tan α = 5/12 passt auch zu 22,6°.\n\nZeigt eine Normale in die Gegenrichtung, wird das Skalarprodukt -12 und man bekommt 180° - 22,6° = 157,4°. Ich würde dann den Betrag des Skalarprodukts nehmen oder das Ergebnis von 180° abziehen, damit wieder der spitze Winkel 22,6° herauskommt.",
+   "coach": [
+    "Das stimmt: **φ ≈ 22,6°**, und deine Probe mit dem Tangens passt. Auch die Gegenrichtung hast du richtig behandelt. Der Betrag liefert immer den nichtstumpfen Winkel, egal wie die Normalen orientiert sind.\n\nAls Nächstes eine neue Situation, die du selbstständig bearbeitest:\n\n**Die Neigung einer Fensterbank**\n\nDie Ebene einer Fensterbank hat die Normale $\\begin{pmatrix}0\\\\2\\\\-9\\end{pmatrix}$.\n\n1. Berechne ihre Neigung zur Waagerechten.\n2. Wie weit steigt die Fläche auf einer waagerechten Strecke von 45 Zentimetern in Richtung der positiven zweiten Achse? Leite den Höhenunterschied her.\n3. An der unteren Kante fällt die Außenwand senkrecht ab. Welchen Winkel bilden Fensterbank und Wand im Inneren der Mauer?\n\nBegründe beide Winkel, also auch, warum das, was du rechnest, wirklich der Winkel zwischen den jeweiligen Flächen ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Neigung zur Waagerechten**\n\nn = (0; 2; −9), waagerechte Ebene: m = (0; 0; 1)\n\ncos α = |n·m| / (|n|·|m|) = 9/√85 ≈ 0,9762, also **α ≈ 12,5°**.\n\nBegründung: Die Schnittgerade der Fensterbank mit einer waagerechten Ebene verläuft in x-Richtung, weil (1; 0; 0) senkrecht zu n und zu m ist. Den Winkel zwischen den Ebenen misst man im Querschnitt senkrecht dazu, also in der y-z-Ebene. Dort liegen auch beide Normalen. Jede Normale ist gegenüber ihrer Fläche um 90° gedreht. Dreht man beide Spurgeraden um 90°, bleibt der Winkel zwischen ihnen gleich. Der Betrag sorgt dafür, dass der spitze Winkel herauskommt (n zeigt hier nach unten).\n\n**2. Höhenunterschied auf 45 cm**\n\nDie Ebene hat die Gleichung 2y − 9z = d. Geht man um Δy weiter (x beliebig), muss gelten: 2·Δy − 9·Δz = 0, also Δz = 2/9 · Δy.\n\nMit Δy = 45 cm folgt **Δz = 10 cm** (Anstieg).\n\nProbe: tan α = 10/45 = 2/9, also α ≈ 12,5°. Das passt zu 1.\n\n**3. Winkel zwischen Fensterbank und Wand im Inneren der Mauer**\n\nDie Wand ist senkrecht und enthält die untere Kante, die in x-Richtung läuft. Sie hat also die Normale (0; 1; 0).\n\nIm Querschnitt (y-z-Ebene) gehe ich von der unteren Kante aus:\n- entlang der Fensterbank nach oben: u = (0; 9; 2), denn u·n = 18 − 18 = 0\n- entlang der Wand nach unten: w = (0; 0; −1)\n\ncos β = (u·w) / (|u|·|w|) = −2/√85 ≈ −0,2169, also **β ≈ 102,5°**.\n\nBegründung: u und w stehen beide senkrecht auf der gemeinsamen Kante und zeigen von ihr aus in die Richtungen, in die die beiden Flächen wirklich verlaufen. Deshalb ist ihr Winkel der Innenwinkel der Mauer. Hier nehme ich keinen Betrag, denn mit den Normalen und Betrag käme 77,5° heraus. Das ist der Ergänzungswinkel zu 180° und nicht der Winkel im Mauerinneren.\n\nProbe: Von „senkrecht nach unten“ bis zur Waagerechten sind es 90°, dazu kommt die Neigung von 12,5°. Das ergibt 102,5°.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig: **α ≈ 12,5°**, **Δz = 10 cm** und **β ≈ 102,5°**. Besonders gut ist, dass du begründet hast, warum beim Innenwinkel der Betrag nicht passt: Die 77,5° sind der Schnittwinkel der beiden Ebenen, die 102,5° der Winkel im Mauerinneren.\n\nFür den Abschluss des Lernziels fehlen noch ein paar Fälle. Die kommen in dieser letzten Aufgabe zusammen:\n\n**Ein Pultdach und zwei Platten** (Längen in Metern, die z-Achse zeigt senkrecht nach oben)\n\n1. Ein ebenes Pultdach hat waagerechte untere und obere Kanten. Von einem Punkt der unteren Kante in 4 m Höhe gelangt man quer zu den Kanten zur oberen Kante. Im Grundriss geht man dabei 8 m in x-Richtung und 15 m in y-Richtung. Das Dach soll eine Neigung von 20° haben. In welcher Höhe muss die obere Kante liegen?\n2. Wie groß ist das Gefälle dieses Dachs in Prozent? Jemand behauptet: „20° Neigung sind 20 %.“ Nimm dazu Stellung.\n3. Zwei Platten liegen in den Ebenen $E_1: 2x - y + 2z = 5$ und $E_2: -4x + 2y - 4z = 7$. Bestimme den Winkel zwischen den Ebenen und deute dein Ergebnis geometrisch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Höhe der oberen Kante**\n\nDie Kanten sind waagerecht. Der Weg quer (senkrecht) zu ihnen ist deshalb die Richtung des stärksten Anstiegs, und dort misst man die Neigung des Dachs. Im Querschnitt senkrecht zu den Kanten ist der Winkel zwischen dieser Falllinie und ihrem Grundriss genau der Winkel zwischen Dachebene und Boden.\n\n- Waagerechte Strecke: √(8² + 15²) = √289 = 17 m\n- Höhenunterschied: Δh = 17 · tan 20° ≈ 17 · 0,3640 ≈ 6,19 m\n- Höhe der oberen Kante: 4 m + 6,19 m ≈ **10,19 m**\n\nProbe mit Normalenvektor: Die Richtung quer im Dach ist (8; 15; 6,19). Die Kantenrichtung ist (−15; 8; 0). Das Kreuzprodukt ergibt eine Normale mit dem Betrag von x und y gleich 6,19 · 17 ≈ 105,2 und z = 289. Damit ist tan α = 105,2/289 ≈ 0,364, also α ≈ 20°. Das passt.\n\n**2. Gefälle in Prozent**\n\nGefälle = Höhenunterschied / waagerechte Strecke = tan 20° ≈ 0,364, also **36,4 %**.\n\nDie Behauptung „20° sind 20 %“ ist falsch. Prozent geben den Tangens an und nicht die Gradzahl. 20 % wären nur arctan 0,2 ≈ 11,3°. Grad und Prozent sind auch nicht proportional, zum Beispiel sind 45° schon 100 %.\n\n**3. Winkel zwischen den Platten**\n\nn₁ = (2; −1; 2) und n₂ = (−4; 2; −4)\n\nn₁ · n₂ = −8 − 2 − 8 = −18, |n₁| = 3, |n₂| = 6\n\ncos φ = |−18| / (3 · 6) = 1, also **φ = 0°**.\n\nDeutung: n₂ = −2 · n₁, die Normalen sind also kollinear und die Ebenen parallel. Sie sind nicht identisch, denn −2 mal die Gleichung von E₁ ergibt −4x + 2y − 4z = −10 und nicht 7. Die Platten liegen also in echt parallelen Ebenen. Es gibt keine Schnittgerade, und der Winkel 0° bedeutet, dass beide gleich ausgerichtet sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst, alle drei Teile stimmen:\n\n- **Höhe:** Mit den 17 m aus dem Grundriss und 17 · tan 20° kommst du richtig auf **≈ 10,19 m**, und deine Probe über die Normale bestätigt die 20°.\n- **Gefälle:** **≈ 36,4 %**. Du hast sauber erklärt, dass Prozent den Tangens angeben und nicht die Gradzahl.\n- **Platten:** **0°**. Du hast außerdem geprüft, dass die Ebenen echt parallel und nicht identisch sind.\n\n**„Winkel zwischen zwei Ebenen berechnen“ hast du damit nach meiner Einschätzung sicher drauf, und es ist als gemeistert gespeichert.** Du hast den Winkel berechnet und geometrisch begründet, auch den stumpfen Innenwinkel und den parallelen Fall.\n\nAls Nächstes ist **„Die Winkel am Lesepult“** vorgeschlagen. Das ist eine Prüfungsaufgabe zum Abschluss dieser Einheit, die du ohne Hilfen in einer Abgabe bearbeitest. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bda6a659-9640-53a5-8be0-24705ab623ef",
+      "savedMastery": 1,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Winkel am Lesepult\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nBei einem Lesepult werden Fugen als Geraden und Auflagen als Ebenen modelliert. Die ersten beiden Achsen sind waagerecht, die dritte zeigt nach oben. Alle Maße sind exakte Planmaße in Millimetern, Winkel dürfen als exakte Terme stehen bleiben.\n\n**A.** Die Fuge durch $J(14\\mid-7\\mid25)$ und $K(16\\mid-4\\mid19)$ trifft die Ebene $3x-4y=70$. Bestimme den Schnittwinkel. Beurteile anhand deiner Rechnung, ob die Fuge eher entlang der Fläche oder eher in Lotrichtung verläuft.\n\n**B.** An einer zweiten Fuge ist ein gerader Abschnitt $17$ Millimeter lang. Sein senkrecht auf die zugehörige Auflage geworfener Schatten ist $15$ Millimeter lang, die Endpunkte sind in Lotrichtung der Auflage um $8$ Millimeter gegeneinander versetzt. Im Protokoll steht $\\arccos(8/17)$ als Winkel zur Auflage. Entscheide geometrisch, was dieser Eintrag misst, und berichtige ihn, falls nötig. Würde ein Tausch der Endpunkte deine Korrektur ändern?\n\n**C.** Zwei schräge Auflagen treffen sich an einer Falzkante. Ihre Lote zeigen in die Richtungen $\\begin{pmatrix}4\\\\-1\\\\4\\end{pmatrix}$ und $\\begin{pmatrix}-2\\\\4\\\\-3\\end{pmatrix}$. Die Werkstatt braucht den kleineren Winkel der Auflagen, um die Falte einzustellen. Bestimme ihn und begründe, weshalb die beiden Lote diese Einstellung liefern. Was geschieht mit der Einstellung, wenn nur das zweite Lot andersherum eingetragen wird?\n\n**D.** Bei einer verstellbaren Auflage sind beide Kanten waagerecht und parallel. Im senkrechten Schnitt quer zu den Kanten liegt die untere Marke bei $U(13\\mid17\\mid31)$, die obere bei $V(53\\mid59\\mid h)$. Die Fläche soll vom unteren zum oberen Rand mit dem Winkel $\\arctan(11/29)$ gegen die Waagerechte steigen. Auf welche Höhe musst du die obere Marke setzen? Begründe deine Rechnung. Gib das zugehörige Gefälle in Prozent als exakten Wert an.\n\n---\n\nBegründe deine Antworten. Du kannst alles als Text abgeben. Jeder Teil zählt 3 Punkte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 121
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d711bc18-c27c-4739-8289-edac53dc8ba3"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schnittwinkel Fuge und Ebene**\n\nRichtung der Fuge: v = K − J = (2; 3; −6), |v| = 7\nNormale der Ebene: n = (3; −4; 0), |n| = 5\nTreffpunkt: 3·14 − 4·(−7) = 70, also liegt J in der Ebene. K liegt nicht darin (64 ≠ 70), die Fuge trifft die Ebene also genau in J.\n\nsin α = |n·v| / (|n|·|v|) = |6 − 12 + 0| / 35 = 6/35\n**α = arcsin(6/35) ≈ 9,9°**\n\nIch nehme den Sinus, weil n·v den Winkel zum Lot liefert (≈ 80,1°) und der Winkel zur Ebene dessen Ergänzung zu 90° ist. Die Fuge verläuft also **eher entlang der Fläche**, denn sie weicht nur etwa 10° von ihr ab, vom Lot dagegen etwa 80°.\n\n**B. Protokolleintrag**\n\nAbschnitt (17), Schatten (15) und Versatz in Lotrichtung (8) bilden ein rechtwinkliges Dreieck: 15² + 8² = 17².\nDer Versatz 8 liegt in Lotrichtung. Deshalb ist arccos(8/17) ≈ 61,9° der Winkel zwischen Abschnitt und **Lot** der Auflage, nicht zur Auflage.\nDer Winkel zur Auflage liegt zwischen Abschnitt und Schatten:\n**α = arcsin(8/17) = arccos(15/17) ≈ 28,1°** (= 90° − 61,9°)\n\nEin Tausch der Endpunkte ändert nichts. Der Richtungsvektor dreht sich zwar um, aber der Abschnitt bleibt dieselbe Strecke mit denselben Längen 17, 15 und 8. In der Vektorrechnung fängt der Betrag das Vorzeichen ab.\n\n**C. Winkel an der Falzkante**\n\nn₁ = (4; −1; 4), n₂ = (−2; 4; −3)\nn₁·n₂ = −8 − 4 − 12 = −24, |n₁| = √33, |n₂| = √29\ncos φ = |−24| / (√33·√29) = 24/√957\n**φ = arccos(24/√957) ≈ 39,1°**\n\nBegründung: Die Lote sind nicht parallel, also schneiden sich die Auflagen. Beide Lote stehen senkrecht auf der Falzkante und liegen damit im Querschnitt senkrecht zu ihr. Dort misst man den Winkel zwischen den Auflagen. Jedes Lot ist gegenüber der Spur seiner Auflage um 90° gedreht, und zwar beide im selben Querschnitt. Deshalb bilden die Lote dieselben Winkel wie die Spuren: φ oder 180° − φ. Der Betrag wählt den kleineren aus (ohne ihn kämen hier 140,9° heraus).\n\nWird nur das zweite Lot umgekehrt, wird das Skalarprodukt +24. Wegen des Betrags **bleibt die Einstellung bei 39,1°**. Die Auflagen selbst haben sich ja nicht geändert.\n\n**D. Höhe der oberen Marke**\n\nDie Kanten sind waagerecht, und UV liegt im senkrechten Schnitt quer zu ihnen. UV ist also die Falllinie, und ihr Winkel gegen die Waagerechte ist der Neigungswinkel der Fläche.\n\nWaagerechter Abstand: Δx = 40, Δy = 42, also √(1600 + 1764) = √3364 = 58 mm\ntan α = Δh/58 = 11/29, also Δh = 58 · 11/29 = 22 mm\nDie Fläche steigt von U nach V: **h = 31 + 22 = 53 mm**\n\nGefälle: tan α = 11/29, also **1100/29 %** (≈ 37,9 %)\n\nProbe: 22/58 = 11/29 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** „Die Winkel am Lesepult“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Fuge und Ebene | 3 / 3 | α = arcsin(6/35) ≈ 9,9°. Du hast begründet, warum hier der Sinus gehört, und den Verlauf „entlang der Fläche“ richtig eingeordnet. |\n| **B** Protokolleintrag | 3 / 3 | Du hast arccos(8/17) als Winkel zum Lot erkannt, auf arcsin(8/17) ≈ 28,1° berichtigt und den Endpunkttausch erklärt. |\n| **C** Falzkante | 3 / 3 | φ = arccos(24/√957) ≈ 39,1°, mit Begründung im Querschnitt. Die Wirkung des umgekehrten Lots stimmt. |\n| **D** Obere Marke | 3 / 3 | Waagerechte Strecke 58 mm, h = 53 mm, Gefälle exakt 1100/29 %. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In A ordnet sie den Verlauf über den Vergleich mit 45° ein (6/35 < 1/√2), du über die beiden Winkel 9,9° und 80,1°. Beides ist gleichwertig. Deine zusätzliche Prüfung, dass J in der Ebene liegt, war nicht verlangt, sichert aber den Treffpunkt ab.\n\nAls Nächstes ist **„Zufallsgrößen als Zuordnungen einführen und beschreiben“** vorgeschlagen, also ein neues Thema aus der Stochastik. Wollen wir damit weitermachen, oder möchtest du noch bei der Aufgabe bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+      "expectedStateVersion": 121,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ee2e8f4-6d7b-50fc-b823-8e5b2f78837c",
+      "savedMastery": 1,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d711bc18-c27c-4739-8289-edac53dc8ba3"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsgrößen als Zuordnungen einführen und beschreiben\n\nDamit beginnt ein neues Thema. Oft interessiert bei einem Zufallsversuch nur eine **Zahl**, etwa ein Gewinn oder eine Trefferzahl. Eine **Zufallsgröße** $X$ ist die Vorschrift, die jedem Ergebnis genau eine solche Zahl zuordnet. Zufällig ist nur, welches Ergebnis eintritt, die Vorschrift steht vorher fest.\n\n**Beispiel:** Du wirfst zweimal eine Münze (K = Kopf, Z = Zahl). $X$ zählt die Köpfe:\n\n| Ergebnis | KK | KZ | ZK | ZZ |\n|---|---|---|---|---|\n| Wert von $X$ | 2 | 1 | 1 | 0 |\n\n$X = 1$ steht dabei für das Ereignis $\\{KZ, ZK\\}$.\n\n**Jetzt du: Was verrät die Gutschrift?**\n\nEin Paket kommt pünktlich oder mit einem, zwei oder drei Tagen Verspätung an. Für jeden Tag Verspätung schreibt der Händler dir 2 Euro gut, höchstens 4 Euro pro Paket.\n\nBeschreibe die Zufallsgröße $G$ für die Gutschrift in Euro. Ordne jedem möglichen Ergebnis seinen Wert zu. Bei welcher Gutschrift kannst du den Liefertag nicht mehr eindeutig bestimmen? Erkläre daran den Unterschied zwischen einem Ergebnis und einem Wert der Zufallsgröße.\n\nWenn du vorher noch eine Frage hast, stell sie gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 123
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e495fa38-b198-5280-a405-9e41cafd6d17"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,922 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b9efdedd-2c42-5994-88a5-3b58e6eca111",
+ "label": "relative-spread-as-sample-size-increases",
+ "title": "Relative Streuung bei wachsender Stichprobe",
+ "taskId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+ "contentSha256": "sha256:7f6bdcd396477025e5a8735c2ef7e7009d7873f1b6f4c34905927394ccf17246",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:b924f9d0d05f74e0931f7e0c42bf389ce06b491d6b3ae17d2ee5616bfcee0640",
+   "sha256": "sha256:2c544ed66ab920c3017ae0032511d3380dc9660518fb9a7ee90e0b2a7bcc9491",
+   "bytes": 323119,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:af0de543e927d133374d4a91cd14a403afe7ce8a4a716a29ccaf219f99aa9052",
+    "rubricRevision": "sha256:741115fd8de0cac88491d9da7be09e1dd2d9f8efc2edb865cd1e487040fa86f4",
+    "fingerprint": "sha256:f8525365ba3ebe8afc54b476ff6065516af85d0a1c385a153ab2d8c68e55b086",
+    "passedAt": "2026-12-25T19:53:49.800112Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:af0de543e927d133374d4a91cd14a403afe7ce8a4a716a29ccaf219f99aa9052",
+    "rubricRevision": "sha256:741115fd8de0cac88491d9da7be09e1dd2d9f8efc2edb865cd1e487040fa86f4",
+    "fingerprint": "sha256:f8525365ba3ebe8afc54b476ff6065516af85d0a1c385a153ab2d8c68e55b086",
+    "passedAt": "2026-12-25T19:53:49.800112Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+   "toTitle": "Hauptsatz der Differential- und Integralrechnung mit anschaulichem Stetigkeitsbegriff begründen und anwenden (LK)",
+   "to": {
+    "block": "justifying-the-fundamental-theorem-of-calculus",
+    "unitId": "303d1f07-d561-58b7-88ef-7e9029876017"
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:51:31.026Z",
+   "endedAt": "2026-12-25T19:51:58.427Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:51:59.286Z",
+   "endedAt": "2026-12-25T19:54:07.110Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5b54f272-f588-5009-8b42-eb15f846d3e2": "Relative Streuung binomialverteilter Zufallsgrößen berechnen (LK)",
+  "5baacfa0-6009-5b50-9795-9a7649a81f57": "Lose für den Gartentag",
+  "ced4f794-9b42-4be4-bde5-7d44f134a140": "Hauptsatz der Differential- und Integralrechnung mit anschaulichem Stetigkeitsbegriff begründen und anwenden (LK)",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe",
+  "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4": "Die natürliche Logarithmusfunktion als Stammfunktion von 1/x nutzen (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.5457,
+  "learnerUsd": 0.0941,
+  "totalUsd": 0.6398
+ },
+ "startedAt": "2026-12-25T19:51:31.026Z",
+ "finishedAt": "2026-12-25T19:54:07.110Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe das vorgeschlagene Lernziel gestartet und steige jetzt mit dir ein.\n\n**Dein aktives Lernziel: Relative Streuung binomialverteilter Zufallsgrößen berechnen (LK)**\n\n**Zuerst zur Wahl:** 3 Lernkarten dieser Einheit sind fällig. Wenn du sie zuerst wiederholen möchtest, sag einfach „Karten“. Sonst geht es direkt mit dem Thema los.\n\n**Einstieg**\n\nDu würfelst mit einem fairen Würfel und zählst die Sechsen:\n\n| Würfe $n$ | erwartete Sechsen $\\mu = np$ | Standardabweichung $\\sigma=\\sqrt{np(1-p)}$ |\n|---|---|---|\n| 180 | 30 | 5 |\n| 720 | 120 | 10 |\n\nBei viermal so vielen Würfen ist die Standardabweichung doppelt so groß. **Streut die längere Serie deshalb „stärker“?**\n\nWas meinst du, und womit würdest du das begründen? Eine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b54f272-f588-5009-8b42-eb15f846d3e2"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ced4f794-9b42-4be4-bde5-7d44f134a140"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Absolut schwankt die lange Serie stärker (σ = 10 statt 5), aber im Vergleich zum Erwartungswert weniger. Bei 180 Würfen ist σ/μ = 5/30 ≈ 16,7 %, bei 720 Würfen nur 10/120 ≈ 8,3 %. „Stärker streuen“ hängt also davon ab, ob man absolut oder relativ vergleicht.",
+   "coach": [
+    "Deine Vermutung stimmt, und du hast den entscheidenden Unterschied klar benannt: σ misst die Streuung **in Treffern**, σ/μ misst sie **im Verhältnis zur erwarteten Trefferzahl**. Auch deine beiden Werte sind richtig.\n\nZwei Beispiele zeigen aber noch nicht, dass das immer so ist. Außerdem waren μ und σ schon vorgegeben. Deshalb jetzt zwei Schritte:\n\n1. **Allgemein:** Zeige, dass σ/μ bei festem $p$ (mit $0<p<1$) immer kleiner wird, wenn $n$ wächst. Was passiert dabei mit σ/μ, wenn du $n$ vervierfachst?\n\n2. **Anwenden:** Lose werden unabhängig mit Zurücklegen gezogen. Serie A hat $n=135$ und $p=\\frac{2}{5}$, Serie B hat $n=216$ und $p=\\frac14$. Vergleiche die erwarteten Trefferzahlen und entscheide mit einer Rechnung, welche Serie relativ stärker streut. Warum reicht es für den Vergleich nicht, nur auf die Anzahl der Ziehungen zu schauen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast schon gut erfasst, dass absolute und relative Streuung verschiedene Vergleiche sind.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert, weil der allgemeine Nachweis und der Vergleich der beiden Losserien noch fehlen. Wenn du weitermachst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung abgelaufen ist (sie gilt 24 Stunden). Sag mir dann auch kurz, was du von den beiden Schritten schon gelöst hast.\n\nBis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Relative Streuung binomialverteilter Zufallsgrößen berechnen (LK)\n\n**Zuerst zur Wahl:** 3 Lernkarten dieser Einheit sind fällig. Möchtest du mit ihnen beginnen?\n\n**Oder du steigst direkt ins Thema ein.** Du würfelst mit einem fairen Würfel und zählst die Sechsen, einmal bei 180 Würfen und einmal bei 720 Würfen.\n\nWas vermutest du: In welcher Serie streut die Trefferzahl stärker, **in Treffern gemessen** und **im Vergleich zur erwarteten Trefferzahl**?\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir an diesem Beispiel. Falls du schon daran gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ced4f794-9b42-4be4-bde5-7d44f134a140"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass in Treffern gemessen die Serie mit 720 Würfen stärker streut, im Vergleich zur erwarteten Trefferzahl (30 bzw. 120) aber die mit 180 Würfen, weil sich Zufallsschwankungen bei vielen Würfen relativ eher ausgleichen. Erklär es mir gern an diesem Beispiel.",
+   "coach": [
+    "Deine Vermutung stimmt in beiden Punkten, und auch 30 und 120 sind richtig.\n\n**1. Die beiden Größen**\n\nBei n unabhängigen Versuchen mit Trefferchance p gilt:\n\n- Erwartungswert: μ = n·p\n- Standardabweichung: σ = √(n·p·(1−p))\n\nσ misst die Streuung in Treffern. Die **relative Streuung** σ/μ vergleicht sie mit dem, was du erwartest.\n\n**2. Am Würfel (p = 1/6)**\n\n| Würfe n | μ | σ | σ/μ |\n|---|---|---|---|\n| 180 | 30 | √(180 · 1/6 · 5/6) = 5 | 5/30 = 1/6 ≈ 16,7 % |\n| 720 | 120 | √(720 · 1/6 · 5/6) = 10 | 10/120 = 1/12 ≈ 8,3 % |\n\n**3. Warum das so ist**\n\nBei viermal so vielen Würfen vervierfacht sich μ, σ verdoppelt sich aber nur, weil n unter der Wurzel steht. Deshalb halbiert sich das Verhältnis.\n\nAllgemein kannst du μ unter die Wurzel ziehen:\n\n$$\\frac{\\sigma}{\\mu}=\\sqrt{\\frac{np(1-p)}{(np)^2}}=\\sqrt{\\frac{1-p}{np}}$$\n\nBei festem p steht n nur im Nenner. Die relative Streuung sinkt also mit wachsendem n. Das heißt aber nicht, dass sich eine einzelne Serie „ausgleichen muss“: Die Würfe bleiben unabhängig, und Abweichungen in Treffern werden typischerweise sogar größer.\n\n**Jetzt du: Zwei Losbücher vergleichen**\n\nIn zwei Serien werden Lose unabhängig mit Zurücklegen gezogen. In der ersten Serie gilt n = 135 und p = 2/5, in der zweiten n = 216 und p = 1/4.\n\nVergleiche die erwarteten Trefferzahlen und entscheide mit Rechnung, welche Serie relativ stärker streut. Weshalb reicht die Anzahl der Ziehungen zum Vergleich nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Erwartete Trefferzahlen (μ = n·p):**\n- Serie 1: μ₁ = 135 · 2/5 = 54\n- Serie 2: μ₂ = 216 · 1/4 = 54\n\nBeide Serien haben also dieselbe erwartete Trefferzahl.\n\n**Standardabweichungen:**\n- σ₁ = √(135 · 2/5 · 3/5) = √32,4 ≈ 5,69\n- σ₂ = √(216 · 1/4 · 3/4) = √40,5 ≈ 6,36\n\n**Relative Streuung:**\n- σ₁/μ₁ ≈ 5,69/54 ≈ 10,5 %\n- σ₂/μ₂ ≈ 6,36/54 ≈ 11,8 %\n\n**Die zweite Serie streut relativ stärker.**\n\nKontrolle mit √((1−p)/(np)): √(0,6/54) ≈ 0,105 und √(0,75/54) ≈ 0,118. Das passt.\n\n**Warum n allein nicht reicht:** Die relative Streuung hängt von n *und* p ab. Die zweite Serie hat zwar mehr Ziehungen, aber eine kleinere Trefferchance. Dadurch ist μ gleich groß, und der Faktor 1−p ist größer (0,75 statt 0,6), also auch σ. „Mehr Versuche, also relativ weniger Streuung“ gilt nur, wenn p gleich bleibt.",
+   "coach": [
+    "Alles richtig. Du hast beide relativen Streuungen sauber berechnet und kontrolliert, und du hast erkannt, dass gleiches μ nicht gleiches σ bedeutet.\n\nEine kleine Präzisierung: Der Faktor 1−p erklärt den Unterschied hier deshalb direkt, weil μ in beiden Serien gleich ist. Im Allgemeinen kommt es auf (1−p)/(n·p) an.\n\nEs fehlt noch, dass du die Abhängigkeit von n selbst begründest und die Formel auch rückwärts anwendest. Versuche es möglichst ohne zurückzuscrollen:\n\n**a)** Zeige allgemein, dass die relative Streuung bei festem p (mit 0 < p < 1) mit wachsendem n abnimmt. Gehe dabei von μ und σ aus. Auf welchen Bruchteil sinkt sie, wenn man n verneunfacht?\n\n**b)** Bei p = 3/8 soll die relative Streuung höchstens 10 % betragen. Wie viele Versuche braucht man mindestens?\n\n**c)** Bei n = 75 Versuchen beträgt die relative Streuung 1/5. Wie groß ist p?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Abnahme bei festem p**\n\nMit μ = n·p und σ = √(n·p·(1−p)) gilt:\n\nσ/μ = √(np(1−p)) / (np) = √(np(1−p) / (np)²) = √((1−p)/(np)) = √((1−p)/p) · 1/√n\n\nBei festem p mit 0 < p < 1 ist √((1−p)/p) eine positive Konstante. √n wird mit wachsendem n größer, also wird 1/√n und damit σ/μ kleiner.\n\nFür 9n: √((1−p)/(9np)) = 1/3 · √((1−p)/(np)). Die relative Streuung sinkt also **auf ein Drittel**.\n\n**b) p = 3/8, höchstens 10 %**\n\n√((5/8) / (n · 3/8)) = √(5/(3n)) ≤ 0,1\n\nBeide Seiten sind positiv, also darf ich quadrieren:\n\n5/(3n) ≤ 0,01, also 5 ≤ 0,03n und damit n ≥ 166,67.\n\nMan braucht **mindestens 167 Versuche**.\n\nProbe: n = 167 ergibt √(5/501) ≈ 0,0999 ≤ 0,1. n = 166 ergibt √(5/498) ≈ 0,1002 > 0,1.\n\n**c) n = 75, relative Streuung 1/5**\n\n√((1−p)/(75p)) = 1/5\n(1−p)/(75p) = 1/25\n1 − p = 3p\n**p = 1/4**\n\nProbe: μ = 75/4 = 18,75 und σ = √(18,75 · 0,75) = √14,0625 = 3,75. Es ist 3,75/18,75 = 0,2. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle drei Teile sind richtig und vollständig begründet, auch die Proben in b) mit 166 und 167 sowie in c). Damit hast du die Abnahme mit n selbst gezeigt und die Formel in beide Richtungen angewendet.\n\nBevor ich das Lernziel als gemeistert speichere, fehlen noch zwei Fälle, die zum Ziel gehören und in deinen Aufgaben noch nicht eigens vorkamen. Sie sind kurz:\n\n**d)** Von einer Binomialverteilung kennst du nur den Erwartungswert μ = 48 und die relative Streuung 1/8. Wie groß sind p und n?\n\n**e)** Jetzt ist n fest und p verschieden: Streuen seltene Treffer relativ stärker oder schwächer als häufige? Begründe das allgemein mit der Formel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**d) μ = 48, σ/μ = 1/8**\n\nσ = μ · 1/8 = 6, also σ² = 36.\n\nAußerdem ist σ² = n·p·(1−p) = μ·(1−p), also 36 = 48·(1−p).\n\nDamit ist 1−p = 3/4, also **p = 1/4**, und n = μ/p = **192**.\n\nProbe: √(192 · 1/4 · 3/4) = √36 = 6 und 6/48 = 1/8. Passt.\n\n**e) n fest, p verschieden (0 < p < 1)**\n\nσ/μ = √((1−p)/(np)) = √((1/p − 1)/n)\n\nWird p größer, so wird 1/p kleiner, also auch 1/p − 1. Da n fest und positiv ist und die Wurzel monoton wächst, nimmt σ/μ ab.\n\n**Seltene Treffer streuen also relativ stärker als häufige.**\n\nBeispiel mit n = 100: Bei p = 0,1 ist σ/μ = 3/10 = 30 %, bei p = 0,9 ist σ/μ = 3/90 ≈ 3,3 %. In Treffern ist σ dabei beide Male gleich 3, nur μ ist verschieden (10 bzw. 90).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Richtig, auch d) und e). **Das Lernziel ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **d):** Du hast σ² = μ·(1−p) genutzt und damit p und n direkt aus μ und der relativen Streuung bestimmt.\n- **e):** Deine Begründung über 1/p − 1 ist vollständig. Das Beispiel zeigt gut, dass gleiches σ relativ sehr unterschiedlich viel bedeuten kann.\n\n**3 Lernkarten dieser Einheit sind fällig.** Danach käme als Nächstes die Prüfungsaufgabe „Lose für den Gartentag“, in der du Trefferzahlen vergleichst und den Umfang von Losserien planst.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du vorher noch Fragen zur relativen Streuung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5baacfa0-6009-5b50-9795-9a7649a81f57"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 3 fälligen Lernkarten zu „Gewinne und Trefferzahlen“ sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Danach geht es mit „Lose für den Gartentag“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "b6d95790-58e4-5d61-9ede-b0b1ad28bad6",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lose für den Gartentag\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest sie allein und gibst alle Teile zusammen einmal ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAm Gartentag wird jedes Los nach dem Ziehen zurückgelegt und gründlich gemischt. Innerhalb jeder Serie sind die Ziehungen unabhängig und die Zusammensetzung bleibt gleich.\n\n**A.** In einem Beutel kommen auf sieben Lose mit einem Blatt elf Lose mit einer Knospe. Weitere Lose gibt es nicht. Vergleiche für dieselbe Serienlänge die relative Streuung der beiden Trefferzahlen: Wievielmal so groß ist die größere wie die kleinere? Leite den Faktor her und begründe, weshalb die absoluten Streuungen hier zu einem anderen Urteil führen.\n\n**B.** Eine Helferin zählt in gleich langen unabhängigen Serien einer weiteren Losmischung dieselbe Losart. Sowohl Treffer als auch Nieten sind möglich. Für die gemeinsame Trefferzahl mehrerer solcher Serien behauptet sie: „Sobald die relative Streuung auf ein Drittel sinkt, streut die Gesamtzahl auch in Treffern nur noch ein Drittel so stark.“ Wie viele Serien braucht sie genau, damit die relative Streuung gegenüber einer einzelnen Serie auf ein Drittel sinkt? Beurteile ihre Folgerung für die absolute Streuung und begründe den Zusammenhang.\n\n**C.** Von einem Beutel mit 48 gleich wahrscheinlichen Losen ist die Beschriftung verloren. Für gleich lange Serien sind im Modell im Mittel 90 Gewinnlose je Serie und ein exakter Variationskoeffizient von 1/12 dokumentiert. Wie viele Gewinnlose enthält der Beutel? Leite die Anzahl aus den Angaben her.\n\n**D.** Mit einer Trefferchance von 5/17 werden nur vollständige Serien von je 13 Ziehungen erfasst. Alle Ziehungen sind unabhängig. Wie viele vollständige Serien braucht die gemeinsame Trefferzahl mindestens für höchstens 7 % relative Streuung? Begründe das Minimum. Schließt die Planung eine Serie ohne einen einzigen Treffer aus? Begründe auch diese Antwort."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5baacfa0-6009-5b50-9795-9a7649a81f57"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ced4f794-9b42-4be4-bde5-7d44f134a140"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich Blatt / Knospe**\n\nAuf 7 Blattlose kommen 11 Knospenlose, also p_B = 7/18 und p_K = 11/18.\n\nMit σ/μ = √((1−p)/(np)) und derselben Serienlänge n gilt:\n- Blatt: √((11/18)/(n·7/18)) = √(11/(7n))\n- Knospe: √((7/18)/(n·11/18)) = √(7/(11n))\n\nFaktor: √(11/(7n)) : √(7/(11n)) = √(121/49) = **11/7**\n\nDie relative Streuung der Blattlose ist also 11/7-mal so groß wie die der Knospenlose.\n\nAbsolut gilt dagegen für beide σ = √(n · 7/18 · 11/18), sie streuen in Treffern **gleich stark**, weil p und 1−p nur die Rollen tauschen. Der Unterschied entsteht erst durch die Division durch μ: Bei den Blattlosen ist μ = 7n/18 kleiner als 11n/18, deshalb wiegt dasselbe σ dort relativ mehr.\n\n**B. Mehrere Serien**\n\nEine Serie habe die Länge n und die Trefferchance p mit 0 < p < 1. Weil alle Ziehungen unabhängig sind und p gleich bleibt, ist die Gesamtzahl aus k Serien binomialverteilt mit den Parametern kn und p.\n\nRelative Streuung: √((1−p)/(knp)) = 1/√k · √((1−p)/(np))\n\n1/√k = 1/3 ergibt **k = 9 Serien**.\n\nAbsolut: σ_9 = √(9np(1−p)) = 3·σ_1\n\n**Die Folgerung ist falsch.** Die Gesamtzahl streut in Treffern dreimal so stark wie die einer Serie. Der Zusammenhang: μ wird 9-mal so groß, σ nur 3-mal so groß, deshalb sinkt σ/μ auf 3/9 = 1/3.\n\n**C. Verlorene Beschriftung**\n\nμ = 90 und σ/μ = 1/12, also σ = 7,5 und σ² = 56,25.\n\nWegen σ² = μ(1−p) gilt 56,25 = 90·(1−p), also 1−p = 5/8 und p = 3/8.\n\nAlle 48 Lose sind gleich wahrscheinlich: 48 · 3/8 = **18 Gewinnlose**.\n\nProbe: n = 90 : 3/8 = 240 (ganzzahlig), σ = √(240 · 3/8 · 5/8) = √56,25 = 7,5.\n\n**D. Planung mit p = 5/17**\n\nBei k vollständigen Serien ist n = 13k, und (1−p)/p = 12/5.\n\n√((12/5)/(13k)) = √(12/(65k)) ≤ 0,07\n\nBeide Seiten sind positiv, also darf ich quadrieren: 12/(65k) ≤ 0,0049, also k ≥ 12/0,3185 ≈ 37,68.\n\nEs braucht **mindestens 38 Serien** (494 Ziehungen).\n\nMinimum: k = 37 ergibt √(12/2405) ≈ 7,06 % > 7 %, k = 38 ergibt √(12/2470) ≈ 6,97 % ≤ 7 %. Da die relative Streuung mit k fällt, reicht auch keine kleinere Zahl als 37.\n\n**Eine Serie ohne Treffer ist nicht ausgeschlossen.** Für eine Serie gilt P(0 Treffer) = (12/17)^13 ≈ 0,0108 > 0. Bei 38 Serien ist die Wahrscheinlichkeit für mindestens eine solche Serie 1 − (1 − 0,0108)^38 ≈ 34 %. Die 7-%-Bedingung beschreibt nur die typische Streuung der Gesamtzahl im Verhältnis zu μ. Sie garantiert nichts für einzelne Serien.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Faktor 11/7 aus beiden Variationskoeffizienten hergeleitet. Gleiche absolute Streuung mit dem Rollentausch von p und 1−p begründet. |\n| **B** | 3 / 3 | 9 Serien aus der Wurzelabhängigkeit begründet. Die Behauptung widerlegt: σ verdreifacht sich. |\n| **C** | 3 / 3 | Über σ² = μ(1−p) rückwärts auf p = 3/8 und 18 Gewinnlose geschlossen. |\n| **D** | 3 / 3 | 38 Serien als Minimum hergeleitet und mit k = 37 und k = 38 geprüft. Erklärt, warum eine Serie ohne Treffer möglich bleibt. |\n\n**Vergleich mit der Musterlösung**\n\nDeine Wege stimmen im Wesentlichen mit ihr überein. In A argumentiert sie direkt über das Verhältnis 7 : 11 der Erwartungswerte bei gleichem σ. Das spart die beiden Wurzelterme, die du aufgestellt hast, und ist gleichwertig.\n\nIn D bist du weiter gegangen als verlangt: Die Wahrscheinlichkeit von rund 34 % zeigt, dass eine trefferlose Serie unter 38 Serien nicht nur theoretisch möglich ist.\n\nAls Nächstes käme der **Hauptsatz der Differential- und Integralrechnung**, begründet mit einem anschaulichen Stetigkeitsbegriff und angewendet. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ced4f794-9b42-4be4-bde5-7d44f134a140"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hauptsatz der Differential- und Integralrechnung mit anschaulichem Stetigkeitsbegriff begründen und anwenden (LK)\n\n**Zuerst zur Wahl:** 4 Lernkarten dieser Einheit sind fällig. Möchtest du mit ihnen beginnen?\n\n**Oder du steigst direkt ein.** Die Grundlagen zum Hauptsatz hast du schon nachgewiesen. Neu im Mittelpunkt steht, *wo* man beim Begründen die Stetigkeit braucht.\n\nBetrachte I(x) = ∫ₐˣ f(t) dt. Wie würdest du begründen, dass I′(x) = f(x) gilt, und an welcher Stelle brauchst du dabei, dass f keinen Sprung macht?\n\nEine erste Idee oder Skizze in Worten reicht. Wenn du möchtest, erkläre ich es dir auch an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.6
+   }
+  }
+ ]
+}

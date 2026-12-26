@@ -1,0 +1,1041 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3b62f8f1-2c28-508f-a010-9cd7841f51da",
+ "label": "intersections-and-relative-positions-of-lines-in-3d",
+ "title": "Schnitt und Lage von Geraden im Raum",
+ "taskId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+ "contentSha256": "sha256:87afdf5ea1aa179484748455ee587f3ea9558fb1cfa95513f166562dc4a503d9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 165,
+   "firstGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 164
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+     "completed": true,
+     "turn": 167,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+     "completed": true,
+     "turn": 173,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 169,
+   "conversation": 25,
+   "stoppedAtGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 170,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd719837b04767e6bd6dba6f5f95a1f53de7286e7c38815dbdbd56484d382983",
+    "rubricRevision": "sha256:048118a5fdc53004eca2bcb185ca4a2ae1277f089ddb0a9a6d140f3a053ff978",
+    "fingerprint": "sha256:1ae6522e8c28cfbf844b44fd9ed946c21da05883e9b4c4eccce2295f2d7af8fa",
+    "passedAt": "2026-12-25T17:33:19.778752Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 174,
+   "taskCoverage": 1,
+   "handedInTurn": 175,
+   "evaluatedInTurn": 175,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 175,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 175,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd719837b04767e6bd6dba6f5f95a1f53de7286e7c38815dbdbd56484d382983",
+    "rubricRevision": "sha256:048118a5fdc53004eca2bcb185ca4a2ae1277f089ddb0a9a6d140f3a053ff978",
+    "fingerprint": "sha256:1ae6522e8c28cfbf844b44fd9ed946c21da05883e9b4c4eccce2295f2d7af8fa",
+    "passedAt": "2026-12-25T17:33:19.778752Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+   "toTitle": "Matrixeinträge über Zeilen und Spalten lesen und deuten",
+   "to": {
+    "block": "comparing-and-modifying-matrices-of-the-same-dimensions",
+    "unitId": "59f270af-af62-542e-91ce-c52dcd119869"
+   },
+   "turn": 176,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 164,
+   "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 168,
+   "goalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 174,
+   "goalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 176,
+   "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:30:59.563Z",
+   "endedAt": "2026-12-25T17:32:03.888Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:32:04.412Z",
+   "endedAt": "2026-12-25T17:33:36.800Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "69beb31d-5d02-4505-9500-3ec81af86f1e": "Lagebeziehungen von Geraden im Raum untersuchen",
+  "b025df0c-994c-4807-9c5f-2d548905b73f": "Lagebeziehungen und Schnittpunkte von Geraden im Raum untersuchen",
+  "24df6f5f-30fc-54d0-b89d-43dfafd293ee": "Zwei wandernde Punkte",
+  "b5062446-332f-4a67-aaf7-3bfa3e5aded9": "Matrixeinträge über Zeilen und Spalten lesen und deuten",
+  "71d1fd4d-8471-5f25-94a0-4c531a74783c": "Ereignisse als Mengen verknüpfen"
+ },
+ "cost": {
+  "coachUsd": 0.5764,
+  "learnerUsd": 0.0981,
+  "totalUsd": 0.6745
+ },
+ "startedAt": "2026-12-25T17:30:59.563Z",
+ "finishedAt": "2026-12-25T17:33:36.800Z",
+ "transcript": [
+  {
+   "index": 164,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lagebeziehungen von Geraden im Raum untersuchen\n\nStell dir eine Flugkarte vor, die die Lage nur von oben zeigt, also x und y ohne die Höhe z. Zwei Flugbahnen kreuzen sich auf der Karte. **Heißt das, dass sie sich wirklich treffen?**\n\nÜberlege an diesen beiden Geraden:\n\n$$g:\\ \\vec{x} = \\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix} + t\\cdot\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix} \\qquad h:\\ \\vec{x} = \\begin{pmatrix}4\\\\0\\\\5\\end{pmatrix} + s\\cdot\\begin{pmatrix}-1\\\\1\\\\0\\end{pmatrix}$$\n\n1. Wo kreuzen sie sich im Grundriss, und treffen sie sich dort auch im Raum?\n2. Welche Lagen können zwei Geraden im Raum deiner Meinung nach überhaupt zueinander haben?\n\nSchreib einfach deine erste Idee auf. Wenn dir das neu ist, rechne ich dir zuerst ein Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 105
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b025df0c-994c-4807-9c5f-2d548905b73f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lagebeziehungen von Geraden im Raum untersuchen\n\nStell dir eine Flugkarte vor, die die Lage nur von oben zeigt: Du siehst \\(x\\) und \\(y\\), die Höhe \\(z\\) fehlt. **Wann wird aus einem Kreuz auf der Karte ein echter Schnittpunkt im Raum?** Genau das kannst du an dieser Aufgabe untersuchen:\n\n**Ein Kreuz im Grundriss**\n\nDie Geraden\n$$p(t)=(2t\\mid 15-t\\mid 4+t)\\quad\\text{und}\\quad q(s)=(10+s\\mid 7+s\\mid 15+2s)$$\nsind im Grundriss als zwei sich kreuzende Striche eingezeichnet. Bestimme ihre Lage im Raum. Begründe, ob du die Lage am Grundriss allein erkennen kannst.\n\nSchreib deinen Rechenweg mit kurzer Begründung auf, gern auch erst nur deine erste Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b025df0c-994c-4807-9c5f-2d548905b73f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe an dem Ziel noch nichts gerechnet und probiere es direkt.\n\n**1. Parallel?** Die Richtungsvektoren sind \\((2\\mid -1\\mid 1)\\) und \\((1\\mid 1\\mid 2)\\). Für \\((2\\mid -1\\mid 1)=k\\cdot(1\\mid 1\\mid 2)\\) müsste in der ersten Zeile \\(k=2\\) und in der zweiten \\(k=-1\\) sein. Das geht nicht, also sind die Geraden weder parallel noch identisch.\n\n**2. Schnittpunkt?** Ich setze zuerst x und y gleich:\n- \\(2t=10+s\\)\n- \\(15-t=7+s\\), also \\(t=8-s\\)\n\nEingesetzt: \\(16-2s=10+s\\), also \\(s=2\\) und \\(t=6\\).\n\nJetzt prüfe ich z:\n- \\(p(6)=(12\\mid 9\\mid 10)\\)\n- \\(q(2)=(12\\mid 9\\mid 19)\\)\n\nx und y stimmen überein, aber \\(10\\neq 19\\). Es gibt also keinen Schnittpunkt.\n\n**Ergebnis:** Die Geraden sind **windschief**.\n\n**Zum Grundriss:** Daran allein kann man das nicht erkennen. Das Kreuz bei \\((12\\mid 9)\\) zeigt nur, dass beide Geraden über derselben Stelle am Boden verlaufen. Hier liegt q dort 9 Einheiten höher als p. Wäre die Höhe an der Stelle gleich, sähe das Kreuz von oben genauso aus, die Geraden würden sich dann aber wirklich schneiden. Man muss also immer noch die z-Koordinate prüfen.",
+   "coach": [
+    "**Alles richtig, und sauber begründet.** Du hast erst die Parallelität ausgeschlossen, dann mit zwei Gleichungen den einzigen Kandidaten bestimmt und ihn an der dritten Koordinate geprüft. Auch deine Erklärung zum Grundriss trifft den Kern: Ein Kreuz von oben kann zu einem Schnitt oder zu windschiefen Geraden gehören.\n\nDamit hast du den windschiefen Fall gezeigt. Jetzt fehlen noch die anderen Lagen, deshalb kommt hier eine zweite Aufgabe.\n\n**Drei Partner für eine Gerade**\n\nGegeben ist\n$$g(t)=(1+t\\mid 2+t\\mid 3+2t).$$\n\nUntersuche jeweils die Lage von \\(g\\) zu diesen drei Geraden:\n\n- **a)** \\(h(s)=(2+s\\mid 3+s\\mid 8-s)\\)\n- **b)** \\(k(r)=(4-2r\\mid 5-2r\\mid 9-4r)\\)\n- **c)** \\(m(u)=(4+2u\\mid 5+2u\\mid 8+4u)\\)\n\nBegründe jedes Ergebnis und sag kurz, was es geometrisch bedeutet. Falls es gemeinsame Punkte gibt, gib an, welche. Wenn beim Rechnen etwas Unerwartetes passiert, schreib auf, wie du damit umgehst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) g und h**\n\nRichtungen: \\((1\\mid 1\\mid 2)\\) und \\((1\\mid 1\\mid -1)\\). Aus der ersten Zeile folgt \\(k=1\\), in der dritten wäre aber \\(2\\neq -1\\). Also sind sie nicht parallel.\n\nGleichsetzen:\n- x: \\(1+t=2+s\\), also \\(t=1+s\\)\n- y: \\(2+t=3+s\\), also auch \\(t=1+s\\)\n\nHier passiert das Unerwartete: x und y liefern dieselbe Gleichung, damit kann ich \\(s\\) und \\(t\\) noch nicht bestimmen. Ich nehme deshalb die z-Gleichung dazu:\n\\(3+2(1+s)=8-s\\), also \\(5+2s=8-s\\) und damit \\(s=1\\), \\(t=2\\).\n\nProbe: \\(g(2)=(3\\mid 4\\mid 7)\\) und \\(h(1)=(3\\mid 4\\mid 7)\\).\n\n**g und h schneiden sich** in \\((3\\mid 4\\mid 7)\\). Sie haben genau einen gemeinsamen Punkt und verlaufen in verschiedene Richtungen.\n\n**b) g und k**\n\n\\((-2\\mid -2\\mid -4)=-2\\cdot(1\\mid 1\\mid 2)\\), die Richtungen sind also parallel.\n\nPunktprobe mit \\((4\\mid 5\\mid 9)\\): \\(1+t=4\\) gibt \\(t=3\\), und \\(g(3)=(4\\mid 5\\mid 9)\\). Der Punkt liegt auf g.\n\n**g und k sind identisch.** Es ist dieselbe Gerade, nur anders beschrieben, und jeder Punkt von g ist gemeinsam.\n\n**c) g und m**\n\n\\((2\\mid 2\\mid 4)=2\\cdot(1\\mid 1\\mid 2)\\), also wieder parallele Richtungen.\n\nPunktprobe mit \\((4\\mid 5\\mid 8)\\): x und y verlangen \\(t=3\\), aber \\(g(3)\\) hat \\(z=9\\neq 8\\). Der Punkt liegt nicht auf g.\n\n**g und m sind echt parallel.** Sie haben keinen gemeinsamen Punkt, verlaufen aber in dieselbe Richtung.",
+   "coach": [
+    "**Alle drei Lagen sind richtig bestimmt und gut begründet.**\n\n- **a)** Du hast gemerkt, dass x und y dieselbe Gleichung liefern, und gezielt z dazugenommen. Der Schnittpunkt \\((3\\mid 4\\mid 7)\\) stimmt, und deine Probe mit beiden Geraden sichert ihn ab.\n- **b)** Vielfaches der Richtung plus Punktprobe ergibt identische Geraden. Richtig.\n- **c)** Die Richtungen sind parallel, aber die Probe scheitert an z. Also sind die Geraden echt parallel.\n\nZusammen mit deiner ersten Aufgabe (windschief und Grundriss) hast du alle vier Lagen selbstständig untersucht. **Aus meiner Sicht beherrschst du das Lernziel „Lagebeziehungen von Geraden im Raum untersuchen“, und es ist als gemeistert gespeichert.** 🎉\n\nAls Nächstes ist „Lagebeziehungen und Schnittpunkte von Geraden im Raum untersuchen“ vorgeschlagen, das eng an das eben Gezeigte anschließt. **Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b025df0c-994c-4807-9c5f-2d548905b73f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lagebeziehungen und Schnittpunkte von Geraden im Raum untersuchen\n\nDie vier Lagen und die Berechnung eines Schnittpunkts hast du eben schon selbst gezeigt, das wiederholen wir nicht. Neu sind hier eine unbekannte Höhe, die Deutung der Parameter als Zeit und der Nachweis, dass zwei Darstellungen **Punkt für Punkt** dieselbe Gerade beschreiben.\n\n**Zwei Drohnen**\n\nDrohne P fliegt auf der Bahn\n$$p(t)=(2+t\\mid 1+2t\\mid 3+t),$$\nDrohne Q auf der Bahn\n$$q(s)=(8-s\\mid 5+2s\\mid k-s).$$\n\n\\(t\\) und \\(s\\) sind Zeiten in Sekunden. Die Uhr von P startet beim Startsignal, die Uhr von Q erst **3 Sekunden danach**.\n\n- **a)** Bestimme die Höhenangabe \\(k\\) so, dass sich die beiden Bahnen schneiden, und gib den Schnittpunkt an.\n- **b)** Stoßen die Drohnen dort zusammen? Begründe.\n- **c)** Eine Software beschreibt die Bahn von P so: \\(r(w)=(4+2w\\mid 5+4w\\mid 5+2w)\\). Zeige, dass **jeder** Punkt von \\(r\\) auf der Bahn von P liegt und umgekehrt. Eine einzelne Punktprobe soll hier nicht dein ganzer Nachweis sein: Gib an, welches \\(t\\) zu welchem \\(w\\) gehört.\n\nSchreib deinen Rechenweg auf. Wenn du irgendwo hängst oder erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 107
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b5062446-332f-4a67-aaf7-3bfa3e5aded9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. „Lagebeziehungen von Geraden im Raum untersuchen“ ist als gemeistert gespeichert. Das neue Ziel mit den Schnittpunkten ist noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lagebeziehungen und Schnittpunkte von Geraden im Raum untersuchen\n\nDie Leitfrage dabei ist: **Wo genau treffen sich zwei Bahnen, und treffen sie sich überhaupt?** Am Ende kannst du für zwei Geraden entscheiden, ob sie identisch, echt parallel, schneidend oder windschief sind, und einen Schnittpunkt berechnen.\n\nZum Einstieg eine Idee von dir, ganz ohne Rechnung:\n\n**In der Ebene sind zwei Geraden, die sich nie treffen, immer parallel. Gilt das auch im Raum? Warum oder warum nicht?** Du kannst dir dafür zwei Stifte in deinen Händen vorstellen.\n\nWenn dir das Thema neu ist, sag einfach „erklär mir das“, dann gehen wir es an einem Beispiel durch. Falls du schon daran gearbeitet hast, schreib mir kurz dazu, was du bereits selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b5062446-332f-4a67-aaf7-3bfa3e5aded9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, im Raum gilt das nicht: Halte ich einen Stift waagerecht in Richtung links–rechts und den anderen etwas darunter in Richtung vorne–hinten, treffen sie sich nie, sind aber auch nicht parallel. Das nennt man, glaube ich, windschief, weil die Geraden in verschiedene Richtungen zeigen und nicht in einer gemeinsamen Ebene liegen.",
+   "coach": [
+    "Genau, **windschief** ist richtig, und dein Stiftbeispiel zeigt es gut. Wichtig sind beide Teile: Verschiedene Richtungen allein reichen nicht, denn solche Geraden können sich auch schneiden. Windschief heißt: **nicht parallel und kein gemeinsamer Punkt.**\n\nJetzt rechnerisch:\n\n**Drei Angaben zu derselben Geraden?**\n\nVergleiche $g(t)=(1+3t\\mid 4+t\\mid 9-2t)$ mit jeder der drei Geraden\n\n- $h(u)=(10-6u\\mid 7-2u\\mid 3+4u)$\n- $k(v)=(10-6v\\mid 7-2v\\mid 4+4v)$\n- $m(w)=(12-w\\mid 1+w\\mid w)$\n\nBestimme jeweils die Lage. Gibt es genau einen Schnittpunkt, berechne ihn und prüfe ihn an beiden Geraden.\n\nSchreib deine Rechenschritte mit auf, besonders, woran du die jeweilige Lage erkennst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Richtungsvektoren:** g: (3 | 1 | −2), h und k: (−6 | −2 | 4), m: (−1 | 1 | 1)\n\n**g und h: identisch**\n- (−6 | −2 | 4) = −2 · (3 | 1 | −2), die Richtungen sind also parallel.\n- Punktprobe mit h(0) = (10 | 7 | 3) auf g: Aus 1 + 3t = 10 folgt t = 3. Dann ist 4 + 3 = 7 ✓ und 9 − 6 = 3 ✓.\n- Der Punkt liegt auf g, also sind es dieselben Geraden.\n\n**g und k: echt parallel**\n- Die Richtung ist dieselbe wie bei h, also parallel zu g.\n- Punktprobe mit k(0) = (10 | 7 | 4): Aus x und y folgt wieder t = 3, aber z = 9 − 6 = 3 ≠ 4.\n- Der Punkt liegt nicht auf g, also gibt es keinen gemeinsamen Punkt.\n\n**g und m: schneidend**\n- (−1 | 1 | 1) ist kein Vielfaches von (3 | 1 | −2), denn aus x folgt der Faktor −1/3, aus y aber 1. Also nicht parallel.\n- Gleichsetzen:\n  - I: 1 + 3t = 12 − w\n  - II: 4 + t = 1 + w\n  - III: 9 − 2t = w\n- Aus II folgt w = 3 + t. In I eingesetzt: 1 + 3t = 9 − t, also t = 2 und w = 5.\n- Probe in III: 9 − 4 = 5 = w ✓\n- g(2) = (7 | 6 | 5) und m(5) = (7 | 6 | 5) ✓\n\nDer Schnittpunkt ist **S(7 | 6 | 5)**.",
+   "coach": [
+    "Alle drei Lagen sind richtig und sauber begründet: identisch, echt parallel und schneidend mit $S(7\\mid6\\mid5)$, samt Probe an beiden Geraden.\n\nWindschief hast du bisher am Stiftmodell erklärt, aber noch nicht an Gleichungen nachgewiesen. Dazu noch eine Aufgabe:\n\nBestimme die Lage der Geraden\n$$p(s)=(2+s\\mid 1+2s\\mid 3-s)\\qquad\\text{und}\\qquad q(r)=(4-r\\mid 2+r\\mid 5+2r)$$\n\nBegründe deine Entscheidung vollständig. Falls sie sich schneiden, gib auch den Schnittpunkt an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Richtungsvektoren:** p: (1 | 2 | −1), q: (−1 | 1 | 2)\n\n**1. Parallel?**\nAus x folgt der Faktor −1 (denn −1 = −1 · 1). Für y müsste dann −1 · 2 = −2 gelten, dort steht aber 1. Die Richtungen sind keine Vielfachen voneinander, die Geraden sind also weder parallel noch identisch.\n\n**2. Gemeinsamer Punkt?**\n- I: 2 + s = 4 − r\n- II: 1 + 2s = 2 + r\n- III: 3 − s = 5 + 2r\n\nAus I folgt s = 2 − r. In II eingesetzt: 1 + 4 − 2r = 2 + r, also r = 1 und s = 1.\n\nProbe in III: links 3 − 1 = 2, rechts 5 + 2 = 7. Das ist ein Widerspruch (2 ≠ 7).\n\nKontrolle: p(1) = (3 | 3 | 2) und q(1) = (3 | 3 | 7). x und y stimmen überein, z aber nicht.\n\n**Ergebnis:** p und q sind **windschief**, weil sie nicht parallel sind und keinen gemeinsamen Punkt haben. Deshalb gibt es auch keinen Schnittpunkt.",
+   "coach": [
+    "Richtig: p und q sind **windschief**. Du hast beides nachgewiesen, die Richtungen sind nicht parallel, und die dritte Gleichung führt zum Widerspruch. Die Kontrolle mit $p(1)$ und $q(1)$ zeigt außerdem schön, dass sich die Geraden nur in x und y „treffen“, in der Höhe aber nicht.\n\n**Das Lernziel „Lagebeziehungen und Schnittpunkte von Geraden im Raum untersuchen“ ist damit gemeistert und gespeichert.** Du hast alle vier Lagen selbst bestimmt und den Schnittpunkt berechnet und geprüft.\n\nAls Nächstes bietet sich die Abschlussaufgabe dieser Einheit an, **„Zwei wandernde Punkte“**. Das ist eine Prüfungsaufgabe, die du ohne Hilfen bearbeitest und als Ganzes abgibst.\n\nSollen wir damit weitermachen, oder möchtest du vorher noch Fragen zu den Geraden klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b025df0c-994c-4807-9c5f-2d548905b73f",
+      "savedMastery": 1,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "24df6f5f-30fc-54d0-b89d-43dfafd293ee"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei wandernde Punkte\n\nDas ist eine Prüfungsaufgabe: Bearbeite alle Teile allein und gib sie zusammen in **einer** Abgabe ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nIn einer räumlichen Animation laufen zwei punktförmige Marken gleichförmig auf Geraden. Die erste hat den Ort $G(t)=(23+4t\\mid 31-2t\\mid 17+3t)$ nach $t$ Sekunden, die zweite startet bei $H(0)=(66\\mid -8\\mid 13)$ und ist drei Sekunden später bei $H(3)=(57\\mid 7\\mid 25)$. Alle Koordinaten zählen Bildeinheiten, die dritte gibt die Höhe an.\n\n**A.** In der Draufsicht kreuzen sich die beiden Bahnlinien. Im Entwurf steht, an diesem Kreuz hätten sie auch im Raum einen gemeinsamen Punkt. Prüfe das rechnerisch. Gib die Lage des Kreuzes in der Draufsicht und die Lagebeziehung der vollständigen Bahngeraden an.\n\n**B.** Für eine zweite Fassung darf sich bei $H$ nur die Höhenänderung je Sekunde ändern. Bestimme die nötige Höhenänderung je Sekunde für einen Bahnschnitt. Gib den Schnittpunkt an und prüfe ihn an beiden Bahnen.\n\n**C.** Die zweite Fassung soll einen Zusammenstoß zeigen. $G$ startet beim Startsignal. Wann muss $H$ relativ zu diesem Signal starten? Begründe, ob ein gleichzeitiger Start denselben Effekt hätte, und nenne die Zeit des Zusammenstoßes nach dem Signal.\n\n**D.** Für eine Kopie der ersten Bahn bietet das Zeichenprogramm die Geraden $J(r)=(7-8r\\mid 39+4r\\mid n-6r)$ an. Bei welchen Einstellungen der Anfangshöhe $n$ entsteht dieselbe vollständige Gerade wie bei $G$, bei welchen eine echt parallele? Begründe die Einteilung für alle Höhen. Wie gehören bei einer gelungenen Kopie die beiden Parameter am selben Ort zusammen?\n\n---\n\nDu kannst alles als Text abgeben. Jeder Teil zählt 3 Punkte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 109
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b5062446-332f-4a67-aaf7-3bfa3e5aded9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe „Zwei wandernde Punkte“\n\n**Aufstellen der zweiten Bahn**\nIn 3 Sekunden ändert sich der Ort um H(3) − H(0) = (−9 | 15 | 12), also je Sekunde um (−3 | 5 | 4).\nDamit ist H(u) = (66−3u | −8+5u | 13+4u), wobei u die Sekunden seit dem Start von H zählt.\n\n## A. Kreuz in der Draufsicht\n\nIn der Draufsicht zählen nur x und y:\n- I: 23 + 4t = 66 − 3u, also 4t + 3u = 43\n- II: 31 − 2t = −8 + 5u, also 2t + 5u = 39\n\n2 · II − I ergibt 7u = 35, also u = 5 und t = 7.\n\n**Das Kreuz liegt bei (51 | 17).**\n\nHöhen an dieser Stelle: G hat 17 + 3·7 = 38, H hat 13 + 4·5 = 33. Wegen 38 ≠ 33 gibt es dort keinen gemeinsamen Punkt im Raum. **Der Entwurf ist also falsch.**\n\nDie Richtungen (4 | −2 | 3) und (−3 | 5 | 4) sind keine Vielfachen voneinander: Aus x folgt der Faktor −3/4, aus y folgt −5/2. Die Bahnen sind also nicht parallel und haben keinen gemeinsamen Punkt. **Die Geraden sind windschief.**\n\n## B. Neue Höhenänderung\n\nSei c die neue Höhenänderung je Sekunde. x und y bleiben gleich, also gilt weiterhin t = 7 und u = 5.\n\n13 + 5c = 38, also **c = 5 Bildeinheiten je Sekunde**.\n\nNeue Bahn: H(u) = (66−3u | −8+5u | 13+5u)\n\nProbe:\n- G(7) = (51 | 17 | 38)\n- H(5) = (51 | 17 | 38) ✓\n\n**Schnittpunkt S(51 | 17 | 38)**\n\n## C. Zusammenstoß\n\nG ist 7 s nach seinem Start in S, H braucht dafür 5 s. **H muss also 2 s nach dem Startsignal starten. Der Zusammenstoß ist 7 s nach dem Signal.**\n\nEin gleichzeitiger Start hätte nicht denselben Effekt. Dann wäre t = u, aber der einzige gemeinsame Punkt der Bahnen wird von G bei t = 7 und von H bei u = 5 erreicht. Zur Kontrolle: Nach 7 s ist G in (51 | 17 | 38), H wäre schon in (45 | 27 | 48). Die Bahnen schneiden sich dann zwar, die Marken stoßen aber nicht zusammen.\n\n## D. Kopie der ersten Bahn\n\nRichtung von J: (−8 | 4 | −6) = −2 · (4 | −2 | 3). J ist also für jedes n parallel zu G oder identisch mit G.\n\nPunktprobe mit J(0) = (7 | 39 | n):\n- x: 23 + 4t = 7, also t = −4\n- y: 31 − 2·(−4) = 39 ✓\n- z: 17 + 3·(−4) = 5\n\nDer Punkt liegt genau dann auf G, wenn n = 5 ist.\n- **n = 5:** dieselbe Gerade (gleiche Richtung und ein gemeinsamer Punkt)\n- **n ≠ 5:** echt parallel (gleiche Richtung, J(0) liegt nicht auf G, also gibt es keinen gemeinsamen Punkt)\n\nParameter bei n = 5: Aus 23 + 4t = 7 − 8r folgt **t = −4 − 2r**, umgekehrt r = −(t+4)/2.\n\nProbe in y und z:\n- 31 − 2·(−4−2r) = 39 + 4r ✓\n- 17 + 3·(−4−2r) = 5 − 6r ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Kreuz bei $(51\\mid17)$ per Gleichungssystem bestimmt, verschiedene Höhen (38 und 33) und nicht parallele Richtungen, also windschief |\n| **B** | 3/3 | $c=5$ Bildeinheiten je Sekunde, $S(51\\mid17\\mid38)$, an beiden Bahnen mit den passenden Parametern geprüft |\n| **C** | 3/3 | $H$ startet 2 s nach dem Signal, Zusammenstoß nach 7 s; gleichzeitiger Start richtig widerlegt |\n| **D** | 3/3 | Alle $n$ eingeteilt ($n=5$ identisch, sonst echt parallel) und $t=-4-2r$ angegeben |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Besonders stark ist, dass du in C zwischen dem Schnitt der Bahnen und dem Zusammenstoß der Marken unterschieden und das mit der Position $(45\\mid27\\mid48)$ belegt hast. Auch deine Probe in D für y und z macht die Parameterbeziehung wasserdicht.\n\nAls Nächstes würde **„Matrixeinträge über Zeilen und Spalten lesen und deuten“** folgen. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+      "expectedStateVersion": 109,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "24df6f5f-30fc-54d0-b89d-43dfafd293ee",
+      "savedMastery": 1,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b5062446-332f-4a67-aaf7-3bfa3e5aded9"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Matrixeinträge über Zeilen und Spalten lesen und deuten\n\nEine **Matrix** ist eine Tabelle, bei der nur die Zahlen in runden Klammern stehen bleiben. Ein Beispiel aus einem Verleih:\n\n| Ort | Helme | Westen | Körbe |\n|---|---:|---:|---:|\n| Ufer | 16 | 27 | 43 |\n| Wiese | 19 | 33 | 41 |\n\n$$A=\\begin{pmatrix}16&27&43\\\\19&33&41\\end{pmatrix}$$\n\n- **Format** $2\\times3$: zuerst die Zeilen (waagerecht), dann die Spalten (senkrecht).\n- **Eintrag** $a_{ij}$: Zeile $i$, Spalte $j$. So ist $a_{21}=19$, also die auf der Wiese ausgegebenen Helme.\n- Die Beschriftungen gehören nicht zu den Einträgen, du brauchst sie aber für die Deutung.\n\nProbier es jetzt selbst:\n\n**Ein Fund im Leihregister**\n\nEin Spieleverleih fasst seine ausleihbaren Spiele in der Matrix $S$ zusammen. Die Tabelle zeigt den Bestand.\n\n| Filiale | Kartenspiele | Brettspiele | Figurenspiele |\n|---|---:|---:|---:|\n| Markt | 47 | 29 | 13 |\n| Park | 31 | 23 | 37 |\n\nGib das Format an. Eine Notiz liest $s_{12}$ als Zahl der Kartenspiele im Park. Berichtige die Notiz: Beschreibe für **beide** gemeinten Felder Position, Zahl und Bedeutung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 111
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "71d1fd4d-8471-5f25-94a0-4c531a74783c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}

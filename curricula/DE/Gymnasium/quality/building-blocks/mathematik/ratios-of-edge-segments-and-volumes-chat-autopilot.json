@@ -1,0 +1,786 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "9bb88f4a-fc77-5936-8d34-a7b885d12d6f",
+ "label": "ratios-of-edge-segments-and-volumes",
+ "title": "Teilverhältnisse an Kanten und Volumina",
+ "taskId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+ "contentSha256": "sha256:e484e29fb4fffa631976a2f08aba2a4742d73175011e16301b0cea6ef5a21091",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 59,
+   "firstGoalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+   "chosenBy": "backend",
+   "startedInTurn": 60
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+     "completed": true,
+     "turn": 63,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+     "completed": true,
+     "turn": 67,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 9,
+   "stoppedAtGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8eaa5d62fb348fa719d6d8edb05f2677b721aae28cf444756635e1ac11bd1517",
+    "rubricRevision": "sha256:36b4c5bf402eab87d3af051de4e00c1866fba9fa60894e776fac8f3828b6c6e3",
+    "fingerprint": "sha256:795d0b6ef35f3f7fe3278059f3e220cfe5e7faa62da720e1ccd58935e0e523ab",
+    "passedAt": "2026-12-25T20:29:52.079761Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 68,
+   "taskCoverage": 1,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 69,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 69,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8eaa5d62fb348fa719d6d8edb05f2677b721aae28cf444756635e1ac11bd1517",
+    "rubricRevision": "sha256:36b4c5bf402eab87d3af051de4e00c1866fba9fa60894e776fac8f3828b6c6e3",
+    "fingerprint": "sha256:795d0b6ef35f3f7fe3278059f3e220cfe5e7faa62da720e1ccd58935e0e523ab",
+    "passedAt": "2026-12-25T20:29:52.079761Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+   "toTitle": "Laplace-Wahrscheinlichkeiten ohne Zurücklegen (hypergeometrisch)",
+   "to": {
+    "block": "sampling-without-replacement",
+    "unitId": "e5894a3a-e65a-572d-a542-f84b9c25b2aa"
+   },
+   "turn": 69,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 60,
+   "goalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 69,
+   "goalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:27:29.249Z",
+   "endedAt": "2026-12-25T20:28:41.094Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:28:41.653Z",
+   "endedAt": "2026-12-25T20:29:56.881Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e": "Teilungsverhältnisse bei Strecken untersuchen",
+  "f2a12269-6bcb-564a-9fdb-45cfdbd704fc": "Teilungsverhältnisse bei Volumina untersuchen",
+  "d6a5942b-33ba-53dd-bcd8-22d88d06ef76": "Schnitte beim Edelsteinschliff",
+  "1462c189-8679-5f32-bf58-6e81e99e4635": "Laplace-Wahrscheinlichkeiten ohne Zurücklegen (hypergeometrisch)",
+  "1878f680-095c-511d-aaed-e98393f7fde9": "Pyramidenvolumen und Volumenänderung bei Streckung untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.4155,
+  "learnerUsd": 0.1009,
+  "totalUsd": 0.5164
+ },
+ "startedAt": "2026-12-25T20:27:29.249Z",
+ "finishedAt": "2026-12-25T20:29:56.881Z",
+ "transcript": [
+  {
+   "index": 59,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Pyramidenvolumen und Volumenänderung bei Streckung untersuchen\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie selbstständig wie in einer Klausur und gibst alle Teile gemeinsam ab. Maximal sind **20 Punkte** erreichbar.\n\n---\n\nGegeben sind die Punkte\n\n$$A(0\\mid0\\mid0),\\quad B(6\\mid0\\mid0),\\quad C(0\\mid4\\mid0),\\quad D(0\\mid0\\mid3).$$\n\nSie bilden die Eckpunkte einer Pyramide mit Grunddreieck $ABC$ und Spitze $D$.\n\n1. Zeige, dass das Dreieck $ABC$ rechtwinklig ist.\n2. Berechne den Flächeninhalt des Grunddreiecks $ABC$.\n3. Bestimme das Volumen der Pyramide $ABCD$ und deute den Faktor $\\tfrac13$ im Vergleich zu einem Prisma mit derselben Grundfläche und Höhe.\n4. Die Koordinaten aller Punkte werden mit dem Faktor $1{,}5$ multipliziert. Bestimme das neue Volumen und erläutere, warum sich das Volumen gerade so ändert.\n\n---\n\nSchicke deine vollständige Lösung mit Rechenweg und Begründungen, entweder getippt oder als gut lesbares Foto. Rückmeldung bekommst du erst nach der Abgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechtwinkligkeit**\n\n$\\vec{AB}=(6\\mid0\\mid0)$, $\\vec{AC}=(0\\mid4\\mid0)$\n\n$\\vec{AB}\\cdot\\vec{AC}=6\\cdot0+0\\cdot4+0\\cdot0=0$\n\nDas Skalarprodukt ist 0, also stehen $AB$ und $AC$ senkrecht aufeinander. Das Dreieck $ABC$ hat bei $A$ einen rechten Winkel.\n\n**2. Flächeninhalt**\n\n$|AB|=6$ und $|AC|=4$ sind die Katheten.\n\n$G=\\tfrac12\\cdot6\\cdot4=12$ FE\n\n**3. Volumen**\n\n$A$, $B$ und $C$ haben alle $z=0$, liegen also in der $xy$-Ebene. $D$ liegt auf der $z$-Achse, deshalb ist die Höhe $h=3$.\n\n$V=\\tfrac13\\cdot G\\cdot h=\\tfrac13\\cdot12\\cdot3=12$ VE\n\nDeutung: Ein Prisma mit derselben Grundfläche und Höhe hat $V=G\\cdot h=12\\cdot3=36$ VE. Die Pyramide füllt also genau ein Drittel davon aus. Das liegt daran, dass man ein dreiseitiges Prisma in drei Pyramiden mit gleichem Volumen zerlegen kann. Je zwei davon haben gleich große Grundflächen und die gleiche Höhe. Anschaulich: Das Prisma hat überall denselben Querschnitt, die Pyramide wird zur Spitze hin immer schmaler.\n\n**4. Streckung mit Faktor 1,5**\n\n$A'(0\\mid0\\mid0)$, $B'(9\\mid0\\mid0)$, $C'(0\\mid6\\mid0)$, $D'(0\\mid0\\mid4{,}5)$\n\n$G'=\\tfrac12\\cdot9\\cdot6=27$ FE, $h'=4{,}5$\n\n$V'=\\tfrac13\\cdot27\\cdot4{,}5=40{,}5$ VE\n\nProbe: $12\\cdot1{,}5^3=12\\cdot3{,}375=40{,}5$ ✓\n\nBegründung: Alle Längen werden mit 1,5 multipliziert, und die rechten Winkel bleiben erhalten. Die Grundfläche ist ein Produkt aus zwei Längen und wächst deshalb mit $1{,}5^2=2{,}25$ ($12\\cdot2{,}25=27$). Dazu kommt die Höhe mit dem Faktor 1,5. Insgesamt wächst das Volumen also mit $1{,}5^2\\cdot1{,}5=1{,}5^3=3{,}375$, weil es in drei Raumrichtungen gestreckt wird. Der Faktor $\\tfrac13$ bleibt dabei unverändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 20 von 20 Punkten\n\nDie Aufgabe „Pyramidenvolumen und Volumenänderung bei Streckung untersuchen“ ist damit gemeistert und gespeichert.\n\n| Teil | Bewertung | Punkte |\n|---|---|---|\n| 1. Rechtwinkligkeit | Vektoren und Skalarprodukt stimmen, und du nennst den rechten Winkel bei $A$. | 4/4 |\n| 2. Flächeninhalt | Du hast die Katheten richtig erkannt und $G = 12$ FE berechnet. | 4/4 |\n| 3. Volumen und Deutung | $h = 3$ ist begründet, $V = 12$ VE stimmt, und der Vergleich mit dem Prisma (36 VE) sitzt. | 6/6 |\n| 4. Streckung | $V' = 40{,}5$ VE ist richtig und mit $1{,}5^2 \\cdot 1{,}5 = 1{,}5^3$ sauber begründet. | 6/6 |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr. In Teil 4 rechnet sie direkt $12 \\cdot 1{,}5^3$. Du hast zusätzlich die neuen Punkte bestimmt und damit eine unabhängige Kontrolle geliefert.\n\n**Ein kleiner Hinweis zu Teil 3:** Dein Satz, dass die Pyramide zur Spitze hin schmaler wird, erklärt nur, warum sie *weniger* Volumen als das Prisma hat. Warum es *genau* ein Drittel ist, zeigt erst dein Argument mit der Zerlegung in drei volumengleiche Pyramiden.\n\nAls Nächstes käme **„Teilungsverhältnisse bei Strecken untersuchen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu dieser Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+      "expectedStateVersion": 27,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Teilungsverhältnisse bei Strecken untersuchen\n\nDie Leitfrage: **Wo genau sitzt eine Marke auf einer Kante im Raum, und wie beschreibt man diese Stelle?**\n\n**Die Idee:** Von $A$ nach $B$ ist $\\overrightarrow{AB}$ der ganze Weg. Gehst du von $A$ aus den Anteil $k$ dieses Weges, landest du beim Punkt $T$:\n\n$$\\overrightarrow{OT}=\\overrightarrow{OA}+k\\cdot\\overrightarrow{AB},\\qquad 0\\le k\\le 1$$\n\n**Beispiel:** Sei $A(4\\mid6\\mid9)$, $B(19\\mid12\\mid30)$ und $k=\\tfrac13$.\n\n- $\\overrightarrow{AB}=(15\\mid6\\mid21)$, ein Drittel davon ist $(5\\mid2\\mid7)$.\n- Damit ist $T(9\\mid8\\mid16)$.\n- Ein Teil des Weges liegt hinter dir, zwei Teile liegen noch vor dir. Also gilt $AT:TB=1:2$.\n\nAchte auf den Unterschied: Der **Anteil** $\\tfrac13$ vergleicht mit der ganzen Strecke, das **Verhältnis** $1:2$ vergleicht die beiden Stücke miteinander.\n\n**Jetzt du:** Eine Kante eines geschliffenen Steins führt von $A(12\\mid17\\mid22)$ nach $B(26\\mid10\\mid43)$. Für eine Marke $T$ gilt $BT:TA=2:5$.\n\n1. Bestimme die Koordinaten von $T$.\n2. Vergleiche die Anteile des Weges, die man von $A$ aus und von $B$ aus bis $T$ zurücklegt, und begründe deinen Vergleich.\n\nWenn dir etwas am Beispiel unklar ist, frag einfach zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Koordinaten von $T$**\n\n$BT:TA=2:5$ heißt: Die Strecke hat 7 gleiche Teile. 2 liegen zwischen $B$ und $T$, 5 zwischen $T$ und $A$. Von $A$ aus ist der Anteil also $k=\\tfrac57$.\n\n$\\overrightarrow{AB}=(14\\mid-7\\mid21)$\n\n$\\overrightarrow{OT}=(12\\mid17\\mid22)+\\tfrac57\\cdot(14\\mid-7\\mid21)=(12\\mid17\\mid22)+(10\\mid-5\\mid15)$\n\n$T(22\\mid12\\mid37)$\n\n**2. Vergleich der Anteile**\n\nVon $A$ aus legt man $\\tfrac57$ des Weges zurück, von $B$ aus $\\tfrac27$. Zusammen ergibt das $\\tfrac77=1$, weil beide Wege bei $T$ aneinanderstoßen und zusammen genau die ganze Strecke bilden, ohne Überlappung. Der Weg von $A$ aus ist $2{,}5$-mal so lang wie der von $B$ aus.\n\nProbe von $B$ aus: $(26\\mid10\\mid43)+\\tfrac27\\cdot(-14\\mid7\\mid-21)=(26-4\\mid10+2\\mid43-6)=(22\\mid12\\mid37)$ ✓",
+   "coach": [
+    "Alles richtig. Du hast das Verhältnis korrekt **von $B$ aus** gelesen und in den Anteil $\\tfrac57$ von $A$ aus übersetzt. Auch dein Vergleich ist gut begründet, und die Probe von der anderen Seite bestätigt $T$.\n\nJetzt gehen wir noch einen Schritt weiter: vom Rückwärtsrechnen auf einer Kante zu einem ganzen Körper.\n\n**Aufgabe: Schnitt durch eine Pyramide**\n\nEine Pyramide hat die Grundfläche $ABC$ mit $A(2\\mid1\\mid0)$, $B(14\\mid1\\mid4)$, $C(2\\mid13\\mid8)$ und die Spitze $S(10\\mid9\\mid16)$. Die Grundfläche liegt also schräg im Raum.\n\nEine Ebene **parallel zur Grundfläche** geht durch den Punkt $P(4\\mid3\\mid4)$.\n\n1. Weise nach, dass $P$ auf der Kante $AS$ liegt, und gib das Verhältnis $AP:PS$ an.\n2. Die Ebene schneidet die Kante $BS$ im Punkt $Q$. Bestimme $Q$ und begründe, warum du dabei so vorgehen darfst.\n3. $P$ und $Q$ liegen unterschiedlich hoch über der $xy$-Ebene. Widerspricht das deiner Begründung aus Teil 2? Erkläre."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. $P$ auf $AS$**\n\n$\\overrightarrow{AS}=(8\\mid8\\mid16)$, $\\overrightarrow{AP}=(2\\mid2\\mid4)$\n\nEs gilt $\\overrightarrow{AP}=\\tfrac14\\cdot\\overrightarrow{AS}$. Da der Faktor zwischen 0 und 1 liegt, liegt $P$ auf der Kante $AS$. Ein Teil liegt vor $P$ und drei Teile danach, also $AP:PS=1:3$.\n\n**2. Punkt $Q$**\n\nDie Seitenfläche $ABS$ wird von zwei parallelen Ebenen geschnitten, der Grundfläche und der Schnittebene. Deshalb sind die Schnittgeraden $AB$ und $PQ$ parallel. Nach dem Strahlensatz (Zentrum $S$) teilt $Q$ die Kante $BS$ dann im selben Verhältnis wie $P$ die Kante $AS$, also $BQ:QS=1:3$.\n\n$\\overrightarrow{BS}=(-4\\mid8\\mid12)$\n\n$\\overrightarrow{OQ}=(14\\mid1\\mid4)+\\tfrac14\\cdot(-4\\mid8\\mid12)=(13\\mid3\\mid7)$\n\nProbe: $\\overrightarrow{PQ}=(9\\mid0\\mid3)=\\tfrac34\\cdot(12\\mid0\\mid4)=\\tfrac34\\cdot\\overrightarrow{AB}$ ✓ Also ist $PQ$ wirklich parallel zu $AB$.\n\n**3. Unterschiedliche Höhen**\n\n$P$ hat $z=4$, $Q$ hat $z=7$. Das ist kein Widerspruch. Die Schnittebene ist parallel zur Grundfläche, aber nicht zur $xy$-Ebene, weil die Grundfläche selbst schräg liegt ($A$, $B$, $C$ haben die Höhen 0, 4 und 8). Gleich weit entfernt sind $P$ und $Q$ von der Grundebene, nicht von der $xy$-Ebene.\n\nAuch die Zahlen passen: Von $A$ nach $B$ steigt es um 4, von $P$ nach $Q$ um $\\tfrac34\\cdot4=3$.",
+   "coach": [
+    "Sehr gut, alle drei Teile stimmen. **Das Lernziel „Teilungsverhältnisse bei Strecken untersuchen“ ist damit gemeistert und gespeichert.**\n\n- **Rückwärts rechnen:** Du hast alle drei Koordinaten über $\\overrightarrow{AP}=\\tfrac14\\overrightarrow{AS}$ geprüft und das Verhältnis $1:3$ richtig abgelesen.\n- **Schnitt:** Du hast aus den parallelen Ebenen auf $PQ\\parallel AB$ geschlossen und dann den Strahlensatz angewendet. $Q(13\\mid3\\mid7)$ ist richtig.\n- **Höhen:** Du unterscheidest sauber zwischen dem Abstand zur schrägen Grundebene und der Höhe über der $xy$-Ebene.\n\nAls Nächstes käme **„Teilungsverhältnisse bei Volumina untersuchen“**. Dabei geht es darum, in welchem Verhältnis die Teilkörper stehen, wenn man wie eben parallel zur Grundfläche schneidet.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu dem, was wir gerade gemacht haben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5d9c156b-e5a4-5e91-9da3-22e858eb1f8e",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine beiden gemeisterten Lernziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, denn die jetzige Lernsitzung ist nur 24 Stunden gültig.\n\nSchöne Weihnachtstage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Teilungsverhältnisse bei Volumina untersuchen\n\nDie Leitfrage: **Wo muss man einen Körper durchschneiden, damit ein bestimmter Anteil seines Volumens abgetrennt wird?** Beim Prisma und bei der Pyramide fällt die Antwort verschieden aus.\n\nZum Einstieg eine Vermutung:\n\n> Ein Prisma und eine Pyramide sind gleich hoch. Beide werden parallel zur Grundfläche auf **halber Höhe** durchgeschnitten.\n>\n> 1. Welchen Anteil am Gesamtvolumen hat beim Prisma die untere Schicht?\n> 2. Welchen Anteil hat bei der Pyramide die kleine Spitze oben?\n>\n> Begründe kurz, was mit der Schnittfläche passiert, wenn du in den beiden Körpern nach oben wanderst.\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht stimmen. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du schon daran gearbeitet hast, sag mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1462c189-8679-5f32-bf58-6e81e99e4635"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n1. **Prisma:** Die untere Schicht hat die Hälfte des Volumens (1/2). Die Schnittfläche ist auf jeder Höhe genauso groß wie die Grundfläche, und beide Teile sind gleich hoch.\n2. **Pyramide:** Die Spitze hat nur 1/8 des Volumens. Nach oben wird die Schnittfläche immer kleiner. Auf halber Höhe sind alle Seitenlängen halb so groß, also ist die Fläche nur noch 1/4. Die Spitze ist eine kleine Pyramide mit 1/4 der Grundfläche und halber Höhe: 1/4 · 1/2 = 1/8.\n\nKurz geprüft: Unten bleiben dann 7/8, das passt dazu, dass der breite Teil unten liegt.",
+   "coach": [
+    "Das stimmt beides, und deine Begründung trägt. Beim Prisma bleibt die Schnittfläche gleich, deshalb zählt nur die Höhe. Bei der Pyramide schrumpft die Fläche mit 1/4 und die Höhe zusätzlich mit 1/2.\n\nJetzt gehst du einen Schritt weiter, auch vom Volumen zurück zum Schnitt:\n\n**Aufgabe 1: Die mittlere Schicht**\nEin Prisma und eine Pyramide werden jeweils parallel zur Grundfläche bei den Höhenanteilen 1/2 und 3/4 geschnitten. Beim Prisma zählt die Höhe von der Grundfläche aus, bei der Pyramide von der Spitze aus. In welchem Körper hat die Schicht zwischen den Schnitten den größeren Anteil am eigenen Gesamtvolumen?\n\n**Aufgabe 2: Rückwärts bei der Pyramide**\nEine Pyramide hat die Spitze S(2 | 3 | 20), und A(14 | 15 | 4) ist eine Ecke der Grundfläche. Ein Schnitt parallel zur Grundfläche soll die Volumina von Spitze und Reststück im Verhältnis 27 : 37 teilen.\n- In welchem Punkt trifft der Schnitt die Kante SA?\n- Warum darfst du den Höhenanteil auf die schräge Kante übertragen?\n\n**Aufgabe 3: Zwei Schnitte beim Prisma**\nEine Seitenkante eines Prismas führt von P(3 | 2 | 1) in der Grundfläche nach Q(9 | 14 | 25) in der Deckfläche. Der erste Schnitt parallel zur Grundfläche trennt unten 1/4 des Volumens ab. Der zweite trennt **vom Rest** 1/3 ab, direkt über dem ersten.\n- Wo treffen die beiden Schnitte die Kante?\n- In welchem Verhältnis stehen die drei Teilvolumina?\n\nSchreib deine Rechenwege und kurze Begründungen dazu. Du kannst auch alles auf Papier lösen und ein Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Die mittlere Schicht**\n\n- **Prisma:** Die Querschnittsfläche bleibt gleich, also ist der Volumenanteil gleich dem Höhenanteil: 3/4 − 1/2 = 1/4 = 16/64.\n- **Pyramide:** Von der Spitze aus ist das Volumen bis zum Höhenanteil k gleich k³. Die Schicht ist also (3/4)³ − (1/2)³ = 27/64 − 8/64 = 19/64.\n\n19/64 > 16/64, also hat die Schicht **bei der Pyramide** den größeren Anteil.\n\n**Aufgabe 2: Rückwärts bei der Pyramide**\n\nSpitze : Rest = 27 : 37, also hat die Spitze 27/(27+37) = 27/64 des Gesamtvolumens.\nAus k³ = 27/64 folgt k = 3/4, von S aus gemessen.\n\nSA = A − S = (12 | 12 | −16)\nX = S + 3/4 · SA = (2 | 3 | 20) + (9 | 9 | −12) = **(11 | 12 | 8)**\n\nBegründung: Die Schnittebene ist parallel zur Grundfläche. Nach dem Strahlensatz teilt sie deshalb die Höhe und jede Seitenkante von S aus im selben Verhältnis. Die Kante ist zwar länger als die Höhe, aber der Anteil 3/4 bleibt gleich.\n\n**Aufgabe 3: Zwei Schnitte beim Prisma**\n\nPQ = Q − P = (6 | 12 | 24)\n\n- Erster Schnitt bei 1/4: P + 1/4 · PQ = **(4,5 | 5 | 7)**\n- Zweiter Schnitt: Der Rest ist 3/4, davon 1/3 sind 1/4 des Ganzen. Er liegt also bei 1/4 + 1/4 = 1/2: P + 1/2 · PQ = **(6 | 8 | 13)**\n\nDie Teilvolumina sind 1/4, 1/4 und 1/2, also **1 : 1 : 2** (von unten nach oben).\n\nBeim Prisma darf ich die Volumenanteile direkt auf die Kante übertragen, weil alle Schnittflächen gleich groß sind und parallele Ebenen die schräge Kante im selben Verhältnis teilen wie die Höhe. Probe: 1/4 + 1/4 + 1/2 = 1.",
+   "coach": [
+    "Alle drei Aufgaben sind richtig gelöst.\n\n- **Mittlere Schicht:** Du hast den Höhenanteil beim Prisma und k³ bei der Pyramide sauber unterschieden: 19/64 gegenüber 16/64.\n- **Rückwärts:** Du hast aus 27 : 37 zuerst den Anteil am Ganzen (27/64) gebildet und daraus k = 3/4 und den Punkt (11 | 12 | 8) bestimmt. Die Begründung mit dem Strahlensatz passt.\n- **Zwei Schnitte:** Du hast richtig beachtet, dass sich das zweite Drittel auf den Rest bezieht. Die Punkte und das Verhältnis 1 : 1 : 2 stimmen.\n\nDamit ist **„Teilungsverhältnisse bei Volumina untersuchen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes steht die Prüfungsaufgabe **„Schnitte beim Edelsteinschliff“** an (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, Rückmeldung bekommst du erst danach.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2a12269-6bcb-564a-9fdb-45cfdbd704fc",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schnitte beim Edelsteinschliff\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nBeim Edelsteinschliff werden schiefe Prismen und Pyramiden parallel zu ihrer Grundfläche geschnitten, im Modell ohne Materialverlust und mit Koordinaten in Millimetern. Beim Prisma führen zwei Seitenkanten von $A(17\\mid 43\\mid 13)$ nach $B(31\\mid 15\\mid 55)$ und von $C(26\\mid 47\\mid 19)$ nach $D(40\\mid 19\\mid 61)$, jeweils von der Grundfläche zur Deckfläche.\n\n**A.** Die Marke $T(21\\mid 35\\mid 25)$ auf $AB$ und die Marke $U(30\\mid 39\\mid 31)$ auf $CD$ haben verschiedene $z$-Koordinaten. Können sie trotzdem auf demselben Schnitt liegen? Vergleiche dazu begründet die Teilverhältnisse beider Kanten, jeweils von der Grundfläche aus.\n\n**B.** Beim Prisma trennt der erste Schnitt durch $T$ das Stück an der Grundfläche ab. Ein zweiter Schnitt soll den verbleibenden Stein so teilen, dass das mittlere Stück und das Stück am Deckel Volumina im Verhältnis $7:3$ haben. Bestimme den zweiten Schnittpunkt auf $AB$ und begründe die Lage aus den Volumina. Gib auch seinen Anteil an der ganzen Kante von $A$ aus an.\n\n**C.** An einer Pyramide teilt eine Marke die Kante von der Grundfläche aus im Verhältnis $3:8$. Für den Schliff wird behauptet, Spitze und Rest hätten damit Volumina im Verhältnis $8:3$. Prüfe den Vorschlag. Leite das tatsächliche Verhältnis der Teilvolumina aus der Schnittgeometrie her und gib an, ob der Vorschlag den Anteil der Spitze überschätzt oder unterschätzt.\n\n**D.** Bei einer neuen Pyramide liegen die Spitze bei $S(37\\mid 20\\mid 47)$ und eine Grundecke bei $H(16\\mid 55\\mid 12)$. Die Grundebene ist $x+y+z=83$. Von insgesamt $343\\,\\mathrm{mm}^3$ soll nach dem Schnitt der Rest $215\\,\\mathrm{mm}^3$ mehr enthalten als die Spitze. Leite her, wo die Schnittebene die Kante $SH$ trifft, und gib eine Gleichung dieser Ebene an.\n\nBearbeite alle Teile allein und gib sie zusammen ab, als Text oder als gut lesbares Foto deiner Rechnungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Liegen T und U auf demselben Schnitt?**\n\n- AB = B − A = (14 | −28 | 42), AT = (4 | −8 | 12) = 2/7 · AB\n- CD = D − C = (14 | −28 | 42), CU = (4 | −8 | 12) = 2/7 · CD\n\nBeide Marken teilen ihre Kante von der Grundfläche aus bei 2/7, also im Verhältnis 2 : 5.\n\n**Ja, sie liegen auf demselben Schnitt.** Eine Ebene parallel zur Grundfläche (und damit zur Deckfläche) teilt alle Seitenkanten im selben Verhältnis. Die z-Koordinaten dürfen verschieden sein, weil die Grundfläche schräg liegt: A hat z = 13, C hat z = 19.\nProbe: U − T = (9 | 4 | 6) = C − A. Die Strecke TU ist also parallel zur Grundfläche.\n\n**B. Zweiter Schnitt beim Prisma**\n\nBeim Prisma sind alle Querschnitte parallel zur Grundfläche gleich groß. Deshalb ist der Volumenanteil gleich dem Höhenanteil, und dieser ist gleich dem Anteil auf der Kante.\n\n- Unteres Stück: 2/7, Rest: 5/7\n- Mittleres Stück: 7/10 · 5/7 = 1/2\n- Deckelstück: 3/10 · 5/7 = 3/14\n\nDer zweite Schnitt liegt bei **2/7 + 1/2 = 11/14** der Kante, von A aus.\nV = A + 11/14 · AB = (17 | 43 | 13) + (11 | −22 | 33) = **(28 | 21 | 46)**\n\nProbe: 1 − 11/14 = 3/14, und 1/2 : 3/14 = 7 : 3.\n\n**C. Vorschlag bei der Pyramide**\n\nDie Marke teilt die Kante von der Grundfläche aus im Verhältnis 3 : 8. Von der Spitze aus gemessen ist der Anteil also k = 8/11.\n\nDie abgeschnittene Spitze ist eine verkleinerte Kopie der ganzen Pyramide mit dem Faktor k. Ihre Grundfläche ist k²-mal und ihre Höhe k-mal so groß, ihr Volumen also k³-mal.\n\n- Spitze: (8/11)³ = 512/1331\n- Rest: 1 − 512/1331 = 819/1331\n- **Spitze : Rest = 512 : 819**\n\nDer Vorschlag 8 : 3 ist falsch, denn er überträgt das Streckenverhältnis direkt auf die Volumina. Danach hätte die Spitze 8/11 ≈ 72,7 % des Volumens, tatsächlich sind es nur etwa 38,5 %. Er **überschätzt** den Anteil der Spitze.\n\n**D. Neue Pyramide**\n\nSpitze V, Rest V + 215, zusammen 2V + 215 = 343. Also ist V = 64 mm³ und der Rest 279 mm³.\n\nk³ = 64/343, also k = 4/7, von S aus gemessen. Der Kantenanteil ist gleich dem Höhenanteil, weil die parallele Ebene beide im selben Verhältnis teilt (Strahlensatz).\n\nSH = H − S = (−21 | 35 | −35)\nX = S + 4/7 · SH = (37 | 20 | 47) + (−12 | 20 | −20) = **(25 | 40 | 27)**\n\nDie Schnittebene ist parallel zu x + y + z = 83, hat also die Form x + y + z = c. Mit X folgt c = 25 + 40 + 27 = 92.\n\n**Schnittebene: x + y + z = 92**\n\nProbe: S liefert 104 und H liefert 83. Von 104 aus sind 4/7 · 21 = 12 abzuziehen, das ergibt 92.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Schnitte beim Edelsteinschliff“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast **beide** Kanten einzeln berechnet (2/7, also 2 : 5) und daraus auf denselben Schnitt geschlossen. |\n| **B** | 3 / 3 | Du hast das 7 : 3 auf das Restprisma bezogen, den Punkt (28 \\| 21 \\| 46) hergeleitet und den Anteil 11/14 genannt. |\n| **C** | 3 / 3 | Du hast 512 : 819 aus der Verkleinerung mit k³ begründet und die Überschätzung erkannt. |\n| **D** | 3 / 3 | Du hast aus dem Volumenunterschied 64 mm³ und k = 4/7 gewonnen, von der Spitze aus abgetragen und die Ebene x + y + z = 92 angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In A war wichtig, dass du die Teilung bei U nachgerechnet hast. Hätte man sie nur aus der Regel über parallele Schnitte gefolgert, hätte man die Antwort schon vorausgesetzt. Deine Proben in A, B und D sind eine gute Gewohnheit.\n\nAls Nächstes käme **„Laplace-Wahrscheinlichkeiten ohne Zurücklegen (hypergeometrisch)“**, also ein Wechsel von der Geometrie zur Stochastik. Sollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6a5942b-33ba-53dd-bcd8-22d88d06ef76",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 13.5
+   }
+  }
+ ]
+}

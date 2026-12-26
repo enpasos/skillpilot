@@ -1,0 +1,1021 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "8855532c-9a07-51ce-9277-0ffbfa62a289",
+ "label": "particle-paths-in-a-magnetic-field",
+ "title": "Teilchenbahnen im Magnetfeld",
+ "taskId": "5a8af083-2467-52b9-b636-af897ace581c",
+ "contentSha256": "sha256:fb0bcf609c2efdf7a6828056c828e949eb30c201138f673b4cbfeaa808dffa45",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0acb60be05cc3255227294d246099ebead18df1f0659d2265d461daa325d477b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 7,
+  "sequence": [
+   "electric-fields-and-superposition",
+   "work-and-potential-difference-between-parallel-plates",
+   "storing-energy-in-a-parallel-plate-capacitor",
+   "particles-in-longitudinal-and-transverse-electric-fields",
+   "finding-charge-from-a-capacitor-s-current-time-graph",
+   "measuring-the-magnetic-field-of-a-coil",
+   "particle-paths-in-a-magnetic-field"
+  ],
+  "leftOpen": [
+   "Lernkarten zur Ladung aus Strommessungen"
+  ],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-gk/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:3b58b48af2d8b7cfc6483f9f104cb5ee1d05d72e4e778796b1e6be7cd22c715d",
+   "sha256": "sha256:bd453e72e008bc1a636962b5ac6c1b65e4165db1b36b1d63156e640b8ba0c44a",
+   "bytes": 280938,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 77,
+   "firstGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+   "chosenBy": "backend",
+   "startedInTurn": 76
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+     "completed": true,
+     "turn": 80,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+     "completed": true,
+     "turn": 85,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 81,
+   "conversation": 13,
+   "stoppedAtGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 82,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5a8af083-2467-52b9-b636-af897ace581c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:8c866faf7ba7294cb639b7e5ee33094dc1fac70211ee9fcda72d474725d2f16d",
+    "rubricRevision": "sha256:41ff2131535b62ed088c7c658e5cf9573c829afef407301ec00ebc3a3ae1710e",
+    "fingerprint": "sha256:8c2432391d45b68d7d34bf3ffa1f72003032467beaee159c4c39982ae8ec721d",
+    "passedAt": "2026-12-25T17:12:31.666291Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 87,
+   "taskCoverage": 1,
+   "handedInTurn": 88,
+   "evaluatedInTurn": 88,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 88,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 88,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:8c866faf7ba7294cb639b7e5ee33094dc1fac70211ee9fcda72d474725d2f16d",
+    "rubricRevision": "sha256:41ff2131535b62ed088c7c658e5cf9573c829afef407301ec00ebc3a3ae1710e",
+    "fingerprint": "sha256:8c2432391d45b68d7d34bf3ffa1f72003032467beaee159c4c39982ae8ec721d",
+    "passedAt": "2026-12-25T17:12:31.666291Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c",
+   "toTitle": "Lernkarten zur Ladung aus Strommessungen",
+   "to": {
+    "deck": true
+   },
+   "turn": 88,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 76,
+   "goalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 87,
+   "goalId": "5a8af083-2467-52b9-b636-af897ace581c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 88,
+   "goalId": "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:09:58.289Z",
+   "endedAt": "2026-12-25T17:10:51.689Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T17:10:52.254Z",
+   "endedAt": "2026-12-25T17:12:37.580Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8c9394cb-f54a-508d-9750-4c49e31b3fa9": "Lorentzkraft auf freie Ladungen",
+  "9854589c-5feb-4942-b90f-311ddf36eb78": "Geladene Teilchen in homogenen magnetischen Feldern untersuchen",
+  "5a8af083-2467-52b9-b636-af897ace581c": "Was lässt sich aus den Teilchenspuren zurückgewinnen?",
+  "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c": "Lernkarten zur Ladung aus Strommessungen",
+  "1774f6cf-4ae9-5903-8235-661623b37e59": "Was steckt hinter der Werbung für die Magnetröhre?",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1"
+ },
+ "cost": {
+  "coachUsd": 0.6158,
+  "learnerUsd": 0.1292,
+  "totalUsd": 0.745
+ },
+ "startedAt": "2026-12-25T17:09:58.289Z",
+ "finishedAt": "2026-12-25T17:12:37.580Z",
+ "transcript": [
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n**Prüfung des Schlusses:** Er ist falsch. Die Kraft auf einen stromdurchflossenen Leiter steht senkrecht auf dem Strom und senkrecht auf dem Feld. Sie zeigt also gerade nicht in Feldrichtung. Außerdem verläuft das Feld in einer langen Spule entlang der Achse, hier also waagerecht.\n\n**Feldrichtung:** Die Anzeige sinkt, also zieht die Kraft den Bügel nach oben. Mit der Drei-Finger-Regel der rechten Hand (Daumen: technischer Strom nach hinten, Zeigefinger: Feld, Mittelfinger: Kraft nach oben) folgt: **Das Feld zeigt nach links.**\nProbe: Zeigte es nach rechts, wäre die Kraft nach unten gerichtet und die Anzeige würde steigen.\n\n**Seitenteile:** Ihr Strom läuft senkrecht (auf der einen Seite hinunter, auf der anderen hinauf), das Feld waagerecht entlang der Achse. Die Kräfte darauf sind deshalb waagerecht, und die Waage misst nur senkrechte Kräfte. Weil die Ströme entgegengesetzt sind, heben sich die beiden Kräfte bei gleichem Feld auch gegenseitig auf.\n\n**B**\n\nEs gilt F = B · I_L · s · sin α, also B = F / (I_L · s · sin α).\n\n- Montag: F = 0,041 · 9,81 mN = 0,402 mN, B = 0,402 mN / (4,0 A · 0,050 m · 1) = **2,01 mT**\n- Dienstag: F = 0,055 · 9,81 mN = 0,540 mN, B = 0,540 mN / (7,0 A · 0,050 m · 0,77) = **2,00 mT**\n\nMit ±0,001 g ergibt sich für Montag etwa 1,96 bis 2,06 mT und für Dienstag etwa 1,97 bis 2,04 mT. Die Bereiche überlappen, also **war das Feld am Dienstag nicht nachweisbar stärker**. Die größere Anzeige kommt vom größeren Strom I_L (trotz des kleineren Winkels).\n\n**Vergleich nur über die Anzeigen:** Jedes Mal gleich bleiben müssen I_L (Betrag und Richtung), die Länge s des Leiterstücks und der Winkel zur Achse (am besten 90°). Das Leiterstück hängt immer in der Mitte der Röhre. Die Waage wird bei ausgeschalteter Spule abgelesen oder genullt, dann wird die Spule eingeschaltet und die Änderung notiert. Dann ist die Änderung proportional zu B. Will man die Röhren selbst vergleichen, sollte man auch den Spulenstrom gleich einstellen oder ihn zumindest mit angeben.\n\n**C**\n\nVon Messung 1 zu 2 wurden N, ℓ und I alle mit 1,5 multipliziert.\n\n- Messung 1 und 3 (nur I anders, ×1,5): B steigt von 1,50 auf 2,25 mT, also ×1,5.\n- Messung 3 und 2 (gleicher Strom, N und ℓ beide ×1,5): B bleibt bei 2,25 mT.\n\n**Die Verstärkung von 1 zu 2 kommt also vom größeren Strom.** Die Begründung im Prospekt ist falsch, weil die Windungen pro Länge bei beiden Modellen gleich sind (1000 pro m).\n\n**Belegter Satz (Messung 4 und 2, nur N anders):** Bei gleicher Länge (60 cm) und gleichem Strom (1,8 A) ergeben anderthalbmal so viele Windungen (600 statt 400) ein anderthalbmal so starkes Feld (2,25 statt 1,50 mT).\n\n**D**\n\nAus C folgt:\n- B ~ I (Messung 1 und 3)\n- B ~ N bei gleichem ℓ (4 und 2)\n- B ~ 1/ℓ (3 und 4: ℓ ×1,5, B geteilt durch 1,5)\n\nAlso B = k · N · I / ℓ.\nAus Messung 1: k = 1,50 mT · 0,40 m / (400 · 1,2 A) = 1,25 · 10⁻⁶ T·m/A. Die anderen Messungen geben denselben Wert, er passt auch gut zu µ₀.\n\nAm längsten darf die Spule mit den größten Werten N = 700 und I = 1,5 A sein:\nℓ ≤ k · N · I / B = 1,25 · 10⁻⁶ · 700 · 1,5 / 0,0030 m = 0,4375 m\n\n**Möglich sind also 40 cm ≤ ℓ ≤ etwa 43,7 cm.** An der oberen Grenze braucht man alle 700 Windungen und die vollen 1,5 A. Probe mit 40 cm: B = 3,28 mT, das reicht.\n\n**Armband:** **Nein, so darf man es nicht berechnen.** Die Formel gilt für lange Spulen, deren Länge viel größer als der Durchmesser ist. Hier ist die Spule mit 5 cm sogar kürzer als ihr Durchmesser von 7 cm. Das Feld läuft schon nahe der Mitte auseinander und tritt seitlich aus. Es ist deshalb in der Mitte deutlich schwächer, als die Formel angibt. Die Messungen an 40 bis 60 cm langen Spulen belegen für diesen Fall nichts, man müsste am Armband selbst messen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit sehe ich die Prüfung „Was steckt hinter der Werbung für die Magnetröhre?“ als gemeistert an, und sie ist so gespeichert. Sehr gute Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Feldrichtung | 3 / 3 | Du hast den Schluss widerlegt, das Feld mit der Handregel richtig nach links bestimmt und erklärt, warum sich die waagerechten Kräfte auf die Seitenteile aufheben. |\n| **B** Zwei Messtage | 3 / 3 | An beiden Tagen ergeben sich rund 2,0 mT, mit dem Winkel berücksichtigt. Dein Messverfahren nennt, was gleich bleiben muss. |\n| **C** Werbeaussage | 3 / 3 | Du hast den größeren Spulenstrom als Ursache belegt (Messungen 1 und 3, 3 und 2) und einen Satz über die Windungszahl mit Bedingungen formuliert. |\n| **D** Eigene Spule | 3 / 3 | Die Grenze von 43,75 cm (bei dir „etwa 43,7 cm“) ist richtig, und du hast das Armband begründet ausgeschlossen. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Deine Fehlerbereiche für beide Tage gehen über das Verlangte hinaus und stützen das Urteil gut.\n- **D:** Die Musterlösung rechnet mit Faktoren statt mit einer Konstanten: B muss sich verdoppeln, N wächst höchstens auf das 1,75-Fache und I auf das 1,25-Fache. Also darf ℓ höchstens auf das 1,75 · 1,25 / 2 ≈ 1,09-Fache von 40 cm wachsen. Beide Wege sind gleichwertig.\n- **Praktischer Hinweis zu D:** Weil B nur auf 0,05 mT genau gemessen ist, sollte die Gruppe etwas unter der oberen Grenze bleiben.\n- **Zur Werbung:** Keine der Messungen zeigt, dass ein Magnetfeld gegen Schmerzen hilft.\n\nAls Nächstes käme die **Lorentzkraft auf freie Ladungen**: was mit Ionen und Elektronen passiert, die frei durch ein Magnetfeld fliegen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lorentzkraft auf freie Ladungen\n\nEs geht darum, wie ein Magnetfeld bewegte Ladungen ablenkt: wie stark die Kraft ist, wohin sie zeigt und welche Bahn daraus entsteht.\n\nFalls du schon daran gearbeitet hast: Frühere Gespräche kann ich nicht sehen. **Was hast du dazu schon selbst gelöst, zum Beispiel Kraftbetrag, Kraftrichtung oder Bahnform?** Dann bekommst du eine neue Aufgabe, die daran anschließt.\n\nFalls das Thema neu für dich ist, sag einfach „erklär es mir“, und wir beginnen mit einem konkreten Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Selbst gelöst habe ich dazu noch nichts, ich habe nur F = q·v·B und irgendeine Drei-Finger-Regel im Kopf. Erklär es mir bitte.",
+   "coach": [
+    "Deine Formel stimmt für einen Spezialfall: wenn sich die Ladung **senkrecht** zum Magnetfeld bewegt.\n\n**1. Wie stark ist die Kraft?**\n\n$$F_L = |q|\\,v\\,B\\,\\sin\\alpha$$\n\nα ist der Winkel zwischen der Geschwindigkeit und dem Feld. Es zählt nur der Teil der Bewegung, der **quer** zum Feld verläuft.\n- α = 90°: sin α = 1, also F = |q|vB, die größte Kraft.\n- α = 30°: sin α = 0,5, also nur die halbe Kraft.\n- α = 0° oder 180° (parallel oder antiparallel zum Feld): keine Kraft.\n\n**2. Wohin zeigt sie? (Drei-Finger-Regel, rechte Hand)**\n- Daumen: Bewegungsrichtung v\n- Zeigefinger: Feldrichtung B\n- Mittelfinger, rechtwinklig abgespreizt: Kraft auf eine **positive** Ladung\n\nBei **negativer** Ladung drehst du die Kraftrichtung am Ende um. Bei schrägem Eintritt nimmst du für den Zeigefinger nur den Teil des Feldes, der senkrecht zum Daumen steht.\n\n**Beispiel:** Ein Proton fliegt nach rechts, das Feld zeigt in der Zeichenebene nach oben, v = 2·10⁵ m/s, B = 0,50 T.\n\nF = 1,6·10⁻¹⁹ C · 2·10⁵ m/s · 0,50 T = 1,6·10⁻¹⁴ N\n\nDaumen nach rechts, Zeigefinger nach oben: Der Mittelfinger zeigt aus der Ebene heraus, auf dich zu.\n\n**3. Welche Bahn entsteht?**\nDie Kraft steht immer senkrecht zur Geschwindigkeit. Sie schiebt also nie nach vorn oder hinten, sondern nur zur Seite. Das Teilchen ändert seine **Richtung, aber nicht sein Tempo**. Wirkt nur dieses homogene Feld, heißt das:\n- Eintritt senkrecht zum Feld: Die seitliche Kraft ist überall gleich groß, es entsteht eine **Kreisbahn**.\n- Eintritt parallel zum Feld: keine Kraft, **geradeaus**.\n\n**Jetzt du**\nEin **negatives** Ion fliegt nach links. Das homogene Magnetfeld mit B = 0,065 T zeigt in die Ebene hinein. Der Ladungsbetrag ist 1,60·10⁻¹⁹ C, das Tempo 2,5·10⁵ m/s. Nur das Magnetfeld wirkt.\n\n1. Bestimme Betrag und Richtung der anfänglichen Kraft.\n2. Erkläre die weitere Bahn und das Tempo.\n3. Wie würde sich das Ion bewegen, wenn es direkt in die Ebene hinein einträte?\n\nSchreib auch kurz dazu, wie du jeweils darauf kommst. Wenn etwas an der Erklärung unklar ist, frag vorher gern nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Betrag und Richtung**\nDas Ion fliegt nach links und das Feld zeigt in die Ebene, also ist α = 90° und sin α = 1.\n\nF = |q|·v·B = 1,6·10⁻¹⁹ C · 2,5·10⁵ m/s · 0,065 T = 2,6·10⁻¹⁵ N\n\nRichtung: Daumen nach links, Zeigefinger in die Ebene hinein, dann zeigt der Mittelfinger nach unten. Das gilt für eine positive Ladung. Das Ion ist negativ, also drehe ich um: Die Kraft zeigt anfangs **nach oben**.\n\n**2. Bahn und Tempo**\nDie Kraft steht immer senkrecht zur Geschwindigkeit und dreht sich mit ihr mit. Weil sie nie in oder gegen die Bewegungsrichtung zeigt, bleibt das Tempo bei 2,5·10⁵ m/s. Damit bleibt auch der Kraftbetrag gleich, und es entsteht eine **Kreisbahn** in der Zeichenebene. Der Mittelpunkt liegt anfangs über dem Ion, es läuft also im Uhrzeigersinn (erst nach links, dann nach oben, dann nach rechts).\n\n**3. Eintritt in die Ebene hinein**\nDann ist v parallel zu B, also α = 0° und sin α = 0. Es wirkt keine Kraft, und das Ion fliegt mit gleichem Tempo **geradeaus** in die Ebene hinein.",
+   "coach": [
+    "Alles richtig, und gut begründet:\n\n- **Kraft:** 2,6·10⁻¹⁵ N nach oben, mit korrekt umgedrehter Richtung für die negative Ladung.\n- **Bahn:** Kreis im Uhrzeigersinn bei unverändertem Tempo.\n- **Eintritt in die Ebene:** v ist parallel zu B, also keine Kraft und geradeaus.\n\nAus deiner „irgendeiner Drei-Finger-Regel“ ist schon eine sichere geworden.\n\nEines fehlt noch: ein **schräger Winkel**, bei dem sin α weder 0 noch 1 ist.\n\n**Aufgabe**\nIn der Zeichenebene zeigt ein homogenes Magnetfeld mit B = 0,20 T nach rechts. Ein Proton (q = +1,60·10⁻¹⁹ C) bewegt sich ebenfalls in der Zeichenebene mit 3,0·10⁵ m/s schräg nach rechts oben, unter 40° zur Feldrichtung.\n\nBestimme Betrag und Richtung der Kraft auf das Proton und sag kurz, wie du auf die Richtung kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Betrag**\n\nDer Winkel zwischen v und B ist α = 40°, also zählt nur der Anteil quer zum Feld.\n\nF = |q|·v·B·sin α = 1,6·10⁻¹⁹ C · 3,0·10⁵ m/s · 0,20 T · sin 40°\nF = 9,6·10⁻¹⁵ N · 0,643 ≈ **6,2·10⁻¹⁵ N**\n\n**Richtung**\n\nIch zerlege v in einen Anteil parallel zum Feld (nach rechts) und einen senkrecht dazu (nach oben). Nur der Anteil nach oben bewirkt eine Kraft. Daumen nach oben, Zeigefinger nach rechts, dann zeigt der Mittelfinger **in die Zeichenebene hinein**. Das Proton ist positiv, also muss ich nichts umdrehen.\n\nKurze Kontrolle: Der Betrag ist kleiner als bei 90° (9,6·10⁻¹⁵ N), das passt.",
+   "coach": [
+    "Richtig: **F ≈ 6,2·10⁻¹⁵ N, in die Zeichenebene hinein.** Deine Zerlegung von v ist genau der entscheidende Schritt, und die Kontrolle mit dem 90°-Wert war gut.\n\n**„Lorentzkraft auf freie Ladungen“ ist gemeistert und gespeichert.** Du hast die Kraft bei senkrechtem und schrägem Winkel bestimmt, das Ladungsvorzeichen berücksichtigt und beide Bahnformen erklärt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Geladene Teilchen in homogenen magnetischen Feldern untersuchen“.\n\n**Machen wir mit der Lernkarte weiter, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Lorentzkraft auf freie Ladungen“ ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Halbjahr (Q1) ist **1 Lernkarte fällig**. Übe sie zuerst in der Kartenansicht.\n\nWenn du fertig bist, sag einfach „weiter“, dann geht es mit deinem Lernziel zu geladenen Teilchen im Magnetfeld weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "9854589c-5feb-4942-b90f-311ddf36eb78",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geladene Teilchen in homogenen magnetischen Feldern untersuchen\n\nDie Grundlage, die Lorentzkraft auf freie Ladungen, ist bei dir schon nachgewiesen. Jetzt geht es darum, was eine gekrümmte Bahn über ein Teilchen verrät. Probier es gleich an diesem Fall:\n\n**Zwei Kreise im selben Bild**\n\nZwei simulierte Teilchen mit gleichem Ladungsbetrag bewegen sich senkrecht zu demselben homogenen Feld. Das Feld zeigt aus der Ebene heraus. Weitere Kräfte fehlen. Beide laufen **gegen den Uhrzeigersinn**. Der erste Radius ist $21\\,\\mathrm{mm}$, der zweite $49\\,\\mathrm{mm}$. Das zweite Teilchen hat die **dreifache Masse**.\n\n1. Welches Vorzeichen haben die Ladungen? Begründe mit Bewegung, Feld und Krümmung.\n2. In welchem Verhältnis stehen die Tempi der beiden Teilchen?\n3. Gehört der größere Kreis hier zum schnelleren Teilchen? Begründe.\n\nSchreib deinen Lösungsweg auf, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorzeichen: beide negativ.**\nIch nehme den rechtesten Punkt des Kreises. Gegen den Uhrzeigersinn bewegt sich das Teilchen dort nach oben, und B zeigt aus der Ebene heraus. Mit der Rechte-Hand-Regel zeigt v × B dann nach rechts, also vom Mittelpunkt weg. Für die Kreisbahn muss die Kraft aber nach links zur Mitte zeigen. Deshalb muss q negativ sein. Das gilt für beide, weil sie gleich herum laufen.\n\n**2. Verhältnis der Tempi: v₁ : v₂ = 9 : 7**\nDie Lorentzkraft ist die Zentripetalkraft:\n|q|·v·B = m·v²/r, also v = |q|·B·r/m\n\n|q| und B sind bei beiden gleich, also ist v proportional zu r/m.\nv₁/v₂ = (r₁/r₂)·(m₂/m₁) = (21/49)·3 = 9/7 ≈ 1,29\n\n**3. Nein.** Der größere Kreis gehört hier zum langsameren Teilchen. Sein Radius ist zwar 49/21 ≈ 2,33-mal so groß, aber seine Masse ist 3-mal so groß. Bei gleichem Tempo hätte es also den 3-fachen Radius, hier 63 mm. Es hat nur 49 mm, also ist es langsamer. „Größerer Kreis = schneller“ stimmt nur bei gleicher Masse, Ladung und gleichem Feld.",
+   "coach": [
+    "**Alles richtig und sauber begründet.** Das Vorzeichen leitest du aus Bewegung, Feld und Krümmung ab. Beim Tempo hast du den Massenunterschied korrekt berücksichtigt. Auch deine Einschränkung zu „größerer Kreis = schneller“ trifft genau.\n\nEin Aspekt des Lernziels fehlt noch, deshalb eine weitere Aufgabe:\n\n**Derselbe Teilchentyp, zwei Versuche**\n\nEin negativ geladenes Teilchen läuft senkrecht zu einem homogenen Magnetfeld. Weitere Kräfte fehlen.\n\n- **Versuch A:** Das Feld zeigt aus der Ebene heraus. Die Bahn ist ein Kreis mit $30\\,\\mathrm{mm}$ Radius, durchlaufen gegen den Uhrzeigersinn.\n- **Versuch B:** Ein gleiches Teilchen mit demselben Tempo läuft in einem veränderten Feld. Sein Kreis hat nur $10\\,\\mathrm{mm}$ Radius und wird **im** Uhrzeigersinn durchlaufen.\n\nWas kannst du über das Feld in Versuch B sagen, sowohl zur Richtung als auch zur Stärke? Begründe beides."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Richtung: In Versuch B zeigt das Feld in die Ebene hinein.**\nIch nehme wieder den rechtesten Punkt. Im Uhrzeigersinn bewegt sich das Teilchen dort nach unten, und die Kraft muss nach links zur Mitte zeigen. Weil q negativ ist, muss v × B dann nach rechts zeigen. Mit v nach unten geht das nur, wenn B in die Ebene zeigt. Das passt auch zu A: Die Ladung ist gleich und der Umlaufsinn umgekehrt, also muss das Feld umgekehrt sein.\n\n**Stärke: B ist dreimal so groß wie in A.**\n|q|·v·B = m·v²/r, also B = m·v / (|q|·r)\n\nm, |q| und v sind gleich, also ist B proportional zu 1/r.\nB_B / B_A = r_A / r_B = 30 mm / 10 mm = 3\n\nKontrolle: Ein stärkeres Feld gibt eine größere Kraft und damit eine engere Krümmung, das passt. Den absoluten Wert in Tesla kann ich nicht angeben, weil m, q und v nicht bekannt sind.",
+   "coach": [
+    "**Richtig, beides gut begründet.** Die Richtung hast du zweimal abgesichert, über die Rechte-Hand-Regel und über den Vergleich mit Versuch A. Bei der Stärke hast du gesagt, welche Größen gleich bleiben, und daraus $B \\sim 1/r$ gefolgert. Auch richtig: Den Wert in Tesla kann man so nicht bestimmen.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Geladene Teilchen in homogenen magnetischen Feldern untersuchen“, und es ist als gemeistert gespeichert.** ✅\n\nAls Nächstes ist **1 Lernkarte fällig**. Danach könntest du dich an die Prüfungsaufgabe **„Was lässt sich aus den Teilchenspuren zurückgewinnen?“** wagen.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Teilchenbahnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5a8af083-2467-52b9-b636-af897ace581c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte fällig**. Übe sie in der Kartenansicht.\n\nWenn du fertig bist, sag „weiter“, dann schauen wir, was als Nächstes ansteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfung geladen, hier ist sie.\n\nDein aktives Lernziel: Was lässt sich aus den Teilchenspuren zurückgewinnen?\n\nDas ist eine **Prüfungsaufgabe mit maximal 15 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einem Durchgang** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab.\n\n---\n\nBetrachte alle simulierten Spuren aus derselben Richtung und nimm an, dass auf die langsamen Teilchen jeweils nur ein homogenes Magnetfeld wirkt.\n\n**A.** Ein Elektron mit \\(q=-1{,}60\\cdot10^{-19}\\,\\mathrm C\\) bewegt sich im Bild mit \\(6{,}8\\cdot10^5\\,\\mathrm{m/s}\\) nach oben. Das Feld von \\(32\\,\\mathrm{mT}\\) liegt in der Bildebene. Es zeigt nach oben links, um \\(37^\\circ\\) gegen die Richtung „oben“ gedreht. Kann die Kraft, wie im Protokoll behauptet, in Feldrichtung zeigen? Gib ihren momentanen Betrag und ihre Richtung begründet an. Verwende \\(\\sin(37^\\circ)\\approx0{,}60\\).\n\n**B.** Zwei weitere Elektronen starten mit gleichem Tempo. Eines fliegt parallel, das andere senkrecht zum Feld. Nach derselben Zeit liegen Start und Ende beim zweiten in gerader Linie näher zusammen. Ein Beobachter deutet das als Bremswirkung. Prüfe, ob die Beobachtung und die Deutung zum Modell passen. Begründe dazu mit der Magnetkraft, welche Form beide Bahnen haben und was mit dem Tempo geschieht. Vergleiche auch die tatsächlich zurückgelegten Strecken.\n\n**C.** Bei einer geschlossenen Kreisbahn zeigt das Feld aus der Ebene heraus. Am untersten Punkt der Bahn fliegt das Teilchen nach links. Welches Vorzeichen hat seine Ladung? Begründe aus der Krümmung und nenne den Umlaufsinn. In einem zweiten Lauf mit derselben Teilchensorte wird das Feld umgekehrt. Von der neuen Kreisbahn ist nur der Umriss erhalten. Rekonstruiere die Flugrichtung am rechten Rand und begründe sie mit der Magnetkraft. Wäre sie auch ohne die Angabe zur Teilchensorte eindeutig? Begründe auch das.\n\n**D.** Zwei einfach geladene Teilchen mit dem Ladungsbetrag \\(1{,}60\\cdot10^{-19}\\,\\mathrm C\\) treten senkrecht ein und laufen auf unterschiedlichen Kreisen. Im ersten Lauf gelten \\(r_1=55\\,\\mathrm{mm}\\), \\(B_1=0{,}24\\,\\mathrm T\\) und \\(v_1=13{,}2\\,\\mathrm{km/s}\\). Im zweiten gelten \\(r_2=132\\,\\mathrm{mm}\\) und \\(B_2=0{,}18\\,\\mathrm T\\). Welche Masse hat das erste Teilchen? Das zweite hat eine um die Hälfte größere Masse. Rekonstruiere sein Tempo. Könnte man ohne die Massenangabe aus dem größeren Kreis sicher auf ein schnelleres Teilchen schließen? Begründe mit einem Gegenbeispiel für dieselben Radien und Felder.\n\n**E.** Die Simulation soll eine engere Referenzkurve erzeugen. Ihr Radius soll noch \\(70\\,\\%\\) des bisherigen betragen. Gib für drei voneinander unabhängige Läufe passende Einstellungen relativ zum Ausgangswert an. Ändere im ersten Lauf allein die Masse, im zweiten allein das Tempo und im dritten allein die Flussdichte. Erkläre, warum gleich große prozentuale Änderungen der drei Größen nicht alle zum Ziel führen.\n\n---\n\nDu kannst deine Lösung tippen oder gut lesbare Fotos schicken. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "5a8af083-2467-52b9-b636-af897ace581c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5a8af083-2467-52b9-b636-af897ace581c"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "5a8af083-2467-52b9-b636-af897ace581c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5a8af083-2467-52b9-b636-af897ace581c"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5a8af083-2467-52b9-b636-af897ace581c",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a8af083-2467-52b9-b636-af897ace581c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a8af083-2467-52b9-b636-af897ace581c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nDie Kraft kann **nicht** in Feldrichtung zeigen. Die Lorentzkraft F = q·v × B steht immer senkrecht auf v und auf B.\n\nBetrag:\nF = |q|·v·B·sin(37°) = 1,60·10⁻¹⁹ C · 6,8·10⁵ m/s · 0,032 T · 0,60 ≈ **2,1·10⁻¹⁵ N**\n\nRichtung: v zeigt nach oben, B nach oben links. Mit der Rechte-Hand-Regel zeigt v × B aus der Bildebene heraus. Weil das Elektron negativ ist, zeigt die Kraft **in die Bildebene hinein**, also vom Betrachter weg.\n\n**Teil B**\n\n- **Parallel zum Feld:** v × B = 0, also wirkt keine Kraft. Die Bahn ist eine Gerade, und das Tempo bleibt gleich.\n- **Senkrecht zum Feld:** Die Kraft hat den Betrag |q|vB und steht immer senkrecht zur Bewegung. Sie ändert nur die Richtung, nicht das Tempo. Weil v und B konstant bleiben, ist die Bahn ein Kreis.\n\nBeide Elektronen legen in der Zeit t dieselbe Strecke s = v·t zurück, beim ersten als Gerade, beim zweiten als Kreisbogen. Die direkte Verbindung von Start und Ende (Sehne) ist kürzer als der Bogen. Nach einem vollen Umlauf ist sie sogar null.\n\nDie **Beobachtung passt** also zum Modell, die **Deutung als Bremswirkung nicht**. Die Kraft verrichtet keine Arbeit, weil sie senkrecht zum Weg steht.\n\n**Teil C**\n\nErster Lauf: Am untersten Punkt liegt der Mittelpunkt oben, also muss die Kraft nach oben zeigen. v nach links und B aus der Ebene ergeben mit v × B eine Richtung nach oben. Das passt ohne Vorzeichenwechsel, also ist die Ladung **positiv**. Unten nach links bedeutet Umlauf **im Uhrzeigersinn**.\n\nZweiter Lauf: B zeigt jetzt in die Ebene. Am rechten Rand muss die Kraft nach links zur Mitte zeigen. Bei q > 0 muss also v × B nach links zeigen, und das ergibt sich für v **nach oben** (Umlauf gegen den Uhrzeigersinn).\n\nOhne die Angabe zur Teilchensorte wäre das **nicht eindeutig**. Ein negatives Teilchen würde am rechten Rand nach unten fliegen und denselben Umriss erzeugen, denn der Umriss zeigt weder den Umlaufsinn noch das Vorzeichen.\n\n**Teil D**\n\nAus |q|vB = mv²/r folgt m = |q|·B·r/v und v = |q|·B·r/m.\n\nm₁ = 1,60·10⁻¹⁹ · 0,24 · 0,055 / 13 200 kg = **1,6·10⁻²⁵ kg**\n\nm₂ = 1,5 · m₁ = 2,4·10⁻²⁵ kg\n\nv₂ = 1,60·10⁻¹⁹ · 0,18 · 0,132 / 2,4·10⁻²⁵ m/s = 15 840 m/s ≈ **15,8 km/s**\n\nOhne die Massenangabe kann man **nicht** sicher auf ein schnelleres Teilchen schließen. Gegenbeispiel: gleiche Radien, Felder und Ladungsbeträge, aber m₂ = 3,2·10⁻²⁵ kg (doppelt so groß wie m₁). Dann ist v₂ = 11 880 m/s ≈ 11,9 km/s, also kleiner als v₁ = 13,2 km/s, obwohl der Kreis größer ist.\n\n**Teil E**\n\nr = m·v / (|q|·B), das Ziel ist r_neu = 0,70·r.\n\n1. Nur Masse: m_neu = **0,70·m** (−30 %)\n2. Nur Tempo: v_neu = **0,70·v** (−30 %)\n3. Nur Flussdichte: B_neu = B/0,70 ≈ **1,43·B** (+43 %)\n\nr ist proportional zu m und v, aber umgekehrt proportional zu B. Eine Senkung von B um 30 % würde den Radius auf 1/0,70 ≈ 143 % vergrößern. Auch eine Erhöhung von B um 30 % reicht nicht, denn 1/1,30 ≈ 0,77, also nur auf 77 % statt 70 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 15 von 15 Punkten, bestanden 🎉\n\nDie Prüfung **„Was lässt sich aus den Teilchenspuren zurückgewinnen?“** ist nach meiner Einschätzung gemeistert und als bestanden gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kraft bei schrägem Eintritt | 3/3 | Kraft in Feldrichtung mit F ⊥ B ausgeschlossen, Betrag richtig (2,1·10⁻¹⁵ N), Vorzeichen des Elektrons beachtet (in die Ebene hinein) |\n| **B** Parallel und senkrecht | 3/3 | Gerade und Kreis mit der Magnetkraft begründet, Tempo bleibt gleich, Bogen und Sehne sauber unterschieden |\n| **C** Vorzeichen und Umlaufsinn | 3/3 | Positive Ladung aus der Krümmung erschlossen, zweite Spur rekonstruiert, Mehrdeutigkeit ohne Teilchensorte erklärt |\n| **D** Masse und Tempo | 3/3 | m₁ = 1,6·10⁻²⁵ kg und v₂ ≈ 15,8 km/s richtig, gültiges Gegenbeispiel |\n| **E** Engere Referenzkurve | 3/3 | 0,70·m, 0,70·v und B/0,70 ≈ 1,43·B, umgekehrte Abhängigkeit von B begründet |\n\n**Ein Vergleich mit der Musterlösung zu D:** Dort wird m₂ = 1,8·m₁ gewählt. Dann sind beide Teilchen *gleich schnell*, obwohl die Kreise verschieden groß sind. Dein Beispiel mit m₂ = 2·m₁ geht noch weiter, weil das Teilchen auf dem größeren Kreis sogar *langsamer* ist. Beides widerlegt den Schluss.\n\nAls Nächstes kämen die **Lernkarten zur Ladung aus Strommessungen**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5a8af083-2467-52b9-b636-af897ace581c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a8af083-2467-52b9-b636-af897ace581c",
+      "expectedStateVersion": 48,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a8af083-2467-52b9-b636-af897ace581c",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 17.5
+   }
+  }
+ ]
+}

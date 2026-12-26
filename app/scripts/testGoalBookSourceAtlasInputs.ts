@@ -188,219 +188,9 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
     rmSync(fixtureRoot, { recursive: true, force: true })
   }
 
-  const biologyConfigPath = 'app/scripts/config/goal-books/de-gym-biology-national-atlas.inputs.json'
-  const hasBiologyReductions = prerequisiteReductionContext !== undefined
-    && verifiedPrerequisiteReductionSummary(prerequisiteReductionContext)!.affectedGoalIds
-      .some(id => id.startsWith('08a43a1b-d97e-522c-9dfa-c950a493364e:'))
-  // Every Biology goal with changed prerequisites has a fresh semantic-kind binding since 25 December 2026,
-  // so the atlas holds on the current goals alone. The verified context must not change what it says.
-  assert.deepEqual(checkGoalBookSourceAtlasInputs(biologyConfigPath, root).receipt,
-    checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext).receipt)
-  const biology = checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext)
-  // The atlas publishes the 397 atoms an official row supports. The 13 atoms the
-  // course added on 25 December 2026 have no such row and stay out.
-  assert.deepEqual(biology.receipt.counts, { canonicalCurricularAtomicGoals: 410, publishedCurricularAtomicGoals: 397, sourceViews: 24, unresolvedSourceScopeDecisions: 0, omittedGoals: 13 })
-  const reflectionGoalId = '55036b74-af78-5217-9e43-c5bdc975c958'
-  const hbReflectionSourceId = 'hb-biology-seki-bp2006-2022-3-1-koerperleistungen-gesundheit-037-a47d64cd'
-  const hbAddictionSourceId = 'hb-biology-seki-bp2006-2022-3-2-sinne-wahrnehmung-051-a74ab90c'
-  assert.deepEqual(biology.receipt.scopes.filter(s => s.goalIds.includes(reflectionGoalId)).map(s => s.key), ['DE-HB/SekI/'])
-  const reflectionWitnesses = biology.receipt.scopes.flatMap(s => s.witnesses.filter(w => w.goalId === reflectionGoalId))
-  assert.deepEqual(reflectionWitnesses.map(w => [w.sourceGoalId, w.mappedTargetGoalId, w.coverage]), [
-    [hbReflectionSourceId, reflectionGoalId, 'direct'],
-  ], 'HB037 must cover reflection on nature objects, without importing broader health or method competencies')
-  // General health/drug operators do not establish these two specific
-  // competencies; the genuine current-context reviews retain that boundary.
-  for (const goalId of ['0e1065b9-9d1d-5299-b900-32c74d352e56', 'a6f57e17-9f0c-5327-91bc-c6f31ff375a2']) {
-    assert.deepEqual(biology.receipt.scopes.filter(s => s.goalIds.includes(goalId)).map(s => s.key), [
-      'DE-BY/SekI/', 'DE-HB/SekI/', 'DE-MV/SekI/', 'DE-SN/SekI/', 'DE-ST/SekI/', 'DE-TH/SekI/',
-    ], `${goalId}: no unsupported HE or HH source scope`)
-  }
-  // Removing a false direct or inherited witness must not remove the goal's
-  // other, independently supported routes or reintroduce the false witness.
-  for (const [scopeKey, sourceGoalId, goalId] of [
-    ['DE-HB/SekI/', hbReflectionSourceId, '26aa47b7-e5cc-5131-8980-0ec3271758b6'],
-    ['DE-HB/SekI/', hbReflectionSourceId, '6ae33a8e-874c-53ee-858f-c64f1848cfbc'],
-    ['DE-HB/SekI/', hbAddictionSourceId, '3d822550-c14a-52ee-9908-6bcb873afdd6'],
-    ['DE-HB/SekI/', hbAddictionSourceId, '5a5eeff5-ae97-5b5b-bc80-df03eba8e095'],
-    ['DE-HB/SekI/', hbAddictionSourceId, '5dd66bfd-616f-5a2a-be7c-49aaf12581a0'],
-  ]) {
-    const scope = biology.receipt.scopes.find(s => s.key === scopeKey)!
-    assert.ok(scope.goalIds.includes(goalId), `${goalId}: valid source routes remain available`)
-    assert.ok(scope.witnesses.every(w => w.goalId !== goalId || w.sourceGoalId !== sourceGoalId), `${goalId}: no false HB source witness`)
-  }
-  const flowerOnlySource = biology.receipt.scopes.find(s => s.key === 'DE-SL/SekI/')!
-  assert.ok(flowerOnlySource.goalIds.includes('4e12ba43-a58c-5611-8c43-3cc0c8465e33'), 'Other reviewed routes still cover animal development')
-  assert.ok(flowerOnlySource.witnesses.every(w => w.goalId !== '4e12ba43-a58c-5611-8c43-3cc0c8465e33' || w.sourceGoalId !== 'sl-biology-seki-nw56-2012-pfl5-003-b5650cc6'), 'A flower operator must not cover animal development')
-  // Current independent source reviews correct the selected neurobiology and
-  // genetic-method scopes without closing broad source HOLDs. HE Q1.2 vector
-  // methods are an elevated-course operator, so their old GK route is removed.
-  assert.deepEqual(biology.receipt.scopes.filter(s => s.stage === 'SekII').map(s => [s.key, s.goalIds.length]), [
-    ['DE-BY/SekII/GK', 93], ['DE-BY/SekII/LK', 123], ['DE-HE/SekII/GK', 80], ['DE-HE/SekII/LK', 160],
-    ['DE-SH/SekII/GK', 1], ['DE-SH/SekII/LK', 1],
-    ['DE-ST/SekII/GK', 6], ['DE-ST/SekII/LK', 6],
-  ])
-  // Technical carrier successors keep the official source identity. Select the
-  // active carrier from its config and extraction instead of a dated filename.
-  const biologyInputConfig = readGoalBookSourceAtlasInputConfig('app/scripts/config/goal-books/de-gym-biology-national-atlas.inputs.json', root)
-  type BiologySourceMapping = {
-    sourceLandscapeId: string
-    sourceExtractionPath: string
-    mappings: { legacyGoalId: string; canonicalGoalId: string; matchType: string }[]
-    decisions: { sourceGoalId: string; canonicalGoalIds: string[]; matchType: string }[]
-  }
-  const currentBiologyMapping = (sourceLandscapeId: string, jurisdiction: string, stage: string) => {
-    const candidates = biologyInputConfig.mappingPaths.map(path => ({
-      path,
-      mapping: JSON.parse(readFileSync(resolve(root, path), 'utf8')) as BiologySourceMapping,
-    })).filter(({ mapping }) => mapping.sourceLandscapeId === sourceLandscapeId)
-      .filter(({ mapping }) => {
-        const extraction = JSON.parse(readFileSync(resolve(root, mapping.sourceExtractionPath), 'utf8'))
-        assert.equal(extraction.sourceLandscapeId, sourceLandscapeId, 'Active carrier must retain the exact official source identity')
-        return extraction.jurisdiction === jurisdiction && extraction.subject === 'Biologie' && extraction.stage === stage
-      })
-    assert.equal(candidates.length, 1, `${sourceLandscapeId}: one active carrier for the exact source, jurisdiction and stage`)
-    return candidates[0]
-  }
-  const heBiologyMappingPath = currentBiologyMapping('3e56aa75-c76c-4de5-883b-0aac98297846', 'DE-HE', 'SekII').path
-  const heVectorGoalId = '528a3cd3-4a4d-550d-939a-8dc8656446e4'
-  const heVectorSourceGoalId = '46f4ea54-367f-4f40-b3f2-0d7fd4dff90e'
-  const heGk = biology.receipt.scopes.find(s => s.key === 'DE-HE/SekII/GK')!
-  const heLk = biology.receipt.scopes.find(s => s.key === 'DE-HE/SekII/LK')!
-  assert.ok(!heGk.goalIds.includes(heVectorGoalId), 'HE Q1.2 LK vector methods must not create a GK target')
-  assert.ok(heGk.witnesses.every(w => w.sourceGoalId !== heVectorSourceGoalId), 'The elevated-course source must provide no GK witness')
-  assert.ok(heLk.goalIds.includes(heVectorGoalId), 'The independently reviewed HE LK route must remain available')
-  assert.deepEqual(heLk.witnesses.filter(w => w.goalId === heVectorGoalId && w.sourceGoalId === heVectorSourceGoalId).map(w => [w.sourceGoalId, w.mappedTargetGoalId, w.mappingPath]), [[
-    heVectorSourceGoalId, heVectorGoalId,
-    heBiologyMappingPath,
-  ]], 'Retain the exact bounded HE source contribution without whole-course approval')
-  for (const formerAtomId of ['523f7ef4-ed2b-5bda-8fc1-e4c4c94669a0', 'd11b3b18-deec-5d1a-bff6-512cddf595a2']) {
-    assert.ok(biology.receipt.scopes.every(s => !s.goalIds.includes(formerAtomId)), 'A current cluster must never be published as a curricular atomic target')
-  }
-  // The corrected HE source operator provides no direct gene-flow witness.
-  // The independently reviewed SH E13/E15 component supplies only this bounded
-  // supplemental route through its active mapping; no whole-course approval.
-  const geneFlowGoalId = 'e5f97788-c2ac-5f42-b5a5-55605b563a79'
-  const geneFlowMappingPath = 'curricula/DE/Gymnasium/mapping/DE-SH/source-components/sh_biology_gene_flow_bounded_source_contribution.reviewed-20261009-v1.review.json'
-  assert.deepEqual(biology.receipt.scopes.filter(s => s.goalIds.includes(geneFlowGoalId)).map(s => s.key), [
-    'DE-SH/SekII/GK', 'DE-SH/SekII/LK',
-  ])
-  for (const key of ['DE-SH/SekII/GK', 'DE-SH/SekII/LK']) {
-    const scope = biology.receipt.scopes.find(s => s.key === key)!
-    assert.deepEqual(scope.goalIds, [geneFlowGoalId], 'The SH source component must not import the whole evolution branch')
-    assert.deepEqual(scope.witnesses.map(w => [w.sourceGoalId, w.mappedTargetGoalId, w.coverage, w.profileBasis]), [
-      ['sh-biology-sekii-fa2023-e13-e15-migration-genfluss-source-component', geneFlowGoalId, 'direct', 'source-metadata'],
-    ], 'Gene flow must retain its exact SH E13/E15 source operator')
-    assert.deepEqual(scope.witnesses.map(w => w.mappingPath), [geneFlowMappingPath],
-      'A book-local author candidate must not replace the active independently reviewed SH mapping')
-  }
-  for (const key of ['DE-HE/SekII/GK', 'DE-HE/SekII/LK']) {
-    const scope = biology.receipt.scopes.find(s => s.key === key)!
-    assert.ok(scope.witnesses.every(w => w.goalId !== geneFlowGoalId), 'An authored HE transfer must not be presented as a direct source witness')
-  }
-  // The reviewed BY chromatography duty does not cover light-harvesting
-  // complex structure/function; retain its removal from both source routes.
-  const lightHarvestingGoalId = 'ec782ce3-475e-5628-b3fe-947d72e74a74'
-  for (const key of ['DE-BY/SekII/GK', 'DE-BY/SekII/LK']) {
-    const scope = biology.receipt.scopes.find(s => s.key === key)!
-    assert.ok(!scope.goalIds.includes(lightHarvestingGoalId), `Chromatography must not place light-harvesting complexes in ${key}`)
-    assert.ok(scope.witnesses.every(w => w.goalId !== lightHarvestingGoalId), `No false light-harvesting source witness in ${key}`)
-  }
-  // Direct source scope remains bounded: prerequisite availability does not
-  // become source coverage; ST's common entry phase is projected into both
-  // technical upper-secondary course routes, never into its SekI target set.
-  for (const [goalId, expectedScopes] of [
-    ['0f50cad3-8c4e-5bc4-8833-3a1ecdd71d38', ['DE-BB/SekI/', 'DE-BE/SekI/', 'DE-MV/SekI/', 'DE-NW/SekI/', 'DE-SH/SekI/', 'DE-SN/SekI/', 'DE-ST/SekI/', 'DE-TH/SekI/']],
-    ['32483d30-2162-50a5-a6cc-05b7f2467ab1', ['DE-SN/SekI/']],
-    ['ac9e824f-003c-50ac-8751-2b8456004c63', ['DE-BB/SekI/', 'DE-BE/SekI/']],
-    ['5eb7c923-469d-5934-b1e8-292e1bb40d95', ['DE-SN/SekI/', 'DE-TH/SekI/']],
-    ['bfb5dfb6-8e35-5452-b581-96e061d8b826', ['DE-ST/SekII/GK', 'DE-ST/SekII/LK']],
-    ['3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04', ['DE-MV/SekI/', 'DE-ST/SekII/GK', 'DE-ST/SekII/LK']],
-    ['9d830422-acc7-5fa8-aee9-4dae4cedbf49', ['DE-MV/SekI/']],
-    ['d0c3e6a7-581b-57bd-8027-e940c6b77af8', ['DE-MV/SekI/', 'DE-SN/SekI/', 'DE-ST/SekII/GK', 'DE-ST/SekII/LK', 'DE-TH/SekI/']],
-    ['aab2a358-b2ee-57a5-a957-8fb9845506b1', ['DE-TH/SekI/']],
-    // HE's reviewed common sensory-organ operator supports these bounded
-    // visual/auditory routes; its brain overview belongs only to LK.
-    ['146d70e0-b494-59fa-b8b6-29da18b36893', ['DE-BY/SekI/', 'DE-HE/SekII/GK', 'DE-HE/SekII/LK']],
-    ['97a15c19-c345-589e-8b3c-9f2b97a60095', ['DE-BY/SekI/', 'DE-HE/SekII/GK', 'DE-HE/SekII/LK']],
-    ['2706c28e-1c21-50de-8a63-c450f5fe8b07', ['DE-BY/SekI/', 'DE-HE/SekII/LK', 'DE-MV/SekI/', 'DE-SN/SekI/', 'DE-ST/SekI/', 'DE-TH/SekI/']],
-    ['4f631f78-e13a-58e5-9092-f4db0b8d377a', ['DE-BY/SekII/LK', 'DE-HE/SekII/LK']],
-    ['8b23f8fb-555d-5720-b5f2-dd6f28a0e786', ['DE-BY/SekII/LK']],
-    ['97b24279-def0-5ce6-8726-a1cac9cd38ad', ['DE-BY/SekII/LK', 'DE-HE/SekII/LK']],
-    ['9b966664-906b-5a5d-8008-cae18de043aa', ['DE-BY/SekII/GK', 'DE-BY/SekII/LK']],
-    ['485ef1c3-8997-52b7-91f5-b1ddf179013d', ['DE-BY/SekII/LK', 'DE-HE/SekII/LK']],
-    ['afde0001-d7d7-5ed3-8a60-383e8da5620e', ['DE-HE/SekII/LK']],
-    ['11675f1a-5de2-5926-be78-1e8275f19f5b', ['DE-BY/SekII/LK']],
-    ['a46cafde-7359-5249-8754-19aaa3174ba4', ['DE-BY/SekII/LK', 'DE-HE/SekII/LK']],
-    ['c9a06264-cce2-54dd-9604-46dd5949f02e', ['DE-BY/SekII/LK', 'DE-HE/SekII/LK']],
-    ['f6280154-d57c-599c-94bf-73313005a6df', ['DE-BY/SekII/GK', 'DE-BY/SekII/LK', 'DE-HE/SekII/GK', 'DE-HE/SekII/LK']],
-    // BY names the PCR mechanism within its replication/PCR comparison.
-    ['a3f483ce-126e-595c-999c-aa4d95106221', ['DE-BY/SekII/GK', 'DE-BY/SekII/LK', 'DE-HE/SekII/GK', 'DE-HE/SekII/LK']],
-  ] as const) {
-    assert.deepEqual(biology.receipt.scopes.filter(s => s.goalIds.includes(goalId)).map(s => s.key), expectedScopes, `${goalId}: exact independently reviewed source scope`)
-    assert.ok(biology.receipt.scopes.flatMap(s => s.witnesses.filter(w => w.goalId === goalId)).every(w => w.coverage === 'direct'), `${goalId}: no inherited source-coverage claim`)
-  }
-  const pcrGoalId = 'a3f483ce-126e-595c-999c-aa4d95106221'
-  const byPcrSourceGoalId = '2170fbb3-d82f-56d1-bf7e-03f1cf9a3146'
-  const { path: byBiologyMappingPath, mapping: byBiologyMapping } = currentBiologyMapping(
-    '357a7003-b636-570e-a0bd-6bb63518d2f6', 'DE-BY', 'SekI+SekII',
-  )
-  assert.deepEqual(byBiologyMapping.mappings.filter(row => row.canonicalGoalId === pcrGoalId)
-    .map(row => [row.legacyGoalId, row.canonicalGoalId, row.matchType]), [
-    [byPcrSourceGoalId, pcrGoalId, 'partial'],
-  ], 'BY PCR requires its explicit mechanism contribution; broad method mappings cannot supply it')
-  for (const key of ['DE-BY/SekII/GK', 'DE-BY/SekII/LK']) {
-    const scope = biology.receipt.scopes.find(s => s.key === key)!
-    assert.deepEqual(scope.witnesses.filter(w => w.goalId === pcrGoalId)
-      .map(w => [w.sourceGoalId, w.mappedTargetGoalId, w.coverage, w.profileBasis, w.mappingPath]), [
-      [byPcrSourceGoalId, pcrGoalId, 'direct', 'source-metadata', byBiologyMappingPath],
-    ], 'Retain the direct PCR-principle witness without inherited or complete-comparison coverage')
-  }
-  // Phylogenetic tree construction and human-family pedigrees use distinct
-  // original operators. Preserve the genuine partial reroute and the separate
-  // family operator without converting either into whole-source coverage.
-  const phylogeneticSourceGoalId = '550a30ba-48e0-5822-8733-38683473e37e'
-  const phylogeneticConstructionGoalId = '35b016d8-ed2c-570c-ab64-ac39f8f962b2'
-  const familySourceGoalId = 'f368e24c-c167-5f00-82ba-2bbab5597740'
-  const familyPedigreeGoalId = '440854be-7f06-5678-91cb-ba8dcab56959'
-  for (const [sourceGoalId, goalId, matchType] of [
-    [phylogeneticSourceGoalId, phylogeneticConstructionGoalId, 'partial'],
-    [familySourceGoalId, familyPedigreeGoalId, 'exact'],
-  ] as const) {
-    assert.deepEqual(byBiologyMapping.mappings.filter(row => row.legacyGoalId === sourceGoalId)
-      .map(row => [row.canonicalGoalId, row.matchType]), [[goalId, matchType]],
-    'The actual original source operator must retain its reviewed individual target and coverage limit')
-    assert.deepEqual(byBiologyMapping.decisions.filter(row => row.sourceGoalId === sourceGoalId)
-      .map(row => [row.canonicalGoalIds, row.matchType]), [[[goalId], matchType]],
-    'Source decision and materialized mapping must agree without broadening the operator')
-    for (const key of ['DE-BY/SekII/GK', 'DE-BY/SekII/LK']) {
-      const scope = biology.receipt.scopes.find(s => s.key === key)!
-      assert.deepEqual(scope.witnesses.filter(w => w.sourceGoalId === sourceGoalId)
-        .map(w => [w.goalId, w.mappedTargetGoalId, w.coverage, w.profileBasis, w.mappingPath]), [
-        [goalId, goalId, 'direct', 'source-metadata', byBiologyMappingPath],
-      ], 'The source must provide exactly its direct reviewed contribution in both BY profiles')
-    }
-  }
-  assert.ok(biology.receipt.scopes.every(scope => scope.witnesses.every(w =>
-    w.sourceGoalId !== phylogeneticSourceGoalId || w.goalId !== familyPedigreeGoalId)),
-  'The phylogenetic tree operator must never supply human-family pedigree coverage')
-  // The reviewed gel-method binding adds this existing atom to both BY profiles.
-  const gelGoalId = '8eb86a82-122d-5cae-8f80-bb2850b29c2f'
-  for (const key of ['DE-BY/SekII/GK', 'DE-BY/SekII/LK']) {
-    const scope = biology.receipt.scopes.find(s => s.key === key)!
-    assert.ok(scope.goalIds.includes(gelGoalId), `Gelelektrophorese must remain in ${key}`)
-    assert.deepEqual(scope.witnesses.filter(w => w.goalId === gelGoalId).map(w => [w.sourceGoalId, w.mappedTargetGoalId, w.coverage, w.profileBasis]), [
-      ['43240b1a-10e4-5c51-ad89-92dbed53d3f1', gelGoalId, 'direct', 'source-metadata'],
-    ], 'The gel-method scope must retain its direct GA/EA source witness')
-  }
-  assert.ok(biology.receipt.scopes.filter(s => s.stage === 'SekII').every(s => s.witnesses.every(w => w.coverage === 'direct')), 'No coarse mapped-cluster inheritance into biology GK/LK')
-  const chemistry = checkGoalBookSourceAtlasInputs('app/scripts/config/goal-books/de-gym-chemistry-national-atlas.inputs.json', root, prerequisiteReductionContext)
-  // On 25 December 2026 every row of the Chemistry source extractions was read again. The atlas uses this
-  // reading only, so each witness is a decision about its own row and nothing is inherited from a cluster.
-  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 480, publishedCurricularAtomicGoals: 452, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 28 })
-  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'unresolved-source-scope').length, 11)
-  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'no-reviewed-mapped-source-witness').length, 17)
-  const chemistryReadings = new Map(readGoalBookSourceAtlasInputConfig('app/scripts/config/goal-books/de-gym-chemistry-national-atlas.inputs.json', root)
-    .mappingPaths.map(path => {
+  // Each listed mapping file decides every row of its extraction, and each witness is one of these decisions.
+  const assertRowReading = (configPath: string, scopes: ReturnType<typeof checkGoalBookSourceAtlasInputs>['receipt']['scopes'], files: number) => {
+    const readings = new Map(readGoalBookSourceAtlasInputConfig(configPath, root).mappingPaths.map(path => {
       const reading = JSON.parse(readFileSync(resolve(root, path), 'utf8')) as {
         replacesEarlierMappings?: boolean; sourceExtractionPath: string
         decisions: { sourceGoalId: string; canonicalGoalIds: string[]; evidence: { openRequirement?: string } }[]
@@ -410,16 +200,58 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
       assert.deepEqual(reading.decisions.map(d => d.sourceGoalId), extraction.sourceGoals.map(g => g.id), `Every official row needs one decision: ${path}`)
       return [path, new Map(reading.decisions.map(d => [d.sourceGoalId, d]))] as const
     }))
-  assert.equal(chemistryReadings.size, 32)
-  assert.ok([...chemistryReadings.values()].some(rows => [...rows.values()].some(d => d.evidence.openRequirement)),
-    'A row that no goal covers must say what is missing')
-  for (const scope of chemistry.receipt.scopes) {
-    for (const w of scope.witnesses) {
-      assert.equal(w.coverage, 'direct', scope.key)
-      assert.equal(w.goalId, w.mappedTargetGoalId, scope.key)
-      assert.ok(chemistryReadings.get(w.mappingPath)?.get(w.sourceGoalId)?.canonicalGoalIds.includes(w.goalId), `${scope.key}: ${w.sourceGoalId}`)
+    assert.equal(readings.size, files)
+    assert.ok([...readings.values()].some(rows => [...rows.values()].some(d => d.evidence.openRequirement)),
+      'A row that no goal covers must say what is missing')
+    for (const scope of scopes) {
+      for (const w of scope.witnesses) {
+        assert.equal(w.coverage, 'direct', scope.key)
+        assert.equal(w.goalId, w.mappedTargetGoalId, scope.key)
+        assert.ok(readings.get(w.mappingPath)?.get(w.sourceGoalId)?.canonicalGoalIds.includes(w.goalId), `${scope.key}: ${w.sourceGoalId}`)
+      }
     }
   }
+
+  const biologyConfigPath = 'app/scripts/config/goal-books/de-gym-biology-national-atlas.inputs.json'
+  const hasBiologyReductions = prerequisiteReductionContext !== undefined
+    && verifiedPrerequisiteReductionSummary(prerequisiteReductionContext)!.affectedGoalIds
+      .some(id => id.startsWith('08a43a1b-d97e-522c-9dfa-c950a493364e:'))
+  // Every Biology goal with changed prerequisites has a fresh semantic-kind binding since 25 December 2026,
+  // so the atlas holds on the current goals alone. The verified context must not change what it says.
+  assert.deepEqual(checkGoalBookSourceAtlasInputs(biologyConfigPath, root).receipt,
+    checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext).receipt)
+  const biology = checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext)
+  // On 25 December 2026 every binding row of the Biology curricula was read again. The atlas uses this
+  // reading only, so each witness is a decision about its own row and nothing is inherited from a cluster.
+  assert.deepEqual(biology.receipt.counts, { canonicalCurricularAtomicGoals: 410, publishedCurricularAtomicGoals: 410, sourceViews: 46, unresolvedSourceScopeDecisions: 0, omittedGoals: 0 })
+  assertRowReading(biologyConfigPath, biology.receipt.scopes, 33)
+  assert.deepEqual(biology.receipt.scopes.filter(s => s.jurisdiction === 'DE-BY' || s.jurisdiction === 'DE-HE').map(s => [s.key, s.goalIds.length]), [
+    ['DE-BY/SekI/', 161], ['DE-BY/SekII/GK', 130], ['DE-BY/SekII/LK', 169], ['DE-HE/SekI/', 91], ['DE-HE/SekII/GK', 133], ['DE-HE/SekII/LK', 222],
+  ], 'The scopes in Bayern and Hessen change only with a new reading')
+  const biologyScopesOf = (goalId: string) => biology.receipt.scopes.filter(s => s.goalIds.includes(goalId)).map(s => s.key)
+  // The vector methods are an LK row in Hessen and must not widen its GK.
+  const heVectorGoalId = '528a3cd3-4a4d-550d-939a-8dc8656446e4'
+  assert.ok(biologyScopesOf(heVectorGoalId).includes('DE-HE/SekII/LK'))
+  assert.ok(!biologyScopesOf(heVectorGoalId).includes('DE-HE/SekII/GK'))
+  for (const formerAtomId of ['523f7ef4-ed2b-5bda-8fc1-e4c4c94669a0', 'd11b3b18-deec-5d1a-bff6-512cddf595a2']) {
+    assert.deepEqual(biologyScopesOf(formerAtomId), [], 'A current cluster must never be published as a curricular atomic target')
+  }
+  // Phylogenetic trees and human family pedigrees are distinct operators of distinct rows.
+  const byWitnesses = biology.receipt.scopes.filter(s => s.jurisdiction === 'DE-BY').flatMap(s => s.witnesses)
+  for (const [sourceGoalId, goalId, otherGoalId] of [
+    ['550a30ba-48e0-5822-8733-38683473e37e', '35b016d8-ed2c-570c-ab64-ac39f8f962b2', '440854be-7f06-5678-91cb-ba8dcab56959'],
+    ['f368e24c-c167-5f00-82ba-2bbab5597740', '440854be-7f06-5678-91cb-ba8dcab56959', '35b016d8-ed2c-570c-ab64-ac39f8f962b2'],
+  ]) {
+    assert.ok(byWitnesses.some(w => w.sourceGoalId === sourceGoalId && w.goalId === goalId), `${sourceGoalId}: ${goalId}`)
+    assert.ok(byWitnesses.every(w => w.sourceGoalId !== sourceGoalId || w.goalId !== otherGoalId), `${sourceGoalId}: not ${otherGoalId}`)
+  }
+  const chemistry = checkGoalBookSourceAtlasInputs('app/scripts/config/goal-books/de-gym-chemistry-national-atlas.inputs.json', root, prerequisiteReductionContext)
+  // On 25 December 2026 every row of the Chemistry source extractions was read again. The atlas uses this
+  // reading only, so each witness is a decision about its own row and nothing is inherited from a cluster.
+  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 480, publishedCurricularAtomicGoals: 452, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 28 })
+  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'unresolved-source-scope').length, 11)
+  assert.equal(chemistry.receipt.omittedGoals.filter(g => g.reason === 'no-reviewed-mapped-source-witness').length, 17)
+  assertRowReading('app/scripts/config/goal-books/de-gym-chemistry-national-atlas.inputs.json', chemistry.receipt.scopes, 32)
   const chemistryScopesOf = (goalId: string) => chemistry.receipt.scopes.filter(s => s.goalIds.includes(goalId)).map(s => s.key)
   const formerCompoundGoalId = 'd3cd250f-5221-589d-aa1c-44a4692d1acb'
   assert.deepEqual(chemistryScopesOf(formerCompoundGoalId), [], 'The former compound atom is now a cluster, not an atlas atom')
@@ -443,26 +275,7 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
     const configPath = `app/scripts/config/goal-books/de-gym-${subject}-national-atlas.inputs.json`
     const config = readGoalBookSourceAtlasInputConfig(configPath, root)
     const snapshotPaths = new Set(config.sourceDocumentSnapshots?.map(snapshot => snapshot.path))
-    // Biology's reviewed whole-source inputs now bind six primary PDFs as
-    // mandatory committed files; the still-used download aliases remain declared.
-    assert.equal(snapshotPaths.size, subject === 'biology' ? 20 : 30)
-    if (subject === 'biology') {
-      const snapshots = new Map(config.sourceDocumentSnapshots?.map(snapshot => [snapshot.path, snapshot]))
-      const primaryDirectory = 'curricula/DE/Gymnasium/quality/goal-evidence/2026-10-09/biologie-82ac-nine-lower-jurisdictions-and-SN-ST-digital-prerequisite-source-author-v1/primary'
-      for (const [cachePath, primaryName, expectedSha256] of [
-        ['curricula/DE/Gymnasium/input/BB/lower-secondary/Teil_C_Biologie_2015_11_10.pdf', 'BB-whole-current.original.pdf', 'sha256:e9a386033898659b9c2fe865886f00632403f2242c91e0844afed811a906d1b9'],
-        ['curricula/DE/Gymnasium/input/BE/lower-secondary/Teil_C_Biologie_2015_11_10.pdf', 'BE-whole-current.original.pdf', 'sha256:e9a386033898659b9c2fe865886f00632403f2242c91e0844afed811a906d1b9'],
-        ['curricula/DE/Gymnasium/input/SN/lehrplan-gymnasium-biologie-sachsen-2025.pdf', 'SN-whole-current.original.pdf', 'sha256:bde9c7af4c25fe1c6346abcb544626514a9e5c1d6c2528b2764df15430156252'],
-        ['curricula/DE/Gymnasium/input/ST/FLP_Biologie_Gym_01082022_swd.pdf', 'ST-whole-current.original.pdf', 'sha256:58b106c65a71478a096f31cf8e9743a238a59aec085414ac472ee0ab5da10c38'],
-      ]) {
-        const cache = snapshots.get(cachePath)
-        const primary = snapshots.get(`${primaryDirectory}/${primaryName}`)
-        assert.ok(cache && primary, `Both current source path aliases must remain declared: ${cachePath}`)
-        assert.equal(cache.sha256, expectedSha256)
-        assert.equal(primary.sha256, expectedSha256)
-        assert.equal(cache.url, primary.url, 'Path aliases must identify the same official source document')
-      }
-    }
+    assert.equal(snapshotPaths.size, subject === 'biology' ? 21 : 30)
     const checkoutRoot = mkdtempSync(resolve(tmpdir(), 'skillpilot-atlas-without-downloads-'))
     try {
       // A local ignored file must not conceal a missing deployment input. Copy

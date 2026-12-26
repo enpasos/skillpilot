@@ -1,0 +1,999 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7c91de25-d641-52d7-a28e-786e44898da8",
+ "label": "measuring-the-magnetic-field-of-a-coil",
+ "title": "Das Magnetfeld einer Spule messen",
+ "taskId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+ "contentSha256": "sha256:502081a623bca35f65e3cb03411f8bfe3105d9c869c85876a4928762fd5bbf8b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0acb60be05cc3255227294d246099ebead18df1f0659d2265d461daa325d477b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 7,
+  "sequence": [
+   "electric-fields-and-superposition",
+   "work-and-potential-difference-between-parallel-plates",
+   "storing-energy-in-a-parallel-plate-capacitor",
+   "particles-in-longitudinal-and-transverse-electric-fields",
+   "finding-charge-from-a-capacitor-s-current-time-graph",
+   "measuring-the-magnetic-field-of-a-coil",
+   "particle-paths-in-a-magnetic-field"
+  ],
+  "leftOpen": [
+   "Lernkarten zur Ladung aus Strommessungen"
+  ],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-gk/autopilot/walk-autopilot-transcript-89.json",
+   "finalSha256": "sha256:3b58b48af2d8b7cfc6483f9f104cb5ee1d05d72e4e778796b1e6be7cd22c715d",
+   "sha256": "sha256:bd453e72e008bc1a636962b5ac6c1b65e4165db1b36b1d63156e640b8ba0c44a",
+   "bytes": 280938,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 66,
+   "firstGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+   "chosenBy": "backend",
+   "startedInTurn": 65
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+     "completed": true,
+     "turn": 68,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+     "completed": true,
+     "turn": 73,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 69,
+   "conversation": 11,
+   "stoppedAtGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 70,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:89082a6ada7c2471c150650673ebf97803892cff69abeb5fee61abca09f49724",
+    "rubricRevision": "sha256:243b6c09082c629ffb9b080e23db040533e317e780f7481ebf30ed661d6634fb",
+    "fingerprint": "sha256:f22b65a56ac8dcc5473274f42d5feffb6adb648e38fe88797603729d17a85031",
+    "passedAt": "2026-12-25T17:09:51.440860Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 75,
+   "taskCoverage": 1,
+   "handedInTurn": 76,
+   "evaluatedInTurn": 76,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 76,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 76,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:89082a6ada7c2471c150650673ebf97803892cff69abeb5fee61abca09f49724",
+    "rubricRevision": "sha256:243b6c09082c629ffb9b080e23db040533e317e780f7481ebf30ed661d6634fb",
+    "fingerprint": "sha256:f22b65a56ac8dcc5473274f42d5feffb6adb648e38fe88797603729d17a85031",
+    "passedAt": "2026-12-25T17:09:51.440860Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+   "toTitle": "Lorentzkraft auf freie Ladungen",
+   "to": {
+    "block": "particle-paths-in-a-magnetic-field",
+    "unitId": "8855532c-9a07-51ce-9277-0ffbfa62a289"
+   },
+   "turn": 76,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 65,
+   "goalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 75,
+   "goalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 76,
+   "goalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:07:19.838Z",
+   "endedAt": "2026-12-25T17:07:58.434Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:07:58.920Z",
+   "endedAt": "2026-12-25T17:09:57.779Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c6355a22-24cf-5d8b-88af-ea11711460fb": "Kraft auf stromdurchflossene Leiter",
+  "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c": "Die Flussdichte in einer langen Spule untersuchen",
+  "1774f6cf-4ae9-5903-8235-661623b37e59": "Was steckt hinter der Werbung für die Magnetröhre?",
+  "8c9394cb-f54a-508d-9750-4c49e31b3fa9": "Lorentzkraft auf freie Ladungen",
+  "a0f09cc1-3aff-54dc-a1be-f19dbdf10419": "Was verrät der Strom über den alten Kamerablitz?",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1"
+ },
+ "cost": {
+  "coachUsd": 0.6498,
+  "learnerUsd": 0.1285,
+  "totalUsd": 0.7783
+ },
+ "startedAt": "2026-12-25T17:07:19.838Z",
+ "finishedAt": "2026-12-25T17:09:57.779Z",
+ "transcript": [
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe\n\n## A. Mittlere Stromstärke\n\n**Rechnung:** I = ΔQ/Δt = (60 mC − 84 mC) / 4,0 s = **−6,0 mA**\n\n**Zum Kollegen:** Seine Begründung stimmt nicht. Das Vorzeichen des Stroms hängt nicht davon ab, ob a positiv geladen ist, sondern davon, ob die Ladung auf a zu- oder abnimmt. Sie nimmt ab, also ist der Strom negativ.\n\n**Zu Beginn:** Der Strom war betragsmäßig **stärker** als 6,0 mA. Am Anfang ist mehr Ladung auf a, damit ist die Spannung größer (U = Q/C) und auch der Strom (I = U/R). Danach wird er immer schwächer, der Mittelwert liegt also zwischen Anfangs- und Endwert.\n\n## B. Umschalten\n\n- Spannung am Widerstand vor dem Umschalten: 2,5 kΩ · 1,4 mA = 3,5 V\n- Spannung am Kondensator: 20 V − 3,5 V = 16,5 V\n- Direkt nach dem Umschalten liegt diese Spannung am Widerstand, weil sich die Ladung nicht sprunghaft ändert: I = −16,5 V / 2,5 kΩ = **−6,6 mA**\n\nDie Erwartung des Kollegen ist **falsch**. Vorher floss wenig Strom, *weil* der Kondensator schon fast voll war und die Quellenspannung fast ausgeglichen hat. Ohne Quelle treibt die große Kondensatorspannung den Strom allein, in umgekehrter Richtung.\n\n## C. Kapazitäten\n\nIch nutze I₀ = U/R und τ = R·C. Nach t = τ ist der Strom auf etwa 37 % gesunken, nach 2τ auf etwa 14 % (0,37² ≈ 0,14).\n\n- **Dritter:** R = 24 V / 8,0 mA = 3,0 kΩ; τ = 9,0 s; C = 9,0 s / 3,0 kΩ = **3,0 mF**\n- **Vierter:** R = 24 V / 4,0 mA = 6,0 kΩ; 2τ = 54 s, also τ = 27 s; C = 27 s / 6,0 kΩ = **4,5 mF**\n\n**Zum Kollegen:** Q = C·U ergibt beim dritten 72 mC und beim vierten 108 mC. Er hat **unrecht**, im vierten sitzt mehr Ladung. Der Anfangsstrom hängt nur vom Widerstand ab. Die Ladung ist die ganze Fläche unter der Kurve, und beim vierten fließt der Strom viel länger.\n\n## D. Ladungsänderung in 12 s\n\n**Verlauf:** Die Kurve liegt unter der t-Achse. Sie beginnt bei −10,0 mA, steigt zur Achse hin an und wird dabei immer flacher. Bei 12 s ist sie bei −5,5 mA.\n\n**Trapeze** (die Abschnitte sind erst 2 s, dann 4 s lang):\n- 0 bis 2 s: 9,55 mA · 2 s = 19,1 mC\n- 2 bis 4 s: 8,65 mA · 2 s = 17,3 mC\n- 4 bis 8 s: 7,45 mA · 4 s = 29,8 mC\n- 8 bis 12 s: 6,1 mA · 4 s = 24,4 mC\n\nDie Summe ist 90,6 mC, also **ΔQ ≈ −91 mC**.\n\n**Grenzen für den Verlust** (der Betrag des Stroms fällt ständig):\n- mindestens, mit dem jeweils rechten Wert: 18,2 + 16,4 + 26,8 + 22,0 = **83,4 mC**\n- höchstens, mit dem jeweils linken Wert: 20,0 + 18,2 + 32,8 + 26,8 = **97,8 mC**\n\n## E. Prüfzettel\n\nDer Eintrag ist **falsch**. 10,0 mA · 12 s setzt voraus, dass der Strom 12 s lang gleich stark bleibt und a danach leer ist. Er sinkt aber, und bei 12 s fließen noch 5,5 mA.\n\n**Faktoren in gleichen Abständen von 4 s:**\n- 8,2 / 10,0 = 0,820\n- 6,7 / 8,2 ≈ 0,817\n- 5,5 / 6,7 ≈ 0,821\n\nDer Faktor ist praktisch konstant, deshalb nehme ich an, dass der Strom exponentiell weiter abfällt.\n\n**Restladung nach 12 s:** 24,4 mC · (0,82 + 0,82² + …) = 24,4 mC · 0,82/0,18 ≈ 111 mC\n\n**Anfangsladung:** 90,6 mC + 111 mC, also **Q₀ ≈ +200 mC**\n\n**Kontrolle:** Aus e^(−4 s/τ) = 0,82 folgt τ ≈ 20 s, und Q₀ = I₀·τ = 10 mA · 20 s ≈ 200 mC. Das passt.\n\n**Wie sicher?** Sicher ist nur, dass mindestens etwa 83 mC auf a waren. Die 200 mC hängen davon ab, dass der Widerstand gleich bleibt, der Abfall so weitergeht und a am Ende leer ist. Mehr als die Hälfte davon ist nicht gemessen. Schon ein Faktor von 0,81 oder 0,83 statt 0,82 verschiebt das Ergebnis auf etwa 195 bzw. 210 mC. Ich würde also „rund 200 mC, geschätzt“ auf den Zettel schreiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 15 von 15 Punkten\n\nNach meiner Bewertung hast du „Was verrät der Strom über den alten Kamerablitz?“ gemeistert, und das ist **gespeichert**. Zum Bestehen waren 12,5 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Mittlere Stromstärke | 3/3 | −6,0 mA, Vorzeichen aus der *Änderung* der Ladung begründet, stärkerer Anfangsstrom erklärt |\n| **B** Umschalten | 3/3 | Aus 3,5 V am Widerstand auf 16,5 V am Kondensator geschlossen, −6,6 mA mit Vorzeichen |\n| **C** Kapazitäten | 3/3 | 3,0 mF und 4,5 mF, zwei Zeitkonstanten erkannt, Kollege mit 72 mC gegen 108 mC widerlegt |\n| **D** Ladungsänderung | 3/3 | Verlauf beschrieben, ungleiche Abschnitte beachtet, −91 mC, Grenzen 83,4 und 97,8 mC |\n| **E** Prüfzettel | 3/3 | Rund 200 mC mit geprüftem konstanten Faktor, Annahmen klar von Messwerten getrennt |\n\n**Zwei Anmerkungen ohne Punktabzug:**\n- In C schreibst du, der Anfangsstrom hänge nur vom Widerstand ab. Genauer ist I₀ = U/R. Er hängt also nur deshalb allein vom Widerstand ab, weil beide mit denselben 24 V geladen werden.\n- In E geht die Musterlösung einen kürzeren Weg: Nach 12 s fließen noch 55 % des Anfangsstroms, also sind auch noch 55 % der Anfangsladung da. Die abgeflossenen 90,6 mC sind dann 45 %, und 90,6 mC / 0,45 ≈ 201 mC. Dein Weg und deine Kontrolle mit τ führen zum selben Ergebnis. Deine Überlegung, wie empfindlich das Ergebnis auf den Faktor reagiert, ging über das Verlangte hinaus.\n\nAls Nächstes kommt **„Kraft auf stromdurchflossene Leiter“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+      "expectedStateVersion": 36,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0f09cc1-3aff-54dc-a1be-f19dbdf10419",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kraft auf stromdurchflossene Leiter\n\nDas gehört zur Einheit „Das Magnetfeld einer Spule messen“. Heute geht es darum, wie stark und in welche Richtung ein Magnetfeld an einem stromführenden Draht zieht, und wie man aus dieser Kraft das Feld bestimmt.\n\n**Stell dir Folgendes vor:** Ein gerades Drahtstück liegt zwischen den Polen eines Hufeisenmagneten, quer zu den Feldlinien. Dann schaltest du den Strom ein.\n\n**Was vermutest du: Wovon hängt ab, wie stark die Kraft auf den Draht ist, und in welche Richtung wirkt sie?**\n\nEine erste Idee reicht, auch eine unsichere. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehe ich es mit dir an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8c9394cb-f54a-508d-9750-4c49e31b3fa9"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Kraft wird größer, wenn mehr Strom fließt, der Magnet stärker ist und ein längeres Drahtstück im Feld liegt. Sie wirkt wahrscheinlich senkrecht zum Draht und zu den Feldlinien, sodass der Draht zur Seite ausgelenkt wird (Drei-Finger-Regel).",
+   "coach": [
+    "Deine Vermutung stimmt. Mehr Strom, ein stärkeres Feld und ein längeres Drahtstück im Feld ergeben mehr Kraft, und sie steht senkrecht zu Draht und Feldlinien.\n\nGenauer gilt:\n\n- **Betrag:** $F = B \\cdot I \\cdot \\ell \\cdot \\sin(\\alpha)$. Dabei ist $\\alpha$ der Winkel zwischen Strom- und Feldrichtung. Es zählt nur der Teil des Drahts, der quer zum Feld liegt. Längs der Feldlinien wirkt also keine Kraft.\n- **Feldstärke:** $B$ heißt magnetische Flussdichte und wird in Tesla (T) gemessen. Liegt der Draht quer zum Feld, kann man sie aus einer Kraftmessung bestimmen: $B = \\frac{F}{I \\cdot \\ell}$.\n- **Richtung (rechte Hand):** Daumen in technische Stromrichtung, Zeigefinger in Feldrichtung, dann zeigt der Mittelfinger in Kraftrichtung.\n\nJetzt bist du dran:\n\n**Ein Kupferstab öffnet die Tür**\n\nIm Modell eines Türöffners liegt ein Kupferstab waagerecht von links nach rechts im homogenen Feld eines Magneten. Das Feld zeigt nach unten. Fließt Strom, soll die Kraft den Stab nach vorn zu dir drücken und so die Tür freigeben.\n\n1. Bestimme die technische Stromrichtung im Stab. Wohin wandern dabei die Elektronen?\n2. Bei $8{,}0\\,\\mathrm{A}$ wirkt auf das $4{,}5\\,\\mathrm{cm}$ lange Stück im Feld eine Kraft von $126\\,\\mathrm{mN}$. Wie groß ist die Flussdichte?\n3. Was wird aus Kraft und Flussdichte, wenn nur noch halb so viel Strom fließt? Begründe kurz.\n4. Nach einem Stoß liegt der Stab schräg und bildet mit den Feldlinien nur noch einen Winkel von $70^\\circ$. Wie groß ist die Kraft auf dasselbe Stück jetzt bei $8{,}0\\,\\mathrm{A}$? Verwende $\\sin(70^\\circ)\\approx 0{,}94$ oder $\\cos(70^\\circ)\\approx 0{,}34$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stromrichtung:** Das Feld zeigt nach unten (Zeigefinger), die Kraft soll nach vorn zu mir (Mittelfinger). Dann zeigt der Daumen nach links. Die technische Stromrichtung ist also **von rechts nach links**, und die Elektronen wandern umgekehrt **von links nach rechts**.\n\n**2. Flussdichte:** Der Stab liegt quer zum Feld, also\nB = F / (I · ℓ) = 0,126 N / (8,0 A · 0,045 m) = 0,126 N / 0,36 Am = **0,35 T**\nProbe: 0,35 · 8,0 · 0,045 = 0,126 N ✓\n\n**3. Halber Strom (4,0 A):** Die Kraft halbiert sich auf **63 mN**, weil F proportional zu I ist. Die Flussdichte bleibt **0,35 T**, denn sie ist eine Eigenschaft des Magnetfelds und hängt nicht vom Strom im Stab ab. In B = F/(I · ℓ) halbieren sich F und I gemeinsam.\n\n**4. Schräger Stab (70° zu den Feldlinien):**\nF = B · I · ℓ · sin(70°) = 126 mN · 0,94 ≈ **118 mN ≈ 0,12 N**\nIch nehme den Sinus, weil der Winkel zwischen Strom und Feld gemeint ist und nur der Anteil quer zum Feld zählt. Die Kraft ist etwas kleiner als bei 90°, das passt.",
+   "coach": [
+    "Alles richtig, sehr sauber gelöst:\n\n- **Stromrichtung:** von rechts nach links, die Elektronen von links nach rechts. ✓\n- **Flussdichte:** 0,35 T, mit passender Probe. ✓\n- **Halber Strom:** 63 mN bei unveränderten 0,35 T. Du hast richtig begründet, dass $B$ zum Magnetfeld gehört und nicht vom Strom im Stab abhängt. ✓\n- **Schräger Stab:** rund 118 mN, und der Sinus ist die richtige Wahl. ✓\n\n**„Kraft auf stromdurchflossene Leiter“ hast du damit aus meiner Sicht gemeistert, und das ist gespeichert.**\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt **„Die Flussdichte in einer langen Spule untersuchen“**, wo du die Kraftmessung gleich anwenden kannst.\n\nIst es okay, wenn wir so weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein gemeistertes Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8c9394cb-f54a-508d-9750-4c49e31b3fa9"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Flussdichte in einer langen Spule untersuchen\n\n**Die Frage dahinter:** Was macht das Magnetfeld im Inneren einer langen Spule stärker?\n\n**So wird gemessen:** In der Mitte der Spule liegt ein kurzes Leiterstück quer zur Spulenachse. Es hängt an einer Waage und wird von einem eigenen Strom I_L durchflossen. Schaltet man den Spulenstrom ein, wirkt eine Kraft auf das Leiterstück, und die Anzeige der Waage ändert sich. Daraus folgt die Flussdichte, denn du kennst ja schon die Kraft auf stromdurchflossene Leiter: B = F / (I_L · s), wobei s die Länge des Leiterstücks ist.\n\nAn der Spule kannst du drei Dinge verändern:\n- den Spulenstrom I\n- die Windungszahl N\n- die Spulenlänge ℓ\n\n**Deine erste Vermutung:** Wie ändert sich B jeweils, wenn du eine dieser Größen verdoppelst und die anderen beiden gleich lässt? Und warum könnte das so sein?\n\nRaten ist hier völlig in Ordnung. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Danach kannst du das Ganze an echten Messwerten selbst untersuchen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8c9394cb-f54a-508d-9750-4c49e31b3fa9"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Doppelter Strom I gibt doppelt so großes B, weil jede Windung dann ein stärkeres Feld erzeugt, und doppelte Windungszahl N auch, weil sich die Felder von doppelt so vielen Windungen addieren. Bei doppelter Länge ℓ (mit gleichem N) wird B wahrscheinlich halb so groß, weil die Windungen weiter auseinanderliegen und in der Mitte weniger dicht wirken.",
+   "coach": [
+    "Das ist eine gut begründete Vermutung. Du hast zu jeder Größe gesagt, **warum** sie wirken könnte, und bei der Länge den wichtigen Gedanken genannt, wie dicht die Windungen liegen. Ob die Faktoren wirklich stimmen, kannst du jetzt an Messwerten prüfen.\n\n### Versuchsspulen für einen Magnetrührer\n\nEin Chemielabor plant einen Magnetrührer, in dem Spulen das Rührstäbchen drehen. Dafür misst es das Feld in der Mitte langer Versuchsspulen. Dort liegt ein $3{,}0\\,\\mathrm{cm}$ langes Leiterstück quer zur Achse und hängt an einer Waage. Im Leiterstück fließen immer $I_L=10\\,\\mathrm A$. Die letzte Spalte nennt, um wie viel die Anzeige beim Einschalten der Spule steigt, auf $0{,}001\\,\\mathrm g$ genau. $1\\,\\mathrm g$ entspricht $9{,}81\\,\\mathrm{mN}$.\n\n| Messung | Windungszahl $N$ | Länge $\\ell$ in $\\mathrm{cm}$ | Strom $I$ in $\\mathrm A$ | Änderung in $\\mathrm g$ |\n|---|---:|---:|---:|---:|\n| 1 | $300$ | $30$ | $1{,}0$ | $0{,}038$ |\n| 2 | $300$ | $30$ | $2{,}0$ | $0{,}077$ |\n| 3 | $300$ | $30$ | $3{,}0$ | $0{,}115$ |\n| 4 | $150$ | $30$ | $2{,}0$ | $0{,}038$ |\n| 5 | $450$ | $30$ | $2{,}0$ | $0{,}115$ |\n| 6 | $300$ | $20$ | $2{,}0$ | $0{,}115$ |\n| 7 | $300$ | $45$ | $2{,}0$ | $0{,}051$ |\n\n1. Berechne die Flussdichte bei Messung 2.\n2. Finde heraus, wie das Feld von $I$, von $N$ und von $\\ell$ abhängt, und fasse alles in einem Zusammenhang zusammen. Welche Messungen vergleichst du dafür?\n3. Warum genügt es dabei, die Anzeigen zu vergleichen?\n4. Welcher Spulenstrom gibt $4{,}0\\,\\mathrm{mT}$ in einer $35\\,\\mathrm{cm}$ langen Spule mit $500$ Windungen?\n\nSchreib deine Rechenwege und Begründungen kurz mit auf. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Flussdichte bei Messung 2**\n\nF = 0,077 g · 9,81 mN/g = 0,755 mN\nB = F / (I_L · s) = 0,755 · 10⁻³ N / (10 A · 0,030 m) = 2,52 · 10⁻³ T ≈ **2,5 mT**\n\n**2. Abhängigkeiten**\n\nIch vergleiche immer Messungen, bei denen sich nur eine Größe ändert.\n\n- **Strom (Messungen 1, 2, 3):** I ist 1, 2, 3 A, die Anzeige 0,038, 0,077, 0,115 g. Das ist auch etwa 1 : 2 : 3, also B ~ I.\n- **Windungszahl (Messungen 4, 2, 5):** N ist 150, 300, 450, die Anzeige 0,038, 0,077, 0,115 g. Also B ~ N.\n- **Länge (Messungen 6, 2, 7):** ℓ ist 20, 30, 45 cm, die Anzeige 0,115, 0,077, 0,051 g. Anzeige · ℓ ergibt 2,30, 2,31 und 2,30 g·cm, ist also fast konstant. Damit gilt B ~ 1/ℓ.\n\nZusammen: **B = k · N · I / ℓ**\n\nMit Messung 2: k = B · ℓ / (N · I) = 2,52 · 10⁻³ T · 0,30 m / (300 · 2,0 A) ≈ 1,26 · 10⁻⁶ T·m/A\n\nDas sieht nach der magnetischen Feldkonstante µ₀ = 4π · 10⁻⁷ T·m/A aus, die ich noch aus der Schule kenne. Meine Vermutung vom Anfang hat also gepasst.\n\n**3. Warum die Anzeigen reichen**\n\nB = Δm · g / (I_L · s). Dabei sind g, I_L und s bei allen Messungen gleich. B ist also proportional zur Anzeige Δm, und beim Vergleichen kürzt sich der konstante Faktor weg.\n\n**4. Gesuchter Spulenstrom**\n\nI = B · ℓ / (k · N) = 4,0 · 10⁻³ T · 0,35 m / (1,26 · 10⁻⁶ T·m/A · 500) ≈ **2,2 A**\n\nProbe: Messung 2 hatte 2,5 mT bei 2,0 A und N/ℓ = 1000 pro m. Jetzt ist N/ℓ ≈ 1430 pro m, also braucht man für 4,0 mT nur etwas mehr als 2 A. Das passt.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Die Flussdichte in einer langen Spule untersuchen“ sehe ich als erreicht an, und es ist als gemeistert gespeichert.**\n\n- **Messung 2:** 2,5 mT stimmt, mit sauber umgerechneten Einheiten.\n- **Abhängigkeiten:** Du hast jeweils nur eine Größe verändert und richtig auf B ~ N · I / ℓ geschlossen. Dein Test mit Anzeige · ℓ ist ein guter Nachweis für 1/ℓ.\n- **Begründung:** Weil g, I_L und s gleich bleiben, ist B proportional zur Anzeigenänderung.\n- **Neue Spule:** 2,2 A ist richtig, und deine Plausibilitätsprobe passt.\n- **Deine Konstante:** Du hast recht, k ≈ 1,26 · 10⁻⁶ T·m/A entspricht µ₀. Für lange Spulen (in Luft) gilt also B = µ₀ · N · I / ℓ.\n\nIn dieser Einheit ist jetzt **1 Lernkarte** fällig. Danach könntest du mit der **Lorentzkraft auf freie Ladungen** weitermachen oder die Prüfungsaufgabe **„Was steckt hinter der Werbung für die Magnetröhre?“** angehen.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur Spule?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1774f6cf-4ae9-5903-8235-661623b37e59"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach wieder „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe gerade deine nächste Aufgabe geladen, hier ist sie.\n\n**Dein aktives Lernziel: Was steckt hinter der Werbung für die Magnetröhre?**\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal gemeinsam** ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teile. Wenn du irgendwo nicht weiterkommst, gib ab, was du hast.\n\n---\n\nEine Schulgruppe prüft eine Röhre, die Schmerzen im Unterarm lindern soll: In ihrer Wand steckt eine lange Spule, und in ihrer Mitte hängt durch eine Öffnung ein Drahtbügel an einer Waage.\n\n### A\nDie Röhre liegt von links nach rechts vor dir, und im unteren Leiterstück des Bügels fließt der technische Strom quer dazu von vorn nach hinten. Beim Einschalten der Spule sinkt die Anzeige, und die Gruppe notiert: „Die Kraft zeigt nach oben, also zeigt auch das Feld nach oben.“ Prüfe diesen Schluss, bestimme die Feldrichtung und erkläre, wie du darauf kommst. Warum verfälschen die beiden senkrechten Seitenteile des Bügels die Messung nicht?\n\n### B\nAn zwei Tagen misst die Gruppe an derselben Röhre. Das Leiterstück ist $5{,}0\\,\\mathrm{cm}$ lang. Die Änderung der Anzeige ist auf $0{,}001\\,\\mathrm g$ genau, die übrigen Werte gelten als genau.\n\n| Tag | Strom $I_L$ im Leiterstück | Winkel zwischen Leiterstück und Achse | Änderung der Anzeige |\n|---|---:|---:|---:|\n| Montag | $4{,}0\\,\\mathrm A$ | $90^\\circ$ | $0{,}041\\,\\mathrm g$ |\n| Dienstag | $7{,}0\\,\\mathrm A$ | $50^\\circ$ | $0{,}055\\,\\mathrm g$ |\n\nJemand schließt: „Am Dienstag war das Feld der Röhre stärker.“ Prüfe das. Danach will die Gruppe verschiedene Röhren allein über die Anzeigen vergleichen. Beschreibe, wie sie jedes Mal misst und was am Bügel gleich bleiben muss. Es gilt: $1\\,\\mathrm g$ entspricht $9{,}81\\,\\mathrm{mN}$, $\\sin(50^\\circ)\\approx0{,}77$ und $\\cos(50^\\circ)\\approx0{,}64$.\n\n### C\nIm Prospekt des Händlers steht: „Modell Plus hat anderthalbmal so viele Windungen wie Modell Basis. Deshalb ist sein Feld anderthalbmal so stark.“ Die Messungen 1 und 2 stammen vom Händler, 3 und 4 von der Gruppe. $B$ ist auf $0{,}05\\,\\mathrm{mT}$ genau, die übrigen Werte gelten als genau.\n\n| Messung | Windungszahl $N$ | Länge $\\ell$ in $\\mathrm{cm}$ | Spulenstrom $I$ in $\\mathrm A$ | $B$ in $\\mathrm{mT}$ |\n|---|---:|---:|---:|---:|\n| 1, Modell Basis | $400$ | $40$ | $1{,}2$ | $1{,}50$ |\n| 2, Modell Plus | $600$ | $60$ | $1{,}8$ | $2{,}25$ |\n| 3 | $400$ | $40$ | $1{,}8$ | $2{,}25$ |\n| 4 | $400$ | $60$ | $1{,}8$ | $1{,}50$ |\n\nPrüfe die Begründung im Prospekt: Was hat das Feld von Messung 1 zu Messung 2 verstärkt? Nenne die Messungen, auf die du dich stützt. Formuliere danach einen Satz über die Windungszahl, den die Tabelle wirklich belegt.\n\n### D\nZum Vergleich wickelt die Gruppe eine eigene Spule. In der Mitte sollen mindestens $3{,}0\\,\\mathrm{mT}$ herrschen. Zur Verfügung stehen höchstens $1{,}5\\,\\mathrm A$ und Draht für $700$ Windungen, und für den Unterarm muss die Spule mindestens $40\\,\\mathrm{cm}$ lang sein. Welche Spulenlängen sind möglich? Leite das aus den Messwerten in C her. Der Händler plant außerdem ein Armband, dessen Spule mit $700$ Windungen $5\\,\\mathrm{cm}$ lang ist und $7\\,\\mathrm{cm}$ Durchmesser hat. Darf die Gruppe auch dessen Feld so berechnen? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1774f6cf-4ae9-5903-8235-661623b37e59"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1774f6cf-4ae9-5903-8235-661623b37e59"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8c9394cb-f54a-508d-9750-4c49e31b3fa9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n**Prüfung des Schlusses:** Er ist falsch. Die Kraft auf einen stromdurchflossenen Leiter steht senkrecht auf dem Strom und senkrecht auf dem Feld. Sie zeigt also gerade nicht in Feldrichtung. Außerdem verläuft das Feld in einer langen Spule entlang der Achse, hier also waagerecht.\n\n**Feldrichtung:** Die Anzeige sinkt, also zieht die Kraft den Bügel nach oben. Mit der Drei-Finger-Regel der rechten Hand (Daumen: technischer Strom nach hinten, Zeigefinger: Feld, Mittelfinger: Kraft nach oben) folgt: **Das Feld zeigt nach links.**\nProbe: Zeigte es nach rechts, wäre die Kraft nach unten gerichtet und die Anzeige würde steigen.\n\n**Seitenteile:** Ihr Strom läuft senkrecht (auf der einen Seite hinunter, auf der anderen hinauf), das Feld waagerecht entlang der Achse. Die Kräfte darauf sind deshalb waagerecht, und die Waage misst nur senkrechte Kräfte. Weil die Ströme entgegengesetzt sind, heben sich die beiden Kräfte bei gleichem Feld auch gegenseitig auf.\n\n**B**\n\nEs gilt F = B · I_L · s · sin α, also B = F / (I_L · s · sin α).\n\n- Montag: F = 0,041 · 9,81 mN = 0,402 mN, B = 0,402 mN / (4,0 A · 0,050 m · 1) = **2,01 mT**\n- Dienstag: F = 0,055 · 9,81 mN = 0,540 mN, B = 0,540 mN / (7,0 A · 0,050 m · 0,77) = **2,00 mT**\n\nMit ±0,001 g ergibt sich für Montag etwa 1,96 bis 2,06 mT und für Dienstag etwa 1,97 bis 2,04 mT. Die Bereiche überlappen, also **war das Feld am Dienstag nicht nachweisbar stärker**. Die größere Anzeige kommt vom größeren Strom I_L (trotz des kleineren Winkels).\n\n**Vergleich nur über die Anzeigen:** Jedes Mal gleich bleiben müssen I_L (Betrag und Richtung), die Länge s des Leiterstücks und der Winkel zur Achse (am besten 90°). Das Leiterstück hängt immer in der Mitte der Röhre. Die Waage wird bei ausgeschalteter Spule abgelesen oder genullt, dann wird die Spule eingeschaltet und die Änderung notiert. Dann ist die Änderung proportional zu B. Will man die Röhren selbst vergleichen, sollte man auch den Spulenstrom gleich einstellen oder ihn zumindest mit angeben.\n\n**C**\n\nVon Messung 1 zu 2 wurden N, ℓ und I alle mit 1,5 multipliziert.\n\n- Messung 1 und 3 (nur I anders, ×1,5): B steigt von 1,50 auf 2,25 mT, also ×1,5.\n- Messung 3 und 2 (gleicher Strom, N und ℓ beide ×1,5): B bleibt bei 2,25 mT.\n\n**Die Verstärkung von 1 zu 2 kommt also vom größeren Strom.** Die Begründung im Prospekt ist falsch, weil die Windungen pro Länge bei beiden Modellen gleich sind (1000 pro m).\n\n**Belegter Satz (Messung 4 und 2, nur N anders):** Bei gleicher Länge (60 cm) und gleichem Strom (1,8 A) ergeben anderthalbmal so viele Windungen (600 statt 400) ein anderthalbmal so starkes Feld (2,25 statt 1,50 mT).\n\n**D**\n\nAus C folgt:\n- B ~ I (Messung 1 und 3)\n- B ~ N bei gleichem ℓ (4 und 2)\n- B ~ 1/ℓ (3 und 4: ℓ ×1,5, B geteilt durch 1,5)\n\nAlso B = k · N · I / ℓ.\nAus Messung 1: k = 1,50 mT · 0,40 m / (400 · 1,2 A) = 1,25 · 10⁻⁶ T·m/A. Die anderen Messungen geben denselben Wert, er passt auch gut zu µ₀.\n\nAm längsten darf die Spule mit den größten Werten N = 700 und I = 1,5 A sein:\nℓ ≤ k · N · I / B = 1,25 · 10⁻⁶ · 700 · 1,5 / 0,0030 m = 0,4375 m\n\n**Möglich sind also 40 cm ≤ ℓ ≤ etwa 43,7 cm.** An der oberen Grenze braucht man alle 700 Windungen und die vollen 1,5 A. Probe mit 40 cm: B = 3,28 mT, das reicht.\n\n**Armband:** **Nein, so darf man es nicht berechnen.** Die Formel gilt für lange Spulen, deren Länge viel größer als der Durchmesser ist. Hier ist die Spule mit 5 cm sogar kürzer als ihr Durchmesser von 7 cm. Das Feld läuft schon nahe der Mitte auseinander und tritt seitlich aus. Es ist deshalb in der Mitte deutlich schwächer, als die Formel angibt. Die Messungen an 40 bis 60 cm langen Spulen belegen für diesen Fall nichts, man müsste am Armband selbst messen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit sehe ich die Prüfung „Was steckt hinter der Werbung für die Magnetröhre?“ als gemeistert an, und sie ist so gespeichert. Sehr gute Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** Feldrichtung | 3 / 3 | Du hast den Schluss widerlegt, das Feld mit der Handregel richtig nach links bestimmt und erklärt, warum sich die waagerechten Kräfte auf die Seitenteile aufheben. |\n| **B** Zwei Messtage | 3 / 3 | An beiden Tagen ergeben sich rund 2,0 mT, mit dem Winkel berücksichtigt. Dein Messverfahren nennt, was gleich bleiben muss. |\n| **C** Werbeaussage | 3 / 3 | Du hast den größeren Spulenstrom als Ursache belegt (Messungen 1 und 3, 3 und 2) und einen Satz über die Windungszahl mit Bedingungen formuliert. |\n| **D** Eigene Spule | 3 / 3 | Die Grenze von 43,75 cm (bei dir „etwa 43,7 cm“) ist richtig, und du hast das Armband begründet ausgeschlossen. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Deine Fehlerbereiche für beide Tage gehen über das Verlangte hinaus und stützen das Urteil gut.\n- **D:** Die Musterlösung rechnet mit Faktoren statt mit einer Konstanten: B muss sich verdoppeln, N wächst höchstens auf das 1,75-Fache und I auf das 1,25-Fache. Also darf ℓ höchstens auf das 1,75 · 1,25 / 2 ≈ 1,09-Fache von 40 cm wachsen. Beide Wege sind gleichwertig.\n- **Praktischer Hinweis zu D:** Weil B nur auf 0,05 mT genau gemessen ist, sollte die Gruppe etwas unter der oberen Grenze bleiben.\n- **Zur Werbung:** Keine der Messungen zeigt, dass ein Magnetfeld gegen Schmerzen hilft.\n\nAls Nächstes käme die **Lorentzkraft auf freie Ladungen**: was mit Ionen und Elektronen passiert, die frei durch ein Magnetfeld fliegen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1774f6cf-4ae9-5903-8235-661623b37e59",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 23.2
+   }
+  }
+ ]
+}

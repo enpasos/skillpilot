@@ -1,0 +1,954 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "cb96cf3d-b9e7-52cd-8b19-0cbf61bcf25a",
+ "label": "measuring-magnetic-fields-using-the-hall-effect",
+ "title": "Magnetfelder mit dem Hall-Effekt messen",
+ "taskId": "693647d2-6a90-5821-b050-8a025022e717",
+ "contentSha256": "sha256:383a1e3d88b1fb3bdb8dc6638427e8091e6751a23d6257900955541f79822e7a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/autopilot/walk-autopilot-transcript-107.json",
+   "finalSha256": "sha256:3ef4add5c31932646c6024f1717107ca555f4a4b0d734eda81532d0a3874e824",
+   "sha256": "sha256:c661410dec1ae8e83221815e0eec4a941443e97c8bf8190ec4a4df34d73c2481",
+   "bytes": 367672,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 96,
+   "firstGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+   "chosenBy": "backend",
+   "startedInTurn": 95
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+     "completed": true,
+     "turn": 101,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 98,
+   "conversation": 19,
+   "stoppedAtGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 99,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "693647d2-6a90-5821-b050-8a025022e717",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad88d29fccc28def423521ae144d95ea771723f6561dd55adbfeac16aee41554",
+    "rubricRevision": "sha256:945b3167699055f782ba735ea261d836c2d9e1a396da0ebe6fef2f1ec51cea5e",
+    "fingerprint": "sha256:c3770be644a167e20a81bf77e64044fe05e70474276821cf457c82bbd435ba9a",
+    "passedAt": "2026-12-25T17:38:23.967669Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 103,
+   "taskCoverage": 1,
+   "handedInTurn": 104,
+   "evaluatedInTurn": 104,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 104,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 104,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad88d29fccc28def423521ae144d95ea771723f6561dd55adbfeac16aee41554",
+    "rubricRevision": "sha256:945b3167699055f782ba735ea261d836c2d9e1a396da0ebe6fef2f1ec51cea5e",
+    "fingerprint": "sha256:c3770be644a167e20a81bf77e64044fe05e70474276821cf457c82bbd435ba9a",
+    "passedAt": "2026-12-25T17:38:23.967669Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+   "toTitle": "Welche Kraft meldet die Feldsonde?",
+   "to": {
+    "outside": true
+   },
+   "turn": 106,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 95,
+   "goalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 103,
+   "goalId": "693647d2-6a90-5821-b050-8a025022e717",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 106,
+   "goalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:36:16.674Z",
+   "endedAt": "2026-12-25T17:36:48.056Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T17:36:48.686Z",
+   "endedAt": "2026-12-25T17:38:54.531Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b39ae8fb-4358-5866-8adf-3d5365368eeb": "Hall-Effekt anwenden",
+  "693647d2-6a90-5821-b050-8a025022e717": "Was misst die Sonde am Magnetverschluss?",
+  "e7e55310-0f96-5da5-812d-ecbc1025b756": "Welche Kraft meldet die Feldsonde?",
+  "6b985612-8ced-5a76-a6cc-f734b92ec7da": "Passt der Ionenstrahl durch die Öffnung?",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "b856ec38-fea0-5494-ac4b-c5ab54e25951": "Welche Einträge fehlen im Flugprotokoll?"
+ },
+ "cost": {
+  "coachUsd": 0.6203,
+  "learnerUsd": 0.1272,
+  "totalUsd": 0.7475
+ },
+ "startedAt": "2026-12-25T17:36:16.674Z",
+ "finishedAt": "2026-12-25T17:38:54.531Z",
+ "transcript": [
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A)**\n- Anderthalb Umläufe in 3,3 µs ergeben T = 2,2 µs.\n- Quer: Der Weg ist 1,5 · π · 28 mm ≈ 131,9 mm, also v_quer = 131,9 mm / 3,3 µs ≈ **40 km/s**.\n- Längs: v_längs = 66 mm / 3,3 µs = **20 km/s**, nach links, also **gegen** das Feld.\n- Winkel zur Achse: tan β = 40/20 = 2,0, also β ≈ 63°. Zur Feldrichtung ist **α = 180° − β ≈ 117°**.\n\n**B)**\n- Beim senkrechten Eintritt ist r₀ = 34 mm. Wegen r = m·v_quer/(|q|·B) ist r proportional zu v_quer.\n- Mit v_längs = 5/13 · v folgt v_quer = √(1 − (5/13)²) · v = 12/13 · v.\n- Damit ist r = 12/13 · 34 mm ≈ 31,4 mm.\n- Die Öffnung hat den Radius 32,5 mm und ist auf die Schraubenachse zentriert.\n- Das Ion **berührt den Rand nicht**. Der kleinste Abstand ist 32,5 mm − 31,4 mm ≈ **1,1 mm** (Ion als punktförmig betrachtet).\n\n**C)**\n- „Zieht stärker vorwärts“ ist **falsch**. Die Lorentzkraft steht senkrecht zu B und hat daher keinen Anteil in Feldrichtung. v_längs bleibt konstant.\n- „Dritte Öffnung genau einen Umlauf später“ ist **falsch**. T und v_längs sind konstant, also kommt das Ion in jedem Umlauf 39 mm voran. Die dritte Öffnung ist aber 46 mm entfernt.\n- Nach dem Umlauf ist es **7 mm vor** der dritten Öffnung.\n\n**D)**\n- Eindeutig ist die Bahn des **Punkt-Ions**: eine Gerade parallel zur Feldachse, mit konstantem Tempo durchlaufen.\n  - Ein Punkt in der Achsenansicht bedeutet v_quer = 0. Dann ist die Lorentzkraft null. Da sich das Ion bewegt, ist v_längs ≠ 0, in Feldrichtung oder dagegen.\n- **Kreis-Ion:** Hier ist v_quer ≠ 0. Die Lorentzkraft steht senkrecht zu v_quer und zu B und wirkt als Zentripetalkraft. In Feldrichtung wirkt keine Kraft. Deshalb ist beides möglich:\n  - v_längs = 0: ein geschlossener Kreis in einer Ebene quer zum Feld.\n  - v_längs ≠ 0: eine Schraubenbahn.\n- **Auflösende Beobachtung:** Von der Seite schaut man, ob sich die Position längs des Feldes nach einem Umlauf verschoben hat. Ohne Verschiebung ist es ein Kreis, mit Verschiebung eine Schraube.\n\n**E)**\n- T = 39 mm / (30 km/s) = 1,3 µs\n- B = 2π·(m/|q|)/T = 2π · 1,04·10⁻⁷ / 1,3·10⁻⁶ T ≈ **0,503 T**\n- Für 52 mm je Umlauf: T' = 52 mm / (30 km/s) ≈ 1,73 µs\n- B' = 2π · 1,04·10⁻⁷ / 1,73·10⁻⁶ T ≈ **0,377 T**\n- Das Feld muss **schwächer** sein. v_längs ändert sich durch B nicht, für eine größere Ganghöhe braucht das Ion also mehr Zeit je Umlauf. Wegen T = 2πm/(|q|·B) heißt das kleineres B. Probe: B'/B = 39/52 = 0,75.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** 🎉 Die Prüfung **„Passt der Ionenstrahl durch die Öffnung?“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Eintrittsbewegung | 3 / 3 | Quer hast du den durchlaufenen Bogen (1,5 Umfänge) genommen, nicht die Strecke zwischen Start und Ende. $40$ bzw. $20\\,\\mathrm{km/s}$ und $\\alpha\\approx117^\\circ$ stimmen. |\n| **B** Öffnung | 3 / 3 | Du hast nur mit dem Queranteil $\\tfrac{12}{13}v$ gerechnet. Der Abstand von etwa $1{,}1\\,\\mathrm{mm}$ ist richtig. |\n| **C** Dritte Öffnung | 3 / 3 | Beide Aussagen hast du richtig widerlegt und den Abstand mit Richtung angegeben ($7\\,\\mathrm{mm}$ davor). |\n| **D** Endansicht | 3 / 3 | Die Gerade ist eindeutig, beim Kreis hast du beide Möglichkeiten begründet und eine entscheidende Seitenbeobachtung genannt. |\n| **E** Flussdichte | 3 / 3 | $0{,}50\\,\\mathrm T$ und $0{,}38\\,\\mathrm T$ stimmen, und du hast begründet, warum das Feld schwächer sein muss. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In E kannst du $B'$ auch ohne neue Umlaufzeit bestimmen: $B' = B\\cdot\\tfrac{39}{52}$. Das hast du in deiner Probe schon genutzt.\n\nAls Nächstes steht das Lernziel **„Hall-Effekt anwenden“** an.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+      "expectedStateVersion": 52,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6b985612-8ced-5a76-a6cc-f734b92ec7da",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hall-Effekt anwenden\n\nBeim Hall-Effekt drängt das Magnetfeld die bewegten Ladungsträger in einem stromdurchflossenen Plättchen zur Seite. Zwischen den Seitenkanten entsteht dadurch eine Spannung. Mit ihr kann man Magnetfelder messen oder herausfinden, welche Art von Ladungsträgern den Strom trägt.\n\nWenn du magst, starte direkt mit dieser Aufgabe:\n\n**Eine breitere Hall-Probe**\n\nEin Hall-Plättchen mit einer beweglichen Trägersorte hat die Dicke $0{,}24\\,\\mathrm{mm}$, die Breite $3{,}6\\,\\mathrm{mm}$ und die Trägerdichte $8{,}0\\cdot10^{21}\\,\\mathrm{m^{-3}}$. Bei $I=14\\,\\mathrm{mA}$ liegt ein homogenes Feld von $0{,}28\\,\\mathrm T$ senkrecht zur Platte. Der Ladungsbetrag ist $1{,}60\\cdot10^{-19}\\,\\mathrm C$.\n\n1. Wie groß ist die Spannung zwischen den Seitenkanten?\n2. Eine breitere Probe aus demselben Material hat die gleiche Dicke. Wird die Spannung bei gleichem Strom und Feld größer? Erkläre deine Antwort.\n\nSchreib mir deinen Rechenweg und deine Begründung, auch wenn du noch unsicher bist. Falls du zuerst eine Erklärung mit Beispiel möchtest oder an diesem Thema schon etwas gelöst hast, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Hall-Spannung**\n\nIm Gleichgewicht sind elektrische Kraft und Lorentzkraft gleich groß: e·E = e·v·B, also U_H = v·B·b.\n\nDie Driftgeschwindigkeit folgt aus I = n·e·v·b·d, also v = I/(n·e·b·d). Eingesetzt:\n\nU_H = I·B/(n·e·d)\n\n- I·B = 0,014 A · 0,28 T = 3,92·10⁻³ A·T\n- n·e·d = 8,0·10²¹ · 1,60·10⁻¹⁹ · 0,24·10⁻³ = 0,3072 (SI-Einheiten)\n- U_H = 3,92·10⁻³ / 0,3072 ≈ 0,0128 V, also **rund 13 mV**\n\nProbe mit der Breite: v = 0,014 / (1280 · 3,6·10⁻³ · 0,24·10⁻³) ≈ 12,7 m/s, und v·B·b = 12,7 · 0,28 · 0,0036 ≈ 12,8 mV. Das passt.\n\n**2. Breitere Probe**\n\nDie Spannung wird **nicht** größer. Bei größerem b liegen die Kanten zwar weiter auseinander (U_H = v·B·b), aber der Querschnitt b·d wird auch größer. Bei gleichem Strom driften die Ladungsträger dann entsprechend langsamer (v ~ 1/b). Dadurch werden die Lorentzkraft und das Querfeld E = v·B kleiner. Beides hebt sich genau auf, deshalb kommt b in U_H = I·B/(n·e·d) nicht mehr vor.\n\nDas gilt bei gleichem Material (gleiches n), gleicher Dicke, gleichem Strom und gleichem Feld.",
+   "coach": [
+    "Beides ist richtig: Du hast rund 13 mV mit sauberer Herleitung bestimmt und sie über die Driftgeschwindigkeit gegengeprüft. Auch deine Begründung zur Breite stimmt: Der größere Kontaktabstand und die langsamere Drift heben sich genau auf.\n\nOffen ist noch, was Vorzeichen und Messwerte über Ladungsträger und Magnetfeld verraten.\n\n**Eine unbekannte Hall-Sonde**\n\nIn einem Hall-Plättchen fließt der technische Strom nach rechts, die Kontakte sitzen unten und oben. Gemessen wird U = Potenzial unten minus Potenzial oben. B_z zählt positiv, wenn das Feld aus dem Blatt heraus zeigt. Es gibt nur eine bewegliche Trägersorte. Das Messgerät kann einen konstanten Nullpunktfehler haben.\n\nBei I = 8,0 mA und der Dicke t = 0,20 mm (in Feldrichtung) wird gemessen:\n\n| B_z | Anzeige U |\n|---|---|\n| 0,10 T | −2,1 mV |\n| 0,30 T | −6,9 mV |\n\nDer Ladungsbetrag ist 1,60·10⁻¹⁹ C.\n\n1. Sind die beweglichen Träger positiv oder negativ? Begründe das mit ihrer Bewegung und der Kraft auf sie.\n2. Danach zeigt das Gerät in einem unbekannten Feld bei gleichem Strom +3,9 mV an. Wie stark ist das Feld, und wohin zeigt es?\n3. Wie groß ist die Trägerdichte des Materials?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel „Hall-Effekt anwenden“ ist noch nicht als gemeistert gespeichert, weil die Aufgabe zur unbekannten Sonde noch offen ist. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hall-Effekt anwenden\n\n**Worum es geht:** Fließt Strom durch ein Plättchen im Magnetfeld, werden die bewegten Ladungen zur Seite abgelenkt. Dadurch entsteht quer zum Strom eine Spannung, die Hall-Spannung. Mit ihr kann man Magnetfelder messen oder herausfinden, welches Vorzeichen die Ladungsträger haben.\n\n**Deine erste Aufgabe: Eine breitere Hall-Probe**\n\nEin Hall-Plättchen mit einer beweglichen Trägersorte hat diese Daten:\n\n- Dicke: $0{,}24\\,\\mathrm{mm}$\n- Breite: $3{,}6\\,\\mathrm{mm}$\n- Trägerdichte: $8{,}0\\cdot10^{21}\\,\\mathrm{m^{-3}}$\n- Ladungsbetrag je Träger: $1{,}60\\cdot10^{-19}\\,\\mathrm C$\n- Strom: $I=14\\,\\mathrm{mA}$\n- homogenes Magnetfeld senkrecht zur Platte: $B=0{,}28\\,\\mathrm T$\n\n1. Wie groß ist die Spannung zwischen den Seitenkanten?\n2. Eine breitere Probe aus demselben Material hat die gleiche Dicke. Wird die Spannung bei gleichem Strom und Feld größer? Begründe deine Antwort.\n\nSchreib deinen Rechenweg und deine Begründung auf, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Spannung zwischen den Seitenkanten**\n\nIm Gleichgewicht heben sich Lorentzkraft und elektrische Kraft auf: q·v·B = q·U_H/b, also U_H = v·B·b.\n\nDie Driftgeschwindigkeit folgt aus I = n·q·v·b·d:\nv = I/(n·q·b·d) = 0,014 A / (8,0·10²¹ · 1,60·10⁻¹⁹ · 3,6·10⁻³ · 0,24·10⁻³) A·s/m ≈ 12,7 m/s\n\nU_H = 12,7 m/s · 0,28 T · 3,6·10⁻³ m ≈ **12,8 mV**\n\nKontrolle mit U_H = I·B/(n·q·d) = (0,014 · 0,28)/(8,0·10²¹ · 1,60·10⁻¹⁹ · 0,24·10⁻³) V ≈ 12,8 mV. Das passt.\n\n**2. Breitere Probe**\n\nNein, die Spannung wird nicht größer, sie bleibt gleich. Bei größerer Breite b ist zwar der Abstand zwischen den Seitenkanten größer (U_H = v·B·b). Der Querschnitt b·d wächst aber auch, sodass bei gleichem Strom die Driftgeschwindigkeit im selben Verhältnis kleiner wird (v ~ 1/b). Das Produkt v·b bleibt also gleich. In U_H = I·B/(n·q·d) kommt b deshalb gar nicht vor, nur die Dicke d in Feldrichtung.",
+   "coach": [
+    "**Das ist vollständig richtig.** Du hast die Formel aus dem Kräftegleichgewicht hergeleitet, sauber gerechnet (12,8 mV) und das Ergebnis kontrolliert. Auch die Begründung zur Breite trifft den Kern: Der größere Kontaktabstand und die kleinere Driftgeschwindigkeit gleichen sich genau aus.\n\nJetzt fehlt noch, was man aus Vorzeichen und Betrag der Hall-Spannung ablesen kann.\n\n**Nächste Aufgabe: Eine unbekannte Probe als Sensor**\n\nEin Hall-Plättchen liegt in der Blattebene. Der technische Strom fließt nach **links**, die Kontakte sitzen oben und unten. Gemessen wird U = φ(oben) − φ(unten). Das Messgerät hat keinen Nullpunktfehler.\n\n1. In einem Feld von 0,20 T, das **in das Blatt** zeigt, misst man U = +3,0 mV. Sind die beweglichen Ladungsträger positiv oder negativ? Begründe über die Ablenkung.\n2. Danach bringst du dieselbe Probe bei gleichem Strom an einen Ort mit unbekanntem Feld senkrecht zum Blatt und liest U = −1,8 mV ab. Bestimme Betrag und Richtung des Feldes und erkläre, warum du beides aus der Anzeige schließen darfst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorzeichen der Ladungsträger**\n\nIch lege x nach rechts, y nach oben und z aus dem Blatt heraus. Der technische Strom fließt nach links, B zeigt in das Blatt (−z).\n\n- Positive Träger würden sich nach links bewegen. Die Kraft q·(v × B) zeigt dann nach **unten**.\n- Negative Träger bewegen sich nach rechts. Wegen der negativen Ladung zeigt die Kraft auch nach **unten**.\n\nDie Träger sammeln sich also in beiden Fällen unten, und erst das Vorzeichen der Spannung unterscheidet die beiden Fälle. U = φ(oben) − φ(unten) = +3,0 mV heißt, dass unten das niedrigere Potential ist. Dort sitzt also negative Ladung, und **die beweglichen Träger sind negativ**.\n\n**2. Unbekanntes Feld**\n\nEs gilt U = I·B/(n·q·d). Probe und Strom sind gleich, also sind I, n, q und d unverändert und U ist proportional zu B (mit Vorzeichen):\n\n|B| = 0,20 T · 1,8 mV / 3,0 mV = **0,12 T**\n\nDas Vorzeichen von U hat sich umgedreht, also hat sich auch die Feldrichtung umgedreht: B zeigt **aus dem Blatt heraus**.\n\nKontrolle: Bei B aus dem Blatt werden die Elektronen nach oben abgelenkt. Oben ist es dann negativ und U < 0. Das passt.\n\n**Warum ich beides schließen darf:**\n- Das Messgerät hat keinen Nullpunktfehler, deshalb ist ohne Feld U = 0. Die ganze Anzeige stammt also vom Hall-Effekt.\n- Der Strom hat denselben Betrag und dieselbe Richtung. Ein umgepolter Strom würde nämlich auch das Vorzeichen von U umdrehen.\n- Das Feld steht senkrecht zum Blatt. Bei einem schrägen Feld würde ich nur die senkrechte Komponente messen.\n- Ich nehme an, dass die Trägerdichte gleich bleibt, zum Beispiel bei ungefähr gleicher Temperatur.",
+   "coach": [
+    "**Beide Antworten sind richtig, und „Hall-Effekt anwenden“ ist damit geschafft und gespeichert.**\n\n- **Ladungsträger:** Du hast erkannt, dass beide Vorzeichen nach unten abgelenkt werden und deshalb erst das Vorzeichen der Spannung entscheidet. Daraus folgt korrekt, dass die Träger negativ sind.\n- **Feld:** 0,12 T aus dem Blatt heraus stimmt. Gut begründet hast du auch die Voraussetzungen: kein Nullpunktfehler, gleicher Strom, senkrechtes Feld und gleiche Trägerdichte.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach kannst du die Prüfungsaufgabe **„Was misst die Sonde am Magnetverschluss?“** angehen.\n\nWollen wir so weitermachen, oder hast du noch Fragen zum Hall-Effekt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "693647d2-6a90-5821-b050-8a025022e717"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Karteikarte** fällig. Übe sie in der Kartenansicht. Wenn du fertig bist, schreib mir einfach „weiter“, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "cb96cf3d-b9e7-52cd-8b19-0cbf61bcf25a",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 54,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfung geladen, hier ist sie.\n\nDein aktives Lernziel: Was misst die Sonde am Magnetverschluss?\n\n**Prüfung (12 Punkte)**\n\nBeim Prüfen von Magnetverschlüssen liegt das Hall-Plättchen flach vor dir. Gemessen wird unten gegen oben, positive Feldwerte zeigen aus dem Blatt, und der technische Strom fließt außer in D nach rechts.\n\n**A.** Ein stärkerer Verschluss erhöht das senkrechte Feld einer idealen Probe auf $0{,}39\\,\\mathrm T$. Weshalb fließt nur vorübergehend weitere Ladung zur Seite, obwohl der Längsstrom gleich bleibt? Bestimme den neuen Spannungsbetrag zwischen den Rändern. Das unveränderte Drifttempo beträgt $7{,}5\\,\\mathrm{m/s}$, der Randabstand $4{,}8\\,\\mathrm{mm}$.\n\n**B.** Eine andere Probe hat eine bewegliche Trägersorte mit $|q|=1{,}60\\cdot10^{-19}\\,\\mathrm C$, die Dicke $0{,}375\\,\\mathrm{mm}$ und den Strom $18\\,\\mathrm{mA}$. Bei $+0{,}09\\,\\mathrm T$ zeigt sie unten gegen oben $+2{,}44\\,\\mathrm{mV}$ an, bei $+0{,}34\\,\\mathrm T$ dagegen $-3{,}56\\,\\mathrm{mV}$. Die Anzeige ist linear mit konstantem Nullpunktfehler. Bestimme aus beiden Messungen die Trägerdichte. Eine Ersatzprobe soll bei gleichem Strom, gleicher Dicke und gleicher Trägerladung pro Feldänderung mehr Spannung liefern. Braucht sie mehr oder weniger Träger pro Volumen? Begründe.\n\n**C.** Nach einem Anschlusswechsel am Messgerät ist bei derselben Probe der konstante Nullpunktfehler unbekannt, die Messrichtung unten gegen oben bleibt gleich. Am unbewegten Verschluss liest du bei $9\\,\\mathrm{mA}$ den Wert $-2{,}72\\,\\mathrm{mV}$ und bei $36\\,\\mathrm{mA}$ den Wert $+2{,}32\\,\\mathrm{mV}$. Nur der Strom wurde verändert. Rekonstruiere das vorzeichenbehaftete Feld und den neuen Nullpunktfehler. Verwende die Kalibrierung aus B. Die Anzeigen sind auf $0{,}01\\,\\mathrm{mV}$ gerundet, deshalb genügen Näherungswerte.\n\n**D.** Für eine weitere Probe mit einer einzigen beweglichen Trägersorte wurde der Nullpunktfehler bereits abgezogen. Hier fließt der technische Strom nach links, das Feld zeigt aus dem Blatt. Unten gegen oben ist die Hall-Spannung negativ. „Ein negatives Vorzeichen zeigt hier Elektronen an.“ Prüfe diese Zuordnung, indem du erklärst, welche Ladung sich an welcher Seite sammelt. Was würde allein das Vertauschen der beiden Messkontakte an der Anzeige ändern?\n\nBearbeite alle Teile selbstständig und gib sie **einmal zusammen** ab, als Text oder als gut lesbares Foto. Die Bewertung kommt erst nach der vollständigen Abgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "693647d2-6a90-5821-b050-8a025022e717"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "693647d2-6a90-5821-b050-8a025022e717"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "693647d2-6a90-5821-b050-8a025022e717",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Abgabe zur Prüfung\n\nAchsen für alle Teile: x nach rechts, y nach oben, z aus dem Blatt. U = φ(unten) − φ(oben).\n\n### A\n\nIm alten Gleichgewicht gilt q·E = q·v·B. Steigt B, ist die Lorentzkraft zunächst größer als die elektrische Kraft. Deshalb wandern weitere Träger zum Rand. Dadurch wachsen das Querfeld E und die elektrische Gegenkraft, bis wieder E = v·B gilt. Dann heben sich die Kräfte auf und es fließt keine Ladung mehr zur Seite. Die Träger bewegen sich nur noch längs, der Längsstrom bleibt gleich.\n\n|U_H| = v·B·b = 7,5 m/s · 0,39 T · 4,8·10⁻³ m ≈ **14,0 mV**\n\n### B\n\nDie Anzeige ist U = U₀ + k·B.\n\nk = (−3,56 mV − 2,44 mV)/(0,34 T − 0,09 T) = −6,00 mV / 0,25 T = −24 mV/T\n\nU₀ = 2,44 mV + 24 mV/T · 0,09 T = +4,60 mV\n\nKontrolle: 4,60 − 24 · 0,34 = −3,56 ✓\n\nEs gilt |k| = I/(n·|q|·d), also\n\nn = I/(|q|·d·|k|) = 0,018 / (1,60·10⁻¹⁹ · 0,375·10⁻³ · 0,024) m⁻³ = **1,25·10²² m⁻³**\n\nZum Vorzeichen (für C): Bei Strom nach rechts und B aus dem Blatt werden die Träger nach unten abgelenkt. Weil k negativ ist, wird es unten negativ, die Träger sind also Elektronen.\n\n**Ersatzprobe:** Sie braucht **weniger** Träger pro Volumen, denn |ΔU/ΔB| = I/(n·|q|·d) ist proportional zu 1/n. Bei gleichem Strom müssen weniger Träger schneller driften. Damit ist die Lorentzkraft größer und auch die Hall-Spannung.\n\n### C\n\nDie Hall-Spannung ist proportional zu I·B. Aus B folgt bei 18 mA die Steigung −24 mV/T, also:\n\n- bei 9 mA: −12 mV/T\n- bei 36 mA: −48 mV/T\n\nDamit:\n\n- (1) −2,72 mV = U₀' − 12 mV/T · B\n- (2) +2,32 mV = U₀' − 48 mV/T · B\n\n(2) − (1): 5,04 mV = −36 mV/T · B, also **B = −0,14 T**. Das Feld hat den Betrag 0,14 T und zeigt **in das Blatt**.\n\nAus (1): U₀' = −2,72 mV + 12 · (−0,14) mV = **−4,40 mV**\n\nKontrolle mit (2): −4,40 + 48 · 0,14 = +2,32 ✓\n\nVorausgesetzt ist, dass Feld, Lage der Probe, Trägerdichte und Nullpunktfehler bei beiden Strömen gleich sind.\n\n### D\n\nDer Strom fließt nach links, B zeigt aus dem Blatt.\n\n- Positive Träger bewegen sich nach links, q·(v × B) zeigt nach **oben**.\n- Elektronen bewegen sich nach rechts und werden wegen der negativen Ladung ebenfalls nach **oben** abgelenkt.\n\nU < 0 heißt, dass unten das Potential niedriger ist als oben. Oben sammelt sich also positive Ladung, unten bleibt negative Überschussladung (dort fehlen positive Träger). Die beweglichen Träger sind deshalb **positiv**.\n\n**Die Aussage ist hier falsch.** Bei Elektronen wäre es oben negativ und U > 0. Das Vorzeichen der Spannung allein legt die Trägerart nicht fest, man braucht auch Stromrichtung, Feldrichtung und die Polung der Messkontakte.\n\n**Vertauschte Messkontakte:** Die Anzeige wechselt nur das Vorzeichen (jetzt positiv), der Betrag bleibt gleich. An der Ladungsverteilung und an der Trägerart ändert sich nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist damit nach meiner Bewertung geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Einpendeln | 3 / 3 | Du hast erklärt, dass die Ladungstrennung endet, sobald die elektrische Gegenkraft die stärkere Lorentzkraft ausgleicht. Der Betrag von 14,0 mV stimmt. |\n| **B** Trägerdichte | 3 / 3 | Aus der Steigung von −24 mV/T hast du $n = 1{,}25\\cdot10^{22}\\,\\mathrm{m^{-3}}$ bestimmt. Du hast auch richtig begründet, warum die Ersatzprobe weniger Träger braucht. |\n| **C** Feld und Nullpunkt | 3 / 3 | Du hast den stromabhängigen Hall-Anteil sauber vom Nullpunktfehler getrennt: $B = -0{,}14\\,\\mathrm T$ (in das Blatt) und $U_0' = -4{,}40\\,\\mathrm{mV}$. |\n| **D** Polung | 3 / 3 | Du hast gezeigt, dass die Träger hier positiv sind, die pauschale Aussage widerlegt und die Wirkung der vertauschten Kontakte richtig angegeben. |\n\n**Vergleich mit der Musterlösung:** Ergebnisse und Argumentation stimmen überein. Besonders gut war, dass du in C deine Voraussetzungen genannt hast: gleiches Feld, gleiche Lage, gleiche Trägerdichte und gleicher Nullpunktfehler bei beiden Strömen.\n\nDamit ist im aktuellen Lernfokus kein Ziel mehr offen. Als Nächstes kannst du hier im Chat einen neuen Lernbereich wählen.\n\nMöchtest du das jetzt tun, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "693647d2-6a90-5821-b050-8a025022e717",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "693647d2-6a90-5821-b050-8a025022e717",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Zur Prüfung habe ich keine Fragen mehr, und ich habe noch Zeit, deshalb würde ich gern weiterlernen und einen neuen Lernbereich wählen. Welche stehen zur Auswahl, und welchen empfiehlst du als nächsten Schritt?",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Halbjahr Q1:** das Halbjahr, zu dem auch deine Hall-Effekt-Einheit gehört\n2. **Sekundarstufe II:** die gesamte Oberstufe\n3. **Physik:** das ganze Fach, am breitesten gefasst\n4. **Eine Fahrt aus Messdaten vorhersagen:** ein eng umrissener Bereich, dem Titel nach zu Bewegungen und Messdaten\n\n**Meine Empfehlung ist das Halbjahr Q1.** Du hast gerade die Hall-Effekt-Prüfung mit voller Punktzahl bestanden und kannst dort im selben Themenumfeld weitermachen. In Q1 sind noch Pflichtprüfungen offen, du hast dort also noch einiges vor dir. Die beiden weiten Bereiche lohnen sich eher, wenn du bewusst über Q1 hinaus lernen möchtest.\n\nSoll ich **Halbjahr Q1** einstellen, oder möchtest du einen anderen Bereich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, stell bitte das **Halbjahr Q1** ein. Ich möchte dort mit dem nächsten Thema weitermachen, das du empfiehlst.",
+   "coach": [
+    "Das Halbjahr Q1 ist eingestellt. Als nächster Schritt steht dort eine Prüfung an.\n\nDein aktives Lernziel: Welche Kraft meldet die Feldsonde?\n\n**Prüfung (15 Punkte)**\n\nVerwende an der Messstation winzige Probeladungen, die das statische Feld praktisch unverändert lassen, und beschreibe deine Konstruktionen mit Kästchen oder einer Skizze.\n\n**A.** Eine einzelne gleichmäßig geladene Kugel übt im Mittelpunktabstand $28\\,\\mathrm{mm}$ auf $-7{,}5\\,\\mathrm{nC}$ eine Kraft von $1080\\,\\mathrm{nN}$ radial nach außen aus. An welchem Mittelpunktabstand beträgt das Feld $64\\,\\mathrm{N/C}$? Beide Punkte liegen außen. Erkläre den Abstand mit der Verteilung der Feldlinien im Raum und erschließe das Vorzeichen der Kugel.\n\n**B.** Zwei andere kleine Kugeln wirken wie feste Punktladungen. Vom Feldpunkt $P$ aus liegt die positive vier Ortskästchen links und drei unten, die negative vier rechts und drei unten. Ihre einzelnen Feldbeträge in dieser Reihenfolge sind $65\\,\\mathrm{N/C}$ und $130\\,\\mathrm{N/C}$. Konstruiere beide Feldbeiträge und das Gesamtfeld in $P$ mit $13\\,\\mathrm{N/C}$ je Pfeilkästchen. Gib dabei an, wo jeder Pfeil beginnt. Wohin wirkt dort die Kraft auf eine positive und auf eine negative Probe?\n\n**C.** In einem Dipolbild wird die Liniendichte überall nach derselben Regel dargestellt. Bei $H$ läuft eine Linie steil nach links oben zum Minuspol. Bei $K$ läuft sie fast waagerecht nach links, die benachbarten Linien liegen dort weiter auseinander. Ein Elektron (negativ geladen) fliegt bei $H$ gerade nach rechts. Prüfe die Vorhersage, es werde nun auf der eingezeichneten Linie bis $K$ laufen. Vergleiche dazu die elektrische Kraft auf dieselbe Ladung an den beiden Orten.\n\n**D.** Eine geschlossene, ungeladene Metallhülle steht in einem Feld, das vorher überall gleich stark war und nach rechts zeigte. In ihrem leeren Hohlraum liegt ein empfindlicher Messpunkt. Im Entwurf laufen die Feldlinien durch die Wand und streifen schräg an der Außenseite entlang. Zeichne ein berichtigtes Feldlinienbild für außen, die Oberfläche und innen oder beschreibe es genau. Trage die Vorzeichen der Ladungen auf der Hülle ein. Begründe mit diesen Ladungen, ob die Hülle den Messpunkt schützt, und nenne zwei Zeichenregeln, die dein Bild einhält.\n\n**E.** Eine andere Hülle ist positiv geladen und trägt außen eine Spitze. Im räumlichen Modell durchsetzen sieben Feldlinien ein kleines Flächenstück von $0{,}30\\,\\mathrm{mm^2}$ an der Spitze. An einer breiten Wölbung durchsetzen vierzehn Linien $1{,}20\\,\\mathrm{mm^2}$. Beide Flächen stehen dicht über dem Metall quer zum Feld. Innerhalb jedes Stücks gilt das Feld als gleichförmig. Jemand empfiehlt für eine möglichst geringe Kraft die Spitze, weil dort weniger Linien gezählt wurden. Prüfe die Wahl anhand der Zahlen und gib die Kraftrichtung auf eine positive Probe an der positiv geladenen Spitze an.\n\nBearbeite alle Teile selbstständig und gib sie **einmal zusammen** ab, als Text oder als gut lesbares Foto. Wenn du lieber erst ein Thema mit Erklärungen lernen möchtest, zum Beispiel **„Energie des elektrischen Feldes“**, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:physics-q1"
+      ],
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b856ec38-fea0-5494-ac4b-c5ab54e25951"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e7e55310-0f96-5da5-812d-ecbc1025b756",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 1.7
+   }
+  }
+ ]
+}

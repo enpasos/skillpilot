@@ -1,0 +1,954 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "41af4dd0-9a2c-566a-acd9-6dfea010c874",
+ "label": "terminal-velocity-in-a-fall",
+ "title": "Grenzgeschwindigkeit beim Fallen",
+ "taskId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+ "contentSha256": "sha256:2b61172920af3bc6ffb90991b1632cc4849f99a1d8a553b71accc4fc04a012f8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 204,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/manual/walk-manual-transcript-204.json",
+   "finalSha256": "sha256:c8da2980304045aa0fcee3fca17c6ce5164901c40dcfb581c6ad607358424c79",
+   "sha256": "sha256:b1a9876b43f73f82d7aa764345fe6282dc01f71a82e14f9eb1655b1d26aa11cf",
+   "bytes": 633648,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 56,
+   "firstGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 55
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+     "completed": true,
+     "turn": 62,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 58,
+   "conversation": 7,
+   "stoppedAtGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 59,
+   "newLearningSession": true,
+   "resumedAtGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4d4ff1f0a6c42e588ab2cec4869a7292aa360a3cfbfecb8be6c72cb75e7367a4",
+    "rubricRevision": "sha256:6a49787b04a16c3651b6e0268f0841b03c58249f3fe8c10b161a8c5a700ee985",
+    "fingerprint": "sha256:44af90a36330f5fefc213831087b7b1c659c101b0a7ce0c25c20d55f2111d25b",
+    "passedAt": "2026-12-25T16:03:10.191876Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 64,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4d4ff1f0a6c42e588ab2cec4869a7292aa360a3cfbfecb8be6c72cb75e7367a4",
+    "rubricRevision": "sha256:6a49787b04a16c3651b6e0268f0841b03c58249f3fe8c10b161a8c5a700ee985",
+    "fingerprint": "sha256:44af90a36330f5fefc213831087b7b1c659c101b0a7ce0c25c20d55f2111d25b",
+    "passedAt": "2026-12-25T16:03:10.191876Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+   "toTitle": "Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen",
+   "to": {
+    "block": "momentum-and-impulse-during-braking",
+    "unitId": "322e61ce-a7b7-50a8-926a-4905481d9350"
+   },
+   "turn": 66,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 55,
+   "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "53afbda1-5776-502b-8867-471975d7b766",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:01:04.762Z",
+   "endedAt": "2026-12-25T16:01:29.599Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:01:30.188Z",
+   "endedAt": "2026-12-25T16:03:28.355Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "12260012-cf04-5409-b57d-f5b3a46d9126": "Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit",
+  "006bb12a-1aee-5488-9f4d-c9d44b0dca25": "Wie viel Ballast braucht die Messkapsel?",
+  "53afbda1-5776-502b-8867-471975d7b766": "Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "92d8f398-0c9f-523c-88d7-44165b6b4768": "Massenanziehung qualitativ beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.6259,
+  "learnerUsd": 0.0967,
+  "totalUsd": 0.7226
+ },
+ "startedAt": "2026-12-25T16:01:04.762Z",
+ "finishedAt": "2026-12-25T16:03:28.355Z",
+ "transcript": [
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit\n\nBeim Fallen hast du bisher die Reibung oft weggelassen. Jetzt ist der Luftwiderstand die Hauptperson.\n\n**Wird der Fall immer schneller?**\nEine Papierhaube wird in ruhender Luft losgelassen und sinkt mit der offenen Seite nach oben. Ihre Gewichtskraft beträgt 0,12 N. Den Auftrieb vernachlässigen wir.\n\n**Was vermutest du: Wie ändert sich ihre Bewegung vom Loslassen an, und warum?** Beschreibe dabei, was mit den Kräften, der Beschleunigung und der Geschwindigkeit passiert:\n\n- direkt beim Loslassen,\n- kurz danach,\n- nach längerer Fallzeit.\n\nEine erste Idee in eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "53afbda1-5776-502b-8867-471975d7b766"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit\n\nLass ein leichtes Muffinförmchen aus Papier los, mit der offenen Seite nach oben. Anders als beim freien Fall spielt hier die Luft eine große Rolle. Den Auftrieb vernachlässigen wir.\n\nDirekt beim Loslassen ist das Förmchen noch in Ruhe. Dann wird es schneller und muss dabei pro Sekunde mehr Luft beiseiteschieben.\n\n**Was denkst du:**\n1. Welche Kräfte wirken auf das Förmchen, und wie verändern sie sich während des Falls?\n2. Wird es immer schneller? Warum oder warum nicht?\n\nEine erste Vermutung reicht, sie muss nicht perfekt sein. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es gemeinsam am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "53afbda1-5776-502b-8867-471975d7b766"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, nach unten wirkt die ganze Zeit die gleich große Gewichtskraft und nach oben der Luftwiderstand, der am Anfang null ist und mit der Geschwindigkeit wächst. Deshalb wird das Förmchen wahrscheinlich nicht immer schneller, sondern fällt irgendwann mit konstanter Geschwindigkeit, wenn beide Kräfte gleich groß sind.",
+   "coach": [
+    "Genau, das trifft den Kern: Die Gewichtskraft bleibt gleich, der Luftwiderstand wächst mit dem Tempo, und bei Kräftegleichgewicht ändert sich die Geschwindigkeit nicht mehr.\n\nJetzt wende das auf eine neue Situation an.\n\n**Zwei Papierförmchen im selben Luftstrom**\n\nEin leichtes Muffinförmchen hat eine Masse von 1,0 g. Ein zweites, gleiches Förmchen passt bündig hinein (der „Doppelpack“). Im Modell haben beide Anordnungen dieselbe Außenform. In ruhender Luft gelten für beide diese Widerstandswerte, auf 0,1 mN gerundet (1 mN = 0,001 N):\n\n| Tempo in m/s | 0,8 | 1,0 | 1,2 | 1,4 |\n|---|---|---|---|---|\n| Luftwiderstand in mN | 6,3 | 9,8 | 14,1 | 19,2 |\n\nNutze g = 9,81 m/s² und vernachlässige den Auftrieb.\n\n1. Welches Grenztempo passt ungefähr zum **einzelnen** Förmchen?\n2. Was geschieht mit dem **Doppelpack**, wenn er genau dieses Tempo hat? Beschreibe beide Kraftpfeile mit Anfang, Richtung, Länge und Maßstab.\n3. Wo liegt das Grenztempo des Doppelpacks im Vergleich zum letzten Tabellenwert (1,4 m/s)?\n4. Ein drittes Förmchen hat dieselbe Masse wie das erste, ist aber weiter aufgebogen und bietet der Luft eine größere Fläche. Liegt sein Grenztempo über oder unter dem des ersten? Warum?\n5. Wie verändert sich beim einzelnen Förmchen die **Beschleunigung** vom Loslassen bis zum Grenztempo?\n\nBegründe deine Antworten kurz. Wenn du solche Förmchen zu Hause hast, kannst du beide Anordnungen auch aus gleicher Höhe nebeneinander fallen lassen, das ist aber freiwillig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel habe ich noch nicht als gemeistert gespeichert, du kannst also später daran weiterarbeiten.\n\nWenn du weitermachen willst, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit\n\nStell dir eine leichte Papierhaube vor, etwa ein Muffinförmchen. Du lässt sie mit der Öffnung nach oben in ruhender Luft los. Am Ende sollst du erklären können, warum sie nicht immer schneller wird und wovon ihr Höchsttempo abhängt.\n\nZum Einstieg: Im Modell wirken nur die Gewichtskraft und der Luftwiderstand, den Auftrieb vernachlässigen wir. Der Luftwiderstand wächst mit dem Tempo.\n\n**Was passiert deiner Vermutung nach vom Loslassen an mit den beiden Kräften, der Beschleunigung und der Geschwindigkeit?**\n\nEine erste Idee in eigenen Worten genügt, auch eine unsichere. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "53afbda1-5776-502b-8867-471975d7b766"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Am Anfang wirkt fast nur die Gewichtskraft, also ist die Beschleunigung ungefähr g. Dann wird die Haube schneller und der Luftwiderstand größer, bis er genauso groß wie die Gewichtskraft ist. Ab da ist die Beschleunigung null und die Geschwindigkeit bleibt konstant.",
+   "coach": [
+    "Deine Vermutung trifft den Kern: Du hast aus dem wachsenden Luftwiderstand und dem Kräftegleichgewicht erklärt, warum die Geschwindigkeit am Ende konstant bleibt.\n\nZwei Dinge kannst du schärfer fassen:\n- Genau beim Loslassen ist das Tempo null, also auch der Luftwiderstand. Die Beschleunigung ist dort im Modell gleich $g$.\n- Dazwischen nimmt die Beschleunigung nach und nach ab. Die Haube wird also weiter schneller, aber in jeder Sekunde kommt weniger Tempo dazu.\n\nJetzt wende das auf neue Fälle an.\n\n**Zwei Papierförmchen im selben Luftstrom**\n\nEin leichtes Muffinförmchen hat eine Masse von $1{,}0$ g. Ein zweites, gleiches Förmchen passt bündig hinein (Doppelpack). Im Modell haben beide Anordnungen dieselbe Außenform. In ruhender Luft gilt für beide diese Kalibrierung (auf $0{,}1$ mN gerundet, $1\\,\\mathrm{mN} = 0{,}001\\,\\mathrm N$):\n\n| Tempo in m/s | 0,8 | 1,0 | 1,2 | 1,4 |\n|---|---|---|---|---|\n| Luftwiderstand in mN | 6,3 | 9,8 | 14,1 | 19,2 |\n\nNutze $g = 9{,}81\\,\\mathrm{m/s^2}$ und vernachlässige den Auftrieb.\n\n1. Welches Grenztempo passt ungefähr zum einzelnen Förmchen?\n2. Was geschieht mit dem Doppelpack, wenn er genau dieses Tempo hat? Beschreibe dafür beide Kraftpfeile mit Anfang, Richtung, Länge und Maßstab.\n3. Wo liegt das Grenztempo des Doppelpacks im Vergleich zum letzten Tabellenwert?\n4. Ein drittes Förmchen mit ebenfalls $1{,}0$ g ist weiter aufgebogen und bietet der Luft eine größere Fläche. Liegt sein Grenztempo über oder unter dem des ersten? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grenztempo des einzelnen Förmchens**\n\nBeim Grenztempo ist der Luftwiderstand so groß wie die Gewichtskraft:\nF_G = m·g = 0,0010 kg · 9,81 m/s² = 0,00981 N ≈ 9,8 mN\n\nIn der Tabelle gehören 9,8 mN zu **etwa 1,0 m/s**.\n\n**2. Doppelpack bei 1,0 m/s**\n\nF_G = 0,0020 kg · 9,81 m/s² ≈ 19,6 mN\nDer Luftwiderstand ist wegen der gleichen Außenform und des gleichen Tempos 9,8 mN.\n\nMaßstab: 1 cm ≙ 5 mN. Beide Pfeile beginnen am Schwerpunkt:\n- Gewichtskraft: nach unten, etwa 3,9 cm lang\n- Luftwiderstand: nach oben, etwa 2,0 cm lang\n\nResultierende: 19,6 mN − 9,8 mN = 9,8 mN nach unten\na = F/m = 0,0098 N / 0,0020 kg = 4,9 m/s²\n\nDer Doppelpack wird bei diesem Tempo also noch schneller, und zwar mit etwa g/2.\n\n**3. Grenztempo des Doppelpacks**\n\nDafür braucht es 19,6 mN Luftwiderstand. Bei 1,4 m/s sind es erst 19,2 mN, also liegt das Grenztempo **etwas über 1,4 m/s**.\n\nZur Kontrolle: Die Tabelle passt zu F ∼ v² (9,8 · 1,4² = 19,2). Doppelte Kraft heißt dann v = √2 · 1,0 m/s ≈ 1,41 m/s. Es ist also nicht das doppelte Tempo.\n\n**4. Aufgebogenes Förmchen**\n\nSein Grenztempo liegt **unter** 1,0 m/s. Die Gewichtskraft ist gleich (9,8 mN), aber bei größerer Fläche ist der Luftwiderstand bei jedem Tempo größer. Deshalb werden die 9,8 mN schon bei kleinerem Tempo erreicht. Dabei nehme ich an, dass die neue Form nicht gleichzeitig viel windschnittiger ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile stimmen. Besonders gut: Du hast beim Doppelpack Gleichgewicht und Beschleunigung sauber getrennt. Auch deine Kontrolle mit $F \\sim v^2$ passt zu den Tabellenwerten und zeigt, warum doppelte Masse hier nicht doppeltes Grenztempo bedeutet.\n\nEin Fall fehlt noch: Was passiert, wenn jemand **schneller** ist als sein Grenztempo?\n\n**Der Fallschirmsprung**\n\nEine Springerin fällt zunächst mit geschlossenem Schirm gleichförmig mit 50 m/s senkrecht nach unten. Dann öffnet sie den Schirm, im Modell schlagartig und vollständig. Für den offenen Schirm ist bekannt: Bei 5 m/s beträgt der Luftwiderstand 850 N, und mit diesem Tempo sinkt sie am Ende gleichförmig. Den Auftrieb vernachlässigen wir.\n\n1. Welche Masse haben Springerin und Ausrüstung zusammen?\n2. Beschreibe den Verlauf vom Öffnen bis zum gleichförmigen Sinken: Welche Richtung haben Geschwindigkeit, resultierende Kraft und Beschleunigung? Wie verändern sich ihre Beträge, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Masse**\n\nBeim gleichförmigen Sinken mit 5 m/s ist a = 0, also ist die Gewichtskraft so groß wie der Luftwiderstand:\nm·g = 850 N → m = 850 N / 9,81 m/s² ≈ **86,6 kg**\n\n**2. Verlauf vom Öffnen bis zum gleichförmigen Sinken**\n\n*Direkt nach dem Öffnen:* Sie hat noch 50 m/s. Bei offenem Schirm und diesem Tempo ist der Luftwiderstand viel größer als die 850 N, die schon bei 5 m/s wirken.\n\n- **Geschwindigkeit:** nach **unten**. Sie fliegt nicht nach oben, sie wird nur langsamer.\n- **Resultierende Kraft:** F_res = F_L − F_G, nach **oben**\n- **Beschleunigung:** nach **oben**, also entgegen der Bewegung. Das ist ein Abbremsen.\n\n*Danach:* Der Betrag der Geschwindigkeit nimmt ab. Dadurch wird der Luftwiderstand kleiner, während die Gewichtskraft gleich bleibt. Also werden auch die resultierende Kraft und die Beschleunigung nach oben betragsmäßig kleiner. Sie bremst also immer schwächer.\n\n*Am Ende:* Das Tempo nähert sich 5 m/s. Dort ist F_L = F_G = 850 N, die Resultierende und die Beschleunigung sind null, und sie sinkt gleichförmig weiter.\n\n*Kontrolle mit Zahlen, falls auch hier F ∼ v² gilt:* Bei zehnfachem Tempo wäre F_L = 100 · 850 N = 85 000 N. Dann wäre a = (85 000 N − 850 N) / 86,6 kg ≈ 970 m/s², also fast 100 g. Das würde kein Mensch überleben. Ich glaube, das liegt an der Annahme, dass der Schirm schlagartig offen ist. In echt öffnet er sich nach und nach, sodass sie schon langsamer wird, bevor er ganz offen ist. Stimmt das so?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Richtig gelöst: Masse, Richtungen und Verlauf stimmen. Du hast klar begründet, warum die Springerin weiter nach unten fliegt, während Resultierende und Beschleunigung nach oben zeigen und dabei kleiner werden.\n\n**Das Lernziel „Fallbewegung mit Luftwiderstand und Grenzgeschwindigkeit“ ist damit erreicht und gespeichert.** 🎉\n\n**Zu deiner Frage:** Ja, deine Erklärung stimmt. Deine Rechnung ist unter den Modellannahmen richtig, aber ein schlagartig offener Schirm ist unrealistisch. Ein echter Schirm entfaltet sich über einige Sekunden. Seine wirksame Fläche wächst also erst nach und nach, während die Springerin schon langsamer wird. Dadurch bleibt die größte Verzögerung viel kleiner, grob einige $g$ statt fast $100\\,g$.\n\nIn deinem Wiederholstapel ist außerdem **1 Lernkarte dieser Einheit fällig**. Danach wäre als Nächstes die Prüfungsaufgabe „Wie viel Ballast braucht die Messkapsel?“ dran.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zum Fallen mit Luftwiderstand?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "12260012-cf04-5409-b57d-f5b3a46d9126",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "006bb12a-1aee-5488-9f4d-c9d44b0dca25"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte habe ich für dich gestartet. Beantworte und bewerte sie direkt im Lernkartenfenster. Schreib danach **„weiter“**, dann geht es mit der nächsten Aufgabe weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Ballast braucht die Messkapsel?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Hinweise oder Rückmeldungen gibt es erst nach der Abgabe.\n\n---\n\nEine Messkapsel soll in ruhender Luft mit $6{,}5\\,\\mathrm{m/s}$ gleichförmig sinken. Ohne Ballast hat sie $0{,}270\\,\\mathrm{kg}$ Masse. Der Ballast sitzt innen. Die Kapsel behält Form, Fläche und Ausrichtung. Auftrieb vernachlässigen wir, $g=9{,}81\\,\\mathrm{m/s^2}$. Für die sinkende Kapsel liefert die Kalibrierung folgende Widerstandsbeträge, gerundet auf $0{,}01\\,\\mathrm N$.\n\n| Sinktempo | $6{,}0\\,\\mathrm{m/s}$ | $6{,}5\\,\\mathrm{m/s}$ | $7{,}0\\,\\mathrm{m/s}$ |\n|---|---:|---:|---:|\n| Widerstand | $3{,}34\\,\\mathrm N$ | $3{,}92\\,\\mathrm N$ | $4{,}55\\,\\mathrm N$ |\n\nRechne mit den gerundeten Beträgen. Nach unten zählt positiv. Begründe deine Antworten.\n\n**A.** Bestimme die einzulegende Ballastmasse auf ein Gramm. Erkläre, weshalb du auch für die beladene Kapsel dieselbe Kalibrierung verwenden darfst.\n\n**B.** Eine abwärts fahrende Plattform gibt die beladene Kapsel bei $7{,}0\\,\\mathrm{m/s}$ frei. Beschreibe das Kräftebild unmittelbar nach der Freigabe am Punkt für die Kapsel. Nenne Anfang, Richtung, Länge und Maßstab beider Kraftpfeile. Verwende $1\\,\\mathrm{cm}$ je Newton. Was geschieht als Nächstes mit Richtung und Tempo der Bewegung?\n\n**C.** Bei einer anderen Freigabe meldet der Sensor $6{,}0\\,\\mathrm{m/s}$ abwärts. Im Protokoll steht: „Bis zum Zieltempo wird die Beschleunigung kleiner, also auch das Tempo.“ Prüfe beide Teilaussagen. Begründe die Änderung des Widerstands anhand der Luft, auf die die Kapsel trifft. Wie groß ist die resultierende Kraft bei der Freigabe ungefähr?\n\n**D.** Ein Höhenlogger setzt bei exakt gleichförmigem Sinken für die nächste halbe Sekunde die Höhenänderung auf null, „weil die Kräfte sich aufheben“. Korrigiere den Eintrag beim Zieltempo in Worten und Zahlen. Könnten zwei auf $0{,}1\\,\\mathrm{m/s}$ gerundete gleiche Tempoanzeigen allein exaktes Gleichgewicht belegen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "006bb12a-1aee-5488-9f4d-c9d44b0dca25"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "53afbda1-5776-502b-8867-471975d7b766"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ballastmasse**\n\nBei gleichförmigem Sinken ist a = 0, also ist die Gewichtskraft so groß wie der Widerstand bei 6,5 m/s:\nm·g = 3,92 N → m = 3,92 N / 9,81 m/s² ≈ 0,3996 kg\nBallast: 0,3996 kg − 0,270 kg = 0,1296 kg ≈ **130 g**\n\nProbe: 0,400 kg · 9,81 m/s² = 3,92 N ✓\n\nDie Kalibrierung gilt auch für die beladene Kapsel, weil der Ballast innen sitzt und Form, Fläche und Ausrichtung gleich bleiben. Der Luftwiderstand hängt bei gleicher Luft von diesen Größen und vom Tempo ab, aber nicht von der Masse. Die Masse ändert nur die Gewichtskraft.\n\n**B. Freigabe bei 7,0 m/s**\n\nMaßstab: 1 cm ≙ 1 N. Beide Pfeile beginnen am Punkt für die Kapsel.\n- Gewichtskraft: senkrecht nach unten, 3,92 N, also etwa 3,9 cm\n- Luftwiderstand: senkrecht nach oben, 4,55 N, also etwa 4,6 cm\n\nF_res = 3,92 N − 4,55 N = −0,63 N, also 0,63 N nach oben.\na = −0,63 N / 0,400 kg ≈ −1,6 m/s²\n\nDie Kapsel bewegt sich weiter **nach unten**, wird aber **langsamer**. Dabei sinkt der Widerstand, also werden die Resultierende und die Verzögerung kleiner. Das Tempo nähert sich 6,5 m/s.\n\n**C. Freigabe bei 6,0 m/s**\n\n- „Die Beschleunigung wird kleiner“: **richtig**.\n- „Also auch das Tempo“: **falsch**. Die Beschleunigung zeigt noch nach unten, in Bewegungsrichtung. Das Tempo nimmt deshalb zu, nur in jeder Sekunde um immer weniger, und nähert sich 6,5 m/s.\n\nWiderstand: Wird die Kapsel schneller, trifft sie pro Sekunde auf mehr Luft und muss diese auch heftiger zur Seite schieben. Deshalb wächst der Widerstand. Die Gewichtskraft bleibt gleich, also werden Resultierende und Beschleunigung kleiner.\n\nBei der Freigabe: F_res = 3,92 N − 3,34 N = **0,58 N nach unten** (a ≈ 1,45 m/s²).\n\n**D. Höhenlogger**\n\nKräftegleichgewicht heißt, dass die Beschleunigung null ist, nicht die Geschwindigkeit. Die Kapsel sinkt mit konstant 6,5 m/s weiter.\nΔs = 6,5 m/s · 0,5 s = 3,25 m nach unten\n\nDer Eintrag muss also lauten: **Die Höhe nimmt in der nächsten halben Sekunde um 3,25 m ab** (Höhenänderung nach oben gezählt: −3,25 m).\n\nZwei gleiche gerundete Anzeigen belegen **kein** exaktes Gleichgewicht. Zum Beispiel werden 6,46 m/s und 6,54 m/s beide als 6,5 m/s angezeigt, obwohl sich das Tempo geändert hat. Liegen die Messungen 0,5 s auseinander, wäre das eine mittlere Beschleunigung von 0,16 m/s². Außerdem sagen zwei Messpunkte nichts darüber, was dazwischen passiert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (Bestehensgrenze 10). Die Prüfung ist damit aus meiner Sicht geschafft und gespeichert. 🎉\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** Ballast | 3 / 3 | Gesamtmasse aus dem Kräftegleichgewicht bestimmt, rund 130 g Ballast, und die Gültigkeit der Kalibrierung mit unveränderter Form, Fläche und Ausrichtung begründet |\n| **B** Freigabe bei 7,0 m/s | 3 / 3 | 0,63 N Überschuss nach oben als Abbremsen beim Weitersinken gedeutet, beide Pfeile vollständig beschrieben |\n| **C** Freigabe bei 6,0 m/s | 3 / 3 | Beide Teilaussagen richtig geprüft, 0,58 N nach unten berechnet, wachsenden Widerstand mit der Luft erklärt |\n| **D** Höhenlogger | 3 / 3 | Beschleunigung null von Stillstand unterschieden, 3,25 m berechnet, Grenzen gerundeter Anzeigen erklärt |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein. In D bist du mit dem Zahlenbeispiel 6,46 und 6,54 m/s und der mittleren Beschleunigung sogar konkreter.\n\n**Ein kleiner Tipp ohne Punktabzug:** Die Aufgabe zählt „nach unten positiv“. Trag im Protokoll deshalb am besten $\\Delta s = +3{,}25\\,\\mathrm m$ ein. Deine „−3,25 m nach oben gezählt“ meint dasselbe, wechselt aber die Vorzeichenregel.\n\nAls Nächstes käme **„Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“**. **Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "53afbda1-5776-502b-8867-471975d7b766"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen\n\nBisher ging es um Kräfte auf *einen* Körper. Jetzt beschreibst du die Bewegung von *zwei* Körpern gemeinsam. Der Baustein dafür ist der **Impuls**, Masse mal Geschwindigkeit:\n\n$$p = m \\cdot v \\qquad \\text{Einheit: } \\mathrm{kg\\,m/s}$$\n\nWie die Geschwindigkeit hat er eine Richtung, die du auf einer Geraden durch das Vorzeichen angibst. Der Gesamtimpuls $P$ ist die Summe der beiden Einzelimpulse.\n\nProbier es direkt aus. Wenn du zuerst ein Beispiel sehen möchtest, sag Bescheid.\n\n**Zwei Hunde auf einem geraden Weg**\n\nVom Wegrand aus siehst du zwei Hunde auf der Mittellinie eines geraden Wegs aufeinander zulaufen. Zum selben Zeitpunkt läuft der Hund von $14\\,\\mathrm{kg}$ mit $0{,}45\\,\\mathrm{m/s}$ nach Westen, der von $21\\,\\mathrm{kg}$ mit $0{,}35\\,\\mathrm{m/s}$ nach Osten.\n\nWähle eine positive Richtung. Bestimme beide Einzelimpulse und den Gesamtimpuls. In welche Richtung weist er?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "53afbda1-5776-502b-8867-471975d7b766",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "92d8f398-0c9f-523c-88d7-44165b6b4768"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "53afbda1-5776-502b-8867-471975d7b766",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

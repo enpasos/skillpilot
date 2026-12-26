@@ -1,0 +1,853 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "4432ce77-0da4-55d3-8144-6309fc15cdc4",
+ "label": "the-natural-logarithm-as-an-antiderivative",
+ "title": "Der natürliche Logarithmus als Stammfunktion",
+ "taskId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+ "contentSha256": "sha256:0d8b70c00888bbc0132d30a0424c7e376997d187e210c2adff5ba9aa71cebcef",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:83f4b0c3bfb11a4ae51e31fe881d793ce5bea5e926490bd785ef85debbbabaee",
+   "sha256": "sha256:05c6b669d3b68903d1321a83e69378836be86010ceb40227fef03e2b2f91e2cf",
+   "bytes": 282027,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 21,
+   "firstGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+   "chosenBy": "backend",
+   "startedInTurn": 20
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+     "completed": true,
+     "turn": 26,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 23,
+   "conversation": 5,
+   "stoppedAtGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 24,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:574fbb4f27fd0b335efe4917449f863bb22abd47edb8c2633ae7105419da1ae6",
+    "rubricRevision": "sha256:136a49976802f09640dc6a290d713df6eacacd6cf139c7963d77c8424d12aa1c",
+    "fingerprint": "sha256:14266c8483bb3b556ef7426d5c65ae95845073dab056ca4997cb312d706bc9f9",
+    "passedAt": "2026-12-25T19:58:02.525109Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:574fbb4f27fd0b335efe4917449f863bb22abd47edb8c2633ae7105419da1ae6",
+    "rubricRevision": "sha256:136a49976802f09640dc6a290d713df6eacacd6cf139c7963d77c8424d12aa1c",
+    "fingerprint": "sha256:14266c8483bb3b556ef7426d5c65ae95845073dab056ca4997cb312d706bc9f9",
+    "passedAt": "2026-12-25T19:58:02.525109Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+   "toTitle": "Rotationskörper mit Integralen untersuchen (LK)",
+   "to": {
+    "block": "volume-of-a-solid-of-revolution",
+    "unitId": "51a5fc0f-40ad-5472-af55-a5a257505942"
+   },
+   "turn": 29,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 20,
+   "goalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 29,
+   "goalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:56:13.736Z",
+   "endedAt": "2026-12-25T19:56:35.667Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:56:36.434Z",
+   "endedAt": "2026-12-25T19:58:09.271Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4": "Die natürliche Logarithmusfunktion als Stammfunktion von 1/x nutzen (LK)",
+  "dfc6aea5-9fef-5406-bcd5-e8d80d051abb": "Flächen im Pflanzplan",
+  "0f180645-37ce-5b6b-8a36-ad7b31168b1a": "Rotationskörper mit Integralen untersuchen (LK)",
+  "dc03f528-6f24-5f83-96f7-280e194ed8e3": "Zwei Aufzeichnungen aus dem Gewächshaus",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln"
+ },
+ "cost": {
+  "coachUsd": 0.5085,
+  "learnerUsd": 0.0765,
+  "totalUsd": 0.585
+ },
+ "startedAt": "2026-12-25T19:56:13.736Z",
+ "finishedAt": "2026-12-25T19:58:09.271Z",
+ "transcript": [
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**A. Steigung von I_a bei Minute 13**\n\nFür h ≠ 0 ist\n\n(I_a(13+h) − I_a(13))/h = 1/h · ∫ von 13 bis 13+h über f(t) dt.\n\n- Für h > 0 ist das die mittlere Rate auf [13; 13+h].\n- Für h < 0 drehe ich die Grenzen um. Das Minus aus dem Integral und das Minus von h heben sich auf, es entsteht 1/|h| · ∫ von 13+h bis 13 über f(t) dt, also die mittlere Rate auf [13+h; 13].\n\nAuf beiden Abschnitten ist u = |t−13| ≤ |h|. Außerdem gilt 0 ≤ u/(1+u²) ≤ u, weil der Nenner mindestens 1 ist. Also ist\n\n17 ≤ f(t) ≤ 17 + |h|.\n\nDamit liegt auch die mittlere Rate zwischen 17 und 17 + |h|. Für h → 0 geht sie von beiden Seiten gegen 17, also ist **I_a'(13) = 17 = f(13)** (Liter je Minute), unabhängig von a.\n\nDer Betrag macht zwar einen Knick in f, das stört aber nicht, weil f dort trotzdem stetig ist.\n\n**B. Ventilwechsel**\n\nDer Wechsel sei bei t = w mit der Menge M₀. Weil die Stücke ohne Lücke anschließen, gilt:\n\n- 3s vorher: M₀ − 23·3s = M₀ − 69s\n- s nachher: M₀ + 31s\n\nSteigung der Verbindungsgeraden: (31s + 69s)/(4s) = **25** (Liter je Minute).\n\nDas Vorgehen ist **nicht richtig**. Der Wert 25 kommt zwar für jedes kleine s heraus, ist aber nur ein gewichtetes Mittel: 3/4 · 23 + 1/4 · 31 = 25. Von links ist der Grenzwert des Differenzenquotienten 23, von rechts 31. Die beiden sind verschieden, die Mengenfunktion hat dort einen Knick, und **eine momentane Rate beim Wechsel gibt es nicht**. Mit anderen Ablesezeiten käme auch etwas anderes heraus, z. B. bei s vorher und s nachher der Wert 27.\n\n**C. Zweite Leitung**\n\nRate: q(x) = G'(x) = **2(x − 15) = 2x − 30** für 9 ≤ x ≤ 21 (an den Rändern einseitig).\n\nStartmarke a: Die Bilanz bis x ist I_a(x) = G(x) − G(a). Mit G(20) = 25 + 40 = 65 folgt\n\n65 − G(a) = 9, also G(a) = 56, also (a − 15)² = 16.\n\nDamit ist **a = 11 oder a = 19**. Beide liegen in [9; 21].\n\nWeitere gibt es nicht, weil die quadratische Gleichung genau diese zwei Lösungen hat. Das gilt für den Zeitraum des Heftes, außerhalb davon ist über die Rate nichts bekannt.\n\nProbe: G(11) = 16 + 40 = 56 und G(19) = 56.\n\n**D. Zwei Hefte**\n\nF und G sind Stammfunktionen derselben Rate (ich setze voraus, auf dem ganzen Zeitraum von 22 bis 29). Dann ist (F − G)' = 0, also F − G konstant. Bei Minute 24 sind beide bekannt:\n\nF − G = 47 − 16 = 31.\n\nAlso ist F(29) = G(29) + 31 = 41 + 31 = 72, und die Bilanz ist\n\nF(29) − F(22) = 72 − 38 = **34 Liter**.\n\nKontrolle durch Aufteilen: (F(24) − F(22)) + (G(29) − G(24)) = 9 + 25 = 34.\n\nDer Vorschlag 41 − 38 = 3 ist falsch, weil er Werte aus zwei verschiedenen Stammfunktionen abzieht. Die Konstante 31 hebt sich dabei nicht weg.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung beherrschst du die Prüfungsaufgabe, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast beide Richtungen behandelt, die mittlere Rate mit $17\\le f(t)\\le 17+\\lvert h\\rvert$ eingeschlossen und $I_a'(13)=17$ Liter je Minute gefolgert. |\n| **B** | 3 / 3 | Die Steigung $25$ stimmt. Du hast sie zu Recht als momentane Rate abgelehnt, weil die einseitigen Steigungen $23$ und $31$ verschieden sind. |\n| **C** | 3 / 3 | $q(x)=2x-30$ und beide Startmarken $11$ und $19$ stimmen. Die quadratische Gleichung schließt weitere aus. |\n| **D** | 3 / 3 | Du hast die beiden Hefte am gemeinsamen Zeitpunkt abgeglichen und $34$ Liter erhalten. Den Vorschlag $41-38$ hast du richtig widerlegt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr.\n- **B:** Dein Gegenbeispiel mit gleichen Abständen, das $27$ ergibt, zeigt gut, dass die $25$ nur von den gewählten Ablesezeiten abhängt.\n- **C:** Zwei Startmarken liefern dieselbe Bilanz, weil die Rate vor Minute $15$ negativ und danach positiv ist. Die Flüsse dazwischen heben sich auf.\n\nAls nächstes Thema folgt die natürliche Logarithmusfunktion als Stammfunktion von $\\frac1x$.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die natürliche Logarithmusfunktion als Stammfunktion von 1/x nutzen (LK)\n\nEs geht um eine Lücke, die dir beim Integrieren begegnet. Mit der Potenzregel\n\n$$\\int x^n\\,\\mathrm dx=\\frac{x^{n+1}}{n+1}+C$$\n\nfindest du Stammfunktionen für viele Potenzen. Bei $f(x)=\\dfrac1x=x^{-1}$ versagt sie aber, weil du durch $-1+1=0$ teilen müsstest. Trotzdem liegt unter dem Graphen zwischen $x=1$ und $x=2$ eine ganz normale Fläche.\n\n**Was meinst du:** Welche Funktion $F$ hat für $x>0$ die Ableitung $F'(x)=\\dfrac1x$, und wie könntest du das begründen? Denk dabei daran, dass $\\ln$ die Umkehrfunktion von $e^x$ ist.\n\nEine Vermutung oder ein halber Gedanke reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f180645-37ce-5b6b-8a36-ad7b31168b1a"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung ist F(x) = ln(x), weil ln die Umkehrfunktion von e^x ist.\n\nBegründen würde ich es so: Für x > 0 gilt e^(ln x) = x. Wenn ich beide Seiten ableite, bekomme ich links mit der Kettenregel e^(ln x) · (ln x)' und rechts 1. Also ist x · (ln x)' = 1 und damit (ln x)' = 1/x.",
+   "coach": [
+    "Richtig, und deine Begründung ist sauber. Du leitest die Identität $e^{\\ln x}=x$ auf beiden Seiten ab und nutzt $e^{\\ln x}=x$ danach noch einmal, um $(\\ln x)'=\\tfrac1x$ zu erhalten. Vorausgesetzt ist dabei nur, dass $\\ln$ für $x>0$ differenzierbar ist. Damit gilt:\n\n$$\\int \\frac1x\\,\\mathrm dx=\\ln(x)+C \\qquad (x>0)$$\n\nJetzt wende das an:\n\n**Zwei Hälften eines Pflanzstreifens**\n\nEin Pflanzstreifen hat an der Stelle $x$ die Breite $\\dfrac{14}{x}$, alle Längen in Metern. Er reicht von $x=6$ bis $x=24$.\n\nWo teilst du ihn quer, damit die beiden Flächen gleich groß sind? Begründe, auf welcher Seite der Längenmitte der Schnitt liegt.\n\nSchreib deinen Rechenweg mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Begründung für $(\\ln x)'=\\tfrac1x$ war richtig.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert, weil das Anwenden beim Integrieren noch fehlt. Wenn du weitermachst, starte über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/) und sag kurz, was du schon gelöst hast.\n\nBis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die natürliche Logarithmusfunktion als Stammfunktion von 1/x nutzen (LK)\n\n**Worum es geht:** Für $x^2$ oder $x^{-3}$ findest du eine Stammfunktion mit der Potenzregel:\n\n$$\\int x^n\\,\\mathrm dx=\\frac{x^{n+1}}{n+1}+C$$\n\nBei $f(x)=\\frac1x=x^{-1}$ versagt sie, weil im Nenner $-1+1=0$ stünde. Trotzdem liegt unter dem Graphen, etwa zwischen $x=1$ und $x=3$, eine ganz normale Fläche. Es muss also eine Funktion geben, deren Ableitung $\\frac1x$ ist.\n\n**Deine erste Idee:** Welche Funktion könnte das für $x>0$ sein, und wie könntest du das begründen? Ein Tipp: Denk an das, was du über die Umkehrfunktion von $e^x$ weißt.\n\nEine Vermutung reicht völlig. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär es mir“. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f180645-37ce-5b6b-8a36-ad7b31168b1a"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das ist der natürliche Logarithmus, also $F(x)=\\ln(x)$ für $x>0$, weil $\\ln$ die Umkehrfunktion von $e^x$ ist.\n\nBegründen würde ich das so: Für $x>0$ gilt $e^{\\ln x}=x$. Ich leite beide Seiten ab, links mit der Kettenregel:\n\n$$e^{\\ln x}\\cdot(\\ln x)'=1$$\n\nWegen $e^{\\ln x}=x$ steht da $x\\cdot(\\ln x)'=1$, also $(\\ln x)'=\\frac1x$.\n\nKurzer Check an der Stelle $x=1$: Die Steigung von $\\ln x$ ist dort 1. Das passt zu $\\frac11=1$ und zur Steigung 1 von $e^x$ bei $x=0$, gespiegelt an $y=x$.",
+   "coach": [
+    "**Das stimmt, und deine Begründung ist sauber.** Du leitest $e^{\\ln x}=x$ auf beiden Seiten ab und löst nach $(\\ln x)'$ auf. Damit ist $\\ln$ für $x>0$ eine Stammfunktion von $\\frac1x$. Auch dein Check bei $x=1$ passt.\n\nEine kleine Ergänzung: Die Kettenregel setzt voraus, dass $\\ln$ überhaupt ableitbar ist. Das liefert die Spiegelung, die du erwähnst: Aus der Tangente an $e^x$ mit Steigung ungleich null wird eine Tangente an $\\ln x$.\n\nJetzt kannst du die Beziehung anwenden:\n\n**Zwei Hälften eines Pflanzstreifens**\n\nEin Pflanzstreifen hat an der Stelle $x$ die Breite $14/x$, alle Längen in Metern. Er reicht von $x=6$ bis $x=24$. Wo teilst du ihn quer, damit die beiden Flächen gleich groß sind? Begründe, auf welcher Seite der Längenmitte der Schnitt liegt.\n\nSchreib deinen Rechenweg und deine Begründung in deinen eigenen Worten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zuerst die Gesamtfläche, mit $\\ln$ als Stammfunktion von $\\frac1x$:\n\n$$A=\\int_6^{24}\\frac{14}{x}\\,\\mathrm dx=14(\\ln 24-\\ln 6)=14\\ln 4\\approx 19{,}41\\text{ m}^2$$\n\nDer Schnitt bei $x=a$ soll die Fläche halbieren:\n\n$$14(\\ln a-\\ln 6)=7\\ln 4$$\n$$\\ln\\frac a6=\\tfrac12\\ln 4=\\ln 2$$\n$$a=12$$\n\nMan teilt also bei $x=12$ m.\n\n**Lage zur Längenmitte:** Die Mitte liegt bei $\\frac{6+24}{2}=15$, der Schnitt also links davon, näher am Anfang bei $x=6$.\n\n**Begründung:** Die Breite $14/x$ nimmt mit wachsendem $x$ ab, der Streifen ist also links breiter als rechts. Würde man bei 15 schneiden, hätte das linke Stück bei gleicher Länge (9 m) überall größere Breiten und damit mehr als die halbe Fläche. Deshalb muss der Schnitt nach links rücken.\n\n**Check:** Links ist die Fläche $14\\ln\\frac{12}{6}=14\\ln 2$, rechts $14\\ln\\frac{24}{12}=14\\ln 2$, jeweils etwa $9{,}70\\text{ m}^2$. Beide sind gleich groß.",
+   "coach": [
+    "**Sehr gut gelöst: Schnitt bei $x=12$ m, Rechnung und Begründung stimmen.**\n\n- Du hast die Stammfunktion richtig eingesetzt und aus der halben Fläche die unbekannte Grenze bestimmt.\n- Deine Begründung trifft den Kern: Beide Seiten von $x=15$ sind 9 m lang, aber links ist der Streifen überall breiter. Also liegt dort mehr als die halbe Fläche.\n- Interessant ist auch, dass $12$ das geometrische Mittel der Grenzen ist, denn $\\sqrt{6\\cdot 24}=12$. Das liegt daran, dass bei $1/x$ nur das Verhältnis der Grenzen zählt: $12:6=24:12$.\n\n**Aus meiner Sicht beherrschst du das Lernziel, und es ist als gemeistert gespeichert.**\n\nAls Nächstes stehen 2 fällige Karteikarten aus dieser Einheit an, danach kannst du das nächste Thema wählen. Sollen wir mit den Karten weitermachen, oder hast du noch Fragen zum Logarithmus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dfc6aea5-9fef-5406-bcd5-e8d80d051abb"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind 2 Karteikarten fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "4432ce77-0da4-55d3-8144-6309fc15cdc4",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, es ist eine Prüfung.\n\nDein aktives Lernziel: Flächen im Pflanzplan\n\nDie Prüfung läuft wie eine Klassenarbeit: Bearbeite alle Teile selbstständig und gib sie **einmal gemeinsam** ab. Vorher prüfe ich nichts und gebe keine Hinweise. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nIm Pflanzplan läuft die Länge waagerecht nach rechts. Längen und Breiten sind Maßzahlen in Metern, Flächen Maßzahlen in Quadratmetern.\n\n**A.** Ein Randstreifen hat für $x>0$ die Breite $11/x$. Für $x\\ge 11$ soll $S(x)=11\\ln(x)-11\\ln(11)$ seine Fläche von der Stelle $11$ bis zur Stelle $x$ angeben. Prüfe, ob das stimmt. Begründe auch die Ableitung des Logarithmus, die du dabei benutzt.\n\n**B.** Ein anderes Beet liegt zwischen den Rändern $y=(x^2+26)/x$ und $y=x-7$ für $13\\le x\\le 26$. Um wie viel ist seine Fläche größer als die eines Rechtecks der Höhe $7$ über demselben Abschnitt? Gib den Unterschied exakt in Quadratmetern an und begründe ihn.\n\n**C.** Zwei Abschnitte einer Bahn der Breite $c/x$ mit $c>0$ beginnen bei $u$ und $v$, wobei $0<u<v$. Beide sollen gleich lang und gleich groß sein. Prüfe, ob das bei positiver Abschnittslänge möglich ist, und begründe dein Urteil für jede solche Länge. Falls es nicht möglich ist, gib an, welcher Abschnitt bei gleicher Länge die größere Fläche hat.\n\n**D.** Eine Bahn der Breite $29/x$ reicht von $x=8$ bis $x=63$. Sie ist bis auf eine zusammenhängende Lücke der Länge $22$ bepflanzt. Die bepflanzten Teile haben zusammen den Inhalt $29\\ln(49/16)$. Wo beginnt und endet die Lücke? Begründe, ob eine weitere Lage möglich ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dfc6aea5-9fef-5406-bcd5-e8d80d051abb"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dfc6aea5-9fef-5406-bcd5-e8d80d051abb"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f180645-37ce-5b6b-8a36-ad7b31168b1a"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Randstreifen**\n\nZuerst zur Ableitung: Für $x>0$ gilt $e^{\\ln x}=x$. $\\ln$ ist ableitbar, weil er die Umkehrfunktion von $e^x$ ist (Spiegelung an $y=x$, die Steigung von $e^x$ ist nie null). Ich leite beide Seiten mit der Kettenregel ab:\n\n$$e^{\\ln x}\\cdot(\\ln x)'=1\\;\\Rightarrow\\; x\\cdot(\\ln x)'=1\\;\\Rightarrow\\;(\\ln x)'=\\frac1x$$\n\nDamit ist $S'(x)=\\frac{11}{x}$, denn $11\\ln 11$ ist eine Konstante. Das ist genau die Breite. Außerdem ist $S(11)=0$.\n\n**Ergebnis:** $S$ stimmt. Nach dem Hauptsatz ist $S(x)=\\int_{11}^{x}\\frac{11}{t}\\,\\mathrm dt$.\n\n**B. Beet**\n\nOberer minus unterer Rand:\n\n$$\\frac{x^2+26}{x}-(x-7)=x+\\frac{26}{x}-x+7=7+\\frac{26}{x}$$\n\nDas ist auf $[13;26]$ positiv, also liegt der erste Rand immer oben.\n\n$$A=\\int_{13}^{26}\\left(7+\\frac{26}{x}\\right)\\mathrm dx=7\\cdot 13+26(\\ln 26-\\ln 13)=91+26\\ln 2$$\n\nDas Rechteck hat den Inhalt $7\\cdot 13=91$.\n\n**Unterschied:** $26\\ln 2\\text{ m}^2\\approx 18{,}02\\text{ m}^2$. Er kommt daher, dass das Beet an jeder Stelle um $\\frac{26}{x}$ breiter als 7 ist.\n\n**C. Zwei gleich lange Abschnitte**\n\nSei $L>0$ die gemeinsame Länge. Der Abschnitt ab $u$ hat die Fläche\n\n$$A(u)=c\\,(\\ln(u+L)-\\ln u)=c\\ln\\left(1+\\frac Lu\\right)$$\n\nund entsprechend $A(v)=c\\ln\\left(1+\\frac Lv\\right)$.\n\nWegen $0<u<v$ gilt $\\frac Lu>\\frac Lv$. Da $\\ln$ streng monoton wächst und $c>0$ ist, folgt $A(u)>A(v)$.\n\n**Ergebnis:** Gleich lang und gleich groß ist für kein $L>0$ möglich. Der Abschnitt, der bei $u$ beginnt (weiter links), hat immer die größere Fläche.\n\n**D. Lücke**\n\nGesamtfläche: $29\\ln\\frac{63}{8}$\n\nFläche der Lücke:\n\n$$29\\ln\\frac{63}{8}-29\\ln\\frac{49}{16}=29\\ln\\frac{63\\cdot 16}{8\\cdot 49}=29\\ln\\frac{18}{7}$$\n\nDie Lücke geht von $a$ bis $a+22$, wobei sie in der Bahn liegen muss, also $8\\le a\\le 41$:\n\n$$29\\ln\\frac{a+22}{a}=29\\ln\\frac{18}{7}$$\n$$1+\\frac{22}{a}=\\frac{18}{7}$$\n$$\\frac{22}{a}=\\frac{11}{7}\\;\\Rightarrow\\;a=14$$\n\n**Ergebnis:** Die Lücke beginnt bei $x=14$ und endet bei $x=36$.\n\n**Keine weitere Lage:** Nach C (mit $L=22$ und $c=29$) wird die Fläche eines Abschnitts fester Länge streng kleiner, je weiter rechts er beginnt. Jede Fläche kommt also höchstens bei einem Anfang vor.\n\n**Probe:** Bepflanzt sind die Teile von 8 bis 14 und von 36 bis 63:\n$29\\ln\\frac{14}{8}+29\\ln\\frac{63}{36}=29\\ln\\left(\\frac74\\cdot\\frac74\\right)=29\\ln\\frac{49}{16}$ ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht beherrschst du „Flächen im Pflanzplan“, und das ist als gemeistert gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** | 3 / 3 | Du hast $(\\ln x)'=\\frac1x$ aus der Umkehrbeziehung begründet, statt die Regel nur zu zitieren, und $S(11)=0$ geprüft. |\n| **B** | 3 / 3 | Der Unterschied $26\\ln 2\\text{ m}^2$ ist richtig, exakt und mit Einheit, und folgt sauber aus den beiden Rändern. |\n| **C** | 3 / 3 | Dein Vergleich der Verhältnisse $1+\\frac Lu>1+\\frac Lv$ gilt für jedes $L>0$. Die Richtung des Unterschieds hast du benannt. |\n| **D** | 3 / 3 | Die Lücke von $x=14$ bis $x=36$ stimmt, die Eindeutigkeit ist begründet und die Probe geht auf. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie argumentiert mit der an $y=x$ gespiegelten Tangente. Dein Weg über die Kettenregel ist gleichwertig.\n- **C:** Alternativ reicht ein punktweiser Vergleich: In gleichem Abstand vom Anfang ist der linke Abschnitt immer breiter.\n- **D:** Die Eindeutigkeit folgt auch direkt, weil $b=\\frac{18}{7}a$ und $b-a=22$ nur ein Paar zulassen. Dein Rückgriff auf C ist ebenfalls schlüssig.\n\nAls Nächstes steht **„Rotationskörper mit Integralen untersuchen (LK)“** an. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+      "expectedStateVersion": 23,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dfc6aea5-9fef-5406-bcd5-e8d80d051abb",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 12.5
+   }
+  }
+ ]
+}

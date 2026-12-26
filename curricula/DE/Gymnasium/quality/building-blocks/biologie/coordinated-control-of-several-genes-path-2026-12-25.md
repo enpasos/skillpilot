@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:a35126c0f5622130ebc51d96cbf3b2ae775fce1a3212e3f87c7a56a9394eef93
+Edition: sha256:7c3fe636a50f7e88b0b72893d67849c053ced1afde35a47fbc0051692b0b2189
 
 Path:
+- Goal text: confirmed. Goal 1 (operon and epigenetics: how cells control transcription) is taught, practised and tested in A1 and A2. EN matches.
 - Goal 1: walkable. lac operon (one promoter, one mRNA, own translation starts that can differ in rate, repressor, allolactose) and methylation with chromatin packing are correct; the exercise follows.
 - Goal 2: walkable. Activator at separate genes and controlled comparison; 48:12=4 and 15:45=1/3 checked.
 

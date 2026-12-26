@@ -1,0 +1,1083 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3827bb10-a789-53cd-9b6c-9721c0f15435",
+ "label": "the-inner-derivative-when-differentiating-exponentials",
+ "title": "Die innere Steigung beim Ableiten von Exponentialfunktionen",
+ "taskId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+ "contentSha256": "sha256:5608e00723d3de36031b24f97d6edb76bab0737eb2571f4351f06d0927cf1b5f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 31,
+   "firstGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+     "completed": true,
+     "turn": 32,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+     "completed": true,
+     "turn": 37,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 5,
+   "stoppedAtGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a54e939df120762249dc3589f59939735295751386134cf061e75fad27e02318",
+    "rubricRevision": "sha256:a6af0fca0fa41faaecd6aad7cbbacb9bd11e5ef2a8e824c3a2d6a77f9f4882d3",
+    "fingerprint": "sha256:c75d76dd691cb658416fe0826bf4f4d6cfdbc86d66765b88bd5a337e3f3325ea",
+    "passedAt": "2026-12-25T17:02:39.437081Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 39,
+   "taskCoverage": 1,
+   "handedInTurn": 40,
+   "evaluatedInTurn": 40,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 40,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 40,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a54e939df120762249dc3589f59939735295751386134cf061e75fad27e02318",
+    "rubricRevision": "sha256:a6af0fca0fa41faaecd6aad7cbbacb9bd11e5ef2a8e824c3a2d6a77f9f4882d3",
+    "fingerprint": "sha256:c75d76dd691cb658416fe0826bf4f4d6cfdbc86d66765b88bd5a337e3f3325ea",
+    "passedAt": "2026-12-25T17:02:39.437081Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+   "toTitle": "Periodische Realsituationen mit Sinus- und Kosinusfunktionen modellieren und Modelle variieren",
+   "to": {
+    "block": "modelling-tides-and-time-windows-with-a-sine-curve",
+    "unitId": "155c3fcf-4b9f-5506-aa93-5f080ec0808e"
+   },
+   "turn": 41,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:00:31.086Z",
+   "endedAt": "2026-12-25T17:01:13.022Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:01:13.593Z",
+   "endedAt": "2026-12-25T17:02:57.113Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c3c057a3-caf9-44a5-ae60-639e3119e94a": "Ableitungen von $e^x$ und $a^x$ verwenden",
+  "858113c5-e53b-57bb-b01f-ba95c3ddcb6f": "Ableitungen elementarer Funktionen berechnen",
+  "6bce8322-73af-5ff8-a9fc-120262c9daef": "Wie schnell wird der Weg auf der Karte schmaler?",
+  "7f11ffe0-7c43-4507-9101-50374a60b0e8": "Periodische Realsituationen mit Sinus- und Kosinusfunktionen modellieren und Modelle variieren",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln",
+  "ecd13e54-ab0e-550f-9400-66e13306635d": "Trigonometrische Gleichungen lösen"
+ },
+ "cost": {
+  "coachUsd": 0.6678,
+  "learnerUsd": 0.086,
+  "totalUsd": 0.7538
+ },
+ "startedAt": "2026-12-25T17:00:31.086Z",
+ "finishedAt": "2026-12-25T17:02:57.113Z",
+ "transcript": [
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen von $e^x$ und $a^x$ verwenden\n\nHier geht es darum, die beiden Ableitungen in Aufgaben anzuwenden und die Ergebnisse richtig zu deuten: Was sagt eine Steigung zu einem Zeitpunkt aus, und was nicht?\n\n**Gleiche Höhe, gleiche Steigung?**\n\nZwei Anzeigen starten bei $16$. Nach $t$ Sekunden zeigen sie\n$$P(t)=16\\cdot 2^t \\qquad\\text{und}\\qquad Q(t)=16e^t.$$\n\nZur Erinnerung: $\\ln(a)$ ist der Exponent, für den $e^{\\ln(a)}=a$ gilt. Für $a>0$ gilt $(a^t)'=\\ln(a)\\cdot a^t$.\n\n1. Vergleiche die Steigungen beim Start.\n2. Eine Person behauptet, die Steigung von $P$ sei zu diesem Zeitpunkt $16$, weil der Wert in einer Sekunde um $16$ wächst. Wie prüfst du das?\n\nVersuch es einfach mit deinen ersten Überlegungen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "858113c5-e53b-57bb-b01f-ba95c3ddcb6f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen von $e^x$ und $a^x$ verwenden\n\nEs geht darum, wie steil eine Exponentialkurve in einem einzelnen Moment ist und was die Basis damit zu tun hat. Probier es an diesem Beispiel aus:\n\n**Gleiche Höhe, gleiche Steigung?**\n\nZwei Anzeigen starten bei $16$. Nach $t$ Sekunden zeigen sie\n\n$$P(t)=16\\cdot 2^t \\qquad\\text{und}\\qquad Q(t)=16e^t.$$\n\nDie Zahl $\\ln(a)$ ist der Exponent, für den $e^{\\ln(a)}=a$ gilt. Für $a>0$ gilt $(a^t)'=\\ln(a)\\cdot a^t$.\n\n1. Vergleiche die Steigungen beim Start.\n2. Eine Person behauptet, die Steigung von $P$ sei zu diesem Zeitpunkt $16$, weil der Wert in einer Sekunde um $16$ wächst. Wie prüfst du das?\n\nSchreib deinen Ansatz auf, auch wenn er noch unfertig ist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "858113c5-e53b-57bb-b01f-ba95c3ddcb6f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Ansatz:\n\n**1. Steigungen beim Start**\n\nIch benutze $(a^t)'=\\ln(a)\\cdot a^t$, die 16 bleibt als Faktor davor.\n\n- $P'(t)=16\\cdot\\ln 2\\cdot 2^t$, also $P'(0)=16\\ln 2\\approx 11{,}09$\n- $Q'(t)=16\\cdot e^t$ (weil $\\ln e=1$), also $Q'(0)=16$\n\nBeide starten bei 16, aber $Q$ ist am Start steiler als $P$. Das passt, weil $e\\approx 2{,}72$ größer als 2 ist.\n\n**2. Die Behauptung zu $P$**\n\nDie 16 ist nur die *durchschnittliche* Änderung in der ersten Sekunde:\n\n$$\\frac{P(1)-P(0)}{1}=32-16=16$$\n\nDie Steigung beim Start ist aber die momentane Änderung. Zum Prüfen nehme ich ein ganz kleines Zeitintervall:\n\n$$\\frac{P(0{,}001)-P(0)}{0{,}001}=\\frac{16\\cdot(2^{0{,}001}-1)}{0{,}001}\\approx 11{,}09$$\n\nDas passt zu $16\\ln 2$, also stimmt die Behauptung nicht. Weil die Kurve immer steiler wird, ist der Durchschnitt über die ganze Sekunde größer als die Steigung ganz am Anfang.",
+   "coach": [
+    "Stimmt alles, und du hast es selbstständig gelöst:\n\n- **Beide Steigungen:** $P'(0)=16\\ln 2\\approx 11{,}09$ und $Q'(0)=16$. Du hast auch die Besonderheit der Basis $e$ genutzt: Wegen $\\ln e=1$ fällt der zusätzliche Faktor weg.\n- **Behauptung widerlegt:** Du hast die durchschnittliche Änderung über eine Sekunde sauber von der momentanen Änderung am Start getrennt.\n- **Kontrolle und Begründung:** Dein kleines Zeitintervall bestätigt $16\\ln 2$ näherungsweise. Weil die Kurve immer steiler wird, liegt der Durchschnitt über der Anfangssteigung.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, **es ist gespeichert**.\n\nAls Nächstes ist **„Ableitungen elementarer Funktionen berechnen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "858113c5-e53b-57bb-b01f-ba95c3ddcb6f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen elementarer Funktionen berechnen\n\nJetzt geht es darum, am Aufbau eines Terms zu erkennen, welche Ableitungsregel passt.\n\n**Woran erkennst du die passende Ableitungsregel?**\n\nDu kennst die Steigung als Grenzwert. Ableitungsregeln fassen zusammen, was beim Bilden dieses Grenzwerts herauskommt:\n\n- Eine Zahl als konstanter Funktionswert hat die Steigung null.\n- Für eine Potenz mit natürlichem Exponenten $n\\ge 1$ gilt $(x^n)'=n x^{n-1}$.\n- Die Zahl $e\\approx 2{,}718$ ist so gewählt, dass $(e^x)'=e^x$ gilt.\n- Die Steigungen von Summanden werden addiert, konstante Faktoren bleiben stehen.\n\nZwei Modelle für ein Signal lauten\n\n$$P(t)=3t^2+2t^3-1 \\qquad\\text{und}\\qquad E(t)=3e^t-1.$$\n\n1. Bestimme die beiden Änderungsraten. Begründe für jeden Summanden, welche Regel du wählst.\n2. Ein Teammitglied benutzt bei beiden Modellen die Potenzregel. Woran erkennst du den Fehler? Achte darauf, welche Rolle $t$ in den Termen spielt.\n3. Wie unterscheiden sich die Raten beim Start bei $t=0$?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7f11ffe0-7c43-4507-9101-50374a60b0e8"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Zum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, denn eine Lernsitzung gilt nur 24 Stunden.\n\nBis bald und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen elementarer Funktionen berechnen\n\nKurz zur Erinnerung: Die Ableitung gibt die Steigung an, die du schon als Grenzwert des Differenzenquotienten kennst. Ableitungsregeln sind die Abkürzung dafür:\n\n| Baustein | Ableitung |\n|---|---|\n| Konstante | $0$ |\n| Potenz $x^n$ (natürliches $n \\ge 1$) | $n x^{n-1}$ |\n| $e^x$ (mit $e \\approx 2{,}718$) | $e^x$ |\n\nSummanden leitest du einzeln ab, konstante Faktoren bleiben stehen.\n\n**Woran erkennst du die passende Ableitungsregel?**\n\nZwei Modelle für ein Signal lauten\n\n$$P(t)=3t^2+2t^3-1 \\qquad\\text{und}\\qquad E(t)=3e^t-1$$\n\n1. Bestimme die beiden Änderungsraten und begründe für jeden Summanden, welche Regel du nimmst.\n2. Ein Teammitglied benutzt bei beiden Modellen die Potenzregel. Erkläre, woran du den Fehler erkennst. Achte darauf, welche Rolle die Zeit $t$ in den beiden Termen spielt.\n3. Wie unterscheiden sich die Raten beim Start, also bei $t=0$?\n\nProbier es einfach, auch wenn du noch unsicher bist. Wenn du lieber erst ein erklärtes Beispiel möchtest, sag Bescheid. Falls du an diesem Ziel schon einmal gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7f11ffe0-7c43-4507-9101-50374a60b0e8"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Änderungsraten**\n\n$P(t)=3t^2+2t^3-1$\n\n- $3t^2$: Potenzregel, die 3 bleibt stehen: $3\\cdot 2t = 6t$\n- $2t^3$: auch Potenzregel: $2\\cdot 3t^2 = 6t^2$\n- $-1$: Konstante, wird $0$\n\nAlso $P'(t)=6t+6t^2$.\n\n$E(t)=3e^t-1$\n\n- $3e^t$: Regel für $e^x$, der Faktor 3 bleibt stehen: $3e^t$\n- $-1$: Konstante, wird $0$\n\nAlso $E'(t)=3e^t$.\n\n**2. Der Fehler**\n\nBei $P$ steht $t$ unten in der Basis und die Hochzahl ist eine feste Zahl, da passt die Potenzregel. Bei $E$ ist es umgekehrt: Die Basis $e$ ist fest und $t$ steht im Exponenten. Deshalb darf man da nicht die Potenzregel nehmen. Mit ihr käme so etwas wie $3t\\cdot e^{t-1}$ raus, was falsch ist.\n\n**3. Start bei $t=0$**\n\n$P'(0)=6\\cdot 0+6\\cdot 0^2=0$\n\n$E'(0)=3\\cdot e^0=3$\n\nDas erste Signal ändert sich am Anfang also gerade gar nicht (waagrechte Tangente), das zweite steigt schon mit der Rate 3.\n\nKurze Kontrolle: Für $t>0$ sind beide Raten positiv, das passt dazu, dass beide Terme mit $t$ größer werden.",
+   "coach": [
+    "**Alles richtig.** Du hast die Regeln passend gewählt und sauber begründet, und beide Startraten stimmen. Besonders gut ist, wie du den Fehler an der Stelle von $t$ festmachst: in der Basis oder im Exponenten.\n\nZum Abschluss des Ziels fehlt noch der Fall, dass statt $x$ allein ein **linearer Ausdruck** in der Klammer oder im Exponenten steht. Dann leitest du wie gewohnt ab und multiplizierst zusätzlich mit der Steigung des Inneren (Kettenregel). Ein Beispiel:\n\n$$\\big((5x+1)^2\\big)' = 2\\,(5x+1)\\cdot 5$$\n\n**Jetzt du:**\n\n**a)** Leite ab und erkläre kurz deine Schritte:\n$$G(x)=(x-4)^3+2e^{3x+1}$$\n\n**b)** Vergleiche $u(x)=e^{2x-6}$ und $v(x)=e^{2x}-6$. Was bewirkt die $-6$ jeweils für die Höhe und für die Steigung des Graphen?\n\n**c)** Wie musst du $m$ wählen, damit $K(x)=e^{2x-6}+mx$ bei $x=3$ eine waagrechte Tangente hat?\n\n**d)** Zwei Kurvenstücke sollen bei $x=0$ ohne Sprung und ohne Knick aneinander anschließen:\n- für $x\\le 0$: $f(x)=x^2+4x+3$\n- für $x\\ge 0$: $g(x)=a\\,e^{2x}+b$\n\nBestimme $a$ und $b$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** $G(x)=(x-4)^3+2e^{3x+1}$\n\n- $(x-4)^3$: Potenzregel mal Steigung des Inneren (die ist 1): $3(x-4)^2\\cdot 1$\n- $2e^{3x+1}$: $e$-Funktion bleibt, mal innere Steigung 3, der Faktor 2 bleibt stehen: $2e^{3x+1}\\cdot 3=6e^{3x+1}$\n\nAlso $G'(x)=3(x-4)^2+6e^{3x+1}$.\n\n**b)**\n- $u(x)=e^{2x-6}=e^{2(x-3)}$: Die $-6$ verschiebt den Graphen von $e^{2x}$ um 3 nach rechts. Man kann auch schreiben $u(x)=e^{-6}\\cdot e^{2x}$. An derselben Stelle $x$ werden also Höhe **und** Steigung mit $e^{-6}$ multipliziert, also viel kleiner: $u'(x)=2e^{2x-6}$.\n- $v(x)=e^{2x}-6$: Die $-6$ verschiebt den Graphen um 6 nach unten. Die Höhe ist überall um 6 kleiner, die Steigung bleibt gleich: $v'(x)=2e^{2x}$.\n\n**c)** $K'(x)=2e^{2x-6}+m$\n\nWaagrechte Tangente heißt $K'(3)=0$: $2e^0+m=0$, also $m=-2$.\n\n**d)** Ohne Sprung heißt gleicher Funktionswert, ohne Knick heißt gleiche Steigung bei $x=0$.\n\n- $f(0)=3$ und $f'(x)=2x+4$, also $f'(0)=4$\n- $g(0)=a+b$ und $g'(x)=2a\\,e^{2x}$, also $g'(0)=2a$\n\nSteigung: $2a=4$, also $a=2$.\nWert: $a+b=3$, also $b=1$.\n\nProbe: $g(x)=2e^{2x}+1$ hat $g(0)=3$ und $g'(0)=4$. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).**\n\n- **a)** Beide inneren Steigungen stimmen.\n- **b)** Du hast klar getrennt: Die $-6$ im Exponenten skaliert Höhe und Steigung, die $-6$ dahinter ändert nur die Höhe.\n- **c)** $m=-2$ ist richtig aus $K'(3)=0$ bestimmt.\n- **d)** Du hast „ohne Sprung“ und „ohne Knick“ sauber in zwei Bedingungen übersetzt und das Ergebnis selbst geprüft.\n\nDamit ist **„Ableitungen elementarer Funktionen berechnen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nIn dieser Einheit ist außerdem **1 Lernkarte** fällig. Danach wäre als Nächstes die Prüfungsaufgabe **„Wie schnell wird der Weg auf der Karte schmaler?“** vorgeschlagen.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu den Ableitungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6bce8322-73af-5ff8-a9fc-120262c9daef"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Bearbeite sie im Lernkarten-Fenster: erst selbst antworten, dann aufdecken und ehrlich bewerten.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit dem nächsten Schritt weiter. Falls bei dir kein Fenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-q1",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie schnell wird der Weg auf der Karte schmaler?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alles in **einer** Abgabe ab. Vorher gebe ich keine Hinweise und kein Feedback.\n\n---\n\nEine digitale Karte zeigt die Breite eines Wegs in Bildpunkten. Die Einstellung $z$ gibt an, wie weit die Karte verkleinert ist. Du kannst $z$ stufenlos erhöhen. Exakte Terme genügen.\n\n**A.** Welchen Faktor $a$ pro ganzem Schritt verwendet eine Ansicht, deren Breite stetig exponentiell abnimmt und bei $38$ Bildpunkten die momentane Steigung $-19$ Bildpunkte je Einstelleinheit hat? Wie viele Bildpunkte gehen beim nächsten ganzen Schritt verloren, und warum unterscheidet sich das vom Betrag der angegebenen Steigung?\n\n**B.** Zwei andere Ansichten verwenden $P(z)=30e^{-z/6}$ und $Q(z)=54e^{-z/3}$ für $z\\ge0$. Für welche Einstellungen verliert die Ansicht, die am Start breiter ist, momentan mehr Bildpunkte je Einstelleinheit als die andere? Bestimme die Grenze und begründe, ob sie dazugehört. Gilt dieselbe Rangfolge, wenn du die Ansichten bei gleicher Breite statt bei gleicher Einstellung vergleichst? Begründe deine Antwort.\n\n**C.** Vor dem Start der Ansicht $Q$ soll das kurze Kurvenstück $C(z)=b(z+1)^3-6(z+1)^2+d$ für $-1\\le z\\le0$ anschließen. Bestimme die Konstanten $b$ und $d$ so, dass das Kurvenstück beim Übergang dieselbe Breite und dieselbe Steigung wie $Q$ hat. Zeige am Aufbau des Terms, wie du die Steigung des Kurvenstücks findest. Welche gemeinsame Breite ergibt sich?\n\n**D.** Eine weitere Ansicht hat die Breite $21e^{-z/7}$. Am Start sollen acht Bildpunkte hinzukommen, während die momentane Steigung bei jeder Einstellung erhalten bleibt. Ein Entwurf ergänzt eine Konstante $c$ im Exponenten, ein anderer addiert acht nach dem Potenzieren. Bestimme $c$ passend zur geforderten Startbreite. Welcher Entwurf erfüllt die ganze Vorgabe? Begründe am Term."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6bce8322-73af-5ff8-a9fc-120262c9daef"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f11ffe0-7c43-4507-9101-50374a60b0e8"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Stetig exponentiell heißt $f(z)=B\\cdot a^z=B\\,e^{kz}$ mit $k=\\ln a$.\n\n- Ableitung (innere Steigung $k$): $f'(z)=k\\cdot f(z)$\n- Mit $f=38$ und $f'=-19$: $k\\cdot 38=-19$, also $k=-\\tfrac12$\n- Faktor pro Schritt: $a=e^{-1/2}\\approx 0{,}607$\n- Verlust beim nächsten ganzen Schritt: $38-38e^{-1/2}=38\\,(1-e^{-1/2})\\approx 14{,}95$ Bildpunkte\n\nDas ist weniger als 19, weil $-19$ nur die Steigung an diesem einen Punkt ist. Während des Schritts wird die Breite kleiner, und damit wird auch der Betrag der Steigung $\\tfrac12 f(z)$ kleiner.\n\n**B.** Am Start ist $P(0)=30$ und $Q(0)=54$, also ist $Q$ breiter.\n\n- $P'(z)=-5e^{-z/6}$ und $Q'(z)=-18e^{-z/3}$\n- $Q$ verliert momentan mehr, wenn $18e^{-z/3}>5e^{-z/6}$ ist\n- Mal $e^{z/3}$ und durch 5 (beides positiv): $3{,}6>e^{z/6}$\n- Also $z<6\\ln(3{,}6)\\approx 7{,}69$\n\nDie Lösung ist $0\\le z<6\\ln(3{,}6)$. Die Grenze gehört nicht dazu, weil dort beide gleich viel verlieren und nicht eine mehr.\n\nBei gleicher Breite $W$:\n\n- $P$: $|P'|=\\tfrac16 P=\\tfrac W6$\n- $Q$: $|Q'|=\\tfrac13 Q=\\tfrac W3$\n\nDie Rangfolge gilt dann nicht genauso: $Q$ verliert bei jeder gemeinsamen Breite ($0<W\\le 30$) doppelt so viel wie $P$, es gibt also keine Grenze mit Wechsel. Bei gleicher Einstellung ist $Q$ für große $z$ schon viel schmaler als $P$ und verliert deshalb dort weniger.\n\n**C.** Der Term besteht aus Potenzen von $(z+1)$. Ich nehme die Potenzregel mal innere Steigung 1, die Faktoren bleiben stehen, und die Konstante $d$ fällt weg:\n\n$C'(z)=3b(z+1)^2-12(z+1)$\n\n- Gleiche Steigung bei $z=0$: $C'(0)=3b-12$ und $Q'(0)=-18$, also $b=-2$\n- Gleiche Breite: $C(0)=b-6+d$ und $Q(0)=54$, also $-2-6+d=54$ und $d=62$\n\nDie gemeinsame Breite am Übergang ist **54 Bildpunkte**.\n\n**D.** Die ursprüngliche Startbreite ist 21, gefordert sind $21+8=29$.\n\n- $21e^{0+c}=29$, also $e^c=\\tfrac{29}{21}$ und $c=\\ln\\tfrac{29}{21}\\approx 0{,}323$\n- Entwurf 1: $21e^{-z/7+c}=29e^{-z/7}$, Ableitung $-\\tfrac{29}{7}e^{-z/7}$\n- Entwurf 2: $21e^{-z/7}+8$, Ableitung $-3e^{-z/7}$\n- Original: Ableitung $-3e^{-z/7}$\n\nNur **Entwurf 2** erfüllt die ganze Vorgabe. Die addierte 8 fällt beim Ableiten weg, die Steigung bleibt also bei jeder Einstellung gleich. Die Konstante $c$ im Exponenten wirkt dagegen als Faktor $\\tfrac{29}{21}$: Die Startbreite stimmt zwar, aber auch jede Steigung wird mit diesem Faktor multipliziert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Damit ist **„Wie schnell wird der Weg auf der Karte schmaler?“** nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Aus $38k=-19$ hast du $a=e^{-1/2}$ bestimmt und den Verlust von rund $14{,}95$ Bildpunkten richtig erklärt. |\n| **B** | 3 / 3 | Du hast die Grenze $6\\ln(3{,}6)\\approx 7{,}69$ hergeleitet, sie begründet ausgeschlossen und die beiden Vergleiche sauber getrennt. |\n| **C** | 3 / 3 | $b=-2$ und $d=62$ folgen aus beiden Bedingungen, die Breite von 54 Bildpunkten stimmt. |\n| **D** | 3 / 3 | $c=\\ln\\frac{29}{21}$ stimmt, und du hast klar gezeigt, dass $c$ skaliert, während die addierte 8 die Steigung nicht ändert. |\n\n**Zur Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. In B betrachtet sie das Verhältnis $\\frac{|Q'(z)|}{|P'(z)|}=\\frac{18}{5}e^{-z/6}$. Es fällt streng von über 1 auf unter 1, deshalb gibt es genau einen Wechsel. Das ist eine elegante Alternative zu deiner Ungleichung.\n\nAls Nächstes ist **„Periodische Realsituationen mit Sinus- und Kosinusfunktionen modellieren und Modelle variieren“** vorgeschlagen. Wollen wir damit weitermachen, oder möchtest du erst noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6bce8322-73af-5ff8-a9fc-120262c9daef",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7f11ffe0-7c43-4507-9101-50374a60b0e8"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Periodische Realsituationen mit Sinus- und Kosinusfunktionen modellieren und Modelle variieren\n\nVorgänge, die sich regelmäßig wiederholen, etwa Schaukeln, Gezeiten oder Drehbewegungen, lassen sich so beschreiben:\n\n$$h(t)=d+a\\sin\\big(b(t-c)\\big)\\quad\\text{oder mit }\\cos$$\n\n- $d$: Mittellage\n- $a$: Ausschlag (Amplitude)\n- $b=\\frac{2\\pi}{T}$: Winkelzuwachs je Zeiteinheit, wobei $T$ die Periode ist\n- $c$: Verschiebung in der Zeit\n\nDer Sinus startet bei null in der Mitte und steigt, der Kosinus startet ganz oben.\n\n**Der Kopf beim Nicken**\n\nEin Spielzeugvogel nickt im Modell sinusförmig. Zu Beginn ist sein Schnabel am tiefsten, $24\\,\\mathrm{mm}$ über dem Tisch. Er schwingt um die Höhe $34\\,\\mathrm{mm}$ und nickt alle $16\\,\\mathrm{s}$ einmal.\n\n1. Gib einen exakten Höhenterm an und begründe ihn mit Startlage, Ausschlag und Takt.\n2. Beschreibe den Graphen durch fünf Punkte im Abstand einer Viertelperiode, angefangen beim Start.\n3. Was ändert sich am Term, wenn der Vogel bei gleichem Takt und gleicher Mitte nur noch halb so weit ausschlägt?\n\nProbier es selbst. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest oder an diesem Ziel schon gearbeitet hast, sag mir kurz, was du davon bereits kannst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ecd13e54-ab0e-550f-9400-66e13306635d"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.5
+   }
+  }
+ ]
+}

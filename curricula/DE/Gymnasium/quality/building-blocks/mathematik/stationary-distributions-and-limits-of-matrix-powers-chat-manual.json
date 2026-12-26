@@ -1,0 +1,2059 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ca710fe1-b73d-50c4-a6f9-599b334bcd6d",
+ "label": "stationary-distributions-and-limits-of-matrix-powers",
+ "title": "Stabile Verteilungen und Grenzwerte von Matrixpotenzen",
+ "taskId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+ "contentSha256": "sha256:6e1377f5a162c01b792f38d5918a752edfc5a12359e6e59df7b5d48b44b6138c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7fbe87646182825923431d5aeec4a1989cd710a6e191668457d4aba828921ff4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "long-term-behaviour-of-exponential-and-power-functions",
+   "stationary-distributions-and-limits-of-matrix-powers",
+   "reading-sums-and-products-from-two-graphs",
+   "the-chain-rule-when-the-inner-derivative-varies",
+   "linear-independence-of-vectors",
+   "the-centroid-as-the-average-of-three-vertex-positions",
+   "the-natural-logarithm-and-the-boundary-of-its-domain",
+   "strictly-increasing-functions-and-horizontal-tangents",
+   "two-growth-forecasts-based-on-uncertain-measurements"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 131,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-lk/manual/walk-manual-transcript-131.json",
+   "finalSha256": "sha256:e530029b87af3a33234207351bc31519b27772a9e01ff45fc9fd11a67eb7675a",
+   "sha256": "sha256:0b664c37d25df501e84db08bde42c57312b9f18f51b6d6df8a56995ebe2eacc7",
+   "bytes": 450012,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 135,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+     "completed": true,
+     "turn": 19,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+     "completed": true,
+     "turn": 21,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+     "completed": true,
+     "turn": 26,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+     "completed": true,
+     "turn": 31,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8b885220-9985-52f1-a236-449d2f897acc",
+     "completed": true,
+     "turn": 33,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 8,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 23,
+   "conversation": 3,
+   "stoppedAtGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+   "masteredBlockGoals": 4,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 24,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:e7ac01dd6ebf59f94ffd9d4b0b450516d8e28e34eb0f201f491b2606e234691e",
+    "rubricRevision": "sha256:68a1f9da7854794b4d739f62d7909a4812e5733809d08a968c986aeebfad6ca0",
+    "fingerprint": "sha256:a9475016ab783ff74b7e7126eb6cdc6b1f75254f04de120af4d7152de01c62fe",
+    "passedAt": "2026-12-25T18:14:50.872241Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 34,
+   "taskCoverage": 1,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:e7ac01dd6ebf59f94ffd9d4b0b450516d8e28e34eb0f201f491b2606e234691e",
+    "rubricRevision": "sha256:68a1f9da7854794b4d739f62d7909a4812e5733809d08a968c986aeebfad6ca0",
+    "fingerprint": "sha256:a9475016ab783ff74b7e7126eb6cdc6b1f75254f04de120af4d7152de01c62fe",
+    "passedAt": "2026-12-25T18:14:50.872241Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+   "toTitle": "Eigenschaften von Funktionssummen graphisch begründen (LK)",
+   "to": {
+    "block": "reading-sums-and-products-from-two-graphs",
+    "unitId": "1c2e1d12-829f-588d-83c9-14acc7fda03b"
+   },
+   "turn": 36,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 27,
+   "goalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "8b885220-9985-52f1-a236-449d2f897acc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 34,
+   "goalId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:08:06.761Z",
+   "endedAt": "2026-12-25T18:11:22.159Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:11:23.355Z",
+   "endedAt": "2026-12-25T18:15:12.293Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "33c6e64c-5955-5b07-85d4-74a97b19dd56": "Matrixpotenzen in Übergangsprozessen deuten",
+  "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf": "Stabile Zustände mithilfe von Fixvektoren bestimmen",
+  "0de1e45c-aea9-5e53-932a-027dcf509efa": "Matrixpotenzen für langfristige Übergangsprozesse nutzen (LK)",
+  "922d89fc-1cbd-56e9-ac5d-5cb59085de6c": "Grenzprozesse und Grenzmatrizen interpretieren (LK)",
+  "4bc6cc77-3d20-5d27-a74a-8efb0a038d17": "Langfristige Entwicklung von Übergangsprozessen (LK)",
+  "f9c24dd8-eaa5-5395-8679-820c1a74e7b7": "Strategien nach Kriterien vergleichen (LK)",
+  "95aa25c9-bf7f-53ee-bde2-df67cad3d46b": "Strategien optimieren (LK)",
+  "8b885220-9985-52f1-a236-449d2f897acc": "Entscheidungen begründet treffen (LK)",
+  "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e": "Ocker und Blau im Wechsel",
+  "ebc41c8b-5754-5161-9b07-f4525b9fd9b4": "Eigenschaften von Funktionssummen graphisch begründen (LK)",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie",
+  "c23c4364-b5ea-513a-9d78-76bf7f113d1b": "Visualisierung für komplexe Situation entwerfen (LK)"
+ },
+ "cost": {
+  "coachUsd": 1.5843,
+  "learnerUsd": 0.2975,
+  "totalUsd": 1.8818
+ },
+ "startedAt": "2026-12-25T18:08:06.761Z",
+ "finishedAt": "2026-12-25T18:15:12.293Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig.\n\nMöchtest du zuerst die Karte bearbeiten, oder direkt mit **„Matrixpotenzen in Übergangsprozessen deuten“** anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Matrixpotenzen in Übergangsprozessen deuten\n\n**Zuerst zur Wahl:** In dieser Einheit ist 1 Lernkarte fällig. Du kannst mit ihr anfangen oder direkt ins Lernziel einsteigen.\n\n**Einstieg ins Lernziel:** Eine Übergangsmatrix sagt dir, was in *einem* Schritt passiert. Was passiert aber nach zwei Schritten, ohne jede Runde einzeln durchzurechnen?\n\nBei einer Sortierung wechseln Marken in jeder Runde zwischen zwei Fächern, links und rechts:\n\n$$M=\\frac{1}{12}\\begin{pmatrix}9&4\\\\3&8\\end{pmatrix}$$\n\nDie Spalten stehen für „von links, von rechts“, die Zeilen für „nach links, nach rechts“. Von den linken Marken bleiben also $\\tfrac{9}{12}$ links, und $\\tfrac{3}{12}$ wechseln nach rechts.\n\n**Deine erste Idee:** Eine Marke liegt am Anfang **links**. Auf welchen Wegen kann sie nach **zwei** Runden **rechts** liegen, und wie groß ist der Anteil insgesamt?\n\nSchreib einfach, wie du vorgehen würdest, auch wenn du unsicher bist. Wenn dir das Thema neu ist, erkläre ich es dir erst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du schon gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich steige direkt ein: Es gibt zwei Wege, links → links → rechts und links → rechts → rechts, und entlang jedes Weges multipliziere ich die Anteile und addiere dann. Das gibt 9/12 · 3/12 + 3/12 · 8/12 = 27/144 + 24/144 = 51/144 = 17/48, also etwa 35 %.",
+   "coach": [
+    "**Richtig, 17/48 ≈ 35 %.** Du hast beide Wege gefunden, entlang jedes Weges multipliziert und dann addiert. Genau diese Rechnung steckt in der Matrix $M^2 = M\\cdot M$: Deine Zahl ist dort der Eintrag **unten links**, also „Start links, nach zwei Runden rechts“.\n\n**Nächste Aufgabe: jetzt die ganze Matrix**\n\nEin Lesegerät stuft Streifen als **kurz** oder **lang** ein. Bei jeder erneuten Lesung gilt für die Einstufung\n\n$$T=\\frac17\\begin{pmatrix}5&1\\\\2&6\\end{pmatrix}$$\n\nDie Reihenfolge ist kurz, lang. Die Spalten geben die bisherige Einstufung an, die Zeilen die neue.\n\n1. Berechne die Zweischrittmatrix $T^2$ vollständig.\n2. Welcher Anteil der anfangs als **lang** eingestuften Streifen gilt nach zwei Durchgängen als **kurz**? Erkläre, wie dieser Anteil zustande kommt.\n3. Am Anfang sind 70 % aller Streifen als kurz und 30 % als lang eingestuft. Welcher Anteil gilt nach zwei Durchgängen als kurz?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zeile mal Spalte, der Faktor wird zu 1/49:\n\n$$T^2=\\frac{1}{49}\\begin{pmatrix}5\\cdot5+1\\cdot2 & 5\\cdot1+1\\cdot6\\\\ 2\\cdot5+6\\cdot2 & 2\\cdot1+6\\cdot6\\end{pmatrix}=\\frac{1}{49}\\begin{pmatrix}27&11\\\\22&38\\end{pmatrix}$$\n\nProbe: Jede Spalte ergibt 49/49 = 1.\n\n**2.** Gesucht ist der Eintrag oben rechts (Start lang, nach zwei Durchgängen kurz): **11/49 ≈ 22,4 %**.\nEr setzt sich aus zwei Wegen zusammen:\n- lang → kurz → kurz: 1/7 · 5/7 = 5/49\n- lang → lang → kurz: 6/7 · 1/7 = 6/49\n\nZusammen sind das 11/49.\n\n**3.** Ich gewichte die erste Zeile von T² mit den Startanteilen:\n0,7 · 27/49 + 0,3 · 11/49 = (18,9 + 3,3)/49 = 22,2/49 = **111/245 ≈ 45,3 %**\n\nProbe in Einzelschritten: Nach einem Durchgang sind (5 · 0,7 + 0,3)/7 = 3,8/7 kurz und 3,2/7 lang. Nach dem zweiten sind (5 · 3,8 + 3,2)/49 = 22,2/49 kurz. Das passt.",
+   "coach": [
+    "**Alle drei Teile stimmen. Das Lernziel „Matrixpotenzen in Übergangsprozessen deuten“ hast du gemeistert, und es ist gespeichert.**\n\n- **T²:** Die Matrix ist richtig, und die Spaltensummen sind eine gute Probe.\n- **11/49:** Du hast den richtigen Eintrag gewählt und ihn mit beiden Zwischenwegen erklärt.\n- **Gemischter Start:** 111/245 ≈ 45,3 % stimmt. Du hast beide Spalten mit den Startanteilen gewichtet und das Ergebnis in Einzelschritten bestätigt.\n\nIn dieser Einheit ist noch **1 Lernkarte fällig**, die würde ich dir zuerst anbieten. Danach geht es mit **„Stabile Zustände mithilfe von Fixvektoren bestimmen“** weiter: Gibt es eine Verteilung, die sich durch einen weiteren Schritt nicht mehr ändert?\n\nMagst du so weitermachen, oder hast du erst noch Fragen zu den Matrixpotenzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "33c6e64c-5955-5b07-85d4-74a97b19dd56",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann zuerst die fällige Lernkarte: Die Übung dazu ist gestartet. Beantworte und bewerte die Karte dort, nicht hier im Chat.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit **„Stabile Zustände mithilfe von Fixvektoren bestimmen“** los. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "370abd23-cb2e-5e1b-87b9-242a28e0760d",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stabile Zustände mithilfe von Fixvektoren bestimmen\n\nBisher hast du eine Verteilung Schritt für Schritt weiterentwickelt. Jetzt suchst du eine Verteilung, die nach einem Schritt **wieder genauso dasteht**. Ein solcher Vektor heißt **Fixvektor**:\n\n$$M\\vec v=\\vec v$$\n\n**Deine Aufgabe**\n\nIn einem Modell für eine Tafel gibt es 2170 Felder. In jeder Runde wird ein Siebtel der leeren Felder belegt, und ein Drittel der belegten Felder wird frei.\n\n1. Bestimme die stabilen Bestände an leeren und belegten Feldern.\n2. Erkläre, was bei dieser Verteilung in einer Runde passiert. Ändert sich dann gar nichts mehr?\n\nProbier es mit deinem eigenen Ansatz. Wenn du nicht weißt, wie du anfangen sollst, rechne ich dir zuerst ein anderes Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0de1e45c-aea9-5e53-932a-027dcf509efa"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich nehme die Reihenfolge leer, belegt. Von den leeren Feldern bleiben 6/7 leer und 1/7 wird belegt. Von den belegten wird 1/3 frei und 2/3 bleiben belegt:\n\n$$M=\\begin{pmatrix}6/7 & 1/3\\\\ 1/7 & 2/3\\end{pmatrix},\\qquad M\\begin{pmatrix}L\\\\B\\end{pmatrix}=\\begin{pmatrix}L\\\\B\\end{pmatrix}$$\n\nDie erste Zeile lautet 6/7 · L + 1/3 · B = L, also 1/3 · B = 1/7 · L und damit 7B = 3L. Die zweite Zeile liefert dieselbe Gleichung. Deshalb brauche ich noch die Gesamtzahl L + B = 2170.\n\nAus B = 3/7 · L folgt 10/7 · L = 2170, also **L = 1519 leere** und **B = 651 belegte** Felder.\n\nProbe: 6/7 · 1519 + 1/3 · 651 = 1302 + 217 = 1519, und 1519 + 651 = 2170.\n\n**2.** Es ändert sich schon etwas. In jeder Runde werden 1519/7 = 217 leere Felder belegt und gleichzeitig 651/3 = 217 belegte Felder frei. Einzelne Felder wechseln also ihren Zustand, aber weil in beide Richtungen gleich viele wechseln, bleiben die Bestände gleich.",
+   "coach": [
+    "**Alles richtig.** Du hast die Fixgleichung aufgestellt, gesehen, dass sie allein nur das Verhältnis festlegt, und mit der Gesamtzahl 1519 und 651 bestimmt. Auch die Deutung passt: In beide Richtungen wechseln je 217 Felder, deshalb bleiben die Bestände stabil, obwohl einzelne Felder ihren Zustand ändern.\n\nJetzt noch ein Schritt weiter, mit **drei Zuständen** und mit **Anteilen** statt Anzahlen.\n\n**Aufgabe: Leihräder**\n\nLeihräder stehen an den Stationen A, B und C. Von Tag zu Tag gilt in dieser Reihenfolge (Spalten: von, Zeilen: nach):\n\n$$M=\\frac{1}{10}\\begin{pmatrix}8&1&1\\\\1&7&3\\\\1&2&6\\end{pmatrix}$$\n\n1. Bestimme die stabile Verteilung der Räder als Anteile.\n2. Deute dein Ergebnis für Station B. Was gilt für die Räder, die dort an einem Tag abgehen und ankommen?\n3. Angenommen, am Anfang stehen **alle** Räder an Station A. Kannst du allein aus deiner Rechnung schließen, dass sich die Verteilung mit der Zeit der stabilen annähert? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich setze v = (a, b, c) und löse M·v = v. Mal 10 und alles auf eine Seite gebracht:\n\n- I: −2a + b + c = 0\n- II: a − 3b + 3c = 0\n- III: a + 2b − 4c = 0\n\nIII ergibt sich aus den anderen beiden (III = −I − II), deshalb brauche ich noch a + b + c = 1.\n\nAus I folgt b + c = 2a, also 3a = 1 und **a = 1/3**. Aus II folgt b − c = 1/9. Zusammen mit b + c = 2/3 ergibt das **b = 7/18** und **c = 5/18**.\n\nDie stabile Verteilung ist also v = (6, 7, 5)/18, das sind etwa 33,3 % an A, 38,9 % an B und 27,8 % an C.\n\nProbe mit der ersten Zeile: (8·6 + 7 + 5)/180 = 60/180 = 6/18. Das passt.\n\n**2.** In der stabilen Verteilung stehen an B immer 7/18 aller Räder, aber nicht immer dieselben.\n\n- Abgang von B: (1/10 + 2/10) · 7/18 = 21/180\n- Zugang nach B: 1/10 · 6/18 (von A) + 3/10 · 5/18 (von C) = 6/180 + 15/180 = 21/180\n\nPro Tag gehen also genauso viele Räder von B weg, wie dort ankommen, nämlich 7/60 ≈ 11,7 % aller Räder.\n\n**3.** Nein, allein aus der Rechnung nicht. M·v = v sagt nur: *Wenn* die Verteilung v erreicht ist, bleibt sie so. Es sagt nichts darüber, ob man vom Start (1, 0, 0) aus dorthin kommt. Bei der Matrix, die zwei Zustände einfach vertauscht, ist z. B. (0,5; 0,5) stabil, aber vom Start (1, 0) springt die Verteilung immer nur hin und her.\n\nMan braucht also ein zusätzliches Argument. Hier sind alle Einträge von M positiv, und soweit ich weiß, nähert sich die Verteilung dann bei jedem Start der einzigen stabilen Verteilung an. Das folgt aber aus diesem Satz und nicht aus meiner Fixvektor-Rechnung.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Stabile Zustände mithilfe von Fixvektoren bestimmen“ hast du gemeistert, und es ist gespeichert.**\n\n- **Fixvektor:** (6, 7, 5)/18 stimmt, mit der Summe eins als zusätzlicher Bedingung.\n- **Deutung:** An B gehen pro Tag 7/60 aller Räder ab, und genauso viele kommen an.\n- **Grenzen der Rechnung:** Das war besonders stark. Du hast „stabil“ von „wird erreicht“ getrennt und mit der Vertauschungsmatrix ein passendes Gegenbeispiel gegeben. Dein Satz stimmt auch: Sind alle Einträge einer Übergangsmatrix positiv, nähert sich die Verteilung von jedem Start aus der einzigen stabilen Verteilung.\n\nDeine dritte Antwort führt direkt zum nächsten Thema, **„Matrixpotenzen für langfristige Übergangsprozesse nutzen“**: Wie kommt man mit Potenzen von M der langfristigen Entwicklung auf die Spur?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Fixvektoren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d893e63-d7de-52d9-8bcb-f48f47d1ccbf",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0de1e45c-aea9-5e53-932a-027dcf509efa"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Matrixpotenzen für langfristige Übergangsprozesse nutzen (LK)\n\nBeim Fixvektor hast du gefragt, welche Verteilung stehen bleibt. Jetzt schaust du, **wie** sich ein Prozess über viele Schritte entwickelt. Du musst dafür nicht jeden Zustand einzeln ausrechnen, denn Potenzen lassen sich zusammensetzen: $M^{a+b}=M^a\\cdot M^b$.\n\n**Deine Aufgabe**\n\nEine automatische Prüfung stuft eine Naht als **hell** oder **dunkel** ein. Bei unverändertem Licht gilt für jeden weiteren Durchgang, in der Reihenfolge hell, dunkel (Spalten: von, Zeilen: nach):\n\n$$T=\\frac15\\begin{pmatrix}1&4\\\\4&1\\end{pmatrix}$$\n\n1. Berechne die Matrix für **fünf** Durchgänge, und zwar mit möglichst wenigen Matrixmultiplikationen.\n2. Deute **einen** Eintrag der Matrix für **vier** Durchgänge im Zusammenhang.\n3. Wie entwickelt sich die Einstufung auf lange Sicht? Vergleiche dafür deine Potenzen und beschreibe, was dir auffällt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4bc6cc77-3d20-5d27-a74a-8efb0a038d17"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich brauche nur drei Multiplikationen: erst T², dann T⁴ = T²·T², dann T⁵ = T⁴·T.\n\n$$T^2=\\frac1{25}\\begin{pmatrix}17&8\\\\8&17\\end{pmatrix},\\qquad T^4=\\frac1{625}\\begin{pmatrix}353&272\\\\272&353\\end{pmatrix},\\qquad T^5=\\frac1{3125}\\begin{pmatrix}1441&1684\\\\1684&1441\\end{pmatrix}$$\n\nProbe: In T⁵ ergibt jede Spalte 1441 + 1684 = 3125.\n\n**2.** Der Eintrag unten links in T⁴ ist 272/625 ≈ 43,5 %. Von den Nähten, die anfangs als hell eingestuft sind, gelten nach vier weiteren Durchgängen etwa 43,5 % als dunkel.\n\n**3.** Die Diagonaleinträge (hell bleibt hell, dunkel bleibt dunkel) sind nacheinander:\n\n- T: 20 %\n- T²: 68 %\n- T⁴: 56,48 %\n- T⁵: 46,11 %\n\nSie nähern sich 50 %, und die anderen Einträge entsprechend auch. Dabei liegen sie abwechselnd darunter (ungerade Potenzen) und darüber (gerade Potenzen).\n\nDas sieht man an der Differenz der beiden Einträge in einer Spalte: Sie ist (−3/5)ⁿ, bei T⁵ zum Beispiel (1441 − 1684)/3125 = −243/3125. Weil der Betrag von −3/5 kleiner als 1 ist, geht die Differenz gegen 0. Da die Spaltensumme immer 1 ist, gilt also\n\n$$T^n\\to\\begin{pmatrix}0{,}5&0{,}5\\\\0{,}5&0{,}5\\end{pmatrix}$$\n\nAuf lange Sicht ist es also fast egal, wie eine Naht am Anfang eingestuft war: Etwa die Hälfte gilt als hell und die Hälfte als dunkel. Einzelne Nähte wechseln dabei trotzdem weiter ihre Einstufung.",
+   "coach": [
+    "**Alles richtig.** Du bist mit drei Multiplikationen zu T⁵ gekommen und hast den Eintrag auf die Ausgangsgruppe bezogen. Mit $(-3/5)^n\\to 0$ hast du den Grenzwert nicht nur vermutet, sondern begründet.\n\nEine Situation fehlt für dieses Ziel noch: ein Prozess, bei dem man aus einem Zustand **nicht mehr zurückkommt**.\n\n**Aufgabe: Reparaturaufträge**\n\nAufträge sind entweder **offen** oder **erledigt**. In jeder Woche wird ein Viertel der offenen Aufträge erledigt, und erledigte Aufträge bleiben erledigt. Neue kommen nicht dazu. Am Anfang sind 80 % aller Aufträge offen und 20 % schon erledigt.\n\n1. Welcher Anteil **aller** Aufträge ist nach **8 Wochen** erledigt? Arbeite mit Matrixpotenzen.\n2. Darfst du hier für die höheren Potenzen einen einzelnen Matrixeintrag für sich potenzieren? Begründe, auch im Vergleich mit der Matrix T von eben.\n3. Was passiert auf lange Sicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Reihenfolge offen, erledigt (Spalten: von, Zeilen: nach). Ich quadriere dreimal, um auf M⁸ zu kommen:\n\n$$M=\\begin{pmatrix}3/4&0\\\\1/4&1\\end{pmatrix},\\quad M^2=\\begin{pmatrix}9/16&0\\\\7/16&1\\end{pmatrix},\\quad M^4=\\begin{pmatrix}81/256&0\\\\175/256&1\\end{pmatrix},\\quad M^8=\\begin{pmatrix}6561/65536&0\\\\58975/65536&1\\end{pmatrix}$$\n\nErledigt nach 8 Wochen: 0,8 · 58975/65536 + 0,2 · 1 ≈ **0,9199, also etwa 92,0 %**.\n\nProbe über die offenen Aufträge: 0,8 · (3/4)⁸ ≈ 0,8 · 0,1001 = 0,0801, und 1 − 0,0801 = 0,9199.\n\n**2.** Beim Eintrag oben links (offen → offen) darf ich das: In Mⁿ steht dort einfach (3/4)ⁿ. Ein Auftrag, der nach n Wochen offen ist, kann nur jede Woche offen geblieben sein, weil es von „erledigt“ keinen Weg zurück gibt. Auch die 1 unten rechts bleibt 1, und oben rechts bleibt 0.\n\nFür den Eintrag unten links geht das nicht: (1/4)⁸ wäre fast 0, richtig ist aber 1 − (3/4)⁸ ≈ 90 %. Es gibt nämlich mehrere Wege, je nachdem, in welcher Woche der Auftrag erledigt wird.\n\nBei T geht es gar nicht so, weil man den Zustand verlassen und wieder zurückkommen kann. (1/5)² = 4 % wäre nur der Weg „immer hell“, in T² steht aber 17/25 = 68 %, weil hell → dunkel → hell dazukommt.\n\n**3.** (3/4)ⁿ geht gegen 0, also\n\n$$M^n\\to\\begin{pmatrix}0&0\\\\1&1\\end{pmatrix}$$\n\nAuf lange Sicht nähert sich der Anteil der erledigten Aufträge 100 %, unabhängig von der Startverteilung. Im Modell wird er bei 80 % offenen Aufträgen am Anfang aber nach keiner endlichen Wochenzahl genau 100 %.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Matrixpotenzen für langfristige Übergangsprozesse nutzen“ hast du gemeistert, und es ist gespeichert.**\n\n- **Anteil nach 8 Wochen:** 92,0 % stimmt. Du hast den gemischten Start berücksichtigt und über die offenen Aufträge gegengeprüft.\n- **Einzelne Einträge potenzieren:** Du hast genau getrennt. Es klappt beim Eintrag offen → offen, weil es keinen Rückweg gibt, aber nicht unten links und erst recht nicht bei T.\n- **Langfristig:** Die Grenzmatrix stimmt, ebenso dein Hinweis, dass 100 % nur angenähert und nie genau erreicht werden.\n\nDu hast eben schon zweimal eine Grenzmatrix bestimmt. Als Nächstes kommt genau das ausdrücklich dran: **„Grenzprozesse und Grenzmatrizen interpretieren“**.\n\nPasst es, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0de1e45c-aea9-5e53-932a-027dcf509efa",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "922d89fc-1cbd-56e9-ac5d-5cb59085de6c"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grenzprozesse und Grenzmatrizen interpretieren (LK)\n\nEine **Grenzmatrix** $G$ liegt vor, wenn mit wachsendem $n$ *jeder* Eintrag von $M^n$ gegen einen festen Wert strebt. Jetzt geht es darum, wann es sie gibt und was sie über den Prozess verrät.\n\n**Deine Aufgabe**\n\nDrei Prozesse mit je zwei Zuständen (Spalten: von, Zeilen: nach):\n\n$$A=\\frac14\\begin{pmatrix}3&2\\\\1&2\\end{pmatrix},\\qquad B=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix},\\qquad C=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$$\n\nStell dir vor:\n- **A:** Ein Gerät ist „bereit“ oder „gestört“ und kann von Tag zu Tag wechseln.\n- **B:** Ein Speicherbit ist „aus“ oder „an“ und bleibt, wie es ist.\n- **C:** Eine Lampe ist „hell“ oder „dunkel“ und schaltet in jedem Takt um.\n\n1. Gibt es jeweils eine Grenzmatrix? Wenn ja, gib sie an und begründe sie. Wenn nein, begründe auch das.\n2. Deute bei A den Eintrag **unten links** der Grenzmatrix.\n3. Bei welchem Prozess ist der Start auf lange Sicht „vergessen“? Woran erkennst du das an der Grenzmatrix?\n4. Jemand beobachtet bei C nur den Start „halb hell, halb dunkel“ und sagt: „Die Verteilung ist stabil, also gibt es eine Grenzmatrix.“ Was antwortest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4bc6cc77-3d20-5d27-a74a-8efb0a038d17"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grenzmatrizen**\n\n**A:** Ja. Für den Fixvektor gilt in der ersten Zeile 3/4 · a + 1/2 · b = a, also a = 2b. Mit a + b = 1 ist das (2/3, 1/3).\n\nDass er auch von jedem Start aus erreicht wird, sehe ich so: Ist p der Anteil „bereit“, dann ist der neue Anteil 3/4 · p + 1/2 · (1 − p) = 1/2 + p/4. Daraus folgt p_neu − 2/3 = 1/4 · (p − 2/3). Der Abstand zu 2/3 wird also in jedem Schritt geviertelt und geht gegen 0. Das gilt auch für die reinen Starts (1, 0) und (0, 1), und die ergeben die Spalten von Aⁿ:\n\n$$G_A=\\begin{pmatrix}2/3&2/3\\\\1/3&1/3\\end{pmatrix}$$\n\n**B:** Ja. B ist die Einheitsmatrix, also ist Bⁿ = B für jedes n, und damit ist G_B = B.\n\n**C:** Nein. C² ist die Einheitsmatrix, also ist Cⁿ = C bei ungeradem n und Cⁿ = E bei geradem n. Jeder Eintrag springt immer zwischen 0 und 1 und strebt gegen keinen festen Wert.\n\n**2. Eintrag unten links bei A**\nEr ist 1/3: Ein Gerät, das anfangs bereit ist, ist nach sehr vielen Tagen mit einer Wahrscheinlichkeit von etwa 33 % gestört. Bei vielen solchen Geräten ist dann etwa ein Drittel gestört.\n\n**3. Vergessener Start**\nNur bei A. Die beiden Spalten von G_A sind gleich, deshalb kommt für jeden Startvektor (p, 1 − p) dasselbe heraus, nämlich (2/3, 1/3). Bei B gibt es zwar auch eine Grenzmatrix, aber ihre Spalten sind verschieden: Der Start bleibt vollständig erhalten.\n\n**4. Zur Aussage über C**\nDas stimmt nicht. (0,5; 0,5) ist ein Fixvektor, weil beim Umschalten beide Hälften nur die Plätze tauschen. Für eine Grenzmatrix müssen aber alle Einträge von Cⁿ konvergieren, also muss die Entwicklung für **jeden** Start einen Grenzwert haben. Beim Start (1, 0) wechselt die Verteilung ständig zwischen (0, 1) und (1, 0). Ein einzelner stabiler Start sagt darüber nichts aus.",
+   "coach": [
+    "**Alle vier Antworten stimmen. Das Lernziel „Grenzprozesse und Grenzmatrizen interpretieren“ hast du gemeistert, und es ist gespeichert.**\n\n- **A:** Du hast nicht nur den Fixvektor berechnet, sondern auch gezeigt, dass er erreicht wird: Der Abstand zu 2/3 viertelt sich in jedem Schritt. Damit brauchst du hier keinen zitierten Satz mehr.\n- **B und C:** Du hast sauber unterschieden. B hat eine Grenzmatrix, merkt sich aber den Start. C hat gar keine.\n- **Aussage über C:** Ein einzelner stabiler Start sagt nichts über die Konvergenz von Cⁿ.\n\nAls Nächstes kommt **„Langfristige Entwicklung von Übergangsprozessen“**. Dort führst du Matrixpotenzen, Grenzprozesse und Grenzmatrizen in einer Untersuchung zusammen.\n\nMagst du damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "922d89fc-1cbd-56e9-ac5d-5cb59085de6c",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4bc6cc77-3d20-5d27-a74a-8efb0a038d17"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Langfristige Entwicklung von Übergangsprozessen (LK)\n\nHier führst du alles zusammen: Potenzen, Grenzprozess und Grenzmatrix. Dabei untersuchst du eine ganze Familie von Prozessen auf einmal.\n\n**Deine Aufgabe**\n\nZwischen zwei Gruppen wechselt in jeder Etappe **derselbe Anteil $p$** in beide Richtungen, mit $0\\le p\\le 1$.\n\n1. Aus einem Vorsprung der ersten Gruppe von **42 Prozentpunkten** wird nach **einer** Etappe ein **Rückstand** von 21 Prozentpunkten. Bestimme $p$. Untersuche, was auf lange Sicht passiert, und begründe die Grenzmatrix für alle Starts.\n2. In einem zweiten Modell derselben Art sind von 50 Prozentpunkten Vorsprung nach **zwei** Etappen noch 8 Prozentpunkte Vorsprung übrig. Kannst du $p$ damit eindeutig bestimmen? Was müsstest du sonst noch wissen?\n3. Für welche $p$ nähert sich **jeder** Start der Verteilung halb und halb? Was passiert bei den übrigen Werten, und gibt es dort eine Grenzmatrix?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f9c24dd8-eaa5-5395-8679-820c1a74e7b7"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Für das nächste Mal startest du auf [skillpilot.com](https://skillpilot.com/) einfach wieder mit **„Lernen starten“**.\n\nSchöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Langfristige Entwicklung von Übergangsprozessen (LK)\n\nEs geht darum, was mit einem Übergangsprozess passiert, wenn man ihn immer weiter laufen lässt, und was das im Sachzusammenhang bedeutet.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst? Wenn nicht, starte direkt mit dieser Aufgabe.\n\n**Ein Vorsprung wechselt das Vorzeichen**\n\nIn einem Modell wandert je Etappe derselbe Anteil $p$ zwischen zwei Gruppen in beide Richtungen. Aus einem Vorsprung der ersten Gruppe von $42$ Prozentpunkten wird nach einer Etappe ein Rückstand von $21$ Prozentpunkten.\n\n1. Bestimme den Wechselanteil $p$.\n2. Begründe, wie die Grenzmatrix aussieht und warum sie für alle Startverteilungen gilt.\n3. Erkläre kurz, was das Ergebnis für die beiden Gruppen auf lange Sicht bedeutet.\n\nSchreib deinen Lösungsweg oder auch nur eine erste Idee auf. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f9c24dd8-eaa5-5395-8679-820c1a74e7b7"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wechselanteil**\n\nDie Anteile der Gruppen nenne ich x und y, mit x + y = 1. Weil in beide Richtungen der Anteil p wechselt, gilt:\n\nx' = (1−p)·x + p·y\ny' = p·x + (1−p)·y\n\nFür den Vorsprung d = x − y folgt durch Subtrahieren: d' = (1−2p)·d.\n\nEingesetzt: −21 = (1−2p)·42, also 1−2p = −0,5 und damit **p = 0,75**.\n\nProbe: Bei 71 % und 29 % ergibt sich x' = 0,25·71 + 0,75·29 = 39,5 %, also y' = 60,5 %. Der Vorsprung ist dann −21 Punkte, das passt.\n\n**2. Grenzmatrix**\n\nDie Übergangsmatrix ist M = (0,25 0,75 ; 0,75 0,25), zeilenweise geschrieben.\n\nNach n Etappen ist d_n = (−0,5)ⁿ·d_0. Weil |−0,5| < 1 ist, geht d_n gegen 0, egal wie groß d_0 am Anfang war. Zusammen mit x + y = 1 folgt: x und y gehen beide gegen 0,5.\n\nDie Grenzmatrix ist also G = (0,5 0,5 ; 0,5 0,5).\n\nSie gilt für alle Startverteilungen, weil G·(x_0 ; y_0) = (0,5·(x_0+y_0) ; 0,5·(x_0+y_0)) = (0,5 ; 0,5) ist. Der Start fällt also heraus. Auch die Spalten von Mⁿ gehen gegen (0,5 ; 0,5), denn sie gehören zu den Starts (1 ; 0) und (0 ; 1).\n\n**3. Bedeutung**\n\nAuf lange Sicht sind beide Gruppen gleich groß, je 50 %. Der Vorsprung wechselt bei jeder Etappe die Seite und halbiert sich dabei. Es wechseln auch dann noch in jeder Etappe 75 % jeder Gruppe, aber weil beide gleich groß sind, gleicht sich das aus und die Verteilung ändert sich nicht mehr.",
+   "coach": [
+    "**Alles richtig und sauber begründet.** Du hast p aus dem Unterschied samt Vorzeichen zurückgewonnen, und dein Grenzwert gilt wirklich für jeden Start. Gut ist auch, dass du zwischen stabiler Verteilung und weiterhin stattfindendem Wechsel unterscheidest.\n\nOffen sind noch die Rückschlüsse, wenn man weniger weiß, und die Randfälle. Dazu eine neue Aufgabe im selben Modell:\n\n**Nur jede zweite Etappe beobachtet**\n\n**a)** Nach zwei Etappen liegt dieselbe Gruppe vorn wie am Anfang, ihr Vorsprung beträgt aber nur noch 16 % des ursprünglichen. Welche Wechselanteile p sind möglich? Worin unterscheiden sich die zugehörigen Verläufe?\n\n**b)** In einem anderen Durchlauf ist der Vorsprung (er ist nicht null) nach zwei Etappen wieder genauso groß wie am Anfang, und dieselbe Gruppe liegt vorn. Welche p kommen jetzt infrage? Untersuche für jeden dieser Werte die Potenzen Mⁿ: Gibt es eine Grenzmatrix? Und was heißt das für die beiden Gruppen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Mögliche Wechselanteile**\n\nPro Etappe gilt d' = (1−2p)·d, nach zwei Etappen also d₂ = (1−2p)²·d₀. Wegen d₂ = 0,16·d₀ (und d₀ ≠ 0) folgt:\n\n(1−2p)² = 0,16, also 1−2p = ±0,4\n\n- 1−2p = 0,4 ergibt **p = 0,3**.\n- 1−2p = −0,4 ergibt **p = 0,7**.\n\nUnterschied der Verläufe:\n- Bei p = 0,3 bleibt immer dieselbe Gruppe vorn, und der Vorsprung schrumpft je Etappe auf 40 %.\n- Bei p = 0,7 wechselt die Führung in jeder Etappe, und der Betrag schrumpft ebenfalls auf 40 %.\n\nNach einer geraden Zahl von Etappen sehen beide gleich aus. Wenn man nur jede zweite Etappe beobachtet, kann man sie also nicht unterscheiden. In beiden Fällen ist die Grenzmatrix (0,5 0,5 ; 0,5 0,5).\n\n**b) Vorsprung nach zwei Etappen unverändert**\n\n(1−2p)² = 1, also 1−2p = ±1 und damit **p = 0** oder **p = 1**.\n\n**p = 0:** M = (1 0 ; 0 1) = E, also ist Mⁿ = E für alle n. Die Grenzmatrix existiert und ist E. Ihre Spalten sind aber verschieden, der Grenzzustand hängt also vom Start ab. Für die Gruppen heißt das: Niemand wechselt, die Anfangsverteilung bleibt für immer.\n\n**p = 1:** M = (0 1 ; 1 0). Es ist M² = E, also Mⁿ = E für gerades n und Mⁿ = M für ungerades n. Die Potenzen springen hin und her, es gibt **keine Grenzmatrix**. Für die Gruppen heißt das: In jeder Etappe wechseln alle, die beiden Anteile werden also jedes Mal vertauscht. Weil der Vorsprung nicht null ist, wechselt die Führung ständig und die Verteilung stabilisiert sich nie.\n\n(Nur beim Start 50 : 50 bliebe auch hier alles gleich, aber der ist durch „Vorsprung nicht null“ ausgeschlossen.)",
+   "coach": [
+    "**Richtig, und zwar beide Teile vollständig.**\n\n- **a)** Du hast beide Vorzeichen berücksichtigt und erkannt, dass man p = 0,3 und p = 0,7 bei Beobachtung jeder zweiten Etappe nicht unterscheiden kann.\n- **b)** Du hast die Randfälle klar getrennt. Bei p = 0 gibt es eine Grenzmatrix, die aber den Start nicht „vergisst“. Bei p = 1 gibt es gar keine. Auch dein Hinweis auf den Start 50 : 50 stimmt.\n\nDamit hast du **„Langfristige Entwicklung von Übergangsprozessen“ gemeistert, und das ist gespeichert.**\n\nAls Nächstes ist **„Strategien nach Kriterien vergleichen“** vorgeschlagen: Du vergleichst zwei Lösungswege, etwa nach Aufwand, Genauigkeit und Robustheit, und begründest, welcher besser passt. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Übergangsprozessen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4bc6cc77-3d20-5d27-a74a-8efb0a038d17",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f9c24dd8-eaa5-5395-8679-820c1a74e7b7"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strategien nach Kriterien vergleichen (LK)\n\nOft führen mehrere Wege zu einer Antwort. Hier geht es darum, begründet zu entscheiden, welcher für die konkrete Frage besser passt, und zwar anhand von Aufwand, Genauigkeit und Robustheit.\n\n**Zwei Wege zum selben Anteil**\n\nIn einer Ausleihe mit zwei Abteilungen wird der erste Anteil $a$ pro Woche zu\n\n$$a' = \\frac18 + \\frac a2$$\n\nFür die langfristige Planung schlägt jemand vor, ab heute so lange zu rechnen, bis zwei gerundete Werte gleich sind.\n\n1. Vergleiche diesen Weg mit der Fixgleichung nach **Aufwand**, **Genauigkeit** und **Anwendbarkeit bei wechselnden Wochenregeln**.\n2. Welchen Weg wählst du bei fester Regel? Stütze deine Wahl mit einem begründeten Grenzwert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ebc41c8b-5754-5161-9b07-f4525b9fd9b4"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich**\n\n**Aufwand:**\n- Die Fixgleichung ist eine einzige lineare Gleichung: a = 1/8 + a/2, also a/2 = 1/8 und **a = 1/4**.\n- Beim Weiterrechnen braucht man mehrere Schritte. Wie viele, hängt vom Startwert und von der Rundung ab.\n\n**Genauigkeit:**\n- Die Fixgleichung liefert den Wert exakt.\n- Zwei gleiche gerundete Werte zeigen nur, dass sich gerade wenig ändert. Sie beweisen keinen Grenzwert. Beispiel mit Start a = 0 und Rundung auf eine Nachkommastelle: 0 → 0,125 → 0,1875 → 0,21875, gerundet 0,0; 0,1; 0,2; 0,2. Man würde also bei 0,2 aufhören, obwohl der Grenzwert 0,25 ist.\n\n**Wechselnde Wochenregeln:**\n- Die Fixgleichung gilt nur, wenn die Regel jede Woche dieselbe ist. Bei wechselnden Regeln hätte jede Regel ihren eigenen Fixwert, und der muss nicht das Langzeitverhalten beschreiben.\n- Schrittweises Rechnen geht auch dann, wenn man die Regel jeder Woche kennt. Es liefert die Werte bis zu dieser Woche. Das Abbruchkriterium „zwei gerundete Werte gleich“ taugt aber erst recht nicht, weil die nächste Regel den Anteil wieder verschieben kann.\n\n**2. Meine Wahl bei fester Regel: die Fixgleichung mit Grenzwertbegründung**\n\nDie Fixgleichung allein sagt nur, dass 1/4 unverändert bleibt. Dass sich die Werte auch dorthin bewegen, zeigt die Abweichung:\n\na' − 1/4 = 1/8 + a/2 − 1/4 = (a − 1/4)/2\n\nNach n Wochen ist also aₙ − 1/4 = (1/2)ⁿ·(a₀ − 1/4). Weil (1/2)ⁿ gegen 0 geht, gilt **aₙ → 1/4** für jeden Startanteil a₀.\n\nLangfristig liegt damit ein Viertel in der ersten Abteilung und drei Viertel in der zweiten. Dieser Weg ist kurz, exakt und unabhängig vom Start.",
+   "coach": [
+    "**Sehr stark.** Du hast alle drei Kriterien konkret verglichen und deine Wahl sauber begründet. Besonders überzeugend ist dein Gegenbeispiel mit 0,2 statt 0,25: Es zeigt, dass das Abbruchkriterium wirklich in die Irre führen kann. Du hast auch richtig gesehen, dass die Fixgleichung allein noch keinen Grenzwert beweist.\n\nWelcher Weg besser passt, hängt auch davon ab, was gefragt ist. Dazu noch eine kurze Aufgabe:\n\n**Eine andere Frage an dieselbe Ausleihe**\n\nHeute liegt der erste Anteil bei a₀ = 0,9. In der ersten Woche gilt noch a' = 1/8 + a/2. In der zweiten Woche gilt wegen einer Aktion einmalig a' = 1/2 + a/4. Gesucht ist der Anteil **nach genau zwei Wochen**.\n\nWelchen Weg wählst du jetzt, und warum? Bestimme den Anteil und prüfe, wie weit man danebenläge, wenn man stattdessen den Fixwert 1/4 angeben würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Wahl des Wegs**\n\nIch rechne die zwei Wochen direkt nacheinander. Gefragt ist der Stand zu einem festen, nahen Zeitpunkt und nicht das Langzeitverhalten. Außerdem ändert sich die Regel in Woche 2. Zwei Schritte sind wenig Aufwand, exakt und berücksichtigen beide Regeln.\n\n**Rechnung** (Start a₀ = 0,9)\n\n- Woche 1: a₁ = 1/8 + 0,9/2 = 0,125 + 0,45 = **0,575**\n- Woche 2: a₂ = 1/2 + 0,575/4 = 0,5 + 0,14375 = **0,64375**\n\nNach genau zwei Wochen liegen also 64,375 % in der ersten Abteilung (als Bruch 103/160).\n\n**Vergleich mit dem Fixwert 1/4**\n\n0,64375 − 0,25 = 0,39375\n\nMit 1/4 läge man um rund **39,4 Prozentpunkte** zu niedrig. Der richtige Wert ist mehr als zweieinhalbmal so groß.\n\n**Probe und Begründung der Abweichung**\n\nZusammengesetzt gilt a₂ = 1/2 + (1/8 + a₀/2)/4 = 17/32 + a₀/8. Für a₀ = 0,9 ist das 0,53125 + 0,1125 = 0,64375, das passt.\n\nDer Fixwert 1/4 gehört nur zur ersten Regel und beschreibt, was passiert, wenn diese sehr lange gilt. Nach einer Woche ist der Anteil von 0,9 aus noch weit davon entfernt. Die Aktionsregel hat außerdem einen eigenen Fixwert (a = 1/2 + a/4, also a = 2/3) und zieht den Anteil wieder nach oben.",
+   "coach": [
+    "**Alles richtig.** Du hast erkannt, dass sich mit der Frage auch die passende Strategie ändert: Für den Stand nach genau zwei Wochen ist direktes Rechnen exakt und kurz, der Fixwert 1/4 läge rund 39 Prozentpunkte daneben. Deine Probe mit der zusammengesetzten Formel stimmt ebenfalls.\n\nDamit hast du **„Strategien nach Kriterien vergleichen“ gemeistert, und das ist gespeichert.**\n\nAls Nächstes ist **„Strategien optimieren“** vorgeschlagen: Du verbesserst einen vorhandenen Lösungsweg, etwa durch eine geschickte Umformung oder Darstellung, und erklärst, was das bringt. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9c24dd8-eaa5-5395-8679-820c1a74e7b7",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "95aa25c9-bf7f-53ee-bde2-df67cad3d46b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strategien optimieren (LK)\n\nHier hast du schon einen Weg, der funktioniert, aber umständlich ist. Du machst ihn besser und erklärst, was die Änderung bringt, ohne dabei etwas am Ergebnis zu verfälschen.\n\n**Ein Ausdruck für viele Starts**\n\nEin Rechenblatt führt für jede neue Anfangsverteilung zehn Updates mit der folgenden Regel aus, wobei $a$ der erste Anteil ist:\n\n$$a' = \\frac29 + \\frac a3$$\n\n1. Ersetze die zehn Updates durch **einen** Ausdruck für einen beliebigen Startanteil $s$. Begründe, warum er dasselbe liefert.\n2. Was spart das, wenn viele Starts geprüft werden? Und wie berechnest du die auftretende Potenz mit möglichst wenigen Multiplikationen?\n3. Jemand meint: „Nimm nach zehn Schritten einfach den Grenzwert.“ Was geht dabei verloren?\n4. In einer **Variante** gilt in Runde $i$ die Regel $a' = \\tfrac12 + k_i\\,(a - \\tfrac12)$. Der Faktor $k_i$ ändert sich von Runde zu Runde, aber es ist immer $|k_i| \\le \\tfrac13$. Wie passt du deinen Weg an, und was kannst du über den Abstand zu $\\tfrac12$ nach zehn Runden sagen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ebc41c8b-5754-5161-9b07-f4525b9fd9b4"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ein Ausdruck statt zehn Updates**\n\nFixwert: a = 2/9 + a/3, also (2/3)·a = 2/9 und a = 1/3.\n\nFür die Abweichung vom Fixwert gilt:\na' − 1/3 = 2/9 + a/3 − 1/3 = (a − 1/3)/3\n\nJedes Update drittelt also die Abweichung. Zehn Updates multiplizieren sie mit (1/3)¹⁰ = 1/59049:\n\n**a₁₀ = 1/3 + (s − 1/3)/59049**\n\nDas ist dasselbe Ergebnis, weil ich nur jedes Update exakt umgeschrieben und zehnmal hintereinander angewendet habe. Es ist nichts gerundet und nichts weggelassen.\n\nProbe: s = 1/3 ergibt 1/3, wie es beim Fixwert sein muss.\n\n**2. Ersparnis**\n\nBisher braucht jeder Start 10 Updates, je eine Division durch 3 und eine Addition, also 20 Rechenoperationen. Jetzt berechne ich f = (1/3)¹⁰ einmal vorab. Danach sind es pro Start nur 3 Operationen: 1/3 + f·(s − 1/3).\n\nDie Potenz mit q = 1/3 braucht 4 Multiplikationen:\n- q² = q·q\n- q⁴ = q²·q²\n- q⁸ = q⁴·q⁴\n- q¹⁰ = q⁸·q²\n\nNacheinander multipliziert wären es 9.\n\n**3. „Nimm einfach den Grenzwert“**\n\nDann geht die Abhängigkeit vom Start verloren, denn alle Starts bekämen 1/3. Das ist nur eine Näherung. Der Fehler ist |s − 1/3|/59049, für s zwischen 0 und 1 höchstens (2/3)/59049 ≈ 0,0000113.\n\nFür eine Anzeige mit wenigen Nachkommastellen ist das meist egal. Exakt ist a₁₀ aber nur für s = 1/3 gleich 1/3, und man sieht auch nicht mehr, ob ein Start darüber oder darunter lag.\n\n**4. Variante mit wechselnden Faktoren**\n\nFür d = a − 1/2 gilt in Runde i: d' = kᵢ·d. Nach zehn Runden ist also\n\n**a₁₀ = 1/2 + P·(s − 1/2)** mit P = k₁·k₂·…·k₁₀\n\nEine Potenz k¹⁰ geht hier nicht, weil die Faktoren verschieden sein können. Haben alle Starts dieselbe Faktorfolge, berechne ich P einmal (9 Multiplikationen) und verwende es für jeden Start wieder.\n\nAbstand zu 1/2:\n|a₁₀ − 1/2| = |k₁|·…·|k₁₀|·|s − 1/2| ≤ (1/3)¹⁰·|s − 1/2|\n\nWegen |s − 1/2| ≤ 1/2 ist der Abstand höchstens 1/118098 ≈ 0,0000085.\n\nDas ist nur eine Schranke. Den genauen Wert und die Seite von 1/2 kennt man erst mit den einzelnen kᵢ samt Vorzeichen.",
+   "coach": [
+    "**Alles richtig.**\n\n- **Ein Ausdruck:** Deine Formel ist exakt gleichwertig zu den zehn Updates und gilt für jeden Start.\n- **Nutzen:** Statt 20 Operationen pro Start sind es nur noch 3, und die Potenz brauchst du nur einmal mit 4 Multiplikationen.\n- **Grenzwert:** Du hast genau gesagt, was verloren geht, und eingeordnet, wann der Fehler vernachlässigbar ist.\n- **Variante:** Das Produkt der Faktoren statt einer Potenz ist der richtige Schritt, und deine Schranke stimmt.\n\nDamit hast du **„Strategien optimieren“ gemeistert, und das ist gespeichert.**\n\nAls Nächstes ist **„Entscheidungen begründet treffen“** vorgeschlagen: Du wählst unter Vorgaben wie Zeit, Hilfsmitteln oder geforderter Genauigkeit eine Strategie aus und begründest deine Wahl. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "95aa25c9-bf7f-53ee-bde2-df67cad3d46b",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8b885220-9985-52f1-a236-449d2f897acc"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entscheidungen begründet treffen (LK)\n\nWelcher Weg der richtige ist, hängt davon ab, wie viel Zeit und welche Hilfsmittel du hast und wie genau das Ergebnis sein muss. Du wählst eine Strategie und zeigst, dass sie diese Vorgaben erfüllt.\n\n**Eine Zahl fürs Protokoll**\n\nVon einem Anfangsanteil ist nur bekannt, dass er zwischen 0 und 1 liegt. In jeder Schicht halbiert sich sein Abstand vom Fixwert $\\tfrac38$, ohne dass die Abweichung das Vorzeichen wechselt. Gesucht ist der Anteil in Schicht neun, also nach neun Halbierungen.\n\n**a)** Du hast eine Minute und keinen Rechner. Der Fehler darf höchstens $\\tfrac{1}{500}$ sein. Welche Angabe machst du? Begründe, dass die Genauigkeit garantiert ist.\n\n**b)** Jetzt ist der Startanteil bekannt: $s = 0{,}9$. Der Fehler darf nur noch höchstens $\\tfrac{1}{5000}$ sein. Du hast Papier und zwei Minuten, aber weiterhin keinen Rechner. Bleibst du bei deiner Strategie? Entscheide, begründe und gib den Wert an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8b885220-9985-52f1-a236-449d2f897acc",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b885220-9985-52f1-a236-449d2f897acc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ebc41c8b-5754-5161-9b07-f4525b9fd9b4"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8b885220-9985-52f1-a236-449d2f897acc",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b885220-9985-52f1-a236-449d2f897acc",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Eine Minute, kein Rechner, Fehler höchstens 1/500**\n\nIch gebe einfach den Fixwert an: **3/8 = 0,375**.\n\nBegründung: Nach neun Halbierungen ist\na₉ = 3/8 + (s − 3/8)/512.\n\nDer Fehler ist also |s − 3/8|/512. Für s zwischen 0 und 1 ist |s − 3/8| höchstens 5/8 (bei s = 1). Damit gilt:\n\nFehler ≤ (5/8)/512 = 5/4096\n\nWeil 5/4096 < 5/2500 = 1/500 ist, ist die Genauigkeit für jeden Start garantiert. Ich muss s dafür gar nicht kennen.\n\n**b) s = 0,9, Fehler höchstens 1/5000**\n\nHier bleibe ich **nicht** beim Fixwert. Sein Fehler wäre\n(0,9 − 0,375)/512 = 0,525/512,\nund das ist größer als 0,512/512 = 0,001, also deutlich mehr als 1/5000 = 0,0002.\n\nStattdessen nehme ich den geschlossenen Ausdruck und muss dafür nur eine Division ausführen:\n\n0,525/512 = 0,001 + 0,013/512 ≈ 0,001 + 0,000025 = 0,001025\n\na₉ ≈ 0,375 + 0,001025 = 0,376025\n\nIch gebe **a₉ ≈ 0,3760** an.\n\nKontrolle der Genauigkeit: Exakt ist a₉ = 3/8 + 21/20480. Wegen 0,025 < 0,013/0,512 < 0,026 liegt a₉ zwischen 0,376025 und 0,376026. Der Fehler von 0,3760 ist also kleiner als 0,00003 und damit klar unter 0,0002.\n\nDas ist auch in zwei Minuten gut machbar und kürzer, als neunmal einzeln zu halbieren und zu addieren.",
+   "coach": [
+    "**Alles richtig, und deine Entscheidungen sind gut begründet.**\n\n- **a)** Der Fixwert 3/8 ist die schnellste Angabe, und deine Schranke 5/4096 < 1/500 gilt für jeden Start.\n- **b)** Du hast erkannt, dass der Fixwert hier nicht mehr reicht, und die Strategie gewechselt. Dein Wert 0,3760 liegt nachweislich innerhalb der geforderten Genauigkeit.\n\nDamit hast du **„Entscheidungen begründet treffen“ gemeistert, und das ist gespeichert.**\n\nAls Nächstes ist die Abschlussprüfung dieses Abschnitts vorgeschlagen, **„Ocker und Blau im Wechsel“**. Du rekonstruierst einen Farbwechsel, prüfst sein Grenzverhalten und begründest eine endliche Prognose. Anders als bisher arbeitest du dabei allein: Es gibt keine Hinweise, du gibst einmal alles gesammelt ab und wirst erst danach bewertet.\n\nMöchtest du mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8b885220-9985-52f1-a236-449d2f897acc",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8b885220-9985-52f1-a236-449d2f897acc",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ocker und Blau im Wechsel\n\nDas ist die Prüfung. Du kannst maximal **15 Punkte** erreichen. Bearbeite alle Teile allein und gib deine Lösung **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts. Bewertet wird danach.\n\n---\n\nIn einer Simulation wandert bei jedem Takt aus jeder der beiden Farben Ocker und Blau derselbe feste Anteil zur anderen Farbe. Zustände sind Spaltenvektoren in dieser Farbreihenfolge, Zeile $i$ und Spalte $j$ geben den Anteil von $j$ nach $i$ an, jede Spalte ergibt eins.\n\n**A.** Beim Start ganz in Ocker beträgt der Ockeranteil nach zwei Takten $25/32$, und im ersten Takt wechselte die Mehrheit. Welchen Wechselanteil je Takt verwendet die Simulation? Rekonstruiere ihn aus den möglichen Wegen und erkläre, wozu die Angabe zur Mehrheit nötig ist.\n\n**B.** In einer anderen Betriebsart kommt Grün hinzu. In der Reihenfolge Ocker, Blau, Grün gilt je Takt\n\n$$M=\\frac1{10}\\begin{pmatrix}6&2&2\\\\2&6&1\\\\2&2&7\\end{pmatrix}$$\n\nJemand sagt: „Stabil ist eine Verteilung nur, wenn nichts mehr die Farbe wechselt.“ Bestimme die stabile Verteilung und prüfe die Aussage an Ocker. Erkläre dabei mit den Wechseln in einem Takt, warum der Ockeranteil gleich bleibt. Hier nähert sich jeder Start der stabilen Verteilung. Gib die Grenzmatrix an und erkläre ihren Eintrag in Zeile $1$ und Spalte $3$.\n\n**C.** Eine dritte Betriebsart hat wieder nur Ocker und Blau und färbt bei jedem Takt alles um. In ihr ist die hälftige Verteilung stabil, ebenso in der Betriebsart aus A. Jemand erwartet deshalb für beide dieselbe Grenzmatrix. Untersuche das für beliebige Starts, begründe Existenz oder Fehlen der Grenzmatrix und gib eine vorhandene Grenzmatrix an. Was wäre beim vollständigen Wechsel anders, wenn nur gerade Takte protokolliert würden?\n\n**D.** Für viele bekannte Starts wird in der Betriebsart aus A der exakte Ockeranteil nach sechzehn Takten gebraucht. Der Entwurf schreibt jeden Zustand aus und rundet nach jedem Takt. Vergleiche ihn mit einem verbesserten, wiederverwendbaren Rechenweg nach Aufwand, Genauigkeit und Anfälligkeit für Zwischenrundung. Zeige an deinem Weg, was ein Zwischenergebnis nach acht Takten bedeutet.\n\n**E.** Eine Durchsage soll für Ocker und Blau den Ockeranteil nach vierundzwanzig Takten nennen. Jetzt darf der Wechselanteil von Takt zu Takt schwanken. Er ist in beiden Richtungen gleich und liegt zwischen der Hälfte und dem in A gefundenen Anteil, beide Grenzen eingeschlossen. Der Start ist unbekannt. Du hast keinen Rechner und nur Zeit für eine kurze Rechnung auf Papier. Wähle eine Strategie samt Ansage für den Ockeranteil, die höchstens $1/1000$ vom Modellwert abweicht. Begründe die Garantie für alle Starts und alle erlaubten Wechselanteile."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ebc41c8b-5754-5161-9b07-f4525b9fd9b4"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe „Ocker und Blau im Wechsel“\n\n## A. Wechselanteil rekonstruieren\n\nSei p der Anteil, der je Takt die Farbe wechselt. Start ist ganz Ocker. Nach zwei Takten gibt es zwei Wege, in Ocker zu landen:\n\n- Ocker → Ocker → Ocker: (1−p)²\n- Ocker → Blau → Ocker: p²\n\nAlso gilt (1−p)² + p² = 25/32. Umgeformt: 2p² − 2p + 7/32 = 0, also 64p² − 64p + 7 = 0.\n\np = (64 ± √(4096 − 1792))/128 = (64 ± 48)/128, also p = 7/8 oder p = 1/8.\n\nBeide Werte liefern nach zwei Takten dasselbe, weil p und 1−p in der Gleichung nur die Rollen tauschen. Erst die Angabe „die Mehrheit wechselte“ (p > 1/2) entscheidet: **p = 7/8**.\n\nProbe: (1/8)² + (7/8)² = 50/64 = 25/32. Passt.\n\n## B. Drei Farben\n\n**Stabile Verteilung** (o, b, g) mit Mx = x und o + b + g = 1:\n\n- Zeile 1: 0,6o + 0,2b + 0,2g = o, also b + g = 2o und damit o = 1/3.\n- Zeile 2: 0,2o + 0,6b + 0,1g = b, also 0,4b = 0,2o + 0,1g. Mit g = 2/3 − b folgt b = 4/15.\n- Damit ist g = 2/5.\n\n**x = (1/3 ; 4/15 ; 2/5) = (5/15 ; 4/15 ; 6/15)**\n\nProbe mit Zeile 3: 0,2·1/3 + 0,2·4/15 + 0,7·2/5 = 0,4. Passt.\n\n**Die Aussage ist falsch.** Wechsel an Ocker in einem Takt, als Anteile am Gesamtbestand:\n\n- Weg aus Ocker: (0,2 + 0,2)·5/15 = 2/15 (je 1/15 nach Blau und nach Grün)\n- Zu Ocker hin: aus Blau 0,2·4/15 = 0,8/15, aus Grün 0,2·6/15 = 1,2/15, zusammen 2/15\n\nEs wechselt also ständig etwas die Farbe. Der Ockeranteil bleibt gleich, weil Zufluss und Abfluss gleich groß sind.\n\n**Grenzmatrix:** Jeder Start nähert sich x, also auch die reinen Starts. Daher ist jede Spalte gleich x (zeilenweise):\n\nG = 1/15 · (5 5 5 ; 4 4 4 ; 6 6 6)\n\nDer Eintrag in Zeile 1, Spalte 3 ist 1/3: Von einem Anteil, der in Grün startet, ist auf lange Sicht ein Drittel in Ocker.\n\n## C. Vollständiger Wechsel\n\nM_C = (0 1 ; 1 0). Ein Start (s ; 1−s) wird zu (1−s ; s), dann wieder zu (s ; 1−s).\n\nEs ist M_C² = E, also M_C ungerade oft angewendet = M_C und gerade oft = E. Die Potenzen springen, **es gibt keine Grenzmatrix**. Nur der Start s = 1/2 bleibt konstant. Eine stabile Verteilung bedeutet also noch nicht, dass sich andere Starts ihr nähern.\n\n**Betriebsart A** (p = 7/8): Für den Ockeranteil a gilt a' = a/8 + 7/8·(1−a), also a' − 1/2 = −3/4·(a − 1/2). Weil |−3/4| < 1 ist, geht jeder Start gegen 1/2. Die **Grenzmatrix ist (1/2 1/2 ; 1/2 1/2)**. Die Erwartung derselben Grenzmatrix ist damit falsch.\n\n**Nur gerade Takte in C:** Das Protokoll zeigt immer den Startzustand, denn M_C²ⁿ = E. Die protokollierte Folge hat also den Grenzwert E, der vom Start abhängt. Es sähe so aus, als würde sich nichts ändern. Eine Grenzmatrix von M_Cⁿ ist E trotzdem nicht, weil die ungeraden Takte fehlen.\n\n## D. Sechzehn Takte für viele Starts\n\n**Verbesserter Weg:** Aus der Abweichung von 1/2 folgt für den Startanteil s\n\n**a₁₆ = 1/2 + (3/4)¹⁶·(s − 1/2)**\n\nDas Vorzeichen fällt weg, weil 16 gerade ist. Den Faktor berechne ich einmal durch viermaliges Quadrieren:\n9/16 → 81/256 → 6561/65536 → **43046721/4294967296** (≈ 0,01002)\n\n**Vergleich:**\n\n- **Aufwand:** Der Entwurf braucht je Start 16 Zustandsupdates (mit beiden Komponenten etwa 4 Multiplikationen und 2 Additionen je Takt, also rund 96 Operationen). Mein Weg braucht einmal 4 Multiplikationen und danach je Start 3 Operationen.\n- **Genauigkeit:** Mein Weg ist mit dem Bruch exakt. Der Entwurf ist wegen des Rundens nicht exakt, verlangt ist aber der exakte Anteil.\n- **Zwischenrundung:** Im Entwurf kann in jedem Takt ein neuer Rundungsfehler entstehen. Er wird zwar in den Folgetakten mit 3/4 gedämpft, die Fehler können sich aber ansammeln (bei einem Rundungsfehler bis δ je Takt insgesamt bis knapp 4δ). Bei meinem Weg wird erst gar nicht gerundet.\n\n**Zwischenergebnis nach acht Takten:**\na₈ = 1/2 + 6561/65536·(s − 1/2)\n\nDas ist der exakte Ockeranteil nach acht Takten. Vom anfänglichen Abstand zu 1/2 sind noch etwa 10 % übrig, auf derselben Seite wie beim Start. Die nächsten acht Takte wenden denselben Faktor noch einmal an:\na₁₆ − 1/2 = 6561/65536·(a₈ − 1/2)\n\n## E. Durchsage nach 24 Takten\n\n**Strategie:** Ich rechne nicht Takt für Takt, sondern schätze den Abstand zu 1/2 ab.\n\n**Ansage: Der Ockeranteil ist 1/2 (50 %).**\n\n**Begründung:** In Takt i mit Wechselanteil pᵢ gilt a' − 1/2 = (1 − 2pᵢ)·(a − 1/2). Wegen 1/2 ≤ pᵢ ≤ 7/8 liegt 1 − 2pᵢ zwischen −3/4 und 0, also ist |1 − 2pᵢ| ≤ 3/4. Der Start erfüllt |s − 1/2| ≤ 1/2. Damit gilt:\n\n|a₂₄ − 1/2| ≤ (3/4)²⁴ · 1/2\n\nAbschätzung von Hand:\n\n- (3/4)⁴ = 81/256 < 0,32\n- (3/4)⁸ < 0,32² = 0,1024\n- (3/4)²⁴ < 0,1024³ < 0,0011\n\nAlso ist der Fehler kleiner als 0,0011/2 = 0,00055 < 1/1000.\n\nDas gilt für jeden Start und jede erlaubte Folge von Wechselanteilen, auch wenn sie von Takt zu Takt schwanken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 15 von 15 Punkten\n\nGlückwunsch, die Prüfung **„Ocker und Blau im Wechsel“** ist nach meiner Bewertung bestanden und gespeichert.\n\n| Teil | Punkte | Was dich überzeugt hat |\n|---|---|---|\n| **A** Wechselanteil | 3 / 3 | Beide Rückkehrwege, beide Lösungen 7/8 und 1/8, Auswahl über die Mehrheit begründet |\n| **B** Drei Farben | 3 / 3 | Stabile Verteilung (1/3; 4/15; 2/5), Zufluss = Abfluss = 2/15, Grenzmatrix und Eintrag richtig gedeutet |\n| **C** Vollständiger Wechsel | 3 / 3 | Beide Potenzfolgen untersucht statt nur den Fixvektor, gerade Takte sauber eingeordnet |\n| **D** Sechzehn Takte | 3 / 3 | Exakter, wiederverwendbarer Ausdruck, Vergleich nach allen drei Kriterien, a₈ gedeutet |\n| **E** Durchsage | 3 / 3 | Ansage 1/2 mit einer Schranke, die für jeden Start und jede schwankende Folge gilt |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **A:** Dort wird zu (1−2p)² = 9/16 umgeformt. Das ist etwas kürzer als deine quadratische Gleichung und führt zum selben Ergebnis.\n- **E:** Die Musterlösung nutzt (3/4)⁴ < 1/3 und erhält als Schranke 1/1458. Deine Abschätzung ist mit etwa 0,00055 sogar schärfer, braucht dafür aber etwas mehr Rechnung.\n\nAls Nächstes beginnt ein neues Thema, vorgeschlagen ist **„Eigenschaften von Funktionssummen graphisch begründen“**. Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+      "expectedStateVersion": 31,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3419dd1-168f-5cb6-a4ac-207e6d7b4c4e",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ebc41c8b-5754-5161-9b07-f4525b9fd9b4"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 28.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften von Funktionssummen graphisch begründen (LK)\n\nHier geht es darum, aus zwei Graphen den Graphen ihrer Summe $h(x)=f(x)+g(x)$ zu entwickeln und seine Eigenschaften allein aus den beiden Verläufen zu begründen.\n\n**Wo liegt der Knick?**\n\nBeide Graphen verlaufen zwischen $x=12$ und $x=18$:\n\n- **$f$** fällt auf dem ganzen Abschnitt gleichmäßig, also geradlinig, von $15$ auf $-3$.\n- **$g$** bleibt bis $x=15$ auf der Höhe $-6$ und steigt dann gleichmäßig bis zur Höhe $9$ bei $x=18$.\n\n1. Zeichne $f$, $g$ und die Summe $h$ in ein gemeinsames Koordinatensystem.\n2. Gib die Eckpunkte des Summengraphen an und begründe, wie er dazwischen verläuft.\n3. Begründe, ob der Summengraph die $x$-Achse durchquert oder nur berührt.\n\nSchick mir am besten ein Foto deiner Skizze zusammen mit deinen Begründungen. Wenn du erst eine Idee besprechen oder eine Erklärung an einem anderen Beispiel haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c23c4364-b5ea-513a-9d78-76bf7f113d1b"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebc41c8b-5754-5161-9b07-f4525b9fd9b4",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.5
+   }
+  }
+ ]
+}

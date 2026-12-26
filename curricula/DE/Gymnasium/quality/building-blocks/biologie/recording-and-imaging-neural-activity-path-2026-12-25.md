@@ -4,6 +4,7 @@ Edition: sha256:2cb2082dbce6121575aaabf92f04ed58ef8148b6bfd08da93fa73810814cd1bc
 Path:
 - Goal 1: walkable. fMRI chain is correct; exercise figures checked (J +8, H +5 for noise).
 - Goal 2: walkable. Voltages and speeds checked (15 and 450 µV; 50 and 45 m/s; 780 ms).
+- Prior knowledge: The action-potential goal asks to explain how an action potential arises at the axon membrane and why information is coded by the frequency of equal-sized action potentials; the measurement goal asks to plan a recording and justify how both potentials are read from the trace; its lesson gives voltage as plus minus minus contact, which ENG and ECG use; it carries the path.
 
 Closing task:
 - A1: goal 1; controlled comparison in two rows (Q +14, P 0).

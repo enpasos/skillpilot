@@ -5,6 +5,7 @@ Path:
 - Goal 1: walkable; isotopes, pulse, control, rapid stop and separation are correct; 8.5 and 5.7 percentage points are correct.
 - Goal 2: walkable; enzymes, cell types, carbon counts, PEP regeneration and photorespiration are correct; the build-up rule is taught before A2.
 - Images fit the lessons and match no task answer. German and English agree in content, figures and scoring.
+- Prior knowledge: The cell-type goal asks to classify cells as prokaryotic, plant or animal cells and justify it by their features; the two leaf cell types of the block are plant cells, so nothing conflicts; it carries the path.
 
 Closing task:
 - A1: goal 1; near transfer (regenerated acceptor RuBP in a C4 grass instead of a sugar phosphate).

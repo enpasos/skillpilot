@@ -1,0 +1,1241 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b0caf04f-0593-5895-aef3-476f27f048aa",
+ "label": "choosing-between-a-sine-curve-and-a-polynomial-model",
+ "title": "Sinuskurve oder Polynom als Modell",
+ "taskId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+ "contentSha256": "sha256:ccadaaca2d831eb46a3aaa92bddc9ed0dd0214f2032cec6940daa330a9a54056",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 71,
+   "firstGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 70
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+     "completed": true,
+     "turn": 74,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+     "completed": true,
+     "turn": 80,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+     "completed": true,
+     "turn": 83,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 76,
+   "conversation": 11,
+   "stoppedAtGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 77,
+   "newLearningSession": true,
+   "resumedAtGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:a598304442c5d577df0ac6df024bc864701b3b43ad10ae6a709adae247a0034c",
+    "rubricRevision": "sha256:0e6e0b182aa1e881665852ce173321c6e66d92c9ba3b16d2b6c2e9a0850dd29c",
+    "fingerprint": "sha256:5ac84562e69acc5c4758848ed145e3b8882c4554698bc07744ca2f34a863db0d",
+    "passedAt": "2026-12-25T17:12:54.984549Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 84,
+   "taskCoverage": 0.987,
+   "handedInTurn": 85,
+   "evaluatedInTurn": 85,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 85,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 85,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:a598304442c5d577df0ac6df024bc864701b3b43ad10ae6a709adae247a0034c",
+    "rubricRevision": "sha256:0e6e0b182aa1e881665852ce173321c6e66d92c9ba3b16d2b6c2e9a0850dd29c",
+    "fingerprint": "sha256:5ac84562e69acc5c4758848ed145e3b8882c4554698bc07744ca2f34a863db0d",
+    "passedAt": "2026-12-25T17:12:54.984549Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+   "toTitle": "Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren",
+   "to": {
+    "block": "finding-a-limiting-temperature-from-measurements",
+    "unitId": "8af70e98-1a6b-588f-b2f0-ffcb7a73143c"
+   },
+   "turn": 86,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 70,
+   "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 75,
+   "goalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 81,
+   "goalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 86,
+   "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:09:10.199Z",
+   "endedAt": "2026-12-25T17:10:32.453Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:10:33.108Z",
+   "endedAt": "2026-12-25T17:13:12.324Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2919b3f3-aca2-5add-beeb-de1b9e0eafd8": "Trigonometrische und ganzrationale Funktionen vergleichen",
+  "08b80080-4895-55df-8ca6-4e8c5eb0f9f5": "Funktionsklassen argumentativ vergleichen",
+  "2713980f-75d2-5455-a8cb-bcd3888c49a0": "Analysisgrundlagen in Q1-Anschlussaufgaben nutzen",
+  "94b030fb-930d-5c6d-be7f-9c432168c47a": "Wie lange beschreibt das Polynom den Fadenführer?",
+  "4ae9e316-509f-517d-bd94-a165817af24f": "Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren",
+  "cf48c918-f6c1-5429-8da6-14df43f2f550": "Produktregel beim Ableiten anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.8345,
+  "learnerUsd": 0.1663,
+  "totalUsd": 1.0008
+ },
+ "startedAt": "2026-12-25T17:09:10.199Z",
+ "finishedAt": "2026-12-25T17:13:12.324Z",
+ "transcript": [
+  {
+   "index": 70,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Trigonometrische und ganzrationale Funktionen vergleichen\n\nBisher hast du Schwingungen mit Sinus und Kosinus beschrieben. Jetzt lautet die Frage: **Könnte das nicht auch ein Polynom, und wie weit kommt man damit?**\n\nEin Beispiel: Ein Wellenberg lässt sich in der Nähe seines höchsten Punkts oft gut durch eine **Parabel** annähern. Beide Kurven haben dort ein Maximum und verlaufen links und rechts davon spiegelbildlich. Weiter außen kann das aber anders aussehen.\n\n**Deine erste Idee:** Vergleiche $f(x)=\\sin x$ mit einem ganzrationalen Modell wie $p(x)=x^3-x$. Worin unterscheiden sie sich grundsätzlich, wenn du an Nullstellen, höchste und tiefste Punkte, Symmetrie und den Verlauf für sehr große $x$ denkst? Und kann ein Polynom mit genügend hohem Grad eine Welle für alle $x$ nachbilden?\n\nVermutungen reichen. Wenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2713980f-75d2-5455-a8cb-bcd3888c49a0"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Trigonometrische und ganzrationale Funktionen vergleichen\n\nEs geht darum, ob eine Sinuskurve oder ein Polynom als Modell taugt. Am einzelnen Wellenberg kann eine Parabel erstaunlich gut passen. Die spannende Frage ist, was weiter außen passiert.\n\nWas du früher dazu bearbeitet hast, sehe ich hier nicht. **Was hast du zu diesem Vergleich schon gelöst?**\n\nFalls du neu einsteigst, schreib einfach „neu“. Dann erkläre ich es dir an einem Beispiel. Du kannst auch gleich eine erste Vermutung äußern, worin sich $\\sin x$ und ein Polynom wie $x^3 - x$ unterscheiden. Sie muss noch nicht stimmen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2713980f-75d2-5455-a8cb-bcd3888c49a0"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich steige neu ein, aber meine Vermutung: $\\sin x$ wiederholt sich periodisch und bleibt immer zwischen $-1$ und $1$, während $x^3 - x$ nur höchstens drei Nullstellen hat und weit außen gegen $\\pm\\infty$ abhaut. Kannst du mir das an einem Beispiel erklären?",
+   "coach": [
+    "Deine Vermutung stimmt. $x^3-x$ hat sogar genau drei Nullstellen, nämlich $-1$, $0$ und $1$.\n\n**Beispiel:** Vergleichen wir $p(x)=x^3-x$ mit $g(x)=-\\sin(\\pi x)$. Diese Sinuskurve ist so gestreckt, gestaucht und gespiegelt, dass sie in der Mitte möglichst ähnlich aussieht.\n\n| | $p(x)=x^3-x$ | $g(x)=-\\sin(\\pi x)$ |\n|---|---|---|\n| Symmetrie | punktsymmetrisch zum Ursprung | punktsymmetrisch zum Ursprung |\n| Nullstellen | nur $-1, 0, 1$ | alle ganzen Zahlen, also unendlich viele |\n| Extrempunkte | zwei, bei $x\\approx\\pm0{,}58$, Höhe $\\approx\\mp0{,}38$ | unendlich viele, immer auf Höhe $\\pm1$ |\n| Periode | keine | $2$ |\n| weit außen | $p(x)\\to\\pm\\infty$ für $x\\to\\pm\\infty$ | pendelt weiter, kein Grenzwert |\n\nZwischen $-1$ und $1$ haben beide dieselbe Grundform, wenn auch unterschiedlich hoch. Bei $x=2$ trennen sie sich deutlich: $p(2)=6$, aber $g(2)=0$.\n\n**Warum hilft auch ein höherer Grad nicht?**\n- Ein Polynom vom Grad $n\\ge1$ hat höchstens $n$ Nullstellen. Eine dauerhafte Schwingung braucht unendlich viele.\n- Weit außen dominiert der höchste Term. Hier ist $x^3-x=x^3\\left(1-\\frac{1}{x^2}\\right)$, und die Klammer nähert sich $1$. Das Polynom wächst also dem Betrag nach unbegrenzt.\n\n**Die Grenzen der Modelle:** Ein Polynom kann einen Ausschnitt gut beschreiben, aber keine endlos wiederkehrende Schwingung. Eine Sinuskurve passt dafür nicht zu etwas, das immer weiter wächst.\n\n**Jetzt du:** Ein Rad mit Radius 1 dreht sich gleichmäßig. Für die Höhe einer Markierung am Rand relativ zur Radmitte stehen zwei Modelle zur Wahl. Der Drehwinkel $x$ ist im Bogenmaß angegeben.\n\n$$p(x)=1-\\frac{4x^2}{\\pi^2}\\qquad q(x)=\\cos x$$\n\n1. Vergleiche $p$ und $q$ hinsichtlich Symmetrie, Nullstellen, Extrempunkten und des Verlaufs über mehrere Umdrehungen.\n2. Wieso reichen die gemessene Höhe $1$ bei $0$ und die Höhe $0$ bei $\\pm\\frac{\\pi}{2}$ nicht für die Entscheidung?\n3. Nenne einen aussagekräftigeren Messwinkel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich**\n\n| | $p(x)=1-\\frac{4x^2}{\\pi^2}$ | $q(x)=\\cos x$ |\n|---|---|---|\n| Symmetrie | achsensymmetrisch zur y-Achse (nur $x^2$, also $p(-x)=p(x)$) | achsensymmetrisch zur y-Achse ($\\cos(-x)=\\cos x$) |\n| Nullstellen | $x^2=\\frac{\\pi^2}{4}$, also nur $\\pm\\frac{\\pi}{2}$ | $\\frac{\\pi}{2}+k\\pi$ mit ganzem $k$, unendlich viele |\n| Extrempunkte | nur ein Hochpunkt $(0 \\mid 1)$ (nach unten geöffnete Parabel) | Hochpunkte $(2k\\pi \\mid 1)$, Tiefpunkte $((2k+1)\\pi \\mid -1)$ |\n| mehrere Umdrehungen | fällt immer weiter: $p(\\pi)=-3$, $p(2\\pi)=-15$, gegen $-\\infty$ | wiederholt sich mit Periode $2\\pi$, bleibt in $[-1;1]$ |\n\n**2. Warum die drei Werte nicht reichen**\n\nBeide Modelle liefern dort genau dasselbe: $p(0)=q(0)=1$ und $p(\\pm\\frac{\\pi}{2})=q(\\pm\\frac{\\pi}{2})=0$. Die Messungen passen also zu beiden und können nicht zwischen ihnen unterscheiden. Durch drei Punkte kann man ja immer eine solche Parabel (oder eine Gerade) legen.\n\n**3. Besserer Messwinkel**\n\n$x=\\pi$, also eine halbe Umdrehung: $q(\\pi)=-1$, aber $p(\\pi)=1-4=-3$. Das Rad hat Radius 1, die Markierung kann also gar nicht 3 unter der Mitte sein. Messen würde man $-1$.\n\nKurze Probe: $x=\\frac{\\pi}{4}$ wäre schlechter, weil $p=0{,}75$ und $q\\approx0{,}71$ so nah beieinander liegen, dass Messfehler den Unterschied verdecken könnten.",
+   "coach": [
+    "**Sehr gut, alle drei Teile stimmen.** Stark ist, dass du bei $p(\\pi)=-3$ den Sachkontext nutzt: Bei Radius 1 ist dieser Wert unmöglich. Auch deine Überlegung zu $\\frac{\\pi}{4}$ und den Messfehlern ist klug.\n\nEine kleine Präzisierung: Durch drei Punkte mit verschiedenen $x$-Werten geht immer genau ein Polynom vom Grad höchstens 2. Eine Gerade ist es nur, wenn die Punkte auf einer Linie liegen.\n\nZwei Dinge möchte ich noch von dir selbst sehen: die Grenzen der Polynome **allgemein** und die Grenzen der **Sinusmodelle**.\n\n**a)** Mia sagt: „Die Parabel war einfach zu simpel. Ein Polynom vom Grad 100 kann die Höhe der Markierung für alle Drehwinkel exakt beschreiben.“ Hat sie recht? Begründe.\n\n**b)** Ein Ballon startet am Boden. In den ersten 6 Minuten passt das Modell $h(t)=100\\cdot\\sin\\left(\\frac{\\pi}{12}t\\right)$ gut zu seiner Höhe ($t$ in Minuten, $h$ in Metern). Danach steigt er immer weiter.\n- Was sagt das Modell für $t=18$ voraus?\n- Könnte man durch andere Zahlen in einer Sinusfunktion $a\\sin(bt+c)+d$ ein dauerhaftes, unbegrenztes Steigen beschreiben? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Mia hat nicht recht.**\n\nDie Höhe ist $q(x)=\\cos x$, und das für alle Drehwinkel.\n\n- **Nullstellen:** Ein Polynom vom Grad 100 hat höchstens 100 Nullstellen. $\\cos x$ hat bei $\\frac{\\pi}{2}+k\\pi$ aber unendlich viele.\n- **Weit außen:** Ein nicht konstantes Polynom geht dem Betrag nach gegen unendlich, weil der höchste Term dominiert. Die Höhe bleibt aber immer in $[-1;1]$.\n- Ein konstantes Polynom geht auch nicht, weil sich die Höhe ändert.\n\nDas gilt für jeden Grad, nicht nur für 100. Auf einem begrenzten Stück, zum Beispiel für ein paar Umdrehungen, könnte so ein Polynom wahrscheinlich sehr gut *annähern*, aber nicht für alle Winkel exakt sein.\n\n**b) Ballon**\n\n$$h(18)=100\\cdot\\sin\\left(\\frac{\\pi}{12}\\cdot 18\\right)=100\\cdot\\sin\\left(\\frac{3\\pi}{2}\\right)=-100$$\n\nDas Modell sagt also 100 m *unter* dem Boden voraus. Das ist unmöglich und widerspricht auch dem weiteren Steigen. Schon ab $t=6$ (Maximum, $h=100$) würde das Modell wieder sinken.\n\n**Mit anderen Zahlen geht es auch nicht:** Weil $-1\\le\\sin(bt+c)\\le 1$ ist, gilt immer\n\n$$d-|a|\\le a\\sin(bt+c)+d\\le d+|a|$$\n\nJede solche Funktion ist also beschränkt. Mit großem $a$ und kleinem $b$ kann man zwar erreichen, dass sie *länger* steigt, aber irgendwann kehrt sie um (oder sie ist bei $a=0$ oder $b=0$ konstant). Ein dauerhaftes, unbegrenztes Steigen kann sie nicht beschreiben.",
+   "coach": [
+    "**Alles richtig und sauber begründet.**\n\n- **a)** Du argumentierst gleich doppelt, über die Nullstellen und über das Verhalten weit außen. Auch den konstanten Fall hast du mitgedacht und „exakt“ von „annähern“ unterschieden. Deine Vermutung dazu stimmt: Auf einem begrenzten Intervall lässt sich $\\cos x$ mit genügend hohem Grad beliebig gut annähern.\n- **b)** $h(18)=-100$ ist korrekt. Deine Abschätzung $d-|a|\\le h(t)\\le d+|a|$ zeigt für jede Wahl der Zahlen, dass ein Sinusmodell beschränkt bleibt.\n\nDamit hast du das Lernziel **„Trigonometrische und ganzrationale Funktionen vergleichen“** nach meiner Einschätzung gemeistert, und es ist gespeichert.\n\nAls Nächstes passt **„Funktionsklassen argumentativ vergleichen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2919b3f3-aca2-5add-beeb-de1b9e0eafd8",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "08b80080-4895-55df-8ca6-4e8c5eb0f9f5"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionsklassen argumentativ vergleichen\n\nJetzt kommen zum Vergleich von eben **Potenzfunktionen mit negativem Exponenten**, **Exponentialfunktionen** und **Wendestellen** dazu.\n\n| Klasse | weit links und rechts | Extrem- und Wendestellen | Nullstellen finden |\n|---|---|---|---|\n| Polynom vom Grad $n\\ge2$ | der führende Term entscheidet | höchstens $n-1$ Extrem- und $n-2$ Wendestellen | z. B. ausklammern, Faktoren null setzen |\n| $x^{-m}=\\frac{1}{x^m}$ ($m$ positiv, ganz) | geht gegen $0$ | keine | keine, der Zähler ist nie $0$ |\n| $b^x$ ($b>0$, $b\\neq1$) | eine Seite gegen $0$, die andere gegen $\\infty$ | keine | keine; nach Verschieben nach unten eine |\n| Sinus | pendelt, kein Grenzwert | unendlich viele | Winkelgleichung lösen, alle Wiederholungen ergänzen |\n\n**Warum die Grenzen bei Polynomen?** An einer Extremstelle muss $f'=0$ sein, und $f'$ hat den Grad $n-1$. An einer Wendestelle muss $f''=0$ sein, mit Grad $n-2$. Das reicht aber allein nicht: Bei $x^4$ ist $f''(0)=0$, die Krümmung wechselt dort trotzdem nicht.\n\n**Zwei Nullstellen-Beispiele:**\n- $2^x-5=0 \\;\\Rightarrow\\; x=\\frac{\\ln 5}{\\ln 2}\\approx 2{,}32$\n- $\\sin(2x)=0 \\;\\Rightarrow\\; 2x=k\\pi \\;\\Rightarrow\\; x=\\frac{k\\pi}{2}$ mit ganzem $k$\n\n**Jetzt du:** Vergleiche\n$$U(x)=x^5-x,\\quad V(x)=x^{-3},\\quad W(x)=3^x-7,\\quad Z(x)=\\sin(4x)$$\n\n1. Wohin geht jeder Graph ganz links und ganz rechts?\n2. Gib für jeden Term eine begründete Obergrenze für die Zahl der Extrem- und Wendestellen an, oder erkläre, warum keine endliche Grenze genügt.\n3. Finde für jeden eine passende Nullstellenstrategie und führe sie aus, sodass du alle reellen Lösungen erfasst.\n\nWenn dir vorher etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2713980f-75d2-5455-a8cb-bcd3888c49a0"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen willst, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Funktionsklassen argumentativ vergleichen\n\nEs geht darum, ohne fertigen Graphen zu begründen, wie sich verschiedene Funktionstypen verhalten: ganz außen, bei Extrem- und Wendestellen und bei den Nullstellen.\n\n**Vier Terme ohne Graph**\n\n$$U(x)=x^5-x,\\quad V(x)=x^{-3},\\quad W(x)=3^x-7,\\quad Z(x)=\\sin(4x)$$\n\n1. Wohin geht jeder Graph ganz links und ganz rechts?\n2. Gib für jeden Term eine begründete Obergrenze für die Zahl der Extrem- und der Wendestellen an, oder erkläre, warum keine endliche Grenze genügt.\n3. Finde für jeden Term eine geeignete Nullstellenstrategie und führe sie so weit aus, dass du alle reellen Lösungen hast.\n\nBegründe alles jeweils auf dem Definitionsbereich der Funktion. Du kannst mit einem Term anfangen, zum Beispiel mit $U$, und mir deine Gedanken auch unfertig schreiben.\n\nWenn dir das noch neu ist, erkläre ich dir den Vergleich zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2713980f-75d2-5455-a8cb-bcd3888c49a0"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, erklär mir den Vergleich bitte erst an einem Beispiel, so ohne Graph habe ich das noch nicht zusammenhängend gemacht.\n\nMeine erste Idee zu $U$: Weil $x^5$ außen dominiert, geht der Graph links gegen $-\\infty$ und rechts gegen $+\\infty$. Die Nullstellen bekomme ich durch Ausklammern: $x(x^4-1)=0$, also $x=-1,\\,0,\\,1$.",
+   "coach": [
+    "Deine Idee zu $U$ stimmt: Das Außenverhalten ist mit dem führenden Term richtig begründet, und die Nullstellen sind vollständig. Weitere reelle Lösungen gibt es nicht, weil in $x^4-1=(x^2-1)(x^2+1)$ der Faktor $x^2+1$ nie null wird.\n\nFür den Vergleich stellst du an jede Funktion dieselben drei Fragen: **Was passiert außen? Wo können Extrem- und Wendestellen liegen? Wie finde ich die Nullstellen?** Ich zeige das an vier anderen Funktionen.\n\n**1. Polynom: $f(x)=x^3-3x$**\n- **Außen:** $x^3$ dominiert, also links $-\\infty$ und rechts $+\\infty$.\n- **Extrema:** $f'(x)=3x^2-3$ hat Grad 2, also sind höchstens 2 Extremstellen möglich. Hier sind es $x=\\pm1$, jeweils mit Vorzeichenwechsel von $f'$.\n- **Wendestellen:** $f''(x)=6x$ hat Grad 1, also ist höchstens eine möglich. Sie liegt bei $x=0$, denn dort wechselt $f''$ das Vorzeichen.\n- **Nullstellen:** Ausklammern ergibt $x(x^2-3)=0$, also $0$ und $\\pm\\sqrt3$.\n\n**2. Negative Potenz: $g(x)=x^{-2}$, mit $x\\neq0$**\n- **Außen:** Auf beiden Seiten geht $g$ gegen $0$.\n- **Extrema und Wendestellen:** $g'(x)=-2x^{-3}$ und $g''(x)=6x^{-4}$ werden nie null, also gibt es keine. Die Lücke bei $0$ zählt nicht dazu.\n- **Nullstellen:** Keine, denn der Zähler von $\\frac1{x^2}$ ist immer $1$.\n\n**3. Exponentialfunktion: $h(x)=2^x-5$**\n- **Außen:** Links geht $h$ gegen $-5$, rechts gegen $+\\infty$.\n- **Extrema und Wendestellen:** $h'(x)=\\ln 2\\cdot 2^x$ und $h''(x)=(\\ln 2)^2\\cdot 2^x$ sind immer positiv, also gibt es keine.\n- **Nullstellen:** Die Potenz allein stellen und logarithmieren: $2^x=5$, also $x=\\frac{\\ln5}{\\ln2}\\approx2{,}32$.\n\n**4. Sinus: $k(x)=\\sin(2x)$**\n- **Außen:** Kein Grenzwert, die Werte pendeln zwischen $-1$ und $1$.\n- **Extrema und Wendestellen:** Sie wiederholen sich in jeder Periode. Es gibt also unendlich viele und damit keine endliche Obergrenze.\n- **Nullstellen:** $2x=m\\pi$, also $x=m\\cdot\\frac{\\pi}{2}$ mit $m\\in\\mathbb Z$.\n\n**Der Zusammenhang:** Beim Polynom begrenzt der Grad die Anzahl. Bei $g$ und $h$ zeigt das Vorzeichen der Ableitungen, was nicht vorkommen kann. Beim Sinus sorgt die Periodizität für unendlich viele Stellen.\n\n**Jetzt du:** Vervollständige $U(x)=x^5-x$. Wie viele Extrem- und Wendestellen sind nach dem Grad höchstens möglich, und wie viele hat $U$ tatsächlich? Begründe mit $U'$ und $U''$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nach dem Grad: $U'(x)=5x^4-1$ hat Grad 4, also sind höchstens 4 Extremstellen möglich. $U''(x)=20x^3$ hat Grad 3, also sind höchstens 3 Wendestellen möglich.\n\n**Tatsächliche Extremstellen:**\n$5x^4-1=0 \\Rightarrow x^4=\\frac15 \\Rightarrow x=\\pm\\sqrt[4]{1/5}\\approx\\pm0{,}67$. Mehr reelle Lösungen gibt es nicht, weil $x^2=-\\frac{1}{\\sqrt5}$ nicht geht.\nVorzeichen von $U'$: $U'(-1)=4>0$, $U'(0)=-1<0$, $U'(1)=4>0$. Also liegt bei $x\\approx-0{,}67$ ein Hochpunkt und bei $x\\approx0{,}67$ ein Tiefpunkt. Es sind **2 Extremstellen**.\n\n**Tatsächliche Wendestellen:**\n$20x^3=0$ gilt nur für $x=0$. Dort wechselt $U''$ das Vorzeichen von minus nach plus. Es ist also **1 Wendestelle**.\n\nKurzer Check: Die Extremstellen liegen zwischen den Nullstellen $-1, 0, 1$, das passt.\n\nMir ist dabei aufgefallen, dass der Grad nur eine Obergrenze liefert, die nicht erreicht werden muss.",
+   "coach": [
+    "Alles richtig, bei den Schranken, den Stellen und den Vorzeichenwechseln. Auch deine Beobachtung trifft zu: Der Grad sagt nur, wie viele Stellen **höchstens** möglich sind. Wie viele es wirklich sind, zeigen erst die Nullstellen der Ableitung zusammen mit dem Vorzeichenwechsel.\n\nJetzt die anderen drei Funktionsklassen, leicht anders als in meinen Beispielen:\n\n$$V(x)=x^{-3},\\qquad W(x)=7-3^x,\\qquad Z(x)=2\\sin(4x)-1$$\n\nBearbeite für jede:\n1. **Außen:** Was passiert ganz links und ganz rechts?\n2. **Extrem- und Wendestellen:** Wie viele sind höchstens möglich, oder warum gibt es keine endliche Grenze? Begründe mit den Ableitungen.\n3. **Nullstellen:** Wähle eine Strategie und bestimme alle reellen Lösungen.\n\nZum Schluss in ein bis zwei Sätzen: Worin unterscheidet sich die Begründung für die Anzahl der Extremstellen bei $W$ und $Z$ von der bei deinem Polynom $U$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**$V(x)=x^{-3}$, mit $x\\neq0$**\n- **Außen:** $V(x)=\\frac1{x^3}$, der Nenner wird betragsmäßig riesig. Links geht $V$ von unten gegen $0$, rechts von oben gegen $0$.\n- **Extrema:** $V'(x)=-3x^{-4}$ ist immer negativ, also gibt es keine.\n- **Wendestellen:** $V''(x)=12x^{-5}$ wird nie null, also gibt es keine. Das Vorzeichen wechselt zwar von minus nach plus, aber über die Lücke bei $0$, und die gehört nicht zum Definitionsbereich.\n- **Nullstellen:** Keine, weil der Zähler immer $1$ ist.\n\n**$W(x)=7-3^x$, mit $x\\in\\mathbb R$**\n- **Außen:** Links geht $3^x$ gegen $0$, also $W\\to7$. Rechts geht $W\\to-\\infty$.\n- **Extrema und Wendestellen:** $W'(x)=-\\ln3\\cdot3^x<0$ und $W''(x)=-(\\ln3)^2\\cdot3^x<0$. Beide werden nie null, also gibt es keine.\n- **Nullstellen:** $3^x=7 \\Rightarrow x=\\frac{\\ln7}{\\ln3}\\approx1{,}77$. Das ist die einzige, weil $W$ streng monoton fällt. Probe: $3^{1{,}771}\\approx7{,}00$.\n\n**$Z(x)=2\\sin(4x)-1$, mit $x\\in\\mathbb R$**\n- **Außen:** Kein Grenzwert, die Werte pendeln zwischen $-3$ und $1$.\n- **Extrema:** $Z'(x)=8\\cos(4x)=0 \\Rightarrow x=\\frac\\pi8+m\\frac\\pi4$. Dort wechselt $Z'$ jedes Mal das Vorzeichen, also gibt es unendlich viele.\n- **Wendestellen:** $Z''(x)=-32\\sin(4x)=0 \\Rightarrow x=m\\frac\\pi4$, auch jeweils mit Vorzeichenwechsel, also unendlich viele.\n- **Nullstellen:** $\\sin(4x)=\\frac12$, also $4x=\\frac\\pi6+2\\pi m$ oder $4x=\\frac{5\\pi}6+2\\pi m$. Daraus folgt $x=\\frac{\\pi}{24}+m\\frac\\pi2$ oder $x=\\frac{5\\pi}{24}+m\\frac\\pi2$ mit $m\\in\\mathbb Z$.\n\n**Unterschied zu $U$:** Bei $U$ begrenzt der Grad von $U'$ die Anzahl auf höchstens 4. Bei $W$ gibt es keine Extremstelle, weil $W'$ immer dasselbe Vorzeichen hat, und bei $Z$ gibt es keine endliche Grenze, weil sich die Vorzeichenwechsel von $Z'$ durch die Periode $\\frac\\pi2$ immer wiederholen.",
+   "coach": [
+    "Alle drei Funktionen sind richtig bearbeitet. **Das Lernziel „Funktionsklassen argumentativ vergleichen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **$V$:** Du hast sauber erkannt, dass der Vorzeichenwechsel von $V''$ über die Definitionslücke hinweg keine Wendestelle ergibt.\n- **$W$:** Randverhalten, fehlende Extrem- und Wendestellen und die eindeutige Nullstelle sind gut begründet.\n- **$Z$:** Du hast beide Lösungsfamilien der Nullstellen gefunden.\n- **Vergleich:** Du hast die drei Argumente klar getrennt: Grad, festes Vorzeichen der Ableitung und Periodizität.\n\nAls Nächstes schlage ich **„Analysisgrundlagen in Q1-Anschlussaufgaben nutzen“** vor. Dabei wählst du in Anschlussaufgaben selbst aus, welche Werkzeuge aus der Einführungsphase passen, und begründest deine Wahl.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen zum Vergleich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "08b80080-4895-55df-8ca6-4e8c5eb0f9f5",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2713980f-75d2-5455-a8cb-bcd3888c49a0"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Analysisgrundlagen in Q1-Anschlussaufgaben nutzen\n\nEntscheidend ist hier die Frage, **was eigentlich fehlt**. Danach richtet sich, ob du einsetzt, eine Gleichung löst oder ableitest.\n\n**Zwei Einträge in einem Protokoll**\n\n**Teil 1:** Nach dem Loslassen nimmt eine Auslenkung nach diesem Modell ab ($t$ in Sekunden, $X$ in Millimetern):\n\n$$X(t)=76\\cdot 2^{-t/6}$$\n\nIm Protokoll fehlen:\n- die Zeit, zu der noch $19$ Millimeter Auslenkung bleiben,\n- die momentane Änderungsrate zu dieser Zeit.\n\nWähle für jeden Eintrag eine passende Rechnung und begründe deine Wahl.\n\n**Teil 2:** Bei einer anderen Bewegung beschreibt $S(t)=A\\sin(bt)$ mit $A,b>0$ die Auslenkung. Der erste Tiefpunkt nach dem Start liegt nach $15$ Sekunden bei $-9$ Millimetern. Ermittle den Term und begründe, welche Information welchen Parameter bestimmt.\n\nProbier es gern direkt, auch mit unfertigen Gedanken. Wenn du zuerst ein Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4ae9e316-509f-517d-bd94-a165817af24f"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1, $X(t)=76\\cdot 2^{-t/6}$**\n\n**Zeit:** Gesucht ist $t$ zu einem gegebenen Funktionswert, also muss ich eine Gleichung lösen:\n$76\\cdot2^{-t/6}=19 \\Rightarrow 2^{-t/6}=\\frac14=2^{-2} \\Rightarrow t=12$\nNach 12 Sekunden sind es noch 19 mm. Das passt, weil sich der Wert alle 6 s halbiert: $76\\to38\\to19$.\n\n**Änderungsrate:** Die momentane Änderungsrate ist die Ableitung an dieser Stelle. Also leite ich erst ab (Kettenregel) und setze dann ein:\n$X'(t)=76\\cdot\\ln2\\cdot\\left(-\\frac16\\right)\\cdot2^{-t/6}$\n$X'(12)=-\\frac{76\\ln2}{6}\\cdot\\frac14=-\\frac{19\\ln2}{6}\\approx-2{,}19$ mm/s\nDas Minus passt, weil die Auslenkung abnimmt.\n\n**Teil 2, $S(t)=A\\sin(bt)$**\n\n- **$A$ aus der Höhe des Tiefpunkts:** Der Sinus ist minimal $-1$, also ist der tiefste Wert $-A=-9$ und damit $A=9$.\n- **$b$ aus dem Zeitpunkt:** Der Sinus hat seinen ersten Tiefpunkt nach dem Start beim Argument $\\frac{3\\pi}{2}$, also nach einer Dreiviertelperiode. Damit ist $b\\cdot15=\\frac{3\\pi}{2}$ und $b=\\frac{\\pi}{10}$.\n\n$$S(t)=9\\sin\\left(\\frac{\\pi}{10}t\\right)$$\n\nProbe: $S(15)=9\\sin\\left(\\frac{3\\pi}{2}\\right)=-9$. Die Periode ist 20 s, und drei Viertel davon sind 15 s.",
+   "coach": [
+    "Beide Teile sind richtig und gut begründet. Du hast sauber getrennt: Ein gegebener Wert führt zu einer Gleichung, eine momentane Änderung zur Ableitung. Bei $b$ hast du richtig beachtet, dass der erste **Tiefpunkt** erst nach drei Vierteln der Periode kommt.\n\nOffen ist noch, wie du diese Werkzeuge auf ein Polynom anwendest und zwei Modelle miteinander verbindest.\n\n**Zwei Bewegungen im Vergleich**\n\nEine Auslenkung wird für $0\\le t\\le 6$ beschrieben durch\n\n$$P(t)=t^3-12t^2+36t$$\n\n($t$ in Sekunden, $P$ in Millimetern).\n\n1. Wann ist die Auslenkung am größten, und wie groß ist sie dann? Begründe, warum dort wirklich ein Maximum liegt.\n2. Eine zweite Bewegung $S(t)=A\\sin(bt)$ mit $A,b>0$ soll ihren **ersten Hochpunkt** zur selben Zeit und in derselben Höhe haben. Bestimme $A$ und $b$.\n3. Welche der beiden Bewegungen ändert ihre Auslenkung beim Start ($t=0$) schneller? Entscheide rechnerisch.\n4. Erkläre kurz, warum beide Kurven denselben Gipfel haben können und trotzdem verschieden starten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Maximum von $P(t)=t^3-12t^2+36t$ auf $[0,6]$**\n\nGesucht ist ein größter Wert, also leite ich ab und setze die Ableitung null:\n$P'(t)=3t^2-24t+36=3(t-2)(t-6)=0 \\Rightarrow t=2$ oder $t=6$\n\n$P''(t)=6t-24$ und $P''(2)=-12<0$, also liegt bei $t=2$ ein lokales Maximum.\nVergleich mit den Rändern: $P(0)=0$, $P(2)=8-48+72=32$, $P(6)=0$.\n\nDie Auslenkung ist also nach **2 s** am größten, nämlich **32 mm**.\n\n**2. $S(t)=A\\sin(bt)$**\n\nDie Höhe des Hochpunkts gibt $A=32$, weil der Sinus höchstens $1$ ist. Der erste Hochpunkt liegt beim Argument $\\frac\\pi2$, also ist $b\\cdot2=\\frac\\pi2$ und $b=\\frac\\pi4$.\n$$S(t)=32\\sin\\left(\\frac\\pi4 t\\right)$$\nProbe: $S(2)=32\\sin\\left(\\frac\\pi2\\right)=32$.\n\n**3. Start bei $t=0$**\n\nGefragt ist die momentane Änderungsrate, also die Ableitung:\n$P'(0)=36$ mm/s\n$S'(t)=32\\cdot\\frac\\pi4\\cos\\left(\\frac\\pi4t\\right)$, also $S'(0)=8\\pi\\approx25{,}13$ mm/s\n\nDie Bewegung $P$ ändert sich beim Start **schneller**.\n\n**4. Erklärung**\n\nDer gemeinsame Gipfel legt nur fest, dass beide bei $t=2$ den Wert $32$ und eine waagerechte Tangente haben (und beide starten bei $0$). Wie sie dorthin kommen, ist damit nicht festgelegt: $P$ startet steiler und $S$ flacher, weil es verschiedene Funktionstypen mit anderem Kurvenverlauf sind.",
+   "coach": [
+    "Alle vier Teile sind richtig. **Das Lernziel „Analysisgrundlagen in Q1-Anschlussaufgaben nutzen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **Werkzeugwahl:** Du hast jeweils passend entschieden, ob du eine Gleichung löst, einsetzt oder ableitest.\n- **Maximum:** Du hast es mit $P''$ abgesichert und zusätzlich die Ränder verglichen.\n- **Modellvergleich:** $A$, $b$ und beide Startraten stimmen. Deine Erklärung trifft den Kern: Der gemeinsame Gipfel legt Wert und waagerechte Tangente bei $t=2$ fest, aber nicht den Verlauf davor.\n\nAls Nächstes ist die Prüfungsaufgabe **„Wie lange beschreibt das Polynom den Fadenführer?“** vorgeschlagen. Dabei gewinnst du aus einem kurzen Bewegungsabschnitt ein Sinusmodell und vergleichst beide Beschreibungen. Sie läuft wie eine Klassenarbeit: Du bearbeitest sie allein, ohne Hinweise, und gibst einmal vollständig ab.\n\nIst es für dich okay, damit weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2713980f-75d2-5455-a8cb-bcd3888c49a0",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "94b030fb-930d-5c6d-be7f-9c432168c47a"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie lange beschreibt das Polynom den Fadenführer?\n\nDas ist eine Prüfungsaufgabe mit maximal 15 Punkten. Bearbeite alle Teile allein und gib sie zusammen **in einem Mal** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**A.** In einer Webmaschine bewegt sich ein Fadenführer idealisiert immer gleich weit nach rechts und links und wiederholt diese Bewegung gleichmäßig. Für die ersten $18{,}5$ Millisekunden ab dem Durchgang durch die Mitte gilt als Näherung $p(t)=3t-t^3/121$, mit der Zeit $t$ in Millisekunden und der Auslenkung in Millimetern, nach rechts positiv. Wann ist der Fadenführer in diesem Abschnitt am weitesten rechts, und wie weit? Belege, dass er zu dieser Zeit wirklich am weitesten rechts ist, und zeige, wie du die Auslenkung ermittelst.\n\n**B.** Auf diesem Abschnitt soll $s(t)=a\\sin(bt)$ mit $a>0$ und $b>0$ das Polynom ersetzen. Der erste rechte Umkehrpunkt nach dem Start soll zur selben Zeit und an derselben Stelle liegen wie beim Polynom. Bestimme das Sinusmodell aus diesen Anforderungen. Wie lange dauert in diesem Modell ein vollständiger Zyklus vom Start bis zum nächsten Durchgang durch die Mitte in derselben Richtung?\n\n**C.** Für eine Vorhersage über viele Bewegungen hinweg verlängert eine Technikerin auch das Polynom. Bestimme das erste Zeitintervall nach dem Start, in dem der Fadenführer nach einem Modell rechts und nach dem anderen links von der Mitte liegt. Begründe beide Intervallgrenzen und erkläre, warum sie selbst nicht zum Intervall gehören.\n\n**D.** Die Technikerin setzt den ersten Anstieg fort, indem sie ihn an der senkrechten Geraden durch den ersten Hochpunkt spiegelt. Prüfe für beide Modelle, ob ihr Graph so verläuft und ob er beliebig viele gleiche Bewegungen beschreiben kann. Welche Symmetrie haben beide vollständigen Graphen am Ursprung gemeinsam?\n\n**E.** Für ein längeres Protokoll werden mindestens sieben verschiedene innere Extremstellen und mindestens sechs verschiedene Wendestellen gebraucht. Ein Kollege meint, dafür genüge ein einziges Polynom vom Grad sieben. Gib für das Polynom beide Höchstzahlen begründet an und vergleiche mit einer Sinuskurve. Könnte auch eine unverschobene nichtkonstante Exponentialfunktion oder eine Potenzfunktion mit negativem ganzzahligem Exponenten auf einem positiven Zeitintervall so viele Stellen liefern? Begründe.\n\nJeder Teil zählt $3$ Punkte. Zum Bestehen brauchst du $12{,}5$ von $15$ Punkten. Gib deine Lösung als Text ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4ae9e316-509f-517d-bd94-a165817af24f"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Größte Auslenkung nach rechts**\n\n$p(t)=3t-\\dfrac{t^3}{121}$ für $0\\le t\\le 18{,}5$\n\n$p'(t)=3-\\dfrac{3t^2}{121}=0 \\Rightarrow t^2=121 \\Rightarrow t=11$ ($t=-11$ liegt nicht im Abschnitt).\n\n$p''(t)=-\\dfrac{6t}{121}$, also $p''(11)<0$: lokales Maximum.\n\n$p(11)=33-\\dfrac{1331}{121}=33-11=22$\n\nRänder: $p(0)=0$ und $p(18{,}5)\\approx 3{,}17$. Also ist der Fadenführer **nach 11 ms am weitesten rechts, bei 22 mm**.\n\n**B. Sinusmodell**\n\nDer höchste Wert ist $a$, also $a=22$. Der erste Hochpunkt liegt beim Argument $\\frac\\pi2$, also $b\\cdot 11=\\frac\\pi2$ und $b=\\frac\\pi{22}$.\n\n$$s(t)=22\\sin\\left(\\tfrac{\\pi}{22}t\\right)$$\n\nEin vollständiger Zyklus dauert eine Periode: $\\dfrac{2\\pi}{b}=44$ ms.\n\n**C. Erstes Intervall mit verschiedenen Seiten**\n\n$p(t)=\\dfrac{t\\,(363-t^2)}{121}$, die erste positive Nullstelle ist $t=\\sqrt{363}=11\\sqrt3\\approx19{,}05$. Danach ist $p<0$.\n\nDie erste positive Nullstelle von $s$ ist $t=22$. Für $0<t<22$ ist $s>0$.\n\nFür $0<t<11\\sqrt3$ sind also beide rechts. Für $11\\sqrt3<t<22$ ist $s$ rechts und $p$ links.\n\n**Intervall: $(11\\sqrt3;\\,22)$**, also etwa von 19,05 ms bis 22 ms.\n\nDie Grenzen gehören nicht dazu: Bei $11\\sqrt3$ ist $p=0$ und bei $22$ ist $s=0$. Dort ist der Fadenführer nach dem jeweiligen Modell genau in der Mitte, also weder links noch rechts.\n\n**D. Spiegelung an $t=11$**\n\nIch vergleiche die Werte bei $11+h$ und $11-h$.\n\nSinus: $s(11\\pm h)=22\\sin\\left(\\frac\\pi2\\pm\\frac{\\pi}{22}h\\right)=22\\cos\\left(\\frac{\\pi}{22}h\\right)$. Beide Werte sind gleich, der Graph ist also **symmetrisch zu $t=11$**.\n\nPolynom: $p(11+h)=22-\\frac{3}{11}h^2-\\frac{h^3}{121}$ und $p(11-h)=22-\\frac3{11}h^2+\\frac{h^3}{121}$. Für $h\\ne0$ sind sie verschieden, also **nicht symmetrisch**. Beispiel: $p(22)=-22$, gespiegelt müsste dort $p(0)=0$ stehen.\n\nWiederholung: $s$ hat die Periode 44 ms und beschreibt deshalb beliebig viele gleiche Bewegungen. $p$ ist nicht periodisch: Für große $t$ dominiert $-\\frac{t^3}{121}$ und $p\\to-\\infty$. Das Polynom kann das also nicht.\n\nGemeinsam am Ursprung: Beide Graphen sind **punktsymmetrisch zum Ursprung**, denn $p(-t)=-p(t)$ (nur ungerade Potenzen) und $s(-t)=-s(t)$.\n\n**E. Sieben Extremstellen und sechs Wendestellen**\n\n*Polynom vom Grad 7:* Die erste Ableitung hat Grad 6, also höchstens **6 Extremstellen**. Die zweite hat Grad 5, also höchstens **5 Wendestellen**. Beides reicht nicht, der Kollege hat unrecht.\n\n*Sinuskurve:* Die Stellen wiederholen sich periodisch, es gibt unbegrenzt viele, wenn das Intervall lang genug ist. Bei $s$ liegen auf $(0;154)$ die Extremstellen bei $11, 33, 55, 77, 99, 121, 143$ (7 Stück) und die Wendestellen bei $22, 44, 66, 88, 110, 132$ (6 Stück). Das reicht.\n\n*Exponentialfunktion* $f(t)=c\\cdot q^t$ mit $c\\ne0$, $q>0$, $q\\ne1$: $f'(t)=c\\ln q\\cdot q^t$ und $f''(t)=c(\\ln q)^2q^t$ werden nie null. Es gibt also **keine** Extrem- oder Wendestellen.\n\n*Negative Potenz* $g(t)=c\\,t^{-n}$ mit $c\\ne0$, $n\\in\\mathbb N$, $t>0$: $g'(t)=-nc\\,t^{-n-1}$ und $g''(t)=n(n+1)c\\,t^{-n-2}$ werden nie null. Also auch **keine**.\n\nBeide können die Anforderung nicht erfüllen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 15 von 15 Punkten.** Damit ist „Wie lange beschreibt das Polynom den Fadenführer?“ aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A | 3/3 | Maximum bei 11 ms mit $p''$ und Randvergleich belegt, Auslenkung 22 mm mit Einheiten |\n| B | 3/3 | $a$ und $b$ aus dem ersten Hochpunkt hergeleitet, Zyklusdauer 44 ms |\n| C | 3/3 | Intervall $(11\\sqrt3;\\,22)$ aus Nullstellen und Vorzeichen begründet, offene Grenzen erklärt |\n| D | 3/3 | Spiegelsymmetrie für beide Modelle geprüft, Periodizität und Endverhalten genutzt, Punktsymmetrie benannt |\n| E | 3/3 | Höchstzahlen 6 und 5 begründet, Sinus verglichen, beide anderen Funktionsklassen ausgeschlossen |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Sie argumentiert nur mit der Monotonie: $p$ steigt bis $t=11$ und fällt danach. Damit braucht man weder $p''$ noch die Randwerte. Dein Weg ist genauso gültig.\n- **D:** Sie widerlegt die Spiegelung allein mit $p(0)=0$ und $p(22)=-22$. Ein solches Gegenbeispiel reicht. Du hast zusätzlich allgemein gezeigt, dass $p(11+h)$ und $p(11-h)$ für $h\\neq0$ verschieden sind.\n- **E:** Sie ergänzt, dass ein Polynom vom Grad 7 die 6 Extremstellen tatsächlich erreichen kann, wenn $p'$ sechs verschiedene Nullstellen hat.\n\nAls Nächstes ist **„Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren“** vorgeschlagen.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+      "expectedStateVersion": 58,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94b030fb-930d-5c6d-be7f-9c432168c47a",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4ae9e316-509f-517d-bd94-a165817af24f"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren\n\nBeim begrenzten Prozess geht es nicht gegen null, sondern auf einen **Grenzwert** zu. Exponentiell schrumpft dabei der **Abstand** zu dieser Grenze.\n\n**Die fehlende Zeile im Wiegeprotokoll**\n\nWie viel Masse behält trocknendes Papier bei gleichbleibender Luftfeuchte auf Dauer?\n\n- In drei aufeinanderfolgenden Viertelstunden verliert es $7{,}5$, $4{,}5$ und $2{,}7$ Gramm.\n- Am Ende der ersten Viertelstunde wiegt das Papier $39{,}25$ Gramm.\n\nDie Verluste sind auf Zehntelgramm gerundet, die Wägung auf Hundertstelgramm. Nutze die Anzeigen als Modellwerte.\n\n1. Bestimme das begrenzte Zerfallsmodell in Abhängigkeit von der Zahl der Viertelstunden seit Beginn.\n2. Welche Annahme über das Trocknen machst du?\n3. Ein Randvermerk nennt $36$ Gramm als endgültige Masse. Prüfe ihn.\n\nProbier es direkt, gern auch unfertig. Wenn du zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cf48c918-f6c1-5429-8da6-14df43f2f550"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.6
+   }
+  }
+ ]
+}

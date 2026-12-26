@@ -1,0 +1,867 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "303d1f07-d561-58b7-88ef-7e9029876017",
+ "label": "justifying-the-fundamental-theorem-of-calculus",
+ "title": "Den Hauptsatz der Integralrechnung begründen",
+ "taskId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+ "contentSha256": "sha256:05e57989b6ab70c34303edf387bbae9560b437da31c4a77b09acc500e08eb297",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:83f4b0c3bfb11a4ae51e31fe881d793ce5bea5e926490bd785ef85debbbabaee",
+   "sha256": "sha256:05c6b669d3b68903d1321a83e69378836be86010ceb40227fef03e2b2f91e2cf",
+   "bytes": 282027,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+   "chosenBy": "backend",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:545d90ae44671f727c7c471a04d3cf251d8e35eeb9da9cd16eb3b72ca4f9f380",
+    "rubricRevision": "sha256:ab8481259429541b7987fd77359b93f456c4e96551f8e72e19582ab094625fbe",
+    "fingerprint": "sha256:1d032211f1e77b426ef3528a7bd0a46fc6625c190d5aca53e7971ae04e83fa55",
+    "passedAt": "2026-12-25T19:56:07.012425Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 19,
+   "taskCoverage": 1,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:545d90ae44671f727c7c471a04d3cf251d8e35eeb9da9cd16eb3b72ca4f9f380",
+    "rubricRevision": "sha256:ab8481259429541b7987fd77359b93f456c4e96551f8e72e19582ab094625fbe",
+    "fingerprint": "sha256:1d032211f1e77b426ef3528a7bd0a46fc6625c190d5aca53e7971ae04e83fa55",
+    "passedAt": "2026-12-25T19:56:07.012425Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+   "toTitle": "Die natürliche Logarithmusfunktion als Stammfunktion von 1/x nutzen (LK)",
+   "to": {
+    "block": "the-natural-logarithm-as-an-antiderivative",
+    "unitId": "4432ce77-0da4-55d3-8144-6309fc15cdc4"
+   },
+   "turn": 20,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:53:52.683Z",
+   "endedAt": "2026-12-25T19:54:41.479Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:54:42.423Z",
+   "endedAt": "2026-12-25T19:56:12.781Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ced4f794-9b42-4be4-bde5-7d44f134a140": "Hauptsatz der Differential- und Integralrechnung mit anschaulichem Stetigkeitsbegriff begründen und anwenden (LK)",
+  "dc03f528-6f24-5f83-96f7-280e194ed8e3": "Zwei Aufzeichnungen aus dem Gewächshaus",
+  "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4": "Die natürliche Logarithmusfunktion als Stammfunktion von 1/x nutzen (LK)",
+  "5baacfa0-6009-5b50-9795-9a7649a81f57": "Lose für den Gartentag",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie"
+ },
+ "cost": {
+  "coachUsd": 0.5256,
+  "learnerUsd": 0.0994,
+  "totalUsd": 0.625
+ },
+ "startedAt": "2026-12-25T19:53:52.683Z",
+ "finishedAt": "2026-12-25T19:56:12.781Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Blatt und Knospe**\n\np(Blatt) = 7/18, p(Knospe) = 11/18, für beide dieselbe Serienlänge n.\n\nMit σ/μ = √(n·p·(1−p))/(n·p) = √((1−p)/(n·p)) folgt:\n- Blatt: √(11/(7n))\n- Knospe: √(7/(11n))\n\nVerhältnis größer zu kleiner: √((11/7) : (7/11)) = √(121/49) = **11/7**. Die relative Streuung der Blatt-Treffer ist also 11/7-mal so groß wie die der Knospen-Treffer.\n\nAbsolut gilt für beide σ = √(n · 7/18 · 11/18), weil p und 1−p nur die Plätze tauschen. Absolut streuen sie also gleich stark. Relativ nicht, weil dieselbe Streuung bei Blatt auf den kleineren Erwartungswert (7n/18 statt 11n/18) bezogen wird.\n\n**B. Mehrere Serien**\n\nEine Serie habe die Länge m. Dann haben k Serien zusammen n = k·m unabhängige Ziehungen mit demselben p.\n\nσ/μ für k Serien = √((1−p)/(k·m·p)) = (1/√k) · (relative Streuung einer Serie)\n\n1/√k = 1/3, also **k = 9 Serien**.\n\nDie Folgerung ist **falsch**. Es gilt σ₉ = √(9m·p·(1−p)) = 3·σ₁, die Gesamtzahl streut in Treffern also dreimal so stark. Der Grund: μ wächst auf das 9-Fache, σ nur auf das √9 = 3-Fache. Der Quotient sinkt damit auf 3/9 = 1/3, obwohl σ selbst wächst. Weil 0 < p < 1 ist, ist σ₁ > 0.\n\n**C. Anzahl der Gewinnlose**\n\nμ = 90, σ/μ = 1/12, also σ = 7,5 und σ² = 56,25.\n\nσ² = μ·(1−p), also 1−p = 56,25/90 = 5/8 und p = 3/8.\n\nGewinnlose: 48 · 3/8 = **18**\n\nKontrolle: n = 90 : (3/8) = 240 ist ganzzahlig, σ = √(240 · 3/8 · 5/8) = √56,25 = 7,5.\n\n**D. Vollständige Serien**\n\np = 5/17, also (1−p)/p = 12/5 = 2,4. Bei k Serien ist n = 13k.\n\n√(2,4/(13k)) ≤ 0,07\n13k ≥ 2,4/0,0049 ≈ 489,80\nk ≥ 37,68\n\nAlso braucht man **mindestens 38 Serien** (494 Ziehungen).\n\nMinimum: Die relative Streuung fällt mit wachsendem k streng, und es gilt:\n- k = 37 (n = 481): √(2,4/481) ≈ 7,06 % > 7 %\n- k = 38 (n = 494): √(2,4/494) ≈ 6,97 % ≤ 7 %\n\nEine Serie ohne Treffer ist **nicht ausgeschlossen**. Für eine Serie gilt P(0 Treffer) = (12/17)¹³ ≈ 0,0108, also etwa 1,08 % und damit größer als 0. Die 7-%-Bedingung beschreibt nur die Streuung der gemeinsamen Trefferzahl im Verhältnis zu ihrem Erwartungswert. Sie garantiert nichts über einzelne Serien.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Lose für den Gartentag“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Faktor 11/7 hergeleitet und begründet, warum die absoluten Streuungen gleich sind (p und 1−p tauschen nur die Plätze). |\n| **B** | 3/3 | 9 Serien aus der Wurzelabhängigkeit bestimmt und die Behauptung widerlegt: Absolut wird die Streuung dreimal so groß. |\n| **C** | 3/3 | Über σ² = μ·(1−p) auf p = 3/8 und damit auf 18 Gewinnlose geschlossen. |\n| **D** | 3/3 | 38 Serien als Minimum belegt, auch durch den Vergleich mit 37, und erklärt, warum eine trefferlose Serie möglich bleibt. |\n\n**Zur Musterlösung:** Sie geht im Wesentlichen denselben Weg wie du. In A vergleicht sie direkt die Erwartungswerte 7 : 11. Weil σ für beide gleich ist, folgt daraus sofort der Faktor 11/7, ohne die Wurzeln auszurechnen. In D rechnet sie mit dem Quadrat der relativen Streuung, 12/(65k) ≤ 49/10000, und kommt so ohne gerundete Zwischenwerte aus.\n\nJetzt sind **4 Lernkarten** dieser Einheit fällig. Danach geht es mit dem **Hauptsatz der Differential- und Integralrechnung** weiter, mit Blick darauf, wo man die Stetigkeit braucht.\n\nIst es okay, wenn wir mit den Karten weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5baacfa0-6009-5b50-9795-9a7649a81f57",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind 4 Lernkarten fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-q2",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind noch 2 Lernkarten fällig. Übe sie in der Kartenansicht und schreib mir danach wieder „weiter“, dann geht es mit deinem Lernziel zum Hauptsatz weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "math-q2",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hauptsatz der Differential- und Integralrechnung mit anschaulichem Stetigkeitsbegriff begründen und anwenden (LK)\n\nDass man Integrale mit Stammfunktionen berechnet, kennst du schon. Jetzt geht es darum, **warum** das funktioniert und wo dafür die Stetigkeit nötig ist.\n\nZum Einstieg: In ein Pflanzbeet fließt Wasser mit der stetigen Rate $f(t)$ (in Litern je Minute). Die Integralfunktion\n\n$$I_a(x)=\\int_a^x f(t)\\,\\mathrm dt$$\n\ngibt an, wie viel seit dem Zeitpunkt $a$ zugeflossen ist.\n\n**Deine erste Idee:** Was bedeutet der Quotient $\\dfrac{I_a(x+h)-I_a(x)}{h}$ in dieser Situation? Und warum sollte er sich für $h\\to 0$ dem Wert $f(x)$ nähern?\n\nEine Vermutung in eigenen Worten reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: $I_a(x+h)-I_a(x)$ ist die Wassermenge, die zwischen $x$ und $x+h$ zufließt. Geteilt durch $h$ ergibt das die mittlere Zuflussrate in diesem Zeitraum. Weil $f$ stetig ist, ändert sich die Rate in einem ganz kurzen Zeitraum kaum, deshalb sollte der Mittelwert für $h\\to 0$ gegen $f(x)$ gehen.",
+   "coach": [
+    "Deine Vermutung trägt: Zähler als zugeflossene Menge, Quotient als mittlere Rate, und die Stetigkeit sorgt dafür, dass dieser Mittelwert bei $f(x)$ landet.\n\nZu einer Begründung wird „ändert sich kaum“ so: Die mittlere Rate liegt immer **zwischen der kleinsten und der größten Rate** im Abschnitt. Bei stetigem $f$ rücken beide für $h\\to 0$ an $f(x)$ heran, also muss auch der Mittelwert dorthin. Damit ist $I_a'(x)=f(x)$.\n\n**Jetzt du:** Prüfe, was ohne Stetigkeit passiert. Eine Pumpe liefert bis Minute 4 konstant 2 Liter je Minute, danach konstant 7 Liter je Minute. Betrachte $I_0$ an der Stelle $x=4$.\n\n1. Bestimme $\\dfrac{I_0(4+h)-I_0(4)}{h}$ für kleine $h>0$ und für $h<0$.\n2. Ist $I_0$ an der Stelle 4 stetig? Ist $I_0$ dort differenzierbar?\n3. An welcher Stelle versagt deine Begründung von oben?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“, falls die Sitzung inzwischen abgelaufen ist. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hauptsatz der Differential- und Integralrechnung mit anschaulichem Stetigkeitsbegriff begründen und anwenden (LK)\n\nEs geht darum, **warum** Ableiten und Integrieren zusammengehören und an welcher Stelle man dafür die Stetigkeit braucht.\n\nStell dir vor, in ein Pflanzbeet fließen nach $t$ Minuten $f(t)=8+(t-5)^2$ Liter pro Minute. Die Integralfunktion\n\n$$I_0(x)=\\int_0^x f(t)\\,\\mathrm dt$$\n\ngibt an, wie viel Wasser bis zur Minute $x$ zugeflossen ist.\n\nSchau nun auf den kurzen Zeitabschnitt von Minute $5$ bis Minute $5+h$ mit $h>0$. Der Differenzenquotient\n\n$$\\frac{I_0(5+h)-I_0(5)}{h}$$\n\nist die **mittlere Zuflussrate** in diesem Abschnitt.\n\n**Was meinst du: Warum nähert sich diese mittlere Rate für $h\\to 0$ genau dem Wert $f(5)=8$, und welche Eigenschaft von $f$ brauchst du dafür?**\n\nEine erste Idee in eigenen Worten reicht. Wenn dir der Gedanke noch neu ist, erkläre ich ihn dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib auch kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Auf dem kurzen Abschnitt von 5 bis 5+h ändert sich f nur ganz wenig. Deshalb liegt die mittlere Rate zwischen dem kleinsten und dem größten Wert von f dort, und beide gehen für h → 0 gegen f(5) = 8.\n\nRechnung zur Kontrolle: Der Zähler ist die Wassermenge von Minute 5 bis 5+h.\n\n∫ von 5 bis 5+h über (8+(t−5)²) dt = 8h + h³/3\n\nGeteilt durch h ergibt das 8 + h²/3, und das geht für h → 0 gegen 8.\n\nDafür braucht man, glaube ich, dass f bei t = 5 stetig ist, also keinen Sprung macht: Nahe bei 5 liegen die Funktionswerte beliebig nahe bei f(5). Bei einem Sprung genau bei t = 5 würde rechts von 5 eine andere Rate fließen als f(5), und der Quotient ginge gegen diesen anderen Wert.",
+   "coach": [
+    "**Das stimmt, und zwar mit der richtigen Begründung.** Du hast die mittlere Rate zwischen kleinstem und größtem Wert eingeschlossen, und die Stetigkeit sorgt dafür, dass beide gegen $f(5)$ gehen. Deine Rechnung $8+\\frac{h^2}{3}\\to 8$ passt dazu.\n\nEine kleine Ergänzung zum Sprung: Auch wenn $f(5)$ mit den Werten rechts zusammenpasst und der Sprung nur von links kommt, geht es schief. Dann ergeben $h>0$ und $h<0$ verschiedene Grenzwerte, und $I_0$ hat dort einen Knick.\n\nDeine Begründung funktioniert an jeder Stelle, an der $f$ stetig ist. Für stetiges $f$ und $I_a(x)=\\int_a^x f(t)\\,\\mathrm dt$ gilt also $I_a'(x)=f(x)$. Jetzt kommt der nächste Schritt.\n\n**1. Begründen:** $F$ sei irgendeine Stammfunktion von $f$, also $F'=f$. Warum gilt dann\n\n$$\\int_a^b f(t)\\,\\mathrm dt = F(b)-F(a)\\,?$$\n\nGeh von $I_a'=f$ aus. Du darfst benutzen: Ist die Ableitung einer Funktion auf einem Intervall überall null, dann ist die Funktion dort konstant.\n\n**2. Anwenden:** Für eine stetige Funktion $f$ und alle reellen $x$ gilt\n\n$$\\int_a^x f(t)\\,\\mathrm dt = x^2-4x-5.$$\n\nBestimme $f$ und alle möglichen Werte für $a$, jeweils mit kurzer Begründung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Begründen**\n\nWeil f stetig ist, gilt I_a'(x) = f(x). Nach Voraussetzung ist auch F'(x) = f(x). Für die Differenz gilt also\n\n(I_a − F)'(x) = f(x) − f(x) = 0.\n\nDamit ist I_a − F konstant: I_a(x) = F(x) + C.\n\nC bekomme ich durch Einsetzen von x = a: Dort ist I_a(a) = 0, weil das Intervall die Länge null hat. Also ist 0 = F(a) + C und damit C = −F(a).\n\nFür x = b folgt:\n\n∫ von a bis b über f(t) dt = I_a(b) = F(b) − F(a).\n\nWelche Stammfunktion man nimmt, ist egal, weil sich eine zusätzliche Konstante beim Subtrahieren weghebt.\n\n**2. Anwenden**\n\n*f bestimmen:* Ich leite beide Seiten nach x ab. Links ergibt sich nach dem Hauptsatz f(x), weil f stetig ist, rechts 2x − 4. Also ist **f(x) = 2x − 4**.\n\n*a bestimmen:* Für x = a ist das Integral null, also muss gelten:\n\na² − 4a − 5 = 0, somit a = 2 ± √(4+5) = 2 ± 3.\n\nAlso **a = 5 oder a = −1**.\n\n*Probe:* ∫ von a bis x über (2t−4) dt = x² − 4x − (a² − 4a). Für a = 5 ist a² − 4a = 5, für a = −1 ist es 1 + 4 = 5. Beide Male kommt x² − 4x − 5 heraus, also passen beide Werte.",
+   "coach": [
+    "**Beides ist vollständig richtig.**\n\n- **Begründung:** Du hast gezeigt, dass $I_a-F$ konstant ist, und die Konstante über $I_a(a)=0$ bestimmt. Damit folgt $\\int_a^b f(t)\\,\\mathrm dt=F(b)-F(a)$, unabhängig davon, welche Stammfunktion man wählt.\n- **Anwendung:** $f(x)=2x-4$ und $a=5$ oder $a=-1$ stimmen. Deine Probe zeigt, dass tatsächlich beide Werte passen.\n\nEine Lücke in der Begründung von $I_a'=f$ ist noch offen: Bisher hast du nur Schritte nach rechts ($h>0$) betrachtet, die Ableitung verlangt aber beide Seiten.\n\n**Sei $f$ stetig und $h<0$. Warum ist auch dann $\\dfrac{I_a(x+h)-I_a(x)}{h}$ eine mittlere Rate, die für $h\\to 0$ gegen $f(x)$ geht?**\n\nAchte dabei besonders auf die Vorzeichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Für h < 0 liegt x+h links von x. Dann ist\n\nI_a(x+h) − I_a(x) = ∫ von x bis x+h über f(t) dt = − ∫ von x+h bis x über f(t) dt.\n\nDer Zähler ist also **minus** die Menge, die zwischen x+h und x zugeflossen ist. Der Nenner h ist auch negativ: h = −|h|. Die beiden Minuszeichen heben sich auf:\n\n(I_a(x+h) − I_a(x))/h = 1/|h| · ∫ von x+h bis x über f(t) dt.\n\nDas ist die Menge auf dem Abschnitt [x+h; x], geteilt durch seine Länge |h|, also wieder die mittlere Rate, diesmal links von x.\n\n**Grenzwert:** f ist stetig und hat deshalb auf [x+h; x] einen kleinsten Wert m und einen größten Wert M. Es gilt\n\nm · |h| ≤ ∫ von x+h bis x über f(t) dt ≤ M · |h|.\n\nNach Division durch |h| > 0 liegt der Quotient zwischen m und M. Für h → 0 schrumpft der Abschnitt auf x zusammen, und wegen der Stetigkeit gehen m und M beide gegen f(x). Also geht auch der Quotient gegen f(x).\n\nVon rechts und von links kommt damit derselbe Grenzwert heraus, also ist I_a'(x) = f(x).\n\n**Kontrolle am Beet** (x = 5, h = −0,3): Die Menge von Minute 4,7 bis 5 ist 8 · 0,3 + 0,3³/3 = 2,409. Geteilt durch 0,3 ergibt das 8,03, also 8 + h²/3 wie vorher, und das liegt nahe bei 8.",
+   "coach": [
+    "**Richtig, und die Vorzeichen stimmen.** Die beiden Minuszeichen heben sich auf, sodass wieder die mittlere Rate auf $[x+h;\\,x]$ entsteht. Mit $m$ und $M$ und der Stetigkeit folgt der Grenzwert $f(x)$. Auch deine Kontrolle mit $8{,}03$ passt.\n\n**Du beherrschst das Lernziel zum Hauptsatz, und das ist gespeichert.** Du hast $I_a'=f$ von beiden Seiten begründet und erklärt, wo die Stetigkeit nötig ist. Daraus hast du $F(b)-F(a)$ hergeleitet und den Satz auch rückwärts angewendet.\n\nAls Nächstes steht die Prüfungsaufgabe **„Zwei Aufzeichnungen aus dem Gewächshaus“** an. Du bearbeitest sie allein und gibst sie einmal vollständig ab, Rückmeldung gibt es erst danach.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum Hauptsatz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Aufzeichnungen aus dem Gewächshaus\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Rückmeldung bekommst du erst danach.\n\n---\n\nIm Gewächshaus laufen zwei Aufzeichnungen. Die Zeit in Minuten läuft waagerecht nach rechts, Mengen stehen in Litern und Raten in Litern je Minute.\n\n**A.** Die erste Leitung hat in der Nähe von Minute $13$ die stetige Zuflussrate $f(t)=17+\\frac{|t-13|}{1+(t-13)^2}$. Die angesammelte Menge wird ab einem früheren Zeitpunkt $a$ durch $I_a$ beschrieben. Begründe aus den Raten auf kurzen Zeitabschnitten, welche Steigung $I_a$ bei Minute $13$ hat. Dein Argument soll bei Annäherung von beiden Seiten tragen.\n\n**B.** An einem anderen Tag zeigt die Mengenaufzeichnung vor einem Ventilwechsel eine Gerade mit Steigung $23$, danach eine mit Steigung $31$. Beide Geradenstücke schließen ohne Lücke aneinander an. Jemand liest die Menge $3s$ Minuten vor und $s$ Minuten nach dem Wechsel ab und hält die Steigung der Verbindungsgeraden bei kleinem $s>0$ für die momentane Rate beim Wechsel. Berechne diese Steigung und beurteile das Vorgehen.\n\n**C.** Die zweite Leitung lässt Wasser in beide Richtungen fließen. Ein Heft führt für die stetige vorzeichenbehaftete Rate $q$ die Stammfunktion $G(x)=(x-15)^2+40$ im Zeitraum $9\\le x\\le21$. Seit einer verlorenen Startmarke beträgt die Bilanz bei Minute $20$ genau $9$ Liter. Rekonstruiere die Rate und alle möglichen Startmarken. Begründe, warum es keine weiteren Startmarken gibt.\n\n**D.** Zwei Hefte verwenden verschiedene Stammfunktionen $F$ und $G$ derselben stetigen Rate. Es stehen nur $F(22)=38$, $F(24)=47$, $G(24)=16$ und $G(29)=41$ darin. Für die Bilanz von Minute $22$ bis Minute $29$ wird $41-38$ vorgeschlagen. Entscheide mit Begründung, welche Bilanz aus den Heften folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**A. Steigung von I_a bei Minute 13**\n\nFür h ≠ 0 ist\n\n(I_a(13+h) − I_a(13))/h = 1/h · ∫ von 13 bis 13+h über f(t) dt.\n\n- Für h > 0 ist das die mittlere Rate auf [13; 13+h].\n- Für h < 0 drehe ich die Grenzen um. Das Minus aus dem Integral und das Minus von h heben sich auf, es entsteht 1/|h| · ∫ von 13+h bis 13 über f(t) dt, also die mittlere Rate auf [13+h; 13].\n\nAuf beiden Abschnitten ist u = |t−13| ≤ |h|. Außerdem gilt 0 ≤ u/(1+u²) ≤ u, weil der Nenner mindestens 1 ist. Also ist\n\n17 ≤ f(t) ≤ 17 + |h|.\n\nDamit liegt auch die mittlere Rate zwischen 17 und 17 + |h|. Für h → 0 geht sie von beiden Seiten gegen 17, also ist **I_a'(13) = 17 = f(13)** (Liter je Minute), unabhängig von a.\n\nDer Betrag macht zwar einen Knick in f, das stört aber nicht, weil f dort trotzdem stetig ist.\n\n**B. Ventilwechsel**\n\nDer Wechsel sei bei t = w mit der Menge M₀. Weil die Stücke ohne Lücke anschließen, gilt:\n\n- 3s vorher: M₀ − 23·3s = M₀ − 69s\n- s nachher: M₀ + 31s\n\nSteigung der Verbindungsgeraden: (31s + 69s)/(4s) = **25** (Liter je Minute).\n\nDas Vorgehen ist **nicht richtig**. Der Wert 25 kommt zwar für jedes kleine s heraus, ist aber nur ein gewichtetes Mittel: 3/4 · 23 + 1/4 · 31 = 25. Von links ist der Grenzwert des Differenzenquotienten 23, von rechts 31. Die beiden sind verschieden, die Mengenfunktion hat dort einen Knick, und **eine momentane Rate beim Wechsel gibt es nicht**. Mit anderen Ablesezeiten käme auch etwas anderes heraus, z. B. bei s vorher und s nachher der Wert 27.\n\n**C. Zweite Leitung**\n\nRate: q(x) = G'(x) = **2(x − 15) = 2x − 30** für 9 ≤ x ≤ 21 (an den Rändern einseitig).\n\nStartmarke a: Die Bilanz bis x ist I_a(x) = G(x) − G(a). Mit G(20) = 25 + 40 = 65 folgt\n\n65 − G(a) = 9, also G(a) = 56, also (a − 15)² = 16.\n\nDamit ist **a = 11 oder a = 19**. Beide liegen in [9; 21].\n\nWeitere gibt es nicht, weil die quadratische Gleichung genau diese zwei Lösungen hat. Das gilt für den Zeitraum des Heftes, außerhalb davon ist über die Rate nichts bekannt.\n\nProbe: G(11) = 16 + 40 = 56 und G(19) = 56.\n\n**D. Zwei Hefte**\n\nF und G sind Stammfunktionen derselben Rate (ich setze voraus, auf dem ganzen Zeitraum von 22 bis 29). Dann ist (F − G)' = 0, also F − G konstant. Bei Minute 24 sind beide bekannt:\n\nF − G = 47 − 16 = 31.\n\nAlso ist F(29) = G(29) + 31 = 41 + 31 = 72, und die Bilanz ist\n\nF(29) − F(22) = 72 − 38 = **34 Liter**.\n\nKontrolle durch Aufteilen: (F(24) − F(22)) + (G(29) − G(24)) = 9 + 25 = 34.\n\nDer Vorschlag 41 − 38 = 3 ist falsch, weil er Werte aus zwei verschiedenen Stammfunktionen abzieht. Die Konstante 31 hebt sich dabei nicht weg.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung beherrschst du die Prüfungsaufgabe, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast beide Richtungen behandelt, die mittlere Rate mit $17\\le f(t)\\le 17+\\lvert h\\rvert$ eingeschlossen und $I_a'(13)=17$ Liter je Minute gefolgert. |\n| **B** | 3 / 3 | Die Steigung $25$ stimmt. Du hast sie zu Recht als momentane Rate abgelehnt, weil die einseitigen Steigungen $23$ und $31$ verschieden sind. |\n| **C** | 3 / 3 | $q(x)=2x-30$ und beide Startmarken $11$ und $19$ stimmen. Die quadratische Gleichung schließt weitere aus. |\n| **D** | 3 / 3 | Du hast die beiden Hefte am gemeinsamen Zeitpunkt abgeglichen und $34$ Liter erhalten. Den Vorschlag $41-38$ hast du richtig widerlegt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr.\n- **B:** Dein Gegenbeispiel mit gleichen Abständen, das $27$ ergibt, zeigt gut, dass die $25$ nur von den gewählten Ablesezeiten abhängt.\n- **C:** Zwei Startmarken liefern dieselbe Bilanz, weil die Rate vor Minute $15$ negativ und danach positiv ist. Die Flüsse dazwischen heben sich auf.\n\nAls nächstes Thema folgt die natürliche Logarithmusfunktion als Stammfunktion von $\\frac1x$.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc03f528-6f24-5f83-96f7-280e194ed8e3",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 14.5
+   }
+  }
+ ]
+}

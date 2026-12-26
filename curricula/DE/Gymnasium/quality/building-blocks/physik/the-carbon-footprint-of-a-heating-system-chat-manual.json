@@ -1,0 +1,1027 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7227cdae-5783-5b0f-91d2-df9195689e27",
+ "label": "the-carbon-footprint-of-a-heating-system",
+ "title": "Die Klimabilanz einer Heizung",
+ "taskId": "97e8dd86-f012-5801-9629-b3778743eb42",
+ "contentSha256": "sha256:cf707428385b0fa0bb373ff793f6cbf4b54d53a2837f714165d6e670d9d090aa",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 204,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/manual/walk-manual-transcript-204.json",
+   "finalSha256": "sha256:c8da2980304045aa0fcee3fca17c6ce5164901c40dcfb581c6ad607358424c79",
+   "sha256": "sha256:b1a9876b43f73f82d7aa764345fe6282dc01f71a82e14f9eb1655b1d26aa11cf",
+   "bytes": 633648,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 178,
+   "firstGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 177
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+     "completed": true,
+     "turn": 180,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+     "completed": true,
+     "turn": 186,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 182,
+   "conversation": 25,
+   "stoppedAtGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 183,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "97e8dd86-f012-5801-9629-b3778743eb42",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2a3966852f730776fd43b077d5d1b5b0c7b4d88ba47e4d794f6ab682c54c4a51",
+    "rubricRevision": "sha256:e030d7ff88b7efccc60c98ffc7a9000525a4aaeb58b7a74e89949837c46edcbe",
+    "fingerprint": "sha256:c3820e5bb0d2cf810ef8e3253b08f808ca7228028752ea31bbf078ae669922e4",
+    "passedAt": "2026-12-25T16:30:04.488971Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 187,
+   "taskCoverage": 1,
+   "handedInTurn": 188,
+   "evaluatedInTurn": 188,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 188,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 188,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2a3966852f730776fd43b077d5d1b5b0c7b4d88ba47e4d794f6ab682c54c4a51",
+    "rubricRevision": "sha256:e030d7ff88b7efccc60c98ffc7a9000525a4aaeb58b7a74e89949837c46edcbe",
+    "fingerprint": "sha256:c3820e5bb0d2cf810ef8e3253b08f808ca7228028752ea31bbf078ae669922e4",
+    "passedAt": "2026-12-25T16:30:04.488971Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+   "toTitle": "Ersten Hauptsatz verstehen und mit Formel angeben",
+   "to": {
+    "block": "work-heat-and-internal-energy",
+    "unitId": "39265fd0-8ecb-5141-9a55-d05bb6b23cae"
+   },
+   "turn": 189,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 177,
+   "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 181,
+   "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 187,
+   "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 189,
+   "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:27:50.598Z",
+   "endedAt": "2026-12-25T16:28:46.443Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:28:47.127Z",
+   "endedAt": "2026-12-25T16:30:22.980Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f322c268-dc16-5d50-82dd-209834f20208": "Klimawirkungen von Energieentscheidungen fachlich diskutieren",
+  "2973da95-2cfc-5817-9c99-3c0c82777369": "Physikalische Erkenntnisse in gesellschaftlich-politischen Kontexten einordnen",
+  "97e8dd86-f012-5801-9629-b3778743eb42": "Soll das Theater seine Heizung umbauen?",
+  "5f17e992-fd07-56ee-80a0-567f45bbd10c": "Ersten Hauptsatz verstehen und mit Formel angeben"
+ },
+ "cost": {
+  "coachUsd": 0.6348,
+  "learnerUsd": 0.0922,
+  "totalUsd": 0.727
+ },
+ "startedAt": "2026-12-25T16:27:50.598Z",
+ "finishedAt": "2026-12-25T16:30:22.980Z",
+ "transcript": [
+  {
+   "index": 177,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Klimawirkungen von Energieentscheidungen fachlich diskutieren\n\nOb eine neue Heizung dem Klima nützt, hängt davon ab, **was** man vergleicht und **was man mitzählt**:\n\n- **Bezugsgröße:** Beide Varianten müssen denselben Nutzen liefern.\n- **Bilanzgrenze:** Welche Emissionen werden erfasst und welche nicht?\n- **CO₂-Äquivalente:** Sie fassen die Klimawirkung verschiedener Gase in einer Einheit zusammen.\n\n**Probier es selbst** (alle Zahlen sind erfunden):\n\nEine Bücherei will ihren Lesesaal genauso warm halten wie bisher und dafür **135 kWh Heizwärme** bereitstellen.\n\n| | Daten |\n|---|---|\n| Bisheriger Kessel | macht 90 % der Brennstoffenergie zu Heizwärme; 210 g CO₂-Äquivalente je kWh Brennstoff |\n| Neue Wärmepumpe | Arbeitszahl 2,5 (kWh Wärme je kWh Strom); bei großer Kälte nur 2 |\n| Strom | 525 g CO₂-Äquivalente je kWh |\n\nErfasst sind die Bereitstellung von Strom und Brennstoff sowie die Verbrennung, nicht aber die Herstellung der Geräte.\n\n1. Vergleiche die Emissionen von Kessel und Wärmepumpe.\n2. Die Büchereileitung behauptet: „Mit der Wärmepumpe senken wir unsere Emissionen auf jeden Fall.“ Was sagst du dazu? Nenne auch deine Bezugsgröße und die Bilanzgrenze.\n3. Welche Annahme oder Unsicherheit könnte dein Urteil noch kippen, und in welche Richtung?\n\nWenn du lieber erst ein Beispiel sehen möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 118
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2973da95-2cfc-5817-9c99-3c0c82777369"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Klimawirkungen von Energieentscheidungen fachlich diskutieren\n\nStell dir vor, eine Bücherei will ihren Lesesaal **genauso warm halten wie bisher** und überlegt, den Brennstoffkessel durch eine elektrische Wärmepumpe zu ersetzen. **Sinken dadurch die Emissionen?**\n\nUm das zu klären, braucht man einen fairen Vergleich und muss sagen, was in der Rechnung mitzählt und wie sicher die Zahlen sind.\n\n**Deine erste Idee:** Was müsstest du über die alte und die neue Heizung wissen, um die Frage zu beantworten? Ein paar Stichpunkte reichen, und raten ist erlaubt.\n\nWenn dir das Thema noch neu ist, sag einfach „Erklär mal“, dann rechne ich es dir zuerst an einem Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2973da95-2cfc-5817-9c99-3c0c82777369"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde wissen wollen, wie viel Wärme der Lesesaal braucht, wie viel Brennstoff der Kessel dafür verbraucht und wie viel Strom die Wärmepumpe bräuchte. Und woher der Strom kommt, denn ich vermute, dass die Emissionen nur sinken, wenn er nicht hauptsächlich aus Kohle stammt.",
+   "coach": [
+    "Das ist ein sehr guter Ansatz. Du hast den gleichen Nutzen im Blick, nämlich die Wärme im Saal, und auf beiden Seiten den Energiebedarf. Deine Vermutung zum Strom geht auch in die richtige Richtung.\n\nZwei Dinge gehören noch dazu:\n\n- **Nicht nur der Strom hat eine Herkunft.** Auch der Brennstoff verursacht pro Kilowattstunde eine bestimmte Menge CO₂-Äquivalente. Erst **Energiemenge × Emissionen pro kWh** ergibt für beide Seiten vergleichbare Werte.\n- **„Nicht hauptsächlich Kohle“ reicht allein nicht.** Es kommt auch darauf an, wie viel Wärme die Pumpe aus jeder Kilowattstunde Strom macht. Das ist die **Arbeitszahl**: Bei 3 werden aus 1 kWh Strom 3 kWh Wärme, der Rest kommt aus der Umgebung.\n\n**Jetzt du** (alle Zahlen erfunden):\n\n| Angabe | Wert |\n|---|---|\n| benötigte Heizwärme | 180 kWh |\n| Kessel | macht 90 % der Brennstoffenergie zu Wärme |\n| Brennstoff | 240 g CO₂-Äquivalente je kWh |\n| Wärmepumpe | Arbeitszahl zwischen 2 und 3, je nach Wetter |\n| Strom | 300 bis 700 g CO₂-Äquivalente je kWh, je nach Erzeugung |\n\nDie Emissionswerte erfassen Bereitstellung und Verbrennung bzw. Stromerzeugung, **nicht** die Herstellung der Geräte.\n\n**Senkt die Wärmepumpe die Emissionen?** Rechne und begründe dein Urteil so, dass du es der Büchereileitung vorlegen könntest. Sag dabei auch, was genau du vergleichst, was deine Rechnung nicht abdeckt und wovon das Ergebnis abhängt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Was ich vergleiche:** die CO₂-Äquivalente für dieselben 180 kWh Heizwärme im Lesesaal, einmal mit dem Kessel und einmal mit der Wärmepumpe.\n\n**Kessel:**\nBrennstoff: 180 kWh / 0,9 = 200 kWh\nEmissionen: 200 kWh · 240 g/kWh = 48 000 g = **48 kg**\n\n**Wärmepumpe:**\nStrombedarf: 180 kWh / 3 = 60 kWh bis 180 kWh / 2 = 90 kWh\n\n| | Strom 300 g/kWh | Strom 700 g/kWh |\n|---|---|---|\n| Arbeitszahl 3 (60 kWh) | 18 kg | 42 kg |\n| Arbeitszahl 2 (90 kWh) | 27 kg | 63 kg |\n\n**Grenze, ab der die Pumpe schlechter ist:**\nBei Arbeitszahl 2: 48 000 g / 90 kWh ≈ 533 g/kWh\nBei Arbeitszahl 3: 48 000 g / 60 kWh = 800 g/kWh\n\nProbe: 90 · 533 ≈ 48 000 und 60 · 800 = 48 000, passt.\n\n**Urteil für die Büchereileitung:** Die Wärmepumpe senkt die Emissionen meistens, aber nicht sicher in jedem Fall. Sie verursacht zwischen 18 und 63 kg, der Kessel 48 kg. Bei Arbeitszahl 3 ist sie im ganzen angegebenen Strombereich besser. Bei Arbeitszahl 2 ist sie nur besser, wenn der Strom unter etwa 533 g/kWh liegt. Bei 700 g/kWh wären es 15 kg mehr als beim Kessel, im besten Fall dagegen 30 kg weniger.\n\n**Wovon es abhängt:** von der Arbeitszahl (also vom Wetter) und davon, wie der Strom erzeugt wird. Wahrscheinlich ist an kalten Tagen die Arbeitszahl niedrig, und wenn dann auch noch viel Kohlestrom im Netz ist, wäre das der ungünstige Fall. Das ist aber eine Vermutung von mir und steht nicht in den Daten.\n\n**Was nicht abgedeckt ist:** die Herstellung, der Einbau und die Entsorgung der Geräte, auch ein eventuelles Leck beim Kältemittel und die Kosten. Außerdem sind die Zahlen erfunden, und für eine echte Entscheidung bräuchte man die Arbeitszahl und den Strommix übers ganze Jahr.",
+   "coach": [
+    "**Sehr stark gelöst.** Alle Werte stimmen, auch die beiden Grenzwerte mit Probe. Du hast denselben Nutzen verglichen, offengelegt, was die Rechnung nicht abdeckt, und gezeigt, wie Arbeitszahl und Strommix das Urteil kippen können. Gut war auch, dass du deine Vermutung über kalte Tage mit Kohlestrom als Vermutung gekennzeichnet hast.\n\nEine Formulierung würde ich für die Büchereileitung schärfen: Statt „senkt die Emissionen **meistens**“ besser „senkt sie **bei den meisten der betrachteten Kombinationen**“. Die Daten sagen nämlich nicht, wie *oft* welche Arbeitszahl und welcher Strom vorkommen.\n\nNach meiner Einschätzung beherrschst du das Lernziel, und es ist **als gemeistert gespeichert**.\n\nAls Nächstes käme **„Physikalische Erkenntnisse in gesellschaftlich-politischen Kontexten einordnen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Klimabilanz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f322c268-dc16-5d50-82dd-209834f20208",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f322c268-dc16-5d50-82dd-209834f20208",
+      "savedMastery": 1,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2973da95-2cfc-5817-9c99-3c0c82777369"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Erkenntnisse in gesellschaftlich-politischen Kontexten einordnen\n\nDass Solarzellen aus Licht elektrische Energie gewinnen, war schon bekannt, bevor es Satelliten gab. Besonderes Interesse bekam diese Eigenschaft in der frühen Raumfahrt. Beim US-Satelliten **Vanguard 1** (1958) versorgten Solarzellen einen Sender, der noch funkte, als der batteriebetriebene längst verstummt war. Danach wurden Solarzellen in der öffentlich finanzierten Raumfahrt zu einer üblichen Stromquelle.\n\nAn solchen Beispielen kann man drei Dinge unterscheiden:\n\n- **Wahrnehmung:** Wird eine Erkenntnis beachtet, und wofür hält man sie für wichtig?\n- **Akzeptanz:** Will man sie anwenden?\n- **Nutzung:** Wird sie tatsächlich eingesetzt, und was braucht es dafür?\n\n**Deine erste Idee:** Warum wurde eine längst bekannte Eigenschaft gerade damals so interessant? Und hat sich durch das Satellitenprogramm auch an der Physik der Solarzelle etwas geändert? Begründe kurz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 120
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f17e992-fd07-56ee-80a0-567f45bbd10c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen willst, komm einfach wieder. Falls der Zugang dann abgelaufen ist, wähle auf skillpilot.com noch einmal „Lernen starten“.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Erkenntnisse in gesellschaftlich-politischen Kontexten einordnen\n\nDie Frage dahinter: **Warum wird eine längst bekannte physikalische Erkenntnis plötzlich wichtig für die Menschen, oder warum setzt sie sich trotz ihres Nutzens nicht durch?** Das gehört zu deiner Einheit „Die Klimabilanz einer Heizung“. Auch dort entscheidet nicht allein die Physik, was tatsächlich eingebaut wird.\n\nEin Beispiel: Dass Solarzellen aus Licht elektrische Energie gewinnen, war schon vor der Raumfahrt bekannt. Besonders wertvoll wurde das aber bei Satelliten, denn dort oben kann niemand eine leere Batterie wechseln. Beim Satelliten Vanguard 1 funkte der solarversorgte Sender noch, als der batteriebetriebene längst verstummt war.\n\nDabei lohnt es sich, drei Dinge zu trennen:\n- **Wahrnehmung:** Ein Bedarf lenkt die Aufmerksamkeit auf eine Erkenntnis.\n- **Akzeptanz:** Ein erkennbarer Vorteil überzeugt Menschen.\n- **Nutzung:** Erst mit passenden Mitteln wie Geld, Infrastruktur oder Ersatzteilen wird sie eingesetzt.\n\nAn der physikalischen Gültigkeit ändern diese Umstände nichts.\n\n**Deine erste Idee:** Stell dir vor, ein Staat fördert heute Wärmepumpen mit Zuschüssen. Was könnte sich dadurch an Wahrnehmung, Akzeptanz und Nutzung ändern, und was bleibt physikalisch gleich?\n\nEine grobe Vermutung reicht. Wenn du lieber erst noch ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f17e992-fd07-56ee-80a0-567f45bbd10c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Durch Zuschüsse reden mehr Leute über Wärmepumpen (Wahrnehmung), und weil die Anschaffung billiger wird, lohnt es sich für sie eher, sodass mehr zustimmen (Akzeptanz) und auch wirklich welche einbauen (Nutzung), falls es genug Handwerker und ein passendes Stromnetz gibt. Physikalisch bleibt gleich, dass die Pumpe mit elektrischer Energie Wärme von draußen nach drinnen „hochpumpt“ und ihre Effizienz von den Temperaturen abhängt, nicht vom Geld.",
+   "coach": [
+    "Das ist eine gute Erklärung. Du hast alle drei Ebenen getrennt und begründet. Wichtig ist auch deine Bedingung mit den Handwerkern und dem Stromnetz, denn Zustimmung allein baut noch keine Pumpe ein. Physikalisch stimmt es ebenfalls: Die Förderung ändert die Kosten, aber nicht, wie die Effizienz von den Temperaturen abhängt.\n\nEine Ergänzung: Billiger heißt nicht automatisch akzeptiert. Manche lehnen eine Förderung trotzdem ab, etwa weil sie der Technik misstrauen oder die Verteilung des Geldes unfair finden.\n\nProbier es jetzt an einem neuen Fall:\n\n**Was verrät die Liste der Werkstätten?**\n\nEine erfundene Ausstellung zeigt zwei Dokumente über neue Leuchten für Schneidereien. Ein Prüfbericht belegt weniger Strombedarf bei gleicher Beleuchtung des Zuschneidetisches. Eine Bestellliste zeigt, dass fast nur Betriebe in der Nähe einer Reparaturwerkstatt die Leuchten kaufen. Auf dem Land gibt es kaum Ersatzteile. Ein Besucher meint, die Leuchten könnten dort physikalisch schlechter funktionieren.\n\n1. Was kann jedes Dokument belegen?\n2. Erkläre das Bestellmuster.\n3. Schlage eine Maßnahme vor, mit der auch abgelegene Betriebe die Leuchten nutzen könnten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Prüfbericht:** Er belegt, dass die neue Leuchte bei gleicher Beleuchtung des Zuschneidetisches weniger Strom braucht. Er sagt nichts darüber, wer sie kauft oder ob man sie reparieren kann.\n**Bestellliste:** Sie belegt, dass fast nur Betriebe in der Nähe einer Werkstatt bestellen. Über die physikalische Funktion sagt sie nichts aus, und allein beweist sie auch noch nicht, warum die anderen nicht kaufen.\n\n2. **Bestellmuster:** Der Vorteil ist wohl auch auf dem Land bekannt oder zumindest derselbe, aber ohne Werkstatt und Ersatzteile ist das Risiko groß. Fällt eine Leuchte aus, kann man nicht zuschneiden und verliert Geld. Es liegt also an der Nutzungsmöglichkeit, nicht an der Physik. Der Besucher hat unrecht, weil eine Leuchte bei gleicher Spannung und gleichen Bedingungen auf dem Land genauso funktioniert wie in der Stadt. Ob die Kunden dort die Leuchten überhaupt kennen, müsste man noch nachfragen.\n\n3. **Maßnahme:** Ein mobiler Reparaturdienst, der regelmäßig aufs Land fährt, zusammen mit einem kleinen Vorrat an Ersatzteilen oder einer Ersatzleuchte bei jedem Betrieb. Dann steht bei einem Defekt nicht alles still.",
+   "coach": [
+    "Das ist sehr sauber gelöst. Du trennst genau, was jedes Dokument belegt und was nicht, und hältst offen, ob die Betriebe auf dem Land die Leuchten überhaupt kennen. Deine Maßnahme setzt außerdem direkt am Hindernis an, nämlich an Ausfallrisiko und fehlender Reparatur.\n\nEin Punkt fehlt noch, nämlich die **Abwägung deiner Empfehlung**. Reparaturdienst und Ersatzvorrat gibt es schließlich nicht umsonst.\n\n**Wer profitiert von deiner Maßnahme, wer sollte die Kosten tragen, und wie gewichtest du beides?** Zwei bis drei Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Von der Maßnahme profitieren vor allem die abgelegenen Schneidereien, weil sie Strom sparen und weniger Ausfälle riskieren, außerdem der Leuchtenhersteller durch mehr Verkäufe und etwas auch die Allgemeinheit durch den geringeren Stromverbrauch. Ich würde die Kosten teilen: Die Betriebe zahlen einen kleinen Wartungsbeitrag, der Hersteller stellt den Ersatzvorrat, und ein öffentlicher Zuschuss deckt die langen Anfahrten. Am stärksten gewichte ich den Nutzen für die Landbetriebe und die faire Chance auf Zugang, aber der Zuschuss lohnt sich nur, wenn die Stromersparnis und die Nachfrage groß genug sind, sonst wäre eine Ersatzleuchte pro Betrieb ohne Fahrdienst die günstigere Lösung.",
+   "coach": [
+    "Diese Abwägung hat noch gefehlt, und sie überzeugt. Du benennst, wer profitiert, teilst die Kosten nachvollziehbar auf und sagst, was dir am wichtigsten ist. Besonders stark ist deine Bedingung, ab wann sich der Fahrdienst nicht mehr lohnt und eine Ersatzleuchte die bessere Lösung wäre.\n\n**Damit ist das Lernziel aus meiner Sicht erreicht und als gemeistert gespeichert.** Du hast an zwei Beispielen gezeigt, wie äußere Umstände Wahrnehmung, Akzeptanz und Nutzung beeinflussen, ohne an der Physik selbst etwas zu ändern.\n\nAls Nächstes ist die Prüfung **„Soll das Theater seine Heizung umbauen?“** vorgeschlagen, die deine Einheit zur Heizung abschließt. Du bearbeitest sie allein und gibst sie einmal vollständig ab, Hilfen gibt es währenddessen nicht.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "savedMastery": 1,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "97e8dd86-f012-5801-9629-b3778743eb42"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Soll das Theater seine Heizung umbauen?\n\nDies ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\nDas Stadttheater überlegt, ob eine elektrische Wärmepumpe seinen alten Heizkessel ersetzen soll. Alle Daten sind erfunden. Die Emissionen sind in \\(\\mathrm{CO}_2\\)-Äquivalenten angegeben. Begründe deine Antworten und gib bei Rechnungen Einheiten an.\n\n**A. Ein Winter im Betrieb.** Das Haus braucht in einem Winter \\(48\\,\\mathrm{MWh}\\) Heizwärme. Der Kessel macht \\(80\\) Prozent der Brennstoffenergie zu Heizwärme. Je \\(\\mathrm{MWh}\\) Brennstoff entstehen bei Bereitstellung und Verbrennung \\(240\\,\\mathrm{kg}\\) Emissionen. Je \\(\\mathrm{MWh}\\) Strom entstehen bei Erzeugung und Verteilung \\(720\\,\\mathrm{kg}\\). Die Arbeitszahl der Wärmepumpe sagt, wie viel Heizwärme sie je \\(\\mathrm{MWh}\\) Strom liefert. In einem sehr kalten Winter ist sie \\(2{,}0\\), in einem milden \\(3{,}0\\). Lege zuerst offen, auf welche gelieferte Menge du beide Heizungen beziehst und welche Emissionen du mitzählst. Ab welcher Arbeitszahl senkt der Wechsel die Emissionen des Betriebs? Was folgt daraus für die beiden Winter?\n\n**B. Die Rechnung im Rat.** Die Stadt kauft inzwischen anderen Strom. Im Betrieb spart die Wärmepumpe damit je nach Winter zwischen \\(3{,}6\\,\\mathrm t\\) und \\(7{,}2\\,\\mathrm t\\). Der kleinere Wert gehört zu einem sehr kalten, der größere zu einem milden Winter. Bohrungen, neue Heizflächen und die Anlage selbst verursachen dafür einmalig \\(36\\,\\mathrm t\\) mehr als ein neuer Kessel. Ein Ratsmitglied rechnet: „In der Mitte liegen \\(5{,}4\\,\\mathrm t\\) im Jahr. Nach acht Wintern sind das \\(8\\cdot5{,}4=43{,}2\\) Tonnen, also mehr als \\(36\\). Nach acht Wintern ist die Wärmepumpe auf jeden Fall im Vorteil.“ Prüfe Rechnung und Schluss. Ab wann ist der Vorteil sicher?\n\n**C. Die Nachbarschaft.** Ein Probebetrieb zeigt, dass die Wärmepumpe den Saal auch bei starkem Frost warm hält. Die Nachbarschaft zweifelt daran nicht. Sie lehnt den Umbau trotzdem ab, weil die Anlage nachts zu hören wäre. Der Rat beschließt daraufhin, einen Wärmespeicher zu bauen, damit die Anlage nachts stillstehen kann. Das Geld dafür fehlt nun für die neue Probebühne der Jugendgruppe. Jetzt unterstützt die Nachbarschaft den Umbau. In der Zeitung steht: „Das Ergebnis des Probebetriebs ist jetzt besser belegt, denn mehr Menschen stimmen dem Umbau zu.“ Prüfe den Satz. Erkläre dazu, was der Beschluss verändert hat und was gleich geblieben ist.\n\n**D. Deine Empfehlung.** Empfiehl dem Rat, ob das Theater umbauen soll. Wäge mindestens einen Nutzen gegen eine Belastung aus diesem Fall ab und sage, wen beides trifft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 122
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f17e992-fd07-56ee-80a0-567f45bbd10c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ein Winter im Betrieb**\n\nIch beziehe beide Heizungen auf dieselbe gelieferte Heizwärme, 48 MWh pro Winter. Gezählt werden nur die Betriebsemissionen (Brennstoff: Bereitstellung und Verbrennung, Strom: Erzeugung und Verteilung), nicht die Herstellung der Anlagen.\n\n- Kessel: 48 MWh / 0,8 = 60 MWh Brennstoff. 60 MWh · 240 kg/MWh = 14 400 kg = 14,4 t\n- Wärmepumpe mit Arbeitszahl z: (48 MWh / z) · 720 kg/MWh = 34,56 t / z\n- Gleichstand: 34,56 t / z = 14,4 t, also z = 2,4\n\nDer Wechsel senkt die Betriebsemissionen erst bei einer Arbeitszahl **über 2,4**.\n- Kalter Winter (2,0): 24 MWh Strom, 17,28 t, also **2,88 t mehr** als der Kessel\n- Milder Winter (3,0): 16 MWh Strom, 11,52 t, also **2,88 t weniger**\n\n**B. Die Rechnung im Rat**\n\n8 · 5,4 t = 43,2 t ist richtig gerechnet, aber „auf jeden Fall“ stimmt nicht. 5,4 t ist nur die Mitte, und niemand garantiert, dass die Winter im Schnitt so ausfallen. Bei acht sehr kalten Wintern sind es nur 8 · 3,6 t = 28,8 t, also weniger als 36 t.\n\nIm ungünstigsten Fall gilt 36 t / 3,6 t = 10 Winter. Nach 10 Wintern herrscht mindestens Gleichstand, **ab dem 11. Winter ist der Vorteil sicher**. Im günstigsten Fall (36 / 7,2 = 5) wäre schon nach 5 Wintern Gleichstand. Das gilt nur, wenn die Ersparnis in der genannten Spanne bleibt, sich also z. B. der Strom nicht wieder ändert.\n\n**C. Die Nachbarschaft**\n\nDer Satz ist falsch. Belegt wird das Ergebnis durch den Probebetrieb (Saal bleibt bei starkem Frost warm), nicht dadurch, wie viele Leute zustimmen. Die Nachbarschaft hat auch vorher nicht daran gezweifelt, sie hatte Sorge wegen des Lärms.\n\nVerändert haben sich die Planung (Speicher, Nachtruhe der Anlage), die Akzeptanz und die Verteilung des Geldes (keine neue Probebühne). Gleich geblieben sind das Messergebnis, wie gut es belegt ist, und die physikalischen Zusammenhänge. Allerdings lief der Probebetrieb, soweit beschrieben, ohne Nachtpause. Ob der Saal mit Speicher und Stillstand auch warm bleibt und wie sich Arbeitszahl und Speicherverluste auswirken, müsste man noch prüfen.\n\n**D. Empfehlung**\n\nIch empfehle den Umbau, wenn die Anlage voraussichtlich deutlich länger als 10 Winter läuft und der Betrieb mit Speicher geprüft ist.\n\nNutzen: Mit dem neuen Strom spart sie 3,6 bis 7,2 t pro Winter. Bei angenommenen 20 Wintern wären das nach Abzug der 36 t noch 36 bis 108 t weniger. Davon hat die Allgemeinheit etwas, auch die heutigen Jugendlichen später.\n\nBelastung: Die Jugendgruppe verliert ihre neue Probebühne, obwohl sie den Lärm nicht verursacht und vom Speicher wenig hat. Die Nachbarschaft wird dagegen vom Nachtlärm entlastet.\n\nAbwägung: Ich gewichte die dauerhafte Einsparung höher als die Verschiebung der Bühne. Die Last sollte aber nicht einfach an der Jugendgruppe hängen bleiben. Der Rat sollte ihr einen Ersatzraum geben und einen festen Termin oder Haushaltsposten für die Bühne zusagen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist die Prüfung aus meiner Sicht gemeistert und als solche gespeichert.\n\n| Teil | Punkte | Was dafür gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | Gleiche Heizwärme als Bezug, Bilanzgrenze offengelegt, Schwelle 2,4 korrekt bestimmt und beide Winter richtig eingeordnet (je 2,88 t mehr bzw. weniger). |\n| **B** | 3 / 3 | „Auf jeden Fall“ mit acht sehr kalten Wintern widerlegt (28,8 t < 36 t), die Rolle des Mittelwerts erkannt und den sicheren Vorteil ab dem 11. Winter angegeben. |\n| **C** | 3 / 3 | Satz klar zurückgewiesen und Zustimmung sauber vom Messbeleg getrennt: Die Akzeptanz hat sich geändert, das Ergebnis des Probebetriebs nicht. |\n| **D** | 3 / 3 | Begründete Empfehlung mit Nutzen, Belastung, Betroffenen und Gewichtung. |\n\n**Vergleich mit der Musterlösung:** Du kommst zu denselben Ergebnissen. In A rechnet sie die Schwelle über die Strommenge: 14,4 t entsprechen 20 MWh Strom, also 48 / 20 = 2,4. Dein Weg über die Arbeitszahl als Unbekannte ist gleichwertig. In D empfiehlt auch sie den Umbau mit einem festen Termin für die Probebühne, lässt aber einen gut begründeten Aufschub ebenso gelten.\n\n**Besonders stark** war dein Hinweis in C, dass der Probebetrieb, soweit beschrieben, ohne Nachtpause lief. Ob der Saal auch mit Speicher und Stillstand warm bleibt, ist damit tatsächlich noch nicht gezeigt. Das geht über die Musterlösung hinaus.\n\nAls Nächstes ist **„Ersten Hauptsatz verstehen und mit Formel angeben“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "expectedStateVersion": 122,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "savedMastery": 1,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5f17e992-fd07-56ee-80a0-567f45bbd10c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ersten Hauptsatz verstehen und mit Formel angeben\n\nDamit beginnt die Einheit **„Arbeit, Wärme und innere Energie“**. Es geht um eine Energiebuchhaltung: Was kommt in ein System hinein, was geht hinaus, und was ändert sich dadurch drinnen?\n\n**Ein Beispiel:** Du drückst den Kolben einer verschlossenen Luftpumpe hinein. Unser System ist die eingeschlossene Luft. Es ist *geschlossen*, weil kein Stoff hinein- oder hinausgelangt, Energie aber schon.\n\n\\[\n\\Delta U = Q + W\n\\]\n\n- \\(\\Delta U\\): Änderung der inneren Energie (Endwert minus Anfangswert)\n- \\(Q\\): als Wärme übertragene Energie\n- \\(W\\): als Arbeit übertragene Energie\n\n**Vorzeichen:** Was ins System hineingeht, zählt positiv, was hinausgeht, negativ.\n\nAngenommen, du verrichtest \\(38\\,\\mathrm J\\) Arbeit an der Luft, und sie gibt gleichzeitig \\(11\\,\\mathrm J\\) als Wärme an die kühlere Wand ab:\n\n\\[\n\\Delta U = -11\\,\\mathrm J + 38\\,\\mathrm J = +27\\,\\mathrm J\n\\]\n\nDie innere Energie steigt also trotz der Wärmeabgabe.\n\n**Deine erste Idee:** Stell dir vor, die Luft bekommt zwischen *denselben* Anfangs- und Endzuständen diesmal \\(9\\,\\mathrm J\\) als Wärme *zugeführt*. Wie viel Arbeit muss dann übertragen werden, und warum? Was sagt dir das über den Unterschied zwischen \\(\\Delta U\\) auf der einen und \\(Q\\) und \\(W\\) auf der anderen Seite?\n\nWenn du vorher etwas genauer erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 124
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.4
+   }
+  }
+ ]
+}

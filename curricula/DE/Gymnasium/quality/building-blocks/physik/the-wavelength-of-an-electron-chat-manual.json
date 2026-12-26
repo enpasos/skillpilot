@@ -1,0 +1,914 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "bb46f7cb-0737-5c18-bb3b-e50ebacc504e",
+ "label": "the-wavelength-of-an-electron",
+ "title": "Die Wellenlänge eines Elektrons",
+ "taskId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+ "contentSha256": "sha256:c8688d1ddd01c09415163b6043f67372850c8e342a87e071110760a205aeb68a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:221758bef1f06b68a115fda6e1c660808142fbb81a74625e7ce12cbce33d6c7e",
+   "sha256": "sha256:db38a89d7e4bb5427898b23e62e0328ff4f777b32d72a94e51478f420732b6d4",
+   "bytes": 409939,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 23
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+     "completed": true,
+     "turn": 29,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 26,
+   "conversation": 5,
+   "stoppedAtGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 27,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a6ccf28e0286ddfd86bca682f85c43cb9efab82e59076e36e039ccf055913068",
+    "rubricRevision": "sha256:b50754c0cd6b4c78977be5782552ba87b4c43a5418c6caa95f976e95a538c43f",
+    "fingerprint": "sha256:f249795bc2046e6ca7a239d1b1f4d0230dadaac2a4daaf4fcfc3e8daceed913f",
+    "passedAt": "2026-12-25T18:45:29.913056Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 1,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a6ccf28e0286ddfd86bca682f85c43cb9efab82e59076e36e039ccf055913068",
+    "rubricRevision": "sha256:b50754c0cd6b4c78977be5782552ba87b4c43a5418c6caa95f976e95a538c43f",
+    "fingerprint": "sha256:f249795bc2046e6ca7a239d1b1f4d0230dadaac2a4daaf4fcfc3e8daceed913f",
+    "passedAt": "2026-12-25T18:45:29.913056Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+   "toTitle": "Klassische Wellen, klassische Teilchen und Quantenobjekte am Doppelspalt vergleichen",
+   "to": {
+    "block": "individual-detections-and-interference",
+    "unitId": "af2550c9-69be-54e0-8b7c-beabcdc65dd1"
+   },
+   "turn": 33,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 23,
+   "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:43:44.048Z",
+   "endedAt": "2026-12-25T18:44:08.430Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:44:09.032Z",
+   "endedAt": "2026-12-25T18:45:49.180Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dfa53498-34f5-5326-9d94-87e7b528caf3": "De-Broglie-Wellen",
+  "156aa64e-ba25-5dce-b5b0-5bf773fc79ad": "Welche Spannung gehört zum Elektronenbild?",
+  "4245c54f-d609-41bc-9eff-e9ceeff4902f": "Klassische Wellen, klassische Teilchen und Quantenobjekte am Doppelspalt vergleichen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "c5413852-abae-566b-b435-f9939209ca63": "Einzelphotonen-Interferenz"
+ },
+ "cost": {
+  "coachUsd": 0.5447,
+  "learnerUsd": 0.0675,
+  "totalUsd": 0.6122
+ },
+ "startedAt": "2026-12-25T18:43:44.048Z",
+ "finishedAt": "2026-12-25T18:45:49.180Z",
+ "transcript": [
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: De-Broglie-Wellen\n\nIn einer Kristallsammlung liegt neben einem Kristall ein Bild vieler Elektronentreffer. **Manche Richtungen bleiben fast leer. Wie kann das sein, wenn Elektronen Teilchen sind?**\n\nDie **De-Broglie-Hypothese** ordnet jedem bewegten Teilchen mit dem Impulsbetrag $p$ eine Wellenlänge zu:\n\n$$\\lambda = \\frac{h}{p}$$\n\nFür Photonen kennst du diese Beziehung schon als $p = h/\\lambda$. Neu ist, dass sie auch für Teilchen mit Masse gilt.\n\nFür Elektronen, die aus der Ruhe mit der Spannung $U$ beschleunigt werden (verlustfrei und viel langsamer als Licht), gilt:\n\n$$eU = \\tfrac12 m_e v^2 = \\frac{p^2}{2m_e} \\quad\\Rightarrow\\quad p = \\sqrt{2 m_e e U}$$\n\n**Zum Einstieg:** Ein Elektron wird mit $U = 150\\,\\mathrm V$ beschleunigt.\n\n1. Wie groß ist seine De-Broglie-Wellenlänge?\n2. Woran könnte man an einem Kristall erkennen, dass es sich wie eine Welle verhält, obwohl jeder einzelne Treffer nur an einer Stelle erscheint?\n\nVerwende $m_e = 9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$, $e = 1{,}60\\cdot10^{-19}\\,\\mathrm C$ und $h = 6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$.\n\nEine erste Idee reicht. Wenn du möchtest, erkläre ich dir vorher, wie Beugung und Gitter zusammenhängen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4245c54f-d609-41bc-9eff-e9ceeff4902f"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: De-Broglie-Wellen\n\nIn einer Kristallsammlung liegt neben einem Kristall das Bild vieler Elektronentreffer: In manche Richtungen kamen viele Elektronen, in andere fast keine. Wie kann das sein, wenn Elektronen Teilchen sind?\n\nDu kennst schon eine Spur: Ein Photon hat den Impuls $p = h/\\lambda$. Licht mit einer Wellenlänge verhält sich beim Nachweis also auch „teilchenhaft“.\n\n**Deine erste Idee:** De Broglie hat diesen Gedanken umgedreht. Was könnte er über ein bewegtes Elektron mit dem Impuls $p$ behauptet haben? Und was würde dann passieren, wenn man den Impuls verdoppelt?\n\nEine Vermutung reicht. Wenn dir das neu ist, sag einfach „erklär es mir“, dann gehen wir es an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4245c54f-d609-41bc-9eff-e9ceeff4902f"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: De Broglie hat gesagt, dass auch ein bewegtes Elektron eine Wellenlänge hat, also umgestellt λ = h/p. Wenn man den Impuls verdoppelt, müsste sich die Wellenlänge halbieren, und dann würden die Richtungen mit vielen Treffern wahrscheinlich enger zusammenrücken.",
+   "coach": [
+    "Deine Vermutung stimmt. Jedem bewegten Teilchen mit Impulsbetrag $p$ wird die Wellenlänge $\\lambda = h/p$ zugeordnet, und doppelter Impuls bedeutet halbe Wellenlänge. Auch dein „enger zusammen“ trifft zu. Offen ist noch das *Warum*, und das kannst du jetzt selbst herausfinden.\n\nDas Werkzeug dafür: Trifft der Strahl senkrecht auf eine regelmäßige Struktur mit dem Abstand $d$ zwischen benachbarten Streuzentren, dann ist in Richtung $\\alpha$ (gemessen zur Geradeausrichtung) der Weg von einem Nachbarn um $d\\sin\\alpha$ länger als vom anderen. Diesen Unterschied nennt man **Gangunterschied**.\n\n**Deine Aufgabe:** Elektronen mit dem Impuls $p = 6{,}6\\cdot10^{-24}\\,\\mathrm{kg\\,m/s}$ treffen auf eine solche Struktur mit $d = 0{,}25\\,\\mathrm{nm}$. Es ist $h = 6{,}63\\cdot10^{-34}\\,\\mathrm{Js}$.\n\n1. Berechne die De-Broglie-Wellenlänge.\n2. Unter welchem Winkel liegt das erste Maximum neben der Geradeausrichtung?\n3. Erkläre, warum in manchen Richtungen viele und in anderen fast keine Elektronen ankommen. Woran erkennt man daran ein Wellenverhalten, obwohl jedes Elektron nur als einzelner Treffer nachgewiesen wird?\n4. Begründe mit dem Gangunterschied, was bei doppeltem Impuls mit dem Winkel aus Teil 2 passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine Vermutung zur De-Broglie-Wellenlänge war ein guter Anfang.\n\nDas Lernziel **De-Broglie-Wellen** ist noch nicht als gemeistert gespeichert. Zum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: De-Broglie-Wellen\n\nIn einer Kristallsammlung liegt neben einem Kristall ein Bild mit sehr vielen Elektronentreffern. In manchen Richtungen häufen sie sich, andere bleiben fast leer. **Warum, wenn Elektronen doch Teilchen sind?**\n\nDu kennst schon Energie und Impuls von Photonen: Licht zeigt Welleneigenschaften, und zu seiner Wellenlänge gehört ein Impuls $p = h/\\lambda$. De Broglie hat diesen Zusammenhang umgedreht und auf Teilchen übertragen. Jedem bewegten Teilchen mit dem Impulsbetrag $p$ ordnet man eine Wellenlänge zu:\n\n$$\\lambda = \\frac{h}{p}$$\n\n**Was vermutest du: Wie könnte diese Wellenlänge erklären, dass manche Richtungen fast leer bleiben?**\n\nEine erste Idee in deinen eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich es dir an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann setzen wir dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4245c54f-d609-41bc-9eff-e9ceeff4902f"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wenn die Elektronen auch eine Wellenlänge haben, dann können sie wie Licht am Gitter interferieren. Die Atomschichten im Kristall streuen die Wellen, und in manchen Richtungen löschen sie sich durch den Gangunterschied aus (da bleibt es leer), in anderen verstärken sie sich.",
+   "coach": [
+    "Deine Vermutung trifft den Kern: Die an den Atomschichten gestreuten Wellen haben je nach Richtung unterschiedliche Gangunterschiede. Deshalb verstärken sie sich in manchen Richtungen und löschen sich in anderen aus. Diese Umverteilung ist die **Beugung**.\n\nJetzt wende das selbst an ($h = 6{,}63\\cdot10^{-34}\\,\\mathrm{Js}$):\n\n1. Ein Elektron in einem Strahl hat den Impulsbetrag $p = 5{,}0\\cdot10^{-24}\\,\\mathrm{kg\\,m/s}$. Berechne seine De-Broglie-Wellenlänge.\n2. Ein Tennisball ($m = 0{,}060\\,\\mathrm{kg}$) fliegt mit $20\\,\\mathrm{m/s}$. Berechne auch seine Wellenlänge. Warum lässt sich Beugung am Kristall (Atomabstände etwa $0{,}2\\,\\mathrm{nm}$) beim Elektron beobachten, beim Ball aber nicht?\n3. Stell dir vor, die Elektronen treffen **einzeln** nacheinander auf den Schirm. Was sieht man nach einem Treffer, was nach sehr vielen, und woran erkennt man also das Wellenverhalten?\n\nSchreib deine Rechnungen und Begründungen mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Elektron**\n\nλ = h/p = 6,63·10⁻³⁴ Js / 5,0·10⁻²⁴ kg·m/s ≈ 1,3·10⁻¹⁰ m = 0,13 nm\n\nEinheitencheck: Js / (kg·m/s) = (kg·m²/s) / (kg·m/s) = m, passt.\n\n**2. Tennisball**\n\np = m·v = 0,060 kg · 20 m/s = 1,2 kg·m/s\nλ = 6,63·10⁻³⁴ Js / 1,2 kg·m/s ≈ 5,5·10⁻³⁴ m\n\nBeugung sieht man deutlich, wenn die Wellenlänge in der Größenordnung der Abstände im Gitter liegt. Beim Elektron passt das: 0,13 nm gegenüber etwa 0,2 nm Atomabstand. Die verstärkten Richtungen liegen dann unter gut messbaren Winkeln.\n\nBeim Ball ist λ rund 10²⁴-mal kleiner als der Atomabstand. Die Beugungswinkel wären so winzig, dass man sie nie auflösen könnte. Außerdem passt ein Ball gar nicht zwischen die Atome durch bzw. wird nicht wie eine einzelne Welle an den Schichten gestreut.\n\n**3. Einzelne Elektronen**\n\nNach einem Treffer sieht man nur einen einzelnen Punkt an einer Stelle, keinen verschmierten Streifen. Wo er landet, kann man nicht vorhersagen.\n\nNach sehr vielen Treffern entsteht aus den Punkten ein Muster mit Häufungen und fast leeren Bereichen, also ein Beugungsmuster. Daran erkennt man das Wellenverhalten. Die Welle gibt an, wie wahrscheinlich ein Treffer an einer Stelle ist. Weil die Elektronen einzeln kommen, kann das Muster nicht daher kommen, dass sie sich gegenseitig stoßen.",
+   "coach": [
+    "**Richtig gelöst. „De-Broglie-Wellen“ ist damit gemeistert und gespeichert.**\n\n- **Elektron:** $\\lambda \\approx 0{,}13\\,\\mathrm{nm}$ stimmt, auch dein Einheitencheck.\n- **Tennisball:** $\\lambda \\approx 5{,}5\\cdot10^{-34}\\,\\mathrm{m}$ stimmt. Dein entscheidendes Argument ist der Größenvergleich: Die Wellenlänge ist um mehr als 23 Zehnerpotenzen kleiner als der Atomabstand, deshalb ist keine Beugung nachweisbar. Den Zusatz, dass der Ball nicht zwischen die Atome passt, brauchst du dafür nicht.\n- **Einzelne Elektronen:** Du hast den einzelnen Treffer sauber vom Muster vieler Treffer unterschieden und die Welle mit der Trefferwahrscheinlichkeit verbunden. Auch dein Schluss stimmt, dass das Muster nicht durch Stöße der Elektronen untereinander entsteht.\n\nVon den Lernkarten dieser Einheit ist gerade **1 Karte fällig**. Die würde ich dir zuerst anbieten. Danach ginge es mit der Prüfungsaufgabe „Welche Spannung gehört zum Elektronenbild?“ weiter.\n\n**Möchtest du mit der Karte weitermachen, oder hast du erst noch Fragen zu den De-Broglie-Wellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "156aa64e-ba25-5dce-b5b0-5bf773fc79ad"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karte liegt in der Kartenansicht bereit. Deck die Antwort dort auf und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit der Prüfungsaufgabe „Welche Spannung gehört zum Elektronenbild?“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 26,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Spannung gehört zum Elektronenbild?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal zusammen** ab, mit Rechenweg und Begründungen. Bis dahin gebe ich keine Hinweise und kommentiere keine Teillösungen.\n\n---\n\nFür die Kristallsammlung werden langsame Elektronen im Vakuum praktisch aus der Ruhe verlustfrei beschleunigt. Es gelten $h=6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $m_e=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$ und $e=1{,}60\\cdot10^{-19}\\,\\mathrm C$.\n\n**A.** Vor der Untersuchung eines Kristalls fällt der Strahl senkrecht auf ein feines Gitter. Welche der folgenden Beobachtungen belegt den einzelnen Nachweis, welche spricht für Wellenverhalten? Es ist immer nur ein Elektron unterwegs. Ohne Gitter sind die Treffer über einen Bereich glatt verteilt. Mit Gitter spricht wieder bei jedem Treffer nur eine Stelle an, doch im selben Bereich wechseln sich nach vielen Durchgängen dicht und kaum besetzte Streifen ab. Ihr Abstand ändert sich bei gleicher Gitterstellung mit dem Impuls der Elektronen. Erkläre, wie durch das Gitter solche Streifen entstehen und ob man aus ihnen den Weg eines Elektrons ablesen kann.\n\n**B.** Ein vierfach vergrößertes Bild zeigt zwischen dem ersten und fünften hellen Streifen rechts einen Abstand von $12{,}16\\,\\mathrm{mm}$. Im Versuch betrugen der Abstand der Gitteröffnungen $44\\,\\mathrm{nm}$ und der Schirmabstand $0{,}44\\,\\mathrm m$. Die Winkel sind klein, der Schirm ist weit entfernt. Rekonstruiere aus dem Bild die Beschleunigungsspannung und gib den zugehörigen Impulsbetrag an.\n\n**C.** Bei einer anderen Einstellung treffen Elektronen mit $p=2{,}55\\cdot10^{-24}\\,\\mathrm{kg\\,m/s}$ senkrecht auf eine Kristalloberfläche. Dort liegen die Atome in gleichmäßigen Reihen mit Abstand $0{,}220\\,\\mathrm{nm}$. Jede Reihe wirft einen Teil der Welle zurück. Für ein Maximum gilt dasselbe wie für benachbarte Gitteröffnungen: Der Gangunterschied ist ein ganzzahliges Vielfaches der Wellenlänge. Kann der Sammlungstext für diese Einstellung ein Maximum erster Ordnung versprechen? Begründe dein Urteil mit einer Rechnung.\n\n**D.** Bei einem weiteren Versuch mit demselben Gitter wurde die Spannung verdoppelt und der Schirm versetzt. Der erste helle Streifen liegt nun nur noch ein Viertel so weit von der Mitte entfernt. „Die doppelte Spannung hat die Wellenlänge halbiert“, steht im Entwurf. Prüfe diese Erklärung und gib den verbleibenden Anteil der Wellenlänge an. Rekonstruiere für kleine Winkel, um welchen Faktor sich der Schirmabstand geändert haben muss."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "156aa64e-ba25-5dce-b5b0-5bf773fc79ad"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4245c54f-d609-41bc-9eff-e9ceeff4902f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nachweis und Wellenverhalten**\n\n- **Einzelner Nachweis:** Bei jedem Durchgang spricht nur *eine* Stelle an. Das Elektron wird als Ganzes an einem Ort registriert.\n- **Wellenverhalten:** Nach vielen Durchgängen wechseln sich dichte und kaum besetzte Streifen ab, obwohl ohne Gitter alles glatt verteilt ist. Ihr Abstand hängt außerdem vom Impuls ab, passend zu λ = h/p.\n\n**Entstehung der Streifen:** Die zum Elektron gehörende Welle trifft auf mehrere Öffnungen, und von jeder geht eine Elementarwelle aus. Auf dem Schirm überlagern sie sich. Ist der Gangunterschied benachbarter Öffnungen d·sin α = n·λ, verstärken sie sich, dort sind Treffer wahrscheinlich. Dazwischen löschen sie sich weitgehend aus. Das funktioniert auch mit nur einem Elektron gleichzeitig, es müssen also nicht mehrere Elektronen aufeinander wirken.\n\n**Weg:** Aus den Streifen kann man den Weg eines Elektrons nicht ablesen. Ein Treffer zeigt nur, wo es ankommt, nicht durch welche Öffnung es ging. Das Muster entsteht gerade durch die Beiträge mehrerer Öffnungen.\n\n**B. Beschleunigungsspannung**\n\nVom 1. bis zum 5. Streifen sind es 4 Streifenabstände. Das Bild ist vierfach vergrößert.\n\n- Wirklicher Abstand: 12,16 mm / 4 = 3,04 mm\n- Ein Streifenabstand: Δx = 3,04 mm / 4 = 0,760 mm\n- Kleine Winkel: λ = d·Δx/L = 44·10⁻⁹ m · 0,760·10⁻³ m / 0,44 m = 7,6·10⁻¹¹ m\n- Impuls: p = h/λ = 6,63·10⁻³⁴ / 7,6·10⁻¹¹ ≈ 8,72·10⁻²⁴ kg·m/s\n- Energie: e·U = p²/(2mₑ), also U = p²/(2mₑe) = 7,61·10⁻⁴⁷ / 2,915·10⁻⁴⁹ V ≈ **261 V**\n\nKontrolle: v = p/mₑ ≈ 9,6·10⁶ m/s, das sind etwa 3 % von c. Nichtrelativistisch zu rechnen ist also in Ordnung.\n\n**C. Kristalloberfläche**\n\nλ = h/p = 6,63·10⁻³⁴ / 2,55·10⁻²⁴ = 2,60·10⁻¹⁰ m = 0,260 nm\n\nErste Ordnung: d·sin α = 1·λ, also sin α = 0,260 / 0,220 = 1,18 > 1. Einen solchen Winkel gibt es nicht.\n\n**Urteil:** Der Text darf kein Maximum erster Ordnung versprechen. Der Gangunterschied benachbarter Reihen kann höchstens d = 0,220 nm werden, und das ist kleiner als λ. Nur die nullte Ordnung (senkrecht zurück) ist möglich.\n\n**D. Doppelte Spannung**\n\np = √(2mₑeU), also p ~ √U und λ ~ 1/√U. Bei doppelter Spannung ist λ′/λ = 1/√2 ≈ **0,707**. Die Wellenlänge ist also nicht halbiert, die Erklärung im Entwurf ist falsch.\n\nFür kleine Winkel gilt für den ersten Streifen x = λ·L/d, mit gleichem d:\n\nx′/x = (λ′/λ)·(L′/L) = 1/4\n\nL′/L = (1/4)·√2 ≈ **0,354**\n\nDer Schirmabstand wurde also auf etwa 35 % verkleinert (Faktor 0,354, rund 2,8-mal näher am Gitter). Probe: 0,707 · 0,354 = 0,250.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Welche Spannung gehört zum Elektronenbild?“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Nachweis und Wellenverhalten | 3 / 3 | Du hast den Treffer an nur einer Stelle vom Streifenmuster vieler Treffer unterschieden, die Streifen mit dem Gangunterschied erklärt und begründet, warum man daraus keinen Weg ablesen kann. |\n| **B** Spannung rekonstruieren | 3 / 3 | Du hast Vergrößerung und vier Streifenabstände richtig verrechnet und $p \\approx 8{,}72\\cdot10^{-24}\\,\\mathrm{kg\\,m/s}$ sowie $U \\approx 261\\,\\mathrm V$ erhalten. |\n| **C** Maximum erster Ordnung | 3 / 3 | Du hast es mit $\\sin\\alpha \\approx 1{,}18 > 1$ ausgeschlossen. |\n| **D** Doppelte Spannung | 3 / 3 | Du hast den Entwurf widerlegt, den Anteil $1/\\sqrt2 \\approx 0{,}707$ angegeben und den Faktor $0{,}354$ für den Schirmabstand bestimmt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. In C betont sie einen Punkt, den man sich merken sollte: Wellenlänge und Reihenabstand in ähnlicher Größenordnung reichen allein nicht. Für die erste Ordnung darf $\\lambda$ nicht größer als $d$ sein. Deine Kontrolle in B, dass $v$ nur etwa 3 % von $c$ beträgt, war ein guter Zusatz.\n\nAls Nächstes schlage ich vor: **„Klassische Wellen, klassische Teilchen und Quantenobjekte am Doppelspalt vergleichen“**.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4245c54f-d609-41bc-9eff-e9ceeff4902f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Klassische Wellen, klassische Teilchen und Quantenobjekte am Doppelspalt vergleichen\n\nDu hast eben erklärt, wie einzelne Elektronen nach und nach Streifen aufbauen. Jetzt stellst du sie direkt neben eine klassische Lichtwelle und neben klassische Kügelchen, die gerichtet auf die Spalte fliegen.\n\n**Drei Aufnahmen vom selben Doppelspalt** haben keine Beschriftung. Beide Spalte waren immer offen.\n\n- **Schirm 1** zeigt schon nach kurzer Zeit schwach alle hellen und dunklen Streifen.\n- **Schirm 2** zeigt zuerst nur zwölf einzelne Treffer, nach langer Zeit ebenfalls Streifen.\n- **Schirm 3** zeigt zuerst nur zwölf einzelne Treffer, nach langer Zeit zwei Häufungen.\n\n1. Welcher Schirm gehört zur klassischen Lichtwelle, welcher zu den Kügelchen und welcher zu einzeln gesendeten Elektronen? Begründe.\n2. Warum genügen die ersten zwölf Treffer nicht für die Zuordnung?\n3. Nun wird bei allen drei Versuchen **ein Spalt geschlossen**, die Quelle bleibt unverändert. Betrachte eine Stelle, die vorher in der Mitte eines dunklen Streifens lag. Was sagst du dort jeweils für Welle, Kügelchen und Elektronen voraus, und warum?\n\nWenn du lieber erst eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c5413852-abae-566b-b435-f9939209ca63"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

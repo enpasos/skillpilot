@@ -1,0 +1,811 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "286d0478-1ecc-50b6-924a-259af23481b1",
+ "label": "where-lines-meet-the-coordinate-planes",
+ "title": "Geraden und ihre Spurpunkte in Koordinatenebenen",
+ "taskId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+ "contentSha256": "sha256:101ef361344a076ad4611402c351347bfab08abdadf90d850bc495ae63b853ac",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 275,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/autopilot/walk-autopilot-transcript-275.json",
+   "finalSha256": "sha256:63d69ef17fcfa6398db578bc1847fa89990e793db6da26e2a5f0ca4547fd09c1",
+   "sha256": "sha256:b4c2fbdadb5d7430cab098cd6077a7866bb29c94d0c82f13c13f68d6d3a3b243",
+   "bytes": 848280,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 135,
+   "firstGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+   "chosenBy": "backend",
+   "startedInTurn": 134
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+     "completed": true,
+     "turn": 137,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+     "completed": true,
+     "turn": 142,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 138,
+   "conversation": 23,
+   "stoppedAtGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 139,
+   "newLearningSession": true,
+   "resumedAtGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6891250b70d633a5f5722748dadcb10a05e913bfc9bd71dc68daa130a1bf3bbe",
+    "rubricRevision": "sha256:1e847c449bd86084ef30a7ed4363545f50f4e0987d5755fa6b6c08f133d80e1c",
+    "fingerprint": "sha256:95b037f7e547b0a1d4f9cd50274c921f3e99954460f09211e20bea203a584b8b",
+    "passedAt": "2026-12-25T17:25:55.735269Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 143,
+   "taskCoverage": 1,
+   "handedInTurn": 144,
+   "evaluatedInTurn": 144,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 144,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 144,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6891250b70d633a5f5722748dadcb10a05e913bfc9bd71dc68daa130a1bf3bbe",
+    "rubricRevision": "sha256:1e847c449bd86084ef30a7ed4363545f50f4e0987d5755fa6b6c08f133d80e1c",
+    "fingerprint": "sha256:95b037f7e547b0a1d4f9cd50274c921f3e99954460f09211e20bea203a584b8b",
+    "passedAt": "2026-12-25T17:25:55.735269Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+   "toTitle": "Lagebeziehungen von Geraden im Raum untersuchen",
+   "to": {
+    "block": "intersections-and-relative-positions-of-lines-in-3d",
+    "unitId": "3b62f8f1-2c28-508f-a010-9cd7841f51da"
+   },
+   "turn": 144,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 134,
+   "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 137,
+   "goalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 144,
+   "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:24:00.431Z",
+   "endedAt": "2026-12-25T17:24:46.151Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:24:46.758Z",
+   "endedAt": "2026-12-25T17:26:00.810Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a9fde754-51b4-58d7-85e5-5e36160581e6": "Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen",
+  "58f613da-03be-5c6a-90a9-ff0958aa7849": "Besondere Lagen von Geraden zu Koordinatenachsen und Koordinatenebenen untersuchen",
+  "4ecb55ef-e06b-5657-ba12-99e58a2941d7": "Die Striche einer Raumschrift",
+  "69beb31d-5d02-4505-9500-3ec81af86f1e": "Lagebeziehungen von Geraden im Raum untersuchen",
+  "e6ed154f-2332-57e1-9129-cb251adf6471": "Die Oberkante einer Holzverkleidung"
+ },
+ "cost": {
+  "coachUsd": 0.4218,
+  "learnerUsd": 0.0976,
+  "totalUsd": 0.5194
+ },
+ "startedAt": "2026-12-25T17:24:00.431Z",
+ "finishedAt": "2026-12-25T17:26:00.810Z",
+ "transcript": [
+  {
+   "index": 134,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gerade ab (0 | 28) in die Kurve p**\n\nDie Naht liegt bei x = u > 0. Es ist p′(x) = x/10. Die Gerade ist g(x) = mx + 28.\n\n- Ohne Knick: m = u/10\n- Ohne Sprung: (u/10)·u + 28 = 73 + u²/20\n\nDaraus folgt u²/20 = 45, also u² = 900 und u = ±30.\n\nRechts vom Anfang passt nur **u = 30**, also die Naht bei **(30 | 118)** mit **g(x) = 3x + 28**.\n\nProbe: g(30) = 118 = p(30), und die Steigung ist beide Male 3.\n\nWeitere Möglichkeiten gibt es rechts vom Anfang nicht, weil die Gleichung nur die Lösungen 30 und −30 hat. −30 liegt links vom Anfang.\n\n**B. Quadratisches Stück**\n\nIch lege die linke Naht auf x = 0, die rechte liegt dann bei x = 15. Ansatz: q(x) = ax² + bx + c.\n\n- q(0) = 63, also c = 63\n- q′(0) = −1/5, also b = −1/5\n- q′(15) = 2/5: 30a − 1/5 = 2/5, also a = 1/50\n\n**q(x) = x²/50 − x/5 + 63** für 0 ≤ x ≤ 15\n\nq(15) = 4,5 − 3 + 63 = 64,5. **Die rechte Kante muss auf Höhe 64,5 mm beginnen.**\n\n**C. Welcher Zuschnitt?**\n\nLinks gilt an der Naht (z = 0): L(0) = 37 und L′(z) = 1/6 − 2z/27, also L′(0) = 1/6.\n\n- S: S(0) = 38 und S′(0) = 1/6. Die Steigung passt, nur die Höhe liegt 1 mm zu hoch. **S verwenden und um 1 mm nach unten schieben**: S(z) − 1 = 37 + z/6.\n- R: R(0) = 37 passt zwar in der Höhe, aber R′(0) = 1/3 ≠ 1/6, es gäbe also einen Knick. Senkrechtes Verschieben ändert die Steigung nicht und würde außerdem die passende Höhe zerstören. R scheidet aus.\n\n**D. Nahtstellen aus dem Unterschied**\n\nEs müssen D(x) = 0 (kein Sprung) und D′(x) = 0 (kein Knick) an derselben Stelle gelten.\n\nD(x) = 0 gilt bei x = 21 und x = 33, beide liegen im Bereich 19 ≤ x ≤ 35.\n\nD′(x) = 2(x − 21)(x − 33) + (x − 21)² = (x − 21)(3x − 87)\n\n- x = 21: D′(21) = 0. **Hier kann die Naht liegen.**\n- x = 33: D′(33) = 12 · 12 = 144, also ein Knick.\n- x = 29 (hier ist auch D′ = 0): D(29) = 64 · (−4) = −256, also ein Sprung von 256 mm.\n\n**Die einzige Nahtstelle ist x = 21.**\n\nEinen ganzen Bereich mit gleicher Höhe muss es nicht geben. D ist nur an den einzelnen Stellen 21 und 33 null. Direkt neben 21 ist schon D(20) = −13 und D(22) = −11. Die Stücke berühren sich bei 21 also nur in einem Punkt mit gleicher Steigung, und das reicht für die Naht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du das Prüfungsziel „Die Oberkante einer Holzverkleidung“, und es ist gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | Naht aus Höhe und Steigung bestimmt, $(30 \\mid 118)$ und $g(x)=3x+28$ angegeben, $u=-30$ begründet ausgeschlossen |\n| **B** | 3 / 3 | Quadratisches Stück aus den Bedingungen an beiden Enden hergeleitet, rechte Höhe $64{,}5$ mm |\n| **C** | 3 / 3 | $S$ um $1$ mm abgesenkt und begründet, warum Verschieben den Knick bei $R$ nicht beseitigt |\n| **D** | 3 / 3 | $x=21$ als einzige Nahtstelle gefunden und gezeigt, dass die Stücke direkt daneben verschieden hoch sind |\n\n**Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr im Wesentlichen. Bei D substituiert sie $u = x-21$, sodass $D = u^3 - 12u^2$ und die Ableitung $3u^2 - 24u$ wird. Das ist etwas kürzer als die Produktregel, aber gleichwertig.\n\nAls Nächstes käme **„Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen“**, also wo eine Gerade im Raum die Koordinatenebenen trifft. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+      "expectedStateVersion": 55,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e6ed154f-2332-57e1-9129-cb251adf6471",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen\n\nStell dir einen geraden Stab vor, der schräg durch den Raum verläuft: Wo stößt er durch den Boden oder durch eine der beiden Wände, wenn man ihn als Gerade weiterdenkt? Genau diese Stellen lernst du zu berechnen.\n\nDu kannst es gleich an dieser Aufgabe probieren:\n\n**Welche Marke gehört zu welcher Ebene?**\n\nFür eine Gerade gilt\n$$K(v)=(15+5v\\mid 8-4v\\mid 6+2v)$$\n\n1. Bestimme und prüfe ihre Spurpunkte, also ihre Schnittpunkte mit den drei Koordinatenebenen. Gib jeweils Parameter und Ort an.\n2. Wie viele verschiedene Orte würdest du markieren? Erkläre deine Anzahl.\n3. Ein gerader Stab beginnt an der Marke am Boden (in der $xy$-Ebene), seine Mitte liegt bei $(10\\mid 12\\mid 4)$. Wo endet er?\n\nSchreib mir deinen Ansatz oder deine Lösung, gern auch erst für eine Ebene. **Wenn dir Spurpunkte noch neu sind, sag einfach „erklär's mir“**, dann zeige ich es dir zuerst an einem Beispiel. Und falls du zu diesem Ziel schon etwas gerechnet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "69beb31d-5d02-4505-9500-3ec81af86f1e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe jeweils die passende Koordinate gleich null gesetzt, weil sie in der Ebene null sein muss.\n\n**1. Spurpunkte**\n\n- **$xy$-Ebene ($z=0$):** $6+2v=0 \\Rightarrow v=-3$. Einsetzen: $(15-15\\mid 8+12\\mid 0)$, also $S_{xy}=(0\\mid 20\\mid 0)$.\n- **$yz$-Ebene ($x=0$):** $15+5v=0 \\Rightarrow v=-3$. Das ist derselbe Parameter, also $S_{yz}=(0\\mid 20\\mid 0)$.\n- **$xz$-Ebene ($y=0$):** $8-4v=0 \\Rightarrow v=2$. Einsetzen: $(25\\mid 0\\mid 10)$, also $S_{xz}=(25\\mid 0\\mid 10)$.\n\nProbe: Bei jedem Punkt ist die verlangte Koordinate wirklich null.\n\n**2. Anzahl der Marken**\n\nIch würde **2 Orte** markieren, obwohl es 3 Ebenen sind. Bei $v=-3$ werden $x$ und $z$ gleichzeitig null. Der Punkt $(0\\mid 20\\mid 0)$ liegt also auf der $y$-Achse, und die gehört sowohl zur $xy$- als auch zur $yz$-Ebene.\n\n**3. Ende des Stabs**\n\nDer Anfang ist $A=(0\\mid 20\\mid 0)$ und die Mitte $M=(10\\mid 12\\mid 4)$. Von $A$ nach $M$ geht es um $(10\\mid -8\\mid 4)$. Diesen Schritt gehe ich von $M$ aus noch einmal:\n\n$E=(20\\mid 4\\mid 8)$\n\nProbe: $K(1)=(20\\mid 4\\mid 8)$, der Punkt liegt also auf der Geraden. Die Mitte ist $K(-1)=(10\\mid 12\\mid 4)$ und liegt genau zwischen $v=-3$ und $v=1$.",
+   "coach": [
+    "**Alles richtig, alle drei Teile.** Stark finde ich vor allem, dass du erkannt hast, warum aus drei Ebenen nur zwei Orte werden: $(0\\mid 20\\mid 0)$ liegt auf der $y$-Achse und gehört damit zur $xy$- und zur $yz$-Ebene. Auch den Stab hast du sauber von der Mitte aus verlängert und mit $K(1)$ geprüft.\n\nEine Sache fehlt noch, nämlich die umgekehrte Richtung: von den Spurpunkten zurück zur Geraden.\n\n**Neue Aufgabe**\n\nVon einer Geraden kennst du nur zwei Spurpunkte:\n\n- in der $xy$-Ebene: $P(6\\mid 8\\mid 0)$\n- in der $xz$-Ebene: $Q(9\\mid 0\\mid 4)$\n\n1. Stelle eine Parametergleichung der Geraden auf.\n2. Wo durchstößt sie die $yz$-Ebene? Prüfe dein Ergebnis."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Parametergleichung**\n\nBeide Spurpunkte liegen auf der Geraden. Ich nehme $P$ als Stützpunkt und $\\overrightarrow{PQ}$ als Richtungsvektor:\n\n$\\overrightarrow{PQ}=(9-6\\mid 0-8\\mid 4-0)=(3\\mid -8\\mid 4)$\n\n$$g:\\ \\vec x=\\begin{pmatrix}6\\\\8\\\\0\\end{pmatrix}+t\\begin{pmatrix}3\\\\-8\\\\4\\end{pmatrix}$$\n\n**2. Durchstoßpunkt mit der $yz$-Ebene**\n\nIn der $yz$-Ebene ist $x=0$:\n\n$6+3t=0 \\Rightarrow t=-2$\n\nEinsetzen: $(6-6\\mid 8+16\\mid 0-8)$, also $S_{yz}=(0\\mid 24\\mid -8)$.\n\n**Probe:** $x=0$ stimmt. Außerdem gehe ich von $S_{yz}$ aus mit dem Richtungsvektor zurück: $(0\\mid 24\\mid -8)+2\\cdot(3\\mid -8\\mid 4)=(6\\mid 8\\mid 0)=P$. Bei $t=1$ kommt auch $Q(9\\mid 0\\mid 4)$ heraus.",
+   "coach": [
+    "**Richtig: $S_{yz}=(0\\mid 24\\mid -8)$.** Du hast die Gerade aus den beiden Spurpunkten sauber aufgestellt und dein Ergebnis über $P$ und $Q$ geprüft.\n\n**Damit ist „Durchstoßpunkte einer Geraden mit Koordinatenebenen bestimmen“ aus meiner Sicht gemeistert und gespeichert.** Du hast die Spurpunkte berechnet und geprüft, den Doppelpunkt auf der $y$-Achse erklärt, mit der Mitte gearbeitet und aus zwei Spurpunkten die Gerade zurückgewonnen.\n\nAls Nächstes kämen **besondere Lagen von Geraden zu Koordinatenachsen und -ebenen**: was man einer Geraden schon an ihrem Richtungsvektor ansieht. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Spurpunkten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt zu den Spurpunkten ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Besondere Lagen von Geraden zu Koordinatenachsen und Koordinatenebenen untersuchen**\n\nDu hast schon bestimmt, wo eine Gerade eine Koordinatenebene durchstößt. Jetzt geht es darum, was passiert, wenn es keinen solchen Punkt gibt oder gleich unendlich viele, und wie man das an der Geradengleichung erkennt.\n\nProbier es mit dieser Geraden:\n\n$$g:\\ \\vec{x} = \\begin{pmatrix}2\\\\1\\\\3\\end{pmatrix} + t\\cdot\\begin{pmatrix}1\\\\4\\\\0\\end{pmatrix}$$\n\n**Wie liegt g zur xy-Ebene (dem „Boden“, z = 0)? Woran erkennst du das?**\n\nSchreib einfach deine erste Idee auf, auch wenn du unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel. Falls du zu diesem Lernziel schon früher Aufgaben gelöst hast, sag mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "69beb31d-5d02-4505-9500-3ec81af86f1e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, g verläuft parallel zur xy-Ebene, weil die z-Komponente des Richtungsvektors 0 ist und deshalb jeder Punkt z = 3 + t·0 = 3 hat. Die Gerade liegt also immer 3 Einheiten über dem Boden und erreicht z = 0 nie.",
+   "coach": [
+    "Genau, und gut begründet: g ist **echt parallel** zur xy-Ebene. Zwei Dinge gehören dazu, und du hast beide genannt. Die z-Komponente der Richtung ist 0, also bleibt die Höhe gleich. Und die Höhe ist 3, nicht 0, also liegt g nicht in der Ebene.\n\nJetzt ein Fall, bei dem mehr zusammenkommt:\n\n$$R(t)=(18-3t \\mid b+t \\mid 0)$$\n\nDie Gerade soll **durch den Ursprung** gehen.\n\n1. Bestimme b.\n2. Wie liegt R dann zur xy-Ebene? Begründe.\n3. Wie liegt R zu den Koordinatenachsen? Ist sie zu einer Achse parallel? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. b bestimmen**\nDie Gerade geht durch den Ursprung, also müssen alle Koordinaten für dasselbe t gleich 0 sein.\nx: 18 − 3t = 0, also t = 6\ny: b + 6 = 0, also **b = −6**\nz ist sowieso immer 0.\nProbe: R(6) = (18 − 18 | −6 + 6 | 0) = (0 | 0 | 0) ✓\n\n**2. Lage zur xy-Ebene**\nR **liegt in der xy-Ebene**, weil die z-Koordinate für jedes t gleich 0 ist. Anders gesagt ist die z-Komponente der Richtung 0 und der Startpunkt (18 | −6 | 0) liegt schon in der Ebene. Es gibt also unendlich viele gemeinsame Punkte.\n\n**3. Lage zu den Achsen**\nDer Richtungsvektor ist (−3 | 1 | 0). R ist **zu keiner Achse parallel**, denn dafür dürfte nur eine Komponente ungleich 0 sein, hier sind es aber zwei.\nR schneidet alle drei Achsen im selben Punkt, dem Ursprung. Zur z-Achse steht sie außerdem senkrecht, weil (−3 | 1 | 0) · (0 | 0 | 1) = 0 ist. Mit der x- und der y-Achse fällt sie nicht zusammen, weil die Richtung kein Vielfaches von deren Richtung ist.",
+   "coach": [
+    "Alles richtig, auch die Probe. Du hast gezeigt, dass du einen **gemeinsamen Parameter** für den Ursprung brauchst, und „liegt in der Ebene“ sauber von „echt parallel“ unterschieden. Auch dein Zusatz, dass R senkrecht zur z-Achse steht, stimmt.\n\nEs fehlen noch die anderen beiden Ebenen und eine Gerade, die wirklich zu einer Achse parallel ist:\n\n$$S:\\ \\vec{x} = \\begin{pmatrix}0\\\\5\\\\-1\\end{pmatrix} + t\\cdot\\begin{pmatrix}0\\\\0\\\\2\\end{pmatrix}$$\n\nUntersuche S vollständig und begründe jeweils kurz:\n\n1. Wie liegt S zu jeder der **drei Koordinatenebenen**? Wenn es genau einen gemeinsamen Punkt gibt, gib ihn an.\n2. Wie liegt S zu den **drei Koordinatenachsen** (parallel, schneidend oder keins von beidem)?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Koordinatenebenen**\nFür jeden Punkt von S gilt: x = 0, y = 5, z = −1 + 2t.\n\n- **xy-Ebene (z = 0):** −1 + 2t = 0, also t = 0,5. Es gibt genau einen gemeinsamen Punkt, **(0 | 5 | 0)**. S steht sogar senkrecht auf der xy-Ebene, weil die Richtung nur eine z-Komponente hat.\n- **xz-Ebene (y = 0):** y ist immer 5, also nie 0. S ist **echt parallel** zur xz-Ebene.\n- **yz-Ebene (x = 0):** x ist immer 0, also **liegt S in der yz-Ebene**.\n\n**2. Koordinatenachsen**\n\n- **z-Achse:** S ist **echt parallel** dazu, weil (0 | 0 | 2) = 2 · (0 | 0 | 1) ist. Sie ist nicht identisch mit der Achse, weil auf der z-Achse y = 0 sein müsste, bei S aber y = 5 ist.\n- **y-Achse:** S **schneidet** sie in (0 | 5 | 0), denn dort sind x = 0 und z = 0.\n- **x-Achse:** **Keins von beidem.** Auf der x-Achse ist y = 0, bei S immer y = 5, also gibt es keinen gemeinsamen Punkt. Parallel ist S auch nicht, weil die Richtung kein Vielfaches von (1 | 0 | 0) ist. Die beiden sind also windschief.",
+   "coach": [
+    "Alles richtig. Dein Lernziel **„Besondere Lagen von Geraden zu Koordinatenachsen und Koordinatenebenen untersuchen“ ist damit gemeistert und gespeichert.**\n\n- **Ebenen:** Du hast alle drei Fälle sicher unterschieden: genau ein Punkt (mit t = 0,5 berechnet), echt parallel und ganz in der Ebene.\n- **Achsen:** Parallel, schneidend und windschief hast du jeweils mit den Koordinaten oder der Richtung begründet. Auch dass S nicht mit der z-Achse identisch ist, hast du richtig geprüft.\n\nAls Nächstes wäre die Prüfungsaufgabe **„Die Striche einer Raumschrift“** dran, die du allein bearbeitest und als Ganzes abgibst. **Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58f613da-03be-5c6a-90a9-ff0958aa7849",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Striche einer Raumschrift**\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst alle Teile zusammen ab. Rückmeldung bekommst du erst danach. Maximal sind 12 Punkte möglich.\n\n---\n\nDie Striche einer Raumschrift sind gerade Strecken in einem Koordinatensystem mit Bildeinheiten. Dabei zeigt $x$ nach vorn, $y$ nach rechts und $z$ nach oben, der Boden ist die $xy$-Ebene. Die Gerade eines Strichs ist seine unbegrenzte Verlängerung in beide Richtungen.\n\n**A.** Wie verläuft der Strich mit folgenden Angaben? Er beginnt im Spurpunkt $P$ der Bodenebene bei $x=26$, endet im Spurpunkt $Q$ der $yz$-Ebene bei $y=11$ und hat die Mitte $M(13\\mid22\\mid11)$. Rekonstruiere beide Endpunkte und die Gerade und prüfe die Mitte.\n\n**B.** Für die $xz$-Ebene soll am Durchstoßpunkt eine Marke auf dem gezeichneten Strich sitzen. Bestimme und prüfe den Ort auf der Geraden. Entscheide begründet, ob die Marke auf den Strich passt.\n\n**C.** Bei einer weiteren Geraden kennt das Zeichenprogramm die Höhe $a$ beim Parameter $t=10$ und die Höhe $b$ bei $t=14$. Es meldet: „Gleiche Höhen bedeuten, dass der Strich auf dem Boden liegt.“ Gib für alle möglichen Paare von Höhen an, wie viele Punkte der vollständigen Geraden auf dem Boden liegen, und begründe deine Regel. Bei genau einem Treffer: Wie berechnest du seinen Parameter aus den beiden Höhen?\n\n**D.** Die Geraden zweier Striche sollen übereinanderliegen, obwohl die erste ganz in der $xy$-Ebene und die zweite ganz in der $yz$-Ebene liegen muss. Welche gemeinsame Gerade kommt dafür infrage? Begründe, warum nur sie möglich ist, und entscheide, ob sie den Ursprung enthält.\n\n---\n\nDu kannst alles als Text abgeben. Jeder Teil zählt 3 Punkte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Endpunkte und Gerade**\n\nP liegt in der xy-Ebene, also ist P(26 | p | 0). Q liegt in der yz-Ebene, also ist Q(0 | 11 | q).\n\nM ist die Mitte von P und Q:\n- x: (26 + 0)/2 = 13 ✓\n- y: (p + 11)/2 = 22, also p = 33\n- z: (0 + q)/2 = 11, also q = 22\n\nDamit ist **P(26 | 33 | 0)** und **Q(0 | 11 | 22)**.\n\nGerade: x⃗ = (26 | 33 | 0) + t · (−26 | −22 | 22). Der Strich ist der Teil mit 0 ≤ t ≤ 1, er läuft von P am Boden nach hinten, nach links und nach oben bis Q.\n\nProbe: t = 0,5 ergibt (13 | 22 | 11) = M ✓\n\n**B. Marke in der xz-Ebene**\n\nIn der xz-Ebene ist y = 0: 33 − 22t = 0, also t = 1,5.\n\nDer Punkt ist **S(−13 | 0 | 33)**. Probe: 26 − 26 · 1,5 = −13, 33 − 22 · 1,5 = 0, 22 · 1,5 = 33 ✓\n\nDie Marke **passt nicht auf den Strich**, weil t = 1,5 nicht zwischen 0 und 1 liegt. S liegt auf der Verlängerung hinter Q.\n\n**C. Höhen a (bei t = 10) und b (bei t = 14)**\n\nDie Höhe ändert sich auf einer Geraden gleichmäßig:\nz(t) = a + (b − a)/4 · (t − 10)\n\n- **a = b = 0:** z ist immer 0. Die Gerade liegt im Boden, es gibt unendlich viele Bodenpunkte.\n- **a = b ≠ 0:** z ist immer a und nie 0. Die Gerade ist echt parallel zum Boden, es gibt keinen Bodenpunkt.\n- **a ≠ b:** Die Steigung (b − a)/4 ist nicht 0, also hat z(t) = 0 genau eine Lösung. Es gibt genau einen Bodenpunkt.\n\nFür den einen Treffer:\na + (b − a)/4 · (t − 10) = 0, also **t = 10 − 4a/(b − a)**\n\nProbe: Bei a = 0 kommt t = 10 heraus, bei b = 0 kommt t = 14 heraus ✓\n\nDie Meldung des Programms ist also falsch. Gleiche Höhen bedeuten nur, dass die Gerade parallel zum Boden verläuft. Auf dem Boden liegt sie nur, wenn zusätzlich a = b = 0 ist.\n\n**D. Gemeinsame Gerade**\n\nWenn beide Geraden übereinanderliegen, ist es eine einzige Gerade, die in der xy-Ebene und in der yz-Ebene liegt. Jeder ihrer Punkte erfüllt also z = 0 und x = 0. Solche Punkte haben die Form (0 | y | 0) und bilden genau die y-Achse.\n\nDeshalb kommt **nur die y-Achse** infrage: x⃗ = s · (0 | 1 | 0). Eine andere Gerade hätte mindestens einen Punkt mit x ≠ 0 oder z ≠ 0 und läge dann nicht in beiden Ebenen.\n\nSie **enthält den Ursprung** (s = 0).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Die Striche einer Raumschrift“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | P(26 \\| 33 \\| 0) und Q(0 \\| 11 \\| 22) aus den Spurpunktbedingungen und der Mitte bestimmt, Gerade aufgestellt, M mit t = 0,5 geprüft |\n| **B** | 3/3 | (−13 \\| 0 \\| 33) über y = 0 gefunden, nachgeprüft und richtig als jenseits von Q eingeordnet |\n| **C** | 3/3 | Alle drei Fälle begründet und t = 10 − 4a/(b − a) korrekt hergeleitet |\n| **D** | 3/3 | Aus x = 0 und z = 0 begründet, dass nur die y-Achse möglich ist, und den Ursprung richtig zugeordnet |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen vier Teilen. Besonders gut sind in C deine Proben mit a = 0 und b = 0: Damit prüfst du eine Formel schnell selbst. Dort gilt außerdem: Haben a und b dasselbe Vorzeichen, gibt es trotzdem einen Bodenpunkt. Er liegt dann außerhalb des Abschnitts zwischen t = 10 und t = 14.\n\nAls Nächstes käme das Thema **„Lagebeziehungen von Geraden im Raum untersuchen“**, also wann zwei Geraden identisch, parallel, sich schneidend oder windschief sind. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+      "expectedStateVersion": 58,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ecb55ef-e06b-5657-ba12-99e58a2941d7",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 11.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,1021 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "4bcb1f4e-e99a-51b5-a349-bb1b0210ef2e",
+ "label": "monotonicity-and-extrema-using-the-first-derivative",
+ "title": "Monotonie und Extremstellen mit der ersten Ableitung",
+ "taskId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+ "contentSha256": "sha256:104381ad5fa14b9ad27dc651309e049fdc6ad0efb5aad8aeca0c2183443d8d36",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 25,
+   "firstGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 24
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+     "completed": true,
+     "turn": 27,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+     "completed": true,
+     "turn": 32,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 29,
+   "conversation": 5,
+   "stoppedAtGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 30,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:874cb6af5ee7651d2edfb85dd34ea4813e89a18dd989e18bb47903d8d2179f0f",
+    "rubricRevision": "sha256:e0b3aa398f9c39c3c0484cf217d8dec209d39a685d160954641ec9a750b00df1",
+    "fingerprint": "sha256:5e53aafa14b48fee16f93f6de74d64fed6a58c1f5bc140160da4cc2dd40f514c",
+    "passedAt": "2026-12-25T15:58:52.626644Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 33,
+   "taskCoverage": 1,
+   "handedInTurn": 34,
+   "evaluatedInTurn": 34,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 34,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 34,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:874cb6af5ee7651d2edfb85dd34ea4813e89a18dd989e18bb47903d8d2179f0f",
+    "rubricRevision": "sha256:e0b3aa398f9c39c3c0484cf217d8dec209d39a685d160954641ec9a750b00df1",
+    "fingerprint": "sha256:5e53aafa14b48fee16f93f6de74d64fed6a58c1f5bc140160da4cc2dd40f514c",
+    "passedAt": "2026-12-25T15:58:52.626644Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+   "toTitle": "Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen",
+   "to": {
+    "block": "finding-maxima-and-minima-using-the-second-derivative",
+    "unitId": "73c299aa-8c7d-5784-8580-d7a583fa1794"
+   },
+   "turn": 35,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 24,
+   "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 35,
+   "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T15:56:37.928Z",
+   "endedAt": "2026-12-25T15:57:37.324Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T15:57:38.048Z",
+   "endedAt": "2026-12-25T15:59:11.824Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "350fc8b1-ead0-4239-b28a-217cbd3bd1c3": "Monotonie und Extremstellen mit der ersten Ableitung untersuchen",
+  "2850e8f6-2330-50d3-a577-d519540d9924": "Monotonie und Extrema mit der ersten Ableitung untersuchen",
+  "698250fa-dae4-5190-be76-0150ce7bc28c": "Eine Ameise auf dem Maßstab",
+  "d2b8f4e7-2418-412b-881f-917f04d26fca": "Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen",
+  "ad66009f-55fb-563f-ace0-dbfeae7c76c3": "Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.7041,
+  "learnerUsd": 0.0967,
+  "totalUsd": 0.8008
+ },
+ "startedAt": "2026-12-25T15:56:37.928Z",
+ "finishedAt": "2026-12-25T15:59:11.824Z",
+ "transcript": [
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Monotonie und Extremstellen mit der ersten Ableitung untersuchen\n\nBisher hast du Ableitungen berechnet. Jetzt liest du an ihrem Vorzeichen ab, wo eine Größe wächst, wo sie schrumpft und wo sie am größten ist.\n\n**Wann enthält das Becken am meisten Wasser?**\n\nIn ein Becken fließt Wasser hinein und aus ihm heraus. In den ersten 14 Minuten beträgt der Nettozufluss\n\n$$r(t)=6t-0{,}5t^2$$\n\nLiter pro Minute, mit $t$ in Minuten.\n\n1. Wann steigt die Wassermenge am schnellsten?\n2. Wann ist sie am größten?\n3. Was ändert sich, wenn die Messung nach zehn Minuten endet?\n\nBegründe deine Antworten. Wenn du erst eine Erklärung mit einem anderen Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2850e8f6-2330-50d3-a577-d519540d9924"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Monotonie und Extremstellen mit der ersten Ableitung untersuchen\n\n**Worum geht es?** Die Ableitung verrät dir, wo ein Graph steigt oder fällt und wo er Hoch- oder Tiefpunkte hat, ohne dass du ihn vorher zeichnen musst.\n\nStell dir vor, du schiebst eine Tangente von links nach rechts am Graphen entlang:\n\n- **\\(f'(x) > 0\\) in einem Intervall:** Die Tangente zeigt nach rechts oben, \\(f\\) steigt dort streng.\n- **\\(f'(x) < 0\\) in einem Intervall:** Die Tangente zeigt nach rechts unten, \\(f\\) fällt dort streng.\n\n**Zum Einstieg:** Nimm \\(f(x) = x^3 - 3x\\). Wo steigt die Funktion, wo fällt sie, und was passiert an den Übergängen? Begründe kurz mit \\(f'\\).\n\nProbier es einfach, eine erste Idee reicht. Wenn dir das noch neu ist, sag Bescheid, dann rechne ich dir zuerst ein Beispiel vor. Falls du zu diesem Ziel schon etwas gelöst hast: Was war das?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2850e8f6-2330-50d3-a577-d519540d9924"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Ableitung ist f'(x) = 3x² − 3.\n\nNullstellen: 3x² − 3 = 0, also x² = 1, damit x = −1 oder x = 1.\n\nVorzeichen prüfen:\n- f'(−2) = 9 > 0, also steigt f für x < −1.\n- f'(0) = −3 < 0, also fällt f für −1 < x < 1.\n- f'(2) = 9 > 0, also steigt f für x > 1.\n\nAn den Übergängen ist f' = 0, die Tangente ist dort waagerecht. Bei x = −1 wechselt f' von plus nach minus, also ist dort ein Hochpunkt mit f(−1) = −1 + 3 = 2, also H(−1 | 2). Bei x = 1 wechselt f' von minus nach plus, also ist dort ein Tiefpunkt mit f(1) = 1 − 3 = −2, also T(1 | −2).\n\nKurze Kontrolle: f(−2) = −2, f(−1) = 2, f(0) = 0, f(1) = −2, f(2) = 2. Das passt zum Steigen und Fallen.",
+   "coach": [
+    "**Alles richtig und sauber begründet.** Du hast die Monotonieintervalle aus dem Vorzeichen von \\(f'\\) abgeleitet und beide Extrempunkte mit dem Vorzeichenwechsel begründet. Entscheidend ist dieser Wechsel, nicht nur \\(f'(x) = 0\\).\n\nEin kleiner Hinweis: Ein Testwert pro Intervall reicht, weil \\(f'\\) stetig ist und sein Vorzeichen nur an einer Nullstelle wechseln kann.\n\nJetzt geht es um die Anwendung im Sachzusammenhang und ein paar Feinheiten.\n\n**Wann enthält das Becken am meisten Wasser?**\nIn ein Becken fließt Wasser hinein und aus ihm heraus. In den ersten 14 Minuten beträgt der Nettozufluss\n\\[r(t) = 6t - 0{,}5t^2\\]\nLiter pro Minute.\n\n- **a)** Wann steigt die Wassermenge am schnellsten, wann ist sie am größten? Begründe beides.\n- **b)** Was ändert sich, wenn die Messung schon nach zehn Minuten endet?\n- **c)** Gibt es im Verlauf der Wassermenge eine Stelle mit waagerechter Tangente, die weder Hoch- noch Tiefpunkt ist? Schau dir dafür die Stellen mit \\(r(t) = 0\\) an und begründe deine Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Wassermenge nenne ich W(t). Dann ist W'(t) = r(t), der Zufluss ist also die erste Ableitung der Menge.\n\n**a) Am schnellsten steigt die Menge**, wo r am größten ist.\nr'(t) = 6 − t = 0, also t = 6. r' wechselt dort von plus nach minus, also ist das ein Maximum, mit r(6) = 36 − 18 = 18 L/min. An den Rändern ist r kleiner (r(0) = 0, r(14) = −14). **Bei t = 6 min steigt die Menge am schnellsten.**\n\n**Am größten ist die Menge:**\nr(t) = t · (6 − 0,5t) = 0, also t = 0 oder t = 12.\nFür 0 < t < 12 ist r > 0, die Menge steigt. Für 12 < t ≤ 14 ist r < 0, sie fällt. **Bei t = 12 min ist also am meisten Wasser im Becken.** Weil W davor nur steigt und danach nur fällt, ist das auch das absolute Maximum.\n\nZur Kontrolle der Zuwachs seit Beginn: W(t) − W(0) = 3t² − t³/6. Bei t = 12 sind das 432 − 288 = 144 L, bei t = 14 nur etwa 130,7 L.\n\n**b) Messung endet bei t = 10:**\nAuf dem ganzen Intervall (0; 10] ist r > 0, die Menge steigt also durchgehend. Am meisten Wasser ist dann am Ende bei t = 10. Das ist ein Randmaximum, obwohl dort r(10) = 10 ≠ 0 ist. Der Zuwachs beträgt 300 − 1000/6 ≈ 133,3 L. Am schnellsten steigt die Menge weiterhin bei t = 6.\n\n**c) Nein, so eine Stelle gibt es hier nicht.**\nWaagerechte Tangenten hat W nur bei r(t) = 0, also bei t = 0 und t = 12.\n- t = 12: r wechselt von plus nach minus, also Hochpunkt.\n- t = 0: Das ist der Rand, und direkt danach ist r > 0. W steigt von dort an, also ist es ein Randminimum.\n\nEine Stelle ohne Hoch- oder Tiefpunkt (Sattelpunkt) bräuchte r = 0 ohne Vorzeichenwechsel, so wie bei x³ an der Stelle 0. Bei t = 6 ist zwar r' = 0, aber W' = 18, die Tangente an W ist dort also nicht waagerecht.",
+   "coach": [
+    "**Stark gelöst, alle drei Teile stimmen.** Aus meiner Sicht ist das Lernziel „Monotonie und Extremstellen mit der ersten Ableitung untersuchen“ damit erreicht, und das ist gespeichert.\n\nDas hast du gezeigt:\n\n- **Änderungsrate und Menge:** Du hast \\(r\\) als \\(W'\\) gedeutet und „am schnellsten“ (\\(t = 6\\)) sauber von „am größten“ (\\(t = 12\\)) getrennt.\n- **Vorzeichen:** Monotonie und Extrempunkte hast du damit begründet, auch schon bei \\(x^3 - 3x\\).\n- **Ränder:** Bei Messende nach zehn Minuten hast du das Randmaximum erkannt, obwohl dort \\(r \\neq 0\\) ist.\n- **Waagerechte Tangente:** Du weißt, dass sie allein keinen Extrempunkt garantiert, und hast \\(W' = r\\) nicht mit \\(r' = 0\\) verwechselt.\n\nAls Nächstes schlägt SkillPilot **„Monotonie und Extrema mit der ersten Ableitung untersuchen“** vor. Dabei geht es zusätzlich darum, durch Vergleich von Funktionswerten zu entscheiden, ob und wo es globale Extremwerte gibt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Becken?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2850e8f6-2330-50d3-a577-d519540d9924"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Monotonie und Extrema mit der ersten Ableitung untersuchen\n\n**Neu dazu kommt der Blick auf den ganzen Bereich.** Ein lokaler Hochpunkt ist nur in seiner Nachbarschaft der höchste Punkt. Ob er auch der höchste im ganzen Bereich ist (globales Maximum), zeigt erst der Vergleich mit anderen Funktionswerten, vor allem an den Rändern. Für ein Polynom auf einem abgeschlossenen Intervall vergleichst du die beiden Randwerte und die Werte an den inneren Nullstellen von \\(f'\\).\n\n**Der höchste Punkt im Ausschnitt**\nEin Zeichenprogramm zeigt \\(f(x) = 2x^3 - 6x^2\\) von \\(x = -1\\) bis \\(x = 4\\).\n\n- **a)** Wo steigt der Graph, wo fällt er? Zeige, welche Hoch- und Tiefpunkte im Inneren liegen, und gib alle Stellen mit größtem und kleinstem Funktionswert im Bildausschnitt an.\n- **b)** Was ändert sich, wenn die Ränder nicht dazugehören, also nur \\(-1 < x < 4\\) gilt? Gibt es dann noch einen größten und einen kleinsten Funktionswert? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2b8f4e7-2418-412b-881f-917f04d26fca"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dieses Lernziel bleibt offen, du kannst also später daran weitermachen. Starte dafür auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis zum nächsten Mal und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Monotonie und Extrema mit der ersten Ableitung untersuchen\n\nDie Kernidee: Das Vorzeichen von $f'$ zeigt dir, ob der Graph steigt ($f'>0$) oder fällt ($f'<0$). Wechselt es, liegt dort ein Hoch- oder Tiefpunkt. Wo die Funktion auf dem *ganzen* Bereich am größten oder kleinsten ist, ist eine zweite Frage, denn auch die Ränder zählen.\n\n**Aufgabe: Der höchste Punkt im Ausschnitt**\n\nEin Zeichenprogramm zeigt $f(x)=2x^3-6x^2$ von $x=-1$ bis $x=4$.\n\n1. Wo steigt der Graph, wo fällt er?\n2. Zeige, welche Hoch- und Tiefpunkte im Inneren liegen.\n3. Markiere alle Stellen mit größtem und kleinstem Funktionswert im Bildausschnitt. Du kannst sie hier einfach als Punkte angeben.\n\nBegründe dabei mit dem Vorzeichen von $f'$. Du kannst auch erst nur deinen Ansatz schicken. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel.\n\nFalls du zu diesem Lernziel schon einmal etwas gelöst hast, schreib mir kurz, was. Frühere Gespräche sehe ich hier nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2b8f4e7-2418-412b-881f-917f04d26fca"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Steigen und Fallen**\n\n$f'(x)=6x^2-12x=6x(x-2)$, Nullstellen bei $x=0$ und $x=2$.\n\nIch setze Testwerte ein:\n- $f'(-0{,}5)=7{,}5>0$, also steigt der Graph für $-1\\le x<0$.\n- $f'(1)=-6<0$, also fällt er für $0<x<2$.\n- $f'(3)=18>0$, also steigt er für $2<x\\le 4$.\n\n**2. Hoch- und Tiefpunkte im Inneren**\n\n- Bei $x=0$ wechselt $f'$ von $+$ nach $-$, also Hochpunkt $H(0\\,|\\,0)$.\n- Bei $x=2$ wechselt $f'$ von $-$ nach $+$, also Tiefpunkt $T(2\\,|\\,-8)$.\n\n**3. Größter und kleinster Wert im Ausschnitt**\n\nIch vergleiche noch die Ränder: $f(-1)=-2-6=-8$ und $f(4)=128-96=32$.\n\n- Größter Wert $32$ im Punkt $(4\\,|\\,32)$. Der Hochpunkt $(0\\,|\\,0)$ ist also nur lokal am höchsten.\n- Kleinster Wert $-8$ in **zwei** Punkten: $(-1\\,|\\,-8)$ und $(2\\,|\\,-8)$.\n\nKurze Probe: Von $-1$ bis $0$ steigt der Graph von $-8$ auf $0$, dann fällt er auf $-8$ und steigt danach bis $32$. Das passt zu den Vorzeichen.",
+   "coach": [
+    "Alles richtig, und sauber begründet: die Vorzeichen, die beiden inneren Extrempunkte, beide Ränder und vor allem das **doppelte** Minimum. Auch die Trennung zwischen lokalem und globalem Maximum stimmt.\n\nEine kleine Ergänzung zu den Testwerten: Ein Wert pro Abschnitt reicht, weil $f'$ stetig ist und nur bei $0$ und $2$ null wird. Dazwischen kann sich das Vorzeichen also nicht ändern.\n\nZwei Situationen kamen in dieser Aufgabe noch nicht vor, deshalb noch eine zweite:\n\n**Aufgabe**\n\nGegeben ist $g(x)=x^3-3x^2+3x$ für $0\\le x<3$. Die Stelle $x=0$ gehört dazu, $x=3$ **nicht**.\n\n1. Untersuche, wo $g$ steigt oder fällt.\n2. Hat $g$ lokale Extremstellen im Inneren? Begründe.\n3. Gibt es einen größten und einen kleinsten Funktionswert? Wenn ja, wo? Wenn nein, warum nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Steigen und Fallen**\n\n$g'(x)=3x^2-6x+3=3(x-1)^2$\n\nEin Quadrat ist nie negativ, also ist $g'(x)>0$ für alle $x\\neq 1$ und $g'(1)=0$. Damit steigt $g$ auf dem ganzen Bereich $0\\le x<3$ streng monoton. Bei $x=1$ ist die Tangente nur kurz waagerecht.\n\n**2. Lokale Extremstellen im Inneren**\n\nEs gibt keine. Der einzige Kandidat ist $x=1$, weil nur dort $g'(x)=0$ ist. $f'$ bzw. hier $g'$ wechselt dort aber nicht das Vorzeichen ($+$ nach $+$). Bei $(1\\,|\\,1)$ liegt also kein Hoch- oder Tiefpunkt, sondern ein Sattelpunkt.\n\n**3. Größter und kleinster Wert**\n\n- **Kleinster Wert:** $g(0)=0$ im Punkt $(0\\,|\\,0)$. Der Rand $x=0$ gehört dazu, und danach steigt $g$ nur.\n- **Größter Wert:** Den gibt es nicht. Für $x$ gegen $3$ nähert sich $g(x)$ dem Wert $27-27+9=9$, erreicht ihn aber nie, weil $x=3$ nicht dazugehört. Zu jedem $x<3$ gibt es ein größeres $x<3$ mit größerem Funktionswert.\n\nProbe: $g(2{,}9)=24{,}389-25{,}23+8{,}7=7{,}859$ und $g(2{,}99)\\approx 8{,}88$. Die Werte gehen also gegen $9$, bleiben aber darunter.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Du hast erkannt, dass $g'(1)=0$ ohne Vorzeichenwechsel **keine** Extremstelle ergibt. Auch beim Maximum ist deine Begründung vollständig: Die Werte nähern sich $9$, aber zu jedem erlaubten $x$ gibt es ein größeres mit größerem Funktionswert. Die Zahlenproben veranschaulichen das gut, der Beweis steckt aber in diesem Argument.\n\n**„Monotonie und Extrema mit der ersten Ableitung untersuchen“ ist damit gemeistert und gespeichert.** Deine beiden Lösungen zeigen Monotonie, lokale Extrema, den Randvergleich und den Fall ohne größten Wert.\n\nAls Nächstes ist die Prüfungsaufgabe **„Eine Ameise auf dem Maßstab“** vorgeschlagen, die an das Gelernte anschließt. Du bearbeitest sie allein und gibst einmal vollständig ab, ohne Hilfen zwischendurch.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2850e8f6-2330-50d3-a577-d519540d9924",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "698250fa-dae4-5190-be76-0150ce7bc28c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Ameise auf dem Maßstab\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile in einer Abgabe ab. Vorher kommentiere oder prüfe ich nichts.\n\n---\n\n**A.** Eine Ameise läuft auf einem geraden Maßstab. Die Zahlen werden nach rechts größer. Die Zeit $t$ in Sekunden wird ab einem Signal gezählt. Der Film beginnt drei Sekunden vorher und endet fünf Sekunden danach. Der Ort in Millimetern ist $s(t)=c+t^3-12t$. Die Zahl $c$ lässt sich auf dem Film zunächst nicht ablesen. Beschreibe die Laufrichtung während des ganzen Films und begründe, wann die Ameise umkehrt. Gib die Umkehrzeiten relativ zum Signal an.\n\n**B.** Die äußerste Marke rechts, die die Ameise im ganzen Film erreicht, trägt die Zahl $90$. An welcher Marke ist sie beim Signal? Leite die Marke her und zeige, dass dein Ergebnis für den ganzen Film passt.\n\n**C.** Für eine kürzere Fassung soll die Ameise nur bei ihrer ersten Umkehr die äußerste rechte Marke dieser Fassung erreichen. Der Anfang bleibt erhalten. Am Ende darfst du ganze Sekunden wegschneiden, die zweite Umkehr soll noch zu sehen sein. Wie viele Sekunden musst du mindestens wegschneiden? Begründe, dass ein kürzerer Schnitt nicht reicht. Welche Marke gehört dann unter das Bild der ersten Umkehr?\n\n**D.** Das Titelbild der kürzeren Fassung soll die Ameise an ihrer äußersten rechten Marke zeigen. Jemand schlägt vor: „Nimm das Bild, auf dem sie am schnellsten nach rechts läuft.“ Beurteile den Vorschlag. Welche Bilder würde er liefern, und wie schnell läuft die Ameise darauf?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2b8f4e7-2418-412b-881f-917f04d26fca"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Laufrichtung**\n\n$s'(t)=3t^2-12=3(t-2)(t+2)$, Nullstellen bei $t=-2$ und $t=2$. Der Film läuft für $-3\\le t\\le 5$.\n\n| Zeit | Testwert | Richtung |\n|---|---|---|\n| $-3\\le t<-2$ | $s'(-3)=15>0$ | nach rechts |\n| $-2<t<2$ | $s'(0)=-12<0$ | nach links |\n| $2<t\\le 5$ | $s'(3)=15>0$ | nach rechts |\n\nDie Ameise kehrt **2 s vor dem Signal** um (Wechsel von $+$ nach $-$, von rechts nach links) und **2 s nach dem Signal** (Wechsel von $-$ nach $+$, von links nach rechts). Das gilt für jedes $c$, weil $c$ beim Ableiten wegfällt.\n\n**B. Marke beim Signal**\n\nFür den größten Wert vergleiche ich die Ränder und die Umkehrstellen:\n\n- $s(-3)=c+9$\n- $s(-2)=c+16$\n- $s(2)=c-16$\n- $s(5)=c+65$\n\nAm größten ist $c+65$, also $c+65=90$ und damit $c=25$. Beim Signal ist sie bei $s(0)=c$, also an der **Marke 25**.\n\nProbe: $s(-3)=34$, $s(-2)=41$, $s(2)=9$, $s(5)=90$. Zwischen diesen Stellen ist $s$ monoton, also wird im ganzen Film keine Marke rechts von 90 erreicht.\n\n**C. Kürzere Fassung**\n\nDie Fassung geht von $t=-3$ bis $t=T$. Damit die zweite Umkehr zu sehen ist, muss $T\\ge 2$ sein. Die Marke der ersten Umkehr ($41$) soll nur dort die äußerste rechte sein.\n\n$s(t)-s(-2)=t^3-12t-16=(t+2)^2(t-4)$\n\nFür $t<4$ und $t\\ne-2$ ist das negativ, bei $t=4$ ist es null, danach positiv. Also braucht man $T<4$.\n\n- 0 s wegschneiden ($T=5$): Am Ende steht sie bei 90, rechts von 41. Das reicht nicht.\n- 1 s wegschneiden ($T=4$): $s(4)=41$. Sie erreicht die äußerste Marke ein zweites Mal, also nicht *nur* bei der ersten Umkehr. Das reicht nicht.\n- 2 s wegschneiden ($T=3$): $s(3)=16<41$, und $s(-3)=34<41$. Das passt, und $t=2$ ist noch zu sehen.\n\nMan muss **mindestens 2 Sekunden** wegschneiden. Unter das Bild der ersten Umkehr gehört die **Marke 41**.\n\n**D. Titelbild**\n\nDer Vorschlag ist falsch. In der kürzeren Fassung ($-3\\le t\\le 3$) ist die Geschwindigkeit nach rechts $s'(t)=3t^2-12$. Das ist eine nach oben geöffnete Parabel, sie ist also an den Rändern am größten: $s'(-3)=s'(3)=15$.\n\nDer Vorschlag liefert daher zwei Bilder, beide mit **15 mm/s**:\n\n- das erste Bild ($t=-3$, Marke 34)\n- das letzte Bild ($t=3$, Marke 16)\n\nKeines zeigt die äußerste rechte Marke 41. Diese erreicht die Ameise bei $t=-2$, und dort ist $s'(-2)=0$, sie steht also für einen Augenblick. Schnell zu laufen sagt etwas darüber, wie stark sich der Ort ändert, nicht darüber, wie weit rechts sie ist. Richtig ist das Bild **2 s vor dem Signal**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (nötig waren 10). „Eine Ameise auf dem Maßstab“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Laufrichtung | 3/3 | Die Richtungen aus den Vorzeichen von $s'$ begründet, nicht nur aus $s'=0$, und die Zeiten auf das Signal bezogen. |\n| **B** Marke beim Signal | 3/3 | Das globale Maximum am Ende ($c+65$) erkannt, nicht das lokale bei $t=-2$. Daraus $c=25$, also Marke 25 (25 mm), mit Probe. |\n| **C** Kürzere Fassung | 3/3 | Gezeigt, dass 1 s wegen des Gleichstands bei $t=4$ nicht reicht, 2 s aber schon. Marke 41 stimmt. |\n| **D** Titelbild | 3/3 | Beide schnellsten Bilder mit 15 mm/s gefunden und größte Geschwindigkeit klar vom größten Ort getrennt. |\n\n**Vergleich mit der Musterlösung:** Ergebnisse und Gedankengang stimmen überein. In C hast du zusätzlich $s(t)-s(-2)=(t+2)^2(t-4)$ benutzt. Damit sieht man auf einen Blick, für welche Endzeiten die erste Umkehr allein am weitesten rechts liegt: für $2\\le T<4$.\n\nAls Nächstes ist **„Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen“** vorgeschlagen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "698250fa-dae4-5190-be76-0150ce7bc28c",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d2b8f4e7-2418-412b-881f-917f04d26fca"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen\n\nBisher hast du geprüft, ob $f'$ das Vorzeichen wechselt. Oft geht es kürzer. Liegt bei $x_0$ eine waagerechte Tangente vor, also $f'(x_0)=0$, dann gilt:\n\n- $f''(x_0)<0$: Hochpunkt\n- $f''(x_0)>0$: Tiefpunkt\n\nSpannend ist, **warum** das stimmt und was passiert, wenn auch $f''(x_0)=0$ ist.\n\n**1. Deine Begründung:** $f''$ ist die Steigung des Graphen von $f'$. Erkläre damit in eigenen Worten, warum aus $f'(x_0)=0$ und $f''(x_0)>0$ ein Tiefpunkt folgt.\n\n**2. Zwei waagerechte Tangenten:** Untersuche $p(x)=2-x^6$ und $q(x)=2x^5-1$ an der Stelle $0$.\n\n- Was kannst du jeweils aus den Werten der ersten und zweiten Ableitung an dieser Stelle schließen?\n- Wähle ein Verfahren, begründe die Wahl und entscheide, ob ein Hochpunkt, ein Tiefpunkt oder keins von beiden vorliegt. Gib gegebenenfalls die Koordinaten an.\n\nWenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ad66009f-55fb-563f-ace0-dbfeae7c76c3"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.7
+   }
+  }
+ ]
+}

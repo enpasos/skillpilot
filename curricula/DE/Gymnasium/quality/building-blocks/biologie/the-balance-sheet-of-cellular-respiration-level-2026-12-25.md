@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:f6a034b37292ac41fee67be025b37917a9e05cdfb73148d85232dbcaf6fee2c1
+Edition: sha256:32c80f1ae59006c54b75c2961222c41680de40d7de31489221900ea0a5e7f3c3
 
 Real tasks compared (IQB pool, Biology):
 - "Tomaten als Kulturpflanzen", 2026, grundlegend, part 2 (matter and energy balance of respiration).

@@ -5,6 +5,7 @@ Path:
 - Goal 1: walkable; neuron parts and chemical synapse are correct.
 - Goal 2: walkable; bilayer, channel and pump are correct.
 - Goal 3: walkable; 140:4 = 35, 21:3 = 14:2 = 7, resting potential and leak currents are sound.
+- Prior knowledge: The cell-type goal asks to classify cells as prokaryotic, plant or animal cells and justify it by their features; this gives the animal cell and membrane the neuron builds on; it carries the path.
 
 Closing task:
 - A1: goal 1; branched axon with two target cells.

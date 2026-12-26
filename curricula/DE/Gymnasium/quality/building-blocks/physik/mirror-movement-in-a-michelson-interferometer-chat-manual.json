@@ -1,0 +1,872 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "613cd5e4-84ba-5f65-bf6f-929659dc1dab",
+ "label": "mirror-movement-in-a-michelson-interferometer",
+ "title": "Spiegelbewegung im Michelson-Interferometer",
+ "taskId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+ "contentSha256": "sha256:a8cd393a5413256e4e0a0da8ec823b582eaf185400955b26e1e6fd3b64b05d62",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:e7b0f6050e6a595e49c69add1d4bb83891c62d4dc61e073faf8808e58822e1ae",
+   "sha256": "sha256:53bf29a1bd404ee44ae2ad308551587140621b68df205b08db5500bdd86e29d2",
+   "bytes": 385822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 25,
+   "firstGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 24
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+     "completed": true,
+     "turn": 31,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 5,
+   "stoppedAtGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:18309ea3ecf0f66d258b841e0a78d8f84e1b6fad0caab6e0c8d2a1f670277bc0",
+    "rubricRevision": "sha256:70e767a38d31c03b317427792cb4e1bf970aaca0893c772f69dc290d0cb9f4a6",
+    "fingerprint": "sha256:e019d211e24571834979653c65db7cc2520c9f1f9aee5cf312c5e85e14dd8228",
+    "passedAt": "2026-12-25T19:11:57.180164Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 32,
+   "taskCoverage": 1,
+   "handedInTurn": 33,
+   "evaluatedInTurn": 33,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 33,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 33,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:18309ea3ecf0f66d258b841e0a78d8f84e1b6fad0caab6e0c8d2a1f670277bc0",
+    "rubricRevision": "sha256:70e767a38d31c03b317427792cb4e1bf970aaca0893c772f69dc290d0cb9f4a6",
+    "fingerprint": "sha256:e019d211e24571834979653c65db7cc2520c9f1f9aee5cf312c5e85e14dd8228",
+    "passedAt": "2026-12-25T19:11:57.180164Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+   "toTitle": "Delayed-Choice-Experimente messkontextbezogen deuten",
+   "to": {
+    "block": "delayed-choice-in-an-interferometer",
+    "unitId": "cbd48bdd-ac69-5bed-be54-a430a5c20987"
+   },
+   "turn": 34,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 24,
+   "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 34,
+   "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:10:06.507Z",
+   "endedAt": "2026-12-25T19:10:29.344Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:10:30.042Z",
+   "endedAt": "2026-12-25T19:12:14.712Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1": "Interferometer verstehen",
+  "15615da9-c941-5a60-afa7-cd2a83a952a2": "Welche Bewegung erfasst die Erdbebenwarte?",
+  "8c97c234-a932-5e84-aed5-237b4e2a8336": "Delayed-Choice-Experimente messkontextbezogen deuten",
+  "51bc5513-6879-548f-b19a-9746b667f1a3": "Wellenfunktion und Wahrscheinlichkeitsdeutung"
+ },
+ "cost": {
+  "coachUsd": 0.5537,
+  "learnerUsd": 0.0827,
+  "totalUsd": 0.6364
+ },
+ "startedAt": "2026-12-25T19:10:06.507Z",
+ "finishedAt": "2026-12-25T19:12:14.712Z",
+ "transcript": [
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Interferometer verstehen**\n\nMit einem Interferometer kann man Längenänderungen messen, die kleiner sind als eine Lichtwellenlänge. Das Werkzeug dafür kennst du schon aus der Interferenz am Doppelspalt: Es kommt darauf an, wie zwei Wellen zueinander ankommen.\n\n**Der Aufbau (Michelson-Interferometer):**\n\n1. Ein **Strahlteiler** teilt kohärentes Licht in zwei Teilstrahlen.\n2. Jeder läuft zu einem eigenen **Spiegel** und wieder zurück.\n3. Am Strahlteiler werden sie zusammengeführt und **überlagern** sich am **Detektor**.\n\nJe nach Unterschied der beiden Lichtwege ist das Signal dort hell oder dunkel.\n\n**Zum Einstieg eine Überlegung:** Am Anfang ist der Detektor hell. Nun verschiebst du *einen* Spiegel ganz langsam vom Strahlteiler weg. Das Licht hat die Wellenlänge $\\lambda$, und der Aufbau steht in Luft.\n\nWie weit musst du den Spiegel verschieben, bis der Detektor zum ersten Mal dunkel ist? Und warum gerade so weit?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8c97c234-a932-5e84-aed5-237b4e2a8336"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Interferometer verstehen\n\nEs geht darum, wie man mit Licht Verschiebungen messen kann, die kleiner als ein tausendstel Millimeter sind.\n\nBeim **Michelson-Interferometer** teilt ein Strahlteiler kohärentes Licht in zwei Teilstrahlen. Jeder läuft zu einem eigenen Spiegel und wieder zurück. Danach überlagern sich beide am Detektor.\n\n**Deine erste Idee:** Der Detektor zeigt anfangs „hell“. Nun schiebst du einen der beiden Spiegel ganz langsam vom Strahlteiler weg. Was passiert mit dem Signal, und warum?\n\nEine Vermutung reicht. Wenn dir das noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du zu diesem Ziel schon Aufgaben gelöst hast, sag mir kurz welche, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8c97c234-a932-5e84-aed5-237b4e2a8336"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das Signal wechselt beim Verschieben immer wieder zwischen hell und dunkel. Der eine Teilstrahl bekommt dadurch einen längeren Weg, sodass die beiden Wellen mal im Gleichtakt und mal im Gegentakt am Detektor ankommen, sich also verstärken oder auslöschen.",
+   "coach": [
+    "Das trifft den Kern. Die Weglänge eines Teilstrahls ändert sich, damit verschiebt sich die Phase zwischen beiden Wellen, und am Detektor wechseln sich Verstärkung und Auslöschung ab.\n\nJetzt kannst du das zum **Messen** nutzen:\n\n> Ein Michelson-Interferometer in Luft wird mit kohärentem Licht der Wellenlänge $\\lambda = 532\\,\\mathrm{nm}$ betrieben. Der Detektor zeigt anfangs hell. Du bewegst einen Spiegel langsam in eine Richtung. Das Signal durchläuft **8 vollständige Wechsel** (hell → dunkel → hell) und wird danach noch einmal **dunkel**. Dort hältst du an.\n>\n> 1. Um wie viel hat sich der Unterschied der Weglängen geändert?\n> 2. Wie weit hast du den Spiegel verschoben?\n\nSchreib kurz dazu, wie du darauf kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Bis zum nächsten Mal, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Interferometer verstehen\n\nEs geht darum, wie ein Interferometer Licht auf zwei Wege aufteilt und wieder überlagert, und wie du aus dem Helligkeitssignal auf winzige Weglängenunterschiede schließt. So lassen sich Spiegelbewegungen von wenigen hundert Nanometern messen.\n\n**Hast du zu diesem Ziel schon etwas gelöst, und wenn ja, was?**\n\nFalls du neu einsteigst, beschreib mir gern deine erste Idee: Warum kann es am Detektor hell oder dunkel werden, wenn sich ein Spiegel bewegt? Du kannst auch einfach sagen „Erklär’s mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8c97c234-a932-5e84-aed5-237b4e2a8336"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich habe dazu noch nichts gelöst. Meine erste Idee: Wenn sich der Spiegel bewegt, ändert sich die Weglänge in einem Arm, sodass die beiden Wellen mal im Gleichtakt (hell) und mal gegeneinander (dunkel) am Detektor ankommen. Erklär's mir gern an einem Beispiel.",
+   "coach": [
+    "Deine Idee stimmt: Die Weglänge in einem Arm ändert sich, und damit die Phase, mit der die beiden Wellen am Detektor zusammentreffen.\n\n**Der Aufbau (Michelson-Interferometer)**\nEin Strahlteiler teilt das Licht in zwei Teilstrahlen. Jeder läuft zu einem eigenen Spiegel und wieder zurück, dann überlagern sie sich am Detektor. Weil beide aus derselben kohärenten Quelle stammen, bleibt ihre Phasenbeziehung bei festen Wegen gleich.\n\n**Ein Beispiel mit λ = 600 nm, am Anfang ist es hell**\n\nDu schiebst einen Spiegel vom Strahlteiler weg. Das Licht muss die zusätzliche Strecke **hin und zurück** laufen, der Wegunterschied ändert sich also um das Doppelte der Spiegelverschiebung:\n\n| Spiegel verschoben um | Änderung des Wegunterschieds | Detektor |\n|---|---|---|\n| 0 nm | 0 | hell |\n| 150 nm | 300 nm = λ/2 | dunkel |\n| 300 nm | 600 nm = λ | wieder hell |\n\nNach 300 nm Spiegelweg, also λ/2, hast du einen **vollständigen Wechsel** (hell → dunkel → hell). Zählst du N solche Wechsel, hat sich der Spiegel um x = N · λ/2 bewegt. So misst man mit Licht winzige Strecken.\n\n**Optische Weglänge:** Es zählt nicht nur die geometrische Strecke. In Glas sind die Wellen dichter gepackt, ein Glasstück in einem Arm wirkt deshalb wie ein längerer Weg in Luft.\n\n**Jetzt du:** Das Licht hat λ = 500 nm, der Detektor ist anfangs hell. Ein Spiegel wird um 1125 nm vom Strahlteiler weggeschoben, der andere bleibt stehen. Wie viele vollständige Wechsel zählst du, und ist der Detektor am Ende hell oder dunkel? Begründe kurz deinen Rechenweg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne zuerst die Änderung des Wegunterschieds aus. Weil das Licht hin und zurück läuft, zählt die Verschiebung doppelt:\n\nΔs = 2 · 1125 nm = 2250 nm\n\nDann teile ich durch die Wellenlänge:\n\nN = 2250 nm / 500 nm = 4,5\n\nIch zähle also **4 vollständige Wechsel** (hell → dunkel → hell), dazu kommt noch ein halber. Weil der Detektor anfangs hell war, ist er am Ende **dunkel**.\n\nKontrolle über den Spiegelweg: Ein Wechsel entspricht λ/2 = 250 nm. 4 · 250 nm = 1000 nm, der Rest von 125 nm ist λ/4. Das ändert den Wegunterschied um 250 nm = λ/2, also von hell auf dunkel. Das passt.",
+   "coach": [
+    "**Alles richtig.** Du hast den Faktor 2 für Hin- und Rückweg beachtet, die 4,5 Wellenlängen korrekt als 4 Wechsel plus hell → dunkel gedeutet und dein Ergebnis über den Spiegelweg geprüft.\n\nJetzt fehlen noch die umgekehrte Richtung (vom Signal auf den Weg) und deine eigene Erklärung des Geräts.\n\n**Neue Aufgabe:** In einem Michelson-Interferometer bleiben beide Spiegel fest. In einem Arm steht eine durchsichtige, anfangs luftleere Kammer, in die langsam Gas strömt. Der Detektor ist zu Beginn hell, zählt dann 12 vollständige Wechsel und ist am Ende dunkel. Die Wellenlänge (im Vakuum) ist 532 nm.\n\n1. Um wie viel hat sich der optische Wegunterschied geändert?\n2. Warum ändert sich das Signal, obwohl sich kein Spiegel bewegt?\n3. Erkläre einer Mitschülerin, wie das helle oder dunkle Signal überhaupt entsteht: Was passiert mit dem Licht von der Quelle bis zum Detektor, und warum müssen die beiden Teilstrahlen kohärent sein?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 4
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Änderung des optischen Wegunterschieds**\n\nEin vollständiger Wechsel entspricht einer Änderung um λ. Nach 12 Wechseln ist es wieder hell, am Ende ist es aber dunkel, also kommt noch ein halber Wechsel dazu:\n\nΔs = 12,5 · 532 nm = 6650 nm ≈ 6,65 µm\n\nDabei nehme ich an, dass \"dunkel\" das erste Dunkel nach dem 12. Wechsel ist und dass das Gas nur einströmt, der Wegunterschied also immer in dieselbe Richtung wächst.\n\nKontrolle: 6650 nm − 12 · 532 nm = 6650 nm − 6384 nm = 266 nm = λ/2. Das passt zu hell → dunkel.\n\n**2. Warum ändert sich das Signal ohne Spiegelbewegung?**\n\nDie geometrische Strecke bleibt gleich, die optische Weglänge aber nicht. Mit Gas wird die Brechzahl n etwas größer als 1. Das Licht ist im Gas langsamer und die Wellenlänge kürzer (λ/n), deshalb passen mehr Wellen in die Kammer. Bei einer Kammerlänge L läuft das Licht zweimal durch, also ist Δs = 2 · (n − 1) · L. Während das Gas einströmt, steigt n, und damit verschiebt sich die Phase zwischen den beiden Teilstrahlen.\n\n**3. Erklärung für eine Mitschülerin**\n\nDas Licht aus der Quelle trifft auf den Strahlteiler, einen halbdurchlässigen Spiegel. Eine Hälfte geht in den einen Arm, die andere in den zweiten. Beide werden an ihrem Spiegel zurückgeworfen, treffen sich wieder am Strahlteiler, und von dort läuft ein Teil von beiden gemeinsam zum Detektor.\n\nDort addieren sich die beiden Wellen:\n- Ist der Wegunterschied ein ganzzahliges Vielfaches von λ, trifft Berg auf Berg. Die Wellen verstärken sich, es ist hell.\n- Ist er ein ungeradzahliges Vielfaches von λ/2, trifft Berg auf Tal. Die Wellen löschen sich aus, es ist dunkel.\n\nDas setzt voraus, dass man nur den Unterschied durch die Wege meint und die zusätzlichen Phasensprünge am Strahlteiler schon im Anfangszustand \"hell\" berücksichtigt sind.\n\nKohärent müssen die Teilstrahlen sein, damit ihre Phasenbeziehung zeitlich gleich bleibt. Würde sie ständig zufällig springen, würden hell und dunkel so schnell wechseln, dass der Detektor nur eine mittlere Helligkeit misst. Deshalb kommen beide aus derselben Quelle. Außerdem darf der Wegunterschied nicht größer als die Kohärenzlänge sein, sonst überlagern sich Wellenzüge, die nichts mehr miteinander zu tun haben.",
+   "coach": [
+    "**Sehr gut, alle drei Teile stimmen.**\n\n- **Weg aus dem Signal:** Die 6650 nm sind richtig, und du hast die Annahme dahinter genannt, nämlich dass sich der Wegunterschied nur in eine Richtung ändert.\n- **Ohne Spiegelbewegung:** Du hast geometrische und optische Weglänge sauber getrennt, auch mit Δs = 2 · (n − 1) · L.\n- **Erklärung:** Aufteilung, Überlagerung und Kohärenz sind vollständig und verständlich.\n\nEine kleine Ergänzung: Ganz dunkel wird es nur, wenn beide Teilwellen am Detektor gleich stark sind. Sonst bleibt eine Resthelligkeit.\n\nNach meiner Einschätzung beherrschst du das Lernziel „Interferometer verstehen“, und es ist **als gemeistert gespeichert**.\n\nAls Nächstes käme die Prüfungsaufgabe **„Welche Bewegung erfasst die Erdbebenwarte?“**, die du allein und ohne Hilfen bearbeitest. **Möchtest du damit weitermachen, oder hast du erst noch Fragen zum Interferometer?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "15615da9-c941-5a60-afa7-cd2a83a952a2"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Bewegung erfasst die Erdbebenwarte?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Abgabe** ab. Vorher bekommst du von mir keine Hinweise oder Rückmeldungen.\n\n---\n\n**A.** Eine Erdbebenwarte benutzt ein Michelson-Interferometer mit kohärentem Licht. Bei festen Spiegeln ersetzt in einem Arm ein Glasstück ein gleich langes Stück Luft, ohne das Licht abzulenken oder abzuschwächen. In welche Richtung muss sich der Spiegel im anderen Arm entlang seines Strahls bewegen, damit der ursprüngliche optische Wegunterschied wiederhergestellt wird? Begründe das anhand der Lichtwege vom Eintritt bis zur Überlagerung am Detektor. Reicht die ursprüngliche Helligkeit allein als Nachweis der genauen Einstellung? Begründe kurz.\n\n**B.** Nun steht ein Spiegel fest, während sich der andere ohne Richtungswechsel vom Strahlteiler entfernt. Für $\\lambda=548\\,\\mathrm{nm}$ vermerkt die Aufzeichnung neun helle Maxima einschließlich des hellen Startsignals. Sie endet am ersten dunklen Minimum nach dem neunten Maximum. Bestimme, um wie viel der optische Wegunterschied zugenommen hat, wenn der bewegte Arm zuerst gerechnet wird. Wie weit ist der Spiegel dabei gewandert? Alle Wechsel wurden erfasst.\n\n**C.** Bei einer Kontrolle mit Licht unbekannter Wellenlänge bewegen sich zwei Spiegel gleichförmig vom Strahlteiler weg, der eine um $4{,}326\\,\\mathrm{\\mu m}$ und der andere gleichzeitig um $0{,}294\\,\\mathrm{\\mu m}$. Vom hellen Start bis zum hellen Ende zählt der Detektor vierzehn vollständige Wechsel, jeweils von hell über dunkel wieder zu hell. Im Protokoll steht: „Wellenlänge gleich Unterschied der Spiegelwege geteilt durch die Zahl der Wechsel.“ Rekonstruiere die Wellenlänge, um diese Auswertung zu prüfen. Welche Strecke beschreibt der Quotient im Protokoll tatsächlich?\n\n**D.** Bei einer Störung sind die beiden Teilstrahlen am Detektor nicht mehr gegenseitig kohärent. Ihre relative Phase schwankt während jeder Ablesung ungeordnet über alle Phasen. Einzeln liefern die Strahlen konstant $17$ und $26$ Einheiten auf der Helligkeitsskala. Kann die Warte den Spiegelweg noch durch Zählen messen? Begründe dein Urteil anhand des zeitlich gemittelten Signals und sage den Anzeigewert voraus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8c97c234-a932-5e84-aed5-237b4e2a8336"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe zur Prüfungsaufgabe „Welche Bewegung erfasst die Erdbebenwarte?“**\n\n**A. Glasstück**\n\n*Lichtwege:* Das Licht trifft auf den Strahlteiler und wird in zwei Teilstrahlen aufgeteilt.\n- Arm 1 läuft durch das Glas (Dicke d) zum Spiegel und wieder durch das Glas zurück.\n- Arm 2 läuft durch Luft zu seinem Spiegel und zurück.\n- Am Strahlteiler werden beide wieder zusammengeführt und überlagern sich am Detektor.\n\nIm Glas ist n größer als in Luft (n ≈ 1). Die optische Weglänge von Arm 1 wächst deshalb um 2 · (n − 1) · d, obwohl die geometrische Länge gleich bleibt.\n\nUm den ursprünglichen Unterschied wiederherzustellen, muss Arm 2 genauso viel länger werden. Der andere Spiegel muss also **vom Strahlteiler weg** bewegt werden, und zwar um x: 2x = 2 · (n − 1) · d, also **x = (n − 1) · d**.\n\n*Reicht die Helligkeit als Nachweis?* **Nein.** Das Signal wiederholt sich, sobald sich der Wegunterschied um λ ändert, also alle λ/2 Spiegelweg. Viele Spiegelstellungen sehen deshalb gleich aus. Bei einer mittleren Helligkeit kommt sie sogar zweimal pro Periode vor. Man müsste zusätzlich die Wechsel vom Ausgangszustand an mitzählen und dabei wissen, wie viele das Glas verursacht hat.\n\n**B. Aufzeichnung mit λ = 548 nm**\n\nNeun Maxima einschließlich Start sind **8** volle Wechsel. Bis zum nächsten Minimum kommt ein halber dazu, also N = 8,5.\n\nZunahme des Wegunterschieds (bewegter Arm minus fester Arm):\nΔs = +8,5 · 548 nm = **4658 nm ≈ 4,66 µm**\n\nSpiegelweg: x = Δs / 2 = **2329 nm ≈ 2,33 µm**\n\nKontrolle: 8,5 · 274 nm = 2329 nm ✓\n\n**C. Zwei bewegte Spiegel**\n\nBeide entfernen sich, deshalb heben sich ihre Bewegungen teilweise auf. Es zählt nur der Unterschied:\nΔx = 4,326 µm − 0,294 µm = 4,032 µm\n\nWegen Hin- und Rückweg ist Δs = 2 · Δx = 8,064 µm.\n\nλ = Δs / 14 = 8,064 µm / 14 = **576 nm**\n\nDer Quotient im Protokoll ist 4,032 µm / 14 = 288 nm. Das ist **nicht die Wellenlänge, sondern λ/2**: die Strecke, um die sich der Unterschied der beiden Spiegelwege pro vollständigem Wechsel ändert. Der Faktor 2 wurde vergessen.\n\n**D. Störung ohne Kohärenz**\n\nBei der Überlagerung gilt I = I₁ + I₂ + 2 · √(I₁ · I₂) · cos φ.\n\nDie Phase φ durchläuft während jeder Ablesung ungeordnet alle Werte. Ich nehme an, dass alle gleich häufig vorkommen. Dann mittelt sich cos φ zu null, und es bleibt:\n\nI = 17 + 26 = **43 Einheiten**\n\nDie Anzeige ist konstant und hängt nicht vom Wegunterschied ab. Es gibt keine Maxima und Minima zum Zählen, also **kann die Warte den Spiegelweg so nicht messen**.\n\nZum Vergleich: Mit Kohärenz würde das Signal etwa zwischen (√26 − √17)² ≈ 0,95 und (√26 + √17)² ≈ 85 schwanken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Glasstück** | 3 / 3 | Du hast den Spiegel richtig vom Strahlteiler weg bewegt, mit dem Ausgleich der optischen Wege begründet (x = (n − 1) · d) und die Mehrdeutigkeit mit dem periodischen Signal erklärt. |\n| **B. Aufzeichnung** | 3 / 3 | 8,5 Wechsel (das Startmaximum zählt nicht als Wechsel), Δs = 4658 nm und Spiegelweg 2329 nm. |\n| **C. Zwei Spiegel** | 3 / 3 | Differenz der Spiegelwege, Faktor 2, λ = 576 nm. Den Protokollwert 288 nm hast du als λ/2 entlarvt. |\n| **D. Ohne Kohärenz** | 3 / 3 | Der Interferenzterm mittelt sich weg, übrig bleiben konstant 43 Einheiten, also gibt es nichts zu zählen. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. In D bist du mit der Formel I = I₁ + I₂ + 2 · √(I₁ · I₂) · cos φ und den Grenzwerten bei Kohärenz (etwa 0,95 und 85) sogar darüber hinausgegangen.\n\nAls Nächstes schlage ich **„Delayed-Choice-Experimente messkontextbezogen deuten“** vor. **Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "15615da9-c941-5a60-afa7-cd2a83a952a2",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8c97c234-a932-5e84-aed5-237b4e2a8336"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Delayed-Choice-Experimente messkontextbezogen deuten\n\nDu hast schon nachgewiesen, dass sich Interferenz und Welcher-Weg-Information gegenseitig begrenzen. Jetzt kommt die Zuspitzung: **Was passiert, wenn man erst entscheidet, was gemessen wird, während das Photon schon unterwegs ist?**\n\n**Der Aufbau:** Einzelne Photonen treffen auf einen ersten Strahlteiler. Spiegel führen die beiden möglichen Wege wieder zu einer Stelle zusammen, dahinter stehen zwei Detektoren. An dieser Stelle kann man einen **zweiten Strahlteiler** einsetzen oder weglassen. Diese Entscheidung fällt erst, **nachdem** das Photon den ersten Strahlteiler passiert hat.\n\n**Deine erste Idee:** Was erwartest du an den Detektoren mit dem zweiten Strahlteiler und was ohne ihn? Und was würdest du jemandem antworten, der sagt: „Dann ändert die späte Wahl rückwirkend, welchen Weg das Photon genommen hat“?\n\nEine Vermutung genügt. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bc5513-6879-548f-b19a-9746b667f1a3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.5
+   }
+  }
+ ]
+}

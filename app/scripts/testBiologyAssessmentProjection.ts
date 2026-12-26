@@ -12,8 +12,9 @@ import { liveVerificationInputs } from './lib/verificationInputSnapshot'
 const routeProfiles = createRouteProfiles()
 const root = resolve(import.meta.dirname, '../..')
 // The Land views keep the folders of the assessments. The course without a Land places each assessment
-// in the block of the goals it examines (25 December 2026) and is checked below.
-const viewPath = resolve(root, 'curricula/DE/Gymnasium/composition-views/biologie/de-bw-gym-biology-gk.view.json')
+// in the block of the goals it examines (25 December 2026) and is checked below. Saarland requires what every GK
+// assessment examines; in the other Länder an assessment of goals the Land does not require is a preparation.
+const viewPath = resolve(root, 'curricula/DE/Gymnasium/composition-views/biologie/de-sl-gym-biology-gk.view.json')
 const landscape = JSON.parse(readFileSync(resolve(root,
   'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json'), 'utf8')) as SkillLandscape
 const byId = new Map(landscape.goals.map(goal => [goal.id, goal]))
@@ -79,9 +80,9 @@ const compiledProfile = {
 const measured = evaluateRouteProfile(landscape, compiledProfile, compilation).rules.find(rule => rule.id === 'CQR-104')!
 assert.equal(measured.status, 'fail', 'Restoring a collection must not hide the remaining applicability and state-view gaps.')
 // The four upper-stage views without a Land are read for each jurisdiction, the view of a Land only for its own.
-// Baden-Württemberg is one of the five and has a view for each of the two courses.
-assert.equal(measured.metrics?.projectionScopesWithoutExpectedTerminalAutonomyGoals, 5 * (4 + 1) + 1,
-  'Five jurisdictions still lack a genuinely applicable endpoint; visibility is not applicability evidence.')
+// Since the row reading of 25 December 2026 only Saarland, whose upper-stage source is not read yet, has no endpoint.
+assert.equal(measured.metrics?.projectionScopesWithoutExpectedTerminalAutonomyGoals, 4 + 1,
+  'Saarland still lacks a genuinely applicable endpoint; visibility is not applicability evidence.')
 assert(!measured.details?.some(detail => detail.includes('de-de-gym-biology-gk.view.json')
   && detail.includes('e8caebd4-57bc-5c2f-881d-0b1693777c64')),
   'The GK view must not be required to expose the LK-only ENG/ECG assessment.')
@@ -92,6 +93,7 @@ const stateViewPath = resolve(root, 'curricula/DE/Gymnasium/composition-views/bi
 const stateEndpointIds = [
   '1d0c84df-8040-5cab-8a7c-359366937e44',
   '7c7f147c-2b64-5b0c-90c1-ea9a9bf4b03a',
+  '21bca0dc-27b0-5fe7-8c33-0e1859174f90',
 ]
 for (const id of stateEndpointIds) {
   assert(expectedGk.includes(id), `${id} must be an independently authored GK assessment.`)

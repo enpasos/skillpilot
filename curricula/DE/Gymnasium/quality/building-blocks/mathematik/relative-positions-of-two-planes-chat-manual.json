@@ -1,0 +1,835 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "196e674f-05dc-5eff-b17b-956d78478028",
+ "label": "relative-positions-of-two-planes",
+ "title": "Die Lage zweier Ebenen zueinander",
+ "taskId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+ "contentSha256": "sha256:2906809754f43e3c1abe4ef076e006ba2879b7a9ae4ddcb0f0b9bd2c71d89d73",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:b924f9d0d05f74e0931f7e0c42bf389ce06b491d6b3ae17d2ee5616bfcee0640",
+   "sha256": "sha256:2c544ed66ab920c3017ae0032511d3380dc9660518fb9a7ee90e0b2a7bcc9491",
+   "bytes": 323119,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+     "completed": true,
+     "turn": 57,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 54,
+   "conversation": 9,
+   "stoppedAtGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 55,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3175fc5e6dd2f6fa4a21390200e504411784219b26d3ff7c278fe043be99edda",
+    "rubricRevision": "sha256:ff461dd5cedb646aed9bae7752ff8131eff8c4b59b47a27e0f9e61122e8a17da",
+    "fingerprint": "sha256:45f5cd717e78b2936f74576bebc52239ac28e4ee8a6bb2b624d0c1bc913e126d",
+    "passedAt": "2026-12-25T20:04:36.493467Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 58,
+   "taskCoverage": 1,
+   "handedInTurn": 59,
+   "evaluatedInTurn": 59,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 59,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 59,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3175fc5e6dd2f6fa4a21390200e504411784219b26d3ff7c278fe043be99edda",
+    "rubricRevision": "sha256:ff461dd5cedb646aed9bae7752ff8131eff8c4b59b47a27e0f9e61122e8a17da",
+    "fingerprint": "sha256:45f5cd717e78b2936f74576bebc52239ac28e4ee8a6bb2b624d0c1bc913e126d",
+    "passedAt": "2026-12-25T20:04:36.493467Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+   "toTitle": "Ganzrationale Funktionenscharen untersuchen",
+   "to": {
+    "block": "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+    "unitId": "69fc1b90-dbab-5787-9eb9-c40f3d9bf94d"
+   },
+   "turn": 60,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 58,
+   "goalId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 60,
+   "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:02:54.333Z",
+   "endedAt": "2026-12-25T20:03:16.491Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:03:17.148Z",
+   "endedAt": "2026-12-25T20:04:53.545Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd": "Lagebeziehung zweier Ebenen untersuchen (LK)",
+  "8927e62b-006e-5668-a6e9-f804f32c7267": "Anschlusslinien eines Gewächshausdachs",
+  "fcf9af67-7abd-5f69-a22a-b436297d44c5": "Ganzrationale Funktionenscharen untersuchen",
+  "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99": "Parameterbereiche für Lösungsexistenz analysieren (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.4941,
+  "learnerUsd": 0.0824,
+  "totalUsd": 0.5765
+ },
+ "startedAt": "2026-12-25T20:02:54.333Z",
+ "finishedAt": "2026-12-25T20:04:53.545Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Lagebeziehung zweier Ebenen untersuchen (LK)**\n\nDie Leitfrage ist: Zwei Dachflächen oder Wände im Raum, haben sie gemeinsame Punkte, und wenn ja, welche? Geraden kannst du schon miteinander vergleichen. Bei Ebenen steckt die Antwort in der Lösungsmenge eines Gleichungssystems mit zwei Gleichungen und drei Unbekannten.\n\n**Zum Einstieg:**\n\nE: x + 2y − z = 4\nF: 2x + 2y + z = 5\n\n1. Woran erkennst du schon vor dem Rechnen, wie die beiden Ebenen zueinander liegen können?\n2. Bestimme alle gemeinsamen Punkte und deute die Lösungsmenge geometrisch.\n\nEine erste Idee reicht. Wenn du lieber zuerst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcf9af67-7abd-5f69-a22a-b436297d44c5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Lagebeziehung zweier Ebenen untersuchen (LK)**\n\nDie Leitfrage ist: Wenn du zwei Ebenengleichungen vor dir hast, was haben die beiden Ebenen dann gemeinsam? Am Ende kannst du das rechnerisch entscheiden und geometrisch deuten.\n\n**Zum Einstieg:** Welche Lagen können zwei Ebenen im Raum zueinander haben, und woran könntest du sie an den Gleichungen oder Normalenvektoren erkennen?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcf9af67-7abd-5f69-a22a-b436297d44c5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Zwei Ebenen können sich in einer Geraden schneiden, echt parallel sein oder identisch sein. Sind die Normalenvektoren keine Vielfachen voneinander, schneiden sie sich. Sind sie Vielfache, sind die Ebenen parallel, und wenn die ganze Gleichung (auch die rechte Seite) ein Vielfaches der anderen ist, sind sie sogar identisch.",
+   "coach": [
+    "Deine Vermutung stimmt, mit allen drei Fällen und dem richtigen Kriterium. Jetzt zeig, wie du das mit dem Gleichungssystem umsetzt und was die Lösungsmenge geometrisch bedeutet.\n\n**Aufgabe:** Gegeben sind\n\n$$E:\\; x+2y-z=4 \\qquad F_{a,b}:\\; 2x+4y+az=b$$\n\n1. Setze $a=1$ und $b=5$. Löse das Gleichungssystem und gib an, welche Punkte $E$ und $F$ gemeinsam haben. Was bedeutet das geometrisch?\n2. Für welche Werte von $a$ und $b$ sind die Ebenen echt parallel, und für welche identisch? Begründe das am Gleichungssystem, also damit, was beim Lösen übrig bleibt.\n\nSchreib deinen Rechenweg mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lagebeziehung zweier Ebenen untersuchen (LK)\n\nDie Leitfrage ist: **Wenn zwei Ebenen durch Gleichungen gegeben sind, wie liegen sie zueinander, und welche Punkte haben sie gemeinsam?** Probier es an diesem Beispiel:\n\n**Ein Dach mit verstellbarer Neigung**\n\nEine Dachfläche liegt in $E: z = 2x - y + 8$. Eine zweite liegt in $F_k: z = kx - y + 3k$.\n\n1. Bestimme alle Werte von $k$, für die es keine gemeinsame Gerade gibt, und deute die Lage.\n2. Welche Gerade ist für $k = 5$ beiden Ebenen gemeinsam?\n\nSchreib deinen Ansatz oder eine erste Idee auf, auch wenn sie noch unvollständig ist. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fcf9af67-7abd-5f69-a22a-b436297d44c5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich setze die beiden z-Werte gleich:\n\n2x − y + 8 = kx − y + 3k, also **(k − 2)·x = 8 − 3k**\n\n- Für k ≠ 2 kann ich durch (k − 2) teilen. x ist dann fest, y ist frei und z folgt aus E. Die Ebenen schneiden sich also in einer Geraden.\n- Für k = 2 steht da 0 = 2. Das ist ein Widerspruch, es gibt also keinen gemeinsamen Punkt.\n\nNur für **k = 2** gibt es keine gemeinsame Gerade. Die Ebenen sind dann echt parallel: E: z = 2x − y + 8 und F₂: z = 2x − y + 6. Die Normalenvektoren sind gleich, und F₂ liegt in z-Richtung überall um 2 tiefer als E. Identisch können die Ebenen nie sein, weil dafür bei k = 2 auch 3k = 8 gelten müsste.\n\n**2.** Für k = 5 gilt 3x = −7, also x = −7/3. Mit y = t folgt aus E: z = −14/3 − t + 8 = 10/3 − t.\n\ng: **x⃗ = (−7/3 | 0 | 10/3) + t·(0 | 1 | −1)**\n\nProbe in F₅: z = 5·(−7/3) − t + 15 = 10/3 − t. Das passt.",
+   "coach": [
+    "Das ist vollständig richtig und sauber begründet. Du hast das System gelöst, den Sonderfall k = 2 als echt parallel gedeutet, „identisch“ ausgeschlossen und die Schnittgerade mit Probe angegeben.\n\nFür das ganze Lernziel fehlen noch ein paar Dinge. Die nächste Aufgabe zielt genau darauf.\n\n**Zwei Dächer und eine dritte Ebene**\n\nDie Dachebene A besteht aus den Punkten $P(s\\mid t\\mid 3+2s-t)$ mit $s,t\\in\\mathbb R$. Für die Dachebene B gilt $z = 11 - y$.\n\n1. Bestimme alle gemeinsamen Punkte von A und B.\n2. Zeige mithilfe der Normalenvektoren, dass der Richtungsvektor deiner Geraden in beiden Ebenen verläuft.\n3. Eine dritte Ebene $C: z = kx + by + c$ soll diese Gerade und den Punkt $Q(0\\mid1\\mid4)$ enthalten. Bestimme $k$, $b$ und $c$.\n4. Gegeben sind außerdem $G: x - 2y + z = 4$ und $H_d: -2x + 4y - 2z = d$. Wie liegen die beiden Ebenen je nach $d$ zueinander? Begründe das mit dem Gleichungssystem und gib an, wie viele Koordinaten bei den gemeinsamen Punkten jeweils frei wählbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gemeinsame Punkte von A und B**\n\nAus P(s | t | 3+2s−t) folgt x = s und y = t, also A: z = 3 + 2x − y. Gleichsetzen mit B:\n\n3 + 2x − y = 11 − y, also 2x = 8 und x = 4\n\ny = t ist frei, und z = 11 − t. Die gemeinsamen Punkte bilden die Gerade\n\ng: **x⃗ = (4 | 0 | 11) + t·(0 | 1 | −1)**\n\nProbe in A: 3 + 8 − t = 11 − t. Das passt.\n\n**2. Richtungsvektor und Normalenvektoren**\n\nA: 2x − y − z = −3, also n_A = (2 | −1 | −1)\nB: y + z = 11, also n_B = (0 | 1 | 1)\n\nMit u = (0 | 1 | −1):\n- n_A · u = 0 − 1 + 1 = 0\n- n_B · u = 0 + 1 − 1 = 0\n\nu steht also senkrecht auf beiden Normalenvektoren und verläuft damit parallel zu beiden Ebenen. Weil der Stützpunkt (4 | 0 | 11) in A und in B liegt, liegt die ganze Gerade in beiden Ebenen.\n\n**3. Ebene C**\n\ng soll in C liegen, also muss für alle t gelten: 11 − t = 4k + b·t + c. Daraus folgt b = −1 und 4k + c = 11.\n\nQ(0 | 1 | 4) eingesetzt: 4 = b + c, also c = 5. Dann ist 4k = 6.\n\n**k = 1,5, b = −1, c = 5**, also C: z = 1,5x − y + 5\n\nProbe: Für g ergibt sich 6 − t + 5 = 11 − t, für Q ergibt sich −1 + 5 = 4. Beides passt.\n\n**4. G und H_d**\n\nI: x − 2y + z = 4\nII: −2x + 4y − 2z = d\n\nII + 2·I ergibt **0 = d + 8**.\n\n- **d = −8:** Das ist immer wahr. II ist das (−2)-Fache von I, die Ebenen sind also identisch. Gemeinsame Punkte sind alle Punkte von G mit x = 4 + 2y − z. **Zwei Koordinaten** (y und z) sind frei wählbar.\n- **d ≠ −8:** Es entsteht ein Widerspruch. Die Ebenen sind echt parallel, denn die Normalenvektoren sind Vielfache voneinander, die rechten Seiten passen aber nicht dazu. Es gibt keine gemeinsamen Punkte, also auch nichts frei zu wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile stimmen. **Nach meiner Einschätzung beherrschst du das Lernziel „Lagebeziehung zweier Ebenen untersuchen (LK)“, und das ist gespeichert.**\n\n- **Gemeinsame Gerade:** Du hast die Parameterpunkte richtig in die zweite Gleichung eingesetzt und x = 4 bestimmt.\n- **Normalenvektoren:** Beide Skalarprodukte sind null. Dass du zusätzlich den gemeinsamen Stützpunkt nennst, macht die Begründung vollständig.\n- **Ebene C:** Du hast den Koeffizientenvergleich für alle t mit dem Punkt Q richtig verbunden.\n- **G und H_d:** Beide Fälle sind richtig, mit sauberer Aussage zu den freien Koordinaten.\n\nAls Nächstes ist die Prüfungsaufgabe **„Anschlusslinien eines Gewächshausdachs“** dran, die diese Einheit abschließt. Du bearbeitest sie allein, ohne Hilfen, und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zu den zwei Ebenen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8927e62b-006e-5668-a6e9-f804f32c7267"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Anschlusslinien eines Gewächshausdachs\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite A bis D allein und gib alles **einmal zusammen** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nIm Gewächshausplan zählen die waagerechten Koordinaten nach Osten und Norden, die Höhe nach oben. Alle Koordinaten sind Maßzahlen in Dezimetern. Untersucht werden die unbegrenzt gedachten Ebenen der Dachflächen.\n\n**A.** Das erste Dachfeld hat die Punkte $P(s+2t\\mid s-t\\mid14+s+t)$ mit $s,t\\in\\mathbb R$. Das zweite liegt in $z=18+x-y$. Ermittle systematisch alle gemeinsamen Punkte. Was für eine Punktmenge ist das, und was bedeutet sie für die beiden Dachflächen?\n\n**B.** Für ein anderes Paar nennt der Plan die Normalenvektoren $\\vec n_1=(7,-2,3)$ und $\\vec n_2=(7,2,-3)$. Jemand zeichnet die gemeinsame Richtung entlang der Differenz $\\vec n_1-\\vec n_2$ der beiden Normalen. Prüfe, ob die Zeichnung als Richtung einer Anschlusslinie taugt, und gib eine passende Richtung an.\n\n**C.** Zwei weitere Felder liegen in $3z=15x+24y+39$ und $z=(k-6)x+8y+u$ mit reellen Einstellungen $k,u$. Für welche Einstellungen ist gar kein gemeinsamer Punkt möglich? Grenze diesen Fall begründet von allen Einstellungen mit gemeinsamen Punkten ab. Was für eine Punktmenge haben die beiden Ebenen bei diesen Einstellungen jeweils gemeinsam?\n\n**D.** Ein vorhandenes Dach liegt in $z=3x-5$. Im Grundriss verläuft die geplante Anschlussgerade durch alle Stellen $(9+t\\mid7-2t)$ mit $t\\in\\mathbb R$. Das neue Feld soll dort an das alte anschließen und durch $Q(10\\mid8\\mid40)$ gehen. Rekonstruiere seine Gleichung in der Form $z=ax+by+c$ und begründe, warum die gemeinsame Punktmenge genau die verlangte Gerade ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fcf9af67-7abd-5f69-a22a-b436297d44c5"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gemeinsame Punkte**\n\nErstes Feld: x = s+2t, y = s−t, z = 14+s+t. Ich setze das in z = 18+x−y ein:\n\n14 + s + t = 18 + (s+2t) − (s−t) = 18 + 3t, also s = 4 + 2t\n\nDamit ist x = 4+4t, y = 4+t und z = 18+3t:\n\n**g: x⃗ = (4 | 4 | 18) + t·(4 | 1 | 3)**\n\nProbe im zweiten Feld: 18 + (4+4t) − (4+t) = 18+3t. Das passt.\n\nDie gemeinsame Punktmenge ist eine Gerade. Die beiden Ebenen sind also weder parallel noch identisch, sondern schneiden sich. Für die Dachflächen ist g die mögliche Anschlusslinie. Ob die begrenzten Dachstücke wirklich bis dorthin reichen, folgt daraus nicht, weil hier die unbegrenzten Ebenen betrachtet werden.\n\n**B. Richtung der Anschlusslinie**\n\nn₁ − n₂ = (0 | −4 | 6). Eine Richtung der Schnittgeraden muss auf beiden Normalenvektoren senkrecht stehen.\n\nn₁ · (0 | −4 | 6) = 0 + 8 + 18 = 26 ≠ 0\n\nDie Zeichnung taugt also **nicht**, denn diese Richtung verläuft nicht in der ersten Ebene.\n\nPassende Richtung: n₁ × n₂ = (0 | 42 | 28), gekürzt **u = (0 | 3 | 2)**.\n\nProbe: n₁ · u = −6 + 6 = 0 und n₂ · u = 6 − 6 = 0.\n\n**C. Einstellungen k, u**\n\nErste Ebene: z = 5x + 8y + 13. Gleichsetzen:\n\n5x + 8y + 13 = (k−6)x + 8y + u, also **(11−k)·x = u − 13**\n\n- **k = 11 und u ≠ 13:** Es steht 0 = u−13 ≠ 0 da, ein Widerspruch. **Es gibt keinen gemeinsamen Punkt**, die Ebenen sind echt parallel.\n- **k = 11 und u = 13:** Es steht 0 = 0 da. Die Ebenen sind identisch, gemeinsam ist die ganze Ebene z = 5x+8y+13 (x und y frei).\n- **k ≠ 11, u beliebig:** x = x₀ = (u−13)/(11−k) ist fest, y = r ist frei. Gemeinsam ist die Gerade x⃗ = (x₀ | 0 | 5x₀+13) + r·(0 | 1 | 8).\n\nDamit sind alle k und u erfasst. Kein gemeinsamer Punkt ist nur im ersten Fall möglich.\n\n**D. Neues Feld**\n\nAuf der Anschlussgeraden gilt wegen des alten Dachs z = 3(9+t) − 5 = 22 + 3t. Das neue Feld muss für alle t diese Punkte enthalten:\n\na(9+t) + b(7−2t) + c = 22 + 3t\n\n- Koeffizienten von t: a − 2b = 3\n- Absolutglieder: 9a + 7b + c = 22\n- Punkt Q: 10a + 8b + c = 40\n\nDie dritte minus die zweite Gleichung ergibt a + b = 18. Mit a − 2b = 3 folgt b = 5, a = 13 und c = 22 − 117 − 35 = −130.\n\n**z = 13x + 5y − 130**\n\nProbe mit Q: 130 + 40 − 130 = 40.\n\nBegründung, dass genau die verlangte Gerade gemeinsam ist: Gleichsetzen ergibt 3x − 5 = 13x + 5y − 130, also 10x + 5y = 125 und damit y = 25 − 2x. Mit x = 9+t folgt y = 7−2t, und z = 3x−5 = 22+3t. Umgekehrt liefert jedes t einen solchen Punkt. Die gemeinsame Menge ist also genau\n\nx⃗ = (9 | 7 | 22) + t·(1 | −2 | 3).\n\nDie Ebenen sind nicht identisch, denn Q liegt nicht im alten Dach (3·10 − 5 = 25 ≠ 40).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du „Anschlusslinien eines Gewächshausdachs“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | System vollständig gelöst (s = 4 + 2t), die ganze Gerade angegeben und als Schnitt der Dachebenen gedeutet. |\n| **B** | 3 / 3 | Die Differenz der Normalen mit dem Skalarprodukt 26 widerlegt und eine gemeinsame Richtung (0 \\| 3 \\| 2) angegeben. |\n| **C** | 3 / 3 | k = 11 und u ≠ 13 über den Widerspruch abgegrenzt, die Fälle „Ebene“ und „Gerade“ richtig zugeordnet. |\n| **D** | 3 / 3 | z = 13x + 5y − 130 aus der ganzen Geraden und Q rekonstruiert und begründet, dass genau diese Gerade gemeinsam ist. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein.\n- **A:** Die Musterlösung nennt zusätzlich die Lage im Grundriss, y = x/4 + 3. Verlangt war das nicht.\n- **B:** Sie löst die beiden Orthogonalitätsgleichungen direkt, du hast das Kreuzprodukt benutzt. Beides ist gleichwertig.\n- **D:** Sie liest a + b = 18 aus dem Schritt vom Geradenpunkt zu Q ab. Du hast dieselbe Beziehung durch Subtrahieren der Gleichungen erhalten.\n\nBesonders gut war dein Hinweis in A, dass die begrenzten Dachstücke nicht unbedingt bis zur Schnittgeraden reichen.\n\nAls Nächstes wäre **„Ganzrationale Funktionenscharen untersuchen“** dran. Sollen wir damit weitermachen, oder möchtest du vorher noch Fragen zur Aufgabe stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8927e62b-006e-5668-a6e9-f804f32c7267",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fcf9af67-7abd-5f69-a22a-b436297d44c5"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionenscharen untersuchen\n\nDie Leitfrage ist: **Was ändert sich am Graphen, wenn du den Parameter verstellst, und was bleibt immer gleich?**\n\n**Was geschieht an der flachen Stelle?**\n\nFür reelle $a$ und $x$ gilt $f_a(x)=x^3(x-a)$.\n\n1. Beschreibe den Graphen von links nach rechts für $a>0$, für $a<0$ und für $a=0$.\n2. Bestimme die Nullstellen, Extrem- und Wendepunkte mit ihren Höhen.\n3. Die Tangente im Ursprung ist waagerecht. Zeigt das ein Extremum an? Begründe.\n4. Welche Eigenschaften hängen von $a$ ab, und welche bleiben für alle $a$ erhalten?\n\nDu kannst auch erst eine Idee oder einen Teil schreiben. Wenn du zuerst eine Erklärung an einem anderen Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.5
+   }
+  }
+ ]
+}

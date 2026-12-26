@@ -76,6 +76,32 @@ const wrongCourseLevel = evaluate([
 assert.equal(wrongCourseLevel.status, 'fail')
 assert.equal(wrongCourseLevel.metrics?.mismatches, 1)
 
+// A replacing row reading decides a row once for its source. Another extraction of the same source that repeats
+// the row finds the decision there; a reading that replaces nothing or reads another source gives no coverage.
+const readingPath = 'tmp/course-level-row-reading-fixture.source-extraction.json'
+const evaluateSecondExtraction = (reading: { replacesEarlierMappings?: boolean, sourceLandscapeId: string }) => (
+  evaluateCourseLevelMappingConsistency(
+    landscape,
+    [
+      { ...firstReview, sourceLandscapeId: 'fixture-source' },
+      { ...secondReview, ...reading, file: 'row-reading.review.json', sourceExtractionPath: readingPath },
+    ],
+    new Map([
+      ...sourceExtractions,
+      [readingPath, { sourceGoals: [{ id: sourceTwo, courseLevel: 'GK_LK' }] }],
+    ]),
+  )
+)
+assert.equal(evaluateSecondExtraction({ replacesEarlierMappings: true, sourceLandscapeId: 'fixture-source' }).status, 'pass')
+for (const reading of [
+  { sourceLandscapeId: 'fixture-source' },
+  { replacesEarlierMappings: true, sourceLandscapeId: 'another-source' },
+]) {
+  const uncovered = evaluateSecondExtraction(reading)
+  assert.equal(uncovered.status, 'fail')
+  assert.equal(uncovered.metrics?.unmappedCourseLevelSourceGoals, 1)
+}
+
 const temporaryMappingRoot = mkdtempSync(join(tmpdir(), 'course-level-active-discovery-'))
 try {
   const validMapping = {

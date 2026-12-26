@@ -1,0 +1,1018 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "6951b525-2bf2-5251-9e49-fe87c8704d60",
+ "label": "events-as-sets-and-paths",
+ "title": "Ereignisse als Mengen und Pfade",
+ "taskId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+ "contentSha256": "sha256:afcddbf8d11a7821c4103df14cf718734027c3d9c5958ffe7eec36fba55bda77",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 231,
+   "firstGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 230
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+     "completed": true,
+     "turn": 233,
+     "conversation": 35,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+     "completed": true,
+     "turn": 238,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 235,
+   "conversation": 35,
+   "stoppedAtGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 36,
+   "turn": 236,
+   "newLearningSession": true,
+   "resumedAtGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:204b446aeef94a7be49c624a2d5e4d01ccfae72a906f858e03f156d533284b9b",
+    "rubricRevision": "sha256:545743a34d9c7df7fdf1c336c8de1fd61d295873b3d77c07749933274597e687",
+    "fingerprint": "sha256:682508480e3cc9b1659674cd014a7613622f2388ea8a36347060d2522b9b10ce",
+    "passedAt": "2026-12-25T17:47:56.584964Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 239,
+   "taskCoverage": 0.985,
+   "handedInTurn": 240,
+   "evaluatedInTurn": 240,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 240,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 240,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:204b446aeef94a7be49c624a2d5e4d01ccfae72a906f858e03f156d533284b9b",
+    "rubricRevision": "sha256:545743a34d9c7df7fdf1c336c8de1fd61d295873b3d77c07749933274597e687",
+    "fingerprint": "sha256:682508480e3cc9b1659674cd014a7613622f2388ea8a36347060d2522b9b10ce",
+    "passedAt": "2026-12-25T17:47:56.584964Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+   "toTitle": "Bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln bestimmen",
+   "to": {
+    "block": "conditional-probability-and-independence",
+    "unitId": "3bac4e51-888e-5fea-93d1-a1f5ead2d4ef"
+   },
+   "turn": 241,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 230,
+   "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 234,
+   "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 239,
+   "goalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 241,
+   "goalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 35,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:45:53.417Z",
+   "endedAt": "2026-12-25T17:46:50.822Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 36,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:46:51.361Z",
+   "endedAt": "2026-12-25T17:48:12.944Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "71d1fd4d-8471-5f25-94a0-4c531a74783c": "Ereignisse als Mengen verknüpfen",
+  "efc3506a-5f35-4d77-9498-d70a091a470b": "Baumdiagramme und Pfadregeln für zusammengesetzte Experimente nutzen",
+  "04518f17-0f0f-5a1a-9b24-7386d7434ba0": "Solo oder Duett?",
+  "508292f2-671b-4fd3-acbf-53d705e44693": "Bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln bestimmen",
+  "c3b9c561-dd83-5903-9ec6-49c7f51bafd5": "Bedingte Wahrscheinlichkeiten berechnen"
+ },
+ "cost": {
+  "coachUsd": 0.546,
+  "learnerUsd": 0.0912,
+  "totalUsd": 0.6372
+ },
+ "startedAt": "2026-12-25T17:45:53.417Z",
+ "finishedAt": "2026-12-25T17:48:12.944Z",
+ "transcript": [
+  {
+   "index": 230,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ereignisse als Mengen verknüpfen\n\n**Die Idee:** Ein Ereignis ist eine Teilmenge aller möglichen Ergebnisse. Wörter wie „und“, „oder“ und „nicht“ werden dann zu Mengenoperationen.\n\n**Beispiel:** Du ziehst eines der Wörter $W=\\{\\text{Ast, Eis, See, Arm, Bus, Ton}\\}$.\n- $A$ = „beginnt mit einem Vokal“ $=\\{\\text{Ast, Eis, Arm}\\}$\n- $B$ = „enthält ein s oder S“ $=\\{\\text{Ast, Eis, See, Bus}\\}$\n\n| Sprache | Schreibweise | Ergebnis |\n|---|---|---|\n| A **und** B | $A\\cap B$ | Ast, Eis |\n| A **oder** B (mindestens eines) | $A\\cup B$ | Ast, Eis, See, Arm, Bus |\n| **nicht** A (Gegenereignis) | $\\overline{A}$ | See, Bus, Ton |\n| A **ohne** B | $A\\setminus B$ | Arm |\n| **entweder** A **oder** B (genau eines) | $(A\\cup B)\\setminus(A\\cap B)$ | See, Arm, Bus |\n\nZwei nützliche Regeln, die du am Beispiel nachzählen kannst:\n\n$$A\\setminus B=A\\cap\\overline{B},\\qquad \\overline{A\\cup B}=\\overline{A}\\cap\\overline{B}$$\n\n**Deine Aufgabe: Welche Wege bleiben im Wanderheft?**\n\nEin Heft enthält die Wege $K,L,M,N,O,P$. Über eine Brücke führen die Wege $A=\\{K,L,N\\}$, an einer Quelle vorbei führen $B=\\{L,M,N\\}$.\n\n1. Gib „Brücke oder Quelle“, „nur Brücke“, „genau eines von beidem“ und „weder Brücke noch Quelle“ jeweils als Ausdruck mit Ereignissen und als Menge von Wegnamen an.\n2. Jemand hält „höchstens eines“ für das Gegenereignis zu „mindestens eines“. Prüfe das an einem Weg."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+      "expectedStateVersion": 146,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 147
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 147,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "efc3506a-5f35-4d77-9498-d70a091a470b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+      "expectedStateVersion": 147,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 231,
+   "conversation": 35,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ereignisse als Mengen verknüpfen\n\nEs geht darum, Sätze wie „A oder B“ oder „nur A“ in Mengen zu übersetzen. Probier es gleich an diesem Beispiel:\n\n**Welche Wege bleiben im Wanderheft?**\n\nEin Heft enthält die Wege K, L, M, N, O, P.\n\n- **A** = {K, L, N}: Wege, die über eine Brücke führen\n- **B** = {L, M, N}: Wege, die an einer Quelle vorbeiführen\n\n1. Gib diese vier Ereignisse jeweils **als Ausdruck mit A und B** und **als Menge von Wegnamen** an:\n   - a) „Brücke oder Quelle“\n   - b) „nur Brücke“\n   - c) „genau eines von beidem“\n   - d) „weder Brücke noch Quelle“\n2. Jemand hält „höchstens eines“ für das Gegenereignis zu „mindestens eines“. Prüfe das an einem Weg.\n\nSchreib einfach deine ersten Ideen auf. Für die Zeichen kannst du auch Wörter nehmen, zum Beispiel „A vereinigt B“, „A geschnitten B“, „A ohne B“ und „nicht A“.\n\nWenn dir das Thema noch neu ist oder du unsicher bist, sag Bescheid. Dann erkläre ich es dir zuerst an einem Beispiel. Falls du zu diesem Lernziel früher schon etwas gelöst hast, nenn mir das kurz, denn ich sehe frühere Unterhaltungen nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 147,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "efc3506a-5f35-4d77-9498-d70a091a470b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+      "expectedStateVersion": 147,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2
+   }
+  },
+  {
+   "index": 232,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. a) A ∪ B (A vereinigt B) = {K, L, M, N}\n   b) A \\ B (A ohne B) = {K}, weil L und N auch an der Quelle vorbeiführen.\n   c) (A ohne B) vereinigt (B ohne A) = {K} ∪ {M} = {K, M}\n   d) nicht (A vereinigt B) = {O, P}, also alle Wege außer K, L, M, N.\n\n   Kurze Probe: {K, M} (genau eines), {L, N} (beides) und {O, P} (keins) ergeben zusammen alle sechs Wege, und keiner kommt doppelt vor.\n\n2. Das stimmt nicht. Weg K führt nur über eine Brücke. Er erfüllt „mindestens eines“ und auch „höchstens eines“. Beim Gegenereignis darf ein Weg aber nie in beiden liegen.\n   Das Gegenereignis zu „mindestens eines“ ist „keines“, also {O, P}. „Höchstens eines“ ist dagegen nicht (A geschnitten B) = {K, M, O, P}, also das Gegenteil von „beides“.",
+   "coach": [
+    "**Alles richtig.** Du hast die vier Ereignisse sauber als Ausdruck und als Menge angegeben. Deine Probe über alle sechs Wege ist eine gute Kontrolle. Auch in Aufgabe 2 passt alles: Weg K widerlegt die Behauptung, und du hast beide Gegenereignisse korrekt bestimmt.\n\nEin Punkt fehlt noch: **Rechenregeln für Mengen** an einem Beispiel prüfen.\n\nDu würfelst mit einem achtseitigen Würfel, also Ω = {1, 2, 3, 4, 5, 6, 7, 8}.\n\n- **C** = {2, 4, 6, 8}: gerade Zahl\n- **D** = {5, 6, 7, 8}: Zahl größer als 4\n\nPrüfe die beiden Regeln, indem du jeweils **linke und rechte Seite getrennt** als Menge bestimmst:\n\n1. C \\ D = C ∩ (nicht D)\n2. nicht (C ∩ D) = (nicht C) ∩ (nicht D)\n\nStimmen sie hier? Falls eine nicht stimmt, wie müsste die rechte Seite richtig lauten? Begründe das kurz in Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 233,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Regel 1: C \\ D = C ∩ (nicht D)**\n- Links: C ohne D = {2, 4}, weil ich aus C die 6 und die 8 streiche.\n- Rechts: nicht D = {1, 2, 3, 4}, und C ∩ {1, 2, 3, 4} = {2, 4}.\n\nBeide Seiten sind gleich, die Regel stimmt also. „C ohne D“ heißt ja „in C und nicht in D“.\n\n**Regel 2: nicht (C ∩ D) = (nicht C) ∩ (nicht D)**\n- Links: C ∩ D = {6, 8}, also nicht (C ∩ D) = {1, 2, 3, 4, 5, 7}.\n- Rechts: nicht C = {1, 3, 5, 7} und nicht D = {1, 2, 3, 4}, der Schnitt ist {1, 3}.\n\nDie Regel stimmt nicht. Richtig ist **nicht (C ∩ D) = (nicht C) ∪ (nicht D)**.\nProbe: {1, 3, 5, 7} ∪ {1, 2, 3, 4} = {1, 2, 3, 4, 5, 7}, das passt zur linken Seite.\n\nBegründung: „Nicht beides zugleich“ bedeutet, dass mindestens eine der beiden Eigenschaften fehlt, also „nicht gerade **oder** nicht größer als 4“. Die falsche rechte Seite verlangt, dass beide fehlen. Die 2 ist zum Beispiel gerade, aber nicht größer als 4. Sie gehört deshalb nach links, aber nicht zu {1, 3}.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel „Ereignisse als Mengen verknüpfen“ ist aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Regel 1** stimmt. Du hast beide Seiten getrennt berechnet und richtig erklärt: „C ohne D“ heißt „in C und nicht in D“.\n- **Regel 2** ist so falsch. Du hast das erkannt, sie zu nicht (C ∩ D) = (nicht C) ∪ (nicht D) korrigiert und am Würfel nachgeprüft.\n\nDas ist eines der De-Morgan-Gesetze: Beim Verneinen wird aus „und“ ein „oder“ und umgekehrt.\n\nAls Nächstes ist **„Baumdiagramme und Pfadregeln für zusammengesetzte Experimente nutzen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Mengen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+      "expectedStateVersion": 147,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71d1fd4d-8471-5f25-94a0-4c531a74783c",
+      "savedMastery": 1,
+      "stateVersion": 148,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "efc3506a-5f35-4d77-9498-d70a091a470b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 234,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Baumdiagramme und Pfadregeln für zusammengesetzte Experimente nutzen\n\n**Die Idee in Kürze:** Ein Baumdiagramm zeigt ein mehrstufiges Experiment Schritt für Schritt. An jedem Ast steht die Wahrscheinlichkeit für diesen nächsten Schritt.\n\nBeispiel: Du wirfst zweimal eine faire Münze (K = Kopf, Z = Zahl).\n\n```\nStart ─┬─ 1/2 ─ K ─┬─ 1/2 ─ K   →  KK: 1/4\n       │           └─ 1/2 ─ Z   →  KZ: 1/4\n       └─ 1/2 ─ Z ─┬─ 1/2 ─ K   →  ZK: 1/4\n                   └─ 1/2 ─ Z   →  ZZ: 1/4\n```\n\n- **Pfadmultiplikation:** Entlang eines Pfades multiplizierst du, zum Beispiel KZ: 1/2 · 1/2 = 1/4.\n- **Pfadaddition:** Gehören mehrere Pfade zum Ereignis, addierst du sie. „Genau einmal Kopf“ ist KZ oder ZK, also 1/4 + 1/4 = 1/2.\n\n**Jetzt du:** In einem Beutel liegen 3 rote und 2 blaue Kugeln. Du ziehst nacheinander zwei Kugeln, **ohne** die erste zurückzulegen.\n\n1. Beschreibe den vollständigen Baum mit allen Astwahrscheinlichkeiten.\n2. Wie wahrscheinlich sind zwei Kugeln **gleicher Farbe**?\n3. Wie wahrscheinlich ist **mindestens eine blaue** Kugel?\n4. Was ändert sich am Baum, wenn du die erste Kugel **zurücklegst** und neu mischst? Berechne dafür Aufgabe 2 noch einmal.\n\nDu kannst den Baum zeilenweise aufschreiben, etwa „erst rot (…), dann blau (…)“, oder ein Foto deiner Zeichnung schicken. Wenn du zuerst noch eine Frage hast, stell sie einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+      "expectedStateVersion": 148,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 149
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 149,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3b9c561-dd83-5903-9ec6-49c7f51bafd5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 235,
+   "conversation": 35,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Die Mengen sind geschafft und gespeichert, die Kugelaufgabe kann warten.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Sitzung gilt nur 24 Stunden. Bis bald und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 236,
+   "conversation": 36,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Baumdiagramme und Pfadregeln für zusammengesetzte Experimente nutzen\n\nFalls du daran schon gearbeitet hast: Frühere Gespräche kann ich nicht sehen. **Was hast du dazu schon gelöst?** Wenn du neu einsteigst, leg einfach mit dieser Aufgabe los:\n\n**Die fehlende Abzweigung**\n\nEin Suchspiel schickt dich mit Wahrscheinlichkeit $7/15$ in den Garten, sonst auf den Hof. Im Garten findest du den Hinweis mit Wahrscheinlichkeit $3/7$. Insgesamt beträgt die Fundchance $1/3$.\n\n1. Beschreibe den vollständigen Baum mit allen Astwahrscheinlichkeiten.\n2. Wie groß ist die Fundchance auf dem Hof?\n3. Erkläre, wie die beiden Fundpfade zum Gesamtergebnis beitragen.\n\nDu kannst den Baum in Worten beschreiben oder ein Foto deiner Skizze schicken. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 149,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3b9c561-dd83-5903-9ec6-49c7f51bafd5"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 237,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich hab's direkt probiert.\n\n**1. Baum** (p = Fundchance auf dem Hof)\n- 1. Stufe: Garten 7/15, Hof 1 − 7/15 = 8/15\n- 2. Stufe im Garten: Fund 3/7, kein Fund 4/7\n- 2. Stufe auf dem Hof: Fund p = 1/4, kein Fund 3/4 (p rechne ich in 2. aus)\n\n**2. Fundchance auf dem Hof**\nEntlang eines Pfades wird multipliziert, die beiden Fundpfade werden addiert:\n\n7/15 · 3/7 + 8/15 · p = 1/3\n1/5 + 8/15 · p = 1/3\n8/15 · p = 5/15 − 3/15 = 2/15\np = 2/15 · 15/8 = **1/4**\n\n**3. Beitrag der Fundpfade**\n- Garten und Fund: 7/15 · 3/7 = 1/5 = 3/15\n- Hof und Fund: 8/15 · 1/4 = 2/15\n\nZusammen sind das 5/15 = 1/3, das passt. Der Garten liefert also 3/5 der gesamten Fundchance und der Hof 2/5, obwohl man öfter auf den Hof geschickt wird. Das liegt daran, dass die Fundchance im Garten mit 3/7 größer ist als auf dem Hof mit 1/4. Man darf die beiden Pfade addieren, weil sie sich ausschließen: Man landet nicht gleichzeitig im Garten und auf dem Hof.\n\nProbe mit allen vier Pfadenden: 3/15 + 4/15 (Garten, kein Fund) + 2/15 + 6/15 (Hof, kein Fund) = 15/15 = 1.",
+   "coach": [
+    "Alles richtig, und sauber begründet. Du hast den Baum aufgestellt, mit den Pfadregeln rückwärts auf den fehlenden Ast geschlossen und erklärt, warum man die Pfade addieren darf. Auch deine Probe über alle vier Pfade stimmt.\n\nEin Fall fehlt noch: **Ziehen ohne und mit Zurücklegen**.\n\nIn einem Beutel liegen 3 gelbe und 5 grüne Kugeln. Du ziehst nacheinander zwei Kugeln, ohne hineinzusehen.\n\n1. Du legst die erste Kugel **nicht** zurück. Beschreibe den Baum und berechne die Wahrscheinlichkeit für **genau eine** gelbe Kugel.\n2. Nun legst du die erste Kugel zurück und mischst neu. Was ändert sich am Baum, und warum? Wie groß ist die Wahrscheinlichkeit für genau eine gelbe Kugel jetzt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 238,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ohne Zurücklegen**\n\nBaum:\n- 1. Zug: gelb 3/8, grün 5/8\n- 2. Zug nach gelb (noch 2 gelbe und 5 grüne, also 7 Kugeln): gelb 2/7, grün 5/7\n- 2. Zug nach grün (noch 3 gelbe und 4 grüne): gelb 3/7, grün 4/7\n\n„Genau eine gelbe“ sind die Pfade gelb–grün und grün–gelb:\n\n3/8 · 5/7 + 5/8 · 3/7 = 15/56 + 15/56 = 30/56 = **15/28** (ca. 0,536)\n\n**2. Mit Zurücklegen**\n\nDie erste Stufe bleibt gleich. Auf der zweiten Stufe sind aber wieder alle 8 Kugeln im Beutel, deshalb heißt es nach gelb und nach grün jeweils: gelb 3/8, grün 5/8. Die Wahrscheinlichkeiten im 2. Zug hängen also nicht mehr vom 1. Zug ab, die Züge sind unabhängig.\n\n3/8 · 5/8 + 5/8 · 3/8 = 15/64 + 15/64 = 30/64 = **15/32** (ca. 0,469)\n\n**Vergleich und Probe:** Ohne Zurücklegen ist „genau eine gelbe“ wahrscheinlicher, weil nach dem 1. Zug die jeweils andere Farbe einen größeren Anteil im Beutel hat. Zur Kontrolle habe ich alle vier Pfade addiert:\n- ohne Zurücklegen: (6 + 15 + 15 + 20)/56 = 56/56 = 1\n- mit Zurücklegen: (9 + 15 + 15 + 25)/64 = 64/64 = 1",
+   "coach": [
+    "Auch das ist vollständig richtig. **Nach meiner Einschätzung beherrschst du „Baumdiagramme und Pfadregeln“, und das Lernziel ist gespeichert.**\n\n- **Ohne Zurücklegen:** Du hast nach jedem Zug neu gezählt und kommst richtig auf 15/28.\n- **Mit Zurücklegen:** Du hast erkannt, dass die Züge dann unabhängig sind, und erhältst 15/32.\n- **Vergleich:** Deine Begründung trifft den Kern. Ohne Zurücklegen steigt nach dem ersten Zug der Anteil der jeweils anderen Farbe.\n\nAls Nächstes ist die Prüfungsaufgabe **„Solo oder Duett?“** vorgeschlagen. Darin geht es um Auswahlregeln für Lieder und eine fehlende Wahrscheinlichkeit, und du bearbeitest sie ohne Hilfen.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen zu den Baumdiagrammen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+      "expectedStateVersion": 149,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "efc3506a-5f35-4d77-9498-d70a091a470b",
+      "savedMastery": 1,
+      "stateVersion": 150,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "04518f17-0f0f-5a1a-9b24-7386d7434ba0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 239,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Solo oder Duett?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher gibt es keine Hinweise und keine Zwischenkontrolle.\n\n---\n\nDie Redaktion betrachtet nur Anfang und Ende eines Lieds, jeweils ein Solo oder ein Duett. Sie erfasst die Ereignisse $A$ für „beginnt mit Solo“ und $B$ für „endet mit Solo“.\n\n**A.** Welche Titel gehören auf die verlorene Liste „endet mit Solo“? Im Heft stehen $C,D,F,H,J,K,L,M,N$. Erhalten sind drei Listen:\n- Anfangssolo $A=\\{C,D,H,J\\}$\n- mindestens ein Solo $U=\\{C,D,F,H,J,L\\}$\n- genau ein Solo $X=\\{C,F,L\\}$\n\nRekonstruiere die Endsololiste als Mengenausdruck und mit Titeln. Gib auch das Gegenereignis zu „mindestens ein Solo“ als Ausdruck und mit Titeln an. Prüfe an einem Titel, ob „höchstens ein Solo“ das Gegenereignis zu „mindestens ein Solo“ richtig beschreibt.\n\n**B.** Für neue Lieder wird die Besetzung ausgelost. Mit Wahrscheinlichkeit $13/19$ beginnt ein Solo. Nach einem Anfangssolo endet das Lied mit Wahrscheinlichkeit $4/13$ im Duett. Nach einem Anfangsduett endet es mit Wahrscheinlichkeit $5/12$ im Solo. Beschreibe den vollständig beschrifteten Baum. Wie wahrscheinlich ist ein Wechsel der Besetzung? Begründe die Rechnung.\n\n**C.** Für eine zweite Fassung ändert sich nur die Verteilung der Enden hinter einem Anfangsduett. Nun haben $17/38$ aller Lieder einen Wechsel. Wie wahrscheinlich ist jetzt ein Schlusssolo nach einem Anfangsduett? Zeige, wie sich dieser Wert aus den Angaben zur zweiten Fassung ergibt, und prüfe ihn.\n\n**D.** Für zwei Zugaben zieht man nacheinander je ein Los aus einer Schale mit $17$ Solo- und $14$ Duettlosen. Jedes verbliebene Los ist gleich wahrscheinlich. Auf dem Plan steht $2\\cdot(17/31)\\cdot(14/30)$ für „mindestens eine Solozugabe“.\n- Welche Ziehregel und welches Ereignis beschreibt die Rechnung tatsächlich?\n- Berichtige die Rechnung für die Überschrift unter dieser Ziehregel.\n- Wie müsste sich die berichtigte Rechnung ändern, wenn jedes Los sofort zurückgelegt und neu gemischt würde?\n- Gib beide Wahrscheinlichkeiten an.\n\n---\n\nDen Baum kannst du in Worten beschreiben oder als Foto deiner Skizze schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+      "expectedStateVersion": 150,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 151
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 151,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "508292f2-671b-4fd3-acbf-53d705e44693"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 240,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Endsololiste**\n\nΩ = {C, D, F, H, J, K, L, M, N}, A = {C, D, H, J}, U = A ∪ B, X = „genau ein Solo“.\n\n- In U, aber nicht in X, liegen die Lieder mit zwei Soli: A ∩ B = U \\ X = {D, H, J}\n- In U, aber nicht in A, liegen die Lieder, die nur mit Solo enden: U \\ A = {F, L}\n- Also: **B = (U \\ X) ∪ (U \\ A) = {D, F, H, J, L}**\n\nProbe: A ∪ B = {C, D, F, H, J, L} = U. Genau ein Solo haben C (nur A) sowie F und L (nur B), das ist X.\n\nGegenereignis zu „mindestens ein Solo“ ist „kein Solo“: **Ω \\ (A ∪ B) = Ā ∩ B̄ = {K, M, N}**.\n\n„Höchstens ein Solo“ ist **nicht** das Gegenereignis. Titel C hat genau ein Solo und gehört damit sowohl zu „mindestens ein Solo“ als auch zu „höchstens ein Solo“. Ein Ereignis und sein Gegenereignis dürfen aber kein gemeinsames Ergebnis haben.\n\n**B. Baum und Wechsel**\n\n- Anfang: Solo 13/19, Duett 6/19\n- Nach Anfangssolo: Ende Solo 9/13, Ende Duett 4/13\n- Nach Anfangsduett: Ende Solo 5/12, Ende Duett 7/12\n\nEin Wechsel sind die Pfade Solo–Duett und Duett–Solo. Entlang eines Pfades multipliziere ich. Die beiden Pfade addiere ich, weil sie sich ausschließen (ein Lied kann nicht gleichzeitig mit Solo und mit Duett beginnen).\n\n13/19 · 4/13 + 6/19 · 5/12 = 4/19 + 5/38 = 8/38 + 5/38 = **13/38** (ca. 0,342)\n\n**C. Zweite Fassung**\n\nq = Wahrscheinlichkeit für ein Schlusssolo nach Anfangsduett. Der Pfad Solo–Duett bleibt gleich (8/38).\n\n8/38 + 6/19 · q = 17/38\n6/19 · q = 9/38\nq = 9/38 · 19/6 = **3/4**\n\nProbe: 6/19 · 3/4 = 9/38 und 8/38 + 9/38 = 17/38. Das passt. Hinter dem Anfangsduett steht dann Solo 3/4 und Duett 1/4.\n\n**D. Zugaben**\n\n*Was die Rechnung beschreibt:* Im zweiten Faktor steht der Nenner 30, das erste Los wird also **nicht zurückgelegt**. 17/31 · 14/30 ist der Pfad Solo–Duett. Der Pfad Duett–Solo hat denselben Wert (14/31 · 17/30), daher die 2. Berechnet wird also „**genau eine** Solozugabe“: 476/930 = 238/465 (ca. 0,512).\n\n*Berichtigung für „mindestens eine Solozugabe“ ohne Zurücklegen:* Es fehlt der Pfad Solo–Solo.\n\n2 · 17/31 · 14/30 + 17/31 · 16/30 = (476 + 272)/930 = **374/465** (ca. 0,804)\n\nKontrolle über das Gegenereignis: 1 − 14/31 · 13/30 = 1 − 182/930 = 748/930 = 374/465.\n\n*Mit Zurücklegen:* Vor jedem Zug liegen wieder 17 Solo- und 14 Duettlose in der Schale. Die zweite Stufe hat also immer 17/31 und 14/31, und die Züge sind unabhängig.\n\n2 · 17/31 · 14/31 + 17/31 · 17/31 = (476 + 289)/961 = **765/961** (ca. 0,796)\n\nKontrolle: 1 − (14/31)² = 1 − 196/961 = 765/961.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Solo oder Duett?“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Listen und Gegenereignis | 3/3 | Endsololiste als Mengenausdruck und mit Titeln, „kein Solo“ = {K, M, N}, und mit Titel C widerlegt, dass „höchstens ein Solo“ das Gegenereignis ist |\n| **B** Baum und Wechsel | 3/3 | vollständiger Baum, zwei getrennte Pfadprodukte addiert, Ergebnis 13/38 |\n| **C** Fehlender Ast | 3/3 | Pfadanteil und Astwahrscheinlichkeit sauber getrennt, q = 3/4 mit Probe |\n| **D** Zugaben | 3/3 | „ohne Zurücklegen“ und „genau eine“ erkannt, für beide Ziehregeln richtig berichtigt: 374/465 und 765/961 |\n\n**Vergleich mit der Musterlösung**\n- **A:** Die Musterlösung nimmt für die Lieder, die nur am Ende ein Solo haben, X \\ A statt U \\ A. Beides ergibt {F, L}, dein Weg ist also gleichwertig.\n- **D:** Die Musterlösung rechnet direkt über das Gegenereignis „zwei Duette“. Du hast das als Kontrolle genutzt. Für „mindestens eins“ ist es meist der kürzeste Weg, weil du nur einen Pfad berechnen musst.\n\nAls Nächstes ist **„Bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln bestimmen“** vorgeschlagen. Das passt gut, weil du in C schon rückwärts durch den Baum gerechnet hast.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+      "expectedStateVersion": 151,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04518f17-0f0f-5a1a-9b24-7386d7434ba0",
+      "savedMastery": 1,
+      "stateVersion": 152,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "508292f2-671b-4fd3-acbf-53d705e44693"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 241,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln bestimmen\n\nDie Grundidee: **Die Bedingung legt fest, was jetzt „das Ganze“ ist.** Probier das direkt an einer Aufgabe aus.\n\n**Schon repariert?**\n\nIn einer Werkstatt liegen Jacken und Hosen:\n\n| | repariert | unrepariert |\n|---|---|---|\n| **Jacken** | 26 | 13 |\n| **Hosen** | 22 | 33 |\n\nEin Stück wird zufällig gewählt, jedes mit gleicher Wahrscheinlichkeit. Du weißt, dass es **noch nicht repariert** ist. Wie wahrscheinlich ist es eine Hose?\n\nNenne die Zeile oder Spalte, auf die du dich beziehst, rechne und deute dein Ergebnis in einem Satz. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+      "expectedStateVersion": 152,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 153
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 153,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3b9c561-dd83-5903-9ec6-49c7f51bafd5"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+      "expectedStateVersion": 153,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "508292f2-671b-4fd3-acbf-53d705e44693",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.5
+   }
+  }
+ ]
+}

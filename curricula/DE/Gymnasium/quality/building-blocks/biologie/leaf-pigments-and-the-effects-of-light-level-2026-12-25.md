@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:9286bf7f9b8d3c3116435dd9adcea19ac5db3ec4c927fe3053e76e97a6c85943
+Edition: sha256:44b39558a69d93ea4a169d9f1aae0f0edf8f4a723ac47b8c2f216b04654e5cca
 
 Real tasks compared (IQB pool, basic level):
 - "Tomaten als Kulturpflanzen", 2026, basic level, part 1 (assign absorption spectra with reasons).
