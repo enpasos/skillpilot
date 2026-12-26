@@ -1,0 +1,1188 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "0a30a917-6ba1-58af-81cc-ba5adffe3e27",
+ "label": "perpendicular-bisectors-and-angle-bisectors",
+ "title": "Mittelsenkrechte und Winkelhalbierende",
+ "taskId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+ "contentSha256": "sha256:ad440b0363c3686d6d0a90f2369a6122f1b64f7f835c1533f8934e99eb7dffd2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 17,
+   "firstGoalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 20
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+     "completed": true,
+     "turn": 22,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 3,
+   "stoppedAtGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad201f48727b01b5f1c9a921a86bd9b55ae352ecce511e1e9eca500fdff6bd7d",
+    "rubricRevision": "sha256:76ee8b96f84f826e7ad74a01683410c9c64df860c06061c5c274ce85c6af0fe3",
+    "fingerprint": "sha256:591fc8e11dec6474274fbbb1444d1c5e9d1cbc0f8fdfb8eb5eb63a27f613e4e2",
+    "passedAt": "2026-12-26T00:47:24.847050Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 1,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad201f48727b01b5f1c9a921a86bd9b55ae352ecce511e1e9eca500fdff6bd7d",
+    "rubricRevision": "sha256:76ee8b96f84f826e7ad74a01683410c9c64df860c06061c5c274ce85c6af0fe3",
+    "fingerprint": "sha256:591fc8e11dec6474274fbbb1444d1c5e9d1cbc0f8fdfb8eb5eb63a27f613e4e2",
+    "passedAt": "2026-12-26T00:47:24.847050Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+   "toTitle": "Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen",
+   "to": {
+    "block": "angle-relationships-in-triangles",
+    "unitId": "d51c5ce2-2732-5e80-88b0-126b2e67555c"
+   },
+   "turn": 33,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 20,
+   "goalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 31,
+   "goalId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T00:43:37.291Z",
+   "endedAt": "2026-12-26T00:45:33.002Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T00:45:33.539Z",
+   "endedAt": "2026-12-26T00:47:41.726Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "34200b88-c616-58f6-aa03-efb9fd766f88": "Mittelsenkrechten konstruieren und begründen",
+  "f509a549-aee5-5468-af73-5b1efa3f342c": "Winkelhalbierende konstruieren und begründen",
+  "b174a9db-01b0-5b35-b3da-b8287213c2ba": "Plätze auf der Gemeindewiese",
+  "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e": "Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "83a6ccb1-576e-59e1-8a97-8a332ec7dda8": "Auf Rückfragen eingehen"
+ },
+ "cost": {
+  "coachUsd": 0.6902,
+  "learnerUsd": 0.1081,
+  "totalUsd": 0.7983
+ },
+ "startedAt": "2026-12-26T00:43:37.291Z",
+ "finishedAt": "2026-12-26T00:47:41.726Z",
+ "transcript": [
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Punktspiegelung an einem gegebenen Zentrum konstruieren und prüfen\n\nDas ist eine **Prüfungsaufgabe**, sie läuft wie eine kurze Klassenarbeit (maximal **6 BE**). Du bearbeitest alles selbstständig und gibst einmal komplett ab. Vorher gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\n**Aufgabe**\n\nIm Koordinatensystem sind das Spiegelzentrum $Z(2|1)$ sowie die Punkte $A(0|0)$, $B(4|0)$ und $C(1|3)$ gegeben.\n\n1. Konstruiere die Bildpunkte $A'$, $B'$ und $C'$ der Punktspiegelung an $Z$ und gib ihre Koordinaten an. **(4 BE)**\n2. Prüfe für $B$ und $B'$ ausdrücklich, dass $Z$ auf der Verbindungsstrecke liegt und von beiden Punkten gleich weit entfernt ist. Begründe mit den Koordinaten oder den Verschiebungsschritten. **(2 BE)**\n\n---\n\n**Abgabe:** Zeichne die Konstruktion und lade ein gut lesbares Foto davon hier hoch. Die Koordinaten und deine Begründung kannst du mit aufs Blatt schreiben oder in den Chat tippen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1cab2bd9-d79a-5468-89dc-05cc63026584",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "34200b88-c616-58f6-aa03-efb9fd766f88"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1cab2bd9-d79a-5468-89dc-05cc63026584",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittelsenkrechten konstruieren und begründen\n\n**Die Frage dazu:** Ein Sonnensegel hängt an zwei Masten, $A(1|2)$ und $B(9|6)$ (1 Einheit = 1 cm). Im Boden soll ein Haken sitzen, der von beiden Masten **gleich weit entfernt** ist. Viele denken dabei nur an die Mitte zwischen den Masten, aber es gibt noch viel mehr passende Stellen.\n\n**So findest du sie mit dem Zirkel**\n1. Zeichne um $A$ und um $B$ je einen Kreis mit **derselben Öffnung**, hier 5 cm. Sie muss größer als die halbe Strecke $AB$ sein, sonst schneiden sich die Kreise nicht.\n2. Die Kreise schneiden sich in $P(4|6)$ und $Q(6|2)$. Beide Punkte sind 5 cm von $A$ und 5 cm von $B$ entfernt.\n3. Zeichne die Gerade durch $P$ und $Q$. Das ist die **Mittelsenkrechte** von $AB$.\n\n**Warum passt das?** Faltest du das Blatt entlang dieser Geraden, landet $A$ auf $B$. Das darfst du hier benutzen, weil $P$ und $Q$ von beiden gleich weit entfernt sind.\n\n**Deine erste Idee:** Nimm irgendeinen Punkt $X$ auf der Geraden. Was passiert beim Falten mit der Strecke $XA$, und was folgt daraus für den Haken?\n\nSchreib es in eigenen Worten, es muss noch nicht perfekt sein. Wenn du lieber erst mehr erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "34200b88-c616-58f6-aa03-efb9fd766f88"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f509a549-aee5-5468-af73-5b1efa3f342c"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Beim Falten an der Geraden bleibt X liegen, weil er auf der Faltlinie ist, und A landet auf B. Also liegt die Strecke XA genau auf XB, beide sind gleich lang, und der Haken kann deshalb an jeder Stelle der Mittelsenkrechten sitzen, nicht nur in der Mitte zwischen den Masten.",
+   "coach": [
+    "**Genau richtig.** $X$ bleibt auf der Faltlinie liegen, $A$ landet auf $B$, also liegt $XA$ auf $XB$. Damit ist $XA = XB$, und zwar für **jeden** Punkt der Mittelsenkrechten.\n\nJetzt du an einem neuen Beispiel:\n\n**Eine Lampe zwischen zwei Haken**\nAuf dem Plan einer Giebelwand sitzen zwei Haken bei $A(2|3)$ und $B(8|5)$. Eine Einheit ist 1 cm. Eine Lampe soll von beiden Haken gleich weit entfernt hängen.\n\n1. Zeichne **mit dem Zirkel** die Gerade, auf der alle passenden Stellen liegen. Nenne zwei Punkte, durch die sie geht.\n2. Gib die Mitte von $AB$ an und prüfe den Winkel an dieser Mitte.\n3. Erkläre, wie du dieselbe Gerade **mit dem Geodreieck** konstruierst.\n4. Warum ist jeder Punkt dieser Geraden von $A$ und $B$ gleich weit entfernt?\n5. Welchem Haken ist der Punkt $R(3|7)$ näher? Entscheide zuerst ohne zu messen und begründe.\n\nZeichne auf Papier und beschreibe mir, was du gemacht und abgelesen hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mit dem Zirkel**\n- A(2|3) und B(8|5) eingezeichnet und verbunden. AB ist ungefähr 6,3 cm lang, die Hälfte also etwa 3,2 cm.\n- Um A und um B je einen Kreis mit 5 cm Radius gezeichnet (mehr als die Hälfte).\n- Die Kreise schneiden sich ungefähr in P(3,8|7,7) und Q(6,2|0,3).\n- Die Gerade durch P und Q ist die gesuchte Gerade. Sie geht auch durch die Kästchenpunkte (4|7) und (6|1).\n\n**2. Mitte und Winkel**\nDie Mitte ist M((2+8):2 | (3+5):2) = M(5|4), und die Gerade geht genau hindurch. Mit dem Geodreieck messe ich dort 90° zwischen der Geraden und AB.\n\n**3. Mit dem Geodreieck**\nAB zeichnen und die Mitte M markieren (etwa 3,2 cm von A aus). Dann das Geodreieck so anlegen, dass seine Mittellinie auf AB liegt und der Nullpunkt auf M. An der langen Kante zeichne ich die Senkrechte durch M und verlängere sie nach beiden Seiten.\n\n**4. Begründung**\nFür einen Punkt X auf der Geraden haben die Dreiecke AMX und BMX:\n- AM = BM, weil M die Mitte ist,\n- bei M jeweils 90°,\n- die Seite MX gemeinsam.\n\nNach SWS sind sie kongruent, also ist XA = XB. Für X = M gilt das sowieso.\n\n**5. Punkt R(3|7)**\nR ist **näher an Haken A**. Die Mittelsenkrechte teilt das Blatt in eine A-Seite und eine B-Seite. Sie geht durch (4|7), und R(3|7) liegt ein Kästchenschritt von 1 cm links davon, also auf der Seite von A.\n\nKontrolle mit Pythagoras: RA² = 1² + 4² = 17 und RB² = 5² + 2² = 29. Also ist RA < RB, das passt.",
+   "coach": [
+    "**Alles richtig, das Lernziel „Mittelsenkrechten konstruieren und begründen“ ist gemeistert und gespeichert.**\n\n- **Zirkel:** Deine Konstruktion stimmt, auch die Schnittpunkte $P(3{,}8|7{,}7)$ und $Q(6{,}2|0{,}3)$ passen.\n- **Geodreieck:** Mitte markieren und dort die Senkrechte zu $AB$ zeichnen ist genau der zweite Weg.\n- **Begründung:** Mit den kongruenten Dreiecken (SWS) hast du einen eigenen Weg neben dem Falten gefunden. Sehr sauber.\n- **Punkt R:** Du hast erst über die Seite entschieden und dann mit Pythagoras kontrolliert ($17 < 29$).\n\nIn dieser Einheit ist wieder **1 Karteikarte** fällig. Danach käme **„Winkelhalbierende konstruieren und begründen“**.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Mittelsenkrechten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "34200b88-c616-58f6-aa03-efb9fd766f88",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f509a549-aee5-5468-af73-5b1efa3f342c"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet, **1 Karte** ist fällig. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib danach wieder **„weiter“**, dann geht es mit der Winkelhalbierenden los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Winkelhalbierende konstruieren und begründen\n\n**Die Frage dazu:** Zwei Zimmerwände treffen sich schräg in der Ecke $B(5|1)$. Die eine verläuft durch $D(10|1)$, die andere durch $E(1|4)$ (1 Einheit = 1 cm). Eine Pflanze soll von **beiden Wänden** gleich weit entfernt stehen. Den Abstand zu einer Wand misst man immer **senkrecht** zu ihr.\n\n**So konstruierst du mit dem Zirkel**\n1. Zeichne um $B$ einen Bogen mit 5 cm. Er trifft die Wände genau in $D$ und $E$.\n2. Zeichne mit derselben Öffnung Bögen um $D$ und um $E$. Sie schneiden sich im Zimmer in $F(6|4)$.\n3. Die Linie von $B$ durch $F$ ist die **Winkelhalbierende**.\n\n**Mit dem Geodreieck** misst du den ganzen Winkel bei $B$ (etwa $143^\\circ$) und zeichnest die Hälfte davon ein.\n\n**Warum wird der Winkel halbiert?** Faltest du entlang $BF$, landet $D$ auf $E$, also liegt eine Wand auf der anderen.\n\n**Deine Idee:** Stell dir von $F$ aus zu jeder Wand die Senkrechte vor. Was passiert mit diesen beiden Strecken beim Falten, und was bedeutet das für die Pflanze?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f509a549-aee5-5468-af73-5b1efa3f342c"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis bald und schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Winkelhalbierende konstruieren und begründen\n\nStell dir auf einem Plan eine schräge Zimmerecke vor (1 Einheit = 1 cm):\n\n- Die Ecke liegt bei $B(5\\mid1)$.\n- Eine Wand läuft von $B$ durch $D(10\\mid1)$.\n- Die andere läuft von $B$ durch $E(1\\mid4)$.\n\nIn diese Ecke soll eine Pflanze, die **von beiden Wänden gleich weit entfernt** ist. Den Abstand zu einer Wand misst man dabei senkrecht zu ihr.\n\n**Was meinst du: Wo überall könnte die Pflanze stehen, und wie würdest du diese Stellen zeichnen?**\n\nEine erste Vermutung reicht, sie muss noch nicht richtig sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Pflanze kann überall auf der Linie stehen, die den Winkel bei B genau in zwei gleich große Hälften teilt, also auf der Winkelhalbierenden. Zeichnen würde ich sie, indem ich den Winkel bei B mit dem Geodreieck messe und bei der Hälfte eine Halbgerade von B aus zeichne.",
+   "coach": [
+    "Deine Vermutung stimmt: Die passenden Plätze liegen auf der **Winkelhalbierenden**. Auch dein Weg mit dem Geodreieck funktioniert: ganzen Winkel messen, halbieren und die Halbgerade von $B$ aus ins Zimmer zeichnen.\n\nOffen ist noch, wie es mit dem **Zirkel** geht und **warum** die Punkte auf dieser Linie von beiden Wänden gleich weit entfernt sind. Probier das an einer neuen Figur:\n\n**Schrauben im großen V**\n\nEin Holzschild zeigt ein großes, schiefes V. Seine beiden Striche beginnen bei $S(3\\mid1)$. Der linke geht durch $(3\\mid6)$, der rechte durch $(6\\mid5)$. Eine Einheit ist $1\\,\\mathrm{cm}$. Zwischen den Strichen sollen Schrauben sitzen, jede von beiden Strichen gleich weit entfernt.\n\n1. Zeichne mit dem Zirkel die Linie, auf der die Schrauben sitzen können. Beschreibe kurz deine Schritte.\n2. Nenne zwei Punkte auf dieser Linie.\n3. Miss den ganzen Winkel bei $S$ und einen der beiden Teilwinkel.\n4. Eine Schraube sitzt auf dieser Linie und ist vom linken Strich $2\\,\\mathrm{cm}$ entfernt. Wie weit ist sie vom rechten Strich entfernt? Begründe zuerst, ohne zu messen, und prüfe danach.\n\nSchick mir am besten ein Foto deiner Zeichnung, auf dem auch die Zirkelbögen zu sehen sind, und dazu deine Antworten. Wenn du die Zirkelkonstruktion noch nicht kennst, sag Bescheid, dann zeige ich sie dir zuerst an der Zimmerecke."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich nicht schicken, deshalb beschreibe ich meine Zeichnung.\n\n**1. Konstruktion**\n- S(3|1) eingezeichnet, dazu den linken Strich nach P(3|6) und den rechten nach Q(6|5).\n- Zirkel in S, Radius 5 cm: Der Bogen geht genau durch P und Q, beide sind also gleich weit von S entfernt.\n- Zirkel in P und dann in Q, jeweils mit Radius 3 cm: Die beiden Bögen schneiden sich oben bei ungefähr T(5,3|7,9).\n- Halbgerade von S durch T gezeichnet. Darauf sitzen die Schrauben.\n\n**2. Zwei Punkte auf der Linie:** (4|4) und (5|7)\n\n**3. Winkel:** Der ganze Winkel bei S ist etwa 37°, ein Teilwinkel etwa 18,5°. Das ist die Hälfte, passt also.\n\n**4. Abstand zum rechten Strich:** Er ist auch **2 cm**.\n\nBegründung: Ich nenne die Schraube X und gehe von X senkrecht auf beide Striche, die Fußpunkte sind L (links) und R (rechts). Die Dreiecke SLX und SRX haben\n- beide einen rechten Winkel (bei L bzw. R),\n- bei S gleich große Winkel, weil SX den Winkel halbiert,\n- die Seite SX gemeinsam.\n\nDamit sind auch die dritten Winkel gleich, und nach WSW sind die Dreiecke kongruent. Also ist XL = XR = 2 cm.\n\n**Prüfung:** Die Schraube mit 2 cm Abstand zum linken Strich ist X(5|7). Dafür musste ich den linken Strich über (3|6) hinaus verlängern, der Fußpunkt ist L(3|7). Rechts liegt der Fußpunkt bei etwa R(6,6|5,8), auch dort musste ich verlängern. Gemessen ist XR = 2 cm.",
+   "coach": [
+    "Alles richtig, auch ohne Foto gut nachvollziehbar.\n\n- **Konstruktion:** $P$ und $Q$ sind beide 5 cm von $S$ entfernt, und die gleich großen Bögen um $P$ und $Q$ liefern den zweiten Punkt der Winkelhalbierenden.\n- **Begründung:** Dein Beweis mit den kongruenten Dreiecken ist vollständig und gilt für jeden Punkt der Halbierenden, nicht nur für deine Schraube.\n- **Prüfung:** Du hast senkrecht gemessen und dafür die Striche verlängert, genau richtig.\n\nZwei Dinge fehlen noch, dazu eine letzte Aufgabe:\n\n**a) Rückwärts:** Eine Zimmerecke liegt bei $A(2\\mid2)$. Eine Wand läuft durch $(10\\mid2)$, die Winkelhalbierende durch $(6\\mid5)$. Wo verläuft die zweite Wand? Beschreibe, wie du sie zeichnest, und nenne ungefähr einen Punkt auf ihr außer $A$.\n\n**b) Vergleich:** Jetzt soll eine Lampe gleich weit von zwei **Steckdosen** bei $(4\\mid2)$ und $(8\\mid2)$ entfernt sein. Auf welcher Linie kann sie stehen? Und worin unterscheidet sich das Messen der Abstände hier vom Messen bei zwei **Wänden**?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zweite Wand**\n\nDie Winkelhalbierende teilt den Winkel in zwei gleiche Hälften. Also muss die zweite Wand auf der anderen Seite der Halbierenden liegen, mit demselben Winkel zu ihr wie die erste Wand.\n\n1. A(2|2), die erste Wand durch (10|2) und die Halbierende durch M(6|5) gezeichnet.\n2. Kreisbogen um A mit Radius 5 cm (so lang ist AM). Er schneidet die erste Wand in P(7|2).\n3. Kreisbogen um M mit Radius MP, etwa 3,2 cm. Er schneidet den ersten Bogen noch einmal in Q.\n4. Halbgerade von A durch Q: Das ist die zweite Wand.\n\nEin Punkt darauf ist **Q(3,4|6,8)**.\n\nKontrolle: Von der ersten Wand zur Halbierenden messe ich etwa 37°, von der ersten zur zweiten Wand etwa 74°. Das ist das Doppelte, passt.\n\n**b) Zwei Steckdosen**\n\nDie Lampe kann überall auf der **Mittelsenkrechten** der Strecke zwischen den Steckdosen stehen. Das ist die senkrechte Gerade durch (6|2), also alle Punkte (6|y).\n\nKurz geprüft mit (6|5): Zu beiden Steckdosen geht es 2 nach links bzw. rechts und 3 nach oben, die Abstände sind also gleich.\n\n**Unterschied beim Messen:** Eine Steckdose ist ein Punkt, da messe ich direkt die Strecke von der Lampe zu diesem Punkt. Eine Wand ist eine ganze Linie, da zählt der kürzeste Weg zu ihr, und das ist der senkrechte. Wo dieser auf die Wand trifft, hängt davon ab, wo die Pflanze steht.",
+   "coach": [
+    "Beides stimmt.\n\n- **a)** Deine Zirkelkonstruktion spiegelt die erste Wand an der Winkelhalbierenden. $Q(3{,}4\\mid6{,}8)$ liegt genau auf der zweiten Wand, und 74° ist das Doppelte von 37°.\n- **b)** Die Mittelsenkrechte $x=6$ ist richtig. Auch den Unterschied triffst du: Beim Punkt misst du immer zur selben Stelle, bei der Wand senkrecht, und der Fußpunkt wandert mit.\n\n**Aus meiner Sicht beherrschst du „Winkelhalbierende konstruieren und begründen“, und das ist gespeichert.** 🎉\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach würde die Prüfungsaufgabe **„Plätze auf der Gemeindewiese“** folgen, die die Einheit abschließt.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zur Winkelhalbierenden?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f509a549-aee5-5468-af73-5b1efa3f342c",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b174a9db-01b0-5b35-b3da-b8287213c2ba"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite sie im Lernkarten-Fenster: erst selbst antworten, dann aufdecken und dich bewerten.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es zur Prüfungsaufgabe „Plätze auf der Gemeindewiese“. Falls bei dir kein Lernkarten-Fenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Plätze auf der Gemeindewiese\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile A bis D **in einer einzigen Nachricht** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\nEine Gemeindewiese hat auf dem Plan die Ecken $T(6\\mid0)$, $U(12\\mid0)$, $W(12\\mid8)$ und $V(0\\mid8)$, eine Einheit ist $1\\,\\mathrm{cm}$. An $TU$ und an $TV$ steht je eine Hecke, an $VW$ verläuft ein Weg. Zwei Brunnen stehen bei $A(5\\mid5)$ und $B(9\\mid7)$.\n\n**A.** An der Hecke $TU$ soll eine Bank stehen, von beiden Brunnen gleich weit entfernt. Zeichne und gib ihren Platz an. Beschreibe deine Zeichnung in einem Satz. Begründe in einem zweiten Satz, dass beide Abstände gleich sind. Probieren mit dem Lineal genügt nicht.\n\n**B.** Nora sucht Plätze auf der Wiese, die von beiden Hecken gleich weit entfernt sind. Sie nimmt die Mitte zwischen $U$ und $V$, das ist $(6\\mid4)$. Prüfe ihren Platz mit zwei Messwerten. Auf welcher Linie liegen alle passenden Plätze? Wo trifft sie den Weg?\n\n**C.** Von einem Klettergerüst aus sollen die zwei Brunnen gleich weit entfernt sein. Auch die zwei Hecken sollen von dort gleich weit entfernt sein. Gib den Platz an und begründe.\n\n**D.** Eine dritte Hecke beginnt in der Ecke $U$ und endet am Weg. Vom Platz $X(6\\mid3)$ aus ist sie genauso weit entfernt wie die Hecke $TU$. Wo am Weg endet sie? Begründe in einem Satz und prüfe dein Ergebnis mit einer Messung.\n\n---\n\nStichworte genügen. Du kannst alles als Text abgeben, deine Zeichnung bleibt bei dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b174a9db-01b0-5b35-b3da-b8287213c2ba"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Bank an der Hecke TU: P(10|0)**\n\n*Zeichnung:* Ich habe um A und um B Kreisbögen mit je 5 cm Radius gezeichnet, die sich in (9|2) und (5|10) schneiden, und die Gerade durch diese Schnittpunkte (die Mittelsenkrechte von AB) schneidet TU in P(10|0).\n\n*Begründung:* P liegt auf der Mittelsenkrechten von AB, und mit der Mitte M(7|6) sind die Dreiecke AMP und BMP kongruent (AM = BM, rechter Winkel bei M, MP gemeinsam, also SWS), deshalb ist PA = PB.\n\nKontrolle: Von P zu A sind es 5 nach links und 5 hoch, zu B 1 nach links und 7 hoch. 25 + 25 = 50 und 1 + 49 = 50, passt.\n\n**B. Noras Platz N(6|4)**\n\n- Abstand zur Hecke TU (senkrecht): **4 cm**\n- Abstand zur Hecke TV (senkrecht): **2,4 cm**\n\nDie Werte sind verschieden, also passt ihr Platz nicht.\n\nAlle passenden Plätze liegen auf der **Winkelhalbierenden des Winkels bei T** zwischen TU und TV.\n\n*Konstruktion:* Ein Bogen um T mit 5 cm trifft TU in (11|0) und TV in (3|4). Gleich große Bögen um diese beiden Punkte schneiden sich in (8|4). Die Halbgerade von T durch (8|4) trifft den Weg in **(10|8)**.\n\n**C. Klettergerüst: K(8|4)**\n\nK ist der Schnittpunkt der Mittelsenkrechten von AB (aus A) mit der Winkelhalbierenden bei T (aus B).\n\n- Weil K auf der Mittelsenkrechten liegt, ist er von beiden Brunnen gleich weit entfernt.\n- Weil K auf der Winkelhalbierenden liegt, ist er von beiden Hecken gleich weit entfernt.\n\nKontrolle: KA und KB gehen jeweils 3 in eine und 1 in die andere Richtung, sind also gleich lang. Zu beiden Hecken messe ich 4 cm.\n\n**D. Dritte Hecke: Sie endet am Weg bei Z(6|8)**\n\n*Begründung:* X ist von TU und der neuen Hecke gleich weit entfernt und liegt deshalb auf der Winkelhalbierenden bei U, also ist die neue Hecke das Spiegelbild von UT an der Geraden UX.\n\n*Zeichnung:* T ist der Fußpunkt von X auf TU (UT = 6 cm, XT = 3 cm). Ein Bogen um U mit 6 cm und ein Bogen um X mit 3 cm schneiden sich außer in T noch in Q(8,4|4,8). Die Gerade von U durch Q trifft den Weg in (6|8).\n\n*Messung:* Senkrecht von X auf UZ messe ich 3 cm (Fußpunkt Q), zu TU sind es auch 3 cm. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** Aus meiner Sicht beherrschst du „Plätze auf der Gemeindewiese“, und das ist gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Bank | 3 / 3 | $P(10\\mid0)$ stimmt. Die Zeichnung kann man nachmachen, und du begründest mit der Mittelsenkrechten und kongruenten Dreiecken. |\n| **B** Noras Platz | 3 / 3 | Du lehnst ihn mit 4 cm und 2,4 cm ab, nennst die Winkelhalbierende bei $T$ und findest $(10\\mid8)$. |\n| **C** Klettergerüst | 3 / 3 | $K(8\\mid4)$ stimmt, und du sagst, welche Linie welche Abstände gleich macht. |\n| **D** Dritte Hecke | 3 / 3 | $(6\\mid8)$ stimmt. Du begründest mit der Winkelhalbierenden $UX$ und prüfst senkrecht mit 3 cm. |\n\n**Zum Vergleich mit der Musterlösung:** Alle Ergebnisse stimmen überein. Bei **D** gehst du etwas anders vor: Die Musterlösung misst den Winkel zwischen $UT$ und $UX$ (etwa 27°) und trägt ihn auf der anderen Seite von $UX$ noch einmal an. Du spiegelst den Punkt $T$ mit zwei Kreisbögen an $UX$. Damit konstruierst du genau, ohne einen Winkel ablesen zu müssen.\n\nAls Nächstes käme **„Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b174a9db-01b0-5b35-b3da-b8287213c2ba",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen\n\nHier geht es darum, Winkel zu **erschließen, statt sie zu messen**, und das mit den richtigen Fachwörtern zu begründen.\n\nStell dir eine Brücke vor:\n\n- Oben und unten liegt je ein waagerechter Balken, beide sind **parallel**.\n- Eine gerade Strebe kreuzt beide schräg, von links unten nach rechts oben.\n- An der **unteren** Kreuzung misst der Winkel rechts über dem Balken $50^\\circ$.\n\n**Was meinst du: Wie groß ist an der oberen Kreuzung der Winkel rechts über dem Balken, und wie groß der links daneben? Warum?**\n\nEine erste Idee reicht, auch ohne Fachwörter. Wenn dir Begriffe wie Stufen- oder Wechselwinkel neu sind, erkläre ich sie dir zuerst an dieser Brücke. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.6
+   }
+  }
+ ]
+}

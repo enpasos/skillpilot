@@ -1,0 +1,962 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "d5728a03-20d8-5eed-b72d-ab4fe65e661d",
+ "label": "drawing-translations-using-arrows",
+ "title": "Verschiebungen mit Pfeilen zeichnen",
+ "taskId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+ "contentSha256": "sha256:3b823a2571c41c7bc87ae01fb579b9dfaa41aa6064eaa35e41b88793fc7bfff8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order drawing-translations-using-arrows: goals outside the block became active before its closing task: f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 165,
+   "firstGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 164
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "06194412-59dc-5768-96e0-71ca206b473c",
+     "completed": true,
+     "turn": 170,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 167,
+   "conversation": 21,
+   "stoppedAtGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 168,
+   "newLearningSession": true,
+   "resumedAtGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bd85ae7451c8739f0bfcb254d500db343adaed3430cd7d3f866587c95f3f2d57",
+    "rubricRevision": "sha256:3cf64f54a257f9cc3ef32b40006f96113e5398e206da26677f57135e9b71e4e6",
+    "fingerprint": "sha256:1598620c258c3cabaf5b98f4290167623cbbd06eb8926e9829110fc61661636c",
+    "passedAt": "2026-12-26T01:18:42.865758Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 176,
+   "taskCoverage": 1,
+   "handedInTurn": 177,
+   "evaluatedInTurn": 177,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 177,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 177,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bd85ae7451c8739f0bfcb254d500db343adaed3430cd7d3f866587c95f3f2d57",
+    "rubricRevision": "sha256:3cf64f54a257f9cc3ef32b40006f96113e5398e206da26677f57135e9b71e4e6",
+    "fingerprint": "sha256:1598620c258c3cabaf5b98f4290167623cbbd06eb8926e9829110fc61661636c",
+    "passedAt": "2026-12-26T01:18:42.865758Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+   "toTitle": "Lineare Gleichungen systematisch lösen",
+   "to": {
+    "block": "solutions-of-linear-equations",
+    "unitId": "3c09ffb4-2847-5723-abeb-bb839e1b3cf9"
+   },
+   "turn": 178,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 164,
+   "goalId": "06194412-59dc-5768-96e0-71ca206b473c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 172,
+   "goalId": "f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 176,
+   "goalId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 178,
+   "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:15:27.913Z",
+   "endedAt": "2026-12-26T01:15:59.486Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:16:00.000Z",
+   "endedAt": "2026-12-26T01:18:59.272Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "06194412-59dc-5768-96e0-71ca206b473c": "Verschiebungen zeichnen und verketten",
+  "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d": "Knöpfe für den Kulissenwagen",
+  "f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8": "Prüfungsaufgabe: Eine Verschiebung versetzen und zwei verketten",
+  "325771e1-602d-4bca-a199-a8f39a2d3dee": "Lineare Gleichungen systematisch lösen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2": "Spannweite und Quartile bestimmen und Boxplots erstellen"
+ },
+ "cost": {
+  "coachUsd": 0.5411,
+  "learnerUsd": 0.077,
+  "totalUsd": 0.6181
+ },
+ "startedAt": "2026-12-26T01:15:27.913Z",
+ "finishedAt": "2026-12-26T01:18:59.272Z",
+ "transcript": [
+  {
+   "index": 164,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verschiebungen zeichnen und verketten\n\n**Die Idee:** Eine Verschiebung zeichnest du als Pfeil. Seine Richtung sagt, wohin es geht, seine Länge, wie weit.\n\nBeispiel Geländespiel mit dem Maßstab $1\\,\\mathrm{cm} \\mathrel{\\widehat{=}} 100\\,\\mathrm m$: Du gehst $400\\,\\mathrm m$ nach Osten und dann $300\\,\\mathrm m$ nach Norden.\n\n- Der erste Pfeil geht $4\\,\\mathrm{cm}$ nach rechts.\n- Der zweite beginnt an seiner **Spitze**, denn dort stehst du, und geht $3\\,\\mathrm{cm}$ nach oben. Das nennt man **Verketten**.\n- Der **Ergebnispfeil** führt vom ersten Start zum letzten Ziel. Er misst $5\\,\\mathrm{cm}$, das sind $500\\,\\mathrm m$ (nicht $700\\,\\mathrm m$).\n\nDieselbe Verschiebung darf auch an einem anderen Ort beginnen. Richtung und Länge bleiben dabei gleich.\n\n**Jetzt du: Drei Drohnen auf dem Weg**\n\nZeichne auf Kästchenpapier. Ein Kästchen ist $5\\,\\mathrm{mm}$ breit und steht für $10\\,\\mathrm m$. Oben ist Norden, rechts ist Osten.\n\n**Drohne 1** fliegt geradeaus zu einem Baum. Er steht $140\\,\\mathrm m$ östlich und $10\\,\\mathrm m$ nördlich vom Start. Von dort fliegt sie geradeaus weiter und kommt dabei $20\\,\\mathrm m$ nach Westen und $40\\,\\mathrm m$ nach Norden.\n- Zeichne beide Flüge und den Ergebnispfeil.\n- Wie weit ist das Ziel in gerader Linie vom Start entfernt?\n- Warum beginnt der zweite Pfeil am Baum?\n\n**Drohne 2** startet an einem anderen Ort und macht dieselben zwei Flüge. Wo liegt ihr Ziel, von ihrem eigenen Start aus gesehen?\n\n**Drohne 3** soll insgesamt genauso weit kommen wie Drohne 1. Ihr erster Flug führt sie $40\\,\\mathrm m$ nach Osten und $90\\,\\mathrm m$ nach Norden. Wohin muss der zweite Flug führen?\n\nSchick mir am besten ein gut lesbares **Foto deiner Zeichnung** mit allen drei Drohnen und schreib deine Antworten dazu."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "06194412-59dc-5768-96e0-71ca206b473c",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 120
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "325771e1-602d-4bca-a199-a8f39a2d3dee"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verschiebungen zeichnen und verketten\n\nEs geht darum, wie zwei Wege nacheinander zu einem direkten Weg werden. Was du früher schon bearbeitet hast, kann ich hier nicht sehen. **Was hast du zu diesem Ziel schon gelöst, falls du schon daran gearbeitet hast?**\n\nHier ist eine Aufgabe, die alles zusammenbringt:\n\n### Drei Drohnen auf dem Weg\n\nZeichne auf Kästchenpapier. Ein Kästchen ist $5\\,\\mathrm{mm}$ breit und steht für $10\\,\\mathrm m$. Oben ist Norden, rechts ist Osten.\n\n1. **Drohne eins** fliegt geradeaus zu einem Baum. Er steht $140\\,\\mathrm m$ östlich und $10\\,\\mathrm m$ nördlich vom Start. Von dort fliegt sie geradeaus weiter und kommt dabei $20\\,\\mathrm m$ nach Westen und $40\\,\\mathrm m$ nach Norden. Zeichne beide Flüge und den Ergebnispfeil. Wie weit ist das Ziel in gerader Linie vom Start entfernt? Warum beginnt der zweite Pfeil am Baum?\n\n2. **Drohne zwei** startet an einem anderen Ort und macht dieselben zwei Flüge. Wo liegt ihr Ziel, von ihrem eigenen Start aus gesehen?\n\n3. **Drohne drei** soll insgesamt genauso weit kommen wie Drohne eins. Ihr erster Flug führt sie $40\\,\\mathrm m$ nach Osten und $90\\,\\mathrm m$ nach Norden. Wohin muss der zweite Flug führen?\n\nSchick mir am besten ein Foto deiner Zeichnung und schreib deine Antworten dazu. Wenn dir Verschiebungen noch neu sind oder du irgendwo hängst, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "325771e1-602d-4bca-a199-a8f39a2d3dee"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu dem Ziel habe ich noch nichts gelöst, ich probiere die Aufgabe direkt. Ein Foto kann ich nicht schicken, deshalb beschreibe ich meine Zeichnung. Angaben in Kästchen: (nach rechts | nach oben), 1 Kästchen = 10 m.\n\n**1. Drohne eins**\n- Start S(0|0).\n- Erster Pfeil von S zum Baum B(14|1), also 14 nach rechts und 1 nach oben.\n- Zweiter Pfeil von B aus 2 nach links und 4 nach oben, er endet in Z(12|5).\n- Ergebnispfeil von S nach Z: 12 nach rechts und 5 nach oben.\n\nRechnung: (14 − 2 | 1 + 4) = (12 | 5), also 120 m nach Osten und 50 m nach Norden.\n\nEntfernung mit Pythagoras: √(120² + 50²) = √(14400 + 2500) = √16900 = **130 m**.\nZur Probe habe ich den Ergebnispfeil gemessen: 6,5 cm, das sind 13 Kästchen, also 130 m.\n\nDer zweite Pfeil beginnt am Baum, weil die Drohne dort ist, wenn der zweite Flug losgeht. Er startet also da, wo der erste aufhört.\n\n**2. Drohne zwei**\nIhr Ziel liegt von ihrem Start aus auch **120 m östlich und 50 m nördlich** (130 m in gerader Linie). Die Verschiebungen sind dieselben, nur der Anfangspunkt ist ein anderer. In der Zeichnung sind die Pfeile bloß parallel verschoben.\n\n**3. Drohne drei**\nInsgesamt soll (12 | 5) herauskommen, der erste Flug ist (4 | 9).\nZweiter Flug: (12 − 4 | 5 − 9) = (8 | −4), also **80 m nach Osten und 40 m nach Süden**.\n\nGezeichnet: von S nach C(4|9), dann von C 8 nach rechts und 4 nach unten. Ich lande bei (12|5) = Z, das passt.",
+   "coach": [
+    "Alles richtig, alle drei Teile.\n\n- **Drohne eins:** Die Pfeile sitzen korrekt aneinander, 130 m stimmt, und Rechnung und Messung passen zusammen. Auch deine Begründung trifft es: Der zweite Flug beginnt dort, wo die Drohne nach dem ersten ist.\n- **Drohne zwei:** Gleiche Verschiebungen ergeben vom eigenen Start aus dasselbe Ziel, auch wenn der Start woanders liegt.\n- **Drohne drei:** (8 | −4), also 80 m nach Osten und 40 m nach Süden. Deine Probe über C bestätigt das.\n\nZwei Dinge möchte ich noch von dir sehen: wie du Verschiebungen wirklich von einem neuen Punkt aus zeichnest und wie du den Ergebnispfeil begründest.\n\n**Drohne vier** startet bei **P(3 | 8)**, wieder in Kästchen von S aus gezählt. Sie macht dieselben zwei Flüge wie Drohne drei.\n\n1. Zeichne beide Pfeile und den Ergebnispfeil. Gib an, wo jeder Pfeil beginnt und wo er endet.\n2. Warum führt der Ergebnispfeil genau von diesem Anfangs- zu diesem Endpunkt? Und was sagt seine Länge im Vergleich zu der Strecke, die die Drohne tatsächlich fliegt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine drei Drohnen waren alle richtig gelöst.\n\nDas Ziel ist noch nicht als beherrscht gespeichert. Offen ist nur die Aufgabe mit Drohne vier ab P(3 | 8). Beim nächsten Mal kannst du direkt damit einsteigen. Schreib am besten kurz dazu, dass du Drohne eins bis drei schon gelöst hast, denn in einem neuen Chat sehe ich das nicht.\n\nFalls deine Lernsitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verschiebungen zeichnen und verketten\n\nFalls du an diesem Ziel schon gearbeitet hast: **Was hast du dazu bereits selbst gelöst?** Frühere Gespräche sehe ich hier nicht. Du kannst auch direkt mit dieser Aufgabe loslegen.\n\n### Drei Drohnen auf dem Weg\n\nZeichne auf Kästchenpapier. Ein Kästchen ist $5\\,\\mathrm{mm}$ breit und steht für $10\\,\\mathrm m$. Oben ist Norden, rechts ist Osten.\n\n1. **Drohne eins** fliegt geradeaus zu einem Baum. Er steht $140\\,\\mathrm m$ östlich und $10\\,\\mathrm m$ nördlich vom Start. Von dort fliegt sie geradeaus weiter und kommt dabei $20\\,\\mathrm m$ nach Westen und $40\\,\\mathrm m$ nach Norden.\n   - Zeichne beide Flüge und den Ergebnispfeil.\n   - Wie weit ist das Ziel in gerader Linie vom Start entfernt?\n   - Warum beginnt der zweite Pfeil am Baum?\n2. **Drohne zwei** startet an einem anderen Ort und macht dieselben zwei Flüge. Wo liegt ihr Ziel, von ihrem eigenen Start aus gesehen?\n3. **Drohne drei** soll insgesamt genauso weit kommen wie Drohne eins. Ihr erster Flug führt sie $40\\,\\mathrm m$ nach Osten und $90\\,\\mathrm m$ nach Norden. Wohin muss der zweite Flug führen?\n\nSchick mir am besten ein Foto deiner Zeichnung und schreib deine Antworten dazu. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "325771e1-602d-4bca-a199-a8f39a2d3dee"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zeichnung (1 Kästchen = 10 m)**\n\nStart S bei (0|0), in Kästchen gezählt, nach rechts und nach oben.\n\n**1.**\n- Erster Pfeil: von S 14 Kästchen nach rechts und 1 nach oben, zum Baum B(14|1).\n- Zweiter Pfeil: von B 2 Kästchen nach links und 4 nach oben, zum Ziel Z(12|5).\n- Ergebnispfeil: von S direkt nach Z, also 12 nach rechts und 5 nach oben.\n\nRechnung: 140 m − 20 m = 120 m nach Osten und 10 m + 40 m = 50 m nach Norden.\n\nEntfernung mit Pythagoras, weil Osten und Norden einen rechten Winkel bilden:\n√(120² + 50²) = √(14400 + 2500) = √16900 = **130 m**\n\nZur Kontrolle habe ich den Ergebnispfeil gemessen: 6,5 cm. Das sind 13 Kästchen, also 130 m.\n\nDer zweite Pfeil beginnt am Baum, weil die Drohne nach dem ersten Flug dort ist und von da aus weiterfliegt. Würde er wieder bei S beginnen, wäre es nicht der Weg, den sie wirklich fliegt.\n\n**2.** Das Ziel von Drohne zwei liegt von ihrem Start aus auch **120 m östlich und 50 m nördlich**, also 130 m entfernt. Die Flüge sind dieselben Verschiebungen, egal wo man anfängt. Die Pfeile sehen genauso aus, nur an einer anderen Stelle.\n\n**3.** Insgesamt soll es wieder 120 m nach Osten und 50 m nach Norden sein.\n- Osten: 120 m − 40 m = 80 m\n- Norden: 50 m − 90 m = −40 m, also 40 m nach Süden\n\nDer zweite Flug muss **80 m nach Osten und 40 m nach Süden** führen. In der Zeichnung geht er von (4|9) 8 Kästchen nach rechts und 4 nach unten und landet bei (12|5). Das passt.",
+   "coach": [
+    "Alles richtig, bei allen drei Drohnen. Deine Begründung zum zweiten Pfeil passt, die 130 m hast du gerechnet und nachgemessen, und bei Drohne drei hast du den fehlenden Flug sauber rückwärts bestimmt.\n\nZwei Dinge möchte ich noch von dir sehen. Bei Drohne zwei hast du das Ziel beschrieben, aber noch nicht gezeichnet.\n\n**Zeichne in dasselbe Koordinatengitter:** Drohne zwei startet bei H(6|10), also 6 Kästchen rechts und 10 Kästchen über S.\n\n1. Zeichne ihre beiden Flüge und den Ergebnispfeil. Schreib zu jedem der drei Pfeile auf, wo er beginnt und wo er endet.\n2. Begründe, warum der Ergebnispfeil genau an diesem Punkt beginnen und an jenem enden muss. Was beschreibt er, verglichen mit den beiden einzelnen Flügen?\n\nWenn es geht, schick ein Foto der Zeichnung mit."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zeichnung (im selben Gitter, 1 Kästchen = 10 m)**\n\n| Pfeil | Beginn | Ende | Kästchen |\n|---|---|---|---|\n| Erster Flug | H(6\\|10) | C(20\\|11) | 14 rechts, 1 hoch |\n| Zweiter Flug | C(20\\|11) | D(18\\|15) | 2 links, 4 hoch |\n| Ergebnispfeil | H(6\\|10) | D(18\\|15) | 12 rechts, 5 hoch |\n\nDer Ergebnispfeil ist wieder 6,5 cm lang, also 130 m. Er ist parallel zum Ergebnispfeil von Drohne eins und zeigt in dieselbe Richtung.\n\n**Begründung:** Der Ergebnispfeil muss bei H beginnen, weil Drohne zwei dort startet. Er muss bei D enden, weil sie nach beiden Flügen dort ankommt. Er beschreibt beide Flüge zusammen als eine einzige Verschiebung: Würde die Drohne direkt diesen Weg fliegen, käme sie am selben Ziel an. Die einzelnen Pfeile zeigen dagegen nur jeweils einen Teil, und C ist nur die Zwischenstation.\n\nKontrolle: 6 + 12 = 18 und 10 + 5 = 15, das passt zu D(18|15).",
+   "coach": [
+    "Sehr gut: Du hast Drohne zwei vom neuen Start H aus richtig gezeichnet, die Zwischenstation C und das Ziel D stimmen, und du hast begründet, warum der Ergebnispfeil von H nach D führt. **Aus meiner Sicht beherrschst du „Verschiebungen zeichnen und verketten“, und das ist jetzt gespeichert.**\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach käme die „Prüfungsaufgabe: Eine Verschiebung versetzen und zwei verketten“, die diese Einheit abschließt.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zu den Verschiebungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06194412-59dc-5768-96e0-71ca206b473c",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06194412-59dc-5768-96e0-71ca206b473c",
+      "savedMastery": 1,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist in der Kartenansicht bereit. Deck sie dort auf und bewerte, wie gut du sie konntest.\n\nWenn du fertig bist, schreib **„weiter“**. Danach geht es mit der Prüfungsaufgabe zu den Verschiebungen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 121,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Prüfungsaufgabe: Eine Verschiebung versetzen und zwei verketten\n\nDas läuft wie eine kleine Klassenarbeit: Du bearbeitest alle Teile selbstständig und gibst einmal gesammelt ab. Maximal gibt es **12 BE**.\n\n---\n\nZeichne auf Karopapier oder in einem digitalen Raster. Ein Kästchen steht waagerecht wie senkrecht für 1 m. Beschrifte diesen Maßstab. Auf einem ausreichend großen Raster markierst du A in der zweiten Spalte und zweiten Zeile von unten, B drei Kästchen rechts und eines über A sowie C zwei Kästchen links und zwei über B. Zeichne die Verschiebungspfeile von A nach B und von B nach C ein.\n\n**A.** Wähle einen neuen Startpunkt D mindestens drei Kästchen rechts von C. Zeichne dort dieselbe Verschiebung wie von A nach B. Beschrifte ihren Endpunkt E. Zeige an den Schritten im Raster, was an den beiden Pfeilen gleich ist. (4 BE)\n\n**B.** Zeichne ab E dieselbe Verschiebung wie von B nach C. Beschrifte ihren Endpunkt F. Erkläre, warum der zweite Pfeil dort ansetzt. (4 BE)\n\n**C.** Zeichne vom ersten Startpunkt D aus einen einzigen Pfeil, der beide Verschiebungen ersetzt. Erkläre, warum seine Spitze am richtigen Ort liegt. Beschreibe, wie weit dieser Ort waagerecht und senkrecht von D entfernt ist, und erkläre, wie du die Abstände in Metern aus dem Raster abliest. (4 BE)\n\n---\n\nReiche deine Zeichnung als **Foto oder digitale Skizze** ein. Achte darauf, dass Startpunkte, Spitzen und Raster erkennbar sind. Die Erläuterungen kannst du in der Zeichnung oder im Chat geben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 123
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9e8fbc1-7a1a-5492-a74e-8147ebfa1cf8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Knöpfe für den Kulissenwagen\n\nAuch das ist eine Prüfungsaufgabe: Du bearbeitest alle Teile selbstständig und gibst einmal gesammelt ab. Maximal gibt es **12 BE**.\n\n---\n\nAuf einer großen Bühne fahren ferngesteuerte Kulissenwagen. Über den Rand dürfen sie nie hinaus. Jeder Knopf bewirkt immer dieselbe gerade Verschiebung, egal wo ein Wagen steht. Zeichne auf Kästchenpapier: Ein Kästchen ist $5\\,\\mathrm{mm}$ breit und steht für $1\\,\\mathrm m$, hinten auf der Bühne ist oben auf dem Blatt.\n\n**A.** Bei einem Wagen wurde einmal der Knopf Rot gedrückt.\n\n| Wagen | Abstand vom linken Rand | Abstand vom vorderen Rand |\n|---|---:|---:|\n| vorher | $3\\,\\mathrm m$ | $4\\,\\mathrm m$ |\n| nachher | $12\\,\\mathrm m$ | $6\\,\\mathrm m$ |\n\nEin anderer Wagen steht $8\\,\\mathrm m$ vom linken und $7\\,\\mathrm m$ vom vorderen Rand entfernt. Auch bei ihm wird einmal Rot gedrückt. Zeichne beide Pfeile. Wo steht der andere Wagen danach? Was ist an den Pfeilen gleich, was ist verschieden?\n\n**B.** Der Knopf Blau verschiebt um $3\\,\\mathrm m$ nach links und $6\\,\\mathrm m$ nach hinten. Ein Wagen fährt erst mit Rot, dann mit Blau. Zeichne beide Fahrten und den direkten Weg. Wo beginnt und wo endet dein Pfeil für den direkten Weg, und warum? Miss ihn. Wie viele Meter sind das auf der Bühne?\n\n**C.** Ein Wagen fährt erst mit Rot, dann mit Gelb. Danach steht er $4\\,\\mathrm m$ weiter rechts und $9\\,\\mathrm m$ weiter hinten als am Anfang. Was bewirkt der Knopf Gelb? Zeige deinen Weg.\n\n**D.** Ein Wagen steht $2\\,\\mathrm m$ vom linken und $3\\,\\mathrm m$ vom vorderen Rand entfernt. Rot und Blau sollen je einmal gedrückt werden. Malik sagt: „In welcher Reihenfolge, ist völlig egal.“ Was stimmt daran, was nicht? Begründe.\n\n---\n\nDu kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 125
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "325771e1-602d-4bca-a199-a8f39a2d3dee"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gezeichnet** habe ich auf Kästchenpapier (1 Kästchen = 5 mm = 1 m), alle Pfeile mit Spitze. Die Punkte gebe ich so an: (Abstand vom linken Rand | Abstand vom vorderen Rand).\n\n**A.**\n- Rot: von (3|4) nach (12|6), also **9 m nach rechts und 2 m nach hinten**.\n- Anderer Wagen: Pfeil von (8|7) nach (17|9).\n- Er steht danach **17 m vom linken und 9 m vom vorderen Rand** entfernt.\n- Gleich sind Länge und Richtung (beide 9 rechts, 2 hinten), die Pfeile sind parallel. Verschieden sind nur Anfangs- und Endpunkt.\n\n**B.** Ich nehme den ersten Wagen.\n- Rot: Pfeil von (3|4) nach (12|6).\n- Blau: Pfeil von (12|6) nach (9|12), also 3 links und 6 hinten.\n- Direkter Weg: Pfeil von **(3|4) nach (9|12)**.\n- Er beginnt bei (3|4), weil der Wagen dort losfährt, und endet bei (9|12), weil er dort nach beiden Fahrten steht.\n- Gemessen: **5 cm**. Das sind 10 Kästchen, also **10 m**.\n- Kontrolle: 6 rechts, 8 hinten, √(6² + 8²) = √100 = 10.\n\n**C.** Rot und Gelb zusammen ergeben 4 rechts und 9 hinten. Rot allein ist 9 rechts und 2 hinten.\n- waagerecht: 4 − 9 = −5, also 5 m nach links\n- nach hinten: 9 − 2 = 7, also 7 m nach hinten\n\nGelb verschiebt um **5 m nach links und 7 m nach hinten**.\nKontrolle: 9 − 5 = 4 und 2 + 7 = 9.\n\n**D.** Start (2|3).\n- Erst Rot, dann Blau: (2|3) → (11|5) → (8|11). Das geht.\n- Erst Blau, dann Rot: (2|3) → (−1|9) → (8|11). Der Zwischenpunkt liegt **1 m links über den linken Rand hinaus**. Das ist nicht erlaubt.\n\nMalik hat insofern recht, dass die gesamte Verschiebung in beiden Reihenfolgen gleich ist (6 rechts, 8 hinten) und das rechnerische Ziel also auch. Falsch ist aber, dass die Reihenfolge völlig egal sei: Der Weg ist ein anderer, und hier darf man nur zuerst Rot und dann Blau drücken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden mit 12 von 12 BE\n\n| Teil | BE | Das hast du gezeigt |\n|---|---|---|\n| **A** | 3 / 3 | Rot vom neuen Start aus richtig abgetragen, Ziel (17 \\| 9). Gleiche Länge und Richtung, nur Start und Ziel verschieden. |\n| **B** | 3 / 3 | Direkten Weg von (3 \\| 4) nach (9 \\| 12) mit beiden Orten begründet. 5 cm gemessen und richtig in 10 m umgerechnet. |\n| **C** | 3 / 3 | Gelb richtig erschlossen: 5 m nach links und 7 m nach hinten, mit nachvollziehbarem Rechenweg und Probe. |\n| **D** | 3 / 3 | Gleiche Gesamtverschiebung in beiden Reihenfolgen begründet und erkannt, dass Blau zuerst über den linken Rand führt. |\n\nDas passt in allen Teilen zur Musterlösung. Besonders gut ist in D, dass du den Zwischenpunkt (−1 \\| 9) ausgerechnet und damit belegt hast, *warum* die Reihenfolge nicht egal ist.\n\n**Aus meiner Sicht beherrschst du „Knöpfe für den Kulissenwagen“, und es ist jetzt als bestanden gespeichert.**\n\nAls Nächstes schlage ich ein neues Thema vor: **lineare Gleichungen systematisch lösen**. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+      "expectedStateVersion": 125,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b43bdf2-ce79-5cf7-b78a-a2af97c7706d",
+      "savedMastery": 1,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "325771e1-602d-4bca-a199-a8f39a2d3dee"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 9
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Gleichungen systematisch lösen\n\nStell dir eine Balkenwaage im Gleichgewicht vor: Du darfst etwas verändern, solange du es **auf beiden Seiten gleich** machst. Mit dieser Idee bekommst du die Unbekannte Schritt für Schritt allein.\n\n### Gleich viel Holz für zwei Flugzeuge\n\nZwei Modellflugzeuge brauchen gleich viele Zentimeter Holzleiste. Für das erste schneidest du sieben gleich lange Stücke und noch $15\\,\\mathrm{cm}$. Für das zweite sind es drei solche Stücke und noch $59\\,\\mathrm{cm}$. Ein Stück ist $x$ Zentimeter lang.\n\n1. Stelle eine Gleichung auf und löse sie. Erkläre beim ersten Schritt, warum die Lösung gleich bleibt.\n2. Löse danach $6(x+2)=4x+2$.\n3. Mach beide Proben.\n\nProbier es gern direkt. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 127
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "325771e1-602d-4bca-a199-a8f39a2d3dee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.8
+   }
+  }
+ ]
+}

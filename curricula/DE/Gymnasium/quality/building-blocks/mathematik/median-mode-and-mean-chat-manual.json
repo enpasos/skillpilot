@@ -1,0 +1,1480 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "4e76520c-aaec-5ca4-81bc-d53f4f01d0f2",
+ "label": "median-mode-and-mean",
+ "title": "Median, häufigster Wert und Durchschnitt",
+ "taskId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+ "contentSha256": "sha256:b6f9710ba35e8b844d1173331d9930b47d7d7383b79a5d17af1631dbf617f52e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:63e0c0c97ec189ac74979b1f819961a2b5589f14a71e82ab4370759699d6fc06"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 19,
+  "sequence": [
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "from-fractions-to-decimals",
+   "adding-and-subtracting-fractions-and-decimals",
+   "calculating-shares-and-portions-using-fractions",
+   "average-speed-from-distance-and-time",
+   "number-sets-and-the-density-of-rational-numbers",
+   "organising-measurements-in-tables",
+   "reading-values-and-changes-from-charts",
+   "comparing-counts-and-proportions-across-groups",
+   "spotting-misleading-bars-in-charts",
+   "finding-areas-by-splitting-and-completing-shapes",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "views-and-oblique-drawings-of-solids",
+   "volume-of-cuboids-and-solids-made-from-cuboids",
+   "how-the-dimensions-of-a-cuboid-change",
+   "density-as-mass-per-unit-volume",
+   "patterns-and-relationships-in-number-sequences",
+   "the-unitary-method-and-scale",
+   "median-mode-and-mean"
+  ],
+  "leftOpen": [
+   "Diagramme mit Dezimalskalen und Kategorien lesen",
+   "Quaderdarstellungen zeichnen und verknüpfen",
+   "Kennwerte und Trends: Gleichstand und Plateau",
+   "Modalwerte in Daten erkennen und deuten"
+  ],
+  "status": "complete",
+  "turns": 292,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-6/manual/walk-manual-transcript-292.json",
+   "finalSha256": "sha256:30c2b669f49a1eed4af5e70e074071b9cee56754c2a453797809ba7e14d91ac4",
+   "sha256": "sha256:ed7d50a8223424898df73c15e1ee63156b806936a07e4f7de9b92dd9d644f82d",
+   "bytes": 1016744,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 274,
+   "firstGoalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 273
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+     "completed": true,
+     "turn": 276,
+     "conversation": 37,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+     "completed": true,
+     "turn": 280,
+     "conversation": 37,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+     "completed": true,
+     "turn": 286,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+     "completed": true,
+     "turn": 288,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 283,
+   "conversation": 37,
+   "stoppedAtGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 38,
+   "turn": 284,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:c9bd14cf94109a04d14739c80d8cd41a42f08007e0b9295c07c9fd945ed48b1e",
+    "rubricRevision": "sha256:679a4147616dc1ba4e7513dfaf040840b24eaca0592d6a13172d0b32be84b064",
+    "fingerprint": "sha256:b249a9bf2a361ae4b0a697463254d8348dc79562a524a7d4fe2152e47c05f179",
+    "passedAt": "2026-12-26T00:32:43.164520Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 289,
+   "taskCoverage": 0.955,
+   "handedInTurn": 290,
+   "evaluatedInTurn": 290,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 290,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 290,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:c9bd14cf94109a04d14739c80d8cd41a42f08007e0b9295c07c9fd945ed48b1e",
+    "rubricRevision": "sha256:679a4147616dc1ba4e7513dfaf040840b24eaca0592d6a13172d0b32be84b064",
+    "fingerprint": "sha256:b249a9bf2a361ae4b0a697463254d8348dc79562a524a7d4fe2152e47c05f179",
+    "passedAt": "2026-12-26T00:32:43.164520Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f1050f11-50bb-52ce-a406-4563ad976cc4",
+   "toTitle": "Modalwerte in Daten erkennen und deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 291,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 273,
+   "goalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 278,
+   "goalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 282,
+   "goalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 287,
+   "goalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 289,
+   "goalId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 291,
+   "goalId": "f1050f11-50bb-52ce-a406-4563ad976cc4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 37,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T00:29:36.363Z",
+   "endedAt": "2026-12-26T00:31:17.802Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 38,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T00:31:18.297Z",
+   "endedAt": "2026-12-26T00:32:58.783Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "03703b29-efd8-57e0-acf5-4381b1dc67ec": "Modalwert bestimmen und im Kontext deuten",
+  "15505229-efec-4d01-8e71-acf15f9c2424": "Arithmetisches Mittel bestimmen und deuten",
+  "2242c379-ddbb-4f03-8aed-13f49a4674e8": "Median bestimmen und mit dem arithmetischen Mittel vergleichen",
+  "616c72a4-972d-5cc0-b903-e2a24bcb150c": "Lageparameter für Datenanalysen auswählen und vergleichen",
+  "4f767401-e5fe-5f3d-91c8-db238b7f7f85": "Warten in der Mittagspause",
+  "f1050f11-50bb-52ce-a406-4563ad976cc4": "Modalwerte in Daten erkennen und deuten",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "4f265904-c805-57c3-8b40-25a1d32c7e7f": "Diagramme mit Dezimalskalen und Kategorien lesen"
+ },
+ "cost": {
+  "coachUsd": 0.8201,
+  "learnerUsd": 0.117,
+  "totalUsd": 0.9371
+ },
+ "startedAt": "2026-12-26T00:29:36.363Z",
+ "finishedAt": "2026-12-26T00:32:58.783Z",
+ "transcript": [
+  {
+   "index": 273,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modalwert bestimmen und im Kontext deuten\n\nDer **Modalwert** ist die Antwort oder der Wert, der in den Daten am häufigsten vorkommt. Mehrere Werte können gleichauf vorne liegen, und manchmal sticht auch keiner heraus.\n\n**Wie alt sind die Vorleser?**\n\nFür einen Lesewettbewerb melden sich acht Kinder an. Sie sind $11$, $12$, $10$, $11$, $12$, $13$, $11$ und $12$ Jahre alt.\n\n**a)** Zähle, wie oft jedes Alter vorkommt.\n\n**b)** Paul sagt: „Der Modalwert ist $3$.“ Was hat er verwechselt, und was ist richtig?\n\n**c)** In einer zweiten Gruppe sind vier Kinder $10$, $11$, $12$ und $13$ Jahre alt. Was lässt sich dort über den Modalwert sagen?\n\n**d)** Nun sollen für jede Gruppe Bücher ausgesucht werden. Was bedeuten deine Ergebnisse dafür?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+      "expectedStateVersion": 191,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 192
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 192,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "15505229-efec-4d01-8e71-acf15f9c2424"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+      "expectedStateVersion": 192,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 274,
+   "conversation": 37,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modalwert bestimmen und im Kontext deuten\n\n**In dieser Einheit ist 1 Lernkarte fällig.** Möchtest du mit ihr anfangen?\n\nOder wir starten direkt mit dem Modalwert. Hier geht es um die Frage, was in einer Datenmenge am häufigsten vorkommt. Probier dafür gern schon mal das hier:\n\n> Zehn Kinder nennen ihre Lieblingsfarbe: Blau, Rot, Grün, Blau, Gelb, Blau, Rot, Grün, Blau, Rot.\n\n**Was ist hier wohl der Modalwert, und wie kommst du darauf?** Wenn dir der Begriff noch neu ist, sag einfach Bescheid, dann erkläre ich ihn dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 192,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "15505229-efec-4d01-8e71-acf15f9c2424"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+      "expectedStateVersion": 192,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 275,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Modalwert ist, glaube ich, der Wert, der am häufigsten vorkommt. Ich zähle: Blau 4-mal (1., 4., 6., 9.), Rot 3-mal, Grün 2-mal, Gelb 1-mal, zusammen 10. Also ist der Modalwert Blau.",
+   "coach": [
+    "**Richtig, der Modalwert ist Blau.** Deine Erklärung passt, und mit der Probe „zusammen 10“ hast du geprüft, dass keine Antwort fehlt. Gut ist auch, dass du „Blau“ nennst und nicht „4“: Die 4 sagt nur, wie oft Blau vorkommt.\n\nJetzt zwei etwas kniffligere Fälle. Für ein Schulfest werden zwei Klassen gefragt, welchen Stand sie sich am meisten wünschen:\n\n| Stand | Klasse 6a | Klasse 6b |\n|---|---:|---:|\n| Waffeln | 9 | 6 |\n| Pizza | 9 | 6 |\n| Obstspieße | 4 | 6 |\n| Popcorn | 2 | 6 |\n\n1. **Was ist in der 6a der Modalwert, und was in der 6b?** Begründe kurz.\n2. **Was bedeuten deine Ergebnisse jeweils für die Planung der Stände?**\n3. Mia sagt: „In der 6a wünschen sich die meisten Kinder Waffeln.“ **Stimmt das?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 276,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Modalwerte**\n- **6a:** Waffeln und Pizza kommen beide 9-mal vor, öfter als alles andere. Es gibt also zwei Modalwerte: Waffeln und Pizza.\n- **6b:** Alle vier Stände haben 6 Stimmen. Keiner kommt häufiger vor als die anderen, deshalb würde ich sagen, es gibt keinen sinnvollen Modalwert. Ich bin aber nicht sicher, ob man auch sagen darf, dass alle vier Modalwerte sind.\n\nProbe: 6a: 9 + 9 + 4 + 2 = 24, 6b: 6 + 6 + 6 + 6 = 24.\n\n**2. Planung**\n- **6a:** Waffel- und Pizzastand sind am beliebtesten, die sollte man zuerst einplanen.\n- **6b:** Hier hilft der Modalwert bei der Entscheidung nicht, weil alle Stände gleich beliebt sind. Man müsste nach etwas anderem entscheiden, z. B. nach Kosten oder Aufwand, oder noch mal abstimmen.\n\n**3. Mia**\nDas stimmt nicht. Pizza wurde genauso oft gewählt wie Waffeln. Außerdem sind 9 von 24 weniger als die Hälfte (das wären 12), also wünschen sich nicht „die meisten Kinder“ Waffeln. Richtig wäre: „Waffeln gehören mit Pizza zu den am häufigsten gewählten Ständen.“",
+   "coach": [
+    "**Alle drei Antworten stimmen.**\n\n- **Modalwerte:** Du hast in der 6a beide genannt und für die 6b erkannt, dass keine Antwort heraussticht.\n- **Planung:** Du hast beides richtig auf die Stände übertragen, auch dass bei der 6b etwas anderes entscheiden muss.\n- **Mia:** Dein zweites Argument ist besonders wichtig: 9 von 24 sind weniger als die Hälfte. „Am häufigsten“ heißt nicht „die meisten“.\n\n**Zu deiner Frage zur 6b:** In der Schule sagt man hier meist „Es gibt keinen eindeutigen Modalwert“, so wie du. Manche Bücher nennen auch alle vier Modalwerte. Für die Planung kommt dasselbe heraus: Kein Stand hat einen Vorsprung.\n\n**Damit hast du das Lernziel „Modalwert bestimmen und im Kontext deuten“ gemeistert, und es ist gespeichert.** 🎉\n\nJetzt sind **2 Lernkarten** dieser Einheit fällig. Danach wäre als nächstes Thema „Arithmetisches Mittel bestimmen und deuten“ dran. **Möchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+      "expectedStateVersion": 192,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "03703b29-efd8-57e0-acf5-4381b1dc67ec",
+      "savedMastery": 1,
+      "stateVersion": 193,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "15505229-efec-4d01-8e71-acf15f9c2424"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 277,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet, **2 sind fällig**. Bearbeite sie direkt im Kartenfenster. Wenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit dem arithmetischen Mittel los.\n\nFalls bei dir kein Kartenfenster zu sehen ist, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j6",
+      "expectedStateVersion": 193,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 193,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 278,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arithmetisches Mittel bestimmen und deuten\n\nNach dem häufigsten Wert geht es jetzt um den **Durchschnitt**, mathematisch „arithmetisches Mittel“. Probier zuerst deine eigene Idee aus:\n\n> Drei Freundinnen haben Kastanien gesammelt: Lea **8**, Sofie **3** und Nele **10**. Sie wollen so teilen, dass alle gleich viele haben.\n\n**Wie viele Kastanien bekommt jede, wie rechnest du das, und was sagt diese Zahl aus?**\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 195,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "15505229-efec-4d01-8e71-acf15f9c2424"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+      "expectedStateVersion": 195,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 196
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 196,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4f265904-c805-57c3-8b40-25a1d32c7e7f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+      "expectedStateVersion": 196,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 279,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Jede bekommt **7 Kastanien**.\n\n**Rechnung:** Zuerst lege ich alle zusammen: 8 + 3 + 10 = 21. Dann teile ich auf 3 Mädchen auf: 21 : 3 = 7.\n\n**Probe:** 3 · 7 = 21. Lea gibt 1 ab und Nele gibt 3 ab, das sind 4. Sofie bekommt genau diese 4 (3 + 4 = 7).\n\n**Bedeutung:** Die 7 ist der Durchschnitt. So viele hätte jede, wenn alle gleich viel gesammelt hätten. Es heißt aber nicht, dass wirklich eine genau 7 gesammelt hat.",
+   "coach": [
+    "**Alles richtig.** Du hast sauber gerechnet: erst die Summe, dann durch die Anzahl. Deine Probe mit dem Umverteilen zeigt genau, was beim Mittel passiert. Und du hast richtig erkannt, dass keine wirklich 7 Kastanien gesammelt haben muss.\n\nJetzt eine Aufgabe, die etwas weiter geht:\n\n> **Waffeln an fünf Tagen**\n> Ein Kiosk verkauft von Montag bis Freitag **22, 25, 0, 27 und 16** Waffeln.\n\n1. Berechne das arithmetische Mittel und erkläre in einem Satz, was es bedeutet.\n2. Ida teilt durch 4, „weil am Mittwoch nichts verkauft wurde“. Was sagst du dazu?\n3. In der nächsten Woche ist das Mittel an fünf Tagen **20**. Wie viele Waffeln sind das zusammen?\n4. In einer Tabellenkalkulation stehen die fünf Zahlen in den Zellen `B1` bis `B5`. Was tippst du ein, damit das Programm das Mittel berechnet?\n5. Was würde das Programm ausrechnen, wenn jemand die Zelle für den Mittwoch einfach leer lässt?\n\nFalls du mit Tabellenkalkulation noch nichts gemacht hast, sag es ruhig. Dann erkläre ich dir das."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 280,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittel**\n22 + 25 + 0 + 27 + 16 = 90, und 90 : 5 = **18**.\nWären an allen fünf Tagen gleich viele Waffeln verkauft worden und insgesamt genauso viele, dann wären es 18 pro Tag gewesen.\nProbe: 5 · 18 = 90. Die Abweichungen von 18 sind +4, +7, −18, +9 und −2, zusammen 0.\n\n**2. Ida**\nDas ist falsch, wenn man das Mittel für alle fünf Tage will. Am Mittwoch wurden 0 Waffeln verkauft, und die 0 ist auch ein Wert. Der Tag zählt also mit, und man teilt durch 5. Ida bekäme 90 : 4 = 22,5. Das wäre nur das Mittel für die vier Tage, an denen etwas verkauft wurde. (Anders wäre es vielleicht, wenn der Kiosk am Mittwoch geschlossen war. Dann müsste man aber dazusagen, dass es das Mittel pro Öffnungstag ist.)\n\n**3. Nächste Woche**\nHier rechne ich rückwärts: 5 · 20 = **100 Waffeln**.\n\n**4. Tabellenkalkulation**\nIch habe es in LibreOffice Calc ausprobiert: 22, 25, 0, 27 und 16 in `B1` bis `B5`, dann in `B6` `=MITTELWERT(B1:B5)` eingegeben. Es zeigt **18**.\n\n**5. Leere Zelle**\nIch habe `B3` gelöscht, dann zeigt `B6` **22,5**. Das Programm überspringt die leere Zelle und rechnet 90 : 4, also wie Ida. Deshalb muss man beim Mittwoch wirklich eine 0 eintippen.",
+   "coach": [
+    "**Alle fünf Teile sind richtig, sehr gründlich gearbeitet.**\n\n- **Mittel:** 90 : 5 = 18 stimmt, und du hast die Bedeutung gut erklärt. Dass die Abweichungen zusammen 0 ergeben, ist eine starke Probe.\n- **Ida:** Du hast begründet, warum die 0 mitzählt. Und du hast genau gesehen, wann etwas anderes gelten könnte: Bei einem geschlossenen Kiosk wäre es das Mittel pro Öffnungstag.\n- **Rückwärts:** 5 · 20 = 100 ✓\n- **Tabellenkalkulation:** `=MITTELWERT(B1:B5)` passt. Du hast auch selbst herausgefunden, dass eine leere Zelle übersprungen wird, eine eingetragene 0 aber nicht.\n\n**Damit hast du „Arithmetisches Mittel bestimmen und deuten“ gemeistert, und es ist gespeichert.** 🎉\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme der **Median** und sein Vergleich mit dem Mittel. **Möchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+      "expectedStateVersion": 196,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "15505229-efec-4d01-8e71-acf15f9c2424",
+      "savedMastery": 1,
+      "stateVersion": 197,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2242c379-ddbb-4f03-8aed-13f49a4674e8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 281,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist gestartet, **1 ist fällig**. Bearbeite sie im Kartenfenster und schreib danach wieder **„weiter“**, dann geht es mit dem **Median** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j6",
+      "expectedStateVersion": 197,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 197,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 282,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Median bestimmen und mit dem arithmetischen Mittel vergleichen\n\nDas Mittel kennst du jetzt. Es hat aber eine Schwäche, die du hier entdecken kannst:\n\n> Fünf Kinder erzählen, wie viel Taschengeld sie im Monat bekommen: **12 €, 10 €, 60 €, 8 €, 10 €**.\n\n1. Berechne das arithmetische Mittel. **Beschreibt es gut, was diese Kinder üblicherweise bekommen?**\n2. Der **Median** ist ein anderer Wert, der „in der Mitte“ liegt. **Wie würdest du ihn hier finden?** Rate ruhig.\n\nWenn du den Median lieber erst erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 198,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2242c379-ddbb-4f03-8aed-13f49a4674e8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+      "expectedStateVersion": 198,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 199
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 199,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4f265904-c805-57c3-8b40-25a1d32c7e7f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+      "expectedStateVersion": 199,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 283,
+   "conversation": 37,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weiterlernen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit **„Lernen starten“**. Bis bald und schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 284,
+   "conversation": 38,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Median bestimmen und mit dem arithmetischen Mittel vergleichen\n\nDie Frage dahinter: **Welche Zahl beschreibt am besten, was in einer Datenreihe „normal“ ist?** Das arithmetische Mittel kennst du schon. Jetzt kommt ein zweiter Wert dazu, und du lernst zu entscheiden, welcher wann mehr aussagt.\n\nProbier es gleich mit deiner eigenen Idee aus:\n\nFünf Kinder zählen, wie viele Minuten sie für den Schulweg brauchen:\n\n$$12,\\quad 8,\\quad 55,\\quad 10,\\quad 15$$\n\nDas arithmetische Mittel ist $100 : 5 = 20$ Minuten.\n\n**Findest du, dass 20 Minuten einen typischen Schulweg in dieser Gruppe gut beschreiben? Warum, und welche Zahl würdest du stattdessen nehmen?**\n\nDu darfst einfach vermuten. Wenn dir der Median noch neu ist, sag „erklär mir das“. Falls du an diesem Thema schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 199,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4f265904-c805-57c3-8b40-25a1d32c7e7f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+      "expectedStateVersion": 199,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 285,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, 20 Minuten finde ich nicht typisch, weil vier von den fünf Kindern weniger als 20 Minuten brauchen und nur die 55 den Wert so hochzieht. Ich würde eher 12 Minuten nehmen, denn das steht in der Mitte, wenn man die Zahlen ordnet (8, 10, 12, 15, 55).",
+   "coach": [
+    "Genau richtig. Dein Wert, die mittlere Zahl der **geordneten** Reihe, heißt **Median**. Du hast auch den Grund erkannt: Die 55 liegt weit weg von den anderen (ein **Ausreißer**) und zieht das Mittel nach oben. Den Median stört das kaum, weil für ihn nur die Position in der Mitte zählt.\n\nJetzt eine neue Aufgabe, bei der etwas anders ist als eben:\n\n**Üben für den Wettbewerb**\n\nSechs Kinder notieren, wie viele Minuten sie an einem Tag das Vorlesen geübt haben:\n\n$$25,\\quad 10,\\quad 86,\\quad 20,\\quad 15,\\quad 24$$\n\n1. Bestimme den Median und das arithmetische Mittel.\n2. Welcher Wert beschreibt das übliche Üben hier besser? Begründe.\n3. Dann stellt sich heraus: Die 86 war ein Schreibfehler, richtig ist 26. Wie ändern sich beide Werte, und warum?\n\nSchreib deinen Rechenweg mit auf. Wenn du an einer Stelle hängst, sag einfach Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 286,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zuerst ordne ich die Zahlen: 10, 15, 20, 24, 25, 86.\nEs sind sechs Werte, also gibt es keine einzelne mittlere Zahl. Ich nehme die Mitte zwischen der 3. und 4. Zahl: Median = (20 + 24) : 2 = **22 Minuten**.\nMittel: 10 + 15 + 20 + 24 + 25 + 86 = 180, und 180 : 6 = **30 Minuten**.\n\n**2.** Der Median passt besser. Fünf von sechs Kindern haben weniger als 30 Minuten geübt, nur die 86 zieht das Mittel so weit nach oben. 22 liegt dagegen mitten bei den meisten Werten.\n\n**3.** Neue geordnete Reihe: 10, 15, 20, 24, 25, 26.\nMedian: (20 + 24) : 2 = **22**, er bleibt also gleich. Die falsche und die richtige Zahl liegen beide oberhalb der Mitte, deshalb ändern sich die 3. und 4. Zahl nicht.\nMittel: 180 − 60 = 120, und 120 : 6 = **20**. Es sinkt um 10 Minuten, weil beim Mittel jeder Wert mitgerechnet wird und die 60 Minuten zu viel auf sechs Kinder verteilt waren (60 : 6 = 10).",
+   "coach": [
+    "Alles richtig, und zwar in allen drei Teilen:\n\n- **Median bei sechs Werten:** Du hast erst geordnet und dann die Mitte zwischen der 3. und 4. Zahl genommen.\n- **Vergleich:** Deine Begründung mit dem Ausreißer 86 trifft genau den Punkt.\n- **Berichtigung:** Du hast nicht nur neu gerechnet, sondern auch erklärt, *warum* der Median gleich bleibt und das Mittel um genau 10 Minuten sinkt.\n\nDamit ist **„Median bestimmen und mit dem arithmetischen Mittel vergleichen“** aus meiner Sicht gemeistert und gespeichert. 🎉\n\nIn dieser Einheit sind gerade **2 Lernkarten fällig**. Danach wäre als nächstes Thema „Lageparameter für Datenanalysen auswählen und vergleichen“ dran.\n\n**Magst du zuerst die 2 Karten machen?** Du kannst auch direkt zum neuen Thema gehen oder noch Fragen zum Median stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+      "expectedStateVersion": 199,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2242c379-ddbb-4f03-8aed-13f49a4674e8",
+      "savedMastery": 1,
+      "stateVersion": 200,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "616c72a4-972d-5cc0-b903-e2a24bcb150c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 287,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lageparameter für Datenanalysen auswählen und vergleichen\n\nModalwert, Median und Mittel kannst du alle schon. Neu ist die Entscheidung, **welchen davon du nimmst**. „Lageparameter“ ist einfach der Sammelname für die drei. Welcher passt, hängt davon ab, **welche Frage** man beantworten will.\n\n**Drei Fragen der Redaktion**\n\nZu fünf Artikeln im Internet hat eine Schülerzeitung so viele Kommentare bekommen:\n\n$$7,\\quad 4,\\quad 40,\\quad 5,\\quad 4$$\n\nBestimme zuerst Modalwert, Median und arithmetisches Mittel. Wähle dann für jede Frage den passenden Lageparameter und begründe deine Wahl:\n\n1. Wie viele Kommentare bekommt ein Artikel hier üblicherweise?\n2. Die Redaktion will alle Kommentare zu zehn solchen Artikeln lesen. Mit wie vielen muss sie rechnen?\n3. Die Kinder stimmen ab, ob der nächste Artikel von Sport, Musik oder Tieren handelt. Welcher Lageparameter passt zu dieser Abstimmung?\n\nProbier es einfach aus. Wenn du bei einer Frage unsicher bist, erkläre ich dir den Gedanken dahinter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+      "expectedStateVersion": 200,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 201
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 201,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4f265904-c805-57c3-8b40-25a1d32c7e7f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+      "expectedStateVersion": 201,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 288,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zuerst ordne ich die Zahlen: 4, 4, 5, 7, 40.\n\n- **Modalwert:** 4, weil sie als einzige zweimal vorkommt.\n- **Median:** 5, die 3. von fünf Zahlen.\n- **Mittel:** 4 + 4 + 5 + 7 + 40 = 60, und 60 : 5 = 12.\n\n**1.** Ich nehme den **Median, also 5 Kommentare**. Die 40 ist ein Ausreißer und zieht das Mittel auf 12, obwohl vier von fünf Artikeln höchstens 7 Kommentare haben. Der Modalwert 4 läge auch nah dran, aber dass 4 gerade zweimal vorkommt, ist bei so wenigen Zahlen eher Zufall.\n\n**2.** Hier nehme ich das **Mittel**: 10 · 12 = **120 Kommentare**. Es geht um die Gesamtzahl, und im Mittel steckt jeder Kommentar mit drin, auch die vom Ausreißer. Mit dem Median käme ich nur auf 50, das wäre wahrscheinlich zu wenig. Sicher sind die 120 aber nicht, es ist nur eine Schätzung, weil es stark davon abhängt, ob wieder so ein 40er-Artikel dabei ist.\n\n**3.** Hier passt der **Modalwert**, also das Thema mit den meisten Stimmen. Sport, Musik und Tiere sind keine Zahlen, man kann sie weder addieren noch der Größe nach ordnen. Deshalb gehen Mittel und Median nicht.",
+   "coach": [
+    "Alles richtig, und gut begründet:\n\n- **Die drei Werte:** Modalwert 4, Median 5 und Mittel 12 stimmen.\n- **Das Übliche:** Du hast den Median genommen, weil der Ausreißer 40 das Mittel hochzieht.\n- **Die Gesamtmenge:** Du hast trotz Ausreißer das Mittel gewählt. Stark ist auch dein Hinweis, dass 120 nur eine Schätzung ist.\n- **Die Abstimmung:** Bei Wörtern geht nur der Modalwert, genau aus deinem Grund.\n\nDamit ist **„Lageparameter für Datenanalysen auswählen und vergleichen“** aus meiner Sicht gemeistert und gespeichert. 🎉\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach käme die Abschlussprüfung „Warten in der Mittagspause“, bei der du Wartezeiten an einem Kiosk auswertest.\n\n**Möchtest du zuerst die 2 Karten machen?** Du kannst auch direkt zur Prüfung gehen oder noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+      "expectedStateVersion": 201,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "616c72a4-972d-5cc0-b903-e2a24bcb150c",
+      "savedMastery": 1,
+      "stateVersion": 202,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4f767401-e5fe-5f3d-91c8-db238b7f7f85"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 289,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Warten in der Mittagspause\n\nDas ist eine Prüfung mit **maximal 15 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Nachricht** ab. Hinweise und Rückmeldungen gibt es erst nach der Abgabe. Stichworte genügen, und du kannst alles als Text schreiben.\n\n---\n\nNele fragt für die Schülerzeitung acht Kinder, wie viele Minuten sie mittags am Kiosk gewartet haben. Sie notiert $4$, $3$, $7$, $3$, $27$, $6$, $10$ und $4$.\n\n**A.** Was lässt sich über den Modalwert der acht Zeiten sagen? Begründe kurz.\n\n**B.** Nele will schreiben: „Die meisten dieser Kinder haben $3$ Minuten gewartet.“ Passt das? Begründe damit, wie viele der acht Kinder $3$ Minuten gewartet haben.\n\n**C.** Ein neuntes Kind antwortet. Jetzt ist das arithmetische Mittel aller neun Zeiten $10$ Minuten. Wie lange hat das neunte Kind gewartet? Zeige deinen Weg.\n\n**D.** Nele schreibt über die ersten acht Kinder: „Etwa die Hälfte hat länger gewartet, als das arithmetische Mittel angibt.“ Stimmt das? Würde der Satz stimmen, wenn darin der Median stünde? Begründe beides mit Zahlen.\n\n**E.** Der Kiosk verkauft von Montag bis Freitag $40$, $50$, $45$, $45$ und $120$ Becher Kakao. So ist es jede Woche. Jonas soll für $20$ Schultage bestellen. Er sagt: „Die $120$ ist ein Ausreißer, also nehme ich den Median. Wir brauchen $20 \\cdot 45 = 900$ Becher.“ Was hältst du davon? Welcher Lagewert passt hier? Begründe und berechne die Bestellung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+      "expectedStateVersion": 202,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 203
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 203,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4f265904-c805-57c3-8b40-25a1d32c7e7f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 290,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Geordnet: 3, 3, 4, 4, 6, 7, 10, 27.\nEs gibt nicht nur einen Modalwert, sondern zwei: **3 und 4**. Beide kommen je zweimal vor, alle anderen Zeiten nur einmal.\n\n**B.** Nein, der Satz passt nicht. Nur **2 von 8** Kindern haben 3 Minuten gewartet, also ein Viertel. „Die meisten“ müssten mehr als die Hälfte sein, also mindestens 5. Die 3 ist zwar ein Modalwert (zusammen mit der 4), aber „häufigster Wert“ heißt nicht „die Mehrheit“.\n\n**C.** Summe der acht Zeiten: 3 + 3 + 4 + 4 + 6 + 7 + 10 + 27 = 64.\nBei neun Kindern mit Mittel 10 muss die Summe 9 · 10 = 90 sein.\n90 − 64 = 26. Das neunte Kind hat **26 Minuten** gewartet.\nProbe: 90 : 9 = 10 ✓\n\n**D.** Mittel der acht Kinder: 64 : 8 = 8 Minuten. Länger als 8 Minuten haben nur 2 Kinder gewartet (10 und 27), das ist ein Viertel. Der Satz **stimmt also nicht**. Die 27 zieht das Mittel nach oben.\nMedian: (4 + 6) : 2 = 5 Minuten. Länger als 5 Minuten haben 4 Kinder gewartet (6, 7, 10, 27), das ist genau die Hälfte. Mit dem Median **stimmt der Satz**.\n\n**E.** Jonas liegt falsch. Die 120 ist hier kein Fehler und kein einmaliger Zufall, sie kommt jede Woche vor (freitags). Für die Bestellung zählt die Gesamtmenge, deshalb passt das **arithmetische Mittel**.\nMittel: (40 + 50 + 45 + 45 + 120) : 5 = 300 : 5 = 60 Becher pro Tag.\nBestellung: 20 · 60 = **1200 Becher**.\nProbe: 20 Schultage sind 4 Wochen, und 4 · 300 = 1200 ✓\nMit Jonas' 900 Bechern würden 300 Becher fehlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten: Prüfung bestanden!** 🎉 „Warten in der Mittagspause“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Modalwert | 3 / 3 | Beide Modalwerte 3 und 4, jeweils zweimal |\n| **B** „Die meisten“ | 3 / 3 | Satz abgelehnt, weil nur 2 von 8 Kindern 3 Minuten gewartet haben |\n| **C** Neuntes Kind | 3 / 3 | Über die Summe 90 zu 26 Minuten, mit Probe |\n| **D** Mittel oder Median | 3 / 3 | Mittel 8, Median 5, und bei beiden abgezählt, wie viele länger gewartet haben |\n| **E** Kakaobestellung | 3 / 3 | Jonas widersprochen, Mittel gewählt, 1200 Becher |\n\nDein Weg passt zur Musterlösung. Besonders gut ist in **E** dein Argument, dass die 120 jede Woche vorkommt und deshalb dazugehört. Ein auffälliger Wert ist also nicht automatisch einer, den man weglassen darf.\n\nIn der Einheit sind **2 Lernkarten fällig**. Danach wäre die Prüfung „Modalwerte in Daten erkennen und deuten“ dran.\n\n**Möchtest du zuerst die 2 Karten machen?** Du kannst auch direkt weitermachen oder noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+      "expectedStateVersion": 203,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4f767401-e5fe-5f3d-91c8-db238b7f7f85",
+      "savedMastery": 1,
+      "stateVersion": 204,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4f265904-c805-57c3-8b40-25a1d32c7e7f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 291,
+   "conversation": 38,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das freut mich! Ich möchte gern weiterlernen und direkt mit dem nächsten Thema anfangen: **„Modalwerte in Daten erkennen und deuten“**.",
+   "coach": [
+    "Dein aktives Lernziel: Modalwerte in Daten erkennen und deuten\n\nDas ist wieder eine Prüfung, mit **maximal 8 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Nachricht** ab. Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\nBei drei Klassenumfragen wurden folgende Werte notiert.\n\n- **Datensatz A**, gelesene Bücher im Monat: $1, 2, 2, 2, 3, 4, 2$\n- **Datensatz B**, Schuhgrößen: $37, 38, 37, 38, 39, 40$\n- **Datensatz C**, Anzahl Geschwister: $0, 1, 2, 3, 4$\n\n1. Bestimme für jeden Datensatz den Modalwert oder die Modalwerte. (3 BE)\n2. Erkläre für Datensatz B, warum es nicht nur einen Modalwert gibt. (2 BE)\n3. Erkläre für Datensatz C, warum kein eindeutiger Modalwert vorliegt. (1 BE)\n4. Deute den Befund aus Datensatz A in einem vollständigen Satz im Kontext. (2 BE)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f1050f11-50bb-52ce-a406-4563ad976cc4",
+      "expectedStateVersion": 204,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 205
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 205,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1050f11-50bb-52ce-a406-4563ad976cc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4f265904-c805-57c3-8b40-25a1d32c7e7f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f1050f11-50bb-52ce-a406-4563ad976cc4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,1229 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ca30ffd1-b3d1-558c-a8a3-b0ad8ea9416e",
+ "label": "estimating-probabilities-from-experiments",
+ "title": "Chancen aus Versuchen schätzen",
+ "taskId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+ "contentSha256": "sha256:c6adb9a1d0eb0a14875b1852a1af62d1ada473c8438d01a6ebde9d7c2c9b7b8b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 224,
+   "firstGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 223
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+     "completed": true,
+     "turn": 226,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e02976ad-71fc-5929-b764-df7630269c47",
+     "completed": true,
+     "turn": 232,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+     "completed": true,
+     "turn": 234,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 229,
+   "conversation": 29,
+   "stoppedAtGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 230,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b949dee3a12fe02bfd414141d9bafc0d5ab2f88644956e68d49446eaa99c3847",
+    "rubricRevision": "sha256:df33b97dd414cc5b3e3b7acaa6702bc63ed4f0c78d50b7ca10cf915cd8a86890",
+    "fingerprint": "sha256:427bc6ecf38961b995bf548511241e0f319e260ee39f0cfd36ed58c0efaa0291",
+    "passedAt": "2026-12-26T01:30:34.865138Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 235,
+   "taskCoverage": 0.968,
+   "handedInTurn": 236,
+   "evaluatedInTurn": 236,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 236,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 236,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b949dee3a12fe02bfd414141d9bafc0d5ab2f88644956e68d49446eaa99c3847",
+    "rubricRevision": "sha256:df33b97dd414cc5b3e3b7acaa6702bc63ed4f0c78d50b7ca10cf915cd8a86890",
+    "fingerprint": "sha256:427bc6ecf38961b995bf548511241e0f319e260ee39f0cfd36ed58c0efaa0291",
+    "passedAt": "2026-12-26T01:30:34.865138Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+   "toTitle": "Lage- und Winkelbeziehungen am Kreis begründen und nutzen",
+   "to": {
+    "block": "thales-circle-as-the-locus-of-right-angles",
+    "unitId": "7d45a18a-5aa8-598b-8dea-5306dd6970e6"
+   },
+   "turn": 237,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 223,
+   "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 228,
+   "goalId": "e02976ad-71fc-5929-b764-df7630269c47",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 233,
+   "goalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 235,
+   "goalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 237,
+   "goalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:28:09.471Z",
+   "endedAt": "2026-12-26T01:29:10.224Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:29:10.727Z",
+   "endedAt": "2026-12-26T01:30:53.173Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3019e775-1420-510f-850b-5a29acc47a64": "Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben",
+  "e02976ad-71fc-5929-b764-df7630269c47": "Zufallsexperimente planen und durchführen",
+  "8823e26e-694c-581b-9adf-4db7db6f43c9": "Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen",
+  "172ba345-3523-517c-b9a1-a0abd8883d8d": "Der gezinkte Würfel fürs Theater",
+  "21342eb9-9cfd-4fbf-b28e-60aa2b48f702": "Lage- und Winkelbeziehungen am Kreis begründen und nutzen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "af96c2fc-194e-55af-ac0f-8afda17bf3cd": "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+ },
+ "cost": {
+  "coachUsd": 0.6602,
+  "learnerUsd": 0.082,
+  "totalUsd": 0.7422
+ },
+ "startedAt": "2026-12-26T01:28:09.471Z",
+ "finishedAt": "2026-12-26T01:30:53.173Z",
+ "transcript": [
+  {
+   "index": 223,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben\n\n**Kurz erklärt am Glücksrad:** Ein Rad hat die Felder 1 bis 8, und du notierst die gedrehte Zahl.\n\n- **Ergebnis:** das, was bei einem Versuch herauskommt, z. B. 7.\n- **Ergebnismenge Ω:** alle möglichen Ergebnisse, also Ω = {1, 2, 3, 4, 5, 6, 7, 8}.\n- **Ereignis:** eine Menge von Ergebnissen, die zu einer Frage passt. „Mindestens 6“ ist E = {6, 7, 8}. Kommt die 7, ist E **eingetreten**, bei der 4 nicht.\n\n**Jetzt du: Eine Karte aus dem Wort THEATER**\n\nFür ein Bühnenbild stehen die Buchstaben des Wortes THEATER auf sieben gleichen Karten. Eine Karte wird blind gezogen, und der Buchstabe wird aufgeschrieben.\n\n1. Gib die Ergebnismenge Ω an. Nele hat sieben Ergebnisse gezählt. Was hat sie übersehen?\n2. Schreibe zwei Ereignisse als Mengen:\n   - F: „Der Buchstabe ist ein Selbstlaut.“\n   - G: „Der Buchstabe kommt im Wort mehrmals vor.“\n3. Gezogen wird ein T. Welche der beiden Ereignisse sind eingetreten?\n4. Beschreibe das Ereignis {H, A, R} in Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+      "expectedStateVersion": 156,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 157
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 157,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8823e26e-694c-581b-9adf-4db7db6f43c9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+      "expectedStateVersion": 157,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 224,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben\n\nEs gehört zum Abschnitt „Chancen aus Versuchen schätzen“. Bevor man Chancen schätzen kann, muss klar sein, was bei einem Versuch überhaupt passieren kann.\n\n**Das Beispiel:** Auf dem Schulfest steht ein Glücksrad mit acht gleich großen Feldern, nummeriert von 1 bis 8. Die Felder 1 bis 5 sind rot, 6 und 7 sind blau, 8 ist grün. Du drehst einmal. Was möglich ist, weißt du vorher, aber nicht, was kommt. So etwas heißt **Zufallsexperiment**.\n\n**Probier es zuerst mit deiner eigenen Idee:**\n\n1. Du schreibst nach dem Drehen nur die **Farbe** auf. Welche Ergebnisse sind möglich?\n2. Du schreibst stattdessen die **Zahl** auf und fragst dich: „Kommt mindestens eine 6?“ Bei welchen Ergebnissen lautet die Antwort Ja?\n\nSchreib einfach, was du denkst, auch wenn du unsicher bist. Wenn dir Begriffe wie *Ergebnismenge* oder *Ereignis* noch nichts sagen, erkläre ich sie dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 157,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8823e26e-694c-581b-9adf-4db7db6f43c9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+      "expectedStateVersion": 157,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 225,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Bei der Farbe sind drei Ergebnisse möglich: rot, blau und grün. Man kann das als Menge schreiben: {rot, blau, grün}.\n\n2. „Mindestens eine 6“ heißt 6 oder mehr. Die Antwort ist also bei 6, 7 und 8 Ja, als Menge {6, 7, 8}. Zur Kontrolle: 5 ist kleiner als 6 und zählt nicht, die 6 selbst zählt mit.",
+   "coach": [
+    "Beides stimmt, und du hast auch gut begründet, warum die 6 dazugehört und die 5 nicht.\n\nDie Fachbegriffe dazu:\n\n- Deine Menge {rot, blau, grün} ist die **Ergebnismenge** Ω (gelesen „Omega“). Jede Farbe steht nur einmal darin, auch wenn mehrere Felder rot sind.\n- {6, 7, 8} ist ein **Ereignis**: eine Zusammenfassung der Ergebnisse, bei denen die Antwort Ja lautet. Es **tritt ein**, wenn das Ergebnis des Versuchs darin liegt.\n\n**Jetzt eine neue Situation:**\n\nFür ein Bühnenbild stehen die Buchstaben des Wortes **THEATER** auf sieben gleichen Karten. Eine Karte wird blind gezogen, und der Buchstabe wird aufgeschrieben.\n\n1. Gib die Ergebnismenge Ω an.\n2. Nele hat sieben Ergebnisse gezählt. Was hat sie übersehen?\n3. Schreibe diese zwei Ereignisse als Mengen:\n   - F: „Der Buchstabe ist ein Selbstlaut.“\n   - G: „Der Buchstabe kommt im Wort mehrmals vor.“\n4. Gezogen wird ein T. Welche der beiden Ereignisse sind eingetreten?\n5. Beschreibe das Ereignis {H, A, R} in Worten, sodass genau diese drei Buchstaben passen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 226,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ω = {T, H, E, A, R}\n\n2. Nele hat die Karten gezählt, nicht die verschiedenen Buchstaben. T und E stehen jeweils zweimal im Wort, als Ergebnis zählt jeder Buchstabe aber nur einmal. Deshalb sind es 5 Ergebnisse und nicht 7 (7 Karten − 2 doppelte = 5).\n\n3. F = {E, A}, denn die Selbstlaute im Wort sind E und A.  \nG = {T, E}, denn nur T und E kommen mehrmals vor.\n\n4. T liegt nicht in F, weil es kein Selbstlaut ist. T liegt in G. Also ist nur G eingetreten.\n\n5. „Der Buchstabe kommt im Wort genau einmal vor.“ Zur Kontrolle: H, A und R stehen je einmal da, T und E je zweimal. Es passen also genau diese drei.",
+   "coach": [
+    "Alle fünf Teile stimmen. Stark ist vor allem, dass du Karten und Ergebnisse sauber trennst, und deine Beschreibung „kommt genau einmal vor“ trifft genau H, A und R. Auch bei Teil 4 hast du richtig entschieden, dass mit dem T nur G eingetreten ist.\n\n**Damit ist das Lernziel „Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben“ aus meiner Sicht erreicht und gespeichert.**\n\nIn dieser Einheit ist außerdem **1 Lernkarte** fällig. Danach ginge es mit „Zufallsexperimente planen und durchführen“ weiter.\n\nMöchtest du jetzt die Karte machen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3019e775-1420-510f-850b-5a29acc47a64",
+      "expectedStateVersion": 157,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3019e775-1420-510f-850b-5a29acc47a64",
+      "savedMastery": 1,
+      "stateVersion": 158,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e02976ad-71fc-5929-b764-df7630269c47"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 227,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Alles klar, ich habe die Übung mit deiner fälligen Lernkarte gestartet. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit „Zufallsexperimente planen und durchführen“ los. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 158,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 158,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 228,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsexperimente planen und durchführen\n\nJetzt wirfst du selbst. Wie oft bleibt ein Schraubdeckel aus Kunststoff **mit der Öffnung nach oben** liegen? Das lässt sich nur durch Ausprobieren herausfinden. Der Versuch soll so gut beschrieben sein, dass eine andere Person ihn genauso wiederholen könnte.\n\n**Schritt 1: Plane, bevor du wirfst.** Hol dir einen Schraubdeckel und lege deine Regeln fest:\n\n1. Was schreibst du auf?\n2. Wie wirfst du?\n3. Wie oft wirfst du?\n4. Was machst du, wenn der Deckel vom Tisch fällt oder an etwas lehnt?\n\nSchick mir zuerst nur deinen Plan, gern mit je einem kurzen Grund. Danach führst du den Versuch durch.\n\nWenn du unsicher bist, worauf es beim Planen ankommt, erkläre ich es dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 159,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e02976ad-71fc-5929-b764-df7630269c47"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e02976ad-71fc-5929-b764-df7630269c47",
+      "expectedStateVersion": 159,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 160
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 160,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8823e26e-694c-581b-9adf-4db7db6f43c9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e02976ad-71fc-5929-b764-df7630269c47",
+      "expectedStateVersion": 160,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 229,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Heute hast du das Lernziel „Zufallsexperimente mit Ergebnissen und Ereignissen beschreiben“ erreicht.\n\nBeim nächsten Mal geht es mit dem Planen deines Deckel-Versuchs weiter. Falls die Sitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 230,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zufallsexperimente planen und durchführen\n\nWie oft bleibt ein fallender Schraubdeckel mit der Öffnung nach oben liegen? Das findest du nur durch Ausprobieren heraus. Dein Versuch muss dabei so klar sein, dass eine andere Person ihn **genauso wiederholen** kann.\n\n**Der Deckel fällt**\n\nNimm einen Schraubdeckel aus Kunststoff. Du willst wissen, wie oft er mit der Öffnung nach oben liegen bleibt.\n\n1. Lege **vor dem ersten Wurf** Regeln fest:\n   - Was schreibst du auf?\n   - Wie wirfst du?\n   - Wie oft?\n   - Was machst du, wenn der Deckel vom Tisch fällt oder an etwas lehnt?\n2. Wirf dann 40-mal und führe eine Strichliste.\n3. Prüfe die Summe.\n4. Tom hat auch 40-mal geworfen. In seiner Liste stehen aber nur 37 Striche. Er sagt: „Drei Würfe habe ich weggelassen, die waren komisch.“ Was fragst du Tom, und was hätte er vorher festlegen müssen?\n\n**Schick mir zuerst nur deine Regeln aus Schritt 1**, bevor du wirfst. Wenn du vorher lieber ein Beispiel erklärt haben möchtest, sag einfach Bescheid. Falls du an diesem Thema schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 160,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8823e26e-694c-581b-9adf-4db7db6f43c9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e02976ad-71fc-5929-b764-df7630269c47",
+      "expectedStateVersion": 160,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 231,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Regeln, bevor ich werfe:\n\n- **Was ich aufschreibe:** Für jeden Wurf einen Strich bei „Öffnung oben“, „Öffnung unten“ oder „auf der Seite“ (falls er auf der Kante stehen bleibt).\n- **Wie ich werfe:** Ich halte den Deckel etwa 30 cm über der Tischmitte, mit der Öffnung zur Seite (senkrecht). Dann gebe ich ihm beim Loslassen mit den Fingern einen Schubs, damit er sich dreht.\n- **Wie oft:** 40 gültige Würfe.\n- **Sonderfälle:** Fällt der Deckel vom Tisch oder bleibt er an etwas angelehnt liegen, zählt der Wurf nicht und ich wiederhole ihn. Alle anderen Würfe zählen, auch wenn sie „komisch“ aussehen.\n\nPasst das so, bevor ich loswerfe?",
+   "coach": [
+    "Ja, du kannst loswerfen. Du hast alle vier Punkte vor dem ersten Wurf festgelegt, auch die Sonderfälle. Und mit „40 gültigen Würfen“ ist klar, dass wiederholte Würfe nicht mitzählen.\n\nEin kleiner Tipp: Der „Schubs“ lässt sich am schwersten genau nachmachen. Du kannst ihn noch genauer beschreiben, zum Beispiel „einmal leicht mit dem Zeigefinger am oberen Rand anstoßen“.\n\nJetzt bist du dran:\n1. Wirf nach deinen Regeln und schick mir deine **Strichliste als Anzahlen** für die drei Ergebnisse.\n2. **Prüfe die Summe** und schreib deine Rechnung dazu.\n3. Beantworte die **Frage zu Tom**: Was fragst du ihn, was hätte er vorher festlegen müssen, und warum darf er die drei Würfe nicht nachträglich weglassen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 232,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Strichliste nach 40 gültigen Würfen**\n\nDen Schubs habe ich wie in deinem Tipp gemacht: einmal leicht mit dem Zeigefinger am oberen Rand anstoßen, während ich loslasse.\n\n| Ergebnis | Anzahl |\n|---|---|\n| Öffnung oben | 23 |\n| Öffnung unten (Öffnung zum Tisch) | 16 |\n| auf der Seite | 1 |\n\nZweimal ist der Deckel vom Tisch gefallen. Diese Würfe habe ich nach meiner Regel nicht gezählt und wiederholt, insgesamt habe ich also 42-mal geworfen.\n\n**2. Summe prüfen**\n\n23 + 16 + 1 = 40. Das passt zu den 40 gültigen Würfen.\n\n**3. Tom**\n\n- **Was ich ihn frage:** „Was war an den drei Würfen komisch, und wie sind sie ausgegangen? Hattest du vorher eine Regel dafür?“\n- **Was er vorher hätte festlegen müssen:** welche Würfe ungültig sind (z. B. vom Tisch gefallen oder angelehnt) und dass er sie dann wiederholt, bis er 40 gültige hat.\n- **Warum er nicht nachträglich streichen darf:** Er kennt dann schon das Ergebnis und könnte, auch ohne Absicht, gerade die Würfe streichen, die ihm nicht gefallen. Dadurch kann das Ergebnis verfälscht werden, und eine andere Person kann den Versuch nicht genauso wiederholen, weil sie nicht weiß, was „komisch“ heißt.",
+   "coach": [
+    "**Sehr gut, „Zufallsexperimente planen und durchführen“ hast du nach meiner Einschätzung gemeistert, und das ist jetzt gespeichert.**\n\n- **Planen:** Deine Regeln standen vor dem ersten Wurf fest, mit Wurfhöhe, Haltung, Schubs, Anzahl und Sonderfällen.\n- **Durchführen und dokumentieren:** Du hast alle drei Ergebnisse gezählt, die Summe 23 + 16 + 1 = 40 geprüft und auch die zwei wiederholten Würfe offen angegeben. So ist nachvollziehbar, warum du 42-mal geworfen hast.\n- **Tom:** Du hast den entscheidenden Punkt erkannt. Wer erst nach dem Wurf entscheidet, was ungültig ist, kann das Ergebnis verfälschen, auch ohne Absicht.\n\nAls Nächstes käme **„Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen“**. Dafür kannst du deine Deckel-Daten gut gebrauchen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu deinem Versuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e02976ad-71fc-5929-b764-df7630269c47",
+      "expectedStateVersion": 160,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e02976ad-71fc-5929-b764-df7630269c47",
+      "savedMastery": 1,
+      "stateVersion": 161,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8823e26e-694c-581b-9adf-4db7db6f43c9"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 233,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen\n\nDu hast schon Daten gesammelt. Jetzt geht es darum, was sie über den nächsten Wurf verraten.\n\n**Kurz erklärt am Beispiel Reißzwecke:** Sie landet bei 200 Würfen 122-mal mit der Spitze nach oben.\n\n- **Absolute Häufigkeit:** die Anzahl, also 122.\n- **Relative Häufigkeit:** der Anteil, also 122 / 200 = 0,61.\n- **Wahrscheinlichkeit:** Bei sehr vielen Würfen unter gleichen Bedingungen pendelt sich der Anteil bei einer Zahl ein. Mit der relativen Häufigkeit schätzt du sie: P ≈ 0,61. Je mehr Würfe, desto verlässlicher ist die Schätzung meist.\n\n**Jetzt du: Trifft die Drohne?**\n\nEine Drohne landet von selbst auf einer Zielscheibe. Bei Windstille wurden 80 Landungen notiert.\n\n| Ort | Landungen |\n|---|---:|\n| Mitte der Scheibe | 28 |\n| Rand der Scheibe | 32 |\n| neben der Scheibe | 20 |\n\n1. Bestimme die absolute und die relative Häufigkeit des Ereignisses „Die Drohne trifft die Scheibe“. Schätze damit seine Wahrscheinlichkeit.\n2. Am nächsten Tag folgen unter gleichen Bedingungen 20 Landungen, davon 13 auf der Scheibe. Bo sagt: „Die Mitte zwischen 0,75 und 0,65 ist 0,7. Das ist die neue Schätzung.“ Wie schätzt du aus allen Landungen?\n3. Wie viele Treffer erwartest du damit bei 500 Landungen?\n\nSchreib deine Rechnungen dazu und erkläre kurz, was du von Bos Vorschlag hältst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "expectedStateVersion": 161,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 162
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 162,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "21342eb9-9cfd-4fbf-b28e-60aa2b48f702"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "expectedStateVersion": 162,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 234,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die ersten 80 Landungen**\n\n„Trifft die Scheibe“ heißt Mitte oder Rand.\n\n- Absolute Häufigkeit: 28 + 32 = 60\n- Relative Häufigkeit: 60 / 80 = 0,75\n- Schätzung: P(Treffer) ≈ 0,75\n\nProbe: 80 − 20 daneben = 60. Passt.\n\n**2. Alle Landungen zusammen**\n\n- Treffer: 60 + 13 = 73\n- Landungen: 80 + 20 = 100\n- Neue Schätzung: P(Treffer) ≈ 73 / 100 = 0,73\n\nBos Vorschlag passt nicht. Er bildet einfach die Mitte aus 0,75 und 0,65 und tut damit so, als wären beide Tage gleich viel wert. Am ersten Tag waren es aber 80 Landungen und am zweiten nur 20. Der erste Tag muss also viermal so stark zählen, deshalb liegt das Ergebnis mit 0,73 näher an 0,75. Die Mitte 0,7 wäre nur richtig, wenn an beiden Tagen gleich oft gelandet worden wäre.\n\n**3. Erwartete Treffer bei 500 Landungen**\n\n0,73 · 500 = 365\n\nIch erwarte also ungefähr 365 Treffer. Genau so viele müssen es nicht sein, weil 0,73 nur eine Schätzung ist und der Zufall mitspielt.",
+   "coach": [
+    "**Alles richtig. „Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen“ hast du nach meiner Einschätzung gemeistert, und das ist gespeichert.**\n\n- **Häufigkeiten:** Du hast Mitte und Rand zu 60 Treffern zusammengefasst, den Anteil 0,75 gebildet und die Trefferzahl gegengeprüft.\n- **Zusammenlegen:** 73 von 100 ist richtig. Deine Begründung gegen Bo trifft genau: Der erste Tag hat viermal so viele Landungen und muss deshalb stärker zählen.\n- **Vorhersage:** Ungefähr 365 Treffer stimmt, und du hast richtig gesagt, dass es nicht genau so viele sein müssen.\n\nAls Nächstes käme die Prüfungsaufgabe **„Der gezinkte Würfel fürs Theater“**, der Abschluss dieser Einheit. Du bearbeitest sie wie eine Klassenarbeit: allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nWollen wir damit starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "expectedStateVersion": 162,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8823e26e-694c-581b-9adf-4db7db6f43c9",
+      "savedMastery": 1,
+      "stateVersion": 163,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "172ba345-3523-517c-b9a1-a0abd8883d8d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 235,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der gezinkte Würfel fürs Theater\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in **einer** Nachricht ab. Du kannst alles als Text schreiben, Stichworte genügen.\n\n---\n\nFür ein Theaterstück steckt in einem großen Schaumstoffwürfel ein Gewicht. Er zeigt die Zahlen von 1 bis 6, aber nicht alle gleich oft.\n\n**A.** In einer Szene wird der Würfel zweimal geworfen. Aufgeschrieben wird nur, wie oft dabei die Sechs kommt. Kian notiert dazu Ω = {1, 2, 3, 4, 5, 6}. Was hat er falsch verstanden? Gib die richtige Ergebnismenge an. Welche Ergebnisse gehören zum Ereignis „Die Sechs kommt mindestens einmal“?\n\n**B.** Kian will herausfinden, wie oft die Sechs kommt. Er berichtet: „Ich habe den Würfel mal gerollt, mal vom Tisch fallen lassen. Lehnte er danach schief an der Wand, habe ich neu geworfen, außer die Sechs lag fast oben. Nach 40 Würfen hatte ich 26 Sechsen. Das sah gut aus, also habe ich aufgehört.“\nSchreibe für einen neuen Versuch drei Regeln auf, die vor dem ersten Wurf feststehen. Sage zu jeder, welchen Fehler von Kian sie verhindert. Was schreibst du nach jedem Wurf auf?\n\n**C.** Nach guten Regeln wurde der Würfel 200-mal geworfen.\n\n| Zahl | Anzahl |\n|---:|---:|\n| 1 | 6 |\n| 2 | 25 |\n| 3 | 27 |\n| 4 | 22 |\n| 5 | 30 |\n| 6 | 90 |\n\nEine andere Szene gelingt, wenn der Würfel mehr als 4 zeigt. Wie groß ist die Wahrscheinlichkeit dafür ungefähr?\nIda hat vorher 10-mal geworfen, und bei ihr gelang die Szene 8-mal. Sie sagt: „Die Wahrscheinlichkeit ist genau 0,8. Das habe ich gemessen.“ Was antwortest du? Begründe kurz.\n\n**D.** Danach wurde unter gleichen Bedingungen noch 100-mal geworfen. Aus allen 300 Würfen ergibt sich für das Gelingen der Szene der Schätzwert 0,62. Wie oft gelang sie bei den letzten 100 Würfen? Zeige deinen Weg."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+      "expectedStateVersion": 163,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 164
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 164,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21342eb9-9cfd-4fbf-b28e-60aa2b48f702"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 236,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ergebnismenge**\n\nKian hat die Augenzahlen eines einzelnen Wurfs aufgeschrieben. Aufgeschrieben wird hier aber, wie oft bei zwei Würfen die Sechs kommt.\n\n- Ω = {0, 1, 2}\n- „Die Sechs kommt mindestens einmal“: {1, 2}\n\n**B. Drei Regeln für den neuen Versuch**\n\n1. **Immer gleich werfen:** Ich halte den Würfel mit beiden Händen 1 m über dem Boden, mindestens 2 m von der Wand entfernt, und werfe ihn mit einer Drehung los.\n   Das verhindert, dass wie bei Kian Rollen und Fallenlassen gemischt werden.\n2. **Ungültige Würfe:** Lehnt der Würfel an der Wand oder an einem Gegenstand, wird immer neu geworfen, egal welche Zahl fast oben liegt.\n   Das verhindert, dass schiefe Sechsen gezählt und andere schiefe Würfe gestrichen werden. Sonst gäbe es zu viele Sechsen.\n3. **Anzahl vorher festlegen:** Es wird genau 200-mal gültig geworfen.\n   Das verhindert, dass man aufhört, wenn das Ergebnis gerade „gut aussieht“.\n\n**Nach jedem Wurf:** Bei jedem gültigen Wurf mache ich einen Strich bei der oben liegenden Zahl (1 bis 6), nicht nur bei den Sechsen. Wiederholte Würfe notiere ich extra.\n\n**C. Wurf größer als 4**\n\nProbe: 6 + 25 + 27 + 22 + 30 + 90 = 200\n\n„Mehr als 4“ heißt 5 oder 6:\n\n- Anzahl: 30 + 90 = 120\n- P ≈ 120 / 200 = 0,6\n\n**Antwort an Ida:** Du hast nicht die Wahrscheinlichkeit gemessen, sondern die relative Häufigkeit bei deinen 10 Würfen (8/10 = 0,8). Damit kann man die Wahrscheinlichkeit nur schätzen, nicht genau bestimmen. Bei nur 10 Würfen schwankt der Anteil stark. Die Schätzung 0,6 aus 200 Würfen ist viel verlässlicher.\n\n**D. Die letzten 100 Würfe**\n\n- Gelungen in allen 300 Würfen: 0,62 · 300 = 186\n- Davon in den ersten 200 Würfen: 120\n- In den letzten 100 Würfen: 186 − 120 = **66**\n\nProbe: (120 + 66) / 300 = 186 / 300 = 0,62. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---:|---|\n| **A** Ergebnismenge | 3 / 3 | Ω = {0, 1, 2} und das Ereignis {1, 2} stimmen. Du hast auch Kians Irrtum erklärt: Er notiert Augenzahlen statt der Anzahl der Sechsen. |\n| **B** Versuchsregeln | 3 / 3 | Drei Regeln, jede mit dem Fehler, den sie verhindert. Die Strichliste für alle Zahlen ist festgelegt. |\n| **C** Schätzen | 3 / 3 | P ≈ 0,6 aus 200 Würfen. Idas „genau 0,8“ hast du mit der kleinen Wurfzahl und dem Unterschied zwischen Schätzung und genauem Wert widerlegt. |\n| **D** Rückwärts rechnen | 3 / 3 | 186 − 120 = 66, mit passender Probe. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr. In B reicht dort als Wurfregel zum Beispiel „mit beiden Händen aus Brusthöhe auf denselben Boden“. Deine Version mit Abstand zur Wand ist ebenfalls gut.\n\nAls Nächstes käme **„Lage- und Winkelbeziehungen am Kreis begründen und nutzen“**, also ein neues Thema aus der Geometrie.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+      "expectedStateVersion": 164,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "172ba345-3523-517c-b9a1-a0abd8883d8d",
+      "savedMastery": 1,
+      "stateVersion": 165,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "21342eb9-9cfd-4fbf-b28e-60aa2b48f702"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 237,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lage- und Winkelbeziehungen am Kreis begründen und nutzen\n\nAm Kreis kannst du viele Winkel berechnen, ohne sie zu messen. Dafür brauchst du diese Begriffe:\n\n- **Radius:** Strecke vom Mittelpunkt M zur Kreislinie.\n- **Sehne:** Strecke zwischen zwei Punkten auf der Kreislinie.\n- **Umfangswinkel:** Winkel bei einem Punkt C auf der Kreislinie, dessen Schenkel zu den Enden A und B einer Sehne gehen.\n- **Tangente:** Gerade, die den Kreis in genau einem Punkt berührt.\n\n**Drei auf dem Mittelkreis**\n\nAuf einem Fußballplatz ist der Mittelkreis mit dem Mittelpunkt M gemalt. Ada steht auf der Kreislinie in A, Bo in B. Zwischen MA und MB liegen 96°.\n\n**a)** Wie groß sind die beiden anderen Winkel im Dreieck ABM? Begründe.\n\n**b)** Cem steht auf der Kreislinie in C, so dass M im Dreieck ABC liegt. Wie groß ist der Umfangswinkel bei C? Cem geht auf dem Kreis ein paar Schritte auf Bo zu. Was passiert mit diesem Winkel?\n\n**c)** Ada läuft in A geradeaus los und berührt den Kreis nur dort. Welchen Winkel bildet ihr Weg mit MA? Begründe mit Abständen von M.\n\nMach dir dazu eine Skizze und schreib kurz auf, was du eingezeichnet hast, oder schick ein Foto. Wenn du erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+      "expectedStateVersion": 165,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 166
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 166,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "af96c2fc-194e-55af-ac0f-8afda17bf3cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+      "expectedStateVersion": 166,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21342eb9-9cfd-4fbf-b28e-60aa2b48f702",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.4
+   }
+  }
+ ]
+}

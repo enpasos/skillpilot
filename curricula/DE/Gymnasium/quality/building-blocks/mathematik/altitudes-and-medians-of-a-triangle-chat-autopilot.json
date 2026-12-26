@@ -1,0 +1,1115 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b88df94d-f514-51cb-900e-46eec6cc8faa",
+ "label": "altitudes-and-medians-of-a-triangle",
+ "title": "Höhen und Seitenhalbierende im Dreieck",
+ "taskId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+ "contentSha256": "sha256:9c55664a46b612aeb29b6779ad62666d7629da94134b8cd0039e57aeae855afd",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "choosing-the-base-value-for-a-percentage",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 226,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/autopilot/walk-autopilot-transcript-226.json",
+   "finalSha256": "sha256:373332ee6fb6df80a0707c01ebacdd44ff75334c8fc9e29435c87c9c5324ed41",
+   "sha256": "sha256:ed19746c4da47ac791b97ea7f35b8fd4753009593dcc55d8a53a9501f94b24bd",
+   "bytes": 652838,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 53,
+   "firstGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+   "chosenBy": "backend",
+   "startedInTurn": 52
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+     "completed": true,
+     "turn": 55,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+     "completed": true,
+     "turn": 58,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+     "completed": true,
+     "turn": 62,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 9,
+   "stoppedAtGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8d4e9624b89b1395b98f61aa70b13beecee4a76afaf3090deabe42bb1f8a52b6",
+    "rubricRevision": "sha256:36a5b56eddb1a651e1710e9dd0d7298b5d289816d63e8b87b42cc420a73ba3ed",
+    "fingerprint": "sha256:896dd27b3debaf90cdb92b6cf360c525cbb99c05ea2d46606edec1924975fc8d",
+    "passedAt": "2026-12-26T00:54:23.007508Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 64,
+   "taskCoverage": 0.978,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8d4e9624b89b1395b98f61aa70b13beecee4a76afaf3090deabe42bb1f8a52b6",
+    "rubricRevision": "sha256:36a5b56eddb1a651e1710e9dd0d7298b5d289816d63e8b87b42cc420a73ba3ed",
+    "fingerprint": "sha256:896dd27b3debaf90cdb92b6cf360c525cbb99c05ea2d46606edec1924975fc8d",
+    "passedAt": "2026-12-26T00:54:23.007508Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+   "toTitle": "Kongruente und ähnliche Figuren erkennen und Eigenschaften geometrischer Abbildungen beschreiben",
+   "to": {
+    "block": "drawing-shapes-to-scale",
+    "unitId": "65c5a2d5-d966-53e5-ab52-b756a994585a"
+   },
+   "turn": 65,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 52,
+   "goalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 55,
+   "goalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 64,
+   "goalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 11
+  },
+  {
+   "turn": 65,
+   "goalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T00:51:33.780Z",
+   "endedAt": "2026-12-26T00:52:08.203Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T00:52:08.694Z",
+   "endedAt": "2026-12-26T00:54:28.304Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b37851f1-d64a-47ec-a54a-1e70fa5586a9": "Besondere Linien in Dreiecken beschreiben",
+  "d051857c-0707-544f-ae7a-f20690d182b2": "Höhen in Dreiecken konstruieren",
+  "dcda6fdf-108f-5ea1-bce7-6f30d6443517": "Seitenhalbierende in Dreiecken konstruieren",
+  "4302e49e-22c3-58a2-b79f-d2aabb014e79": "Leinen am Sonnensegel",
+  "6833664b-bd8b-44a2-95bc-c0b78ff89e31": "Kongruente und ähnliche Figuren erkennen und Eigenschaften geometrischer Abbildungen beschreiben",
+  "fec674fa-a9b9-5786-abeb-73aa892846cc": "Messen am Fluss",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.6796,
+  "learnerUsd": 0.1262,
+  "totalUsd": 0.8058
+ },
+ "startedAt": "2026-12-26T00:51:33.780Z",
+ "finishedAt": "2026-12-26T00:54:28.304Z",
+ "transcript": [
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zeichnung** (1 cm ≙ 10 m)\n\n1. Strecke BA = 7 cm waagerecht zeichnen, B links, A rechts.\n2. In B an BA mit dem Geodreieck 40° nach oben antragen und den Strahl lang zeichnen (das ist der Weg).\n3. Um A einen Kreis mit r = 8 cm zeichnen.\n4. Der Schnittpunkt des Kreises mit dem Strahl ist C. Dann A und C verbinden.\n\nGemessen: BC ≈ 12,0 cm, also sind B und C in Wirklichkeit **etwa 120 m** auseinander.\nEs gibt nur ein solches Dreieck, weil die Seite gegenüber dem 40°-Winkel (80 m) länger ist als BA (70 m).\n\n**B. Ja, PQ = 46 m.**\nIch vergleiche die Dreiecke PMQ und RMS:\n- MP = MR (gleich weit gegangen)\n- MQ = MS (gleich weit gegangen)\n- Die Winkel PMQ und RMS sind gleich groß, weil es Scheitelwinkel sind.\n\nNach **SWS** sind die Dreiecke kongruent. PQ entspricht RS, also ist PQ = RS = 46 m.\n\n**C.** Der kürzeste Abstand von A zum Weg ist das Lot: 70 m · sin 40° ≈ 45,0 m (in der Zeichnung etwa 4,5 cm).\n\n- **Zwei Stellen:** Die Leine ist länger als etwa 45 m und kürzer als 70 m, zum Beispiel **60 m**.\n- Begründung: Der Kreis um A mit 60 m reicht über den Weg hinaus, aber nicht bis B, deshalb schneidet er den Weg zweimal zwischen bzw. jenseits des Lotfußpunkts, beide Male vor bzw. hinter ihm und nicht in B (bei 6 cm Radius: BC ≈ 1,4 cm und ≈ 9,3 cm).\n- **Keine Stelle:** Die Leine ist kürzer als etwa 45 m, dann erreicht sie den Weg nicht.\n\n**D.** Emil, du hast recht, dass eine Seite und zwei Winkel ein Dreieck festlegen können, aber nur, wenn die Seite in beiden Dreiecken an derselben Stelle zu den Winkeln liegt. Bei FGH liegt die 6-cm-Seite zwischen den Winkeln 50° und 60°, bei JKL liegt sie dagegen gegenüber dem 60°-Winkel. Rechne den dritten Winkel aus: In FGH liegt die 6-cm-Seite gegenüber 70°, in JKL gegenüber 60°, deshalb können die Dreiecke nicht deckungsgleich sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung hast du diese Prüfungsaufgabe sicher gelöst, und sie ist als bestanden gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Dreieck zeichnen | 3 / 3 | Deine Beschreibung legt das Dreieck eindeutig fest. BC ≈ 12,0 cm, also etwa 120 m. |\n| **B** Bucht | 3 / 3 | Beide Seitenpaare, der Winkel dazwischen mit Scheitelwinkeln begründet, SWS und PQ = 46 m. |\n| **C** Leinenlänge | 3 / 3 | 60 m ist ein passendes Beispiel. Unter etwa 45 m gibt es keine Stelle. |\n| **D** Antwort an Emil | 3 / 3 | Du hast gezeigt, dass die 6-cm-Seite in den beiden Dreiecken verschieden zu den Winkeln liegt, und gesagt, womit er recht hat. |\n\n**Zwei Tipps, ohne Punktabzug:**\n- **C:** Deine Begründung klingt etwas verschachtelt. Klarer wäre: „60 m ist länger als der Abstand zum Weg (45 m) und kürzer als AB (70 m). Deshalb schneidet der Kreis den Weg auf beiden Seiten des Lotfußpunkts, und beide Stellen liegen auf derselben Seite von B.“\n- **D:** Du kannst Emil noch direkter abholen: „Du hast recht, in beiden Dreiecken sind eine Seite und zwei Winkel gleich groß.“\n\n**Zur Musterlösung:** Sie geht in allen vier Teilen im Kern wie du vor. In C nimmt sie 50 m als Beispiel, mit BC etwa 32 m oder 75 m.\n\nAls Nächstes käme **„Besondere Linien in Dreiecken beschreiben“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Besondere Linien in Dreiecken beschreiben\n\nStell dir den Giebel einer Scheune vor. Er ist ein Dreieck ABC, die Seite AB liegt unten und ist 10 m lang. Die Spitze C ist 4 m hoch und steht nicht über der Mitte: Genau unter ihr liegt der Punkt von AB, der 3 m von A entfernt ist.\n\nHier sind vier besondere Linien:\n\n| Linie | Das muss gelten | Am Giebel |\n|---|---|---|\n| **Höhe** | geht durch eine Ecke und steht senkrecht auf der Gegenseite (oder ihrer Verlängerung) | von C aus, trifft AB nach 3 m |\n| **Seitenhalbierende** | verbindet eine Ecke mit der Mitte der Gegenseite | von C aus, trifft AB nach 5 m |\n| **Winkelhalbierende** | teilt den Winkel an einer Ecke in zwei gleich große Winkel | von C aus, trifft AB dazwischen, nach etwa 3,8 m |\n| **Mittelsenkrechte** | geht durch die Mitte einer Seite und steht senkrecht auf ihr | trifft AB nach 5 m, geht hier aber **nicht** durch C |\n\nBeim Erkennen helfen dir drei Fragen:\n1. Geht die Linie durch eine Ecke?\n2. Trifft sie die Mitte einer Seite?\n3. Welche Winkel bildet sie?\n\n**Probier es aus:** In einem anderen Dreieck ABC geht eine Linie von A aus schräg nach oben und trifft die Seite BC im rechten Winkel. BC wird dabei nicht in der Mitte getroffen.\n\nWelche besondere Linie ist das, und woran erkennst du es? Wenn dir etwas noch unklar ist, frag einfach zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6833664b-bd8b-44a2-95bc-c0b78ff89e31"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das ist eine **Höhe**, und zwar die Höhe von A auf die Seite BC.\n\nIch erkenne das an den drei Fragen:\n1. Sie geht durch eine Ecke, nämlich A.\n2. Sie trifft BC nicht in der Mitte, also ist sie keine Seitenhalbierende und auch keine Mittelsenkrechte.\n3. Sie bildet mit BC einen rechten Winkel (90°). Das ist genau die Bedingung für eine Höhe.\n\nEine Winkelhalbierende muss nicht senkrecht auf der Gegenseite stehen. Hier ist auch nichts darüber gesagt, dass der Winkel bei A halbiert wird.",
+   "coach": [
+    "Richtig, das ist die **Höhe von A auf BC**. Du hast es mit der Ecke und dem rechten Winkel begründet, und genau darauf kommt es an. Auch die Mittelpunktfrage hast du sinnvoll genutzt, um andere Linien auszuschließen.\n\nJetzt kommen alle vier Linien zusammen.\n\n**Vier Rillen im Stempel**\n\nEine Stempelplatte ist ein Dreieck mit den Ecken A(1|1), B(11|1) und C(3|5). In die Platte sind vier Rillen geritzt. Mach dir dazu eine Skizze.\n\n| Rille | Verlauf | Winkel |\n|---|---|---|\n| eins | von C nach (3\\|1) | 90° zu AB |\n| zwei | von C nach (6\\|1) | 53° zu AB |\n| drei | von (6\\|1) aus, trifft keine Ecke | 90° zu AB |\n| vier | von A aus in die Platte | 32° zu AB, 32° zu AC |\n\n1. Welche besondere Linie ist jede Rille? Begründe jede Zuordnung mit einem Satz.\n2. Mila sagt: „Rille drei ist auch eine Höhe, denn sie steht senkrecht auf AB.“ Was fehlt dafür?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung**\n\nMeine Skizze: AB liegt waagerecht von (1|1) bis (11|1), also 10 Kästchen lang. Die Mitte von AB ist (6|1). C liegt bei (3|5), links von der Mitte.\n\n- **Rille eins** ist die **Höhe** von C auf AB, denn sie geht durch die Ecke C und steht senkrecht (90°) auf AB.\n- **Rille zwei** ist die **Seitenhalbierende** von C aus, denn sie verbindet die Ecke C mit (6|1), der Mitte von AB.\n- **Rille drei** ist die **Mittelsenkrechte** von AB, denn sie geht durch die Mitte (6|1) und steht senkrecht auf AB.\n- **Rille vier** ist die **Winkelhalbierende** bei A, denn sie teilt den Winkel bei A in zwei gleich große Winkel (32° und 32°).\n\n**2. Milas Aussage**\n\nDer rechte Winkel allein reicht nicht. Eine Höhe muss auch **durch die gegenüberliegende Ecke** gehen, bei AB also durch C. Rille drei verläuft senkrecht nach oben bei x = 6, C liegt aber bei x = 3. Deshalb geht sie nicht durch C und ist keine Höhe auf AB.",
+   "coach": [
+    "Sehr gut gelöst: **Alle vier Rillen sind richtig zugeordnet**, jeweils mit der passenden Eigenschaft begründet. Auch bei Mila triffst du den Punkt: Für eine Höhe genügt der rechte Winkel nicht, die Linie muss auch durch die gegenüberliegende Ecke gehen.\n\nEin kleiner Hinweis zur Skizze: AB ist 10 **Einheiten** lang. Das sind nur dann 10 Kästchen, wenn du ein Kästchen je Einheit nimmst.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Besondere Linien in Dreiecken beschreiben“**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme **„Höhen in Dreiecken konstruieren“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den besonderen Linien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt zu den besonderen Linien ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Höhen in Dreiecken konstruieren\n\nDie Frage dahinter: **Wie weit ist eine Ecke eines Dreiecks von der gegenüberliegenden Seite entfernt?** Genau das zeigt die Höhe.\n\n**Die Idee in Kürze**\n- Eine Höhe geht durch einen **Eckpunkt**.\n- Sie steht **senkrecht (90°)** auf der Geraden, auf der die gegenüberliegende Seite liegt.\n- Der Punkt, an dem sie diese Gerade trifft, heißt **Fußpunkt**.\n\n**So zeichnest du sie:** Lege die Mittellinie des Geodreiecks auf die Gegenseite. Schiebe es entlang dieser Seite, bis die lange Kante durch die Ecke geht. Dann zeichne die Linie.\n\n**Achtung:** „Senkrecht“ bezieht sich auf die Gegenseite, nicht auf oben und unten auf deinem Blatt. Manchmal musst du die Seite auch **verlängern**, weil der Fußpunkt außerhalb des Dreiecks liegt.\n\n**Probier es aus: Wege in der dreieckigen Wiese**\n\nEine dreieckige Gemeindewiese hat auf dem Plan die Ecken A(0 | 2), B(6 | 4) und C(10 | 12). Eine Einheit ist 1 cm.\n\n1. Zeichne die Höhe durch B und die Höhe durch C.\n2. Gib beide Fußpunkte an.\n3. Prüfe jede Höhe mit den zwei Fragen, die dazugehören.\n4. Miss den Winkel bei B und erkläre damit, warum ein Fußpunkt außerhalb der Wiese liegt.\n\nZeichne auf Karopapier und schick mir gern ein Foto davon, zusammen mit deinen Antworten. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest oder etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dcda6fdf-108f-5ea1-bce7-6f30d6443517"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe auf Karopapier gezeichnet (1 Einheit = 1 cm). Ein Foto schicke ich nicht, ich beschreibe dir die Zeichnung.\n\n**1. Zeichnung**\n- **Höhe durch B:** Sie steht senkrecht auf AC. Ich habe die Mittellinie vom Geodreieck auf AC gelegt und geschoben, bis die lange Kante durch B ging. Die Linie läuft von B(6 | 4) schräg nach links oben, pro Kästcheneinheit 1 nach links und 1 nach oben.\n- **Höhe durch C:** Sie steht senkrecht auf AB. Dafür musste ich AB über B hinaus verlängern. Die Linie läuft von C(10 | 12) nach rechts unten, immer 1 nach rechts und 3 nach unten.\n\n**2. Fußpunkte**\n- Höhe durch B: F_b(4 | 6), er liegt auf der Seite AC. Die Höhe ist etwa 2,8 cm lang.\n- Höhe durch C: F_c(12 | 6), er liegt auf der Verlängerung von AB, also außerhalb der Wiese. Die Höhe ist etwa 6,3 cm lang.\n\n**3. Prüfung**\n\n| Frage | Höhe durch B | Höhe durch C |\n|---|---|---|\n| Geht sie durch die Ecke? | ja, durch B | ja, durch C |\n| Steht sie senkrecht auf der Gegenseite (oder ihrer Verlängerung)? | ja, 90° zu AC | ja, 90° zur Geraden AB |\n\nZur Kontrolle mit den Kästchen: AC geht 1 rechts und 1 hoch, die Höhe 1 links und 1 hoch. AB geht 3 rechts und 1 hoch, die Höhe 1 rechts und 3 runter. Beides passt zu einem rechten Winkel.\n\n**4. Winkel bei B**\nIch messe bei B zwischen BA und BC ungefähr **135°**. Der Winkel ist also stumpf. Deshalb „lehnt“ sich C über B hinaus: Gehe ich von C senkrecht zur Geraden AB, komme ich erst hinter B an. Der Winkel zwischen BC und der Verlängerung von AB ist nur 180° − 135° = 45°, und auf dieser Seite liegt der Fußpunkt F_c.",
+   "coach": [
+    "**Alles richtig.** „Höhen in Dreiecken konstruieren“ ist nach meiner Einschätzung geschafft und gespeichert.\n\n- **Fußpunkte:** (4 | 6) und (12 | 6) stimmen, ebenso die Längen von etwa 2,8 cm und 6,3 cm.\n- **Prüfung:** Du hast beide Fragen beantwortet und die rechten Winkel zusätzlich an den Kästchenschritten kontrolliert. Das ist eine gute, genaue Methode.\n- **Stumpfer Winkel:** Deine Erklärung mit den 135° bei B und den 45° zur Verlängerung von AB passt genau.\n\nEin kleiner Zusatz: Jedes Dreieck hat drei Höhen. Bei deiner Wiese liegt auch der Fußpunkt der Höhe durch A außerhalb, wieder wegen des stumpfen Winkels bei B.\n\nAls Nächstes steht **1 fällige Lernkarte** aus dieser Einheit an, danach geht es mit den **Seitenhalbierenden** weiter. Ist das für dich in Ordnung, oder möchtest du noch bei Fragen zu den Höhen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d051857c-0707-544f-ae7a-f20690d182b2",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach **„weiter“**, dann geht es mit dem nächsten Thema los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Seitenhalbierende in Dreiecken konstruieren\n\nDie Höhe fragt nach dem rechten Winkel, die **Seitenhalbierende** nach der **Mitte**: Sie verbindet eine Ecke mit dem Mittelpunkt der gegenüberliegenden Seite.\n\n**So gehst du vor**\n1. **Mitte konstruieren:** Die Mittelsenkrechte, die du schon kennst, trifft die Seite genau in ihrer Mitte.\n2. **Verbinden:** Zeichne die Strecke von diesem Mittelpunkt zur gegenüberliegenden Ecke. Die Mittelsenkrechte selbst ist meist noch *nicht* die Seitenhalbierende.\n3. **Prüfen:** Sind beide Teile der Seite gleich lang? Und treffen sich alle drei Seitenhalbierenden in einem Punkt?\n\n**Probier es aus: Leisten im Dachfenster**\n\nEin dreieckiges Dachfenster hat auf dem Plan die Ecken A(0 | 4), B(8 | 0) und C(10 | 8). Eine Einheit ist 1 cm. Von jeder Ecke soll eine Leiste zur Mitte der Gegenseite gehen.\n\n1. Konstruiere die drei Seitenmitten und zeichne die Leisten. Beschreibe kurz, wie du die Mitten konstruiert hast.\n2. Gib die Mitten und den Punkt an, in dem sich die Leisten treffen.\n3. Prüfe deine Konstruktion.\n4. Bei einer zweiten Zeichnung treffen sich die drei Leisten nicht in einem Punkt. Was weißt du dann, und wie findest du die Ursache?\n\nWie bisher kannst du deine Zeichnung beschreiben oder ein Foto schicken. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6833664b-bd8b-44a2-95bc-c0b78ff89e31"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Konstruktion**\nFür jede Seite habe ich die Mittelsenkrechte konstruiert: um beide Endpunkte Kreisbögen mit demselben Radius gezeichnet (größer als die halbe Seite), und zwar für BC 5 cm, für AC 6 cm und für AB 5 cm. Dann habe ich die beiden Schnittpunkte der Bögen verbunden. Wo diese Gerade die Seite trifft, liegt die Mitte. Danach habe ich jede Mitte mit der gegenüberliegenden Ecke verbunden.\n\n**2. Mitten und Treffpunkt**\n- Mitte von BC: M_a(9 | 4), Leiste AM_a\n- Mitte von AC: M_b(5 | 6), Leiste BM_b\n- Mitte von AB: M_c(4 | 2), Leiste CM_c\n\nDie drei Leisten treffen sich in **S(6 | 4)**.\n\n**3. Prüfung**\n- Nachgemessen sind die Seitenhälften gleich lang: bei BC je etwa 4,1 cm, bei AC je etwa 5,4 cm und bei AB je etwa 4,5 cm.\n- Alle drei Leisten gehen durch S. AM_a ist waagerecht bei Höhe 4. Bei BM_b geht es pro 1 nach links 2 hoch, von B(8 | 0) aus also nach 2 Schritten zu (6 | 4). Bei CM_c geht es immer 1 nach links und 1 runter, von C(10 | 8) aus nach 4 Schritten auch zu (6 | 4).\n- Mir ist noch aufgefallen: AS ist 6 cm und SM_a ist 3 cm, also doppelt so lang.\n\n**4. Wenn sich die Leisten nicht in einem Punkt treffen**\nDann ist mindestens eine Leiste falsch oder ungenau gezeichnet, denn die drei Seitenhalbierenden treffen sich immer in einem Punkt. Ich würde bei jeder Seite nachmessen, ob beide Hälften gleich lang sind. Dann würde ich prüfen, ob die Linie wirklich von der Mitte zur *gegenüberliegenden* Ecke geht und ich nicht aus Versehen nur die Mittelsenkrechte als Leiste genommen habe. Ein kleines Dreieck in der Mitte kann auch nur von einem stumpfen Bleistift oder einem verrutschten Lineal kommen.",
+   "coach": [
+    "**Alles richtig.** Die Mitten, der Treffpunkt S(6 | 4) und deine Konstruktion mit den Kreisbögen stimmen. Die Kontrolle mit den Kästchenschritten ist sauber, und auch die Ursachensuche bei der zweiten Zeichnung passt.\n\nDeine Beobachtung ist übrigens kein Zufall: Der Treffpunkt teilt **jede** Seitenhalbierende im Verhältnis 2 : 1, wobei das längere Stück an der Ecke liegt.\n\nZwei Dinge fehlen noch, dazu eine letzte Aufgabe:\n\n**Die halbe Leiste**\nVon einer dreieckigen Leiste kennst du nur die Ecke A(2 | 1) und die Mitte M(5 | 3) der Seite AB.\n\n1. Wo liegt die Ecke B? Erkläre, wie du darauf kommst.\n2. Die dritte Ecke ist C(3 | 6). Trifft die Höhe durch C die Seite AB genau in M? Entscheide das, **ohne die Höhe zu zeichnen**, mithilfe von Seitenlängen.\n3. Begründe, warum dein Vorgehen funktioniert: Was folgt für die Seiten AC und BC, wenn die Höhe durch C die Mitte trifft? Und gilt das auch umgekehrt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ecke B**\nM ist die Mitte von AB, also liegt B genauso weit hinter M wie A davor, auf derselben Geraden. Von A(2 | 1) nach M(5 | 3) sind es 3 nach rechts und 2 nach oben. Dasselbe noch einmal ab M ergibt **B(8 | 5)**.\nProbe: (2 + 8) : 2 = 5 und (1 + 5) : 2 = 3, das ist M.\n\n**2. Trifft die Höhe durch C genau M?**\nIch vergleiche AC und BC:\n- Von A nach C(3 | 6): 1 nach rechts, 5 nach oben\n- Von B nach C: 5 nach links, 1 nach oben\n\nBeide Male ist es die Diagonale in einem Rechteck mit den Seiten 1 und 5, also sind die Strecken genau gleich lang (gemessen je etwa 5,1 cm). Damit ist AC = BC, und **ja, die Höhe durch C trifft AB genau in M**.\n\n**3. Begründung**\n*Wenn die Höhe die Mitte trifft:* Dann sind in den Dreiecken AMC und BMC die Seiten AM und BM gleich lang, CM haben beide gemeinsam, und der Winkel bei M ist in beiden 90°. Nach SWS sind die Dreiecke kongruent, also ist **AC = BC**.\n\n*Umgekehrt:* Wenn AC = BC ist, dann stimmen die Dreiecke AMC und BMC in allen drei Seiten überein (AC = BC, AM = BM, CM gemeinsam). Nach SSS sind sie kongruent. Also sind die beiden Winkel bei M gleich groß. Zusammen ergeben sie 180°, also ist jeder 90°. Damit steht CM senkrecht auf AB und ist die Höhe durch C.\n\nEs gilt also in beide Richtungen: Die Höhe durch C trifft die Mitte von AB genau dann, wenn AC = BC ist, das Dreieck also gleichschenklig ist. Das brauche ich, denn in Aufgabe 2 habe ich die Richtung von den Seiten zur Höhe benutzt.",
+   "coach": [
+    "**Alles richtig, und sehr gut begründet.** „Seitenhalbierende in Dreiecken konstruieren“ ist nach meiner Einschätzung geschafft und gespeichert.\n\n- **Ecke B(8 | 5):** Du hast denselben Schritt von M aus wiederholt und mit der Probe abgesichert.\n- **AC = BC:** Beide sind Diagonalen in einem 1-mal-5-Rechteck. So brauchst du nicht einmal zu messen.\n- **Beide Richtungen:** SWS für die eine, SSS für die andere, und du hast erkannt, welche Richtung du in Aufgabe 2 gebraucht hast. Das war stark.\n\nJetzt ist wieder **1 Lernkarte** dieser Einheit fällig, die würde ich zuerst üben. Danach kannst du wählen, zum Beispiel eine der Prüfungsaufgaben zu diesem Thema („Leinen am Sonnensegel“ oder „Dreiecke planen, konstruieren und besondere Linien prüfen“) oder etwas Neues wie die Prozentrechnung.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Seitenhalbierenden?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dcda6fdf-108f-5ea1-bce7-6f30d6443517",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach wieder **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die nächste Aufgabe ist geladen, hier ist sie.\n\nDein aktives Lernziel: Leinen am Sonnensegel\n\nDas ist eine **Prüfungsaufgabe (maximal 12 Punkte)**. Du arbeitest allein und gibst alles **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nEin dreieckiges Sonnensegel hängt an drei Pfosten. Auf dem Plan stehen sie bei A(12 | 2), B(10 | 6) und C(0 | 6), eine Einheit ist 1 cm. Zur Verstärkung sollen Leinen auf besonderen Linien des Dreiecks liegen.\n\n**A.** Mila sucht die Höhe durch C. Sie sagt: „Von allen Punkten der Seite AB liegt B am nächsten bei C. Also ist CB die Höhe.“ Beurteile das mit einem Messwert. Zeichne die richtige Höhe und gib ihren Fußpunkt an.\n\n**B.** Tom zeichnet eine Leine von A nach (5 | 6) und eine von B nach (9 | 3). Er nennt beide Seitenhalbierende. Prüfe beide Namen mit Messwerten. Ist ein Name falsch, nenne den richtigen und begründe ihn.\n\n**C.** Ein zweites Segel PQR hat die Ecke P(2 | 1). Die Seitenhalbierende durch P endet in (8 | 6), die durch Q endet in (4 | 5). Wo liegen Q und R? Beschreibe deinen Weg.\n\n**D.** Der Pfosten C am ersten Segel wird parallel zu AB verschoben. Danach trifft die Höhe durch C die Seite AB genau in der Mitte. Wo steht C jetzt, und warum gerade dort? Was gilt nun für AC und BC? Begründe ohne zu messen.\n\n---\n\nStichworte genügen, und du kannst alles als Text abgeben. Deine Zeichnung bleibt bei dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4302e49e-22c3-58a2-b79f-d2aabb014e79"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6833664b-bd8b-44a2-95bc-c0b78ff89e31"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Milas Aussage**\n\nSie stimmt nicht. CB ist 10 cm lang, und bei B messe ich zwischen BA und BC etwa 117°, also keine 90°. Damit ist CB nicht die Höhe.\n\nB ist zwar der Punkt der **Strecke** AB, der C am nächsten liegt, aber die Höhe geht senkrecht auf die **Gerade** AB. Weil der Winkel bei B stumpf ist, muss ich AB über B hinaus verlängern.\n\nRichtige Höhe: Geodreieck mit der Mittellinie auf die verlängerte Gerade AB gelegt und bis C geschoben. **Fußpunkt F(8 | 10)**, die Höhe ist etwa 8,9 cm lang, also kürzer als CB.\nProbe mit Kästchen: AB geht 1 nach links und 2 hoch, CF geht 2 nach rechts und 1 hoch. Das ist rechtwinklig.\n\n**B. Toms Leinen**\n\n- **Leine von A nach (5 | 6):** Der Punkt liegt auf BC. Er ist 5 cm von B und 5 cm von C entfernt, also die Mitte. Der Name **Seitenhalbierende stimmt**.\n- **Leine von B nach (9 | 3):** Der Punkt liegt auf AC. Er ist etwa 3,2 cm von A und etwa 9,5 cm von C entfernt, also nicht die Mitte (die wäre (6 | 4)). Der Name **ist falsch**.\n- Richtig ist **Höhe durch B**: Die Leine geht durch die Ecke B und steht senkrecht auf AC (gemessen 90°; AC geht 3 nach links und 1 hoch, die Leine 1 nach links und 3 runter).\n\n**C. Segel PQR**\n\n- (4 | 5) ist die Mitte von PR, weil die Seitenhalbierende durch Q dort endet. Von P(2 | 1) dorthin sind es 2 nach rechts und 4 hoch. Das gehe ich noch einmal weiter: **R(6 | 9)**.\n- (8 | 6) ist die Mitte von QR. Von R(6 | 9) dorthin sind es 2 nach rechts und 3 runter. Noch einmal weiter: **Q(10 | 3)**.\n- Probe: Mitte von PR = (4 | 5), Mitte von QR = (8 | 6). Passt.\n\n**D. Neuer Platz für C**\n\n- Die Mitte von AB ist M(11 | 4).\n- C muss auf der Parallelen zu AB durch das alte C bleiben. Damit die Höhe in M ankommt, muss C außerdem auf der Senkrechten zu AB durch M liegen, also auf der Mittelsenkrechten.\n- Beide Geraden gezeichnet, sie schneiden sich in **C neu (3 | 0)**.\n- Probe: Von M nach (3 | 0) sind es 8 nach links und 4 runter, das ist senkrecht zu AB. Vom alten C(0 | 6) nach (3 | 0) sind es 3 nach rechts und 6 runter, das ist parallel zu AB.\n\nFür die Seiten gilt jetzt **AC = BC**. Begründung: In den Dreiecken AMC und BMC ist AM = BM (M ist die Mitte), CM haben beide gemeinsam, und der Winkel bei M ist jeweils 90°. Nach SWS sind die Dreiecke kongruent, also sind AC und BC gleich lang. Das Segel ist dann gleichschenklig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). „Leinen am Sonnensegel“ ist nach meiner Einschätzung geschafft und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Höhe durch C | 3 / 3 | Fußpunkt F(8 \\| 10) auf der Verlängerung von AB, Milas Linie mit etwa 117° widerlegt. |\n| **B** Toms Leinen | 3 / 3 | Beide Namen mit Messwerten geprüft (je 5 cm bzw. 3,2 cm und 9,5 cm) und die zweite Leine als Höhe durch B erkannt. |\n| **C** Segel PQR | 3 / 3 | R(6 \\| 9) und Q(10 \\| 3), Weg klar beschrieben und mit Probe. |\n| **D** Neuer Platz für C | 3 / 3 | C(3 \\| 0) über Parallele und Mittelsenkrechte gefunden, AC = BC ohne Messen begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr. In D begründet sie AC = BC kurz damit, dass C auf der Mittelsenkrechten liegt. Dein Beweis mit SWS führt das ausführlich vor und ist genauso gültig. Bei A hast du zusätzlich sauber zwischen der *Strecke* AB und der *Geraden* AB unterschieden, und genau darin steckt Milas Denkfehler.\n\nAls Nächstes kommt **„Kongruente und ähnliche Figuren erkennen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4302e49e-22c3-58a2-b79f-d2aabb014e79",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6833664b-bd8b-44a2-95bc-c0b78ff89e31",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 15.2
+   }
+  }
+ ]
+}

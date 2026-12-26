@@ -1,0 +1,822 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ac879213-1d46-5436-bcd5-ef04b78d4705",
+ "label": "solving-equations-involving-ratios",
+ "title": "Verhältnisgleichungen lösen",
+ "taskId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+ "contentSha256": "sha256:cdcd56e783219d29131e0768dc17fd2a097dacac17061cf7c8f155d90da2ab11",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "choosing-the-base-value-for-a-percentage",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 226,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/autopilot/walk-autopilot-transcript-226.json",
+   "finalSha256": "sha256:373332ee6fb6df80a0707c01ebacdd44ff75334c8fc9e29435c87c9c5324ed41",
+   "sha256": "sha256:ed19746c4da47ac791b97ea7f35b8fd4753009593dcc55d8a53a9501f94b24bd",
+   "bytes": 652838,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 177,
+   "firstGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+   "chosenBy": "backend",
+   "startedInTurn": 176
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+     "completed": true,
+     "turn": 179,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+     "completed": true,
+     "turn": 183,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 180,
+   "conversation": 25,
+   "stoppedAtGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 181,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0fcac331b5ed61daa034a36f7dfd67831f4b742f6d811b5e80c77a1eb6c9fe61",
+    "rubricRevision": "sha256:88f52b92d08d0ace2a69f4a74baaff2b6e7555daa82caf3ba8708232972b7b5e",
+    "fingerprint": "sha256:101cb8ac20b30d65f6224a795367241ec9d354345d572f65cd6835b149aa8d79",
+    "passedAt": "2026-12-26T01:17:14.204935Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 184,
+   "taskCoverage": 1,
+   "handedInTurn": 185,
+   "evaluatedInTurn": 185,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 185,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 185,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0fcac331b5ed61daa034a36f7dfd67831f4b742f6d811b5e80c77a1eb6c9fe61",
+    "rubricRevision": "sha256:88f52b92d08d0ace2a69f4a74baaff2b6e7555daa82caf3ba8708232972b7b5e",
+    "fingerprint": "sha256:101cb8ac20b30d65f6224a795367241ec9d354345d572f65cd6835b149aa8d79",
+    "passedAt": "2026-12-26T01:17:14.204935Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+   "toTitle": "Spannweite und Quartile bestimmen und Boxplots erstellen",
+   "to": {
+    "block": "comparing-distributions-using-box-plots",
+    "unitId": "10c3ca09-6290-54a8-97ad-b8530cbc54aa"
+   },
+   "turn": 185,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 176,
+   "goalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 179,
+   "goalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 183,
+   "goalId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 185,
+   "goalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:15:39.379Z",
+   "endedAt": "2026-12-26T01:16:16.022Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:16:16.521Z",
+   "endedAt": "2026-12-26T01:17:18.443Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6": "Verhältnisgleichungen lösen und prüfen",
+  "fa0b6b69-ce54-4711-90e6-26f27249cd71": "Lösungswege für Klammer- und Verhältnisgleichungen vergleichen",
+  "075b9cd6-9368-5685-b237-dcb19d05d8df": "Flügel aus Holzplatten",
+  "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2": "Spannweite und Quartile bestimmen und Boxplots erstellen",
+  "e5529507-50d0-5b8a-acd0-0efb48f2188e": "Der Zahlenautomat mit der Lampe",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.422,
+  "learnerUsd": 0.0737,
+  "totalUsd": 0.4957
+ },
+ "startedAt": "2026-12-26T01:15:39.379Z",
+ "finishedAt": "2026-12-26T01:17:18.443Z",
+ "transcript": [
+  {
+   "index": 176,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n7x − 3(x − 5) = 2x + 8  | Klammer auflösen (Distributivgesetz: −3 · x = −3x und −3 · (−5) = +15)\n7x − 3x + 15 = 2x + 8  | links zusammenfassen\n4x + 15 = 2x + 8  | auf beiden Seiten − 2x\n2x + 15 = 8  | auf beiden Seiten − 15\n2x = −7  | beide Seiten : 2\nx = −3,5\n\nL = {−3,5}, die Lampe leuchtet bei −3,5.\n\n**Probe:**\nlinks: 7 · (−3,5) − 3 · (−3,5 − 5) = −24,5 + 25,5 = 1\nrechts: 2 · (−3,5) + 8 = 1\nBeide sind gleich, passt.\n\n**B.**\n\nLinkes Programm: 3(x + 4) − x = 3x + 12 − x = 2x + 12\n\n**Lampe leuchtet immer:** rechts **2** · x + **12**.\nBegründung: Beide Programme sind dann derselbe Term. Aus 2x + 12 = 2x + 12 wird mit − 2x die Zeile 12 = 12. Das ist immer wahr, also L = ℝ.\n\n**Lampe leuchtet nie:** rechts **2** · x + **5**.\nBegründung: Aus 2x + 12 = 2x + 5 wird mit − 2x die Zeile 12 = 5. Das ist nie wahr, also L = { }. Das rechte Ergebnis ist immer um 7 kleiner. (Statt 5 geht jede Zahl außer 12.)\n\n**C.**\n\nTariks Schritt ist nicht erlaubt. x darf auch 0 sein, und durch 0 kann man nicht teilen. Beim Teilen durch x geht genau diese mögliche Lösung verloren. „5 = 8“ zeigt nur, dass es keine Lösung mit x ≠ 0 gibt.\n\nBesserer erster Schritt:\n5x = 8x  | auf beiden Seiten − 5x (Zweck: x steht nur noch auf einer Seite, und der Schritt ist immer umkehrbar)\n0 = 3x  | : 3\nx = 0\n\nL = {0}, die Lampe leuchtet bei 0.\n**Probe:** 5 · 0 = 0 und 8 · 0 = 0. Passt.\n\n**D.**\n\n**Prüfen mit x = 9,5:**\nlinks: 6 · 9,5 − 10 = 47\nrechts: 2 · 9,5 + 14 = 33\n47 ≠ 33, die Lampe leuchtet nicht.\n\n**Fehler:** in der zweiten Zeile, beim Teilen durch 2. Links ist 3x − 5 richtig. Rechts wurde nur 2x geteilt, die 14 aber nicht. Es muss x + 7 heißen.\n\n**Berichtigt:**\n3x − 5 = x + 7  | − x\n2x − 5 = 7  | + 5\n2x = 12  | : 2\nx = 6\n\nL = {6}\n**Probe:** 6 · 6 − 10 = 26 und 2 · 6 + 14 = 26. Die Lampe leuchtet bei 6.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten!** 🎉 Die Prüfung „Der Zahlenautomat mit der Lampe“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Jeder Schritt ist benannt, die Klammer mit dem Faktor $-3$ richtig aufgelöst, $x=-3{,}5$. Die Probe liefert auf beiden Seiten $1$. |\n| **B** | 3 / 3 | „Immer“ mit $2$ und $12$, „nie“ mit $2$ und $5$, beide Fälle für alle Zahlen begründet. |\n| **C** | 3 / 3 | Tariks Schritt abgelehnt, weil $x=0$ sein kann. $-5x$ als erlaubter Schritt mit Zweck, Lösung $x=0$. |\n| **D** | 3 / 3 | $9{,}5$ mit beiden Programmen widerlegt ($47$ und $33$), den Fehler in der zweiten Zeile gefunden und bis $x=6$ berichtigt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen damit überein. Bei B nennt sie als Beispiel für „nie“ $2x+7$, dein $2x+5$ ist genauso richtig, und du hast selbst gesagt, dass jede Zahl außer $12$ geht.\n\nBesonders gut ist bei C deine genaue Folgerung: „$5=8$“ zeigt nur, dass es keine Lösung mit $x\\neq 0$ gibt. Genau deshalb muss man den Fall $x=0$ extra ansehen.\n\nAls Nächstes käme **„Verhältnisgleichungen lösen und prüfen“**, also Gleichungen, bei denen $x$ auch im Nenner stehen kann. Da passt dein Gedanke zum Teilen durch null direkt dazu.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+      "expectedStateVersion": 90,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5529507-50d0-5b8a-acd0-0efb48f2188e",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Verhältnisgleichungen lösen und prüfen**\n\nEs geht darum, fehlende Größen in gleichen Verhältnissen sicher zu berechnen, etwa beim Umrechnen eines Rezepts oder beim Modellbau.\n\n**Vom großen Flugzeug zum Modell**\n\nEin Flugzeug ist $14\\,\\mathrm m$ lang. Seine Spannweite, das ist der Abstand der beiden Flügelspitzen, beträgt $21\\,\\mathrm m$. Ein Modell hat dasselbe Verhältnis von Länge zu Spannweite und ist $18\\,\\mathrm{cm}$ lang.\n\n1. Wie groß ist die Spannweite $x$ des Modells in Zentimetern? Stelle eine Verhältnisgleichung auf und nenne ihre Bedingung. Löse sie, begründe den ersten Umformungsschritt und mach die Probe.\n2. Löse genauso:\n$$\\frac{x+7}{x-1}=\\frac{5}{3}$$\n\nDu kannst auch erst nur deinen Ansatz zu Teil 1 schicken. Wenn dir Verhältnisgleichungen noch neu sind, erkläre ich sie dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:** x ist die Spannweite des Modells in cm. Länge zu Spannweite ist beim Modell und beim Flugzeug gleich:\n\n$$\\frac{18}{x}=\\frac{14}{21}$$\n\nBedingung: x ≠ 0, weil x im Nenner steht.\n\nErster Schritt: Ich multipliziere beide Seiten mit 21x. Das darf ich, weil 21x wegen x ≠ 0 nicht null ist, dann bleibt die Lösungsmenge gleich und die Brüche fallen weg.\n\n$$18\\cdot 21=14x$$\n$$378=14x \\quad |:14$$\n$$x=27$$\n\nProbe: 18/27 = 2/3 und 14/21 = 2/3, das passt. Die Spannweite des Modells ist also **27 cm**.\n\n**Teil 2:** Bedingung: x ≠ 1, weil sonst der Nenner x − 1 null wird.\n\nIch multipliziere beide Seiten mit 3(x − 1), das ist wegen x ≠ 1 nicht null:\n\n$$3(x+7)=5(x-1)$$\n$$3x+21=5x-5 \\quad |-3x$$\n$$21=2x-5 \\quad |+5$$\n$$26=2x \\quad |:2$$\n$$x=13$$\n\nx = 13 erfüllt die Bedingung.\n\nProbe: (13 + 7)/(13 − 1) = 20/12 = 5/3, stimmt. **L = {13}**",
+   "coach": [
+    "Beide Teile sind richtig. Du hast die Bedingungen genannt und begründet, warum du multiplizieren darfst, sauber umgeformt und in die Ausgangsgleichungen eingesetzt.\n\nEine Sache möchte ich noch von dir sehen. Löse diese Gleichung vollständig, mit Bedingung, Umformung und Prüfung, und gib die Lösungsmenge an:\n\n$$\\frac{2x+1}{x-3}=\\frac{7}{x-3}$$"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bedingung: x ≠ 3, weil sonst der Nenner x − 3 null wird.\n\nIch multipliziere beide Seiten mit (x − 3). Das darf ich, weil x − 3 wegen der Bedingung nicht null ist.\n\n$$2x+1=7 \\quad |-1$$\n$$2x=6 \\quad |:2$$\n$$x=3$$\n\nPrüfung: x = 3 ist durch die Bedingung ausgeschlossen. Setzt man 3 ein, steht links 7/0 und rechts 7/0, und das ist nicht definiert. Also ist 3 keine Lösung, obwohl es beim Umformen herauskommt. Andere Kandidaten gibt es nicht.\n\n**L = { }** (leere Menge)",
+   "coach": [
+    "Richtig, die Lösungsmenge ist leer. Du hast erkannt, dass der rechnerisch gefundene Wert x = 3 durch die Bedingung ausgeschlossen ist, obwohl jede Umformung danach sauber aussieht.\n\n**„Verhältnisgleichungen lösen und prüfen“ beherrschst du. Das ist gespeichert.** Du hast Gleichungen aufgestellt, die Bedingungen genannt, deine Umformungen begründet, Lösungen durch Einsetzen geprüft und einen verbotenen Wert ausgeschlossen.\n\nAls Nächstes ist eine Lernkarte dieser Einheit fällig. Danach folgt „Lösungswege für Klammer- und Verhältnisgleichungen vergleichen“. Ist das Weitermachen für dich in Ordnung, oder möchtest du noch bei Fragen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "671ef00a-034e-5c2b-85ef-c6fa6eb7f1f6",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Erfolg bei „Verhältnisgleichungen lösen und prüfen“ ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“, denn die Sitzung gilt nur 24 Stunden. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 92,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Lösungswege für Klammer- und Verhältnisgleichungen vergleichen**\n\nBeide Gleichungsarten enden oft in einer ganz ähnlichen Rechnung, aber der erste Schritt ist verschieden:\n\n- **Bei einer Klammergleichung** wie \\(3(x+6)=6x+9\\) schreibst du mit dem Distributivgesetz nur eine Seite anders. Das geht für jede Zahl.\n- **Bei einer Verhältnisgleichung** wie \\(\\frac{x+6}{x}=\\frac{5}{2}\\) multiplizierst du beide Seiten mit etwas, in dem \\(x\\) vorkommt. Das darfst du nur, wenn der Nenner nicht null ist.\n\n**Deine Aufgabe: Zwei Zahlenrätsel, zwei Wege**\n\n1. **Erstes Rätsel:** Zieh von meiner Zahl \\(4\\) ab und nimm das Ergebnis mal \\(5\\). Du erhältst das Doppelte meiner Zahl plus \\(1\\).\n2. **Zweites Rätsel:** Teile meine Zahl plus \\(9\\) durch meine Zahl minus \\(3\\). Du erhältst \\(\\frac{5}{2}\\).\n\nStelle zu jedem Rätsel eine Gleichung auf, löse sie und mach die Probe. Vergleiche dann die ersten Schritte:\n\n- Warum ist jeder erlaubt?\n- Wo brauchst du eine Bedingung, und wo nicht? Warum?\n- Wo hilft dir das Distributivgesetz?\n\nSchreib mir deinen Lösungsweg, gern auch als Foto. Wenn du vorher noch ein Beispiel oder eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rätsel 1:** Meine Zahl ist x.\n\n5(x − 4) = 2x + 1\n5x − 20 = 2x + 1 (Distributivgesetz)\n3x − 20 = 1 (−2x)\n3x = 21 (+20)\nx = 7 (:3)\n\nProbe: links 5 · (7 − 4) = 15, rechts 2 · 7 + 1 = 15. Passt.\n\n**Rätsel 2:**\n\n(x + 9)/(x − 3) = 5/2, Bedingung: x ≠ 3\n\nIch multipliziere beide Seiten mit 2(x − 3):\n2(x + 9) = 5(x − 3)\n2x + 18 = 5x − 15 (Distributivgesetz)\n18 = 3x − 15 (−2x)\n33 = 3x (+15)\nx = 11 (:3)\n\n11 ≠ 3, also erlaubt. Probe: (11 + 9)/(11 − 3) = 20/8 = 5/2. Passt.\n\n**Vergleich der ersten Schritte:**\n\n- Bei Rätsel 1 forme ich nur die linke Seite um. 5(x − 4) und 5x − 20 haben für jede Zahl denselben Wert, deshalb ändert sich die Lösung nicht und ich brauche keine Bedingung.\n- Bei Rätsel 2 multipliziere ich beide Seiten mit 2(x − 3). Das ist nur eine erlaubte Umformung, wenn der Faktor nicht null ist, also x ≠ 3. Für x = 3 würde man durch null teilen, und der Bruch wäre gar nicht definiert. Wenn x ≠ 3 ist, kann ich den Schritt auch rückgängig machen, indem ich wieder durch 2(x − 3) teile.\n- Das Distributivgesetz hilft bei Rätsel 1 gleich im ersten Schritt. Bei Rätsel 2 brauche ich es erst danach, um die Klammern aufzulösen. Ab da sehen beide Rechnungen gleich aus.",
+   "coach": [
+    "Richtig gelöst! In meiner Einschätzung beherrschst du das Lernziel **„Lösungswege für Klammer- und Verhältnisgleichungen vergleichen“**, und das ist jetzt gespeichert.\n\n- **Rechnung und Probe:** Beide Lösungen, \\(x=7\\) und \\(x=11\\), stimmen, und du hast jeweils in der Ausgangsgleichung geprüft.\n- **Bedingung:** Du hast \\(x\\neq3\\) genannt und erklärt, warum: Dort wäre der Nenner null. Auch dein Hinweis, dass man den Schritt durch Teilen rückgängig machen kann, ist gut.\n- **Distributivgesetz:** Du hast klar unterschieden, dass du es bei Rätsel 1 sofort brauchst und bei Rätsel 2 erst nach dem Multiplizieren.\n\nAls Nächstes käme die Prüfungsaufgabe **„Flügel aus Holzplatten“**, die du allein bearbeitest und einmal komplett abgibst. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu den Gleichungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fa0b6b69-ce54-4711-90e6-26f27249cd71",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Flügel aus Holzplatten**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal zusammen ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n**Aufgabe**\n\nEine rechteckige Holzplatte für den Flügel eines Modellflugzeugs ist \\(62\\,\\mathrm{cm}\\) lang und \\(22\\,\\mathrm{cm}\\) breit. An der Länge und an der Breite werden jeweils \\(x\\) Zentimeter abgesägt. Danach ist das Verhältnis von Länge zu Breite \\(7\\) zu \\(2\\).\n\n**A.** Stelle eine Verhältnisgleichung auf. Nenne die Zahl, die für \\(x\\) verboten ist. Löse die Gleichung durch Umformen und mach die Probe.\n\n**B.** Ole hat eine quadratische Platte mit \\(18\\,\\mathrm{cm}\\) Seitenlänge. Er sägt genauso und will das Verhältnis \\(4\\) zu \\(1\\). Aus seiner Verhältnisgleichung rechnet er ohne Rechenfehler \\(x=18\\) aus. Schreib seine Gleichung auf und beurteile daran sein Ergebnis. Hat die Gleichung eine Lösung?\n\n**C.** Für einen anderen Flügel schreibt Lea \\(2{,}5(x-4)=2x+2\\). Löse ihre Gleichung und mach die Probe. Was leistet dabei das Distributivgesetz?\n\n**D.** Umut beschreibt Leas Flügel mit einer Verhältnisgleichung, in der \\(x\\) im Nenner steht. Durch Umformen wird daraus Leas Gleichung. Wie kann Umuts Gleichung heißen? Welche Zahl muss er für \\(x\\) verbieten, und warum? Warum braucht Lea kein Verbot?\n\nBei Begründungen genügen Stichworte. Du kannst alles als Text abgeben, einen Bruch zum Beispiel als (Zähler)/(Nenner)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Nach dem Sägen ist die Länge (62 − x) cm und die Breite (22 − x) cm.\n\n(62 − x)/(22 − x) = 7/2, verboten ist x = 22 (Nenner null).\n\nIch multipliziere mit 2(22 − x), das ist für x ≠ 22 nicht null:\n2(62 − x) = 7(22 − x)\n124 − 2x = 154 − 7x (+7x)\n124 + 5x = 154 (−124)\n5x = 30 (:5)\nx = 6\n\nProbe: (62 − 6)/(22 − 6) = 56/16 = 7/2. Passt. Es werden jeweils 6 cm abgesägt.\n\n**B.** Oles Gleichung: (18 − x)/(18 − x) = 4/1, Bedingung x ≠ 18.\n\nEr multipliziert mit (18 − x):\n18 − x = 4(18 − x)\n18 − x = 72 − 4x\n3x = 54\nx = 18\n\nSein Ergebnis ist trotz richtiger Rechnung keine Lösung, denn x = 18 ist verboten: Der Nenner wäre 0 (links stünde 0/0). Er hätte dann mit null multipliziert, und das ist keine erlaubte Umformung.\n\nDie Gleichung hat **keine Lösung**: Für jedes x ≠ 18 ist die linke Seite 1, und 1 ist nicht 4. Am Flügel sieht man es auch: Bei x = 18 bliebe von der Platte nichts übrig.\n\n**C.**\n2,5(x − 4) = 2x + 2\n2,5x − 10 = 2x + 2 (−2x)\n0,5x − 10 = 2 (+10)\n0,5x = 12 (:0,5)\nx = 24\n\nProbe: links 2,5 · 20 = 50, rechts 2 · 24 + 2 = 50. Passt.\n\nDas Distributivgesetz löst die Klammer auf: 2,5(x − 4) und 2,5x − 10 sind für jede Zahl gleich. Die Lösung ändert sich also nicht, und danach kann ich die x auf einer Seite zusammenfassen.\n\n**D.** Umuts Gleichung kann heißen: (2x + 2)/(x − 4) = 5/2\n\nVerboten ist x = 4, weil dann der Nenner x − 4 null ist und man nicht durch null teilen kann.\n\nUmformen: Ich multipliziere beide Seiten mit (x − 4), für x ≠ 4:\n2x + 2 = 2,5(x − 4)\nDas ist Leas Gleichung. Ihre Lösung x = 24 ist nicht 4, also gilt sie auch bei Umut: 50/20 = 5/2.\n\nLea braucht kein Verbot, weil bei ihr x in keinem Nenner steht. Beide Seiten kann man für jede Zahl ausrechnen, und ihre Umformungen teilen oder multiplizieren nicht mit einem Term, in dem x vorkommt. Setzt man x = 4 ein, kommt nur eine falsche Aussage heraus (0 = 10), aber nichts Verbotenes.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Sehr stark!** Nach meiner Bewertung beherrschst du **„Flügel aus Holzplatten“**, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Richtige Gleichung, erlaubte Umformungen bis \\(x=6\\), \\(x\\neq22\\) und Probe |\n| **B** | 3/3 | \\(x=18\\) als verboten erkannt und begründet, dass es keine Lösung gibt |\n| **C** | 3/3 | \\(x=24\\) mit Probe (beide Seiten 50) und die Rolle des Distributivgesetzes erklärt |\n| **D** | 3/3 | Passende Gleichung, \\(x\\neq4\\) begründet und erklärt, warum Lea kein Verbot braucht |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr. Bei B nennt sie auch eine anschauliche Begründung: Eine quadratische Platte bleibt beim gleichmäßigen Absägen quadratisch, das Verhältnis ist also immer 1 zu 1 und nie 4 zu 1. Du hast das mit „linke Seite ist immer 1“ schon gezeigt.\n\nAls Nächstes käme **„Spannweite und Quartile bestimmen und Boxplots erstellen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+      "expectedStateVersion": 94,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "075b9cd6-9368-5685-b237-dcb19d05d8df",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 10.4
+   }
+  }
+ ]
+}

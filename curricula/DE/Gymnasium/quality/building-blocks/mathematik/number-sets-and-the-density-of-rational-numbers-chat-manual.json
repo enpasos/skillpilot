@@ -1,0 +1,1288 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "53edc1ea-74fe-5f8e-9b59-da6dd255026c",
+ "label": "number-sets-and-the-density-of-rational-numbers",
+ "title": "Zahlbereiche und die Dichtheit rationaler Zahlen",
+ "taskId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+ "contentSha256": "sha256:93ce457c16e3625e24aa58d53e5938e9d8aa73e677e4b3ce6b99fe337c42c491",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:63e0c0c97ec189ac74979b1f819961a2b5589f14a71e82ab4370759699d6fc06"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "6",
+  "focus": "Klasse 6",
+  "blocks": 19,
+  "sequence": [
+   "showing-and-comparing-fractions-as-parts-of-a-whole",
+   "from-fractions-to-decimals",
+   "adding-and-subtracting-fractions-and-decimals",
+   "calculating-shares-and-portions-using-fractions",
+   "average-speed-from-distance-and-time",
+   "number-sets-and-the-density-of-rational-numbers",
+   "organising-measurements-in-tables",
+   "reading-values-and-changes-from-charts",
+   "comparing-counts-and-proportions-across-groups",
+   "spotting-misleading-bars-in-charts",
+   "finding-areas-by-splitting-and-completing-shapes",
+   "from-the-net-of-a-cuboid-to-its-surface-area",
+   "views-and-oblique-drawings-of-solids",
+   "volume-of-cuboids-and-solids-made-from-cuboids",
+   "how-the-dimensions-of-a-cuboid-change",
+   "density-as-mass-per-unit-volume",
+   "patterns-and-relationships-in-number-sequences",
+   "the-unitary-method-and-scale",
+   "median-mode-and-mean"
+  ],
+  "leftOpen": [
+   "Diagramme mit Dezimalskalen und Kategorien lesen",
+   "Quaderdarstellungen zeichnen und verknüpfen",
+   "Kennwerte und Trends: Gleichstand und Plateau",
+   "Modalwerte in Daten erkennen und deuten"
+  ],
+  "status": "complete",
+  "turns": 292,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-6/manual/walk-manual-transcript-292.json",
+   "finalSha256": "sha256:30c2b669f49a1eed4af5e70e074071b9cee56754c2a453797809ba7e14d91ac4",
+   "sha256": "sha256:ed7d50a8223424898df73c15e1ee63156b806936a07e4f7de9b92dd9d644f82d",
+   "bytes": 1016744,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 71,
+   "firstGoalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 70
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+     "completed": true,
+     "turn": 73,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+     "completed": true,
+     "turn": 78,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+     "completed": true,
+     "turn": 80,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 76,
+   "conversation": 11,
+   "stoppedAtGoalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 77,
+   "newLearningSession": true,
+   "resumedAtGoalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:531f2025d6c05ac99419fcd0539c4d58ef54e525a0ecf11991783c8c2ea6649b",
+    "rubricRevision": "sha256:88344520628e78e455d9c6557095ee1e1374fa4b1de50040d998a64be0747bfd",
+    "fingerprint": "sha256:c5d9aa7fa904a164fe741f04282acb8bd8b8bda5a83e42277292ee430d86c42a",
+    "passedAt": "2026-12-25T23:50:21.559363Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 82,
+   "taskCoverage": 1,
+   "handedInTurn": 83,
+   "evaluatedInTurn": 83,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 83,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 83,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:531f2025d6c05ac99419fcd0539c4d58ef54e525a0ecf11991783c8c2ea6649b",
+    "rubricRevision": "sha256:88344520628e78e455d9c6557095ee1e1374fa4b1de50040d998a64be0747bfd",
+    "fingerprint": "sha256:c5d9aa7fa904a164fe741f04282acb8bd8b8bda5a83e42277292ee430d86c42a",
+    "passedAt": "2026-12-25T23:50:21.559363Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f39c49c7-003b-471a-a33e-6cfea1d7b7b1",
+   "toTitle": "Tabellen erstellen und beschriften",
+   "to": {
+    "block": "organising-measurements-in-tables",
+    "unitId": "2410427b-fe4f-53f4-bf08-46d90ead8d05"
+   },
+   "turn": 84,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 70,
+   "goalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 75,
+   "goalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 79,
+   "goalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "f39c49c7-003b-471a-a33e-6cfea1d7b7b1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T23:47:44.426Z",
+   "endedAt": "2026-12-25T23:48:43.838Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T23:48:44.337Z",
+   "endedAt": "2026-12-25T23:50:37.808Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "60c2418b-aaff-58f6-964a-bc7cda2a673c": "Beziehungen zwischen natürlichen, ganzen und rationalen Zahlen erläutern",
+  "86022c15-9847-5864-b84f-9ffe5d71556e": "Spezial- und Extremfälle nutzen",
+  "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d": "Dichtheit der rationalen Zahlen erläutern",
+  "98ea09b8-83c5-5b20-87b4-b695befdbe10": "Der Schatz in der Mitte",
+  "f39c49c7-003b-471a-a33e-6cfea1d7b7b1": "Tabellen erstellen und beschriften",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "c9df47fa-81a9-4890-91b7-2cc80da813cb": "Informationen aus Tabellen entnehmen"
+ },
+ "cost": {
+  "coachUsd": 0.7847,
+  "learnerUsd": 0.0895,
+  "totalUsd": 0.8742
+ },
+ "startedAt": "2026-12-25T23:47:44.426Z",
+ "finishedAt": "2026-12-25T23:50:37.808Z",
+ "transcript": [
+  {
+   "index": 70,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen zwischen natürlichen, ganzen und rationalen Zahlen erläutern\n\nHier geht es darum, welche Zahlen zu welcher „Sorte“ gehören und wie diese Sorten zusammenhängen. Zuerst die drei Zahlmengen:\n\n| Zahlmenge | Was gehört dazu? |\n|---|---|\n| natürliche Zahlen ℕ | 0, 1, 2, 3, … (hier mit der 0) |\n| ganze Zahlen ℤ | die natürlichen Zahlen und dazu −1, −2, −3, … |\n| rationale Zahlen ℚ | alle Zahlen, die man als Bruch aus zwei ganzen Zahlen schreiben kann (Nenner nicht 0) |\n\n**Zahlen in der Backstube**\nIn einer Backstube hängt ein Zettel mit vier Zahlen: **12** Brote, **−18 °C** im Gefrierraum, **2,25 kg** Mehl und **¾ l** Milch.\n\n1. Gib zu jeder Zahl alle Zahlmengen an, in die sie gehört.\n2. Begründe bei −18 und bei 2,25, warum sie rational sind.\n3. Mehmet sagt: „Jede ganze Zahl ist eine natürliche Zahl. Jede rationale Zahl ist eine ganze Zahl.“ Widerlege beide Sätze mit Zahlen vom Zettel.\n4. Wie heißen die beiden Sätze richtig, und warum stimmen sie dann?\n\nProbier es einfach. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "86022c15-9847-5864-b84f-9ffe5d71556e"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beziehungen zwischen natürlichen, ganzen und rationalen Zahlen erläutern\n\nEin Radcomputer zeigt am Abend drei Zahlen: **3** Pausen, **−2 °C** und **14,5 km**. Was für Zahlen sind das eigentlich? Alle Zahlen einer Sorte fasst man zu einer **Zahlmenge** zusammen:\n\n| Zahlmenge | Was gehört dazu? |\n|---|---|\n| natürliche Zahlen ℕ | 0, 1, 2, 3, … (hier mit der 0) |\n| ganze Zahlen ℤ | alle natürlichen Zahlen und dazu −1, −2, −3, … |\n| rationale Zahlen ℚ | alle Zahlen, die man als Bruch aus zwei ganzen Zahlen schreiben kann (Nenner nicht 0) |\n\n**Probier es zuerst selbst:** In welche Zahlmengen gehört jede der drei Zahlen 3, −2 und 14,5? Eine Zahl kann auch in mehrere gehören. Schreib zu jeder kurz dazu, warum du das denkst.\n\nDeine erste Idee reicht, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest oder an diesem Thema schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "86022c15-9847-5864-b84f-9ffe5d71556e"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n- **3** gehört zu ℕ, ℤ und ℚ. Es ist eine Zahl zum Zählen. Jede natürliche Zahl ist auch eine ganze Zahl, und man kann sie als Bruch schreiben: 3 = 3/1.\n- **−2** gehört zu ℤ und ℚ, aber nicht zu ℕ, weil es negativ ist. Als Bruch: −2 = −2/1.\n- **14,5** gehört nur zu ℚ. Es hat eine Nachkommastelle, ist also weder natürlich noch ganz. Als Bruch: 14,5 = 145/10 = 29/2.\n\nKurz geprüft: 29 : 2 = 14,5, das passt.",
+   "coach": [
+    "Das ist alles richtig. Du hast alle drei Zahlen vollständig zugeordnet, jeweils den Bruch angegeben und 29/2 sogar nachgerechnet.\n\nEin kleiner Zusatz zu 14,5: Entscheidend ist der **Wert**, nicht die Schreibweise. 14,5 liegt zwischen 14 und 15 und ist deshalb nicht ganz. Eine Nachkommastelle allein reicht als Grund nicht immer, denn 14,0 ist einfach 14.\n\nJetzt geht es darum, das **allgemein** zu begründen, nicht nur an einzelnen Zahlen.\n\n**Zahlen in der Backstube**\n\nMehmet sagt:\n1. „Jede ganze Zahl ist eine natürliche Zahl.“\n2. „Jede rationale Zahl ist eine ganze Zahl.“\n\nAuf einem Zettel in der Backstube stehen: 12 Brote, −18 °C im Gefrierraum, 2,25 kg Mehl und ¾ l Milch.\n\n- **a)** Widerlege beide Sätze jeweils mit einer Zahl vom Zettel und erkläre, warum diese Zahl den Satz widerlegt.\n- **b)** Dreh beide Sätze um, sodass sie stimmen. Begründe mit den Definitionen aus der Tabelle, warum sie für **jede** solche Zahl gelten, nicht nur für die auf dem Zettel.\n- **c)** In welche Zahlmengen gehört −12/4? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Widerlegen**\n\n1. „Jede ganze Zahl ist eine natürliche Zahl“ ist falsch. Gegenbeispiel: **−18**. Sie ist eine ganze Zahl, aber keine natürliche, weil ℕ nur 0, 1, 2, 3, … enthält und keine negativen Zahlen.\n2. „Jede rationale Zahl ist eine ganze Zahl“ ist falsch. Gegenbeispiel: **¾**. Sie ist rational, weil sie ein Bruch aus den ganzen Zahlen 3 und 4 ist. Sie ist aber nicht ganz, weil sie zwischen 0 und 1 liegt.\n\nBei beiden reicht eine einzige Zahl, weil der Satz „jede“ behauptet.\n\n**b) Umgedrehte Sätze**\n\n1. „**Jede natürliche Zahl ist eine ganze Zahl.**“ Das gilt immer, weil ℤ so definiert ist: alle natürlichen Zahlen und dazu noch −1, −2, −3, … Es wird also nur etwas hinzugefügt und nichts weggelassen.\n2. „**Jede ganze Zahl ist eine rationale Zahl.**“ Ist a irgendeine ganze Zahl, dann kann ich a = a/1 schreiben. Zähler a und Nenner 1 sind ganze Zahlen, und der Nenner ist nicht 0. Damit ist a rational.\n\n**c) −12/4**\n\n−12 : 4 = −3. Die Zahl gehört also zu **ℤ und ℚ**, aber nicht zu ℕ, weil sie negativ ist. Sie sieht zwar wie ein Bruch aus, aber es kommt auf den Wert an. Probe: −3 · 4 = −12.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel ist aus meiner Sicht erreicht und jetzt gespeichert.**\n\n- **Gegenbeispiele:** −18 und ¾ widerlegen Mehmets Sätze treffend. Du hast auch richtig erkannt, dass gegen einen „Jede“-Satz eine einzige Zahl reicht.\n- **Allgemeine Begründung:** ℕ steckt schon nach Definition in ℤ, und mit a = a/1 hast du gezeigt, dass das für jede ganze Zahl klappt.\n- **−12/4:** Du hast nach dem Wert entschieden (−3) statt nach der Schreibweise.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach würde es mit **„Spezial- und Extremfälle nutzen“** weitergehen.\n\nMöchtest du jetzt mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zu den Zahlmengen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "60c2418b-aaff-58f6-964a-bc7cda2a673c",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "86022c15-9847-5864-b84f-9ffe5d71556e"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit deiner **1 fälligen Lernkarte** ist gestartet. Beantworte die Karte im Lernkartenfenster erst selbst, deck sie dann auf und bewerte dich dort.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit **„Spezial- und Extremfälle nutzen“** weiter. Falls kein Kartenfenster zu sehen ist, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j6",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 57,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spezial- und Extremfälle nutzen\n\nWenn eine Frage für beliebige Zahlen gestellt ist, hilft ein Trick: Man schaut sich zuerst **besondere Fälle** an, etwa einen besonders einfachen (**Spezialfall**) oder den kleinsten oder größten, der möglich ist (**Extremfall**). Daraus gewinnt man eine **Vermutung** und nutzt sie dann für die schwierigen Fälle.\n\n**Probier es selbst: Striche an der Messlatte**\n\nIn einem Baggersee steht eine lange Messlatte. Sie hat bei jedem Zehntelmeter einen Strich, auch bei jedem ganzen Meter.\n\nWie viele Striche liegen zwischen zwei ganzen Metern, wenn man die Striche an diesen beiden Metern nicht mitzählt?\n\n1. Untersuche zuerst besondere Paare von ganzen Metern und sag, was an ihnen besonders ist.\n2. Stelle eine Vermutung auf.\n3. Bestimme damit die Anzahl der Striche zwischen 3 m und 15 m.\n4. Zwischen welchen ganzen Metern könnten genau 59 Striche liegen?\n\nSchreib auch dazu, **warum** deine Vermutung deiner Meinung nach stimmt. Wenn du lieber erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "86022c15-9847-5864-b84f-9ffe5d71556e"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel zu den Zahlmengen ist gespeichert, „Spezial- und Extremfälle nutzen“ ist noch offen.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit **„Lernen starten“**. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spezial- und Extremfälle nutzen\n\n**Die Idee:** Wenn eine Frage zu allgemein ist, um sie direkt zu beantworten, schaust du dir zuerst besondere Fälle an.\n\nEin Beispiel: Ist 12 · x für jede positive Zahl x größer als 12?\n\n- **x sehr klein:** 12 · 0,01 = 0,12, also kleiner als 12.\n- **x = 1:** 12 · 1 = 12, also genau gleich.\n- **x sehr groß:** 12 · 100 = 1200, also größer als 12.\n\nDie Antwort auf die Frage ist also Nein. Außerdem entsteht eine **Vermutung**: Das Ergebnis ist erst ab x > 1 größer als 12. Drei Beispiele beweisen das noch nicht, sie zeigen dir aber, wo du genauer hinschauen solltest.\n\n**Jetzt du: Striche an der Messlatte**\n\nIn einem Baggersee steht eine lange Messlatte. Sie hat bei jedem Zehntel eines Meters einen Strich. Auch bei jedem ganzen Meter ist ein Strich.\n\nWie viele Striche liegen zwischen zwei ganzen Metern, wenn man diese beiden nicht mitzählt?\n\n1. Untersuche zuerst besondere Paare von ganzen Metern und sage, was an ihnen besonders ist.\n2. Stelle eine Vermutung auf.\n3. Bestimme damit die Anzahl der Striche zwischen 3 m und 15 m.\n4. Zwischen welchen ganzen Metern könnten genau 59 Striche liegen?\n\nFang gern nur mit Schritt 1 an und schreib mir, welche Paare du wählst und was du dabei zählst. Wenn du erst noch eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich fange mit besonders kleinen Abständen an, weil man da noch alle Striche abzählen kann.\n\n**1. Besondere Paare**\n- **0 m und 1 m** (direkte Nachbarn, kleinster Abstand): Dazwischen liegen die Striche 0,1; 0,2; …; 0,9, also **9 Striche**.\n- **0 m und 2 m:** 9 Striche, dann der Strich bei 1 m, dann nochmal 9. Das sind **19 Striche**. Den 1-m-Strich zähle ich mit, weil er keiner der beiden Randstriche ist.\n- **0 m und 3 m:** 9 + 1 + 9 + 1 + 9 = **29 Striche**.\n\n**2. Vermutung**\nLiegen die beiden ganzen Meter n Meter auseinander, sind es **10 · n − 1** Striche. Jeder Meter bringt 10 Striche, aber der Endstrich zählt nicht mit.\n\n**3. Zwischen 3 m und 15 m**\nn = 15 − 3 = 12, also 10 · 12 − 1 = **119 Striche**.\n\n**4. 59 Striche**\n10 · n − 1 = 59, also 10 · n = 60 und n = 6. Die beiden Meter müssen 6 m auseinander liegen, zum Beispiel **0 m und 6 m** oder auch 4 m und 10 m. Es gibt also nicht nur eine Lösung.\n\nProbe: 6 Meter haben je 9 Zwischenstriche, das sind 54. Dazu kommen die 5 Meterstriche bei 1 bis 5, zusammen 59. Das passt.",
+   "coach": [
+    "**Stark gelöst, alle vier Teile stimmen.**\n\n- **Besondere Fälle:** Du hast mit dem engsten Fall (direkte Nachbarn) angefangen und den Abstand dann schrittweise vergrößert. So wird das Muster 9, 19, 29 sichtbar.\n- **Vermutung:** 10 · n − 1 ist richtig, und du hast auch begründet, warum: Jeder Meter bringt 10 Striche, der Endstrich zählt nicht mit.\n- **Anwenden:** Du hast die Formel vorwärts (119 Striche) und rückwärts (n = 6) genutzt. Deine Probe mit 54 + 5 = 59 prüft das auf einem zweiten Weg.\n- **Mehrere Lösungen:** Du hast erkannt, dass nur der Abstand festliegt, nicht die beiden Meterzahlen.\n\nAus meiner Sicht beherrschst du das Lernziel **„Spezial- und Extremfälle nutzen“**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme **„Dichtheit der rationalen Zahlen erläutern“**. Dabei geht es darum, warum zwischen zwei verschiedenen Zahlen immer noch weitere liegen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Messlatte?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "86022c15-9847-5864-b84f-9ffe5d71556e",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Dichtheit der rationalen Zahlen erläutern\n\nZwischen den ganzen Zahlen 7 und 8 liegt keine weitere ganze Zahl. Ob das bei Brüchen und Dezimalzahlen auch so sein kann, findest du hier selbst heraus.\n\n**Immer noch ein Schild**\n\nAn einem Radweg stehen Schilder bei 3/4 km und bei 4/5 km.\n\n1. Genau in die Mitte kommt ein neues Schild. An welcher Stelle steht es? Schreib deinen Rechenweg auf.\n2. Nun stellt man in Gedanken immer weitere Schilder auf. Jedes kommt genau in die Mitte zwischen das Schild bei 3/4 km und das neueste Schild. Berechne die nächsten beiden Stellen.\n3. Ines meint: „Irgendwann ist zwischen den Schildern keine rationale Zahl mehr frei.“ Was antwortest du ihr? Begründe so, dass es nicht nur für diese Schilder gilt, sondern für zwei beliebige verschiedene rationale Zahlen.\n\nProbier es erst mit deiner eigenen Idee. Wenn du lieber vorher eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f39c49c7-003b-471a-a33e-6cfea1d7b7b1"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mitte zwischen 3/4 und 4/5**\n3/4 = 15/20 und 4/5 = 16/20. Die Mitte ist (15/20 + 16/20) : 2 = 31/20 : 2 = **31/40**. Das Schild steht also bei 31/40 km.\nProbe: 3/4 = 30/40 und 4/5 = 32/40, 31/40 liegt genau dazwischen.\n\n**2. Die nächsten beiden Stellen**\n- Zwischen 3/4 = 60/80 und 31/40 = 62/80 liegt **61/80**.\n- Zwischen 3/4 = 120/160 und 61/80 = 122/160 liegt **121/160**.\n\n**3. Antwort an Ines**\nInes hat nicht recht. Nimm zwei beliebige verschiedene rationale Zahlen a und b mit a < b.\n- Die Mitte ist m = (a + b) : 2.\n- m ist wieder rational: Die Summe von zwei Brüchen ist ein Bruch, und wenn man ihn durch 2 teilt, verdoppelt sich nur der Nenner.\n- m liegt wirklich dazwischen: Weil a < b ist, gilt a + a < a + b < b + b. Teilt man durch 2, erhält man a < m < b.\n\nJetzt kann man das Gleiche mit a und m wieder machen, dann mit a und der neuen Mitte und so weiter. Das hört nie auf, weil die neue Zahl immer noch größer als a ist und man wieder eine Mitte bilden kann. Zwischen zwei verschiedenen rationalen Zahlen liegen also **unendlich viele** rationale Zahlen.\n\nBei den Schildern werden die Abstände zwar immer kleiner (1/40, 1/80, 1/160 km), sie werden aber nie 0. Echte Schilder hätten irgendwann keinen Platz mehr, die Zahlen schon.",
+   "coach": [
+    "**Sehr gut, alle drei Teile stimmen.**\n\n- **Mitte:** 31/40 km ist richtig, und deine Probe mit 30/40 und 32/40 zeigt es auf einen Blick.\n- **Weitere Schilder:** 61/80 und 121/160 sind richtig.\n- **Begründung:** Du hast allgemein mit a und b argumentiert und beides gezeigt: Die Mitte ist wieder rational, und sie liegt wirklich dazwischen (a < m < b). Weil man das immer wiederholen kann, gibt es unendlich viele solche Zahlen.\n- **Schilder und Zahlen:** Die Abstände werden beliebig klein, aber nie 0. Echten Schildern geht der Platz aus, den Zahlen nicht.\n\nAus meiner Sicht beherrschst du das Lernziel **„Dichtheit der rationalen Zahlen erläutern“**, und es ist als gemeistert gespeichert. 🎉\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Der Schatz in der Mitte“**. Wollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "98ea09b8-83c5-5b20-87b4-b695befdbe10"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung für deine fällige Lernkarte ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nSchreib **„weiter“**, wenn du fertig bist. Dann geht es zur Prüfungsaufgabe **„Der Schatz in der Mitte“**. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j6",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 62,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Schatz in der Mitte\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile **zusammen in einer Nachricht** ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAuf dem Boden liegt eine lange Zahlengerade. Zwei Kinder stellen sich auf zwei verschiedene Zahlen. In Runde eins liegt der Schatz genau in der Mitte zwischen ihnen.\n\n**A.** In Runde eins sind nur ganze Zahlen erlaubt. Auf drei Karten stehen −12/4, 2,5 und 14/7. Noor legt alle drei weg: „Das sind rationale Zahlen, also keine ganzen.“ Hat Noor recht? Nenne zu jeder Karte alle Zahlmengen, in die sie gehört. Wie hängen ganze und rationale Zahlen zusammen? Begründe das allgemein und nicht nur an einer Karte.\n\n**B.** Beide Kinder stehen auf ganzen Zahlen. Wann liegt auch der Schatz auf einer ganzen Zahl? Finde eine Regel und zeige, an welchen besonderen Paaren du sie gefunden hast. Nun steht ein Kind auf −17. Welche ganzen Zahlen von 40 bis 60 passen dann für das andere?\n\n**C.** In Runde zwei sind alle rationalen Zahlen erlaubt. Eine Marke liegt in der Mitte zwischen Ada und Ben. Der Schatz liegt in der Mitte zwischen Ada und der Marke. Ada steht auf −0,3, der Schatz liegt auf 0,2. Wo steht Ben? Zeige deinen Weg.\n\n**D.** Nun steht Ada auf 0,5 und Lio auf 0,501. Lio sagt: „Zwischen uns liegt keine rationale Zahl mehr.“ Nenne eine rationale Zahl zwischen beiden. Gibt es für Lio außer 0,5 eine Stelle, an der sein Satz stimmt? Begründe.\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Weg erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "98ea09b8-83c5-5b20-87b4-b695befdbe10"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f39c49c7-003b-471a-a33e-6cfea1d7b7b1"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die drei Karten**\n- −12/4 = −3: gehört zu den **ganzen** und den **rationalen** Zahlen, aber nicht zu den natürlichen.\n- 2,5 = 5/2: gehört nur zu den **rationalen** Zahlen.\n- 14/7 = 2: gehört zu den **natürlichen**, **ganzen** und **rationalen** Zahlen.\n\nNoor hat nicht recht. Nur 2,5 muss weg, −12/4 und 14/7 sind ganze Zahlen, auch wenn sie als Bruch geschrieben sind.\n\nZusammenhang: **Jede ganze Zahl ist auch eine rationale Zahl**, denn jede ganze Zahl z kann man als Bruch z/1 schreiben. Umgekehrt gilt das nicht, zum Beispiel ist 5/2 rational, aber nicht ganz.\n\n**B. Schatz auf einer ganzen Zahl**\nBesondere Paare (möglichst nah beieinander):\n- 0 und 1: Mitte 0,5, nicht ganz (gerade und ungerade)\n- 0 und 2: Mitte 1, ganz (beide gerade)\n- 1 und 3: Mitte 2, ganz (beide ungerade)\n- −3 und 2: Mitte −0,5, nicht ganz (ungerade und gerade)\n\nRegel: Der Schatz liegt genau dann auf einer ganzen Zahl, wenn **beide Zahlen gerade oder beide ungerade** sind.\nBegründung: Die Mitte ist (a + b) : 2. Das ist nur dann ganz, wenn a + b gerade ist, und das ist genau in diesen beiden Fällen so.\n\nBei −17 (ungerade) muss die andere Zahl auch ungerade sein: **41, 43, 45, 47, 49, 51, 53, 55, 57, 59**.\nProbe: (−17 + 41) : 2 = 12, ganz.\n\n**C. Wo steht Ben?**\nRückwärts rechnen: Von Ada (−0,3) bis zum Schatz (0,2) sind es 0,5.\n- Die Marke ist doppelt so weit von Ada weg, also 1: −0,3 + 1 = **0,7**.\n- Ben ist doppelt so weit weg wie die Marke, also 2: −0,3 + 2 = **1,7**.\n\nBen steht auf **1,7**.\nProbe: (−0,3 + 1,7) : 2 = 0,7 und (−0,3 + 0,7) : 2 = 0,2. Passt.\n\n**D. Lios Satz**\nZwischen 0,5 und 0,501 liegt zum Beispiel **0,5005**. Lio hat also nicht recht.\n\nEine andere Stelle als 0,5, an der sein Satz stimmt, gibt es **nicht**. Steht Lio auf einer rationalen Zahl x ≠ 0,5, dann ist die Mitte (0,5 + x) : 2 wieder rational und liegt echt zwischen 0,5 und x, egal ob x größer oder kleiner ist und wie nah es an 0,5 liegt.\nNur wenn Lio selbst auf 0,5 steht (also genau bei Ada), liegt nichts dazwischen. In der Aufgabe mit zwei verschiedenen Zahlen wäre das aber nicht erlaubt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Glückwunsch!** 🎉\n\n| Teil | Punkte | Was überzeugt |\n|---|---:|---|\n| **A** Zahlmengen | 3 / 3 | Alle drei Karten sind richtig zugeordnet, auch 14/7 als natürliche Zahl. Du hast allgemein begründet (z = z/1) und gezeigt, dass es umgekehrt nicht gilt. |\n| **B** Regel für die Mitte | 3 / 3 | Du hast die Regel aus mehreren Paaren gewonnen und begründet. Die Zahlen von 41 bis 59 stimmen. |\n| **C** Ben finden | 3 / 3 | Du hast beide Mitten sauber rückwärts aufgelöst. Ben steht auf 1,7, und deine Probe bestätigt das. |\n| **D** Lios Satz | 3 / 3 | Du hast ein richtiges Beispiel (0,5005) und eine allgemeine Begründung mit der Mitte gegeben. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Dort lautet die Regel „Der **Abstand** muss gerade sein“. Deine Fassung „beide gerade oder beide ungerade“ sagt dasselbe.\n- **C und D:** Deine Wege entsprechen im Kern denen der Musterlösung. In D hast du zusätzlich den Sonderfall betrachtet, dass Lio genau auf 0,5 steht.\n\nAus meiner Sicht beherrschst du **„Der Schatz in der Mitte“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Tabellen erstellen und beschriften“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+      "expectedStateVersion": 64,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98ea09b8-83c5-5b20-87b4-b695befdbe10",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f39c49c7-003b-471a-a33e-6cfea1d7b7b1"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tabellen erstellen und beschriften\n\nMesswerte auf einem Notizzettel findet man schwer wieder. Eine Tabelle bringt Ordnung hinein: Was zusammengehört, steht in einer Zeile, und was von derselben Art ist, in einer Spalte. Den Rest probierst du selbst aus.\n\n**Weitsprung auf dem Klemmbrett**\n\nIm Schulsport springen vier Kinder in die Sandgrube. Auf dem Klemmbrett steht:\n\n> „Mia 287 cm, Can 3 m 5 cm, Ella 2,9 m, Juri 3,12 m.“\n\n1. Erstelle daraus eine Tabelle mit passenden Spaltenköpfen. Der weiteste Sprung soll oben stehen.\n2. Can will bei sich 3,5 m eintragen. Was wäre daran falsch?\n3. Welche Spalte braucht keine Einheit, und warum?\n\nDu kannst die Tabelle einfach zeilenweise tippen, zum Beispiel mit | zwischen den Spalten. Wenn du vorher eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f39c49c7-003b-471a-a33e-6cfea1d7b7b1",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f39c49c7-003b-471a-a33e-6cfea1d7b7b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c9df47fa-81a9-4890-91b7-2cc80da813cb"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f39c49c7-003b-471a-a33e-6cfea1d7b7b1",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f39c49c7-003b-471a-a33e-6cfea1d7b7b1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,1151 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "d51c5ce2-2732-5e80-88b0-126b2e67555c",
+ "label": "angle-relationships-in-triangles",
+ "title": "Winkelbeziehungen im Dreieck",
+ "taskId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+ "contentSha256": "sha256:939b26dabfd1f2a775dbbabbc0d51f8ece9e677253cf330fec0ba0e924449444",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 34,
+   "firstGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+     "completed": true,
+     "turn": 36,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "de393ab3-d2af-5476-8b46-315185abb805",
+     "completed": true,
+     "turn": 42,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 39,
+   "conversation": 5,
+   "stoppedAtGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 40,
+   "newLearningSession": true,
+   "resumedAtGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ed51f54adae0beb59ed606afb4a9ec1bfbed52faca12de677e5c6c91a42b16f",
+    "rubricRevision": "sha256:69216ca21589dd20e8ddff9ec70a7e1bba0af1e14947ec5f92f87dd881a3ca66",
+    "fingerprint": "sha256:a4a6b226ff4d8ed4ab4677da67e710e4969d88100b36cd392d48f8a73ea17a18",
+    "passedAt": "2026-12-26T00:49:54.938852Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 44,
+   "taskCoverage": 1,
+   "handedInTurn": 45,
+   "evaluatedInTurn": 45,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 45,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 45,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ed51f54adae0beb59ed606afb4a9ec1bfbed52faca12de677e5c6c91a42b16f",
+    "rubricRevision": "sha256:69216ca21589dd20e8ddff9ec70a7e1bba0af1e14947ec5f92f87dd881a3ca66",
+    "fingerprint": "sha256:a4a6b226ff4d8ed4ab4677da67e710e4969d88100b36cd392d48f8a73ea17a18",
+    "passedAt": "2026-12-26T00:49:54.938852Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+   "toTitle": "Kongruenzsätze anwenden und begründen",
+   "to": {
+    "block": "when-is-there-enough-information-to-determine-a-triangle",
+    "unitId": "7946b3d7-dc5f-5e9a-a80e-217c1d444c24"
+   },
+   "turn": 46,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 38,
+   "goalId": "de393ab3-d2af-5476-8b46-315185abb805",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 46,
+   "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T00:47:42.218Z",
+   "endedAt": "2026-12-26T00:48:44.017Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T00:48:44.517Z",
+   "endedAt": "2026-12-26T00:50:14.038Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e": "Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen",
+  "de393ab3-d2af-5476-8b46-315185abb805": "Besondere Dreiecke untersuchen",
+  "41a7f68e-ef35-501d-b6d5-0b3068cbe028": "Das Tor von der Seite",
+  "f0a49da2-018b-4cda-adbd-27047b610a0f": "Kongruenzsätze anwenden und begründen",
+  "83a6ccb1-576e-59e1-8a97-8a332ec7dda8": "Auf Rückfragen eingehen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.6268,
+  "learnerUsd": 0.0768,
+  "totalUsd": 0.7036
+ },
+ "startedAt": "2026-12-26T00:47:42.218Z",
+ "finishedAt": "2026-12-26T00:50:14.038Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen\n\nHier geht es darum, Winkel zu **erschließen, statt sie zu messen**, und das mit den richtigen Fachwörtern zu begründen.\n\nStell dir eine Brücke vor:\n\n- Oben und unten liegt je ein waagerechter Balken, beide sind **parallel**.\n- Eine gerade Strebe kreuzt beide schräg, von links unten nach rechts oben.\n- An der **unteren** Kreuzung misst der Winkel rechts über dem Balken $50^\\circ$.\n\n**Was meinst du: Wie groß ist an der oberen Kreuzung der Winkel rechts über dem Balken, und wie groß der links daneben? Warum?**\n\nEine erste Idee reicht, auch ohne Fachwörter. Wenn dir Begriffe wie Stufen- oder Wechselwinkel neu sind, erkläre ich sie dir zuerst an dieser Brücke. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen\n\nEs geht darum, unbekannte Winkel **ohne Messen** zu finden und zu begründen: an parallelen Geraden, im Dreieck und in Vielecken.\n\n**Zum Einstieg:** Zwei parallele Geraden verlaufen waagerecht, g oben und h unten. Eine dritte Gerade kreuzt beide schräg von links unten nach rechts oben. An der unteren Kreuzung misst der Winkel **rechts oberhalb von h** genau 65°.\n\nWie groß ist an der oberen Kreuzung\n\n1. der Winkel **rechts oberhalb von g**,\n2. der Winkel **links unterhalb von g**?\n\nSchreib zu beiden kurz, warum das so ist. Fachwörter sind willkommen, deine eigenen Worte reichen für den Anfang aber auch.\n\nWenn dir das neu ist, sag es einfach, dann erkläre ich es dir zuerst an einem Beispiel. Und falls du zu diesem Ziel schon Aufgaben gelöst hast, nenn mir kurz welche, damit wir dort anknüpfen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Geraden g und h sind parallel, die schräge Gerade schneidet beide also im gleichen Winkel.\n\n1. **Rechts oberhalb von g: 65°.** Dieser Winkel liegt an der oberen Kreuzung an derselben Stelle wie der gegebene Winkel unten. Das sind **Stufenwinkel**, und die sind an parallelen Geraden gleich groß.\n\n2. **Links unterhalb von g: auch 65°.** Er liegt dem Winkel aus 1. an der oberen Kreuzung genau gegenüber. Das sind **Scheitelwinkel**, und die sind immer gleich groß, also 65°.\n\nKurze Probe: Die Nachbarwinkel an der oberen Kreuzung wären dann 180° − 65° = 115°. Zusammen ergibt das 65° + 115° + 65° + 115° = 360°, das passt.",
+   "coach": [
+    "Beides ist richtig und gut begründet: erst **Stufenwinkel**, dann **Scheitelwinkel**, und du hast sauber auseinandergehalten, dass nur das Erste die Parallelen braucht.\n\nJetzt nutzt du solche Beziehungen in Figuren.\n\n**Vom Baum aus über den Fluss**\n\nEin Fluss hat zwei gerade, parallele Ufer. Am oberen Ufer steht ein Baum $C$. Am unteren Ufer stecken zwei Pfähle, $A$ weiter links und $B$ weiter rechts. Am Baum misst jemand zwei Winkel unter der oberen Uferlinie: links zwischen Ufer und Strecke $CA$ sind es $35^\\circ$, rechts zwischen Ufer und Strecke $CB$ sind es $65^\\circ$.\n\n**a)** Wie groß sind die drei Winkel des Dreiecks $ABC$? Begründe mit Fachwörtern.\n\n**b)** An einer anderen Stelle sind die Ufer nicht parallel. Jemand misst am Baum trotzdem $35^\\circ$ und $65^\\circ$. Welchen Winkel des Dreiecks kennst du dann noch sicher, welche nicht?\n\n**c)** Am Ufer liegt eine Wiese mit fünf geraden Seiten. Vier ihrer Winkel haben $90^\\circ$, $125^\\circ$, $100^\\circ$ und $115^\\circ$. Wie groß ist der fünfte?\n\nEine kleine Skizze auf Papier hilft. Schreib bei c) auch dazu, wie du auf die Winkelsumme im Fünfeck kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Skizze:** oben eine waagerechte Uferlinie mit dem Baum C, unten das andere Ufer mit A links und B rechts. C ist mit A und B verbunden.\n\n**a)**\n- **Winkel bei A = 35°:** Die Ufer sind parallel und die Strecke CA schneidet beide. Der 35°-Winkel am Baum (links unterhalb) und der Dreieckswinkel bei A (rechts oberhalb) sind **Wechselwinkel**, also gleich groß.\n- **Winkel bei B = 65°:** Genauso mit der Strecke CB, auch Wechselwinkel.\n- **Winkel bei C = 80°:** Am Baum liegen die drei Winkel nebeneinander auf der geraden Uferlinie und bilden einen gestreckten Winkel: 180° − 35° − 65° = 80°.\n\nProbe: 35° + 65° + 80° = 180°, das passt zur Winkelsumme im Dreieck.\n\n**b)** Den **Winkel bei C** kenne ich noch sicher, er ist 80°. Dafür braucht man nur, dass das obere Ufer gerade ist.\nDie Winkel bei **A und B** kenne ich nicht mehr einzeln, weil es ohne Parallelen keine gleich großen Wechselwinkel gibt. Ich weiß nur, dass sie zusammen 180° − 80° = 100° ergeben.\n\n**c)** Von einer Ecke des Fünfecks kann ich zwei Diagonalen ziehen. Dadurch entstehen **3 Dreiecke**, und ihre Winkel füllen genau die Innenwinkel des Fünfecks aus. Die Winkelsumme ist also 3 · 180° = 540°.\n\nDie vier bekannten Winkel: 90° + 125° + 100° + 115° = 430°\nFünfter Winkel: 540° − 430° = **110°**",
+   "coach": [
+    "Alles richtig, und die Begründungen sitzen.\n\n- **a)** 35°, 65° und 80°: Du hast die Wechselwinkel richtig zugeordnet und dafür die parallelen Ufer als Voraussetzung genannt.\n- **b)** Stark erkannt: C bleibt 80°, und über A und B weißt du nur noch, dass sie zusammen 100° ergeben.\n- **c)** 110° ist richtig, mit sauberer Zerlegung in drei Dreiecke.\n\nDamit ist das Ziel zu den Winkelbeziehungen aus meiner Sicht erreicht und **als gemeistert gespeichert**. 🎉\n\nIn dieser Einheit sind gerade **2 Lernkarten fällig**. Danach wäre als nächstes Thema „Besondere Dreiecke untersuchen“ dran.\n\nMagst du mit den 2 Karten weitermachen, oder hast du erst noch Fragen zu den Winkeln?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "de393ab3-d2af-5476-8b46-315185abb805"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind gestartet: **2 Karten** sind fällig. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir einfach „weiter“, dann geht es mit den besonderen Dreiecken weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Besondere Dreiecke untersuchen\n\nDreiecke kann man auf zwei Arten einteilen:\n\n- **Nach den Seiten:** *gleichschenklig* (zwei Seiten gleich lang, sie heißen Schenkel, die dritte heißt Basis) oder *gleichseitig* (alle drei gleich lang).\n- **Nach dem größten Winkel:** *spitzwinklig* (unter 90°), *rechtwinklig* (genau 90°) oder *stumpfwinklig* (über 90°).\n\nEin Dreieck kann also aus jeder der beiden Einteilungen einen Namen bekommen.\n\n**Zum Einstieg:** In einem Dreieck $PQR$ sind die Seiten $PQ$ und $PR$ beide 5 cm lang. Der Winkel bei $P$ ist 90°.\n\n1. Wie nennst du dieses Dreieck, nach den Seiten und nach den Winkeln?\n2. Wie groß sind die Winkel bei $Q$ und $R$, und warum?\n3. Kann ein gleichseitiges Dreieck auch rechtwinklig sein? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "de393ab3-d2af-5476-8b46-315185abb805"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "de393ab3-d2af-5476-8b46-315185abb805",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0a49da2-018b-4cda-adbd-27047b610a0f"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "de393ab3-d2af-5476-8b46-315185abb805",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein Ziel zu den Winkelbeziehungen ist als gemeistert gespeichert, und „Besondere Dreiecke untersuchen“ ist noch offen.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die jetzige Lernsitzung läuft nach spätestens 24 Stunden ab. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Besondere Dreiecke untersuchen\n\nStell dir eine Klappleiter von der Seite vor. Ihre zwei Beine sind gleich lang und bilden mit dem Boden ein Dreieck. **Oben zwischen den Beinen misst du 30°.**\n\n**Wie groß sind die beiden Winkel am Boden, und warum? Und was für ein Dreieck ist das, wenn du auf die Seiten und auf die Winkel schaust?**\n\nProbier es einfach, eine erste Idee reicht. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir zuerst an einem Beispiel. Und falls du an diesem Thema schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0a49da2-018b-4cda-adbd-27047b610a0f"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "de393ab3-d2af-5476-8b46-315185abb805",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Beine sind gleich lang, also ist das Dreieck **gleichschenklig**, und die beiden Winkel am Boden (die Basiswinkel) sind gleich groß.\n\n**Rechnung:** Die Winkelsumme im Dreieck ist 180°.\n180° − 30° = 150°\n150° : 2 = 75°\n\nBeide Bodenwinkel sind also **75°**.\n\n**Probe:** 75° + 75° + 30° = 180° ✓\n\n**Art des Dreiecks:**\n- Nach den Seiten ist es gleichschenklig, weil zwei Seiten (die Leiterbeine) gleich lang sind.\n- Nach den Winkeln ist es spitzwinklig, weil alle Winkel (30°, 75°, 75°) kleiner als 90° sind.",
+   "coach": [
+    "Richtig, und sauber begründet: Du hast die Basiswinkel berechnet, die Probe gemacht und das Dreieck nach Seiten **und** Winkeln eingeordnet.\n\nJetzt drehen wir den Spieß um: Du kennst Winkel und schließt auf die Seiten.\n\n**a)** Im Dreieck ABC ist α = 35° (bei A) und β = 110° (bei B). Was für ein Dreieck ist es, nach Winkeln und nach Seiten? Welche beiden Seiten sind gleich lang, falls es solche gibt?\n\n**b)** Im Dreieck DEF sind die Winkel bei D und bei E jeweils 45°. Beantworte dieselben Fragen.\n\n**c)** Ein gleichschenkliges Dreieck hat einen Winkel von 60°. Du weißt aber nicht, ob er an der Spitze oder an der Basis liegt. Was kannst du trotzdem über seine Seiten sagen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der dritte Winkel ist γ = 180° − 35° − 110° = **35°**.\n- Nach Winkeln ist das Dreieck **stumpfwinklig**, weil 110° größer als 90° ist.\n- Nach Seiten ist es **gleichschenklig**, weil α = γ = 35° ist.\n- Gleich lang sind die Seiten, die diesen beiden Winkeln gegenüberliegen: **BC** (gegenüber A) und **AB** (gegenüber C), also a = c.\n\n**b)** Der dritte Winkel bei F ist 180° − 45° − 45° = **90°**.\n- Nach Winkeln ist es **rechtwinklig**.\n- Nach Seiten ist es **gleichschenklig**: **EF** (gegenüber D) und **DF** (gegenüber E) sind gleich lang.\n\n**c)** Das Dreieck ist auf jeden Fall **gleichseitig**. Ich prüfe beide Fälle:\n- **60° an der Spitze:** (180° − 60°) : 2 = 60°, also sind auch beide Basiswinkel 60°.\n- **60° an der Basis:** Der andere Basiswinkel ist dann auch 60°, und für die Spitze bleibt 180° − 60° − 60° = 60°.\n\nIn beiden Fällen sind alle drei Winkel 60°. Gleich großen Winkeln liegen gleich lange Seiten gegenüber, also sind alle drei Seiten gleich lang.",
+   "coach": [
+    "Alles richtig, bei allen drei Aufgaben. In **a)** und **b)** hast du von gleich großen Winkeln auf die gleich langen Seiten geschlossen und die passenden Seiten benannt, auch wo sie nicht die „Leiterbeine unten auf dem Boden“ waren. In **c)** hast du beide Fälle geprüft, und genau das macht die Begründung vollständig.\n\n**„Besondere Dreiecke untersuchen“ ist damit gemeistert und gespeichert.** ✅\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach wäre die Prüfungsaufgabe **„Das Tor von der Seite“** dran, die die Einheit abschließt.\n\nMagst du jetzt mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zu den Dreiecken?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "de393ab3-d2af-5476-8b46-315185abb805",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "de393ab3-d2af-5476-8b46-315185abb805",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "41a7f68e-ef35-501d-b6d5-0b3068cbe028"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung zu Klasse 7 ist gestartet, **1 Karte** ist fällig. Beantworte und bewerte sie direkt im Kartenfenster, nicht hier im Chat.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit „Das Tor von der Seite“ weiter. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 33,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Tor von der Seite\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **zusammen in einer Nachricht** ab. Vorher gibt es keine Hinweise oder Zwischenkontrollen.\n\n---\n\nEin Fußballtor hat von der Seite gesehen vier Ecken. Unten liegt vorn A und hinten B, oben liegt hinten C und vorn D.\n\n| Stange | Lage |\n|---|---|\n| Pfosten AD | senkrecht zum Boden |\n| Bodenstange AB | auf dem waagerechten Boden |\n| obere Stange DC | parallel zur Bodenstange |\n| hintere Stange BC | schräg |\n| Strebe AC | schräg, genauso lang wie AB |\n\n**A.** Zwischen der Bodenstange und der Strebe liegen 68°. Wie groß ist der Winkel bei C zwischen der oberen und der hinteren Stange? Begründe jeden Schritt.\n\n**B.** Im Lager liegen zwei dreieckige Halter für das Netz. Halter P hat Winkel von 37° und 53°, Halter Q hat Winkel von 29° und 122°. Ordne beide Dreiecke nach ihren Winkeln und nach ihren Seiten ein. Begründe.\n\n**C.** Für ein zweites Tor gilt dieselbe Tabelle, nur die Winkel sind anders. Bei C misst man zwischen der oberen und der hinteren Stange 126°. Wie groß ist bei diesem Tor der Winkel bei A zwischen Bodenstange und Strebe? Begründe.\n\n**D.** Die Maschen im Netz sind Sechsecke. Mira zeichnet in eine Masche einen Punkt und verbindet ihn mit allen sechs Ecken. Sie schreibt: „Das sind sechs Dreiecke, also ist die Winkelsumme im Sechseck 6 · 180° = 1080°.“ Was ist an ihrem Weg richtig, was übersieht sie? Gib auch die richtige Winkelsumme an.\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "41a7f68e-ef35-501d-b6d5-0b3068cbe028"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f0a49da2-018b-4cda-adbd-27047b610a0f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Winkel bei C (Tor 1)**\n1. AC ist genauso lang wie AB, also ist das Dreieck ABC gleichschenklig mit der Spitze A. Deshalb sind die Basiswinkel bei B und bei C gleich groß.\n2. Wegen der Winkelsumme im Dreieck gilt: (180° − 68°) : 2 = 56°. Also ist ∠ABC = ∠ACB = 56°.\n3. DC ist parallel zu AB, und AC schneidet beide. Deshalb sind ∠ACD und ∠CAB Wechselwinkel, also ∠ACD = 68°.\n4. Die Strebe AC teilt den Winkel bei C in zwei Teile: ∠DCB = ∠ACD + ∠ACB = 68° + 56° = **124°**.\n\nProbe: Die Winkel bei B und C liegen zwischen den Parallelen und müssen zusammen 180° ergeben: 56° + 124° = 180° ✓\n\n**B. Halter**\n- **P:** Der dritte Winkel ist 180° − 37° − 53° = 90°. Das Dreieck ist **rechtwinklig**. Alle drei Winkel sind verschieden, also sind auch alle drei Seiten verschieden lang (**unregelmäßig**, weder gleichschenklig noch gleichseitig).\n- **Q:** Der dritte Winkel ist 180° − 29° − 122° = 29°. Das Dreieck ist **stumpfwinklig**, weil 122° > 90° ist. Zwei Winkel sind gleich groß, also ist es **gleichschenklig**: Die Seiten gegenüber den beiden 29°-Winkeln sind gleich lang.\n\n**C. Zweites Tor**\n1. DC ist parallel zu AB, also ergänzen sich die Winkel bei C und B an der Stange BC zu 180°: ∠ABC = 180° − 126° = 54°.\n2. AC = AB, also ist ABC gleichschenklig und ∠ACB = ∠ABC = 54°.\n3. Winkelsumme: ∠BAC = 180° − 54° − 54° = **72°**.\n\nProbe: ∠ACD = 72° (Wechselwinkel), und 72° + 54° = 126° ✓\n\n**D. Mira**\n- **Richtig:** Wenn der Punkt innerhalb der Masche liegt, entstehen durch die Verbindungen sechs Dreiecke, und jedes hat die Winkelsumme 180°. Zusammen sind das 1080°.\n- **Übersehen:** In den 1080° stecken auch die sechs Winkel rund um ihren Punkt. Diese ergeben zusammen 360° und gehören nicht zu den Ecken des Sechsecks.\n- **Richtige Winkelsumme:** 1080° − 360° = **720°**\n\nProbe: Von einer Ecke aus lässt sich das Sechseck in 4 Dreiecke zerlegen, und 4 · 180° = 720° ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** 🎉 „Das Tor von der Seite“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast die Spitze des Dreiecks richtig bei A gesehen (nicht AB als Basis, obwohl die Seite unten liegt), 68° mit den Parallelen und 56° mit den gleich langen Seiten begründet und zu 124° zusammengesetzt. |\n| **B** | 3 / 3 | Bei beiden Haltern hat der dritte Winkel entschieden: P rechtwinklig mit drei verschieden langen Seiten, Q gleichschenklig und stumpfwinklig. |\n| **C** | 3 / 3 | Du hast sauber rückwärts geschlossen, von 126° auf 54° und dann auf 72° an der Spitze. |\n| **D** | 3 / 3 | Du hast Miras Zerlegung anerkannt, die überzähligen 360° um den inneren Punkt erklärt und 720° angegeben. |\n\n**Vergleich mit der Musterlösung:** In C rechnet sie über die Winkelsumme im Viereck: 360° − 90° − 90° − 126° = 54°. Du hast stattdessen die Parallelen genutzt, was genauso gilt und hier sogar kürzer ist. Deine Proben in A, C und D sind eine gute Gewohnheit.\n\nAls Nächstes käme **„Kongruenzsätze anwenden und begründen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "41a7f68e-ef35-501d-b6d5-0b3068cbe028",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f0a49da2-018b-4cda-adbd-27047b610a0f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kongruenzsätze anwenden und begründen\n\nZwei Dreiecke sind **kongruent**, wenn du sie genau aufeinanderlegen kannst, notfalls umgedreht. Dann stimmen alle Seiten und alle Winkel überein. Um das nachzuweisen, reichen drei passende Angaben (S = Seite, W = Winkel):\n\n| Satz | Das muss übereinstimmen |\n|---|---|\n| **SSS** | alle drei Seiten |\n| **SWS** | zwei Seiten und der Winkel **dazwischen** |\n| **WSW** | eine Seite und die beiden Winkel an ihr |\n| **SsW** | zwei Seiten und der Winkel **gegenüber der längeren** |\n\nEntscheidend ist die **Lage**: „Zwei Seiten und ein Winkel“ allein genügt nicht. Auch drei gleiche Winkel reichen nicht, denn ein kleines und ein großes Dreieck können dieselben Winkel haben.\n\n**Probier es aus: Zwei Seile an einem Brückenmast**\n\nEin Mast steht senkrecht auf der Fahrbahn einer Brücke. Unten endet er in F, oben in S. Von S laufen zwei gerade Seile zur Fahrbahn, nach links bis A und nach rechts bis B. Jedes Seil ist 13 m lang, der Mast ist 5 m hoch.\n\n**a)** Toni vergleicht die Dreiecke AFS und BFS und sagt: „Zwei Seiten und ein Winkel sind gleich, also SWS.“ Warum passt dieser Satz hier nicht?\n\n**b)** Welcher Kongruenzsatz passt? Prüfe jede Voraussetzung.\n\n**c)** Was folgt daraus für AF und BF?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

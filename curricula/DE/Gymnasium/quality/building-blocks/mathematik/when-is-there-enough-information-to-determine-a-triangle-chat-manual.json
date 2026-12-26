@@ -1,0 +1,1385 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "7946b3d7-dc5f-5e9a-a80e-217c1d444c24",
+ "label": "when-is-there-enough-information-to-determine-a-triangle",
+ "title": "Wann Angaben ein Dreieck festlegen",
+ "taskId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+ "contentSha256": "sha256:994b0574951aeec278b678f3a7c43d5113ac887863c5d1c440b922f063248a81",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback when-is-there-enough-information-to-determine-a-triangle: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2533a110904831e4e2386a8865533d9616feec0c96e420123907e463e13c9b3a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "7",
+  "focus": "Klasse 7",
+  "blocks": 16,
+  "sequence": [
+   "reflection-in-a-line-and-in-a-point",
+   "perpendicular-bisectors-and-angle-bisectors",
+   "angle-relationships-in-triangles",
+   "when-is-there-enough-information-to-determine-a-triangle",
+   "choosing-the-base-value-for-a-percentage",
+   "altitudes-and-medians-of-a-triangle",
+   "drawing-shapes-to-scale",
+   "proportionality-in-tables-and-graphs",
+   "from-a-sketch-of-a-problem-to-an-algebraic-expression",
+   "rewriting-sums-and-products-in-equivalent-forms",
+   "drawing-translations-using-arrows",
+   "solutions-of-linear-equations",
+   "solving-equations-involving-ratios",
+   "comparing-distributions-using-box-plots",
+   "estimating-probabilities-from-experiments",
+   "thales-circle-as-the-locus-of-right-angles"
+  ],
+  "leftOpen": [
+   "Aufgabe 5 (Jahrgangsstufe 7, 7 BE)"
+  ],
+  "status": "complete",
+  "turns": 255,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-7/manual/walk-manual-transcript-255.json",
+   "finalSha256": "sha256:5bd18e34308936473ae092257ef4dda333a26a9b364042e382d795b7d5db941b",
+   "sha256": "sha256:fb8686976bcbb92e9fbab8e75bc679e0b0ff472287e6f4778df71d746cfac792",
+   "bytes": 809545,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 61,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+     "completed": true,
+     "turn": 49,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+     "completed": true,
+     "turn": 53,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+     "completed": true,
+     "turn": 57,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0f6c1df6-0e30-54ae-8098-e9422833ba80",
+     "completed": true,
+     "turn": 59,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 7,
+   "stoppedAtGoalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:88fc880c10c5611e18515d5e98c3bb29a37db86dc7ae22550f1c615092473f8a",
+    "rubricRevision": "sha256:efe172bd97dbaff29697f9bc7d138d9d33d204f212d68b15a0e98bacd550d0b7",
+    "fingerprint": "sha256:4135fbf50d6a0007f002150434fc3fb9880346f1c7bc6b0a932e98ae2d37bddc",
+    "passedAt": "2026-12-26T00:53:49.480859Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:88fc880c10c5611e18515d5e98c3bb29a37db86dc7ae22550f1c615092473f8a",
+    "rubricRevision": "sha256:efe172bd97dbaff29697f9bc7d138d9d33d204f212d68b15a0e98bacd550d0b7",
+    "fingerprint": "sha256:4135fbf50d6a0007f002150434fc3fb9880346f1c7bc6b0a932e98ae2d37bddc",
+    "passedAt": "2026-12-26T00:53:49.480859Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+   "toTitle": "Besondere Linien in Dreiecken beschreiben",
+   "to": {
+    "block": "altitudes-and-medians-of-a-triangle",
+    "unitId": "b88df94d-f514-51cb-900e-46eec6cc8faa"
+   },
+   "turn": 62,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 58,
+   "goalId": "0f6c1df6-0e30-54ae-8098-e9422833ba80",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 60,
+   "goalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T00:50:14.576Z",
+   "endedAt": "2026-12-26T00:52:03.507Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T00:52:04.043Z",
+   "endedAt": "2026-12-26T00:54:08.099Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f0a49da2-018b-4cda-adbd-27047b610a0f": "Kongruenzsätze anwenden und begründen",
+  "3017e774-8d9f-5129-828f-7684db5afc1e": "Dreiecke aus Kongruenzangaben konstruieren",
+  "83a6ccb1-576e-59e1-8a97-8a332ec7dda8": "Auf Rückfragen eingehen",
+  "0f6c1df6-0e30-54ae-8098-e9422833ba80": "Lösbarkeit von Dreieckskonstruktionen begründen",
+  "fec674fa-a9b9-5786-abeb-73aa892846cc": "Messen am Fluss",
+  "b37851f1-d64a-47ec-a54a-1e70fa5586a9": "Besondere Linien in Dreiecken beschreiben",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "6833664b-bd8b-44a2-95bc-c0b78ff89e31": "Kongruente und ähnliche Figuren erkennen und Eigenschaften geometrischer Abbildungen beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.8974,
+  "learnerUsd": 0.1195,
+  "totalUsd": 1.0169
+ },
+ "startedAt": "2026-12-26T00:50:14.576Z",
+ "finishedAt": "2026-12-26T00:54:08.099Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kongruenzsätze anwenden und begründen\n\nZwei Dreiecke sind **kongruent**, wenn du sie genau aufeinanderlegen kannst, notfalls umgedreht. Dann stimmen alle Seiten und alle Winkel überein. Um das nachzuweisen, reichen drei passende Angaben (S = Seite, W = Winkel):\n\n| Satz | Das muss übereinstimmen |\n|---|---|\n| **SSS** | alle drei Seiten |\n| **SWS** | zwei Seiten und der Winkel **dazwischen** |\n| **WSW** | eine Seite und die beiden Winkel an ihr |\n| **SsW** | zwei Seiten und der Winkel **gegenüber der längeren** |\n\nEntscheidend ist die **Lage**: „Zwei Seiten und ein Winkel“ allein genügt nicht. Auch drei gleiche Winkel reichen nicht, denn ein kleines und ein großes Dreieck können dieselben Winkel haben.\n\n**Probier es aus: Zwei Seile an einem Brückenmast**\n\nEin Mast steht senkrecht auf der Fahrbahn einer Brücke. Unten endet er in F, oben in S. Von S laufen zwei gerade Seile zur Fahrbahn, nach links bis A und nach rechts bis B. Jedes Seil ist 13 m lang, der Mast ist 5 m hoch.\n\n**a)** Toni vergleicht die Dreiecke AFS und BFS und sagt: „Zwei Seiten und ein Winkel sind gleich, also SWS.“ Warum passt dieser Satz hier nicht?\n\n**b)** Welcher Kongruenzsatz passt? Prüfe jede Voraussetzung.\n\n**c)** Was folgt daraus für AF und BF?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kongruenzsätze anwenden und begründen\n\nStell dir ein Fußballtor vor, das links und rechts von je einem Stangendreieck gehalten wird. Das linke ist verbogen. Passt ein Ersatzteil aus dem Lager? Es passt, wenn beide Dreiecke **kongruent** sind, sich also genau aufeinanderlegen lassen, notfalls umgedreht.\n\nDafür musst du nicht alle Seiten und Winkel vergleichen. Drei passende Angaben genügen:\n\n| Satz | Das muss übereinstimmen |\n|---|---|\n| **SSS** | alle drei Seiten |\n| **SWS** | zwei Seiten und der Winkel dazwischen |\n| **WSW** | eine Seite und die beiden Winkel an ihr |\n| **SsW** | zwei Seiten und der Winkel gegenüber der längeren Seite |\n\nEntscheidend ist also nicht nur, *was* gleich ist, sondern auch, *wo* es liegt.\n\n**Probier es gleich aus:** Das alte Dreieck hat eine 2 m lange und eine 1,5 m lange Stange, dazwischen liegt ein Winkel von 40°.\n\nBei einem Ersatzteil sind die Stangen ebenfalls 2 m und 1,5 m lang. Es hat auch einen 40°-Winkel, der liegt aber **gegenüber der 1,5-m-Stange**.\n\nKannst du mit einem Kongruenzsatz sicher sagen, dass das Teil passt? Begründe kurz, was du prüfst. Eine erste Vermutung reicht, und wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, nein, sicher ist das nicht: Bei SWS müsste der 40°-Winkel zwischen den beiden Stangen liegen, und bei SsW müsste er gegenüber der längeren 2-m-Stange liegen. Er liegt aber gegenüber der kürzeren 1,5-m-Stange, also passt kein Satz, und das Teil könnte eine andere Form haben (muss es aber vielleicht nicht).",
+   "coach": [
+    "**Genau richtig, auch in der Begründung.** Du hast geprüft, wo der Winkel liegt, und sauber unterschieden: „Kein Satz passt“ heißt nicht „sicher nicht kongruent“. Es heißt nur, dass diese drei Angaben nicht ausreichen. Man müsste zum Beispiel noch die dritte Stange messen.\n\nJetzt sollst du selbst eine Kongruenz begründen:\n\n**Zwei Seile an einem Brückenmast**\n\nEin Mast steht senkrecht auf der Fahrbahn einer Brücke. Unten endet er in $F$, oben in $S$. Von $S$ laufen zwei gerade Seile zur Fahrbahn, nach links bis $A$ und nach rechts bis $B$. Jedes Seil ist $13\\,\\mathrm m$ lang, der Mast ist $5\\,\\mathrm m$ hoch.\n\n**a)** Toni vergleicht die Dreiecke $AFS$ und $BFS$ und sagt: „Zwei Seiten und ein Winkel sind gleich, also SWS.“ Warum passt dieser Satz hier nicht?\n\n**b)** Welcher Kongruenzsatz passt? Prüfe jede Voraussetzung.\n\n**c)** Was folgt daraus für $AF$ und $BF$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** SWS braucht den Winkel **zwischen** den beiden gleichen Seiten. Gleich sind hier:\n- $AS = BS = 13\\,\\mathrm m$ (beide Seile)\n- $FS = FS = 5\\,\\mathrm m$ (der Mast gehört zu beiden Dreiecken)\n- $\\angle AFS = \\angle BFS = 90^\\circ$ (der Mast steht senkrecht)\n\nDer rechte Winkel liegt bei $F$, also zwischen $FS$ und der Fahrbahnstrecke $AF$ bzw. $BF$. Zwischen Mast und Seil liegt der Winkel bei $S$, und über den weiß man nichts. Deshalb passt SWS nicht.\n\n**b)** Es passt **SsW**:\n- Seite 1: $AS = BS = 13\\,\\mathrm m$\n- Seite 2: $FS$ ist in beiden Dreiecken dieselbe Seite, $5\\,\\mathrm m$\n- Winkel: bei $F$ jeweils $90^\\circ$\n- Lage: Der Winkel liegt gegenüber dem Seil ($13\\,\\mathrm m$), und $13\\,\\mathrm m > 5\\,\\mathrm m$, also gegenüber der längeren Seite.\n\nDamit sind die Dreiecke $AFS$ und $BFS$ kongruent.\n\n**c)** In kongruenten Dreiecken sind entsprechende Seiten gleich lang, also $AF = BF$. Die Seile sind links und rechts gleich weit vom Mastfuß befestigt.\n\nZur Kontrolle mit Pythagoras: $13^2 - 5^2 = 169 - 25 = 144$, also $AF = BF = 12\\,\\mathrm m$. Das passt.",
+   "coach": [
+    "**Alles richtig.** Dieses Lernziel hast du gemeistert, und es ist gespeichert. 🎉\n\n- **a)** Du hast genau gezeigt, dass der rechte Winkel nicht zwischen den gleichen Seiten liegt, sondern zwischen Mast und Fahrbahn.\n- **b)** Du hast alle Voraussetzungen für SsW geprüft, auch die wichtigste: Der rechte Winkel liegt gegenüber der längeren Seite.\n- **c)** Aus der Kongruenz folgt $AF = BF$. Deine Kontrolle mit Pythagoras ($12\\,\\mathrm m$) stimmt ebenfalls.\n\nIn dieser Einheit sind jetzt **2 Lernkarten fällig**. Danach könnte es mit **„Dreiecke aus Kongruenzangaben konstruieren“** weitergehen.\n\nMagst du mit den 2 Karten weitermachen, oder hast du vorher noch Fragen zu den Kongruenzsätzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0a49da2-018b-4cda-adbd-27047b610a0f",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3017e774-8d9f-5129-828f-7684db5afc1e"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Lernkarten-Übung für dich gestartet: **2 Karten sind fällig**. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit „Dreiecke aus Kongruenzangaben konstruieren“ los. Dafür kannst du schon mal **Geodreieck, Zirkel, Bleistift und Papier** bereitlegen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j7",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Dreiecke aus Kongruenzangaben konstruieren\n\nEben hast du geprüft, ob Angaben ein Dreieck festlegen. Jetzt zeichnest du es selbst.\n\n**Die Idee:** Zeichne zuerst eine Seite. Damit liegen zwei Ecken fest, und du suchst nur noch die dritte. Jede weitere Angabe liefert eine Linie, auf der diese Ecke liegen muss:\n\n| Angabe | Linie für die dritte Ecke | Werkzeug |\n|---|---|---|\n| Länge einer weiteren Seite | Kreis um den passenden Endpunkt | Zirkel |\n| Winkel an einem Endpunkt | zweiter Schenkel des Winkels | Geodreieck |\n\nWo sich zwei solche Linien schneiden, liegt die Ecke. Beschreibe deine Schritte so genau, dass jemand ohne deine Skizze nachzeichnen kann. „Zeichne einen Kreis mit 4 cm“ reicht nicht, denn es fehlt der Mittelpunkt.\n\n**Deine Aufgabe: Eine Klappleiter im Plan**\n\nEine Klappleiter hat vorn ein längeres Bein als hinten. Im Plan ist das vordere Bein $SA = 7\\,\\mathrm{cm}$ lang und das hintere $SB = 6\\,\\mathrm{cm}$. Oben am Gelenk $S$ liegen $38^\\circ$ dazwischen.\n\n**a)** Konstruiere das Dreieck $SAB$ und beschreibe jeden Schritt so, dass jemand ohne Skizze nachzeichnen kann.\n\n**b)** Wie weit stehen die Füße $A$ und $B$ im Plan auseinander?\n\n**c)** Ein anderes Team kennt nicht den Winkel, sondern die Länge $AB$ aus b). Welcher Schritt ändert sich, und wie?\n\nSchick mir ein gut lesbares **Foto deiner Zeichnung** und dazu deine Beschreibung. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3017e774-8d9f-5129-828f-7684db5afc1e"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich gerade nicht schicken, deshalb beschreibe ich meine Zeichnung genau.\n\n**a) Konstruktion (SWS)**\n1. Ich zeichne die Strecke $SA = 7\\,\\mathrm{cm}$ waagerecht, $S$ links und $A$ rechts.\n2. Ich lege das Geodreieck in $S$ an $SA$ an, trage $38^\\circ$ nach oben ab und zeichne von $S$ aus einen Strahl durch diese Markierung.\n3. Ich zeichne einen Kreis um $S$ mit Radius $6\\,\\mathrm{cm}$. Er schneidet den Strahl in $B$.\n4. Ich verbinde $A$ mit $B$.\n\n**b)** Ich messe $AB \\approx 4{,}3\\,\\mathrm{cm}$. Die Füße stehen im Plan also etwa $4{,}3\\,\\mathrm{cm}$ auseinander.\n\nZur Kontrolle habe ich noch die anderen Winkel gemessen: bei $A$ etwa $58^\\circ$, bei $B$ etwa $84^\\circ$. Zusammen mit $38^\\circ$ ergibt das $180^\\circ$.\n\n**c)** Schritt 1 und der Kreis um $S$ mit $6\\,\\mathrm{cm}$ bleiben. Der Strahl mit dem $38^\\circ$-Winkel fällt weg. Stattdessen zeichne ich einen Kreis um $A$ mit Radius $4{,}3\\,\\mathrm{cm}$. $B$ ist der Schnittpunkt der beiden Kreise.\n\nDie Kreise schneiden sich zweimal, einmal oberhalb und einmal unterhalb von $SA$. Die beiden Dreiecke sind Spiegelbilder und damit kongruent (SSS), es ist also egal, welchen Punkt man nimmt.",
+   "coach": [
+    "**Das ist richtig, und deine Beschreibung lässt sich ohne Skizze nachzeichnen.** Ein Foto brauchst du dafür gerade nicht.\n\n- **a)** Du nennst den Scheitel des Winkels sowie Mittelpunkt und Radius des Kreises.\n- **b)** $4{,}3\\,\\mathrm{cm}$ stimmt, und deine Winkelmaße passen auch.\n- **c)** Der Kreis um $A$ ersetzt den Strahl. Auch dein Hinweis auf die zwei gespiegelten Schnittpunkte ist richtig.\n\nEine Art von Angaben fehlt noch, nämlich **eine Seite mit zwei Winkeln**:\n\n**Ein Zelt am Ufer**\n\nZwei Kinder stehen an den Punkten $A$ und $B$ und peilen ein Zelt $C$ auf der anderen Seite eines Flusses an. Im Plan ist $AB = 8\\,\\mathrm{cm}$. Der Winkel bei $A$ zwischen $AB$ und der Blickrichtung zum Zelt beträgt $45^\\circ$, der entsprechende Winkel bei $B$ beträgt $70^\\circ$.\n\n**a)** Konstruiere das Dreieck $ABC$ und beschreibe deine Schritte.\n\n**b)** Wie lang sind $AC$ und $BC$ im Plan?\n\n**c)** Erhält jeder, der nach deiner Beschreibung zeichnet, ein kongruentes Dreieck? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Konstruktion (WSW)**\n1. Ich zeichne die Strecke $AB = 8\\,\\mathrm{cm}$ waagerecht, $A$ links und $B$ rechts.\n2. Ich lege das Geodreieck in $A$ an $AB$ an und trage $45^\\circ$ nach oben ab. Von $A$ aus zeichne ich einen Strahl durch die Markierung.\n3. Ich lege das Geodreieck in $B$ an $BA$ an und trage $70^\\circ$ ab, auf derselben Seite von $AB$ (nach oben). Von $B$ aus zeichne ich den zweiten Strahl.\n4. Der Schnittpunkt der beiden Strahlen ist $C$.\n\n**b)** Ich messe $AC \\approx 8{,}3\\,\\mathrm{cm}$ und $BC \\approx 6{,}2\\,\\mathrm{cm}$.\n\nKontrolle: Bei $C$ messe ich etwa $65^\\circ$, und $45^\\circ + 70^\\circ + 65^\\circ = 180^\\circ$. Außerdem liegt die längere Seite $AC$ dem größeren Winkel ($70^\\circ$ bei $B$) gegenüber, das passt.\n\n**c)** Ja. Gegeben sind eine Seite und die beiden Winkel an ihr, nach WSW sind also alle so gezeichneten Dreiecke kongruent. Wer die Strahlen nach unten zeichnet, bekommt nur das Spiegelbild, und das ist auch kongruent. Wichtig ist, dass beide Strahlen auf derselben Seite von $AB$ liegen, sonst schneiden sie sich nicht. Kleine Unterschiede beim Messen kommen nur vom ungenauen Zeichnen.",
+   "coach": [
+    "**Alles richtig.** Dieses Lernziel hast du gemeistert, und es ist gespeichert. 🎉\n\n- **a)** Deine Schritte sind eindeutig, auch dass beide Strahlen auf derselben Seite von $AB$ liegen.\n- **b)** $AC \\approx 8{,}3\\,\\mathrm{cm}$ und $BC \\approx 6{,}2\\,\\mathrm{cm}$ stimmen.\n- **c)** Deine Begründung mit WSW passt, das Spiegelbild hast du mitbedacht.\n\nAls Nächstes ist **„Auf Rückfragen eingehen“** vorgeschlagen. Dabei übst du, Missverständnisse zu klären und deine Erklärung passend zu ändern.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum Konstruieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3017e774-8d9f-5129-828f-7684db5afc1e",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "83a6ccb1-576e-59e1-8a97-8a332ec7dda8"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Auf Rückfragen eingehen\n\nWenn jemand bei deiner Erklärung nachfragt, hilft es selten, alles noch einmal länger zu erzählen. Meist hakt es an **einem Wort oder einem Schritt**.\n\nEin Beispiel: Du sagst: „Drei Seitenlängen legen ein Dreieck fest.“ Jemand erwidert: „Meine Kreise schneiden sich aber zweimal, also gibt es zwei Dreiecke!“ Eine gute Antwort macht vier Dinge:\n\n1. **Das Richtige anerkennen:** „Ja, es gibt zwei Schnittpunkte.“\n2. **Das Missverständnis finden:** „Festlegen“ meint Form und Größe, nicht die Lage auf dem Blatt.\n3. **Einen Prüfschritt geben:** „Falte das Blatt an der ersten Strecke, dann liegen beide Dreiecke aufeinander.“\n4. **Die eigene Erklärung genau dort verbessern:** „Drei Seitenlängen legen Form und Größe fest.“\n\n**Jetzt du: Warum zwei Bögen?**\n\nAuf dem Fußballplatz soll ein Punkt $C$ markiert werden. Er ist $6\\,\\mathrm m$ von der Eckfahne $A$ und $5\\,\\mathrm m$ vom Pfahl $B$ entfernt. Fahne und Pfahl stehen $8\\,\\mathrm m$ auseinander.\n\nDu erklärst: „Ziehe mit einer Schnur um $A$ einen Bogen mit $6\\,\\mathrm m$ und um $B$ einen Bogen mit $5\\,\\mathrm m$. Wo sie sich auf dem Platz treffen, ist $C$.“\n\nLina fragt: „Warum so umständlich? Ich messe von der Fahne aus $6\\,\\mathrm m$ und bin fertig.“\n\n**a)** Was ist an Linas Satz richtig, und was übersieht sie?\n\n**b)** Schreibe eine Antwort an Lina. Gib ihr einen Schritt, mit dem sie es selbst prüfen kann, und verbessere deine erste Erklärung an der passenden Stelle."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f6c1df6-0e30-54ae-8098-e9422833ba80"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Heute hast du **zwei Lernziele** gemeistert, „Kongruenzsätze anwenden und begründen“ und „Dreiecke aus Kongruenzangaben konstruieren“. Stark gemacht! 👏\n\n„Auf Rückfragen eingehen“ ist noch offen. Wenn du wiederkommst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, dann machen wir mit Linas Frage weiter.\n\nBis bald und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Auf Rückfragen eingehen\n\nWenn jemand bei deiner Erklärung nachfragt, hilft es selten, alles noch einmal länger zu sagen. Meist hakt es an einem Wort oder an einem einzigen Schritt, und genau dort setzt eine gute Antwort an. Probier das an diesem Fall aus:\n\n**Warum zwei Bögen?**\n\nAuf dem Fußballplatz soll ein Punkt C markiert werden. Er ist 6 m von der Eckfahne A und 5 m vom Pfahl B entfernt. Fahne und Pfahl stehen 8 m auseinander.\n\nDu erklärst: „Ziehe mit einer Schnur um A einen Bogen mit 6 m und um B einen Bogen mit 5 m. Wo sie sich auf dem Platz treffen, ist C.“\n\nLina fragt: „Warum so umständlich? Ich messe von der Fahne aus 6 m und bin fertig.“\n\n**a)** Was ist an Linas Satz richtig, und was übersieht sie?\n\n**b)** Schreibe eine Antwort an Lina. Gib ihr einen Schritt, mit dem sie es selbst prüfen kann, und verbessere deine erste Erklärung an der passenden Stelle.\n\nSchreib einfach in deinen eigenen Worten, was dir dazu einfällt. Wenn du lieber erst ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0f6c1df6-0e30-54ae-8098-e9422833ba80"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Richtig ist, dass C wirklich 6 m von der Fahne A entfernt sein muss. Lina übersieht aber die Richtung: 6 m von A entfernt sind ganz viele Punkte, nämlich alle auf einem Bogen um A. C muss außerdem noch 5 m vom Pfahl B entfernt sein.\n\n**b)** Meine Antwort an Lina:\n\n„Du hast recht, C ist 6 m von der Fahne weg. Probier mal Folgendes: Miss von A aus 6 m genau in Richtung B und markiere den Punkt. Dann miss von dort bis zum Pfahl B.“\n\nPrüfung: A und B sind 8 m auseinander, also ist sie dann nur 8 m − 6 m = 2 m von B entfernt und nicht 5 m.\n\n„Du siehst, 6 m von A allein reicht nicht. Halte die 6-m-Schnur an A fest und schwenke sie: Alle Punkte auf diesem Bogen sind 6 m von A entfernt. Auf dem Bogen um B mit 5 m liegen alle Punkte, die 5 m von B entfernt sind. Nur dort, wo sich die Bögen schneiden, stimmt beides gleichzeitig, und da ist C.“\n\nVerbessert habe ich also die Stelle „Ziehe einen Bogen“, weil ich vorher nicht gesagt hatte, *wozu* der Bogen da ist.\n\nKurz geprüft: Die Bögen treffen sich wirklich, weil 6 m + 5 m = 11 m mehr als 8 m ist (und 8 m − 5 m weniger als 6 m). Es gäbe zwar zwei Schnittpunkte, auf jeder Seite der Linie AB einen, aber nur der auf dem Platz zählt.",
+   "coach": [
+    "Das ist sehr gut gelöst. **„Auf Rückfragen eingehen“ ist nach meiner Einschätzung geschafft und gespeichert.**\n\n- **Das Richtige zuerst:** Du hast Lina bei den 6 m recht gegeben und dann genau benannt, was fehlt: die Richtung beziehungsweise die 5 m zu B.\n- **Selbst prüfen:** Dein Nachmessen Richtung B ist ein starkes Gegenbeispiel. Der Punkt liegt 6 m von A entfernt, aber nur 2 m von B.\n- **Erklärung angepasst:** Du sagst jetzt, wozu jeder Bogen da ist, und dass nur im Schnittpunkt beide Abstände stimmen.\n- **Zusatz:** Auch deine Prüfung, dass sich die Bögen treffen, und der Hinweis auf den zweiten Schnittpunkt außerhalb des Platzes stimmen.\n\nAls Nächstes passt **„Lösbarkeit von Dreieckskonstruktionen begründen“**: Wann gibt es zu bestimmten Angaben kein Dreieck, genau eines oder mehrere verschiedene? Wollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "83a6ccb1-576e-59e1-8a97-8a332ec7dda8",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f6c1df6-0e30-54ae-8098-e9422833ba80"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lösbarkeit von Dreieckskonstruktionen begründen\n\nDie Frage ist: Gibt es zu bestimmten Angaben **kein** Dreieck, **genau eines** (bis auf Kongruenz, also alle deckungsgleich) oder **mehrere verschiedene**?\n\n**Wann gibt es keines?**\n- Zwei Seiten sind zusammen nicht länger als die dritte. Mit Stangen von 2 m, 4 m und 7 m reichen die beiden kurzen selbst gestreckt nur 6 m weit.\n- Zwei Winkel haben zusammen 180° oder mehr. Dann bleibt für den dritten nichts übrig.\n\n**Wann gibt es genau eines?**\nWenn sich die Angaben nicht widersprechen und ein Kongruenzsatz passt: SSS, SWS, WSW oder SsW. Bei **SsW** muss der gegebene Winkel der *längeren* der beiden Seiten gegenüberliegen.\n\n**Wann wird es heikel?**\nLiegt der Winkel der *kürzeren* Seite gegenüber, hilft SsW nicht. Beispiel: Eine 5 m lange Stange steht im 50°-Winkel zum Boden, und von ihrer Spitze soll ein 4 m langes Seil zum Boden reichen. Das Seil kann den Boden an zwei verschiedenen Stellen treffen, also gibt es zwei nicht kongruente Dreiecke. Ein 3 m langes Seil käme gar nicht unten an.\n\n**Jetzt du: Rahmen für Modellzelte**\n\nAus Draht sollen dreieckige Rahmen ABC entstehen. Vier Pläne liegen vor:\n\n| Plan | Angaben |\n|---|---|\n| W | AB = 10 cm, AC = 4 cm, BC = 5 cm |\n| X | AB = 6 cm, bei A 110°, bei B 75° |\n| Y | AB = 6 cm, AC = 5 cm, bei B 45° |\n| Z | AB = 6 cm, AC = 7 cm, bei B 45° |\n\nEntscheide für jeden Plan: Gibt es kein Dreieck, genau eines bis auf Kongruenz oder mehrere? Begründe. Zeichne für Y und Z und belege deine Antwort mit gemessenen Längen von BC.\n\nSchick mir am besten ein Foto deiner Zeichnungen zusammen mit deinen Begründungen. Wenn etwas an der Erklärung unklar ist, frag einfach vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f6c1df6-0e30-54ae-8098-e9422833ba80",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f6c1df6-0e30-54ae-8098-e9422833ba80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b37851f1-d64a-47ec-a54a-1e70fa5586a9"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f6c1df6-0e30-54ae-8098-e9422833ba80",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f6c1df6-0e30-54ae-8098-e9422833ba80",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Plan W: kein Dreieck.**\nAC + BC = 4 cm + 5 cm = 9 cm, das ist kürzer als AB = 10 cm. Die Bögen um A (4 cm) und um B (5 cm) treffen sich nicht.\n\n**Plan X: kein Dreieck.**\n110° + 75° = 185°, das ist mehr als 180°. Für den Winkel bei C bleibt nichts übrig, die beiden Schenkel laufen auseinander.\n\n**Zeichnung für Y und Z** (statt Foto beschreibe ich sie):\n1. AB = 6 cm gezeichnet.\n2. Bei B mit dem Geodreieck 45° angetragen und einen langen Strahl gezeichnet.\n3. Mit dem Zirkel um A einen Kreis mit dem Radius AC gezogen (Y: 5 cm, Z: 7 cm).\n4. Wo der Kreis den Strahl trifft, liegt C.\n\n**Plan Y: zwei verschiedene Dreiecke.**\nDer Kreis mit 5 cm schneidet den Strahl zweimal, in C₁ und C₂. Gemessen: BC₁ ≈ 1,6 cm und BC₂ ≈ 6,9 cm. Beide Dreiecke haben AB = 6 cm, AC = 5 cm und 45° bei B, aber BC ist verschieden lang, also sind sie nicht kongruent.\nDer Grund ist, dass der 45°-Winkel der kürzeren Seite gegenüberliegt (5 cm < 6 cm), deshalb hilft SsW nicht. Der Abstand von A zum Strahl ist etwa 4,2 cm. Weil 5 cm länger als das ist, aber kürzer als AB, gibt es zwei Treffer.\n\n**Plan Z: genau ein Dreieck (bis auf Kongruenz).**\nDer Kreis mit 7 cm schneidet den Strahl nur einmal. Gemessen: BC ≈ 9,8 cm.\nHier liegt der 45°-Winkel der längeren Seite gegenüber (7 cm > 6 cm), also passt SsW. Der Kreis würde die Gerade zwar noch ein zweites Mal treffen, aber hinter B, also nicht auf dem Strahl. Dort wäre der Winkel bei B 135° statt 45°.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Pläne sind richtig entschieden und begründet. **„Lösbarkeit von Dreieckskonstruktionen begründen“ ist nach meiner Einschätzung geschafft und gespeichert.**\n\n- **W und X:** Du hast genau die Bedingung genannt, die verletzt ist, einmal bei den Seitenlängen und einmal bei der Winkelsumme.\n- **Y:** Deine Längen (1,6 cm und 6,9 cm) stimmen. Stark ist, dass du die Grenzen nennst: mehr als etwa 4,2 cm, aber weniger als 6 cm, deshalb zwei Treffer.\n- **Z:** BC ≈ 9,8 cm passt. Du hast auch erklärt, warum der zweite Schnittpunkt der Geraden nicht zählt.\n\nDeine Zeichnung habe ich nur als Beschreibung gesehen. Für eine Prüfung mit Zeichenaufgabe brauche ich ein Foto.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Messen am Fluss“**, die diese Einheit abschließt. Du zeichnest ein Dreieck aus Messwerten, begründest eine Messung über eine Bucht und beantwortest eine Rückfrage. Du arbeitest dabei allein und gibst einmal alles ab, also halte Zirkel, Geodreieck und Kamera bereit. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f6c1df6-0e30-54ae-8098-e9422833ba80",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f6c1df6-0e30-54ae-8098-e9422833ba80",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fec674fa-a9b9-5786-abeb-73aa892846cc"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Messen am Fluss\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Du arbeitest allein und gibst alles auf einmal ab. Anders als vorhin angekündigt brauchst du hier kein Foto, denn laut Aufgabe reicht Text.\n\n---\n\nEin Team vermisst ein Gelände am Fluss. Am Pfahl B beginnt ein gerader Weg. Der Punkt A ist 70 m von B entfernt, und zwischen BA und dem Weg liegen 40°.\n\n**A.** Eine 80 m lange Leine reicht gespannt von A genau bis zu einem Punkt C auf dem Weg. Zeichne das Dreieck ABC. Dabei steht 1 cm für 10 m. Beschreibe deine Schritte so, dass jemand ohne deine Skizze dasselbe Dreieck zeichnen kann. Wie weit sind B und C in Wirklichkeit auseinander?\n\n**B.** Zwischen zwei Punkten P und Q liegt eine Bucht. Das Team geht von P geradeaus zu einem Pflock M und in derselben Richtung noch einmal genauso weit bis R. Ebenso geht es von Q geradeaus zu M und noch einmal genauso weit bis S. Auf der Wiese misst es dann RS = 46 m und sagt: „So weit ist es auch von P nach Q.“ Stimmt das? Begründe mit einem Kongruenzsatz.\n\n**C.** Bei A kommt eine andere Leine zum Einsatz. A, B und der Weg bleiben gleich. Welche Länge kann die Leine haben, damit es für C zwei verschiedene Stellen auf dem Weg gibt? Keine davon soll B selbst sein. Nenne ein Beispiel und begründe in einem Satz. Bei welchen Längen gibt es gar keine Stelle?\n\n**D.** Du hast erklärt, dass die beiden Dreiecke in der Tabelle nicht kongruent sind.\n\n| Dreieck | Seite | Winkel | Winkel |\n|---|---|---|---|\n| FGH | FG = 6 cm | bei F: 50° | bei G: 60° |\n| JKL | JK = 6 cm | bei J: 50° | bei L: 60° |\n\nEmil fragt: „Eine Seite und zwei Winkel sind doch gleich. Warum reicht das nicht?“ Antworte ihm in zwei oder drei Sätzen so, dass er sein Missverständnis erkennt. Sag ihm auch, womit er recht hat.\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, nur in D schreibst du ganze Sätze."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b37851f1-d64a-47ec-a54a-1e70fa5586a9"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zeichnung (1 cm ≙ 10 m)**\n1. Strecke BA = 7 cm zeichnen.\n2. Bei B mit dem Geodreieck 40° an BA antragen und einen langen Strahl zeichnen (das ist der Weg).\n3. Um A einen Kreis mit r = 8 cm ziehen (Leine).\n4. Der Schnittpunkt des Kreises mit dem Strahl ist C. Dann A und C verbinden.\n\nEs gibt nur ein solches Dreieck, weil die Leine (8 cm) länger ist als AB (7 cm) und der 40°-Winkel der längeren Seite gegenüberliegt (SsW).\n\nGemessen: BC ≈ 12,0 cm, also sind B und C in Wirklichkeit etwa **120 m** auseinander.\n\n**B. Bucht**\nJa, das stimmt. Ich vergleiche die Dreiecke PMQ und RMS:\n- MP = MR (gleich weit weitergegangen)\n- MQ = MS (ebenso)\n- Die Winkel PMQ und RMS sind gleich groß, weil es Scheitelwinkel sind.\n\nNach **SWS** sind die Dreiecke kongruent. PQ und RS entsprechen sich, also ist PQ = RS = 46 m.\n\n**C. Andere Leine**\nDer kürzeste Abstand von A zum Weg ist in der Zeichnung etwa 4,5 cm, also 45 m.\n- **Zwei Stellen:** Die Leine muss länger als etwa 45 m und kürzer als 70 m sein, zum Beispiel **60 m**. Dann schneidet der Kreis den Weg zweimal vor B, weil er den Weg erreicht, aber nicht bis B reicht.\n- **Keine Stelle:** Bei Leinen kürzer als etwa 45 m.\n- Zur Kontrolle die Ränder: Bei etwa 45 m gibt es genau eine Stelle. Bei genau 70 m wäre eine der beiden Stellen B selbst.\n\n**D. Antwort an Emil**\n„Du hast recht, dass eine Seite und zwei Winkel ein Dreieck festlegen können, aber nur, wenn die Seite in beiden Dreiecken an der gleichen Stelle zu den Winkeln liegt. FG liegt zwischen den Winkeln 50° und 60°, JK dagegen liegt dem 60°-Winkel gegenüber und zwischen 50° und 70° (denn bei K sind es 180° − 50° − 60° = 70°). Die 6-cm-Seiten entsprechen sich also nicht: In FGH liegt dem 60°-Winkel die Seite FH gegenüber, und die ist länger als 6 cm, weil sie dem 60°-Winkel gegenüber und FG nur dem 70°-Winkel gegenüberliegt.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 11,5 von 12 Punkten.** „Messen am Fluss“ ist damit nach meiner Bewertung geschafft und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A | 3 / 3 | Deine Schritte legen das Dreieck eindeutig fest, und BC ≈ 12,0 cm, also 120 m, stimmt. |\n| B | 3 / 3 | Beide Seitenpaare, der Scheitelwinkel bei M, SWS und PQ = 46 m: vollständig. |\n| C | 3 / 3 | 60 m ist ein passendes Beispiel, richtig begründet. Auch die Grenzen stimmen. |\n| D | 2,5 / 3 | Der Kern sitzt, aber dein letzter Satz enthält einen Fehler. |\n\n**Zu D:** Richtig hast du gezeigt, dass die 6-cm-Seite in FGH zwischen 50° und 60° liegt, in JKL aber dem 60°-Winkel gegenüber.\n\nFalsch ist, dass FH länger als 6 cm sei. In FGH ist der dritte Winkel bei H 70°. FG (6 cm) liegt diesem größten Winkel gegenüber. FH liegt nur dem 60°-Winkel gegenüber, ist also **kürzer** als 6 cm (etwa 5,5 cm).\n\nAußerdem hätte Emil klarer hören dürfen, womit er recht hat: Die 6-cm-Seite und die Winkel 50° und 60° sind in beiden Dreiecken tatsächlich gleich groß.\n\n**So hätte D zum Beispiel lauten können:**\n> „Du hast recht, eine Seite und zwei Winkel sind gleich groß. Bei FGH liegen aber beide Winkel an der 6-cm-Seite, bei JKL liegt der 60°-Winkel ihr gegenüber. Das reicht nur, wenn die gleichen Winkel in beiden Dreiecken auch gleich zu dieser Seite liegen.“\n\nAls Nächstes passt **„Besondere Linien in Dreiecken beschreiben“**, also Höhen, Mittelsenkrechten, Seitenhalbierende und Winkelhalbierende. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+      "expectedStateVersion": 47,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fec674fa-a9b9-5786-abeb-73aa892846cc",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b37851f1-d64a-47ec-a54a-1e70fa5586a9"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Besondere Linien in Dreiecken beschreiben\n\nIn einem Dreieck gibt es vier besondere Linien. Die „Gegenseite“ einer Ecke ist die Seite, die ihr gegenüberliegt.\n\n| Linie | Das muss gelten |\n|---|---|\n| **Höhe** | geht durch eine Ecke, senkrecht zur Geraden der Gegenseite |\n| **Seitenhalbierende** | verbindet eine Ecke mit der Mitte der Gegenseite |\n| **Winkelhalbierende** | teilt den Winkel an einer Ecke in zwei gleich große Winkel |\n| **Mittelsenkrechte** | geht durch die Mitte einer Seite, senkrecht zu dieser Seite |\n\nIn einer Skizze helfen drei Fragen: Geht die Linie durch eine Ecke? Trifft sie die Mitte einer Seite? Welche Winkel bildet sie? Schräg im Bild kann eine Linie trotzdem eine Höhe sein, entscheidend ist der rechte Winkel zur Gegenseite.\n\n**Jetzt du: Vier Rillen im Stempel**\n\nEine Stempelplatte ist ein Dreieck mit den Ecken A(1 | 1), B(11 | 1) und C(3 | 5). In die Platte sind vier Rillen geritzt. Mach dir eine Skizze.\n\n| Rille | Verlauf | Winkel |\n|---|---|---|\n| eins | von C nach (3 \\| 1) | 90° zu AB |\n| zwei | von C nach (6 \\| 1) | 53° zu AB |\n| drei | von (6 \\| 1) aus, trifft keine Ecke | 90° zu AB |\n| vier | von A aus in die Platte | 32° zu AB, 32° zu AC |\n\n1. Welche besondere Linie ist jede Rille? Begründe jede Zuordnung mit einem Satz.\n2. Mila sagt: „Rille drei ist auch eine Höhe, denn sie steht senkrecht auf AB.“ Was fehlt dafür?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6833664b-bd8b-44a2-95bc-c0b78ff89e31"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b37851f1-d64a-47ec-a54a-1e70fa5586a9",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.5
+   }
+  }
+ ]
+}
