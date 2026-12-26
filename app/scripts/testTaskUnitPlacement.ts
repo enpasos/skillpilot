@@ -990,6 +990,24 @@ for (const stage of ['', 'sekii-']) {
   }
 }
 
+// 4e. A paper of Q4 stays together in every national course, also where a problem examines one earlier half-year only.
+for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], ['chemie', 'chemistry'], ['biologie', 'biology']] as const) {
+  const directory = resolve(root, 'curricula/DE/Gymnasium/composition-views', folder)
+  let checked = 0
+  for (const file of readdirSync(directory).filter(name => /^de-de-(?:gym-)?(?:sekii-)?(?:(?:physics|chemistry|biology)-)?(?:gk|lk)\.view\.json$/.test(name)).sort()) {
+    const view = JSON.parse(readFileSync(resolve(directory, file), 'utf8')) as View
+    const landscape = landscapes.find(item => item.landscapeId === view.landscapeId)!
+    const { authored, learner } = projectSourceViewUnitsBoth(landscape, view, { graph: catalog, materials })
+    const group = authored.units.find(unit => unit.id === `${subject}-abitur` && unit.parentUnitId === `${subject}-q4`)
+    if (!group) continue
+    checked++
+    const offered = group.ownGoalIds.filter(id => learner.taskPlacement!.tasks.has(id))
+    assert(offered.length, `${view.viewId}: Q4 offers Abitur problems`)
+    assert.deepEqual(learner.units.find(unit => unit.id === group.id)?.ownGoalIds, offered, `${view.viewId}: the Abitur problems stay in Q4`)
+  }
+  assert(checked >= 2, `${folder}: a national course with Abitur problems in Q4`)
+}
+
 // 5. The projection applier equals the tree applier on the real views (Hessian Mathematics and Physics).
 const viewDir = (subjectFolder: string) => resolve(root, 'curricula/DE/Gymnasium/composition-views', subjectFolder)
 // The Hessian sections did not change. Check the bus task against both sets of prerequisites.
