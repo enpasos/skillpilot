@@ -186,11 +186,13 @@ public class CompositionViewService {
     /**
      * A folder needs a larger question and a connecting block at its end (Product Owner, 17 December 2026). One without
      * them was dissolved, and its sections stand on their own. A stored plan, focus, date or backup that names the
-     * folder reads it as these sections, as the learner's view shows them today.
+     * folder reads it as these sections, as the learner's view shows them today. Null where the view still has the
+     * folder, and where it holds none of the sections: the address is then read away like a withdrawn task
+     * ({@link NationalPlanHistory#withdrawnTasks}).
      */
     private static Map<String, Object> dissolvedFolder(Map<String, Object> view, String nodeId) {
         DissolvedFolder folder = DissolvedFolders.BY_ID.get(nodeId);
-        if (folder == null) return null;
+        if (folder == null || findStructureNode(view.get("rootNodes"), nodeId) != null) return null;
         List<Map<String, Object>> sections = folder.sections().stream()
                 .map(id -> findStructureNode(view.get("rootNodes"), id)).filter(Objects::nonNull).toList();
         if (sections.isEmpty()) return null;
@@ -205,13 +207,12 @@ public class CompositionViewService {
     /** The addresses of the sections a dissolved folder held, for the learner's tree; empty for any other address. */
     List<String> sectionsOfDissolvedFolder(String syntheticGoalId, Map<String, Map<String, Object>> learnerViews) {
         CompositionStructureReference reference = parseStructureReference(syntheticGoalId);
-        DissolvedFolder folder = reference == null || !hasNationalCourseHistory(reference.viewId()) ? null
-                : DissolvedFolders.BY_ID.get(reference.nodeId());
-        Map<String, Object> view = folder == null ? null : learnerView(reference.viewId(), learnerViews);
-        if (view == null || findStructureNode(view.get("rootNodes"), reference.nodeId()) != null) return List.of();
-        return folder.sections().stream().filter(id -> findStructureNode(view.get("rootNodes"), id) != null)
-                .map(id -> COMPOSITION_SYNTHETIC_PREFIX + reference.viewId() + COMPOSITION_STRUCTURE_SEPARATOR + id)
-                .toList();
+        Map<String, Object> view = reference == null || !hasNationalCourseHistory(reference.viewId()) ? null
+                : learnerView(reference.viewId(), learnerViews);
+        Map<String, Object> folder = view == null ? null : dissolvedFolder(view, reference.nodeId());
+        return folder == null ? List.of() : asNodeList(folder.get("children")).stream()
+                .map(section -> COMPOSITION_SYNTHETIC_PREFIX + reference.viewId() + COMPOSITION_STRUCTURE_SEPARATOR
+                        + section.get("id")).toList();
     }
 
     private static final Set<String> PREVIOUS_NATIONAL_COURSES = Set.of(
