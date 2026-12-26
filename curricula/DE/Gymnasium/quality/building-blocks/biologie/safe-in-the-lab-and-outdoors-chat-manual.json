@@ -1,0 +1,869 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "d89e5f5f-76f5-5760-93f7-ad319100fd44",
+ "label": "safe-in-the-lab-and-outdoors",
+ "title": "Sicher im Fachraum und draußen",
+ "taskId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+ "contentSha256": "sha256:0d01ef40dc70f2f5ec42dd99d0f29b890206c696b1e88ba065b25cb9ff4e9ff7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:df84dd093f3f559e39364fbcbda70f30d7c2da7eb4ff8ee978d941d4062b3b4a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-405ac3fe",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "species-on-our-doorstep",
+   "messages-between-animals",
+   "body-gender-and-falling-in-love",
+   "safe-in-the-lab-and-outdoors",
+   "water-and-minerals-on-their-way-to-the-leaf",
+   "the-hidden-life-of-fungi"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 108,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-405ac3fe/manual/walk-manual-transcript-108.json",
+   "finalSha256": "sha256:f289c8905bf7d2429ce9e736bafa59129ec2505f43a2ab49722eeb9c16b5ee5e",
+   "sha256": "sha256:833e5c722699684dac9f9e140363c6eb04e4d3b8f56a56ed386d656ab3202978",
+   "bytes": 362470,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 42,
+   "firstGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 47
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+     "completed": true,
+     "turn": 53,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 49,
+   "conversation": 7,
+   "stoppedAtGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 50,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:32f35605b22cd3927ca46c46981bc29ff3fcec3a5e292f84cf50eaf36891c3c4",
+    "rubricRevision": "sha256:8fbdd72decc837e9d1e646e93368451073cea1d2479a357bc0449ac3a17b0756",
+    "fingerprint": "sha256:042d0ac600b53d3258e448d79b346203d932d55265c4c47411c0fcc5801ec7e7",
+    "passedAt": "2026-12-26T14:32:05.784148Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 54,
+   "taskCoverage": 1,
+   "handedInTurn": 55,
+   "evaluatedInTurn": 55,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 55,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 55,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:32f35605b22cd3927ca46c46981bc29ff3fcec3a5e292f84cf50eaf36891c3c4",
+    "rubricRevision": "sha256:8fbdd72decc837e9d1e646e93368451073cea1d2479a357bc0449ac3a17b0756",
+    "fingerprint": "sha256:042d0ac600b53d3258e448d79b346203d932d55265c4c47411c0fcc5801ec7e7",
+    "passedAt": "2026-12-26T14:32:05.784148Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+   "toTitle": "Den Weg des Wassers durch die Pflanze erklären",
+   "to": {
+    "block": "water-and-minerals-on-their-way-to-the-leaf",
+    "unitId": "8f2f2da3-8f2d-5685-8be1-eab43f0fd25e"
+   },
+   "turn": 56,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 47,
+   "goalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 56,
+   "goalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:28:52.571Z",
+   "endedAt": "2026-12-26T14:30:43.738Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:30:44.437Z",
+   "endedAt": "2026-12-26T14:32:24.116Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9b079bc3-bec3-5215-8045-df2759cf25de": "Gefahren beim Untersuchen erkennen und vermeiden",
+  "2483861f-f3bf-5f86-bccb-a6c137171cc7": "Ein Projekttag rund um den Apfel",
+  "f8032db6-ca44-5db5-9ea6-49590fe5209d": "Den Weg des Wassers durch die Pflanze erklären",
+  "5cb522bb-cf9e-5224-8c08-6097aae4b311": "Nährstoffe mit Nachweisen und Kontrollen belegen",
+  "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2": "Zu einer biologischen Frage recherchieren"
+ },
+ "cost": {
+  "coachUsd": 0.4981,
+  "learnerUsd": 0.0617,
+  "totalUsd": 0.5598
+ },
+ "startedAt": "2026-12-26T14:28:52.571Z",
+ "finishedAt": "2026-12-26T14:32:24.116Z",
+ "transcript": [
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zu einer biologischen Frage recherchieren\n\nEs geht darum, was wirklich im Lebensmittel steckt. Auf einer Reistüte steht „Reis enthält Stärke“. Ob das stimmt, kannst du in vier Schritten nachprüfen:\n\n1. **Suchen:** Im Buch schlägst du hinten im Stichwortverzeichnis „Reis“ nach oder vorn im Inhaltsverzeichnis „Getreide“. Im Netz gibst du zum Beispiel „Reis Nährstoffe“ ein und dann genauer „Reis Stärke“.\n2. **Auswählen:** Frag bei jeder Quelle: Passt sie zur Frage? Wer hat sie wann und wozu geschrieben? Ein Schulbuch will informieren, eine Werbeseite will vor allem verkaufen.\n3. **Belegen:** Schreib zu jeder Aussage die Fundstelle auf. Beim Buch sind das Verfasser oder Verlag, Titel und Seite. Im Netz sind es Verfasser oder Einrichtung, Titel, genaue Adresse und Abrufdatum.\n4. **Prüfen:** Auch wenn ein KI-Chat etwas behauptet (also auch ich), schau selbst in der Quelle nach.\n\n**Jetzt du:** Auf einer Packung steht „Haferflocken enthalten Eiweiß“. Wie würdest du im Buch und im Netz danach suchen, und mit welchem genaueren Wort würdest du deine Suche verbessern?\n\nFalls du an diesem Thema schon gearbeitet hast, schreib mir auch kurz, was du schon gelöst hast. Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5cb522bb-cf9e-5224-8c08-6097aae4b311"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe Nummer 2 für dich gewählt, weil du dafür kein Material brauchst. Wenn du lieber ein anderes Thema möchtest, sag es einfach.\n\nDein aktives Lernziel: Gefahren beim Untersuchen erkennen und vermeiden\n\nBei jeder Untersuchung helfen drei Fragen:\n\n1. **Was kann schaden?** Ein Gerät, ein Stoff oder ein Lebewesen.\n2. **Wie käme es dazu?** Zum Beispiel durch Anfassen, Spritzen oder Verschlucken.\n3. **Welche Regel verhindert das, und warum?**\n\nEin Beispiel: Beim Erhitzen kann eine Flüssigkeit aus dem Reagenzglas spritzen und ins Auge gelangen. Deshalb trägst du eine Schutzbrille und richtest die Öffnung auf niemanden. So trifft ein Spritzer weder dein Auge noch andere.\n\n**Jetzt du:** Deine Klasse untersucht Wasser an einem Teich.\n\n- Ihr schöpft die Probe mit einem Becherglas.\n- Am matschigen Ufer wachsen Brennnesseln.\n- Danach tropft ihr eine Testflüssigkeit ins Wasser. Auf der Flasche ist das Warnzeichen für „ätzend“.\n\nFinde je eine Gefahr durch das **Gerät**, den **Stoff** und ein **Lebewesen**. Beschreibe, wie es dazu kommen könnte, und begründe zu jeder eine passende Schutzregel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+      "redirect": true,
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Gerät (Becherglas):** Das Glas kann zerbrechen, zum Beispiel wenn es mir am nassen, matschigen Ufer aus der Hand rutscht oder an einen Stein stößt. Dann kann ich mich an den Scherben schneiden. Regel: Ich halte das Glas mit beiden Händen, stelle es sicher ab und sammle Scherben nie mit bloßen Fingern auf, sondern sage der Lehrkraft Bescheid. So verletzt sich niemand an den scharfen Kanten.\n\n**Stoff (ätzende Testflüssigkeit):** Beim Eintropfen kann etwas spritzen oder danebengehen und in mein Auge oder auf meine Haut kommen. Dann kann es die Haut oder das Auge verätzen. Regel: Ich trage Schutzbrille und Handschuhe, halte die Flasche nah über das Gefäß und tropfe langsam. Wenn doch etwas ins Auge kommt, spüle ich sofort mit viel Wasser und melde es der Lehrkraft. So bleibt die Flüssigkeit nicht lange auf der Haut oder im Auge.\n\n**Lebewesen (Brennnesseln):** Wenn ich am Ufer ins Gebüsch greife oder mich beim Abrutschen an den Brennnesseln abstütze, berühre ich die Brennhaare. Die Haut brennt dann und es gibt Quaddeln. Regel: Ich halte Abstand zu den Brennnesseln, trage lange Hosen und Handschuhe und stütze mich nur auf sicheren Flächen ab. So kommen die Brennhaare nicht an meine Haut.",
+   "coach": [
+    "Sehr gut. Du hast zu allen drei Bereichen eine Gefahr gefunden, erklärt, wie es dazu kommt, und deine Regel begründet. Stark ist auch, dass du bei der ätzenden Flüssigkeit an den Notfall gedacht hast: sofort spülen und melden.\n\nBisher warst du draußen. Jetzt fehlt noch ein Fall im **Fachraum**:\n\nIhr habt an Brotstückchen getestet, ob Stärke darin ist, und dafür Iodlösung benutzt. Am Ende liegt noch ein Stück Brot da, auf das scheinbar nichts getropft ist. Tom sagt: „Das ist doch sauber, das kann ich essen.“ Danach will er gleich sein Pausenbrot auspacken, ohne vorher zum Waschbecken zu gehen.\n\n**Welche Gefahren übersieht Tom? Welche Regeln sollte er befolgen, und warum?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dieses Lernziel ist noch nicht als gemeistert gespeichert, es fehlt nur noch der Fall im Fachraum.\n\nWenn du weitermachst, starte auf skillpilot.com wieder mit „Lernen starten“. Sag mir dann kurz, dass du die Gefahren am Teich (Becherglas, ätzende Flüssigkeit, Brennnesseln) schon gelöst hast, denn dieses Gespräch kann ich dann nicht sehen.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Gefahren beim Untersuchen erkennen und vermeiden**\n\nEs gehört zum Thema „Sicher im Fachraum und draußen“. Du übst, **vor** dem Loslegen zu sehen, was bei einer Untersuchung schiefgehen kann, ob durch Geräte, Stoffe oder Lebewesen.\n\nDabei helfen drei Fragen:\n\n1. **Was ist gefährlich?**\n2. **Wie könnte es dich oder andere treffen?**\n3. **Welche Regel verhindert das, und warum?**\n\nEin kurzes Beispiel: Du schneidest mit einer Rasierklinge ein dünnes Stück von einem Stängel ab. Die Klinge ist scharf, und beim Schneiden auf deine Finger zu kannst du abrutschen und dich verletzen. Deshalb schneidest du **von den Fingern weg**, denn dann liegt beim Abrutschen nichts von dir im Weg.\n\n**Jetzt du:** Im Fachraum prüfst du, ob ein grünes Blatt Stärke gebildet hat. Dafür wird das Blatt zuerst in heißem Wasser abgekocht. Danach kommt es in Brennspiritus (Alkohol), der im Wasserbad erwärmt wird, damit sich der grüne Farbstoff löst.\n\nWelche Gefahren erkennst du? Nenne zu jeder eine Schutzregel und begründe sie. Deine erste Idee reicht, und du kannst auch nachfragen, wenn etwas unklar ist.\n\nFalls du zu diesem Lernziel schon Aufgaben gelöst hast, schreib mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Das heiße Wasser kann mich verbrühen, deshalb trage ich eine Schutzbrille und fasse das heiße Gefäß nur mit Halterung oder Handschuh an. Brennspiritus ist leicht entzündlich, deshalb erwärme ich ihn nur im Wasserbad und nie über einer offenen Flamme, weil sich seine Dämpfe sonst entzünden könnten. Zu diesem Lernziel habe ich noch keine Aufgaben gelöst.",
+   "coach": [
+    "**Gut gelöst!** Du hast beide wichtigen Gefahren erkannt: das heiße Wasser und den brennbaren Spiritus. Besonders stark ist deine Begründung beim Spiritus, denn du hast an die **Dämpfe** gedacht, die sich entzünden können.\n\nZwei Ergänzungen:\n\n- **Schutzbrille und Halterung schützen vor Verschiedenem.** Die Brille schützt deine Augen vor Spritzern. Die Halterung oder ein Hitzeschutzhandschuh schützt deine Hände vor Verbrennungen.\n- **Auch Flammen in der Nähe müssen aus sein.** Die Dämpfe können zu einem Brenner nebenan ziehen. Bevor der Spiritus auf den Tisch kommt, wird er deshalb gelöscht.\n\nDamit ist diese Aufgabe geschafft. Für das ganze Lernziel fehlt noch ein Teil: **Gefahren durch Lebewesen, zum Beispiel bei einer Untersuchung im Freien.**\n\nWollen wir damit weitermachen? Dann bekommst du eine Aufgabe zu einem Fotoprojekt am Wegrand. Du kannst auch vorher noch etwas zum Versuch fragen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Ein Foto am Wegrand** (ein erfundener Fall)\n\nEine Klasse will Blattformen auf Fotos vergleichen. Die Lehrerin erkennt am Weg **Riesen-Bärenklau**. Aus den geknickten Blättern dieser großen Pflanze tritt Saft aus. Wo er auf die Haut kommt, macht er sie für längere Zeit besonders empfindlich für Sonnenlicht. Trifft Sonnenlicht auf diese Stellen, können sich später Blasen bilden.\n\nFür ein Foto will sich ein Schüler im T-Shirt zwischen die Blätter knien. Seine Handschuhe reichen bis zum Handgelenk.\n\nDu prüfst nur den Plan:\n\n1. **Welche Gefahr übersieht er?**\n2. **Warum kann es auch dann noch zu einer Verletzung kommen, wenn die Pflanze im Schatten steht und der Rückweg in der Sonne liegt?**\n3. **Wie könnte die Klasse die Blattformen trotzdem vergleichen, ohne der Pflanze nahezukommen?** Begründe deinen Vorschlag."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Schüler übersieht, dass der Saft des Riesen-Bärenklaus auf die Haut kommen kann. Im T-Shirt sind seine Arme frei, und wenn er sich zwischen die Blätter kniet, knickt er Blätter ab. Die Handschuhe reichen nur bis zum Handgelenk, deshalb kann Saft an Unterarme, Beine und Gesicht gelangen oder in den Handschuh laufen.\n\n2. Der Saft macht die Haut für längere Zeit empfindlich für Sonnenlicht. Die Verletzung entsteht also nicht sofort, sondern erst, wenn Sonnenlicht auf die betroffenen Stellen trifft. Wenn die Pflanze im Schatten steht, merkt er zuerst nichts. Auf dem Rückweg in der Sonne können sich dann trotzdem Blasen bilden. Dabei ist egal, wo der Saft auf die Haut kam.\n\n3. Die Klasse kann die Blätter aus sicherem Abstand mit dem Zoom der Kamera fotografieren, ohne die Pflanze zu berühren. Alternativ könnten sie Blätter von ungefährlichen Pflanzen sammeln und vergleichen. Meine Begründung: Ohne Hautkontakt kann kein Saft auf die Haut kommen, und ohne Saft entsteht auch keine Verletzung durch Sonnenlicht. Wenn die Lehrerin die Pflanze meldet, kann sie von Fachleuten entfernt werden, damit niemand anderes sie berührt.",
+   "coach": [
+    "**Sehr gut, du hast alle drei Fragen richtig beantwortet.**\n\n- Du hast gesehen, dass die Handschuhe Arme und andere freie Haut nicht schützen.\n- Du hast erklärt, warum die Verletzung **verzögert** kommt: Der Saft gelangt im Schatten auf die Haut, und erst die Sonne auf dem Rückweg führt zu den Blasen.\n- Dein Vorschlag, mit Abstand und Zoom zu fotografieren, verhindert den Kontakt von vornherein.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Gefahren beim Untersuchen erkennen und vermeiden“**, und es ist gespeichert.\n\nAls Nächstes käme die Abschlussaufgabe zu diesem Thema, **„Ein Projekttag rund um den Apfel“**. Sie läuft wie eine kleine Klassenarbeit: Du löst sie allein, ohne Hinweise, und bekommst die Rückmeldung nach der Abgabe.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b079bc3-bec3-5215-8045-df2759cf25de",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Projekttag rund um den Apfel\n\nDas ist die Abschlussaufgabe. Bearbeite **alle Teile allein** und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Du kannst schreiben oder sprechen. Maximal gibt es **12 Punkte**.\n\n---\n\n### A · Vom Garten in den Fachraum\n\nPrüfe nur den erfundenen Plan und den Bericht vom Probetag. Führe nichts selbst durch.\n\n**Im Garten**\n\nDie Klasse will zählen, wie viele Äpfel unter einem Baum liegen. Am Schuppen hätte sie freie Sicht, stünde aber direkt vor dem Eingang eines Wespennests. Dort fliegen die Wespen ein und aus. Bei einer Störung können sie ihr Nest mit dem Stachel verteidigen. Vom Zaun aus sieht man den ganzen Boden unter dem Baum und erkennt selbst kleine Äpfel im Gras. Der Zaun und der Weg dorthin sind weit vom Nest entfernt.\n\n**Welche Regel gibst du der Klasse für die Wahl des Platzes? Begründe sie mit einem möglichen Unfall. Woran erkennst du, dass die Zählung dort noch klappt?**\n\n**Am Mikroskop**\n\nIm Fachraum betrachtet die Klasse Apfelschalen unter einem Mikroskop. Durch das Gerät sieht man winzige Teile der Schale vergrößert. Das Kabel der eingebauten Lampe ist fest am Gerät angebracht. Am Probetag hing es in einer Schlaufe in den Gang. Der Stecker war schon gezogen. Beim Platzwechsel rutschte das schwere Gerät bis an die Tischkante. Niemand hatte es mit der Hand berührt.\n\nSeitdem gilt die Regel „Der Gang bleibt frei von Kabeln.“\n\n**Wie könnte das Gerät verrutscht sein? Erkläre an einem möglichen Unfall, wie die Regel davor schützt und warum es dafür nicht reicht, den Stecker zu ziehen.**\n\n**Beim Vergleich der Apfelstücke**\n\nDie Lehrerin vergleicht Apfelstücke. Eine Prüfflüssigkeit färbt bestimmte Stellen im Apfel. Die Flüssigkeit darf nicht in den Mund gelangen. Mit einer kleinen Zange greift die Lehrerin erst ein noch feuchtes, gefärbtes Stück. Dann greift sie mit derselben Zange ein bisher unbehandeltes Stück. Dazwischen reinigt sie die Zange nicht.\n\n**Darf jemand das zweite Stück nach dem Unterricht essen? Begründe deine Regel mit dem möglichen Weg der Flüssigkeit bis in den Mund. Warum könnte auch dann etwas davon auf dem Stück sein, wenn es unverändert aussieht?**\n\n### B · Wer schreibt mit?\n\nDie Prüfflüssigkeit kann die Augen reizen, sodass sie brennen und tränen. Eine Schutzbrille schirmt die Augen gegen Spritzer ab. Am Probetag hing direkt hinter dem Schreibplatz neben der Lehrerin ein Schild. Nach dem Test waren darauf Spritzer der Prüfflüssigkeit auf Augenhöhe zu sehen.\n\nIm Plan steht: „Die Lehrerin trägt beim Test eine Schutzbrille. Wer direkt daneben das Protokoll schreibt, braucht keine. Beim Probetag hat dort niemand einen Spritzer abbekommen.“\n\n**Was stimmt an der Regel für die Schutzbrille? Verbessere den falschen Teil. Begründe deine Änderung mit den Spuren am Schild. Was übersieht die Klasse im letzten Satz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Garten in den Fachraum**\n\n**Im Garten**\n\nMeine Regel: Wir wählen den Platz so, dass wir weit weg vom Wespennest bleiben und nicht im Flugweg der Wespen stehen. Wir zählen also vom Zaun aus. Mögliche Unfall: Stehen wir vor dem Eingang, fühlen sich die Wespen gestört, verteidigen ihr Nest und stechen jemanden. Das ist schmerzhaft und für Allergiker gefährlich. Die Zählung klappt vom Zaun noch, weil man von dort den ganzen Boden unter dem Baum sieht und selbst kleine Äpfel im Gras erkennt. Außerdem sind Zaun und Weg weit vom Nest entfernt.\n\n**Am Mikroskop**\n\nDas Kabel hing in einer Schlaufe in den Gang. Beim Platzwechsel ist vermutlich jemand mit dem Fuß oder der Tasche an der Schlaufe hängen geblieben und hat daran gezogen. Weil das Kabel fest am Gerät sitzt, hat es das schwere Gerät mitgezogen, bis es an der Tischkante stand. Möglicher Unfall: Das Gerät fällt auf den Fuß oder jemand stolpert und stürzt. Die Regel „Gang frei von Kabeln\" schützt davor, weil dann niemand hängen bleiben und am Gerät ziehen kann. Den Stecker zu ziehen reicht nicht, weil nicht der Strom das Problem war, sondern das Kabel als Stolperfalle und Zugseil. Auch ein Kabel ohne Strom zieht ein schweres Gerät mit.\n\n**Beim Vergleich der Apfelstücke**\n\nNein, das zweite Stück sollte niemand essen. Meine Regel: Im Fachraum wird nichts gegessen, was bei einer Untersuchung benutzt wurde. Weg der Flüssigkeit: Die Zange berührte das feuchte, gefärbte Stück und hat Prüfflüssigkeit aufgenommen. Mit derselben ungereinigten Zange wurde das zweite Stück gegriffen, dabei gelangte Flüssigkeit auf das Stück. Wer es isst, bringt sie über Hand und Mund in den Mund. Das Stück kann unverändert aussehen, weil nur winzige, farblose Mengen übertragen wurden oder die Flüssigkeit erst mit der Stelle im Apfel reagieren muss, um eine Färbung zu zeigen. Man sieht sie also nicht unbedingt.\n\n**B · Wer schreibt mit?**\n\nRichtig ist, dass die Schutzbrille die Augen vor Spritzern schützt und dass die Lehrerin sie beim Test trägt. Falsch ist: „Wer direkt daneben schreibt, braucht keine.\" Verbesserte Regel: Alle, die sich beim Test in Spritzreichweite aufhalten, tragen eine Schutzbrille, auch wer das Protokoll schreibt, oder sie stehen weiter weg. Begründung: Auf dem Schild direkt hinter dem Schreibplatz, auf Augenhöhe, waren Spritzer. Die Flüssigkeit fliegt also bis dorthin, und eine Person am Schreibplatz hätte sie ins Auge bekommen können. Das brennt und lässt die Augen tränen. Im letzten Satz übersieht die Klasse, dass der Probetag nur Glück zeigt: Dass niemand getroffen wurde, heißt nicht, dass es sicher war. Die Spritzer auf dem Schild beweisen, dass es möglich ist. Ein Unfall kann beim nächsten Mal passieren, wenn jemand dort sitzt oder anders steht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Nach meiner Einschätzung ist **„Ein Projekttag rund um den Apfel“** gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **Wespennest** | 3 / 3 | Abstand zu Nest und Flugweg, begründet mit Stichen bei Störung. Vom Zaun aus sieht man auch kleine Äpfel, die Zählung klappt also. |\n| **Mikroskopkabel** | 3 / 3 | Den Zug an der Schlaufe als Ursache erkannt und erklärt, warum auch ein ausgestecktes Kabel das Gerät mitzieht. |\n| **Apfelstück und Zange** | 3 / 3 | Nicht essen. Den Weg von der Zange über das Stück in den Mund erklärt und an unsichtbare Reste gedacht. |\n| **Schutzbrille** | 3 / 3 | Brille auch am Schreibplatz, begründet mit den Spritzern auf Augenhöhe. „Niemand getroffen“ heißt nicht „sicher“. |\n\n**Vergleich mit der Musterlösung:** Deine Antworten stimmen inhaltlich damit überein. Die Musterlösung nennt beim Kabel noch eine praktische Umsetzung: Das **ganze Kabel liegt auf dem Tisch**, dann kann im Gang niemand daran hängen bleiben.\n\n**Eine kleine Genauigkeit:** Ob die Prüfflüssigkeit farblos ist, stand nicht in der Aufgabe. Es reicht, was du auch gesagt hast: Kleine Reste sieht man nicht unbedingt.\n\nAls Nächstes käme **„Den Weg des Wassers durch die Pflanze erklären“**: wie Wasser von den Wurzeln bis zu den Blättern gelangt.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2483861f-f3bf-5f86-bccb-a6c137171cc7",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Weg des Wassers durch die Pflanze erklären\n\nEine Linde kann höher als das Schulhaus sein, und trotzdem kommt Wasser bis in die obersten Blätter. Dabei hat sie keine Pumpe. Wie das geht, sollst du am Ende selbst erklären können: **den Weg** des Wassers und **den Antrieb** dahinter.\n\nDu kennst schon den Bau von Wurzel, Spross und Blatt. Daran kannst du anknüpfen.\n\n**Deine erste Idee:**\n\n1. Welche Stationen durchläuft ein Wassertropfen vom Boden bis in die Luft über dem Blatt?\n2. Was könnte das Wasser nach oben bringen?\n\nRaten ist erlaubt. Wenn dir das Thema noch neu ist, sag einfach „erklär es mir“, dann gehen wir den Weg zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8032db6-ca44-5db5-9ea6-49590fe5209d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2
+   }
+  }
+ ]
+}

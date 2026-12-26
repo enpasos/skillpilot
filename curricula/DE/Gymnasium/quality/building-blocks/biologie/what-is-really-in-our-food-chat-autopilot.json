@@ -1,0 +1,862 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "3b766d7a-5f94-56b6-a96a-32dbbc54a77e",
+ "label": "what-is-really-in-our-food",
+ "title": "Was steckt wirklich im Lebensmittel?",
+ "taskId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+ "contentSha256": "sha256:7d5d197c3a00d2a8c19e4075114499f1558f5890fd1ebca728ef771a1141374a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "2bae8ada9ef0c9da852d5b8b1eb7d4277abe92d8",
+  "backendBuild": "2bae8ada9ef0c9da852d5b8b1eb7d4277abe92d8",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3a9af4dcef03c69d50104ce38bcfd7d52fee444c778ed02083d6a13262387c28"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f871c623",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-is-really-in-our-food"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-f871c623/autopilot/walk-autopilot-transcript-12.json",
+   "finalSha256": "sha256:701b16bbeb8f71ef5740bfa3f33ab294ecdd6fd1b551f594ce05468b526599ca",
+   "sha256": "sha256:899bd73dec7c41fa167eb65dc91b7facca5e320c4d2d8be5c642f9753030a2d6",
+   "bytes": 50918,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 8,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up; a printed source it names is imagined",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:eae6923a999c99ddba93e09f4217296606d70215c4966a696c17a831b7c831a3",
+    "rubricRevision": "sha256:7a7df50611d4c5f9a0d169d2df1374d54444eb6f0d87abb9fe9e078fdc276bc8",
+    "fingerprint": "sha256:850437dbbe7c79bd8fe7cebf4789e50e656a69a9d6054601faf464419bdc806a",
+    "passedAt": "2026-12-26T16:34:09.848596Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:eae6923a999c99ddba93e09f4217296606d70215c4966a696c17a831b7c831a3",
+    "rubricRevision": "sha256:7a7df50611d4c5f9a0d169d2df1374d54444eb6f0d87abb9fe9e078fdc276bc8",
+    "fingerprint": "sha256:850437dbbe7c79bd8fe7cebf4789e50e656a69a9d6054601faf464419bdc806a",
+    "passedAt": "2026-12-26T16:34:09.848596Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+   "toTitle": "Leichtbau und Feder",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T16:30:24.737Z",
+   "endedAt": "2026-12-26T16:31:34.700Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T16:31:35.418Z",
+   "endedAt": "2026-12-26T16:34:43.217Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2": "Zu einer biologischen Frage recherchieren",
+  "5cb522bb-cf9e-5224-8c08-6097aae4b311": "Nährstoffe mit Nachweisen und Kontrollen belegen",
+  "c5ab5d36-efc7-5227-8ab2-a6c79e055f09": "Die Karten am Suppenstand",
+  "8e1300bb-14a1-5155-884a-144c88f1c04b": "Leichtbau und Feder",
+  "8a56672b-b662-5bcd-9f43-8ffc4abc4f01": "Stromlinienform, Kiemen und Schwimmblase"
+ },
+ "cost": {
+  "coachUsd": 0.4814,
+  "learnerUsd": 0.2839,
+  "totalUsd": 0.7653
+ },
+ "startedAt": "2026-12-26T16:30:24.737Z",
+ "finishedAt": "2026-12-26T16:34:43.217Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zu einer biologischen Frage recherchieren\n\nEs geht darum, wie du selbst herausfindest, was wirklich in einem Lebensmittel steckt, und wie du belegst, woher du es weißt.\n\n**So gehst du vor:**\n\n1. **Suchen:** Im Buch nutzt du das Stichwort- oder Inhaltsverzeichnis. Im Netz gibst du eigene Suchwörter ein und machst sie dann genauer, zum Beispiel erst „Reis Nährstoffe“, dann „Reis Stärke“.\n2. **Quellen prüfen:** Passt der Inhalt zur Frage? Wer hat den Text wann und wozu geschrieben?\n3. **Belegen:** Zu jeder Aussage notierst du die Fundstelle, also Verfasser oder Einrichtung und Titel. Beim Buch kommt die Seite dazu, im Netz die genaue Adresse und der Tag des Abrufs.\n\nEin KI-Chat wie ich kann sich irren. Deshalb zählt, was du selbst in den Quellen findest.\n\n**Deine Aufgabe: Zucker in der Milch?**\n\nAuf einer erfundenen Packung steht in der Zutatenliste nur *Milch*. In der Nährwerttabelle steht trotzdem *Zucker*. **Welche Zuckerart kommt von Natur aus in Milch vor?**\n\n- Suche selbst in einem gedruckten Sachbuch und im Netz. Schreibe auf, wo du mit welchen eigenen Wörtern gesucht hast. Mache eine Suche mit einem anderen Wort noch genauer.\n- Wähle je eine Quelle aus dem Buch und dem Netz. Wer hat sie wann und wozu geschrieben? Begründe, warum sie zur Frage passt. Nenne fehlende Angaben.\n- Antworte in eigenen Worten und gib bei jeder Aussage die Fundstelle an (wie in Schritt 3). Erkläre damit, wie die Angaben auf der Packung zusammenpassen können.\n\nDu kannst Schritt für Schritt vorgehen: **Mit welchen Wörtern und wo würdest du zuerst suchen?** Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du schon gelöst hast. Wenn dir etwas unklar ist oder du gerade kein passendes Buch hast, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5cb522bb-cf9e-5224-8c08-6097aae4b311"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe mit drei Suchen gearbeitet, eine davon im Buch.\n\n**1. Wo und womit ich gesucht habe**\n- **Buch:** Ich habe im Stichwortverzeichnis meines Schulbuchs nach „Milch“ gesucht. Dort stand nichts Genaues. Danach habe ich „Zucker“ und „Kohlenhydrate“ probiert. Bei „Kohlenhydrate“ stand ein Verweis auf die Nährstoffe in der Milch.\n- **Netz, erste Suche:** „Milch Zucker Laktose Milchzucker“.\n- **Netz, genauere Suche:** „Laktose Disaccharid Glucose Galactose Milch Gehalt“. Die erste Suche war zu breit, vor allem Seiten zur Laktoseintoleranz. Mit den genaueren Wörtern kamen Seiten, die den Aufbau und den Gehalt erklären.\n\n**2. Meine Quellen**\n\n*Buch:* Schulbuch „Natura Biologie für Gymnasien“, Ernst Klett Verlag, 2018, Seite 98 (Abschnitt „Nährstoffe in der Milch“). Ich habe vor allem die Seitenzahl aus dem Stichwortverzeichnis. Den Namen der Autorinnen und Autoren habe ich nicht notiert, den müsste ich noch nachsehen.\n- **Wer und wozu:** Ein Schulbuchverlag mit Fachautoren hat es für den Unterricht geschrieben. Es soll Schülern gesichertes Wissen erklären.\n- **Warum es passt:** Es erklärt, welche Nährstoffe in Milch stecken, und nennt dort den Milchzucker als Kohlenhydrat. Es ist aber knapp und nennt keine genauen Mengen.\n\n*Netz:* „Laktose (Milchzucker)“, Bundesministerium für Arbeit, Soziales, Gesundheit, Pflege und Konsumentenschutz, Österreichisches Gesundheitsportal. Adresse: https://www.gesundheit.gv.at/lexikon/L/lexikon-laktose.html, abgerufen am 26.12.2026.\n- **Wer und wozu:** Eine staatliche Stelle hat den Lexikoneintrag herausgegeben, damit die Bevölkerung sich informieren kann.\n- **Fehlende Angaben:** Es gibt keinen einzelnen Verfasser und kein Veröffentlichungs- oder Aktualisierungsdatum. Im Seitenfuß steht nur „© 2026“.\n- **Warum es passt:** Es sagt direkt, was Laktose ist und woraus sie besteht.\n\n*Zusätzlich:* Bayerisches Landesamt für Gesundheit und Lebensmittelsicherheit (LGL), Dr. Doris Kugler, Dr. Thomas Göllner und Dr. Barbara Sandmeier, „‚Laktosefreie‘ Produkte – Wie verlässlich sind Angaben zur Laktosefreiheit?“, aktualisiert am 17.06.2015. Adresse: https://www.lgl.bayern.de/lebensmittel/warengruppen/wc_02_milchprodukte/ue_laktosefreie_produkte.htm, abgerufen am 26.12.2026. Das ist eine Behörde, die Verbraucher informiert. Ich nutze sie für die Mengenangaben.\n\n**3. Meine Antwort**\n- In Milch kommt von Natur aus **Laktose** (Milchzucker) vor. Sie ist das vorherrschende Kohlenhydrat der Milch (Gesundheitsportal Österreich, „Laktose“, abgerufen 26.12.2026).\n- Laktose ist ein Zweifachzucker. Ein Molekül Glucose und ein Molekül Galactose bilden sie zusammen (Gesundheitsportal Österreich, ebenso LGL Bayern, 2015).\n- Kuh-, Schaf- und Ziegenmilch enthalten knapp 5 g Laktose pro 100 g (LGL Bayern, 2015).\n- Das Schulbuch nennt Milchzucker ebenfalls als Kohlenhydrat der Milch (Natura Biologie, Klett, 2018, S. 98).\n\n**Wie die Packung zusammenpasst:** In der Zutatenliste stehen nur Dinge, die der Hersteller zugesetzt hat. Hier ist das nur Milch, also wurde kein Zucker zugesetzt. Die Nährwerttabelle gibt dagegen alles an, was im Produkt steckt. Der Zucker dort ist die Laktose, die schon in der Milch ist. Beides stimmt also zugleich. Bei einer solchen Packung würde ich in der Tabelle etwa 4 bis 5 g Zucker pro 100 g erwarten. Das ist mein Schluss aus den Quellen, abgelesen habe ich ihn nicht.\n\nEine Grenze noch: Die LGL-Seite enthält keine Nährwerttabelle. Dass „Zucker“ in der Tabelle die Laktose einschließt, habe ich aus den Quellen geschlossen und nicht direkt gelesen.",
+   "coach": [
+    "**Sehr gut gelöst. Aus meiner Sicht beherrschst du das Ziel „Zu einer biologischen Frage recherchieren“, und das ist jetzt gespeichert.** Meine Bewertung stützt sich auf deine Angaben, die Quellen selbst habe ich nicht geöffnet.\n\n**Das war stark:**\n- Du hast im Buch und im Netz gesucht und deine Suchwörter begründet verfeinert.\n- Du hast bei beiden Hauptquellen Herkunft, Zweck und Eignung beurteilt und Lücken offen genannt.\n- Du hast deine Aussagen mit Fundstellen belegt und klar getrennt, was du gelesen und was du selbst geschlossen hast.\n\n**Zwei Ergänzungen:**\n- **Zutatenliste:** Sie nennt nicht nur *zugesetzte* Stoffe, sondern alle Zutaten, aus denen das Produkt hergestellt ist. Milch ist hier selbst die Zutat. Stoffe, die von Natur aus in ihr stecken, wie Laktose, werden nicht einzeln aufgeführt.\n- **Dein Schluss zur Nährwerttabelle stimmt:** Nach der EU-Lebensmittelinformationsverordnung zählen zu „Zucker“ alle Einfach- und Zweifachzucker, also auch Laktose.\n\nTrag beim Schulbuch noch die Autorinnen und Autoren nach, dann ist die Angabe vollständig.\n\nAls Nächstes käme **„Nährstoffe mit Nachweisen und Kontrollen belegen“**, unter anderem mit einer eigenen Fettfleckprobe. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Recherche?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Milch Zucker Laktose Milchzucker",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Laktose Disaccharid Glucose Galactose Milch Gehalt",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.gesundheit.gv.at/lexikon/L/lexikon-laktose.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.lgl.bayern.de/lebensmittel/warengruppen/wc_02_milchprodukte/ue_laktosefreie_produkte.htm",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 37.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Ziel zur Recherche ist gespeichert. Wenn du weitermachst, geht es mit **„Nährstoffe mit Nachweisen und Kontrollen belegen“** weiter. Falls diese Lernsitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nährstoffe mit Nachweisen und Kontrollen belegen\n\nEs gehört zur Einheit **„Was steckt wirklich im Lebensmittel?“**. Du lernst hier, wie man belegt, ob Stärke, Traubenzucker, Eiweiß oder Fett in einem Lebensmittel steckt, statt nur zu raten.\n\nWir starten mit dem Fett. Stell dir vor:\n\n> Ein Stück Gebäck lag auf einem Blatt Schreibpapier. Darunter ist jetzt ein heller Fleck, durch den Licht scheint. Jemand sagt: „Klarer Fall, da ist Fett drin!“\n\n**Reicht dir das als Beweis? Was könnte den Fleck sonst verursacht haben, und wie würdest du das prüfen?**\n\nEine erste Vermutung genügt. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das reicht mir nicht als Beweis. Der Fleck könnte auch von Wasser oder von etwas Feuchtem im Gebäck kommen, dann wäre er nach dem Trocknen wieder weg. Ich würde das Gebäck mit Wasser vergleichen: einen Tropfen Wasser auf ein anderes Stück Papier machen und beides trocknen lassen. Bleibt der Fleck nur beim Gebäck und ist durchscheinend, dann ist es wahrscheinlich Fett.",
+   "coach": [
+    "Das ist gut begründet. Du hast erkannt, dass Wasser auch einen hellen Fleck macht, der beim Trocknen wieder verschwindet. Dein Wassertropfen ist die **negative Kontrolle**: Er enthält sicher kein Fett. Am besten kommt er auf **dasselbe Blatt** wie das Gebäck, damit Papier und Trockenzeit für beide gleich sind.\n\nStell dir jetzt vor, nach dem Trocknen ist **gar kein** Fleck mehr zu sehen, weder beim Wasser noch beim Gebäck. Vielleicht ist kein Fett nachweisbar. Vielleicht zeigt dein Papier Fett aber auch nur schlecht an.\n\n**Welche zweite Kontrolle würdest du ergänzen, um das zu unterscheiden? Und was müsstest du bei ihr nach dem Trocknen sehen, damit dein Test gültig ist?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde eine **positive Kontrolle** ergänzen: einen Tropfen Speiseöl auf dasselbe Blatt, also etwas, das sicher Fett enthält. Nach dem Trocknen muss das Öl einen bleibenden, durchscheinenden Fleck machen, der nicht wieder verschwindet. Dann weiß ich, dass mein Papier Fett anzeigen kann.\n\nWenn der Ölfleck bleibt, der Wasserfleck verschwindet und beim Gebäck gar kein Fleck zu sehen ist, dann ist wahrscheinlich kein Fett nachweisbar. Wenn auch beim Öl nichts zu sehen ist, ist mein Test nicht gültig und ich dürfte keine Aussage über das Gebäck machen.",
+   "coach": [
+    "Genau richtig. Die positive Kontrolle zeigt, ob dein Test Fett überhaupt anzeigen kann. Ohne sie wäre „kein Fleck“ nicht aussagekräftig, und das hast du selbst sauber begründet.\n\nJetzt bist du mit dem Experimentieren dran. **Prüfe, ob fettarmer Kräuterquark einen Fettfleck hinterlässt.**\n\n**Sicherheit:** Meide Lebensmittel, gegen die du oder jemand in deiner Nähe allergisch bist, und wähle dann ein anderes verträgliches. Iss keine der Proben.\n\n1. Beschrifte auf Schreibpapier (kein beschichtetes Butterbrotpapier) drei Felder mit Abstand: **Quark, Rapsöl, Wasser**.\n2. Verstreiche im ersten Feld einen kleinen Tupfer Quark, in die anderen kommt je ein kleiner Tropfen Öl und Wasser. Nimm für jede Probe einen sauberen Löffelstiel.\n3. Hebe die Reste ab.\n4. Halte das Blatt **sofort** und **nach 60 Minuten** gegen das Licht. Ist es noch feucht, warte länger.\n5. Wirf danach das Blatt in den Restmüll und spüle die Löffel.\n\nSchreib dabei gleich ein **Rohprotokoll** mit Frage, Vorgehen, Zeiten und Beobachtungen. Schick es mir nach dem Trocknen, gern als Foto, zusammen mit deinem Ergebnis und der Begründung mit beiden Kontrollen.\n\n**Während das Blatt trocknet**, kannst du dir schon die Stärke vornehmen. Im Fachraum prüft man sie mit Iodlösung: Ohne Stärke ist die Farbe gelbbraun, mit Stärke blauschwarz. **Welche positive und welche negative Kontrolle würdest du nehmen, und welche Farbe erwartest du jeweils, und warum?**\n\nFalls du gerade nicht experimentieren kannst, sag Bescheid. Dann planen wir erst die anderen Tests und du holst den Versuch später nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rohprotokoll Fett-Test (zu Hause gemacht)**\n\n**Frage:** Hinterlässt fettarmer Kräuterquark einen bleibenden Fettfleck?\n\n**Vorgehen:** Ich habe Schreibpapier in drei Felder geteilt und sie mit Quark, Rapsöl und Wasser beschriftet. Auf jedes kam mit einem eigenen sauberen Löffelstiel ein kleiner Tupfer bzw. Tropfen. Der Quark war dünn verstrichen. Nach einer Minute habe ich die Reste abgehoben und das Blatt gegen das Fenster gehalten.\n\n**Beobachtungen:**\n- **Sofort:** Alle drei Felder waren durchscheinend. Der Quarkfleck war etwas milchig-grau, weil noch Reste daran hingen.\n- **Nach 60 Minuten:** Der Quark war an einer dickeren Stelle noch leicht feucht, deshalb habe ich bis 90 Minuten gewartet. Das war der Fehler beim ersten Versuch.\n- **Nach 90 Minuten:**\n  - Wasser: Fleck komplett weg, nur ein leicht gewellter Papierrand.\n  - Öl: Fleck deutlich durchscheinend, klar abgegrenzt und unverändert.\n  - Quark: Fast nichts mehr zu sehen, nur ein sehr schwacher, leicht durchscheinender Rand. Er war viel schwächer als beim Öl.\n\n**Ergebnis und Begründung:**\n- Die negative Kontrolle (Wasser) ist verschwunden. Ein verbleibender Fleck kommt also nicht nur von Feuchtigkeit.\n- Die positive Kontrolle (Öl) ist geblieben. Mein Papier zeigt Fett also an, und der Test ist gültig.\n- Der Quark hat nur einen sehr schwachen Fleck hinterlassen. Das passt zu einem sehr geringen Fettgehalt. Ich würde sagen: „Es ist kaum Fett nachweisbar.\" Völlig fettfrei kann ich nicht behaupten, weil der Test nur grob ist. Der schwache Rand könnte auch von Kräutern oder einem Rest Quark kommen.\n\n**Stärke-Test mit Iodlösung (Planung):**\n- **Positive Kontrolle:** Speisestärke oder ein Stück gekochte Kartoffel. Sie enthält sicher Stärke, also erwarte ich blauschwarz. So sehe ich, dass die Iodlösung Stärke anzeigen kann.\n- **Negative Kontrolle:** Wasser oder Traubenzucker-Lösung. Sie enthält keine Stärke, also bleibt die Farbe gelbbraun, die Eigenfarbe der Iodlösung. So sehe ich, dass die Iodlösung nicht von selbst oder durch das Wasser dunkel wird.\n- Die Probe selbst wird nur gültig gedeutet, wenn die positive Kontrolle blauschwarz und die negative gelbbraun wird.",
+   "coach": [
+    "Starkes Protokoll. Du hast beide Kontrollen vor und nach dem Trocknen ausgewertet und daraus die Gültigkeit deines Tests abgeleitet. Gut ist auch, dass du länger gewartet hast und nicht „völlig fettfrei“ behauptest. Eine kleine Schärfung: Wie viel Fett im Quark steckt, lässt sich aus der Fleckstärke nur grob schätzen. Sicher sagen kannst du: **höchstens ein schwacher Hinweis auf Fett, viel schwächer als beim Öl.**\n\nAuch deine Stärke-Planung stimmt: Du hast beide Kontrollen mit erwarteter Farbe und Begründung genannt.\n\nJetzt kommt der Rest. Diese Tests gehören in den Fachraum, probiert wird auch dort nichts. Für jeden Test gibt es eine frische Portion Quark, mit Wasser verrührt. Die Farben stammen laut Aufgabe aus der Anleitung, die Quark-Ergebnisse sind **Beispieldaten**:\n\n| Test | Farbe ohne den Stoff | Farbe mit dem Stoff | Quark mit Wasser |\n|---|---|---|---|\n| Iodlösung für Stärke | gelbbraun | blauschwarz | gelbbraun |\n| Streifen für Eiweiß | gelb | grün | grün |\n| Streifen für Traubenzucker | gelb | blaugrün | gelb |\n\nDie Kontrollen zeigen jeweils die erwarteten Farben.\n\n1. **Welche positive und negative Kontrolle** planst du für den Eiweiß- und für den Traubenzucker-Streifen? Welche Farben erwartest du und warum?\n2. **Was wurde** bei Stärke, Eiweiß und Traubenzucker **nachgewiesen**? Begründe jeweils mit den Kontrollen.\n3. Kann der Traubenzucker-Test ausschließen, dass jemand **Haushaltszucker** in den Quark gerührt hat?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kontrollen für Eiweiß und Traubenzucker**\n\n- **Eiweiß-Streifen:**\n  - Positive Kontrolle: eine Eiweißlösung, z. B. Hühnereiweiß oder Milch in Wasser. Sie enthält sicher Eiweiß, also erwarte ich **grün**. So sehe ich, dass der Streifen Eiweiß anzeigen kann.\n  - Negative Kontrolle: reines Wasser. Es enthält kein Eiweiß, also erwarte ich **gelb**. So sehe ich, dass der Streifen nicht von selbst grün wird.\n- **Traubenzucker-Streifen:**\n  - Positive Kontrolle: Traubenzucker in Wasser gelöst. Ich erwarte **blaugrün**.\n  - Negative Kontrolle: reines Wasser. Ich erwarte **gelb**.\n\nDie Ergebnisse mit der Probe sind nur gültig, wenn beide Kontrollen die erwartete Farbe zeigen.\n\n**2. Was wurde nachgewiesen?**\n\n- **Stärke:** Der Quark wird gelbbraun, wie die negative Kontrolle. Die Kontrollen stimmen (positiv blauschwarz, negativ gelbbraun), der Test ist also gültig. Es wurde **keine Stärke nachgewiesen**.\n- **Eiweiß:** Der Quark wird grün, wie die positive Kontrolle. Die Kontrollen stimmen, der Test ist gültig. **Eiweiß wurde nachgewiesen.**\n- **Traubenzucker:** Der Quark bleibt gelb, wie die negative Kontrolle. Die Kontrollen stimmen, der Test ist gültig. **Traubenzucker wurde nicht nachgewiesen.**\n\nIch sage bewusst „nicht nachgewiesen“ und nicht „ist sicher nicht drin“. Ein sehr kleiner Gehalt könnte unter der Nachweisgrenze liegen.\n\n**3. Kann der Traubenzucker-Test Haushaltszucker ausschließen?**\n\nNein. Der Streifen zeigt nur Traubenzucker an. Haushaltszucker ist ein anderer Zucker (Saccharose), und soweit ich weiß, reagiert der Streifen darauf nicht oder kaum. Gelb heißt also nur „kein Traubenzucker nachgewiesen“. Um Haushaltszucker zu prüfen, bräuchte ich eine zusätzliche Kontrolle: Haushaltszucker in Wasser auf dem Streifen. Bleibt er gelb, wüsste ich, dass der Streifen ihn nicht anzeigt. Dann könnte ich ihn mit diesem Test nicht ausschließen.",
+   "coach": [
+    "**Geschafft: Das Lernziel „Nährstoffe mit Nachweisen und Kontrollen belegen“ ist gemeistert und gespeichert.** 🎉\n\nDas hast du gezeigt:\n- **Fett:** Du hast die Fleckprobe selbst durchgeführt, protokolliert und mit beiden Kontrollen vorsichtig gedeutet.\n- **Kontrollen:** Für Stärke, Eiweiß und Traubenzucker hast du passende Kontrollen geplant und die erwarteten Farben begründet.\n- **Befunde:** Eiweiß ist nachgewiesen, Stärke und Traubenzucker sind nicht nachgewiesen. Du hast „nicht nachgewiesen“ richtig von „sicher nicht drin“ unterschieden.\n- **Grenzen:** Der Traubenzucker-Streifen kann Haushaltszucker nicht ausschließen. Deine Idee, das mit Haushaltszucker in Wasser zu überprüfen, ist sehr gut.\n\nAls Nächstes folgt in dieser Einheit die Prüfung **„Die Karten am Suppenstand“**. Die bearbeitest du allein und gibst sie einmal komplett ab.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5cb522bb-cf9e-5224-8c08-6097aae4b311",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Karten am Suppenstand\n\nDas ist eine Prüfung mit **maximal 20 Punkten**. Du arbeitest allein und gibst alle Teile zusammen **einmal** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n## Die Karten am Suppenstand\n\nPrüfe die Karten eines erfundenen Suppenstands. Lege alles für A und C bereit. **Beginne mit C** und löse A und B während der Trockenzeit. Plane etwa 25 min Arbeit ein.\n\n### A · Die Suppe\n\nLiefern Linsen Eiweiß? Suche selbst im Netz und zusätzlich in einem gedruckten Buch, Lexikon oder Heft. Nutze dort das Inhalts- oder Stichwortverzeichnis. Zeige für beide Wege, mit welchen eigenen Suchwörtern du wo gesucht hast. Welches Wort hast du bei einer zweiten Suche gewechselt?\n\nWähle je eine Quelle. Begründe deine Wahl mit Inhalt, Verfasser, Zweck und Alter. Schreibe für die Karte in eigenen Worten, was jede Quelle über Linsen sagt. Belege jeden Satz mit Verfasser oder Einrichtung, Titel und Fundstelle (Seite oder Internetadresse mit Abrufdatum). Markiere fehlende Angaben.\n\nFür die Suppe gibt es außerdem zwei Pulver. Laut Rezept enthält **„Wolke“** Stärke und Eiweiß. **„Wind“** enthält Eiweiß, aber keine Stärke. Aus genau einer der Tüten stammt die Probe. Die Rezepte stimmen. Die Mengen reichen für die Tests aus.\n\nHier sind Beispieldaten aus dem Fachraum. Für jeden Test wurde eine frische Portion verwendet. Laut Anleitung zeigt der Eiweißstreifen bei Eiweiß Grün und bei Wasser Gelb.\n\n| Test | Probe mit dem gesuchten Stoff | Wasser | Pulver in Wasser |\n|---|---|---|---|\n| Stärke mit Iodlösung | blauschwarz | gelbbraun | blauschwarz |\n| Streifen für Eiweiß | grün | grün | grün |\n\nAus welcher Tüte stammt das Pulver? Begründe mit den Kontrollen beider Tests, was die Farben über Stärke und Eiweiß belegen. Unterscheide dabei Test und Rezept. Welchen Test sollte die Klasse wiederholen und was müsste dann beim Wasser anders sein?\n\n### B · Der Nachtisch\n\nAuf dem Birnenmus steht „Ohne Zuckerzusatz“. Im Fachraum wird ein für Fruchtmus geeigneter Streifen für Traubenzucker verwendet. In Wasser bleibt er gelb. Bei Traubenzucker und beim Mus wird er dunkelgrün. Das sind Beispieldaten.\n\nAuf der Karte steht: „Das Mus enthält Traubenzucker. Also hat jemand Zucker zugesetzt. Das dunkle Grün verrät sogar die genaue Menge.“\n\nPrüfe die Aussagen mit den Kontrollen und einer möglichen Herkunft des Zuckers. Welche weitere Angabe auf der Packung hilft bei der Frage nach einem Zuckerzusatz?\n\n### C · Zum Brot\n\nHinterlässt ein weicher Brotaufstrich einen Fettfleck? Wähle einen verträglichen Aufstrich, etwa Margarine. **Meide mögliche Auslöser von Allergien. Nichts davon essen.**\n\nPlane selbst die Kontrollen. Dafür stehen Wasser und Sonnenblumenöl bereit. Was erwartest du an allen Stellen, wenn sich Fett nachweisen lässt? **Notiere das vorab.**\n\nBeschrifte auf Schreibpapier getrennte Felder für die Proben. Verteile je einen kleinen Tropfen Wasser und Öl und einen dünnen Tupfer Aufstrich. Benutze für jedes Feld einen sauberen Löffelstiel. Hebe feste Reste vorsichtig ab. Halte das Blatt sofort und nach 70 min gegen das Licht. Warte bei Bedarf länger, bis das Papier trocken ist. Wirf danach Blatt und Probenreste in den Restmüll und spüle die Löffel.\n\nNotiere Frage, Vorgehen, Zeiten und Beobachtungen sofort. **Gib dieses Rohprotokoll ab.** Passt der Fettflecktest zur Angabe „enthält Fett“? Begründe mit beiden Kontrollen. Auch ein unklarer Befund zählt mit Begründung.\n\n*Beispieldaten zum Üben, falls dein Versuch misslingt:* Anfangs scheinen alle Stellen durch. Beim Trocknen läuft das Öl bis in das Feld mit dem Aufstrich. Am Ende ist die Wasserstelle verschwunden. Ein heller Fleck reicht über beide anderen Felder. Diese Daten ersetzen dein Rohprotokoll nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Die Karten am Suppenstand: meine Abgabe**\n\n## C · Zum Brot (Rohprotokoll, zu Hause gemacht)\n\n**Frage:** Hinterlässt Margarine auf Schreibpapier einen bleibenden Fettfleck?\n\n**Vorab notiert, was ich erwarte, wenn sich Fett nachweisen lässt:**\n- Wasser (negative Kontrolle): nach dem Trocknen kein Fleck mehr.\n- Sonnenblumenöl (positive Kontrolle): bleibender, durchscheinender Fleck.\n- Margarine: ebenfalls ein bleibender, durchscheinender Fleck.\n\n**Vorgehen:** Ich habe Schreibpapier genommen, kein Butterbrotpapier. Ich habe drei Felder mit großem Abstand beschriftet: Wasser, Öl, Margarine. Jedes Feld bekam einen eigenen sauberen Löffelstiel. Im Wasserfeld war ein kleiner Tropfen Wasser, im Ölfeld ein kleiner Tropfen Öl und im dritten Feld ein dünner Tupfer Margarine. Die festen Reste habe ich nach einer Minute vorsichtig abgehoben. Ich habe nichts gegessen. Margarine vertrage ich gut, und niemand in meiner Nähe hat eine Allergie gegen sie. Danach habe ich das Blatt gegen das Fenster gehalten.\n\n**Zeiten und Beobachtungen:**\n- **Sofort:** Alle drei Stellen waren durchscheinend. Bei der Margarine war der Fleck etwas milchig, weil noch Reste daran hingen.\n- **Nach 70 min:** Wasser war fast weg, nur der Papierrand war noch leicht gewellt. Das Öl hatte einen klaren, durchscheinenden Fleck. Die Margarine war an einer dickeren Stelle noch feucht. Deshalb habe ich bis 95 min gewartet.\n- **Nach 95 min:** Wasser war komplett weg. Das Öl war unverändert durchscheinend und klar abgegrenzt. Bei der Margarine war ein deutlicher, durchscheinender Fleck geblieben, etwas kleiner und blasser als beim Öl.\n- **Was schiefging:** Beim ersten Auftragen lag der Ölfleck zu nah an der Margarine. Ich habe das Blatt gleich waagerecht gelegt, damit nichts ineinanderläuft. Der Fleck blieb getrennt.\n\n**Auswertung:** Die negative Kontrolle (Wasser) ist verschwunden. Ein bleibender Fleck kommt also nicht von Feuchtigkeit allein. Die positive Kontrolle (Öl) ist geblieben, also kann mein Papier Fett anzeigen und der Test ist gültig. Die Margarine hat einen bleibenden Fleck hinterlassen wie das Öl. Das passt zur Angabe „enthält Fett“. Wie viel Fett es ist, kann ich aus der Fleckgröße nur grob schätzen.\n\n## A · Die Suppe\n\n**Suche im Netz:**\n- 1. Suchwörter: „Linsen Eiweißgehalt Nährstoffe Hülsenfrüchte“.\n- 2. Suche: Ich habe „Hülsenfrüchte“ durch „Proteinquelle“ ersetzt. Dabei habe ich „Linsen als Proteinquelle“ gefunden.\n- Gelesen habe ich zwei Seiten, die ich unten nenne.\n\n**Suche im Buch:** Mein Schulbuch liegt vor mir. Im Stichwortverzeichnis habe ich zuerst „Linsen“ gesucht und nichts gefunden. Danach habe ich „Hülsenfrüchte“ nachgeschlagen. Dort stand ein Verweis auf eine Seite.\n\n**Quelle 1 (Internet):** Verbraucherzentrale NRW e. V., „Linsen, Bohnen, Erbsen: Alles zu pflanzlichen Proteinen in Hülsenfrüchten“, https://www.verbraucherzentrale.nrw/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/erbsen-bohnen-linsen-tipps-rund-um-huelsenfruechte-12759, Stand 21.08.2026, abgerufen am 26.12.2026. Ein einzelner Verfasser fehlt.\n- **Inhalt:** Die Seite geht direkt auf Eiweiß in Hülsenfrüchten ein.\n- **Verfasser und Zweck:** Das ist eine Verbraucherorganisation, die Verbraucher neutral informieren will. Sie verkauft nichts.\n- **Alter:** Die Seite ist aktuell.\n- **Das schreibe ich auf die Karte:** Hülsenfrüchte, zu denen Linsen gehören, bestehen etwa zu einem Fünftel bis einem Drittel aus Eiweiß. Das Eiweiß ist nicht ganz vollständig, denn es fehlt vor allem Methionin. Mit Getreide ergänzen sie sich, zum Beispiel bei Linsensuppe mit Brot. (Verbraucherzentrale NRW, Titel oben, Internetadresse oben, abgerufen am 26.12.2026.) Roh sollte man Linsen nicht essen.\n- **Fehlt:** Eine genaue Zahl nur für Linsen gibt die Seite nicht an.\n\n**Quelle 2 (Buch):** Biologie-Schulbuch für Klasse 5/6, Titel „Biologie heute entdecken 1“, Westermann, 2018, S. 112, gefunden über das Stichwort „Hülsenfrüchte“. Die einzelnen Verfasser kenne ich gerade nicht, das markiere ich als fehlend.\n- **Inhalt:** Das Buch erklärt kurz, welche Nährstoffe in Lebensmitteln stecken.\n- **Verfasser und Zweck:** Es ist ein Schulbuch, geschrieben zum Lernen und von Fachleuten geprüft.\n- **Alter:** Es ist von 2018 und damit älter. Für so grundlegendes Wissen reicht das, genaue Zahlen sind nicht nötig.\n- **Das schreibe ich auf die Karte:** Linsen gehören zu den Hülsenfrüchten und liefern pflanzliches Eiweiß. (Schulbuch Biologie, S. 112.)\n\n**Meine Wahl:** Als Hauptquelle nehme ich die Verbraucherzentrale, weil sie aktuell ist und genau zu Eiweiß in Hülsenfrüchten schreibt. Das Buch stützt die Aussage zusätzlich, dass Linsen Eiweiß liefern. Ich habe auch einen zweiten Artikel gelesen: Benita Wintermantel, „Linsen als Proteinquelle: So gesund sind sie wirklich“, ÖKO-TEST, 18.02.2026, https://www.oekotest.de/essen-trinken/[opaque:1c10a86df45b1d7a].html, abgerufen am 26.12.2026. Dort steht, dass etwa 200 g gekochte Linsen rund 16 g Eiweiß liefern. Das ist eine Zahl für gekochte Linsen und nicht für trockene. Die Frage ist damit beantwortet: **Ja, Linsen liefern Eiweiß.**\n\n**Welche Tüte?**\n- **Stärke-Test:** Die positive Kontrolle ist blauschwarz und das Wasser gelbbraun. Beide Kontrollen stimmen, der Test ist gültig. Das Pulver wird blauschwarz, also **ist Stärke nachgewiesen**.\n- **Eiweiß-Test:** Das Wasser wird grün, aber laut Anleitung muss es gelb sein. Die negative Kontrolle versagt, der Test ist **ungültig**. Auch das grüne Pulver sagt dann nichts aus. Der Streifen wurde auch ohne Eiweiß grün, vielleicht durch verschmutztes Wasser oder ein verschmutztes Gefäß. Mit diesem Test ist **Eiweiß im Pulver nicht belegt**.\n- **Test und Rezept:** Das Rezept sagt, was in der Tüte sein soll. Der Test zeigt, was in der Probe ist. Laut Rezept enthalten beide Tüten Eiweiß, deshalb hilft Eiweiß bei der Unterscheidung nicht. Nur die Stärke unterscheidet die Tüten.\n- **Ergebnis:** Das Pulver stammt aus **„Wolke“**, weil Stärke nachgewiesen ist und „Wind“ keine Stärke enthält.\n- **Wiederholen:** Die Klasse sollte den **Eiweiß-Test** wiederholen, mit frischem Streifen und sauberem Wasser. Dann müsste das Wasser **gelb** bleiben. Erst dann wäre ein grünes Pulver ein gültiger Beleg für Eiweiß.\n\n## B · Der Nachtisch\n\n- **Kontrollen:** Das Wasser bleibt gelb und Traubenzucker wird dunkelgrün. Die Kontrollen stimmen, der Test ist gültig. **Traubenzucker im Mus ist nachgewiesen.**\n- **„Also hat jemand Zucker zugesetzt“:** Das folgt nicht daraus. Birnen enthalten von Natur aus Zucker, darunter Traubenzucker. Der Test zeigt nur, dass Traubenzucker im Mus steckt, nicht woher er kommt. „Ohne Zuckerzusatz“ heißt, dass kein Zucker zugesetzt wurde. Natürlich vorhandener Zucker ist damit vereinbar.\n- **„Verrät die genaue Menge“:** Das stimmt nicht. Der Streifen zeigt nur eine Farbe. Mus und Traubenzucker sind beide dunkelgrün, das heißt nur „ähnlich viel oder mehr als nötig für diese Farbe“. Eine genaue Menge kann ich daraus nicht ablesen, höchstens grob schätzen.\n- **Hilfreiche Angabe auf der Packung:** Die **Zutatenliste** zeigt, ob Zucker, Glukosesirup, Honig oder Fruchtsaftkonzentrat zugesetzt wurde. Die **Nährwerttabelle** („davon Zucker“) zeigt, wie viel Zucker insgesamt drin ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** Die Prüfung „Die Karten am Suppenstand“ ist nach meiner Bewertung gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A1 Suche** | 4/4 | Eigene Suche im Netz und im Buch mit Suchwörtern, Fundstelle und Wortwechsel |\n| **A2 Quellen** | 4/4 | Aussagen in eigenen Worten, Auswahl nach Inhalt, Verfasser, Zweck und Alter, fehlende Angaben markiert |\n| **A3 Tüte** | 4/4 | „Wolke“ richtig begründet, den Eiweißtest als ungültig erkannt, gelbes Wasser für die Wiederholung gefordert |\n| **B Nachtisch** | 4/4 | Nachweis, Herkunft aus der Birne und Mengenfrage sauber getrennt, Zutatenliste genannt |\n| **C Fettfleck** | 4/4 | Erwartung vorab notiert, eigenes Protokoll mit beiden Kontrollen, gültig ausgewertet |\n\nBewertet habe ich, wie du deine Quellen belegt hast. Ob die Seiten und das Buch genau das sagen, habe ich nicht nachgeprüft.\n\n**Kleine Tipps ohne Punktabzug:**\n- **A:** Der Satz „Roh sollte man Linsen nicht essen“ steht hinter deiner Belegklammer. Setze den Beleg so, dass er klar jeden Satz abdeckt.\n- **B:** Die Angabe „davon Zucker“ nennt den gesamten Zucker. Sie trennt natürlichen nicht von zugesetztem. Dafür hilft vor allem die Zutatenliste.\n- **B:** Aus der gleichen dunkelgrünen Farbe solltest du auch nicht „ähnlich viel“ folgern. Sicher ist nur der Nachweis.\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt ebenfalls auf „Wolke“ und begrenzt den Farbtest beim Mus genauso. Beim Fettfleck arbeitet sie mit den Beispieldaten: Dort läuft das Öl in das Feld mit dem Aufstrich, deshalb bleibt das Ergebnis offen. Bei dir blieben die Flecken getrennt, also durftest du ein Ergebnis ziehen.\n\nDamit hast du auch alle drei Ziele der Einheit **„Was steckt wirklich im Lebensmittel?“** geschafft.\n\n**Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du vorher noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5ab5d36-efc7-5227-8ab2-a6c79e055f09",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Linsen Eiweißgehalt Nährstoffe Hülsenfrüchte",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.verbraucherzentrale.nrw/wissen/lebensmittel/auswaehlen-zubereiten-aufbewahren/erbsen-bohnen-linsen-tipps-rund-um-huelsenfruechte-12759",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.oekotest.de/essen-trinken/[opaque:1c10a86df45b1d7a].html",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.5,
+    "learner": 52.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Tipps! Eine offene Frage habe ich noch: Beim Eiweißtest in Teil A war das Wasser schon grün. Hätte ich auch sagen dürfen, dass „Wind“ nicht ausgeschlossen ist, oder ist das schon zu viel aus einem ungültigen Test gefolgert?\n\nDanach möchte ich gern weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu deiner Frage:** „Wind ist nicht ausgeschlossen“ wäre nicht richtig. „Wind“ ist sehr wohl ausgeschlossen, aber **durch den Stärketest**, nicht durch den Eiweißtest.\n\n- Der Stärketest ist gültig und zeigt Stärke in der Probe.\n- „Wind“ enthält laut Rezept keine Stärke.\n- Die Probe stammt aus genau einer der beiden Tüten, und die Rezepte stimmen. Also bleibt nur „Wolke“.\n\nDer ungültige Eiweißtest spricht weder für noch gegen eine Tüte. Über ihn kannst du nur sagen: „Er belegt nichts.“ Für die Zuordnung ist das egal, weil beide Tüten laut Rezept Eiweiß enthalten.\n\n**Zum Weiterlernen:** In deinem bisherigen Bereich ist kein Ziel mehr offen. Du kannst den neuen Fokus wählen:\n\n1. **Klasse 6**: Hier liegt auch die Einheit, die du gerade abgeschlossen hast. Ich empfehle diesen Bereich.\n2. **Sekundarstufe I**: der breitere Bereich deiner gesamten Lernstufe.\n3. **Biologie**: das ganze Fach.\n\n**Womit möchtest du weitermachen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das ist jetzt klar: Der ungültige Eiweißtest belegt nichts, und „Wind“ ist durch den gültigen Stärketest ausgeschlossen.\n\nIch möchte gern weiterlernen und wähle **Klasse 6**, wie du es empfiehlst.",
+   "coach": [
+    "Dein aktives Lernziel: Leichtbau und Feder\n\nEs gehört zur Einheit **„Auftrieb bei Vögeln und Fischen“**. Du lernst, wie der leichte Körperbau und die Federn beim Fliegen zusammenwirken.\n\nStell dir vor:\n\n> Ein Bussard kreist über einem Feld. Minutenlang schlägt er kaum mit den Flügeln.\n\n**Was, glaubst du, hält ihn in der Luft? Und welche Rolle könnten dabei seine Federn und sein Körperbau spielen?**\n\nEine erste Vermutung reicht, auch wenn du dir unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-j6"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8a56672b-b662-5bcd-9f43-8ffc4abc4f01"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8e1300bb-14a1-5155-884a-144c88f1c04b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.2
+   }
+  }
+ ]
+}

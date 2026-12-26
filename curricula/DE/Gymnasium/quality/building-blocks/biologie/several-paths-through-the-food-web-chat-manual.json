@@ -1,0 +1,1053 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "3553b59a-041c-5a23-976b-f67c925d7e6b",
+ "label": "several-paths-through-the-food-web",
+ "title": "Mehrere Wege durch das Nahrungsnetz",
+ "taskId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+ "contentSha256": "sha256:417c5409ce7e046318050467e40d0b6c096cf10d29340c4eaa60165780371dad",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6d6af3fa18fa8d7b52fb99b5f3617b2fa57d5df5c01a4aab1d7a207320df5153"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-881ff006",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-a-stimulus-to-a-quick-response",
+   "what-do-the-counts-in-the-forest-tell-us",
+   "from-data-sheet-to-short-talk",
+   "several-paths-through-the-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 53,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-881ff006/manual/walk-manual-transcript-53.json",
+   "finalSha256": "sha256:16c1ab44ec3394076a2afd7fe239a60252433b82f7126bd487c767a5b9cf4655",
+   "sha256": "sha256:9913196ef43a709e492fc4b7cf62691a0caf43af1857ec39b6ba2f2aa78c7c66",
+   "bytes": 193570,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 41,
+   "firstGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 40
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+     "completed": true,
+     "turn": 43,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+     "completed": true,
+     "turn": 48,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 45,
+   "conversation": 7,
+   "stoppedAtGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 46,
+   "newLearningSession": true,
+   "resumedAtGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:62ec0574d46159f56d2e5cd394c3d37faa060ffb0b51326d1babb51d050acf38",
+    "rubricRevision": "sha256:0739818a91930942066a421f3595c50e2983ff3f846f96ddf9a979da98adf94a",
+    "fingerprint": "sha256:7f9faf821b960a1708238253207dbcd1a84f215f0c3adfe8c3cf3cb2bdcb0311",
+    "passedAt": "2026-12-26T14:31:51.199761Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:62ec0574d46159f56d2e5cd394c3d37faa060ffb0b51326d1babb51d050acf38",
+    "rubricRevision": "sha256:0739818a91930942066a421f3595c50e2983ff3f846f96ddf9a979da98adf94a",
+    "fingerprint": "sha256:7f9faf821b960a1708238253207dbcd1a84f215f0c3adfe8c3cf3cb2bdcb0311",
+    "passedAt": "2026-12-26T14:31:51.199761Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+   "toTitle": "Gasaustausch durch Diffusion erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 52,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 40,
+   "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:29:40.829Z",
+   "endedAt": "2026-12-26T14:30:27.228Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T14:30:27.976Z",
+   "endedAt": "2026-12-26T14:32:28.915Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3f6c296b-afe2-5b19-b9e8-4adfc5236661": "Trophiestufen im Nahrungsnetz bestimmen",
+  "76e70a7f-c089-5cc3-b389-49551de56451": "Energieverluste zwischen Trophiestufen erklären",
+  "3eae6763-9b7e-545d-9a85-f4ef619e48b9": "Der fehlende Pfeil im Teich",
+  "848fcbe0-dc25-53eb-a1a8-38313b65cf6d": "Gasaustausch durch Diffusion erklären",
+  "480146f6-4749-52e3-a5e5-d08629e0c38f": "Bau des Blutes"
+ },
+ "cost": {
+  "coachUsd": 0.5703,
+  "learnerUsd": 0.1146,
+  "totalUsd": 0.6849
+ },
+ "startedAt": "2026-12-26T14:29:40.829Z",
+ "finishedAt": "2026-12-26T14:32:28.915Z",
+ "transcript": [
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Trophiestufen im Nahrungsnetz bestimmen\n\nEine **Trophiestufe** ist der Platz eines Lebewesens auf einem Nahrungsweg. Gezählt wird immer beim Produzenten beginnend:\n\n- **Stufe 1:** Produzent (stellt mit Licht selbst Nährstoffe her)\n- **Stufe 2:** Konsument 1. Ordnung (frisst den Produzenten)\n- **Stufe 3:** Konsument 2. Ordnung (frisst den Konsumenten 1. Ordnung) und so weiter\n\n**Beispiel:** Eine Amsel frisst das Fruchtfleisch einer Kirsche:\n\nKirschbaum → Amsel\n\nDie Pfeile zeigen von der Nahrung zum Fresser. Hier ist die Amsel Konsument 1. Ordnung und steht auf Stufe 2.\n\n**Jetzt du:** In derselben Kirsche steckt eine Made, die sich vom Fruchtfleisch ernährt hat. Die Amsel frisst sie mit. Wie sieht dieser Weg aus, und auf welcher Stufe steht die Amsel dabei? Kann beides gleichzeitig stimmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Trophiestufen im Nahrungsnetz bestimmen\n\nEine Amsel pickt an einer reifen Kirsche. Erst frisst sie Fruchtfleisch, dann die Made darin. **Hat die Amsel mitten in der Mahlzeit die Ernährungsstufe gewechselt?**\n\nDie **Trophiestufe** ist der Platz eines Lebewesens auf einem Nahrungsweg. Gezählt wird ab dem Produzenten: Der Kirschbaum stellt mit Licht selbst Zucker her und steht auf Stufe 1.\n\nDie Made ist die Larve der Kirschfruchtfliege und ernährt sich vom Fruchtfleisch. Damit gibt es zwei Wege:\n\n- Kirschbaum → Amsel\n- Kirschbaum → Made → Amsel\n\nWas meinst du: Auf welcher Stufe steht die Amsel auf jedem der beiden Wege, und warum? Eine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Auf dem ersten Weg (Kirschbaum → Amsel) steht die Amsel auf Stufe 2, weil sie direkt die Pflanze frisst. Auf dem zweiten Weg (Kirschbaum → Made → Amsel) steht sie auf Stufe 3, weil die Made schon Stufe 2 ist und die Amsel sie frisst. Dann hätte die Amsel mitten in der Mahlzeit tatsächlich die Stufe gewechselt, oder?",
+   "coach": [
+    "Ja, deine Stufen und Begründungen stimmen. Nur „gewechselt“ würde ich etwas genauer fassen: Die Stufe ist keine feste Eigenschaft der Amsel, sondern gilt für den jeweiligen **Nahrungsweg**. Als Allesfresserin steht sie im Netz auf Stufe 2 und 3 zugleich.\n\nDazu noch die Fachbegriffe: Wer auf einem Weg direkt den Produzenten frisst, ist **Konsument erster Ordnung**. Der nächste in der Kette ist Konsument zweiter Ordnung, und so weiter.\n\nProbier das nun selbst an einem neuen Fall:\n\n**Was pickt das Huhn im Garten?**\nIn einem erfundenen Garten frisst ein Huhn Weizenkörner, Raupen und Spinnen. Die Raupen fressen Kohlblätter. Die Spinnen erbeuten hier nur Raupen.\n\n1. Zeige alle Wege von den Pflanzen zum Huhn. Kennzeichne für jeden Weg die Produzenten und die Konsumenten samt ihrer Ordnung.\n2. Auf welchen Trophiestufen steht das Huhn als Allesfresser? Begründe.\n3. Nun frisst es im Garten nur noch Raupen und Spinnen. Auf wie vielen Stufen steht es dort noch? Was zeigt das über Tiere, die sich nur von anderen Tieren ernähren?\n\nDie Wege kannst du einfach mit Pfeilen (→) aufschreiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wege:**\n- Weg A: Weizen → Huhn. Der Weizen ist Produzent (Stufe 1), das Huhn ist Konsument 1. Ordnung (Stufe 2).\n- Weg B: Kohl → Raupe → Huhn. Der Kohl ist Produzent (Stufe 1), die Raupe ist Konsument 1. Ordnung (Stufe 2), das Huhn ist Konsument 2. Ordnung (Stufe 3).\n- Weg C: Kohl → Raupe → Spinne → Huhn. Der Kohl ist Produzent (Stufe 1), die Raupe ist Konsument 1. Ordnung (Stufe 2), die Spinne ist Konsument 2. Ordnung (Stufe 3), das Huhn ist Konsument 3. Ordnung (Stufe 4).\n\n**2.** Als Allesfresser steht das Huhn auf den Stufen 2, 3 und 4. Der Grund ist, dass die Stufe vom Weg abhängt: Beim Weizen frisst es direkt den Produzenten, bei den Raupen ist eine Zwischenstufe dazwischen, bei den Spinnen sind es zwei.\n\n**3.** Ohne Weizen gibt es nur noch Weg B und Weg C. Das Huhn steht dann auf Stufe 3 und 4, also auf zwei Stufen. Das zeigt: Tiere, die sich nur von anderen Tieren ernähren, stehen nie auf Stufe 2, sondern mindestens auf Stufe 3. Sie sind immer mindestens Konsument 2. Ordnung, weil vor ihnen mindestens ein Pflanzenfresser kommen muss.\n\nKurze Kontrolle: Raupe = Stufe 2, Spinne = Stufe 3 (frisst nur Raupen), Huhn nach Spinne = Stufe 4. Das passt.",
+   "coach": [
+    "**Alles richtig, das Lernziel ist gemeistert und gespeichert.** 🎉\n\n- **Wege:** Du hast alle drei gefunden und auf jedem die Produzenten und Konsumenten mit ihrer Ordnung richtig bestimmt.\n- **Allesfresser:** Die Stufen 2, 3 und 4 stimmen, und du hast sie richtig damit begründet, wie viele Glieder zwischen Pflanze und Huhn liegen.\n- **Nur tierische Nahrung:** Auch das passt. Dein Beispiel zeigt zugleich, dass ein reiner Fleischfresser auf mehreren Stufen stehen kann, wenn seine Beutetiere auf verschiedenen Stufen stehen (hier Raupe und Spinne).\n\nAls Nächstes käme **„Energieverluste zwischen Trophiestufen erklären“**: Warum wird von Stufe zu Stufe nur wenig Energie weitergegeben, und warum sind Nahrungsketten deshalb kurz? Wollen wir damit weitermachen, oder hast du noch Fragen zu den Trophiestufen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "76e70a7f-c089-5cc3-b389-49551de56451"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energieverluste zwischen Trophiestufen erklären\n\nAuf einer Wiese fressen junge Heuschrecken frische Grashalme. **Könnte ein Vogel, der alle Heuschrecken frisst, die ganze Energie aus den neuen Halmen bekommen?**\n\nDie Masse der Lebewesen heißt **Biomasse**. Die Energie, die in neu gebildeter Biomasse steckt, wird in Kilojoule (kJ) angegeben. Hier sind Beispieldaten für einen bestimmten Zeitraum:\n\n| Was passiert? | Energie |\n|---|---|\n| steckt in den neuen Grashalmen | 800 kJ |\n| davon fressen die Heuschrecken | 400 kJ |\n| davon geben sie mit Kot und anderen Ausscheidungen ab | 180 kJ |\n| davon setzen sie bei der Zellatmung um | 140 kJ |\n\nVersuch dich an einer ersten **Energiebilanz**:\n\n1. Wie viel Energie steckt im Zuwachs der Heuschrecken, also in ihrer neuen Biomasse?\n2. Warum bekommt der Vogel nicht die vollen 800 kJ? Wo bleibt der Rest?\n\nProbier es einfach. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Trophiestufen sind gemeistert und gespeichert. „Energieverluste zwischen Trophiestufen erklären“ ist noch offen.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Sitzung gilt nur 24 Stunden. Bis bald und schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energieverluste zwischen Trophiestufen erklären\n\nDie Trophiestufen im Nahrungsnetz und die Zellatmung hast du schon nachgewiesen. Jetzt verbindest du beides und findest heraus, **warum Nahrungsketten so kurz sind**.\n\nStell dir eine Wiese vor: Heuschrecken fressen frische Grashalme, und ein Vogel frisst die Heuschrecken.\n\n**Angenommen, der Vogel erwischt alle diese Heuschrecken: Bekommt er dann die ganze Energie, die in den neu gewachsenen Halmen steckte? Was könnte unterwegs mit der Energie passieren?**\n\nSchreib einfach deine erste Idee auf, Stichworte reichen und sie muss noch nicht stimmen. Wenn du lieber zuerst eine Erklärung mit einem Rechenbeispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, der Vogel bekommt nicht die ganze Energie. Die Heuschrecken brauchen einen Teil für ihre Zellatmung, also zum Bewegen, Hüpfen und für die Körperwärme, und der Teil geht als Wärme verloren. Außerdem fressen sie nicht alles auf, und manches scheiden sie als Kot aus. Auch nicht alles an der Heuschrecke ist fressbar, zum Beispiel Teile des Panzers. In den Körper der Heuschrecken kommt also nur ein kleiner Teil der Energie aus den Halmen, und der Vogel bekommt davon wieder nur einen Teil.",
+   "coach": [
+    "Das stimmt, du hast die wichtigsten Wege genannt: stehen gebliebenes Gras, Kot und Zellatmung. Auch dein Punkt mit dem Panzer passt: Was der Vogel nicht frisst oder nicht verdauen kann, baut er nicht in seinen Körper ein.\n\nEine Sache zur Genauigkeit: Heuschrecken sind **wechselwarm**. Sie heizen ihren Körper nicht wie Vögel oder Säugetiere durch Zellatmung auf eine gleichbleibende Temperatur. Wärme entsteht bei der Zellatmung trotzdem.\n\nJetzt rechnest du das an einem neuen Beispiel nach.\n\n### Mehr Futter am Nordhang\n\nAn zwei Hängen fressen junge Wildkaninchen Klee. Die Beispieldaten gelten für alle Jungtiere je Hang im selben Zeitraum. Im Modell stammt ihre Nahrung nur aus dem frisch gewachsenen Klee.\n\n| Energie | Nordhang | Südhang |\n| --- | --- | --- |\n| im gefressenen Klee | 4 500 kJ | 3 800 kJ |\n| in Ausscheidungen | 1 600 kJ | 1 300 kJ |\n| bei der Zellatmung umgesetzt | 2 820 kJ | 2 410 kJ |\n\n1. Wo steckt mehr Energie in der neuen Biomasse der Kaninchen? Rechne nach.\n2. Erkläre, warum mehr Futter hier weniger Zuwachs an gespeicherter Energie ergibt.\n3. Welche Angabe fehlt für einen Vergleich mit der gesamten Energie im neuen Klee?\n4. Erkläre, warum auch ein Jäger, der den ganzen Zuwachs der Kaninchen frisst, davon nur einen Teil in neuer Biomasse speichert. Was folgt daraus für die Länge der Kette?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg (Energie in neuer Biomasse = Gefressenes − Ausscheidungen − Zellatmung):**\n\n- Nordhang: 4 500 − 1 600 − 2 820 = 80 kJ\n- Südhang: 3 800 − 1 300 − 2 410 = 90 kJ\n- Probe: 1 600 + 2 820 + 80 = 4 500 und 1 300 + 2 410 + 90 = 3 800, stimmt.\n\n**1.** Am Südhang steckt mehr Energie in der neuen Biomasse (90 kJ gegenüber 80 kJ), obwohl dort weniger Klee gefressen wurde.\n\n**2.** Am Nordhang fressen die Kaninchen 700 kJ mehr. Dafür steigen aber auch die Ausscheidungen um 300 kJ und die Zellatmung um 410 kJ, zusammen um 710 kJ. Das ist mehr als der Futterzuwachs, also bleiben 10 kJ weniger übrig. Anteilig am gefressenen Klee sind es am Nordhang 80 : 4 500 ≈ 1,8 %, am Südhang 90 : 3 800 ≈ 2,4 %. Die Kaninchen am Nordhang verlieren also einen etwas größeren Teil durch Kot und Zellatmung. Mehr Futter bedeutet nicht automatisch mehr eingebaute Energie.\n\n**3.** Es fehlt die Energie im gesamten neu gewachsenen Klee, also auch die des nicht gefressenen Teils. Nur damit kann ich ausrechnen, welcher Anteil der Pflanzenenergie in den Kaninchen ankommt. Bisher kenne ich nur den Anteil am Gefressenen.\n\n**4.** Der Jäger, zum Beispiel ein Fuchs, verliert aus denselben Gründen Energie. Ein Teil des gefressenen Kaninchens wird nicht verdaut und als Kot ausgeschieden (Knochen, Fell). Der größte Teil wird in der Zellatmung umgesetzt und geht als Wärme verloren. Nur ein kleiner Rest wird zu neuer Biomasse. Wenn der Fuchs ähnlich wie die Kaninchen wäre (etwa 2 %), blieben von 80 kJ nur etwa 1 bis 2 kJ übrig. Das ist eine Annahme, keine Messung.\n\nFolge: Mit jeder Trophiestufe wird die Energie, die für die nächste Stufe zur Verfügung steht, viel kleiner. Nach wenigen Stufen reicht sie nicht mehr aus, um eine weitere Stufe zu ernähren. Deshalb sind Nahrungsketten kurz.",
+   "coach": [
+    "**Sehr gut gelöst.** Meiner Einschätzung nach beherrschst du das Lernziel „Energieverluste zwischen Trophiestufen erklären“, und das ist jetzt gespeichert.\n\n- **Bilanz:** Beide Rechnungen stimmen (80 kJ und 90 kJ), und deine Probe sichert sie ab.\n- **Vergleich:** Du hast gezeigt, dass 700 kJ mehr Futter durch 710 kJ höhere Verluste mehr als aufgezehrt werden.\n- **Fehlende Angabe:** Du trennst richtig zwischen dem Anteil am *gefressenen* und am *gesamten neu gewachsenen* Klee.\n- **Kettenlänge:** Deine Folgerung stimmt. Gut ist auch, dass du die 2 % beim Fuchs ausdrücklich als Annahme gekennzeichnet hast.\n\nAls Nächstes käme die Prüfungsaufgabe **„Der fehlende Pfeil im Teich“**. Darin erschließt du einen fehlenden Nahrungsweg und erklärst, was die Länge von Nahrungsketten begrenzt. Du bearbeitest sie allein, ohne Hilfen, und gibst sie einmal vollständig ab.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "76e70a7f-c089-5cc3-b389-49551de56451",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3eae6763-9b7e-545d-9a85-f4ef619e48b9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der fehlende Pfeil im Teich\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\n### A · Die Teichkarte\n\nAuf der Karte eines erfundenen Nahrungsnetzes fehlt ein Pfeil. Die übrigen Pfeile zeigen Folgendes.\n\n| Tier | Was es frisst |\n| --- | --- |\n| Hecht | Rotfedern, eine Fischart |\n| Wasserfloh | winzige Grünalgen |\n| Rotfeder | Blätter der Wasserpest, einer grünen Wasserpflanze |\n\nDie Grünalgen bilden mit Licht selbst Zucker. Stelle die bisher sichtbaren Nahrungswege in Worten oder mit Pfeilen dar. Ordne die Lebewesen auf jedem Weg als Produzenten und Konsumenten der jeweiligen Ordnung ein. Fasse dabei Tiere gleicher Ordnung zusammen. Auf welcher Trophiestufe steht der Hecht auf der bisherigen Karte?\n\nDer fehlende Pfeil endet bei der Rotfeder. Er beginnt bei der Grünalge oder beim Wasserfloh. Mit diesem Pfeil gibt es einen Weg, auf dem der Hecht Konsument dritter Ordnung ist. Wo beginnt der Pfeil? Erkläre dazu, wie die Nahrung der Rotfeder ihre Stellung auf beiden Wegen bestimmt. Warum scheidet der andere Pfeil aus?\n\nEin eigenes Modell betrachtet nur Grünalgen und Wasserflöhe in einem Becken ohne Fische. Die Wasserflöhe fressen nur neu gewachsene Algen. Hier sind Beispieldaten für eine Woche. In den neuen Algen stecken 1 080 kJ. Davon bleiben 576 kJ ungefressen. Die Wasserflöhe geben 96 kJ mit ihren Ausscheidungen ab und setzen 324 kJ bei der Zellatmung um.\n\nIm Zuwachs der Wasserflöhe steckt ein Sechstel der Energie. Bezieht sich das auf alle neuen Algen oder auf die gefressenen? Erkläre mit einer Energiebilanz, warum so wenig in neuer Biomasse bleibt. Wohin gelangt die Energie aus der Zellatmung schließlich? Nenne auch eine Tätigkeit, für die die Tiere diese Energie nutzen.\n\n### B · Die Wette\n\nEin anderes Modell zeigt eine Nahrungskette im Teich. Die Angaben gelten für den ganzen Teich und denselben Zeitraum. In der neuen Biomasse jeder weiteren Stufe steckt ein Fünftel der Energie aus dem Zuwachs der vorigen Stufe. Weitere Nahrung kommt nicht dazu.\n\nAuf der letzten bisher gezeigten Stufe sind es 875 kJ. Eine Gruppe gewinnt die Wette, wenn sie die Kette um zwei Stufen verlängert und auf jeder neuen Stufe mindestens 95 kJ in neuer Biomasse erreicht.\n\n> „Wir gewinnen! Für die erste zusätzliche Stufe rechne ich 875 kJ : 5 = 175 kJ. Für die nächste sind es wieder 175 kJ. Der Anteil bleibt ja gleich.“\n\nPrüfe die Rechnung und entscheide die Wette. Erkläre an diesem Beispiel, warum Nahrungsketten meist kurz sind."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Der fehlende Pfeil im Teich\n\n## A · Die Teichkarte\n\n**Bisherige Nahrungswege (Pfeil = \"wird gefressen von\"):**\n- Grünalge → Wasserfloh. Die Grünalge ist Produzent, der Wasserfloh Konsument 1. Ordnung.\n- Wasserpest → Rotfeder → Hecht. Die Wasserpest ist Produzent, die Rotfeder Konsument 1. Ordnung, der Hecht Konsument 2. Ordnung.\n\nAuf der bisherigen Karte steht der Hecht auf **Trophiestufe 3**. Die Produzenten bilden Stufe 1, die Konsumenten 1. Ordnung Stufe 2 und der Hecht als Konsument 2. Ordnung Stufe 3.\n\n**Der fehlende Pfeil beginnt beim Wasserfloh** (Wasserfloh → Rotfeder). Dann gibt es den Weg Grünalge → Wasserfloh → Rotfeder → Hecht. Dort ist der Wasserfloh Konsument 1. Ordnung, die Rotfeder Konsument 2. Ordnung und der Hecht Konsument 3. Ordnung.\n\nDie Stellung der Rotfeder hängt davon ab, was sie frisst. Frisst sie Wasserpest, ist sie Konsument 1. Ordnung. Frisst sie Wasserflöhe, die selbst Konsumenten sind, ist sie Konsument 2. Ordnung. Damit ist auch der Hecht je nach Weg Konsument 2. oder 3. Ordnung.\n\nDer Pfeil Grünalge → Rotfeder scheidet aus. Dann würde die Rotfeder auch auf diesem Weg Pflanzliches fressen und wäre Konsument 1. Ordnung. Der Hecht bliebe auf beiden Wegen Konsument 2. Ordnung, und es gäbe keinen Weg mit Konsument 3. Ordnung.\n\n**Modell mit Grünalgen und Wasserflöhen:**\n- Gefressene Algen: 1 080 − 576 = 504 kJ\n- Zuwachs der Wasserflöhe: 504 − 96 − 324 = 84 kJ\n- Probe: 96 + 324 + 84 = 504, das stimmt.\n- Anteil: 84 : 504 = 1/6. Das **Sechstel bezieht sich auf die gefressenen Algen**. Bezogen auf alle neuen Algen sind es 84 : 1 080 ≈ 7,8 %.\n\n**Warum so wenig in neuer Biomasse bleibt:** Von den 504 kJ gehen 96 kJ als Ausscheidungen ab, weil sie nicht verdaut werden. Der größte Teil, 324 kJ, wird bei der Zellatmung umgesetzt. Nur der Rest von 84 kJ wird in neue Biomasse eingebaut.\n\nDie Energie aus der Zellatmung gelangt am Ende als **Wärme an die Umgebung** und steht den Lebewesen nicht mehr zur Verfügung. Die Tiere nutzen sie zum Beispiel zum **Schwimmen**, also für Bewegung.\n\n## B · Die Wette\n\n**Prüfung der Rechnung:** Die erste Stufe stimmt: 875 : 5 = 175 kJ. Der Fehler liegt bei der zweiten Stufe. Das Fünftel bezieht sich immer auf den Zuwachs der **vorigen** Stufe. Der Anteil bleibt zwar gleich, die Bezugsgröße aber nicht. Richtig ist:\n- 1. zusätzliche Stufe: 875 : 5 = 175 kJ\n- 2. zusätzliche Stufe: 175 : 5 = **35 kJ**, nicht 175 kJ\n\n**Entscheidung:** Die erste neue Stufe schafft die 95 kJ (175 ≥ 95), die zweite mit 35 kJ nicht. Die Bedingung gilt aber für beide neuen Stufen. **Die Gruppe verliert die Wette.**\n\n**Warum Nahrungsketten meist kurz sind:** Auf jeder Stufe gehen Energie durch Ausscheidungen, nicht gefressene Teile und die Zellatmung verloren, die als Wärme abgegeben wird. Es bleibt immer nur ein kleiner Bruchteil für die nächste Stufe. Weil jedes Mal der Rest der vorigen Stufe geteilt wird, sinkt die Energie sehr schnell: 875 → 175 → 35 → 7 kJ. Nach wenigen Stufen reicht sie nicht mehr aus, um eine weitere Stufe zu ernähren. Neue Energie kommt in diesem Modell nicht dazu.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Der fehlende Pfeil im Teich“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A: Teichkarte | 3 / 3 | Beide Wege und alle Einordnungen stimmen, der Hecht steht auf Trophiestufe 3. |\n| A: Fehlender Pfeil | 3 / 3 | Wasserfloh → Rotfeder ist richtig begründet, und du hast den Pfeil von der Alge sauber ausgeschlossen. |\n| A: Energiebilanz | 3 / 3 | 84 kJ, bezogen auf die gefressenen Algen. Wärme und Schwimmen sind genannt. Die ungefressenen Algen hast du in der Rechnung und in Teil B berücksichtigt. |\n| B: Die Wette | 3 / 3 | Du hast den Denkfehler gefunden (35 kJ statt 175 kJ) und richtig entschieden. |\n\n**Zwei Ergänzungen ohne Punktabzug:**\n- Die Rotfeder frisst in deinem ergänzten Netz Pflanzen und Tiere. Sie ist also ein **Allesfresser**.\n- Ausscheidungen sind nicht nur Unverdautes (Kot). Dazu gehören auch Abfallstoffe aus dem Stoffwechsel, etwa im Urin.\n\n**Vergleich mit der Musterlösung:** Sie geht denselben Weg wie du. Ihr Kernsatz zur Wette lohnt sich zum Merken: Der *Anteil* bleibt gleich, aber er bezieht sich jedes Mal auf eine kleinere Energiemenge.\n\nDamit hast du in deinem aktuellen Lernbereich alle 16 Ziele geschafft. **Möchtest du jetzt einen neuen Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3eae6763-9b7e-545d-9a85-f4ef619e48b9",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage hätte ich noch: Du schreibst, dass Ausscheidungen auch Abfallstoffe aus dem Stoffwechsel enthalten, zum Beispiel im Urin. Zählt dieser Teil dann in der Energiebilanz auch zu den „Ausscheidungen“, oder gehört er zur Zellatmung?\n\nDanach würde ich heute gern noch weiterlernen und einen neuen Lernbereich auswählen.",
+   "coach": [
+    "**Dieser Teil zählt zu den Ausscheidungen.** Entscheidend ist, wo die Energie bleibt:\n\n- **Harnstoff und ähnliche Abfallstoffe** enthalten noch chemische Energie. Das Tier gibt sie ab, ohne sie genutzt oder eingebaut zu haben. In der Bilanz steht sie deshalb bei den Ausscheidungen, zusammen mit dem Kot.\n- **Zur Zellatmung** gehört die Energie, die beim Abbau von Stoffen wie Traubenzucker freigesetzt wird. Das Tier nutzt sie, und sie geht schließlich als Wärme an die Umgebung.\n- **Kohlenstoffdioxid und Wasser** aus der Zellatmung werden zwar auch abgegeben, liefern aber keine nutzbare Energie mehr. Sie erscheinen nicht noch einmal als Energie bei den Ausscheidungen, sonst würdest du doppelt zählen.\n\nDie Bilanz bleibt also: **Gefressenes = Ausscheidungen + Zellatmung + neue Biomasse.**\n\n### Neuer Lernbereich\n\nZum Weiterlernen passen diese Bereiche:\n\n1. **Klasse 8:** Hier gibt es noch offene Themen, und du bleibst bei deiner bisherigen Klassenstufe.\n2. **Sekundarstufe I:** der größere Bereich über die Klassenstufen der Unterstufe und Mittelstufe hinweg.\n3. **Biologie insgesamt:** der weiteste Bereich.\n\nIch würde dir **Klasse 8** empfehlen. **Welchen möchtest du?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das ist jetzt klar: Der Urin-Teil gehört zu den Ausscheidungen, weil die Energie darin unverbraucht abgegeben wird, und CO₂ und Wasser zählen nicht noch einmal mit.\n\nIch möchte gern weiterlernen und wähle **Klasse 8**, wie du es empfiehlst.",
+   "coach": [
+    "Ich habe auf Klasse 8 umgestellt und das erste Thema gestartet, jetzt kommt der Einstieg.\n\nDein aktives Lernziel: Gasaustausch durch Diffusion erklären\n\nDu hast vorhin mit der Zellatmung gerechnet. Jetzt geht es darum, wie der Sauerstoff dafür in den Körper kommt und wie das Kohlenstoffdioxid wieder hinausgelangt.\n\nIn der Lunge verzweigen sich die Atemwege bis zu winzigen **Lungenbläschen**. Um diese fließt Blut durch feinste Gefäße, die **Kapillaren**. Dabei passiert etwas Erstaunliches: Durch dieselbe dünne Wand gelangt **Sauerstoff ins Blut** und gleichzeitig **Kohlenstoffdioxid aus dem Blut** in die Luft.\n\n**Was meinst du: Wie können zwei Gase gleichzeitig in entgegengesetzte Richtungen durch dieselbe Wand kommen? Braucht es dafür eine Art Pumpe?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-j8"
+      ],
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "848fcbe0-dc25-53eb-a1a8-38313b65cf6d"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "480146f6-4749-52e3-a5e5-d08629e0c38f"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "848fcbe0-dc25-53eb-a1a8-38313b65cf6d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2.5
+   }
+  }
+ ]
+}

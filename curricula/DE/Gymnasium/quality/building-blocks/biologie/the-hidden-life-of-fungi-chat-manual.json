@@ -1,0 +1,1163 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "daf6d902-6d50-5796-9f24-18967112515d",
+ "label": "the-hidden-life-of-fungi",
+ "title": "Das verborgene Leben der Pilze",
+ "taskId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+ "contentSha256": "sha256:0a10630637ee6eafeb5bfe16f48f76a26c0be4c06b51fa187cb0cdd848850f96",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:df84dd093f3f559e39364fbcbda70f30d7c2da7eb4ff8ee978d941d4062b3b4a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-405ac3fe",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "species-on-our-doorstep",
+   "messages-between-animals",
+   "body-gender-and-falling-in-love",
+   "safe-in-the-lab-and-outdoors",
+   "water-and-minerals-on-their-way-to-the-leaf",
+   "the-hidden-life-of-fungi"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 108,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-405ac3fe/manual/walk-manual-transcript-108.json",
+   "finalSha256": "sha256:f289c8905bf7d2429ce9e736bafa59129ec2505f43a2ab49722eeb9c16b5ee5e",
+   "sha256": "sha256:833e5c722699684dac9f9e140363c6eb04e4d3b8f56a56ed386d656ab3202978",
+   "bytes": 362470,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 69,
+   "firstGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 68
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+     "completed": true,
+     "turn": 71,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+     "completed": true,
+     "turn": 76,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "98749766-148b-5538-9bde-24162dc31405",
+     "completed": true,
+     "turn": 79,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 73,
+   "conversation": 11,
+   "stoppedAtGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 74,
+   "newLearningSession": true,
+   "resumedAtGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2268cfa7553ca348decce300731ba3246e4c7384f833cb92a355c455e6e71fec",
+    "rubricRevision": "sha256:28b8f7c382fcdccc60cee7e30a07f4856be1a97bc2e253ba78eec6b5e3c3c086",
+    "fingerprint": "sha256:a536b0c648070b37ebc73e113e31a82f29115d0fe1723f4da387f4edf0ce8e24",
+    "passedAt": "2026-12-26T14:37:54.008801Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 80,
+   "taskCoverage": 1,
+   "handedInTurn": 81,
+   "evaluatedInTurn": 81,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 81,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 81,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2268cfa7553ca348decce300731ba3246e4c7384f833cb92a355c455e6e71fec",
+    "rubricRevision": "sha256:28b8f7c382fcdccc60cee7e30a07f4856be1a97bc2e253ba78eec6b5e3c3c086",
+    "fingerprint": "sha256:a536b0c648070b37ebc73e113e31a82f29115d0fe1723f4da387f4edf0ce8e24",
+    "passedAt": "2026-12-26T14:37:54.008801Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+   "toTitle": "Zu einer biologischen Frage recherchieren",
+   "to": {
+    "block": "what-is-really-in-our-food",
+    "unitId": "3b766d7a-5f94-56b6-a96a-32dbbc54a77e"
+   },
+   "turn": 82,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 68,
+   "goalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 77,
+   "goalId": "98749766-148b-5538-9bde-24162dc31405",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:35:21.596Z",
+   "endedAt": "2026-12-26T14:36:08.333Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:36:09.039Z",
+   "endedAt": "2026-12-26T14:38:14.759Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d729c2cf-9413-525a-b0cc-218e5c609c88": "Bau und Vermehrung von Pilzen beschreiben",
+  "96617de1-8fc2-5b96-a2ca-90df68aaeaec": "Pilzzellen von Pflanzen- und Tierzellen unterscheiden",
+  "98749766-148b-5538-9bde-24162dc31405": "Die Ernährung der Pilze erklären",
+  "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8": "Die Inseln im Waldsee",
+  "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2": "Zu einer biologischen Frage recherchieren",
+  "5cb522bb-cf9e-5224-8c08-6097aae4b311": "Nährstoffe mit Nachweisen und Kontrollen belegen"
+ },
+ "cost": {
+  "coachUsd": 0.6465,
+  "learnerUsd": 0.0877,
+  "totalUsd": 0.7342
+ },
+ "startedAt": "2026-12-26T14:35:21.596Z",
+ "finishedAt": "2026-12-26T14:38:14.759Z",
+ "transcript": [
+  {
+   "index": 68,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bau und Vermehrung von Pilzen beschreiben\n\nIn einer Pilzzucht wurden alle Champignons abgeerntet. Einige Zeit später kommen an derselben Stelle **neue Hüte** zum Vorschein, ohne dass jemand etwas Neues gepflanzt hat.\n\n**Was vermutest du: Warum kann der Pilz weiterleben, obwohl seine Hüte verschwunden sind? Und wie könnte ein Pilz an eine ganz neue Stelle gelangen?**\n\nEine erste Idee reicht. Wenn du es lieber zuerst erklärt haben möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bau und Vermehrung von Pilzen beschreiben\n\nStarten wir mit einem Rätsel:\n\n**In einer Pilzzucht wurden alle Champignons abgeerntet. Ein paar Zeit später wachsen an derselben Stelle neue Hüte. Wie kann der Pilz weiterleben, wenn seine Hüte doch weg sind?**\n\nSchreib einfach, was du vermutest. Es muss noch nicht richtig oder vollständig sein. Wenn das Thema neu für dich ist, sag „erklär es mir“, dann schauen wir uns zuerst an, wie ein Hutpilz aufgebaut ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass der eigentliche Pilz gar nicht die Hüte sind, sondern etwas im Boden, das weiterlebt. Aus diesem Teil wachsen dann neue Hüte, so ähnlich wie bei einer Pflanze, bei der man nur die Früchte abpflückt.",
+   "coach": [
+    "Genau, das ist der entscheidende Gedanke, und dein Vergleich mit dem Früchteabpflücken passt gut.\n\n- **Geflecht:** Im Boden verzweigen sich feine Pilzfäden. Über sie nimmt der Pilz Nahrung auf, und an ihren Spitzen wachsen sie weiter.\n- **Fruchtkörper:** So heißen Stiel und Hut zusammen. Das Geflecht kann immer wieder neue bilden.\n- **Sporen:** An den dünnen Blättchen unter dem Hut entstehen winzige einzelne Zellen. Die Luft trägt sie fort. An einer feuchten Stelle mit passender Nahrung kann daraus ein neuer Pilzfaden wachsen.\n\nEin Unterschied zur Pflanze: Sporen sind keine Samen, denn in ihnen steckt noch kein winziger junger Pilz mit Vorräten.\n\n**Jetzt wendest du das an: Was fehlt dem Modell?**\n\nEin Modell zeigt einen Hutpilz an einem morschen Ast. Im Ast liegen feine Fäden. Außen siehst du einen Stiel mit Hut. Unter dem Hut sitzen dünne Blättchen. Das Modell zeigt noch keine Sporen.\n\n1. Wo würdest du die Sporen ergänzen?\n2. Angenommen, dieser Pilz bildet gar keine Sporen. Was fällt dann bei der Vermehrung aus? Erkläre, warum der Pilz im Ast trotzdem weiter Nahrung aufnehmen könnte.\n3. Ein zweites Modell zeigt denselben Ast ein Jahr später. Jetzt stehen dort drei Stiele mit Hut. Alle Fäden im Ast hängen zusammen. Ein Kind zählt drei Pilze. Stimmst du zu? Begründe deine Antwort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Sporen ergänze ich unter dem Hut, auf den dünnen Blättchen. Dort entstehen sie. Dazu zeichne ich kleine Punkte, die von den Blättchen nach unten in die Luft wegfliegen.\n\n2. Ohne Sporen fällt die Verbreitung aus. Der Pilz kann dann keine neuen Pilzfäden an anderen, weit entfernten Stellen anlegen. Im Ast kann er trotzdem weiter Nahrung aufnehmen, weil das Geflecht aus Fäden im Holz dafür zuständig ist und nicht die Sporen oder der Hut. Das Geflecht wächst an den Spitzen weiter und nimmt Nahrung aus dem morschen Holz auf.\n\n3. Ich stimme dem Kind nicht zu. Alle Fäden im Ast hängen zusammen, also gehört wahrscheinlich alles zu einem einzigen Pilz. Die drei Stiele mit Hut sind nur drei Fruchtkörper desselben Geflechts, so wie drei Früchte an einer Pflanze. Das Kind hat also drei Fruchtkörper gezählt, aber nur einen Pilz.",
+   "coach": [
+    "Alle drei Antworten stimmen. Damit hast du das Lernziel **„Bau und Vermehrung von Pilzen beschreiben“** gemeistert, und das ist gespeichert.\n\n- **Sporen:** Du hast sie richtig an den Blättchen unter dem Hut ergänzt.\n- **Ohne Sporen:** Du hast die Vermehrung klar von der Ernährung getrennt. Ohne Sporen entstehen auf diesem Weg keine neuen Pilze an anderen Stellen, das Geflecht nimmt aber weiter Nahrung auf und wächst.\n- **Drei Hüte:** Weil alle Fäden zusammenhängen, sind es drei Fruchtkörper eines einzigen Pilzes.\n\nAls Nächstes passt **„Pilzzellen von Pflanzen- und Tierzellen unterscheiden“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu den Pilzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d729c2cf-9413-525a-b0cc-218e5c609c88",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pilzzellen von Pflanzen- und Tierzellen unterscheiden\n\n**Ein Champignon ist blass und bleibt an seinem Platz stehen. Ist er also eine Pflanze, der nur das Blattgrün fehlt?**\n\nDu kennst schon den Vergleich von Pflanzen- und Tierzellen. Was vermutest du: Worauf müsste man bei einer Pilzzelle unter dem Mikroskop achten, um das zu entscheiden? Wenn du unsicher bist, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dass du „Bau und Vermehrung von Pilzen beschreiben“ gemeistert hast, ist gespeichert. „Pilzzellen von Pflanzen- und Tierzellen unterscheiden“ haben wir gerade erst begonnen.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, weil eine Lernsitzung nur 24 Stunden gültig ist. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Pilzzellen von Pflanzen- und Tierzellen unterscheiden**\n\nEin Champignon ist blass und bleibt an seinem Platz stehen. Ist er also eine Pflanze, der nur das Blattgrün fehlt?\n\n**Was denkst du, und woran würdest du das an seinen Zellen erkennen?** Eine erste Vermutung reicht. Wenn du unsicher bist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon einmal gearbeitet hast, schreib auch kurz dazu, was du dabei bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Champignon ist keine Pflanze, auch wenn er fest steht. Vielleicht hat er keine Chloroplasten, weil er ja nicht grün ist, und seine Zellwand ist anders als bei Pflanzen. Genau weiß ich das aber nicht, und bei diesem Ziel habe ich noch nichts gelöst.",
+   "coach": [
+    "Deine Vermutung stimmt: Der Champignon ist keine Pflanze. Pilze bilden eine **eigene Gruppe**. Du hast auch beide richtigen Spuren genannt: Pilzzellen haben keine Chloroplasten, und ihre Zellwand ist anders gebaut.\n\nEntscheidend ist die Wand:\n\n| Zelle | Zellwand? | Baustoff der Wand |\n|---|---|---|\n| Pilz | ja | **Chitin**, ein zäher Stoff |\n| Pflanze | ja | vor allem **Zellulose**, kein Chitin |\n| Tier | nein | (keine Wand) |\n\nChitin kennst du vielleicht vom Panzer der Insekten. Dort liegt es außen am Körper, die einzelnen Zellen eines Käfers haben trotzdem keine Zellwand.\n\nZellkern, Zellmembran und Mitochondrien haben alle drei. Daran kannst du sie also nicht unterscheiden.\n\n**Jetzt bist du dran: Der weiße Belag auf der Kartoffel**\n\nAuf einer alten Kartoffel im Keller liegt ein weißer Belag aus feinen Fäden. Lina hält ihn für zarte Wurzeln. Jonas denkt an einen Pilz. Das Mikroskop zeigt Zellen mit Zellkern und fester Wand. Chloroplasten sind nicht zu finden.\n\n1. Warum kann der Belag nicht aus Tierzellen bestehen?\n2. Jonas sagt: „Keine Chloroplasten, also ist es ein Pilz.“ Prüfe seinen Schluss mit einem Gegenbeispiel.\n3. Ein Labor kann noch einen Stoff nachweisen. Welchen würdest du untersuchen lassen, und in welchem Teil der Zelle? Erkläre, welches Ergebnis für Jonas spricht und welches für Lina.\n\nAntworte in deinen eigenen Worten. Wenn du bei einem Teil hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Tierzellen haben keine Zellwand. Im Mikroskop sieht man aber eine feste Wand, also kann der Belag nicht aus Tierzellen bestehen.\n\n2. Jonas' Schluss reicht nicht. Auch Tierzellen haben keine Chloroplasten, und viele Pflanzenzellen haben keine, zum Beispiel Wurzelzellen. Wurzelzellen haben eine feste Wand, aber keine Chloroplasten. Das passt also genauso zu Lina. Man müsste noch etwas anderes prüfen, nämlich die Zellwand.\n\n3. Ich würde den Baustoff der Zellwand untersuchen lassen, also die Wand außen um die Zelle. Wenn Chitin drin ist, spricht das für Jonas, also für einen Pilz. Wenn Zellulose drin ist und kein Chitin, spricht das für Lina, also für Wurzeln, denn Pflanzen haben Zellulose.",
+   "coach": [
+    "**Sehr gut gelöst! Das Lernziel „Pilzzellen von Pflanzen- und Tierzellen unterscheiden“ hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\n1. **Tierzellen:** Richtig ausgeschlossen, denn sie haben keine Zellwand.\n2. **Jonas' Schluss:** Dein Gegenbeispiel mit den Wurzelzellen trifft genau. Sie gehören zu einer Pflanze, haben eine feste Wand und trotzdem keine Chloroplasten. Fehlendes Grün beweist also keinen Pilz.\n3. **Labortest:** Du untersuchst den richtigen Teil, die Zellwand, und deutest beide Ergebnisse: Chitin spricht für einen Pilz, Zellulose ohne Chitin für Wurzeln.\n\nAls Nächstes käme **„Die Ernährung der Pilze erklären“**: Wie wird ein Pilz satt, wenn er mit Licht keinen Zucker herstellen kann?\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu den Pilzzellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96617de1-8fc2-5b96-a2ca-90df68aaeaec",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Ernährung der Pilze erklären**\n\nEine Birne fällt ins Gras. Bald ziehen sich Pilzfäden durch ihr weiches Fruchtfleisch. Der Pilz hat keinen Mund, und um jeden Faden liegt eine feste Wand. Ein Stück Birne kommt da nicht hindurch.\n\n**Wie könnte der Pilz trotzdem an seine Nahrung kommen?** Schreib einfach deine Vermutung. Wenn du keine Idee hast, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "98749766-148b-5538-9bde-24162dc31405",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98749766-148b-5538-9bde-24162dc31405",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "98749766-148b-5538-9bde-24162dc31405",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98749766-148b-5538-9bde-24162dc31405",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Pilz gibt etwas nach außen ab, zum Beispiel Stoffe, die die Birne weicher machen oder auflösen. Dann könnten ganz kleine Teilchen durch die Wand und die Zellmembran in die Fäden kommen. Genau weiß ich das aber nicht.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Die Stoffe, die der Pilz abgibt, heißen **Enzyme**. Du kannst sie dir wie winzige Scheren vorstellen.\n\nIn der Birne gibt es zum Beispiel lange Ketten aus Zuckerbausteinen:\n\n1. Der Pilzfaden gibt Enzyme **nach außen** ab.\n2. Die Enzyme zerschneiden die Ketten **außerhalb** des Pilzes.\n3. Die gelösten Bausteine gelangen durch Zellwand und Zellmembran **in** den Faden.\n4. Der Pilz nutzt sie zum Wachsen und für die Zellatmung.\n\nSolche Stoffe mit einem Gerüst aus Kohlenstoff, etwa Zucker, nennt man **organische Stoffe**.\n\n**Jetzt du: Der Riss im Strohhalm**\n\nEin Pilzfaden liegt in einem Riss in trockenem Stroh. Die Wand des Halms enthält lange Ketten aus Zuckerbausteinen, und die Enzyme des Pilzes können solche Ketten spalten. Im trockenen Riss wirken sie nicht. Nach einem Regen ist der Riss feucht.\n\n1. Was kann jetzt im Riss geschehen? Verfolge einen Zuckerbaustein bis in den Pilzfaden.\n2. Was würde dem Faden ein Vorrat passender Enzyme nützen, wenn er sie nicht nach außen abgeben könnte?\n3. Neben dem Stroh fällt Licht auf ein grünes Grasblatt. Vergleiche, wie das Blatt und der Pilz an Zucker kommen.\n4. Warum können manche Pilze auch Laub und Holz abbauen, obwohl ihre Zellen keine festen Stücke aufnehmen? Und warum ist das für einen Wald wichtig?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98749766-148b-5538-9bde-24162dc31405",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Durch die Feuchtigkeit können die Enzyme des Pilzes im Riss wirken. Der Pilzfaden gibt sie nach außen ab, und sie zerschneiden die langen Zuckerketten der Halmwand. Dabei entstehen einzelne Zuckerbausteine, die im Wasser gelöst sind. Ein Baustein gelangt durch die Zellwand und die Zellmembran in den Faden. Dort nutzt ihn der Pilz für die Zellatmung und zum Wachsen.\n\n2. Ein Vorrat an Enzymen im Inneren würde ihm nichts nützen. Die Ketten liegen außerhalb des Fadens und sind zu groß, um durch die Wand und die Membran zu passen. Die Enzyme müssten also nach draußen, um sie zu zerschneiden. Innen könnten sie nur Ketten spalten, die schon im Faden sind, und davon gibt es dort keine.\n\n3. Das Grasblatt stellt seinen Zucker selbst her. Mit Chloroplasten, Licht, Wasser und Kohlenstoffdioxid macht es durch Fotosynthese Traubenzucker. Es baut also aus anorganischen Stoffen organische Stoffe auf. Der Pilz kann das nicht, weil er keine Chloroplasten hat. Er nimmt fertige organische Stoffe von außen auf, hier aus dem Stroh. Das Blatt macht seine Nahrung selbst, der Pilz holt sie sich aus anderen Lebewesen oder deren Resten.\n\n4. Der Pilz gibt Enzyme auf das Laub oder Holz ab, die die festen Stücke außerhalb der Zellen in kleine, gelöste Bausteine zerlegen. Diese Bausteine passen durch Wand und Membran. Dafür muss er kein festes Stück aufnehmen. Für den Wald ist das wichtig, weil totes Laub und Holz so abgebaut werden. Die Stoffe, die darin stecken, werden wieder frei und können von Pflanzen neu genutzt werden. Sonst würde sich der Abfall immer weiter anhäufen.",
+   "coach": [
+    "**Stark erklärt! Das Lernziel „Die Ernährung der Pilze erklären“ hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\n- **Abbau außen, Aufnahme innen:** Du hast den Zuckerbaustein vollständig bis in den Faden verfolgt.\n- **Enzyme nach außen:** Deine Begründung sitzt. Die Ketten passen nicht hinein, also müssen die Enzyme hinaus.\n- **Vergleich mit dem Grasblatt:** Das Blatt baut organische Stoffe selbst auf, der Pilz nimmt fertige auf.\n- **Laub und Holz:** Du hast den Abbau erklärt und auch begründet, warum er für den Wald wichtig ist.\n\nAls Nächstes käme die Abschlussaufgabe der Einheit, **„Die Inseln im Waldsee“**. Sie läuft wie eine kleine Klassenarbeit: Du löst sie allein, ohne Hilfen, gibst einmal alles ab, und danach bekommst du die Bewertung.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Pilzen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98749766-148b-5538-9bde-24162dc31405",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98749766-148b-5538-9bde-24162dc31405",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Inseln im Waldsee**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal gemeinsam ab.\n\n---\n\n**A. Über das Wasser.** Ein erfundener Naturfilm zeigt einen Hutpilz auf der Westinsel. Feine weiße Fäden durchziehen dort das Laub. In einer Zeichnung siehst du, wie an der Hutunterseite winzige Teilchen entstehen. Sie lösen sich und fliegen mit dem Wind bis zur Ostinsel. Später wächst dort aus einem solchen Teilchen ein verzweigter Faden.\n\nEin Kind vermutet, ein Stück des weißen Geflechts sei über den See geweht. Was in der Zeichnung spricht für eine andere Erklärung? Erkläre die Reise und die Versorgung mit Nahrung auf der Ostinsel mit den Aufgaben von Fruchtkörper, Sporen und Geflecht. Nenne auch einen Unterschied zwischen dem verwehten Teilchen und einem Pflanzensamen.\n\nDer Film zeigt stark vergrößerte Zellen von der Ostinsel. Eine Probe stammt aus dem neuen Faden, eine aus einer Baumwurzel und eine aus dem Muskel eines Käfers. Die Beschriftung ist verloren gegangen.\n\n| Probe | Zellkern | Zellwand | Chloroplasten |\n| --- | --- | --- | --- |\n| Rot | vorhanden | ohne Chitin | keine |\n| Gelb | vorhanden | fehlt | keine |\n| Grau | vorhanden | Eintrag fehlt | keine |\n\nWelche Probe stammt aus dem Faden und wie muss der fehlende Eintrag lauten? Begründe die Zuordnung im Vergleich mit beiden anderen Zellen. Was verrät dir die Spalte „Chloroplasten“ über die Zuordnung? Nenne ein Zellteil, das du in allen Proben findest.\n\nDer Film zeigt ein Modell mit Beispieldaten zu dieser Pilzart. Viele gleich große Portionen von abgestorbenen Blättern und totem Holz bleiben mehrere Monate feucht. Für jedes Material gibt es Portionen mit und ohne Pilz. Sonst sind die Bedingungen gleich. Andere Lebewesen sind ausgeschlossen. Die Tabelle zeigt, wie viel die festen Pflanzenreste im Mittel je Portion in trockenem Zustand wiegen. Pilzfäden zählen im Modell nicht mit.\n\n| Material | zu Beginn | später ohne Pilz | später mit Pilz |\n| --- | --- | --- | --- |\n| Laub | 80 g | 80 g | 46 g |\n| Holz | 80 g | 80 g | 71 g |\n\nWarum bleibt mit diesem Pilz von beiden Materialien weniger übrig? Erkläre das mit seiner Ernährung. Verfolge den Weg vom festen Pflanzenrest bis ins Innere einer Pilzzelle. Berechne für jedes Material, wie viel im Mittel im Vergleich zu den Portionen ohne Pilz fehlt.\n\n**B. Im Sonnenlicht.** Neben dem Pilz wächst eine junge Erle, ein Baum mit grünen Blättern. Im Pilz und in den Blättern lässt sich Traubenzucker nachweisen. „Beide können mit dem Zucker Zellatmung betreiben“, sagt der Sprecher. „Dann können wohl auch beide den Zucker im Sonnenlicht auf dieselbe Weise aus Wasser und Kohlenstoffdioxid herstellen.“\n\nPrüfe beide Aussagen. Vergleiche dazu, wie die Erle und der Pilz an Zucker kommen. Welches Gas brauchen beide für die Zellatmung?\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Über das Wasser**\n\n*Erklärung der Reise:*\nIn der Zeichnung entstehen die Teilchen an der Hutunterseite, lösen sich und fliegen mit dem Wind. Das spricht dagegen, dass ein Stück Geflecht über den See geweht wurde. Die Teilchen sind Sporen. Sie werden im Fruchtkörper (dem Hut) gebildet und dienen der Verbreitung. Der Fruchtkörper ist also nur der sichtbare Teil, der Sporen herstellt. Die Spore landet auf der Ostinsel und wächst zu einem verzweigten Faden aus. Daraus entsteht ein neues Geflecht (Myzel). Das Geflecht versorgt den Pilz: Es gibt Enzyme nach außen ab, zerlegt das Laub außerhalb der Zellen in gelöste Bausteine und nimmt diese auf.\n\n*Unterschied Spore und Samen:*\nEin Pflanzensamen enthält einen Embryo und meist einen Nährstoffvorrat. Die Spore ist viel kleiner und einfacher gebaut, meist nur eine einzelne Zelle ohne solchen Vorrat.\n\n*Zuordnung der Proben:*\n- Rot: Zellkern, Zellwand ohne Chitin, keine Chloroplasten. Das ist die Wurzelzelle der Pflanze. Die Wand besteht aus Zellulose. Chloroplasten fehlen, weil Wurzeln im Boden kein Licht bekommen.\n- Gelb: Zellkern, keine Zellwand, keine Chloroplasten. Das ist die Tierzelle aus dem Käfermuskel.\n- Grau: Das ist die Probe aus dem Pilzfaden. Der fehlende Eintrag lautet: **Zellwand mit Chitin**.\n\n*Begründung:* Der Pilz hat wie die Pflanze eine Wand, aber aus Chitin. Das unterscheidet ihn von Rot, wo die Wand kein Chitin enthält. Von Gelb unterscheidet ihn, dass er überhaupt eine Wand hat. Die Spalte „Chloroplasten“ hilft nicht, denn in allen drei Proben fehlen sie. Man kann damit nicht zwischen Pilz, Pflanzenwurzel und Tier unterscheiden. Ein Zellteil in allen Proben: der Zellkern (auch Zellmembran und Mitochondrien).\n\n*Modell mit Laub und Holz:*\nOhne Pilz bleibt das Gewicht gleich (80 g). Mit Pilz wird weniger übrig, weil der Pilz die festen Pflanzenreste abbaut. Er gibt Enzyme nach außen ab. Diese zerschneiden die langen Ketten im Laub oder Holz außerhalb der Zellen in kleine gelöste Bausteine, zum Beispiel Zucker. Die Bausteine gelangen durch Zellwand und Zellmembran ins Innere der Pilzzelle. Dort nutzt der Pilz sie für Zellatmung und Wachstum. Die Pilzfäden zählen im Modell nicht mit, deshalb sinkt das Gewicht der Pflanzenreste.\n\nBerechnung (Unterschied zu den Portionen ohne Pilz):\n- Laub: 80 g − 46 g = **34 g** fehlen.\n- Holz: 80 g − 71 g = **9 g** fehlen.\n\nKontrolle: 46 + 34 = 80 und 71 + 9 = 80. Der Pilz baut Laub also deutlich mehr ab als Holz.\n\n**B. Im Sonnenlicht**\n\n*Aussage 1: „Beide können mit dem Zucker Zellatmung betreiben.“* Das stimmt. Zellatmung läuft in Erle und Pilz ab. Beide brauchen dafür **Sauerstoff**.\n\n*Aussage 2: „Dann können wohl auch beide den Zucker im Sonnenlicht aus Wasser und Kohlenstoffdioxid herstellen.“* Das ist falsch. Der Schluss ist nicht zulässig, denn dass beide Zucker veratmen, sagt nichts darüber, wie sie an den Zucker kommen. Die Erle hat Chloroplasten und stellt den Zucker durch Fotosynthese selbst her, aus anorganischen Stoffen (Wasser und Kohlenstoffdioxid) mit Licht. Der Pilz hat keine Chloroplasten und kann das nicht. Er nimmt fertige organische Stoffe aus Laub und Holz auf, nachdem er sie mit Enzymen außerhalb zerlegt hat. Der Zucker im Pilz stammt also aus aufgenommener Nahrung und nicht aus eigener Fotosynthese.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten, herzlichen Glückwunsch!** „Die Inseln im Waldsee“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A1: Ausbreitung** | 3 / 3 | Sporenbildung an der Hutunterseite, Flug, Auswachsen zum Geflecht und dessen Nahrungsaufnahme. Auch der Unterschied zum Samen (Embryo und Vorrat) stimmt. |\n| **A2: Zellproben** | 3 / 3 | Grau richtig als Pilzzelle mit Chitinwand, begründet gegen Rot und Gelb. Du hast erkannt, dass die fehlenden Chloroplasten nicht unterscheiden, und den Zellkern genannt. |\n| **A3: Abbau** | 3 / 3 | Spaltung durch Enzyme außerhalb der Zellen, dann Aufnahme. 34 g beim Laub und 9 g beim Holz sind richtig. |\n| **B: Zuckerquelle** | 3 / 3 | Zellatmung mit Sauerstoff bestätigt und den Fehlschluss zur Fotosynthese sauber widerlegt. |\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg deckt sich in allen Kernpunkten damit. Ein Satz daraus ist ein nützlicher Gedanke: Am Wachstum auf der Ostinsel allein könnte man nicht erkennen, ob eine Spore oder ein Stück Geflecht herübergeweht wurde. Entscheidend ist die Zeichnung mit den Teilchen an der Hutunterseite, und genau darauf hast du dich gestützt.\n\nAls Nächstes schlage ich **„Zu einer biologischen Frage recherchieren“** vor: selbst suchen, gute Quellen auswählen und Fundstellen angeben.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+      "expectedStateVersion": 59,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1ebd7bad-68a3-5d1e-a3ad-a91d8a5676c8",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zu einer biologischen Frage recherchieren**\n\nAuf einer Reistüte steht „Reis enthält Stärke“. Ob das stimmt, kannst du nachprüfen. Dabei helfen vier Schritte:\n\n1. **Suchen:** Im Buch nutzt du Stichwort- oder Inhaltsverzeichnis. Im Netz beginnst du mit eigenen Suchwörtern und machst sie dann genauer.\n2. **Auswählen:** Passt der Inhalt genau zur Frage? Wer hat den Text wann und wozu geschrieben? Werbung will verkaufen, ein Schulbuch will informieren.\n3. **Belegen:** Notiere zu jeder Aussage die Fundstelle: Verfasser oder Einrichtung, Titel, beim Buch die Seite, im Netz die Adresse und den Tag des Abrufs.\n4. **Selbst prüfen:** Ein KI-Chat kann sich irren. Schau deshalb in die Quelle selbst.\n\n**Jetzt du: Zucker in der Milch?**\n\nAuf einer erfundenen Packung steht in der Zutatenliste nur *Milch*. In der Nährwerttabelle steht trotzdem *Zucker*. **Welche Zuckerart kommt von Natur aus in Milch vor, und wie passen die beiden Angaben zusammen?**\n\n- Suche selbst in **einem gedruckten Sachbuch** und **im Netz**. Schreib auf, wo du mit welchen Wörtern gesucht hast, und mach mindestens eine Suche mit einem anderen Wort genauer.\n- Wähle je **eine Quelle** aus Buch und Netz. Begründe, warum sie passt: Wer hat sie wann und wozu geschrieben? Sag auch, welche Angaben fehlen.\n- Erkläre die Antwort in eigenen Worten und gib bei jeder Aussage die Fundstelle an.\n\nDafür brauchst du wirklich ein Buch, zum Beispiel dein Biologiebuch oder ein Lexikon. Hast du gerade keines, sag Bescheid. Du kannst dir Zeit lassen und später weitermachen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5cb522bb-cf9e-5224-8c08-6097aae4b311"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b0b5f35-b15c-5009-b2ff-8da2cf62a1c2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

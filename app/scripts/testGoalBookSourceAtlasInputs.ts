@@ -223,7 +223,9 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   const biology = checkGoalBookSourceAtlasInputs(biologyConfigPath, root, prerequisiteReductionContext)
   // On 25 December 2026 every binding row of the Biology curricula was read again. The atlas uses this
   // reading only, so each witness is a decision about its own row and nothing is inherited from a cluster.
-  assert.deepEqual(biology.receipt.counts, { canonicalCurricularAtomicGoals: 410, publishedCurricularAtomicGoals: 410, sourceViews: 46, unresolvedSourceScopeDecisions: 0, omittedGoals: 0 })
+  assert.deepEqual(biology.receipt.counts, { canonicalCurricularAtomicGoals: 450, publishedCurricularAtomicGoals: 410, sourceViews: 46, unresolvedSourceScopeDecisions: 0, omittedGoals: 40 })
+  // The 40 goals added for the KMK standards on 26 December 2026 have no official row yet.
+  assert.ok(biology.receipt.omittedGoals.every(g => g.reason === 'no-reviewed-mapped-source-witness'))
   assertRowReading(biologyConfigPath, biology.receipt.scopes, 33)
   assert.deepEqual(biology.receipt.scopes.filter(s => s.jurisdiction === 'DE-BY' || s.jurisdiction === 'DE-HE').map(s => [s.key, s.goalIds.length]), [
     ['DE-BY/SekI/', 161], ['DE-BY/SekII/GK', 130], ['DE-BY/SekII/LK', 169], ['DE-HE/SekI/', 91], ['DE-HE/SekII/GK', 133], ['DE-HE/SekII/LK', 222],

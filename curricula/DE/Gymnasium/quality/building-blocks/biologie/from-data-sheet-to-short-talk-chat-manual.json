@@ -1,0 +1,1335 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "9f851852-e3d8-5e05-8e38-6df098ffd504",
+ "label": "from-data-sheet-to-short-talk",
+ "title": "Vom Messblatt zum Kurzvortrag",
+ "taskId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+ "contentSha256": "sha256:2348a07e7085769c6cf6ad83088781fa700a3999dab50c0a1315cfa4a5db8d3b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6d6af3fa18fa8d7b52fb99b5f3617b2fa57d5df5c01a4aab1d7a207320df5153"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-881ff006",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-a-stimulus-to-a-quick-response",
+   "what-do-the-counts-in-the-forest-tell-us",
+   "from-data-sheet-to-short-talk",
+   "several-paths-through-the-food-web"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 53,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-881ff006/manual/walk-manual-transcript-53.json",
+   "finalSha256": "sha256:16c1ab44ec3394076a2afd7fe239a60252433b82f7126bd487c767a5b9cf4655",
+   "sha256": "sha256:9913196ef43a709e492fc4b7cf62691a0caf43af1857ec39b6ba2f2aa78c7c66",
+   "bytes": 193570,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 15,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 23
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+     "completed": true,
+     "turn": 27,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+     "completed": true,
+     "turn": 29,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+     "completed": true,
+     "turn": 34,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+     "completed": true,
+     "turn": 37,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 31,
+   "conversation": 5,
+   "stoppedAtGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 32,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:581f49b75a4839b58e000c6e72987e3bbd80278fa30e5367dffa1eea7e7d0c87",
+    "rubricRevision": "sha256:5df764ec98e3e935785430b19ebcfb687affd4c3af8c77f436e5752188963bb7",
+    "fingerprint": "sha256:eb10f09b21ff750d766983cd1d9654f2db87e2dfbf62dd2edab46006008152ed",
+    "passedAt": "2026-12-26T14:29:22.540407Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 38,
+   "taskCoverage": 1,
+   "handedInTurn": 39,
+   "evaluatedInTurn": 39,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 39,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 39,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:581f49b75a4839b58e000c6e72987e3bbd80278fa30e5367dffa1eea7e7d0c87",
+    "rubricRevision": "sha256:5df764ec98e3e935785430b19ebcfb687affd4c3af8c77f436e5752188963bb7",
+    "fingerprint": "sha256:eb10f09b21ff750d766983cd1d9654f2db87e2dfbf62dd2edab46006008152ed",
+    "passedAt": "2026-12-26T14:29:22.540407Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+   "toTitle": "Trophiestufen im Nahrungsnetz bestimmen",
+   "to": {
+    "block": "several-paths-through-the-food-web",
+    "unitId": "3553b59a-041c-5a23-976b-f67c925d7e6b"
+   },
+   "turn": 40,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 23,
+   "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 35,
+   "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 38,
+   "goalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:25:22.389Z",
+   "endedAt": "2026-12-26T14:27:09.364Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:27:10.039Z",
+   "endedAt": "2026-12-26T14:29:40.047Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "277e0660-ec5a-5d25-b24c-0e91184c46b9": "Daten für ein Publikum darstellen",
+  "c624b936-1abe-5478-bd55-a3be254f6c43": "Ein Untersuchungsergebnis präsentieren",
+  "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb": "Ein Fachgespräch führen",
+  "cfbe6006-1644-5fdf-9a0a-91ac990db26d": "Die eigene Medienwahl überprüfen",
+  "ccdc8b8f-05ab-522d-b448-4aeddfa87364": "Ein Fenster zum Teich",
+  "3f6c296b-afe2-5b19-b9e8-4adfc5236661": "Trophiestufen im Nahrungsnetz bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.7677,
+  "learnerUsd": 0.182,
+  "totalUsd": 0.9497
+ },
+ "startedAt": "2026-12-26T14:25:22.389Z",
+ "finishedAt": "2026-12-26T14:29:40.047Z",
+ "transcript": [
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Daten für ein Publikum darstellen**\n\nAuf einem Plakat ist eine Säule doppelt so hoch wie die andere. „Doppelt so viele Spatzen!“, ruft ein Kind. Stimmt das?\n\n**Die Idee am Beispiel** (9 Spatzen auf dem Sportplatz, 10 im Garten)\n\n- **Darstellung wählen:** Für Kinder im Vorbeigehen eignet sich eine Säule pro Ort. Ein Verlauf über die Zeit passt zu einer Linie, ein Zusammenhang zweier Messgrößen zu Punkten, Anteile an einem Ganzen zu einem Kreis.\n- **Maßstab beachten:** Beginnt die Achse bei 8, ragt die erste Säule 1 Schritt hoch und die zweite 2. Sie wirkt doppelt so hoch, obwohl der Unterschied nur 1 Spatz ist. Säulen beginnen deshalb bei null.\n- **Rückwärts denken:** Endet eine Achse oben bei 30 und füllen 5 Tiere ein Drittel der Höhe, umfasst die ganze Höhe 15 Tiere. Unten steht also 15.\n\n**Jetzt du: Ein Bildschirm am Schulgarten**\n\nEine Garten-AG will beim Schulfest zeigen, wie die Zahl offener Blüten mit den Besuchen von Hummeln zusammenhängt. Gleich große Beete wurden gleichzeitig für je 5 min beobachtet. Jede Landung zählt als Besuch. Das sind Beispieldaten.\n\n| offene Blüten | 2 | 4 | 8 |\n|---|---|---|---|\n| Besuche | 3 | 7 | 9 |\n\n1. Wähle für Kinder, die kurz vor einem Bildschirm stehen bleiben, ein Diagramm. Erstelle es digital. Nenne Werkzeug und Eingaben. Beschreibe im Chat Art, Achsen und Verlauf und begründe deine Wahl.\n2. Zeige dieselben Daten bei gleicher Bildhöhe einmal mit einer senkrechten Achse von null bis 10 und einmal von null bis 30. Was verändert sich für die Kinder, was bleibt gleich? Welche Fassung zeigst du und warum?\n3. Die Nachbar-AG zeigt ihre eigenen Zahlen. Ihre Achse endet oben bei 20, unten ist die Zahl verdeckt. Der Abstand von 14 bis 17 Besuchen füllt ein Viertel der Höhe. Welche Zahl ist verdeckt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Daten für ein Publikum darstellen**\n\nEs geht darum, ein passendes Diagramm für ein bestimmtes Publikum zu wählen, es digital zu erstellen und zu verstehen, wie der Maßstab den Eindruck verändert.\n\nZum Einstieg ein Beispiel: Auf einem Plakat im Pausenhof steht je eine Säule für die Spatzen auf dem Sportplatz (9) und im Garten (10). Die senkrechte Achse **beginnt bei 8** und endet bei 10. Ein Kind sieht die Säulen und ruft: „Im Garten sind doppelt so viele Spatzen!“\n\n**Was meinst du: Warum sieht das so aus, und was würdest du am Diagramm ändern?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag es einfach. Und falls du zu diesem Ziel schon etwas gelöst hast, schreib mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Weil die senkrechte Achse erst bei 8 anfängt, ist die Säule für den Garten (10 − 8 = 2) doppelt so hoch wie die für den Sportplatz (9 − 8 = 1). Dabei ist der echte Unterschied nur 1 Spatz. Ich würde die Achse bei 0 beginnen lassen, dann sind die Säulen fast gleich hoch.",
+   "coach": [
+    "Genau, das stimmt. Die Zahlen bleiben gleich, aber durch den Achsenbeginn bei 8 sieht man von jeder Säule nur den Teil über 8. Ab 0 sieht man die ganzen Höhen 9 und 10, und von „doppelt so viele“ bleibt nichts übrig.\n\nJetzt wendest du das auf eine neue Situation an, in der du auch selbst ein Diagramm erstellst.\n\n### Ein Bildschirm am Schulgarten\n\nEine Garten-AG will beim Schulfest zeigen, wie die Zahl offener Blüten mit den Besuchen von Hummeln zusammenhängt. Gleich große Beete wurden gleichzeitig für je 5 min beobachtet. Jede Landung zählt als Besuch. Das sind Beispieldaten.\n\n| offene Blüten | 2 | 4 | 8 |\n| --- | --- | --- | --- |\n| Besuche | 3 | 7 | 9 |\n\n1. Wähle für Kinder, die kurz vor einem Bildschirm stehen bleiben, ein Diagramm. **Erstelle es digital**, zum Beispiel mit einem Tabellen- oder Präsentationsprogramm. Nenne Werkzeug und Eingaben. Beschreibe im Chat Art, Achsen und Verlauf und begründe deine Wahl.\n2. Zeige dieselben Daten bei gleicher Bildhöhe einmal mit einer senkrechten Achse von 0 bis 10 und einmal von 0 bis 30. Was verändert sich für die Kinder, was bleibt gleich? Welche Fassung zeigst du und warum?\n3. Die Nachbar-AG zeigt ihre eigenen Zahlen. Ihre Achse endet oben bei 20, unten ist die Zahl verdeckt. Der Abstand von 14 bis 17 Besuchen füllt ein Viertel der Höhe. Welche Zahl ist verdeckt?\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Diagramm**\n\nWerkzeug: Tabellenkalkulation (z. B. LibreOffice Calc).\nEingaben: In A1 steht \"offene Blüten\" und in B1 \"Besuche in 5 min\". In A2 bis A4 stehen 2, 4, 8 und in B2 bis B4 stehen 3, 7, 9. Dann markiere ich alles und füge ein Punktdiagramm (XY) mit Verbindungslinie ein.\n\nArt und Achsen: Die x-Achse zeigt die offenen Blüten (0 bis 10), die y-Achse die Besuche in 5 min (0 bis 10). Beide Achsen beginnen bei 0 und sind beschriftet. Der Titel lautet \"Mehr offene Blüten, mehr Hummelbesuche\".\n\nVerlauf: Die Punkte (2|3), (4|7) und (8|9) steigen an. Von 2 auf 4 Blüten wird der Anstieg steil (+4 Besuche). Von 4 auf 8 Blüten wird er flacher (+2 Besuche).\n\nBegründung: Es geht um den Zusammenhang zwischen zwei Zahlen. Die Blütenzahlen 2, 4, 8 haben ungleiche Abstände. Ein Punktdiagramm setzt sie an die richtige Stelle, Säulen würden die Abstände verzerren. Der Anstieg ist auf einen Blick erkennbar, das passt zu Kindern, die nur kurz stehen bleiben. Dazu kommen große Schrift und wenig Text.\n\n**Teil 2: Achse 0 bis 10 und 0 bis 30**\n\nDas ändert sich: Bei 0 bis 30 liegen alle Punkte im unteren Drittel. Der Anstieg sieht flach und unwichtig aus, und die Kinder sehen kaum Unterschiede. Bei 0 bis 10 füllen die Punkte die Höhe und der Anstieg ist deutlich.\n\nDas bleibt gleich: die Daten (3, 7, 9), die Reihenfolge der Punkte und die Tatsache, dass die Besuche mit den Blüten steigen. Beide Achsen beginnen bei 0, also täuscht keine der beiden Fassungen durch einen abgeschnittenen Anfang.\n\nIch zeige 0 bis 10. Der größte Wert ist 9, das passt gut in die Höhe, und man kann die Werte besser ablesen. 0 bis 30 würde viel leeren Platz verschwenden.\n\n**Teil 3: Verdeckte Zahl**\n\nDer Abstand von 14 bis 17 sind 3 Besuche, und das ist ein Viertel der Höhe. Die ganze Höhe entspricht also 3 · 4 = 12 Besuchen. Die Achse endet oben bei 20, also ist die verdeckte Zahl 20 − 12 = **8**.\n\nProbe: 17 − 14 = 3 und 3 von 12 ist ein Viertel. Das stimmt. Die Achse der Nachbar-AG beginnt also bei 8 und nicht bei 0, wie bei den Spatzen oben.",
+   "coach": [
+    "Das ist stark gelöst, alle drei Teile stimmen:\n\n- **Diagramm:** Ein Punktdiagramm passt zum Zusammenhang zweier Zahlen. Du hast auch an die ungleichen Abstände und an dein Publikum gedacht.\n- **Maßstab:** Du trennst sauber, was sich ändert (der Eindruck) und was gleich bleibt (die Daten).\n- **Verdeckte Zahl:** 8 ist richtig, und dein Rechenweg ist klar.\n\nÜber die Verbindungslinie in deinem Diagramm sollten wir noch nachdenken. Außerdem fehlen noch zwei andere Arten von Daten. Die Garten-AG hat Folgendes gesammelt (wieder Beispieldaten):\n\n**A)** Am selben Beet zählte sie jeweils 5 Minuten lang die Hummelbesuche: Beginn um 9 Uhr 4 Besuche, um 11 Uhr 8 und um 13 Uhr 6.\n\n**B)** Von insgesamt 20 Besuchen an einem Vormittag gingen 10 an Lavendel, 5 an Klee und 5 an Salbei.\n\n1. Welches Diagramm wählst du für A und welches für B, jeweils für den Bildschirm beim Schulfest? Begründe kurz.\n2. Ein Kind zeigt bei A auf die Mitte der Linie zwischen 9 und 11 Uhr und sagt: „Um 10 Uhr waren es also 6 Besuche.“ Was antwortest du?\n3. Würdest du mit dieser Überlegung an deinem Blütendiagramm etwas ändern?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Diagramme**\n\n**A) Hummelbesuche über den Tag:** Ich wähle ein Säulendiagramm. Die x-Achse zeigt die drei Uhrzeiten 9, 11 und 13 Uhr, die y-Achse die Besuche in 5 min von 0 bis 10. Begründung: Es sind drei einzelne Messungen zu bestimmten Zeitpunkten. Jede Säule steht für eine eigene Zählung, und Kinder können die Höhen auf einen Blick vergleichen. Ein Liniendiagramm wäre auch möglich, aber es sind nur drei Messungen mit je 5 min Zählzeit, also keine durchgehende Messung.\n\n**B) Anteile an 20 Besuchen:** Ich wähle ein Kreisdiagramm. Lavendel bekommt 10 von 20 = die Hälfte, Klee 5 von 20 = ein Viertel, Salbei 5 von 20 = ein Viertel. Begründung: Es geht um Teile eines Ganzen, und die Hälfte und die zwei Viertel erkennt man sofort. Die Sektoren beschrifte ich direkt mit Namen und Zahl (10, 5, 5), damit keine Legende nötig ist. Ein Säulendiagramm mit 3 Säulen wäre auch in Ordnung, weil es nur drei Gruppen sind.\n\n**Teil 2: Kind sagt „Um 10 Uhr waren es 6 Besuche“**\n\nMitte zwischen 4 (9 Uhr) und 8 (11 Uhr) ist 6. Ich antworte: Gezählt haben wir aber nur um 9, 11 und 13 Uhr. Um 10 Uhr wurde nicht gezählt, die Linie ist nur eine Verbindung zwischen zwei Messungen. Vielleicht waren es um 10 Uhr 3 oder 9 Besuche, das wissen wir nicht. Die 6 ist eine Schätzung, kein Messwert. Darum sind bei A Säulen besser, weil sie zeigen, dass nur diese drei Zeitpunkte gemessen wurden.\n\n**Teil 3: Mein Blütendiagramm**\n\nJa, hier ändere ich etwas. Bei den Blüten ist es genauso: Gezählt wurde nur bei 2, 4 und 8 offenen Blüten. Ein Kind könnte an der Linie ablesen, dass 6 Blüten ungefähr 8 Besuche bringen, aber das wurde nie gemessen. Ich lasse die Verbindungslinie weg und zeige nur die drei Punkte (2|3), (4|7), (8|9). Der Anstieg bleibt trotzdem gut erkennbar. Wenn ich einen Trend zeigen will, würde ich ihn nur als gestrichelte Hilfslinie einzeichnen und dazuschreiben, dass er nur eine Tendenz ist. Mit nur drei Punkten wäre mir sogar das zu unsicher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel **„Daten für ein Publikum darstellen“** hast du gemeistert, und es ist gespeichert. 🎉\n\n- **Passende Darstellung:** Punkte für den Zusammenhang und ein Kreis für die Anteile sind gut gewählt. Säulen für die drei Zählzeiten sind vertretbar. Eine Linie ist bei einem Zeitverlauf ebenfalls üblich, solange klar bleibt, dass nur die Punkte gemessen wurden.\n- **Zwischenwerte:** Deine Antwort an das Kind trifft es: 6 ist eine Schätzung und kein Messwert.\n- **Dein Blütendiagramm:** Die Verbindungslinie wegzulassen ist eine gute Verbesserung.\n\nAls Nächstes würde **„Ein Untersuchungsergebnis präsentieren“** folgen. Dabei stellst du ein Ergebnis gegliedert vor, von der Frage bis zur Deutung.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu den Diagrammen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "277e0660-ec5a-5d25-b24c-0e91184c46b9",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c624b936-1abe-5478-bd55-a3be254f6c43"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Untersuchungsergebnis präsentieren**\n\nEin guter Kurzvortrag hat vier Schritte:\n\n1. **Frage:** Was wolltet ihr herausfinden?\n2. **Vorgehen:** Wie habt ihr untersucht und gezählt?\n3. **Befund:** Was habt ihr beobachtet?\n4. **Deutung:** Was schließt ihr daraus, und was bleibt offen?\n\nEin Beispiel: Sieht eine Klasse nach dem Regen auf einem Erdweg 7 Regenwürmer und auf einem gleich großen Stück Kiesweg 2, ist das der Befund. Dass Würmer Erde „lieber mögen“, folgt daraus noch nicht. Vielleicht waren sie auf dem Kies nur schwerer zu sehen.\n\nJetzt bist du dran.\n\n### Frühlingspost für die Parallelklasse\n\nEin Team hat an einem Apfelbaum gleich viele Knospen an der Südseite und an der Nordseite ausgewählt. Eine Knospe enthält hier junge Blätter. Sobald eine grüne Blattspitze herausragt, zählt die Knospe als offen. Am selben Morgen waren im Süden 8 von 10 Knospen offen, im Norden 5 von 10. Das sind Beispieldaten. Wie viel Sonne jede Seite bekam, hat niemand gemessen.\n\n- Wie zeigst du der Parallelklasse die Ergebnisse in einer **kleinen Tabelle**?\n- Schreibe dazu im Chat einen **Vortrag von etwa 120 bis 180 Wörtern**. Gehe von der Frage über das Vorgehen und den Befund zur Deutung. Erkläre „Knospe“ beim ersten Mal und nutze deine Tabelle beim Sprechen.\n- Ein Kind vermutet, die Sonne habe den Unterschied bewirkt. **Was lässt du dazu am Schluss offen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Tabelle**\n\n| Seite des Baums | Knospen insgesamt | offene Knospen | Anteil offen |\n| --- | --- | --- | --- |\n| Süden | 10 | 8 | 8 von 10 |\n| Norden | 10 | 5 | 5 von 10 |\n\n**Vortrag**\n\nHallo zusammen! Wir haben uns gefragt: Sind an der Südseite eines Apfelbaums mehr Knospen offen als an der Nordseite? Eine Knospe ist eine kleine Verpackung am Zweig, in der junge Blätter oder Blüten für das Frühjahr geschützt liegen.\n\nSo sind wir vorgegangen: Wir haben an der Südseite 10 Knospen ausgewählt und an der Nordseite auch 10. Am selben Morgen haben wir nachgesehen. Eine Knospe zählte als offen, sobald eine grüne Blattspitze herausragte.\n\nDas haben wir beobachtet, ihr seht es in der Tabelle: Im Süden waren 8 von 10 Knospen offen, im Norden nur 5 von 10. Im Süden waren also 3 Knospen mehr offen.\n\nWas schließen wir daraus? Auf diesem Baum waren an diesem Morgen im Süden mehr Knospen offen als im Norden. Mehr können wir nicht sicher sagen. Wir haben nur einen Baum und nur 10 Knospen pro Seite angesehen. Bei einem anderen Baum oder an einem anderen Tag könnte das Ergebnis anders sein. Wir wollen deshalb weitere Bäume untersuchen.\n\n**Was ich am Schluss offen lasse**\n\nDas Kind vermutet, die Sonne habe den Unterschied bewirkt. Das kann sein, aber wir haben nicht gemessen, wie viel Sonne jede Seite bekam. Darum ist die Sonne nur eine Vermutung, kein Befund. Es könnten auch andere Dinge eine Rolle spielen, zum Beispiel Wind, Wärme oder die Lage der Äste. Um die Vermutung zu prüfen, müssten wir die Sonnenstunden oder die Temperatur an beiden Seiten messen und mit mehr Bäumen vergleichen.",
+   "coach": [
+    "Auch **„Ein Untersuchungsergebnis präsentieren“** hast du gemeistert, und es ist gespeichert. 🎉\n\n- **Aufbau:** Frage, Vorgehen, Befund und Deutung sind klar getrennt, und du beziehst dich beim Sprechen auf deine Tabelle.\n- **Für das Publikum:** Du erklärst die Knospe anschaulich und nennst die Zählregel.\n- **Grenze:** Besonders gut ist, dass du die Sonne als ungeprüfte Vermutung stehen lässt und sagst, wie man sie prüfen könnte.\n\nEin kleiner Tipp: Die Spalte „Anteil offen“ wiederholt nur die beiden Spalten davor. Ohne sie wäre die Tabelle auf einen Blick noch leichter zu lesen.\n\nAls Nächstes käme **„Ein Fachgespräch führen“**. Dabei verwendest du Fachbegriffe im Gespräch, fragst nach und antwortest auf Einwände mit Daten.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu deinem Vortrag?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c624b936-1abe-5478-bd55-a3be254f6c43",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Fachgespräch führen**\n\nEin gutes Fachgespräch besteht nicht nur aus Antworten. Du nutzt Fachbegriffe richtig, fragst nach, was die andere Person genau meint, und prüfst Einwände an deinen Daten.\n\nDas probieren wir als Rollenspiel: Ich bin das Kind, du antwortest.\n\n### Widerspruch am Bach\n\nDein Team hat an einem Bach Enten gezählt. In drei gleich langen Abschnitten waren gleichzeitig **1, 2 und 9 Enten** zu sehen (Beispieldaten). Du hast das gerade vorgestellt, da meldet sich ein Kind:\n\n> „Was ist denn der Mittelwert bei euch?“\n>\n> „In einem Abschnitt sitzen neun. Also muss euer Mittelwert höher sein als bei uns. Bei uns sind es fünf.“\n\n**Schreib deine Antwort so, wie du sie im Gespräch sagen würdest:**\n\n- Erkläre das Fachwort „Mittelwert“ an euren Zahlen.\n- Sag, was an dem Einwand stimmt und was aus euren Daten folgt.\n- Stell dem Kind eine gezielte Frage zu seiner Fünf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cfbe6006-1644-5fdf-9a0a-91ac990db26d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Heute hast du **„Daten für ein Publikum darstellen“** und **„Ein Untersuchungsergebnis präsentieren“** gemeistert, und beides ist gespeichert. 👏\n\n**„Ein Fachgespräch führen“** ist noch offen. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Fachgespräch führen\n\nNach einem Vortrag kommen oft Rückfragen und Widerspruch. Dann helfen dir drei Dinge: Fachwörter richtig verwenden, gezielt nachfragen und mit deinen Daten antworten.\n\n**Stell dir vor:** Du hast einen Vortrag über Schmetterlinge gehalten. Auf deiner Folie steht als Beispiel: „8 Landungen auf Blüten in 5 Minuten“. Ein Kind meldet sich:\n\n> „Wir haben 10 Falter auf einem Foto. Da hattest du doch eindeutig weniger Falter als wir!“\n\n**Was würdest du antworten oder zuerst nachfragen?** Schreib es so, wie du es im Gespräch sagen würdest. Eine erste Idee reicht.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cfbe6006-1644-5fdf-9a0a-91ac990db26d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zuerst nachfragen: „Wie lange habt ihr das Foto gemacht, und waren die 10 Falter gleichzeitig da oder über einen längeren Zeitraum?“ Denn meine 8 Landungen sind etwas anderes als 10 Falter auf einem Foto: Ich habe gezählt, wie oft Falter in 5 Minuten auf Blüten gelandet sind, und ihr habt die Falter an einem einzigen Moment gezählt. Man kann die Zahlen so nicht direkt vergleichen.",
+   "coach": [
+    "Stark: Du fragst gezielt nach und erklärst mit deinen Daten, was du gezählt hast. Damit zeigst du, warum der Schluss „weniger Falter“ so nicht geht.\n\nEine kleine Ergänzung: Aus 8 Landungen folgt auch nicht, dass es 8 Falter waren. Ein einzelner Falter kann mehrmals landen.\n\nJetzt ein neuer Fall: **Widerspruch am Bach**\n\nIn drei gleich langen Abschnitten eines Bachs waren gleichzeitig **1, 2 und 9 Enten** zu sehen. Das sind Beispieldaten.\n\nEin Kind fragt: „Was ist denn der Mittelwert bei euch?“\nDann sagt es: „In einem Abschnitt sitzen neun. Also muss euer Mittelwert höher sein als bei uns. Bei uns sind es fünf.“\n\nSchreib deine Antworten als Gesprächsbeiträge:\n\n1. Erkläre dem Kind das Fachwort **„Mittelwert“** an euren Zahlen.\n2. Was stimmt am Einwand, und was folgt aus euren Daten?\n3. Stelle dem Kind eine gezielte Frage zu seiner Fünf.\n4. Wie würde sich deine Antwort ändern, wenn die Fünf nur für einen einzigen Abschnitt steht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittelwert erklären:**\nDer Mittelwert sagt, wie viele Enten pro Abschnitt es im Durchschnitt sind. Dafür zähle ich alle Werte zusammen und teile durch die Anzahl der Abschnitte: 1 + 2 + 9 = 12, und 12 : 3 = 4. Bei uns sitzen im Mittel also 4 Enten pro Abschnitt. Probe: 3 mal 4 ist 12, das passt.\n\n**2. Was stimmt am Einwand, und was folgt aus unseren Daten?**\nEs stimmt, dass in einem Abschnitt neun Enten saßen. Das ist unser höchster Einzelwert. Der Mittelwert hängt aber von allen drei Abschnitten ab, auch von den Abschnitten mit 1 und 2 Enten. Der Einzelwert 9 sagt also nicht, dass unser Mittelwert höher ist. Wenn euer Mittelwert wirklich 5 ist, dann ist unser Mittelwert von 4 niedriger als eurer. Der Schluss „Unser Mittelwert muss höher sein“ stimmt also nicht.\n\n**3. Gezielte Frage an das Kind:**\n„Ist die Fünf bei euch auch ein Mittelwert aus mehreren Abschnitten? Wie viele Abschnitte habt ihr gezählt, wie viele Enten waren es jeweils, und waren die Abschnitte gleich lang?“\n\n**4. Wenn die Fünf nur für einen einzigen Abschnitt steht:**\nDann kann ich sie nicht mit unserem Mittelwert von 4 vergleichen. Das wäre ein Einzelwert gegen einen Mittelwert. Unsere Einzelwerte waren 1, 2 und 9, und die 5 liegt dazwischen. Ein einzelner Abschnitt sagt wenig darüber, wie es am ganzen Bach aussieht. Ich würde vorschlagen, dass ihr mehrere gleich lange Abschnitte zählt und daraus ebenfalls den Mittelwert bildet. Dann können wir fair vergleichen.",
+   "coach": [
+    "Sehr gut gelöst. **„Ein Fachgespräch führen“ hast du gemeistert, und das ist gespeichert.**\n\n- **Fachwort:** Du hast den Mittelwert an allen drei Zählwerten richtig erklärt: (1 + 2 + 9) : 3 = 4.\n- **Einwand:** Du hast den richtigen Teil anerkannt (in einem Abschnitt waren es neun) und den falschen Schluss mit deinen Daten widerlegt.\n- **Nachfragen:** Du hast gezielt geklärt, was hinter der Fünf steckt.\n- **Grenzen der Daten:** Du hast erkannt, dass ein einzelner Abschnitt nicht mit einem Mittelwert vergleichbar ist, und einen fairen Vergleich vorgeschlagen.\n\nAls Nächstes käme **„Die eigene Medienwahl überprüfen“**. Dabei schaust du zurück, was analoge und digitale Werkzeuge bei einer Untersuchung und Präsentation gezeigt oder verdeckt haben.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Fachgespräch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2509b7b1-cf35-51b6-8f50-0162f5dfc5cb",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cfbe6006-1644-5fdf-9a0a-91ac990db26d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die eigene Medienwahl überprüfen\n\nDu schaust nach einer Untersuchung zurück und fragst: **Was haben meine Werkzeuge gezeigt, was haben sie verdeckt, und was würde ich ändern?** Ein analoges Werkzeug ist zum Beispiel eine Lupe oder eine Handzeichnung, ein digitales ein Handyfoto.\n\n**Stell dir vor:** Du zählst die kleinen Löcher in einem Kohlblatt. Durch die Lupe erkennst du 8 und zeichnest sie alle rund ab. Manche Ränder sind in Wirklichkeit fein gezackt. Dann fotografierst du das Blatt mit dem Handy und zeigst das Foto im Vortrag. Darauf ist der hintere Teil unscharf, und die Klasse erkennt nur 6 Löcher klar.\n\n**Was meinst du:** Was zeigen Zeichnung und Foto jeweils, was geht dabei verloren, und was würdest du beim nächsten Mal anders machen?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Zeichnung zeigt, was ich durch die Lupe genau gesehen habe, nämlich alle 8 Löcher und ihre Form. Dabei kann etwas verloren gehen, weil ich beim Abzeichnen die Ränder rund gemacht habe, obwohl sie fein gezackt sind. Das Foto zeigt das ganze Blatt so, wie es wirklich aussieht, aber der hintere Teil ist unscharf, und deshalb sind nur 6 Löcher klar zu erkennen. Beim nächsten Mal würde ich die Löcher nicht rund vereinfachen, sondern die gezackten Ränder mit abzeichnen. Beim Foto würde ich auf den hinteren Teil scharfstellen oder mehrere Fotos machen, und ich würde das Blatt flach hinlegen, damit alles gleich scharf ist. Außerdem würde ich im Vortrag sagen, dass ich 8 Löcher gezählt habe, und die Zeichnung und das Foto zusammen zeigen.",
+   "coach": [
+    "Das ist eine gute erste Idee. Du hast erkannt, dass beim Zeichnen die Zacken verloren gehen und beim Foto die Schärfe hinten fehlt. Deine Änderungen setzen genau dort an.\n\nEins würde ich genauer sagen: Ein Foto zeigt das Blatt nicht einfach „so, wie es wirklich aussieht“. Es hält nur fest, was im Bildausschnitt liegt und was die Kamera erkennbar aufnimmt. Deshalb waren ja nur 6 Löcher klar zu sehen.\n\nProbier das jetzt an einem neuen Fall: **Ein Ruf im Schilf**\n\nIn diesem erfundenen Fall hörst du am See Vogelrufe. Auf Papier führst du zwei getrennte Strichlisten für Rufe von links und von rechts. Zeiten notierst du nicht. Dein Handy nimmt den Ton auf. Es speichert hier beide Richtungen zusammen. Im Vortrag spielst du die Aufnahme vor. Ein Windstoß übertönt darin einige Rufe.\n\nAuf dem Papier stehen **links 6 Striche und rechts 2**. In der Aufnahme hörst du **insgesamt 5 Rufe** klar.\n\n1. Was verraten deine Notizen und die Aufnahme jeweils über die Rufe? Was fehlt jeweils?\n2. Begründe, warum du aus den Zahlen allein keinen Zählfehler ableiten kannst.\n3. Was würdest du beim nächsten Mal beim Beobachten und Vortragen ändern, damit die Klasse einzelne Rufe besser mit den Strichen vergleichen kann? Begründe deinen Vorschlag."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was verraten Notizen und Aufnahme, was fehlt?**\nMeine Strichlisten verraten, dass ich links 6 Rufe und rechts 2 Rufe notiert habe, zusammen 8. Es fehlt, wann die Rufe kamen, und ob ein Vogel mehrmals gerufen hat. Die Aufnahme verrät, dass 5 Rufe klar zu hören sind. Es fehlt, aus welcher Richtung sie kamen, und die Rufe, die der Windstoß übertönt hat.\n\n**2. Warum kein Zählfehler ableitbar ist:**\n8 Striche und 5 klare Rufe sind verschiedene Dinge. Die Striche zählen alles, was ich live gehört habe. Die Aufnahme zeigt nur die Rufe, die nicht vom Wind übertönt wurden. Rechnung: 8 − 5 = 3. Diese 3 Rufe können im Wind untergegangen sein. Es kann aber auch sein, dass ich einen Ruf doppelt notiert habe oder dass das Handy einen leisen Ruf nicht aufgenommen hat. Ohne Zeiten kann ich die Striche nicht einzelnen Rufen zuordnen. Deshalb weiß ich nicht, wer sich verzählt hat, und die Zahlen allein beweisen keinen Fehler.\n\n**3. Was ich beim nächsten Mal ändern würde:**\n- Beim Beobachten: Ich notiere zu jedem Strich die Zeit, zum Beispiel „links, 0:30“, oder ich schreibe die Striche in Minutenfelder. Dann kann ich jeden Strich einem Zeitpunkt in der Aufnahme zuordnen.\n- Außerdem nehme ich mit dem Handy so auf, dass die Richtung erkennbar bleibt, oder ich sage bei jedem Ruf leise „links“ oder „rechts“ ins Mikrofon. Und ich schütze das Mikrofon vor Wind, zum Beispiel mit einem Tuch.\n- Beim Vortrag: Ich zeige die Zeitliste neben der Aufnahme und spiele die Stellen mit dem Windstoß einzeln vor. Dann kann die Klasse mitzählen und sieht, welche Striche zu hörbaren Rufen gehören und welche im Wind untergingen.\n\nBegründung: Mit Zeiten und Richtung kann die Klasse jeden Strich mit einem Ruf vergleichen. So sieht man, ob Rufe nur übertönt wurden oder ob ich mich verzählt habe.",
+   "coach": [
+    "Sehr gut gemacht. **„Die eigene Medienwahl überprüfen“ hast du gemeistert, und das ist gespeichert.**\n\n- **Gezeigt und verdeckt:** Du hast erklärt, dass die Strichlisten die Richtung festhalten, aber keine Zeiten. Die Aufnahme lässt klare Rufe erkennen, verliert aber die Richtung und die übertönten Rufe.\n- **Kein voreiliger Schluss:** Du hast begründet, warum der Unterschied zwischen 8 und 5 noch keinen Zählfehler beweist.\n- **Änderung:** Zeiten und Richtungen festhalten und im Vortrag beides nebeneinander zeigen ist gut begründet.\n\nEin kleiner Tipp: Wenn du beim Aufnehmen „links“ oder „rechts“ ins Mikrofon sprichst, könntest du selbst Rufe übertönen. Probier das vorher aus.\n\nAls Nächstes käme die Abschlussaufgabe **„Ein Fenster zum Teich“**. Darin stellst du eine Zählreihe für eine jüngere Klasse digital vor, erschließt einen Maßstab, beantwortest einen Einwand und überprüfst deine Medienwahl. Sie läuft wie eine Klassenarbeit: Du löst alles allein und gibst einmal ab, Hilfen gibt es erst nach der Bewertung.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cfbe6006-1644-5fdf-9a0a-91ac990db26d",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ccdc8b8f-05ab-522d-b448-4aeddfa87364"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Fenster zum Teich\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Bearbeite alle Teile allein und **gib alles auf einmal ab**. Feedback gibt es erst nach der Bewertung.\n\n---\n\n**A · Besuch aus der fünften Klasse.** Du berichtest im großen Saal über eine erfundene Untersuchung mit diesen Beispieldaten. Wie verändert sich die Zahl der sichtbaren Schwimmblätter von Seerosen? Schwimmblätter liegen auf der Wasseroberfläche. Dein Team hat jeden Montag mittags dasselbe Stück Teich vom Steg aus betrachtet. Für jeden Termin habt ihr auf einem neuen Papierplan jedes sichtbare Blatt an seiner Stelle mit einem Punkt markiert. Ein Blatt am Rand zählt mit, wenn seine Mitte im Feld liegt. Die Punkte sind alle gleich groß.\n\n| Montag im Juni | erster | zweiter | dritter | vierter |\n| --- | --- | --- | --- | --- |\n| sichtbare Schwimmblätter | 64 | 88 | 82 | 76 |\n\nWähle für den Vortrag eine passende Darstellung und erstelle sie digital. Nenne dein Werkzeug. Beschreibe im Chat, was du eingegeben hast und wie dein Ergebnis aussieht. Gib bei einem Diagramm Art, Achsen, Maßstab und Verlauf an. Begründe deine Wahl für diese Klasse und den Saal.\n\nIn einem anderen Diagramm sind die Abstände auf der senkrechten Achse gleichmäßig. Oben steht 100. Von 64 bis 88 ist es genau die halbe Höhe der Achse. Welcher Wert muss unten stehen? Begründe. Wie wirkt der Anstieg im Vergleich zu einer gleich hohen Achse von null bis 100? Wie groß ist er tatsächlich?\n\nHalte jetzt im Chat deinen Kurzvortrag mit etwa 120 bis 180 Wörtern. Führe die Klasse an deiner Darstellung von der Frage über das Vorgehen und den Befund zu deiner Deutung. Erkläre „Schwimmblatt“ beim ersten Mal. Nenne eine Grenze eurer Beobachtung und die Regel am Rand.\n\n**B · Gespräch über eine andere Bucht.** Auf den Beispielbildern hat jedes Blatt ein eigenes Zeichen. Ist ein Blatt wieder zu sehen, behält es sein Zeichen. Am Dienstag und am Freitag sind jeweils 46 Schwimmblätter zu sehen. Genau 31 Zeichen kommen auf beiden Bildern vor.\n\nEin Kind fragt „Wozu sind die Zeichen gut?“ Es wendet ein „Die Zahl ist gleich geblieben. Also sehen wir genau dieselben Blätter. Bei uns im Schulteich ist das auch so.“ Antworte dem Kind in direkter Rede mit dem Fachwort „Schwimmblatt“. Prüfe den Einwand mit den Zahlen. Wie viele Zeichen vom Dienstag fehlen am Freitag? Frage gezielt nach, wie das Kind seinen Vergleich prüfen könnte.\n\n**C · Nach dem Vortrag.** Vergleiche deinen Papierplan beim Zählen mit deiner digitalen Darstellung aus A beim Vortragen. Was konnte man jeweils gut erkennen, was ging verloren und warum? Was würdest du deshalb beim nächsten Zählen oder Vortragen konkret ändern? Begründe deinen Vorschlag und nenne einen Nachteil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Besuch aus der fünften Klasse**\n\n**Darstellung und Werkzeug:** Ich habe eine Tabellenkalkulation am Computer benutzt (LibreOffice Calc). In Spalte A habe ich „1. Montag“, „2. Montag“, „3. Montag“ und „4. Montag“ eingegeben. In Spalte B stehen daneben 64, 88, 82 und 76.\n\nDaraus habe ich ein **Liniendiagramm mit Punkten** gemacht, weil es um eine Veränderung über die Zeit geht.\n- Die waagerechte Achse heißt „Montag im Juni“ mit den vier Terminen.\n- Die senkrechte Achse heißt „sichtbare Schwimmblätter“ und läuft von 0 bis 100 in Schritten von 20.\n- Die Werte stehen als große Zahlen an den Punkten.\n- Der Verlauf: Von 64 geht die Linie steil hoch auf 88, dann sinkt sie auf 82 und auf 76.\n\n**Begründung:** Eine Linie zeigt den Verlauf, und die Achse beginnt bei null, damit die Höhe ehrlich wirkt. Für die fünfte Klasse im großen Saal sind große Schrift, wenige Termine und Zahlen an den Punkten wichtig. So sieht man auch von hinten, was passiert.\n\n**Anderes Diagramm:** Von 64 bis 88 sind es 24 Blätter, und das ist die halbe Achsenhöhe. Die ganze Achse umfasst also 2 · 24 = 48. Oben steht 100, also muss unten 100 − 48 = **52** stehen. Probe: 88 − 64 = 24, und 24 ist die Hälfte von 48. Das passt.\n\nDer Anstieg wirkt dort **riesig**, weil er die halbe Höhe einnimmt. Bei 0 bis 100 nimmt er nur ein Viertel der Höhe ein (24 von 100). Auf der Achse ab 52 sieht es sogar aus, als hätte sich die Zahl verdreifacht, denn 64 liegt 12 über dem Boden und 88 liegt 36 darüber. In Wirklichkeit ist der Anstieg **+24 Blätter**. Das sind 24 : 64 = 0,375, also 37,5 % mehr. Probe: 64 · 0,375 = 24.\n\n**Kurzvortrag:**\nLiebe Fünftklässler, habt ihr schon einmal gezählt, wie viele Seerosenblätter auf einem Teich liegen? Wir haben gefragt: Wie verändert sich die Zahl der Schwimmblätter im Juni? Ein Schwimmblatt ist ein Blatt der Seerose, das auf der Wasseroberfläche liegt. Wir haben jeden Montag mittags vom Steg aus dasselbe Stück Teich angeschaut. Jedes sichtbare Blatt haben wir auf einem neuen Plan mit einem Punkt markiert. Ein Blatt am Rand zählt nur mit, wenn seine Mitte im Feld liegt. Auf dem Diagramm seht ihr die vier Montage: 64, dann 88, dann 82 und zuletzt 76 Blätter. Die Linie steigt zuerst um 24 Blätter und sinkt danach langsam. Wir deuten das so: Erst waren mehr Blätter zu sehen, später wieder weniger. Warum das so ist, wissen wir nicht. Unsere Grenze: Wir haben nur ein Stück Teich und nur vier Montage angeschaut. Außerdem kann ein Blatt ein anderes verdecken. Deshalb sagen wir nur, was an diesen vier Terminen zu sehen war.\n\n**B · Gespräch über eine andere Bucht**\n\n„Die Zeichen sind wie Namen für jedes einzelne Schwimmblatt. Wenn ein Blatt wieder zu sehen ist, erkennen wir es an seinem Zeichen. Deine Zahl stimmt: Am Dienstag und am Freitag sind es 46 Schwimmblätter. Aber gleiche Zahl heißt nicht, dass es dieselben Blätter sind. Nur 31 Zeichen kommen auf beiden Bildern vor. Vom Dienstag fehlen am Freitag also 46 − 31 = **15** Zeichen, und am Freitag sind 15 Zeichen neu. Probe: 31 + 15 = 46. Nur etwa zwei Drittel der Blätter sind dieselben (31 von 46). Wie könntet ihr bei euch im Schulteich prüfen, ob es dieselben Blätter sind? Habt ihr schon eine Idee, wie man die Blätter an zwei Tagen wiedererkennt?“\n\n**C · Nach dem Vortrag**\n\n- **Papierplan beim Zählen:** Man konnte gut erkennen, **wo** jedes Blatt lag. Jeder Punkt ließ sich einzeln zählen, und die Randregel war klar. Verloren gingen die Größe und die Form der Blätter, weil alle Punkte gleich groß sind. Auch die Entwicklung sieht man auf einem einzelnen Plan nicht.\n- **Digitales Diagramm beim Vortrag:** Man konnte gut erkennen, **wie sich die Zahl über vier Montage verändert**. Der Anstieg und das Absinken sind sofort zu sehen, auch von hinten im Saal. Verloren gingen die Orte der Blätter und die Frage, ob es dieselben Blätter waren. Das Diagramm zeigt nur eine Gesamtzahl pro Tag. Das liegt daran, dass ich alle Punkte eines Plans zu einer Zahl zusammengefasst habe.\n\n**Änderung:** Beim nächsten Zählen würde ich jedes Blatt auf dem Plan mit einer Nummer als Zeichen versehen, wie in B, und die Nummer beim nächsten Termin behalten. Beim Vortrag würde ich neben dem Diagramm die vier Pläne klein nebeneinander zeigen. **Begründung:** Dann sieht die Klasse den Verlauf und kann auch prüfen, ob neue Blätter dazukamen oder alte verschwanden. Die Zahl allein verrät das nicht.\n\n**Nachteil:** Das Nummerieren kostet beim Zählen mehr Zeit. Verdeckte Blätter können leicht falsch zugeordnet werden. Eine Folie mit Diagramm und vier Plänen kann außerdem für Fünftklässler zu voll wirken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**20 von 20 Punkten: bestanden.** „Ein Fenster zum Teich“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| A: Darstellung | 4 / 4 | Werkzeug genannt, Liniendiagramm mit Achsen und Maßstab beschrieben, für Klasse und Saal begründet |\n| A: anderes Diagramm | 4 / 4 | Startwert 52 sauber hergeleitet, stärkeren Eindruck erklärt, tatsächlichen Anstieg von 24 Blättern angegeben |\n| A: Kurzvortrag | 4 / 4 | Von der Frage bis zur Deutung geführt, Schwimmblatt erklärt, Randregel und Grenze genannt |\n| B: Gespräch | 4 / 4 | Einwand mit 31 gemeinsamen Zeichen geprüft, 15 fehlende berechnet, gezielt nachgefragt |\n| C: Medienvergleich | 4 / 4 | Stärken und Grenzen beider Medien, begründete Änderung mit Nachteil |\n\n**Im Vergleich mit der Musterlösung**\n- Dein Weg entspricht ihr in allen wesentlichen Punkten.\n- Sie ergänzt in der Deutung, dass am Ende trotzdem mehr Blätter zu sehen waren als am Anfang (76 statt 64). Das würde deinen Vortrag noch stärker machen.\n- Sie sagt auch deutlich, dass zwischen den Montagen nicht gezählt wurde. Die Linie verbindet nur die Messpunkte, der höchste Wert könnte an einem anderen Tag gelegen haben.\n- Beim Papierplan nennt sie als Stärke, dass man sieht, wo Blätter dicht beieinander lagen. Du hast mit den Orten dasselbe Prinzip genutzt.\n\nAls Nächstes käme **„Trophiestufen im Nahrungsnetz bestimmen“**. Wollen wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+      "expectedStateVersion": 33,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccdc8b8f-05ab-522d-b448-4aeddfa87364",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3f6c296b-afe2-5b19-b9e8-4adfc5236661"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 30.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Trophiestufen im Nahrungsnetz bestimmen\n\nEine **Trophiestufe** ist der Platz eines Lebewesens auf einem Nahrungsweg. Gezählt wird immer beim Produzenten beginnend:\n\n- **Stufe 1:** Produzent (stellt mit Licht selbst Nährstoffe her)\n- **Stufe 2:** Konsument 1. Ordnung (frisst den Produzenten)\n- **Stufe 3:** Konsument 2. Ordnung (frisst den Konsumenten 1. Ordnung) und so weiter\n\n**Beispiel:** Eine Amsel frisst das Fruchtfleisch einer Kirsche:\n\nKirschbaum → Amsel\n\nDie Pfeile zeigen von der Nahrung zum Fresser. Hier ist die Amsel Konsument 1. Ordnung und steht auf Stufe 2.\n\n**Jetzt du:** In derselben Kirsche steckt eine Made, die sich vom Fruchtfleisch ernährt hat. Die Amsel frisst sie mit. Wie sieht dieser Weg aus, und auf welcher Stufe steht die Amsel dabei? Kann beides gleichzeitig stimmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f6c296b-afe2-5b19-b9e8-4adfc5236661",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

@@ -6,31 +6,31 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-Seit dem 25. Dezember 2026 sind alle 167 Bausteine gebaut. Jedes der 410 Lernziele hat eine Lektion mit durchgearbeitetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Weg, Niveau und Abnahme sind für alle Bausteine unabhängig gelesen und bestätigt. Auch den Durchgang im Chat hat jeder Baustein bestanden, einmal mit und einmal ohne AutoPilot. Damit tragen alle 167 Bausteine M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-biologie.json`.
+Seit dem 25. Dezember 2026 sind die ersten 167 Bausteine gebaut, am 26. Dezember kamen 16 dazu, vor allem für Lücken gegenüber den Bildungsstandards für den Mittleren Schulabschluss. Jedes der 450 Lernziele hat eine Lektion mit durchgearbeitetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Weg, Niveau und Abnahme sind für alle Bausteine unabhängig gelesen und bestätigt. Auch den Durchgang im Chat hat jeder Baustein bestanden, einmal mit und einmal ohne AutoPilot. Damit tragen alle 183 Bausteine M9. Was den drei Kursen als Ganzes noch fehlt, steht unter [Punkt 5](#4-reihenfolge). Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-biologie.json`.
 
 | Kursteil | Bausteine | Lernziele |
 | --- | ---: | ---: |
-| Klassen 5 bis 10 | 60 | 159 |
+| Klassen 5 bis 10 | 76 | 199 |
 | E1 und E2 | 16 | 42 |
-| Grundkurs, Q1 bis Q3 | 36 | 90 |
+| Grundkurs, Q1 bis Q3 | 37 | 92 |
 | Leistungskurs-Kern, Q1 bis Q3 | 23 | 50 |
-| Erweiterungen | 32 | 69 |
-| **Summe** | **167** | **410** |
+| Erweiterungen | 31 | 67 |
+| **Summe** | **183** | **450** |
 
 Die Abschlussaufgaben haben 12 oder 20 Punkte und sind ab 10 oder 17 Punkten bestanden.
 
 ## 2. Wie der Kurs aufgebaut ist
 
-Biologie beginnt in Klasse 5 und hat je Klasse zehn Bausteine. Die Klassen 5 bis 10 und die Einführungsphase sind für alle gleich. Ab Q1 wählt man Grundkurs oder Leistungskurs. Neuer Stoff endet in Q3, Q4 gehört der Wiederholung und den Abituraufgaben.
+Biologie beginnt in Klasse 5 und hat je Klasse zehn bis vierzehn Bausteine. Die Klassen 5 bis 10 und die Einführungsphase sind für alle gleich. Ab Q1 wählt man Grundkurs oder Leistungskurs. Neuer Stoff endet in Q3, Q4 gehört der Wiederholung und den Abituraufgaben.
 
 | Klasse | Themen |
 | --- | --- |
 | 5 | Kennzeichen des Lebens, Keimung, Blütenpflanzen, Bäume, Wirbeltiere, Hund und Wolf, Muskeln und Knochen |
-| 6 | Vögel, Fische, Reptilien und Amphibien, Pubertät und Schwangerschaft, Ernährung, Herz und Lunge |
-| 7 | Mikroskop und Zelle, Fotosynthese und Zellatmung, Mikroorganismen, Verdauung und Enzyme |
-| 8 | Blut und Gasaustausch, Insekten, Sinne und Verhalten, Sucht, Lebensraum Wald |
-| 9 | Boden und Kohlenstoff, Verhütung und Familienplanung, Hormone, Infektion und Immunsystem, Gen und Merkmal |
-| 10 | Zellteilung, Vererbung, Mutation, Evolution, Entwicklung des Menschen |
+| 6 | Vögel, Fische, Reptilien und Amphibien, wirbellose Tiere und heimische Arten, Verständigung bei Tieren, Pubertät, Geschlecht und Schwangerschaft, Ernährung, Herz und Lunge |
+| 7 | Sicheres Untersuchen, Mikroskop und Zelle, Wasser und Mineralstoffe in der Pflanze, Fotosynthese und Zellatmung, Mikroorganismen, Pilze, Verdauung und Enzyme |
+| 8 | Blut und Gasaustausch, Insekten, Sinne, Reflexe und Verhalten, Sucht, Lebensraum Wald, Daten auswerten und vortragen |
+| 9 | Boden und Kohlenstoff, Klimawandel, Abwägen und Urteilen, Verhütung und Familienplanung, Hormone und Stress, Infektion und Immunsystem, Gen und Merkmal |
+| 10 | Zellteilung, Vererbung, Mutation, Evolution und Artbildung, Leben in der Erdgeschichte, Entwicklung des Menschen |
 
 | Halbjahr | gemeinsam oder Grundkurs | zusätzlich im Leistungskurs |
 | --- | --- | --- |
@@ -45,6 +45,8 @@ Biologie beginnt in Klasse 5 und hat je Klasse zehn Bausteine. Die Klassen 5 bis
 **Verhalten und Nervenzelle liegen in Q2.** So folgt das Verhalten direkt auf die Evolution, aus der es seinen Sinn bekommt. Stoffwechsel und Ökologie bilden Q3, weil Fotosynthese und Zellatmung den Kohlenstoffkreislauf tragen.
 
 ### Abgleich mit den Bildungsstandards
+
+Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-biologie.requirements.json): 61 für die Klassen 5 bis 10, 87 auf grundlegendem und 28 auf erhöhtem Niveau. Ein unbeteiligtes Modell hat sie für jeden der drei Kurse mit den beiden Dokumenten verglichen. Die Tabellen geben den Überblick.
 
 | Grundlegendes Niveau | Bausteine |
 | --- | --- |
@@ -63,6 +65,7 @@ Biologie beginnt in Klasse 5 und hat je Klasse zehn Bausteine. Die Klassen 5 bis
 | Familienstammbäume, Gentest und Beratung, Gentherapie | Erbgänge und Gentests in Familien · Welche Werte zählen beim Gentest? · Für oder gegen einen Gentest entscheiden · Genetische Beratung zur Gentherapie |
 | Stammbäume, molekularbiologische Homologien | Arten erkennen und Verwandtschaft prüfen · Verwandtschaft aus DNA ablesen |
 | Prinzipien der Evolution, Artbildung, Koevolution, Synthetische Evolutionstheorie | Wie sich der Genpool verändert · Wie Arten einander durch Auslese verändern · Erklärungen für Evolution prüfen · Wann Populationen zu Arten werden · Wie aus einer Affenart zwei werden · Evolution an Elefantendaten prüfen |
+| Abgrenzung der Evolutionstheorie von nicht naturwissenschaftlichen Vorstellungen | Erklärungen für Evolution prüfen · Missbrauch der Evolutionstheorie |
 | Adaptiver Wert von Verhalten, reproduktive Fitness | Kosten und Nutzen von Verhalten · Was sich bei der Balz auszahlt · Warum Katzen sich in Katzenminze wälzen |
 
 | Erhöhtes Niveau, zusätzlich | Bausteine |
@@ -107,6 +110,12 @@ Was sich warum geändert hat und wie es geprüft wurde, steht in der [Übersicht
    - **Für 950 Zeilen fehlt ein passendes Lernziel.** Bei der Zeile steht, was fehlt. Welche Themen das vor allem sind, sagt Abschnitt 6.
    - **Neu gelesen.** 29 Bausteine haben durch geänderte Zieltexte, Lektionen oder Aufgaben einen Teil ihrer Belege verloren. 20 davon wurden ganz oder in den geänderten Teilen neu gelesen, bei den übrigen nur der Weg. Dabei fielen drei Abschlussaufgaben auf, die nicht alles prüften, was die Lernziele verlangen: „Wann läuft das Pferd wieder rund?“, „Die Anzeige im Bootshaus“ und „Ein Tasthaar in Bewegung“. Sie sind ergänzt und danach unabhängig bestätigt. Die betroffenen Durchgänge im Chat sind wiederholt.
 
+5. **Die drei Kurse als Ganzes** ([#669](https://github.com/enpasos/skillpilot/issues/669)). Die Klassen 5 bis 10, der Grundkurs und der Leistungskurs bekommen M8 und M9 jeweils als ganzer Kurs. Was jeder dafür braucht, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+   - **Anforderungen.** Fertig seit dem 26. Dezember 2026. Der Vergleich mit den Bildungsstandards und den Länderthemen ohne Lernziel hat 40 neue Lernziele in [16 neuen Bausteinen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-biologie-20261225-v1/standards-20261226/README.md) ergeben. „Missbrauch der Evolutionstheorie“ gehört jetzt zum Grundkurs, weil die Standards das auf grundlegendem Niveau verlangen.
+   - **Ordner.** Jeder Ordner hat seine Frage in beiden Sprachen. Bei allen bis auf zwölf braucht der letzte Baustein mindestens zwei andere. Sechs Lernziele haben dafür Voraussetzungen dazubekommen, eine Abschlussaufgabe hat eine neue Fassung. Die Bausteine der zwölf übrigen Ordner haben keine gemeinsame Frage. Ob sie aufgelöst werden und ob 17 ältere Aufgaben den Kurs ohne Land verlassen, entscheidet der Product Owner nach der [Liste](https://github.com/enpasos/skillpilot/issues/669#issuecomment-8090496297).
+   - **Vollständige Arbeiten.** Im Bau: je vier Aufgaben für den Grundkurs, den Leistungskurs und den Abschluss nach Klasse 10.
+   - **Karte, Lesung und Weg durch den ganzen Kurs** folgen zuletzt, weil jede Änderung an Titeln, Ordnern oder Voraussetzungen sie ungültig macht.
+
 ### Regeln für die Texte
 
 Zu den Regeln aus [Chemie](m9-chemie.md#was-wir-beim-schreiben-gelernt-haben) kommen für Biologie diese dazu:
@@ -142,7 +151,7 @@ Für die Klassen 5 bis 10 gibt es keine Abituraufgaben. Dort vergleichen die Les
 ## 6. Befunde im Bestand
 
 - **Eine alte Aufgabe ist nicht lösbar.** „Sek-II-Abschlussaufgaben Biologie bearbeiten“ kündigt Material an, das nicht dabei ist. Im Kurs ohne Land fehlt sie deshalb. In den Länderansichten bleibt sie unverändert, bis über sie entschieden ist.
-- **Themen ohne Lernziel.** Mehrere Länder verlangen Themen, die der Kurs noch nicht lehrt. Am häufigsten sind es der Wandel der Lebewesen im Lauf der Erdgeschichte, Verhalten und Verständigung bei Tieren, wirbellose Tiere, Pilze, der Wasser- und Mineralstoffhaushalt der Pflanze, Stress, Sinne und Reflexe sowie heimische Arten. Wie in Chemie sollen daraus eigene Bausteine werden.
+- **Themen einzelner Länder.** Was mehrere Länder verlangten und dem Kurs fehlte, lehren seit dem 26. Dezember 2026 eigene Bausteine, zum Beispiel Pilze, wirbellose Tiere oder das Leben in der Erdgeschichte. Die Zeilen der Länder sind diesen neuen Lernzielen noch nicht zugeordnet. Acht Themen, die nur einzelne Zeilen nennen, haben weiter keinen Baustein: Bau und Keimung von Samen, pflanzliche Gewebe, Belastung im Sport, Vesikeltransport, Feinbau des Muskels, weitere Hormonsysteme, konvergente Entwicklung und Chemosynthese.
 - **Oberstufenziele in der Sekundarstufe I.** In Sachsen, Thüringen, Hamburg und Sachsen-Anhalt verlangen einzelne Zeilen bis Klasse 10 etwas, das bei uns erst ein Lernziel der Oberstufe lehrt. Es ist dort Pflicht, wenn die Zeile die ganze Leistung verlangt. Eigene Lernziele auf dem Niveau der Sekundarstufe I wären besser.
 - **Das Saarland ist nur bis Klasse 6 neu gelesen.** Die amtliche Seite gibt die Lehrpläne ab Klasse 7 nicht für den automatischen Abruf frei. Dort gilt die bisherige Zuordnung, und eine eigene Ansicht für den Leistungskurs und die reine Oberstufe fehlt.
 - **Kleine Bildmängel** bleiben bei 18 Lernzielen stehen, etwa ein Fühler zu viel. Sie stören das Verständnis nicht und werden bei nächster Gelegenheit behoben.

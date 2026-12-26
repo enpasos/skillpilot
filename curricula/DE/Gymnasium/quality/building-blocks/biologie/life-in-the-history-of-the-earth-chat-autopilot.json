@@ -1,0 +1,969 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "e4c26a13-dc25-55e5-bdc7-9a1daf9c2295",
+ "label": "life-in-the-history-of-the-earth",
+ "title": "Leben in der Erdgeschichte",
+ "taskId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+ "contentSha256": "sha256:39b46bc8c54e33c9f0645d34156cb0e854f16b7b57dd7335562ff9c1b3cb22dc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cbbdbb35918145a61389f72c9a688b7393791abbcb872fd81f3217637c5fb00c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-15b3fc9b",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "when-spring-comes-earlier",
+   "different-judgements-on-the-same-intervention",
+   "stress-and-recovery",
+   "hiv-and-preventing-transmission",
+   "when-one-species-becomes-two",
+   "life-in-the-history-of-the-earth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 68,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-15b3fc9b/autopilot/walk-autopilot-transcript-68.json",
+   "finalSha256": "sha256:d397a663bf5e7e1c095512da1947d03f31daa61e5d4ea20096ff8b8e097e4098",
+   "sha256": "sha256:1b34642265e0a77f108bba335f00ff9d951fdc516a07d1e803890974b1f368fa",
+   "bytes": 246212,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "2d451684-6e53-565e-a987-f362da919d2c"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 55,
+   "firstGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+   "chosenBy": "backend",
+   "startedInTurn": 54
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+     "completed": true,
+     "turn": 56,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+     "completed": true,
+     "turn": 60,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+     "completed": true,
+     "turn": 63,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 57,
+   "conversation": 11,
+   "stoppedAtGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 58,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2512387930e3b6b910ed0d2b74152af11dc2d7632ac95c262c0dad86a9248570",
+    "rubricRevision": "sha256:805ef341136c5899ca62af39e30ef5bf25fe24df617c10c95e52c77d62a9c393",
+    "fingerprint": "sha256:d7d1c03593c262466ae729d385a24e2cd5f70da4df8f9db7633af3963f646c3f",
+    "passedAt": "2026-12-26T14:35:51.676911Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 64,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2512387930e3b6b910ed0d2b74152af11dc2d7632ac95c262c0dad86a9248570",
+    "rubricRevision": "sha256:805ef341136c5899ca62af39e30ef5bf25fe24df617c10c95e52c77d62a9c393",
+    "fingerprint": "sha256:d7d1c03593c262466ae729d385a24e2cd5f70da4df8f9db7633af3963f646c3f",
+    "passedAt": "2026-12-26T14:35:51.676911Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+   "toTitle": "Eine Spur unter den Pappeln",
+   "to": {
+    "outside": true
+   },
+   "turn": 67,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 54,
+   "goalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 60,
+   "goalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:33:12.367Z",
+   "endedAt": "2026-12-26T14:33:51.129Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T14:33:51.851Z",
+   "endedAt": "2026-12-26T14:36:31.858Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e3dba699-eca0-514a-8f06-79b4a5db8274": "Fossilien zeitlich einordnen",
+  "e21a05ef-affb-580d-aa04-ae8670e9fbff": "Verwandtschaft in einem Stammbaum ablesen",
+  "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985": "Den Landgang der Wirbeltiere rekonstruieren",
+  "5e812290-8d1d-51be-b873-0c3a55e315c1": "Die Knochen aus dem Flusstal",
+  "8ca7eb8b-3c1c-52de-85c6-09034639cd80": "Eine Spur unter den Pappeln",
+  "ad24991a-e43f-569d-adcf-db8d359cfa04": "Die Fischkartei vom Felssee",
+  "804d7449-c5b5-512f-8f55-a4a6746f678c": "Boden für nachhaltige Lebensmittelproduktion beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.647,
+  "learnerUsd": 0.1494,
+  "totalUsd": 0.7964
+ },
+ "startedAt": "2026-12-26T14:33:12.367Z",
+ "finishedAt": "2026-12-26T14:36:31.858Z",
+ "transcript": [
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die getrennten Becken**\n\n**Variante im Süden**\nIm Süden blieben nach dem Erdrutsch nur wenige Fische übrig, und wer überlebte, war Zufall. Kein Überlebender trug die Variante, also ging sie verloren. Das ist Gendrift, keine Auslese, denn die Variante brachte keinen Nachteil. Je kleiner die Restgruppe, desto stärker wirkt der Zufall. Bei wenigen Fischen kann eine Variante leicht ganz fehlen. In einer großen Gruppe würden fast immer einige Träger übrig bleiben. Während der Trennung konnte sie auch nicht aus dem Norden zurückkommen, weil keine Fische oder Eier ausgetauscht wurden. Eine neue Genvariante könnte im Süden durch eine neue Mutation entstehen.\n\n**Flossenbreite (Rechenweg je Weibchen)**\n- Nord breit: 128 : 40 = 3,2 Nachkommen je Weibchen\n- Nord schmal: 144 : 90 = 1,6\n- Süd breit: 96 : 60 = 1,6\n- Süd schmal: 93 : 30 = 3,1\n\nProbe: 40 · 3,2 = 128, 90 · 1,6 = 144, 60 · 1,6 = 96, 30 · 3,1 = 93. Stimmt.\n\nErwartung im Norden: Breite Flossen haben doppelt so viele erwachsene Nachkommen je Weibchen. Weil die Breite erblich ist, wird die Anlage für breite Flossen von Generation zu Generation häufiger. Die Fische im Norden werden im Schnitt breitflossiger.\nErwartung im Süden: Schmale Flossen haben etwa doppelt so viele Nachkommen (3,1 gegenüber 1,6). Schmale Flossen werden häufiger, die Fische im Süden werden im Schnitt schmalflossiger.\n\nBeurteilung der Strömung: Die Tabelle passt zur Vermutung, dass starke Strömung breite Flossen begünstigt und ruhiges Wasser schmale. Sie belegt es aber nicht. Sie zeigt nur, dass die Fische mit der jeweiligen Flossenbreite mehr erwachsene Nachkommen hatten. Warum, steht nicht darin. Andere Unterschiede zwischen den Becken, etwa Nahrung, Feinde oder Wassertemperatur, könnten mitwirken. Außerdem fehlt ein Vergleich, bei dem nur die Strömung verändert wird.\n\n**Die Kartei nach der Vereinigung**\nFehlender Wert: 185 − 94 − 91 = 0. Probe: 94 + 91 + 0 = 185, und 110 + 105 + 86 = 301. Das passt.\nIm beschädigten Feld muss also 0 stehen.\n\nVergleich: Bei beiden Nord-Fischen hatten 94 von 110 Nachwuchs, das sind etwa 85 %. Bei beiden Süd-Fischen waren es 91 von 105, etwa 87 %. Bei den gemischten Paaren hatten 0 von 86 Nachwuchs, also 0 %. Gemischte Paare bekommen in dieser Kartei also keinen eigenen Nachwuchs, innerhalb der Gruppen klappt es fast immer. Die Gruppen pflanzen sich also nicht miteinander fort.\n\nStärke des Befunds: Nach dem einfachen Artbegriff (Arten sind Fortpflanzungsgemeinschaften, die miteinander fruchtbaren Nachwuchs haben) stützt der Befund die Vermutung von zwei Arten stark. Das Muster wiederholte sich über viele Jahrgänge und alle Fische hatten Gelegenheit zur Fortpflanzung.\n\nGrenze: Die Kartei sagt nicht, warum es keinen Nachwuchs gibt. Es könnte an Paarungsverhalten, Befruchtung, Entwicklung oder Unfruchtbarkeit der Jungen liegen. Außerdem erfasst sie nur eine Generation von Mischpaaren, nicht die Fruchtbarkeit ihrer Jungen.\n\n**B · Die Notiz zum Seitenbach**\n\n**Satz 1: „Die Hitze hat die Variante oben erst hervorgebracht, weil die Fische sie brauchten.“**\nDas ist falsch. Die Variante war schon bei der Trennung vorhanden, in beiden Gruppen bei 10 von 100 Fischen. Erst danach wurde das Wasser oben wärmer. Die Wärme hat die Variante also nicht erzeugt, und Bedarf lässt keine passenden Gene entstehen. Zuerst war die Variante da, dann kam die Wärme, dann folgte die Auslese: Oben hatten Träger mehr erwachsene Nachkommen und gaben die Variante häufiger weiter. Deshalb stieg der Anteil von 10 auf 70 von 100. Unten blieb es kühl, Träger hatten keinen Vorteil, und der Anteil blieb ungefähr gleich (11 von 100). Der Unterschied entstand durch Auslese oben, und das Wehr verhinderte, dass die Variante unten durch Austausch ebenfalls häufiger wurde.\n\n**Satz 2: „Deshalb sind jetzt zwei Arten entstanden.“**\nDas ist nicht gerechtfertigt. Die Fische aus beiden Gruppen paaren sich und ihre Nachkommen sind in der Regel fruchtbar. Nach dem einfachen Artbegriff sind sie also weiterhin eine Fortpflanzungsgemeinschaft und damit eine Art. Der Unterschied bei der Variante (70 gegenüber 11 von 100) zeigt nur, dass sich die Häufigkeit einer Genvariante unterschiedlich entwickelt hat. Eine Gruppe kann sich in einem Merkmal unterscheiden und trotzdem zur selben Art gehören. Weil sich die Gruppen wieder mischen, kann die Variante sich sogar wieder ausgleichen. Zwei Arten wären es erst, wenn der Austausch von Erbanlagen dauerhaft ausbliebe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 19,5 von 20 Punkten 🎉\n\nDie Bestehensgrenze lag bei 17 Punkten. **„Die Fischkartei vom Felssee“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Kriterium | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1: Verlust der Variante | 4 / 4 | Zufall, Größe der Restgruppe, kein Austausch und Mutation als Quelle neuer Varianten |\n| A2: Flossenbreite | 4 / 4 | Vergleich je Weibchen, Vererbung, gegenläufige Entwicklung und die Strömung als nicht belegte Ursache |\n| A3: Kartei und Artfrage | 3,5 / 4 | 0 richtig berechnet und „zwei Arten“ stark gestützt, aber die Zeile der gemischten Herkunft falsch gelesen |\n| B1: Entstehung der Variante | 4 / 4 | Zeitliche Abfolge, Auslese oben, kein Vorteil unten |\n| B2: Zwei Arten im Bach? | 4 / 4 | Mit fruchtbaren Nachkommen zurückgewiesen; der Unterschied in der Häufigkeit reicht nicht |\n\n### Der Lesefehler in A3\n\nDie 86 Fische „Nord und Süd“ sind **nicht die gemischten Paare, sondern deren Kinder**. Die Tabelle ordnet jeden Fisch nach der Herkunft seiner Eltern.\n\n- Gemischte Paare bekamen also durchaus Nachwuchs, der erwachsen wurde.\n- Erst diese 86 Nachkommen hatten selbst **keinen** Nachwuchs.\n- Damit scheiden fehlende Paarung, Befruchtung oder Entwicklung als Erklärung aus. Offen bleibt, warum die Mischlinge sich nicht fortpflanzten, zum Beispiel weil sie keine funktionsfähigen Keimzellen bilden konnten.\n- Die Kartei zeigt also gerade die Fruchtbarkeit der Jungen, die du als fehlend genannt hattest.\n\nDein Schluss auf zwei Arten bleibt richtig, denn über die Mischlinge gelangt keine Erbinformation weiter. Den halben Punkt für die Grenze der Kartei habe ich abgezogen, weil deine Ausführung dazu auf diesem Missverständnis beruht.\n\nDas ist derselbe Unterschied, den du bei den Käfern richtig erklärt hast: Schlüpfen oder Erwachsenwerden heißt noch nicht, selbst fruchtbar zu sein.\n\nAls Nächstes käme **„Fossilien zeitlich einordnen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+      "expectedStateVersion": 34,
+      "language": "de",
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad24991a-e43f-569d-adcf-db8d359cfa04",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28,
+    "learner": 15.1
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Fossilien zeitlich einordnen**\n\nDu findest an zwei weit entfernten Orten Gestein mit Fossilien. Welche Schicht ist älter? Dabei helfen **Leitfossilien**: Arten, die weit verbreitet, häufig und gut zu erkennen waren und nur *kurze Zeit* gelebt haben. Liegt ein solches Fossil noch in seiner ursprünglichen Schicht, verrät es, aus welchem Zeitraum die Schicht stammt.\n\nProbier es an diesem Fall aus:\n\n### Ein Zahn in der Felswand\n\nAn einer Küste steckt in einer unteren Schicht der Zahn eines ausgestorbenen Meeresreptils. Weiter oben liegt ein Knochen eines frühen Wals. Die Schichten liegen noch wie bei ihrer Entstehung. Kein Fund wurde umgelagert. Die Fundorte und Schichtdaten sind erfunden.\n\nBeim Zahn liegt Leitfossil R. Weiter im Landesinneren findest du R und S in derselben dünnen Schicht. Gehe davon aus, dass die Funde jeder Schicht gleich alt sind. Beim Walknochen liegt Leitfossil W.\n\n| Art | Vorkommen in Millionen Jahren vor heute |\n| --- | --- |\n| R | 72 bis 68 |\n| S | 70 bis 67 |\n| W | 49 bis 47 |\n\n1. Wie genau kannst du die Schicht im Landesinneren datieren?\n2. Lässt sie sich sicher vor oder nach der Schicht mit dem Zahn einordnen? Begründe.\n3. Vor etwa 66 Millionen Jahren starben alle Dinosaurier außer den Vögeln aus. Ordne dieses Ereignis, den Fund des Meeresreptils und den des frühen Wals mit ihren Zeiten auf einer Zeitachse von alt nach jung. Du kannst die Zeitachse in Worten beschreiben. Was an der Felswand passt dazu?\n\nSchreib einfach deine Gedanken auf, auch wenn du noch unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir gern zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e21a05ef-affb-580d-aa04-ae8670e9fbff"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Gedanken dazu:\n\n1. Die Schicht im Landesinneren enthält R und S. R lebte von 72 bis 68 Mio. Jahren, S von 70 bis 67. Beide gleichzeitig gab es nur im Überlappungsbereich: 70 bis 68 Mio. Jahre vor heute. Die Schicht ist also etwa 70 bis 68 Mio. Jahre alt, das sind ungefähr 2 Mio. Jahre Spielraum.\n\n2. Nein, nicht sicher. Beim Zahn ist nur R bekannt, also 72 bis 68 Mio. Jahre. Der Bereich 70 bis 68 liegt komplett darin. Die Schicht im Landesinneren kann deshalb gleich alt sein, etwas älter oder etwas jünger. Mit diesen Daten kann ich das nicht entscheiden. Dafür müsste ich wissen, wie genau der Zahn innerhalb von 72 bis 68 liegt.\n\n3. Die Zeitachse von alt nach jung sieht so aus:\n- 72 bis 68 Mio. Jahre: Meeresreptil (Zahn mit R)\n- 66 Mio. Jahre: Aussterben der Dinosaurier\n- 49 bis 47 Mio. Jahre: früher Wal (W)\n\nDas passt zur Felswand: Der Zahn liegt unten, also in der älteren Schicht, und der Walknochen liegt oben in der jüngeren. Der Zahn stammt aus der Zeit vor dem Aussterben der Dinosaurier, der Wal aus der Zeit danach. Zwischen den beiden Schichten fehlen etwa 19 Mio. Jahre (68 bis 49), entweder wurde in der Zeit nichts abgelagert oder die Schichten wurden abgetragen.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Fossilien zeitlich einordnen“ ist gemeistert und gespeichert.** 🎉\n\n- **Datierung:** Du hast richtig die gemeinsame Zeit von R und S bestimmt, also 70 bis 68 Mio. Jahre.\n- **Vergleich der Schichten:** Du hast erkannt, dass dieser Bereich ganz in dem von R liegt. Deshalb bleibt offen, welche der beiden Schichten älter ist.\n- **Zeitachse:** Die Reihenfolge Meeresreptil, Aussterben, früher Wal stimmt und passt dazu, dass der Zahn unten und der Walknochen oben liegt.\n\n**Eine Korrektur zu deinem letzten Satz:** Dass Gestein aus der Zwischenzeit fehlt, kannst du aus den Angaben nicht schließen. „Weiter oben“ heißt nicht „direkt darüber“. Zwischen den beiden Funden können weitere Schichten liegen, die genau aus dieser Zeit stammen. Auch die 19 Mio. Jahre sind nur der kleinstmögliche Abstand (68 bis 49). Nach den Daten können es bis zu 25 Mio. Jahre sein (72 bis 47).\n\nAls Nächstes käme **„Verwandtschaft in einem Stammbaum ablesen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Fossilien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e3dba699-eca0-514a-8f06-79b4a5db8274",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt zu den Fossilien ist gespeichert.\n\nWenn du weiterlernen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verwandtschaft in einem Stammbaum ablesen\n\nDu bist im Abschnitt „Leben in der Erdgeschichte“. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Sonst steigen wir so ein:\n\n**Ein Reiher watet an einem Krokodil vorbei. Am Ufer sitzt eine Katze. Ist der Reiher näher mit dem Krokodil oder mit der Katze verwandt?**\n\nSchreib deine Vermutung und, wenn du magst, woran du das festmachst. Raten ist erlaubt. Wenn dir Stammbäume noch neu sind, sag „erklär's mir“, dann zeige ich dir zuerst, wie man sie liest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Reiher ist näher mit dem Krokodil verwandt. Beide legen Eier und haben Schuppen oder schuppige Beine, die Katze hat dagegen Fell und säugt ihre Jungen. Aber ich bin mir nicht ganz sicher, denn Reiher und Krokodil sehen ziemlich unterschiedlich aus.",
+   "coach": [
+    "Deine Vermutung stimmt: Der Reiher ist näher mit dem Krokodil verwandt. Und dein Zweifel ist gut, denn **wie ähnlich zwei Tiere aussehen, entscheidet nicht darüber.**\n\nAuch beim Eierlegen lohnt ein zweiter Blick: Schon der gemeinsame Vorfahr aller drei Tiere legte Eier. Ein so altes Merkmal verrät nicht, welche zwei enger zusammengehören. Aussagekräftig ist ein **neues** Merkmal, das erst auf dem gemeinsamen Ast von zwei Arten entstanden ist.\n\n**So liest du den Baum** in Klammerschreibweise:\n\n(Katze, (Krokodil, Reiher))\n\n- **Äußere Klammer:** Zuerst trennt sich die Linie der Katze von der gemeinsamen Linie der beiden anderen.\n- **Innere Klammer:** Erst später teilt sich diese Linie in Krokodil und Reiher.\n- Jede Verzweigung steht für einen **gemeinsamen Vorfahren**. Je jünger er ist, desto näher die Verwandtschaft.\n- Die Reihenfolge links und rechts ist egal: ((Reiher, Krokodil), Katze) sagt dasselbe.\n- Das Krokodil ist **keine Vorstufe** des Reihers. Beide Linien haben sich seit der Trennung eigenständig weiterentwickelt.\n\n**Jetzt du, mit neuen Tieren.** Eine Klasse hat für ihr Aquarium zwei Vorschläge für einen Stammbaum heutiger Tiere:\n\n- **Erste Fassung:** (Lungenfisch, (Molch, (Igel, Schildkröte)))\n- **Zweite Fassung:** (((Schildkröte, Igel), Molch), Lungenfisch)\n\n1. Zeigen beide Fassungen dieselben Verzweigungen? Beschreibe die Aufteilungen von der ältesten bis zur jüngsten.\n2. Teilt der Molch mit dem Lungenfisch oder mit dem Igel einen jüngeren gemeinsamen Vorfahren? Begründe an den Klammern.\n3. Auf einem Schild steht: „Aus dem heutigen Lungenfisch wurde der Molch.“ Erkläre die Verwandtschaft der beiden Tiere auf einem neuen Schild in einem Satz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Dieselben Verzweigungen?**\nJa, beide Fassungen zeigen dieselben Verzweigungen, nur die Reihenfolge links und rechts ist anders. Von der ältesten zur jüngsten Aufteilung:\n- Zuerst trennt sich die Linie des Lungenfischs von der gemeinsamen Linie aller anderen.\n- Dann trennt sich der Molch von der gemeinsamen Linie von Igel und Schildkröte.\n- Zuletzt teilen sich Igel und Schildkröte.\n\n**2. Molch: Lungenfisch oder Igel?**\nDer Molch teilt mit dem Igel einen jüngeren gemeinsamen Vorfahren. In der ersten Fassung steht (Molch, (Igel, Schildkröte)): Molch, Igel und Schildkröte hängen in einer Klammer zusammen, in der der Lungenfisch fehlt. Der Lungenfisch kommt erst in der äußeren Klammer dazu, also ist sein gemeinsamer Vorfahre mit dem Molch älter.\n\n**3. Neues Schild:**\n„Lungenfisch und Molch haben einen gemeinsamen Vorfahren, der vor sehr langer Zeit lebte, und beide Linien haben sich seitdem eigenständig weiterentwickelt, der Molch stammt also nicht vom heutigen Lungenfisch ab.\"",
+   "coach": [
+    "**Alle drei Antworten sind richtig. Damit ist „Verwandtschaft in einem Stammbaum ablesen“ aus meiner Sicht gemeistert und gespeichert.** 🎉\n\n- **Verzweigungen:** Du hast erkannt, dass vertauschte Seiten nichts ändern, und die drei Aufteilungen in der richtigen Reihenfolge genannt.\n- **Molch und Igel:** Deine Begründung über die Klammer, in der der Lungenfisch fehlt, trifft genau den Kern.\n- **Schild:** Du hast klar gesagt, dass der Molch nicht vom heutigen Lungenfisch abstammt, sondern beide sich seit ihrem gemeinsamen Vorfahren eigenständig entwickelt haben.\n\nAls Nächstes käme **„Den Landgang der Wirbeltiere rekonstruieren“**. Da geht es unter anderem um die Frage, was ein Fisch mit einer Art Handgelenk verrät.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Stammbaum?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e21a05ef-affb-580d-aa04-ae8670e9fbff",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Landgang der Wirbeltiere rekonstruieren\n\n**Ein Fisch mit Handgelenk?** In Kanada fand man den versteinerten Fisch *Tiktaalik roseae*, etwa 375 Millionen Jahre alt. Seine Brustflosse ließ sich offenbar ähnlich abwinkeln wie eine Hand.\n\nVergleich seine Brustflosse einmal mit dem Vorderbein eines Bären, jeweils von der Schulter aus nach außen:\n\n| | Tiktaalik (Brustflosse) | Bär (Vorderbein) |\n|---|---|---|\n| zuerst | ein Knochen | ein Knochen |\n| dann | zwei Knochen nebeneinander | zwei Knochen nebeneinander |\n| danach | kleinere, beweglich verbundene Knochen | Handgelenkknochen |\n| am Ende | Flossenstrahlen (dünne Stäbe) | Mittelhand- und Fingerknochen |\n\n**Was meinst du:** Was an dieser Flosse passt noch zu einem Fisch, was erinnert schon an ein Landtier? Und beweist der Fund, dass Tiktaalik unser direkter Vorfahr war?\n\nEine erste Vermutung genügt. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach „erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Flossenstrahlen am Ende und das Leben im Wasser passen noch zu einem Fisch. An ein Landtier erinnern der Aufbau aus einem Knochen, dann zwei Knochen und die beweglich verbundenen Knochen, die wie ein Handgelenk wirken. Direkter Vorfahre war Tiktaalik vermutlich nicht, denn der Fund zeigt nur, dass es solche Übergangsmerkmale gab. Er könnte auch ein Verwandter der Vorfahren gewesen sein, ähnlich wie beim Stammbaum vorhin.",
+   "coach": [
+    "Das ist sehr gut, auch die Verbindung zum Stammbaum.\n\n- **Fisch:** Flossenstrahlen und Leben im Wasser, richtig.\n- **Richtung Landtier:** die Abfolge „ein Knochen, zwei Knochen“ und das bewegliche, handgelenkartige Stück. Damit konnte sich der Fisch wohl am Grund abstützen, also **noch im Wasser**.\n- **Vorfahre:** Genau. Diese Mischung macht Tiktaalik zu einer **Übergangsform**, er kann aber auf einem Seitenast stehen.\n\nDer gemeinsame Bau stützt die Vermutung, dass sich Beine aus Flossen entwickelt haben. Dafür musste kein Fisch an Land „wollen“: Konnten sich manche erblich bedingt besser abstützen und hatten deshalb mehr Nachkommen, breiteten sich diese Varianten über viele Generationen aus.\n\n**Jetzt prüfst du selbst eine Hypothese an einem neuen Fund.**\n\nIm Inneren der Brustflosse des fossilen Fisches *Elpistostege watsoni* entdeckte ein Team Knochen in Reihen. Einige Reihen sehen aus wie die Glieder einzelner Finger. Am Rand saßen Flossenstrahlen. Beim heutigen Fischotter enden die Vorderbeine in Pfoten. Jeder Finger enthält eine Reihe kleiner Knochen. Zwischen den Fingern spannen sich Schwimmhäute.\n\n1. Vergleiche das Ende der Gliedmaße bei beiden Tieren. Woran erkennst du im Fisch eine Übergangsform?\n2. Eine Vermutung lautet, dass die Finger des Fischotters auf Knochenreihen in den Flossen seiner fischartigen Vorfahren zurückgehen. In einem Vergleichsmodell entstanden solche Reihen in Flossen und in Pfoten unabhängig voneinander. Wie gut passt der Fund zu den beiden Erklärungen?\n3. Ein Museum möchte den Fisch beim Gehen an Land zeigen. Reichen die Reihen dafür aus? Nenne einen weiteren Befund, der die Deutung stützen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ende der Gliedmaße vergleichen**\nBeim Fischotter enden die Vorderbeine in Pfoten mit Fingern aus Reihen kleiner Knochen, dazwischen Schwimmhäute. Bei Elpistostege liegen im Inneren der Flosse ebenfalls Knochen in Reihen, einige wie Fingerglieder. Am Rand sitzen aber noch Flossenstrahlen. Das ist die Mischung: Fingerartige Knochenreihen (wie Landtiere) und Flossenstrahlen (wie Fische). Daran erkenne ich die Übergangsform.\n\n**2. Zwei Erklärungen prüfen**\n- **Erklärung A (Finger gehen auf Knochenreihen in Flossen der fischartigen Vorfahren zurück):** Der Fund passt gut. Er zeigt genau so eine Vorstufe: Knochenreihen in einer Flosse, bevor es richtige Füße gab.\n- **Erklärung B (Reihen sind in Flossen und Pfoten unabhängig entstanden):** Der Fund passt schlechter. Dass die Reihen so ähnlich aufgebaut sind wie Finger, wäre dann ein ziemlicher Zufall. Ganz ausgeschlossen ist B aber nicht, denn ein einzelner Fund beweist nichts sicher.\n\nAlso stützt der Fund A deutlich mehr als B.\n\n**3. Museum: Fisch beim Gehen?**\nDie Reihen reichen dafür nicht aus. Sie zeigen nur, dass der Bau der Flosse an Finger erinnert. Ob das Tier damit am Land lief oder sich nur im Flachwasser am Grund abstützte, folgt daraus nicht. Ein weiterer Befund, der die Deutung stützen würde: kräftige Schulter- und Beckenknochen mit Ansatzstellen für Muskeln, die ein Körpergewicht tragen könnten. Auch versteinerte Fußspuren im Boden würden helfen, wenn man sie dem Tier zuordnen kann.",
+   "coach": [
+    "**Alle drei Teile sind gut gelöst. „Den Landgang der Wirbeltiere rekonstruieren“ ist damit aus meiner Sicht gemeistert und gespeichert.** 🎉\n\n- **Vergleich:** Du hast die fingerähnlichen Reihen und die Flossenstrahlen klar als Mischung erkannt, die den Fisch zur Übergangsform macht.\n- **Zwei Erklärungen:** Stark, dass du A als besser gestützt bewertest und B trotzdem nicht ausschließt.\n- **Museum:** Du trennst sauber zwischen dem, was der Fund zeigt, und dem, was er nicht belegt. Deine weiteren Befunde passen zur Frage.\n\nAls Nächstes käme die Prüfungsaufgabe **„Die Knochen aus dem Flusstal“** mit maximal 12 Punkten. Sie läuft wie eine Klassenarbeit: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal ab. Die Rückmeldung kommt danach.\n\nMöchtest du jetzt damit starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6e06d3ed-30c8-5ec2-ab8e-08fe03eb8985",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Knochen aus dem Flusstal\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib deine Lösung vollständig in einem Mal ab.\n\n---\n\n### A. Funde im Tal\n\nDie Fundstellen, die fossilen Arten und die Daten sind erfunden. An jedem Ort wurden alle Funde gleichzeitig in einer dünnen Schicht eingebettet und nie umgelagert. Die Tabelle zeigt, wann die Leitfossilarten lebten. Alle Zeiten sind in Millionen Jahren vor heute angegeben.\n\n| Ort | Leitfossilien | Wirbeltier und Bau der hinteren Gliedmaßen |\n| --- | --- | --- |\n| Wald | L von 368 bis 364 | F hat Hinterbeine mit Zehen. Von dort reicht eine Kette fest verbundener Knochen bis zur Wirbelsäule. |\n| Bach | M von 383 bis 379 | K hat Bauchflossen mit Flossenstrahlen und ein kleines Becken. |\n| Hang | N von 381 bis 376 und P von 378 bis 374 | T hat Bauchflossen mit Flossenstrahlen und ein großes Becken mit einem kräftigen Hüftgelenk. |\n\nOrdne die Schichten auf einer Zeitachse von alt nach jung. Du kannst sie in Worten beschreiben. Trage zu jeder Schicht den Fund mit einem Merkmal der Gliedmaßen ein. Begründe die Reihenfolge mit den Leitfossilien. Wie genau kannst du die Schicht am Hang datieren?\n\nBei K und T liegt das Becken frei in der Muskulatur. Am Skelettmodell eines heutigen Dachses hat sich die Verbindung zwischen zwei Teilen des Skeletts gelöst. Gibt es sie links und rechts, ist sie auf beiden Seiten offen. Drückst du das Hinterbein an den Zehen nach oben, hebt sich das Becken mit. Die Wirbelsäule bleibt liegen.\n\nWelche Verbindung musst du wiederherstellen, damit die Kraft bis zur Wirbelsäule gelangt? Begründe deine Antwort mit der Bewegung am Modell. Vergleiche dazu die Bauchflossen von K und T mit dem Hinterbein des Dachses. Wie weit können die Knochen und Gelenke bei diesem Bau jeweils Kraft übertragen? Welcher Fund zeigt schon den ganzen Weg bis zur Wirbelsäule?\n\nBei T und F ragt an derselben Stelle des Beckens ein kleiner Knochenhaken hervor. Er fehlt bei K und bei entfernteren Verwandten. Im Modell entstand der Haken einmal neu und blieb bei allen Nachkommen erhalten.\n\nPrüfe die Vermutung, dass die Übergangsform T näher mit K als mit F verwandt ist. Welcher Befund entscheidet im Modell? Erkläre auch, warum man zunächst auf K kommen könnte.\n\n### B. Ein Text für den Naturpfad\n\nEin vereinfachter Stammbaum heutiger Arten lautet:\n\n(Wels, ((Erdkröte, Laubfrosch), (Gecko, Turmfalke)))\n\nIm Entwurf steht: „Die Erdkröte ist mit dem Gecko genauso nah verwandt wie mit dem Turmfalken. Sie ist also die Vorstufe beider Arten.“\n\nWelche Aussage stimmt, welche nicht? Begründe am Stammbaum. Wo liegt der letzte gemeinsame Vorfahr der Erdkröte mit dem Gecko, wo der mit dem Turmfalken? Beschreibe, in welcher Reihenfolge sich die Linien von Erdkröte, Gecko und Turmfalke getrennt haben. Welche Arten bilden im Baum Paare nächster Verwandter?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Funde im Tal**\n\n**Zeitachse (alt nach jung)**\n- Am ältesten ist die Schicht am **Bach** (M: 383 bis 379). Fund K hat Bauchflossen mit Flossenstrahlen und ein kleines Becken.\n- Danach folgt die Schicht am **Hang** (N: 381 bis 376 und P: 378 bis 374). Fund T hat Bauchflossen mit Flossenstrahlen und ein großes Becken mit kräftigem Hüftgelenk.\n- Am jüngsten ist die Schicht im **Wald** (L: 368 bis 364). Fund F hat Hinterbeine mit Zehen und eine feste Knochenkette bis zur Wirbelsäule.\n\n**Begründung:** Alle Funde eines Ortes wurden gleichzeitig eingebettet. Die Schicht muss also in die Zeit fallen, in der alle ihre Leitfossilien gleichzeitig lebten.\n- Bach: 383 bis 379.\n- Hang: N und P überlappen sich nur von 378 bis 376.\n- Wald: 368 bis 364.\n\nBach liegt vor dem Hang (379 ist älter als 378), und der Hang liegt klar vor dem Wald.\n\n**Genauigkeit am Hang:** Ich kann ihn nur auf **378 bis 376 Millionen Jahre** eingrenzen, also auf ein Fenster von etwa 2 Millionen Jahren. Das ist genauer als jede Art allein (N: 5, P: 4 Millionen Jahre).\n\n**Fehlende Verbindung**\nAm Modell hebt sich das Becken mit, wenn ich das Bein anhebe, und die Wirbelsäule bleibt liegen. Die Kraft kommt also bis zum Becken, geht aber nicht weiter. Wiederherstellen muss ich die **Verbindung zwischen Becken und Wirbelsäule**, links und rechts. Der Dachs hat dort eine feste Knochenverbindung (am Kreuzbein).\n\n**Vergleich:**\n- **K:** Die Flossenstrahlen übertragen Kraft nur bis zum kleinen Becken. Dieses liegt frei in der Muskulatur, deshalb gelangt keine Kraft zur Wirbelsäule.\n- **T:** Das Hüftgelenk ist kräftig, die Kraft geht also von der Flosse sicher ins große Becken. Auch T hat aber ein freies Becken, daher endet der Weg dort.\n- **F:** Zehen und Beinknochen führen über das Becken und die feste Knochenkette bis zur Wirbelsäule. **Nur F zeigt den ganzen Weg** bis zur Wirbelsäule, ähnlich wie beim Dachs.\n\n**Knochenhaken: Ist T näher mit K als mit F verwandt?**\nDie Vermutung ist nach dem Befund falsch. **Entscheidend ist der Haken.** Er entstand im Modell einmal neu und blieb bei allen Nachkommen erhalten. T und F haben ihn, K nicht. Er entstand also auf dem gemeinsamen Ast von T und F. T und F teilen daher einen jüngeren gemeinsamen Vorfahren, und der Baum lautet (K, (T, F)). T ist näher mit F verwandt.\n\n**Warum man zunächst auf K kommt:** K und T sehen sich ähnlich, denn beide haben Bauchflossen mit Flossenstrahlen und ein freies Becken. Außerdem liegen sie zeitlich dicht beieinander. Das sind aber alte Merkmale, die schon der gemeinsame Vorfahr aller drei hatte. Sie sagen nichts über engere Verwandtschaft. Ein neues gemeinsames Merkmal wie der Haken ist aussagekräftig.\n\n**B. Text für den Naturpfad**\n\nStammbaum: (Wels, ((Erdkröte, Laubfrosch), (Gecko, Turmfalke)))\n\n**Was stimmt:** „Die Erdkröte ist mit dem Gecko genauso nah verwandt wie mit dem Turmfalken.“ Das ist richtig. Gecko und Turmfalke bilden eine Klammer, und die Erdkröte steht in der anderen Klammer. Der letzte gemeinsame Vorfahr der Erdkröte mit dem Gecko ist derselbe wie der mit dem Turmfalken. Er liegt an der Verzweigung, an der sich die Linie (Erdkröte, Laubfrosch) von der Linie (Gecko, Turmfalke) trennt.\n\n**Was nicht stimmt:** „Sie ist also die Vorstufe beider Arten.“ Die Erdkröte ist eine heutige Art und keine Vorstufe. Sie und die anderen Linien haben sich seit dem gemeinsamen Vorfahren eigenständig weiterentwickelt. Der gemeinsame Vorfahr war keine heutige Art.\n\n**Reihenfolge der Trennungen:**\n1. Zuerst trennt sich der Wels von der gemeinsamen Linie aller anderen.\n2. Dann trennt sich die Linie von Erdkröte und Laubfrosch von der Linie von Gecko und Turmfalke. Erdkröte, Gecko und Turmfalke haben dabei **noch einen gemeinsamen Vorfahren**.\n3. Zuletzt teilen sich Gecko und Turmfalke, unabhängig davon auch Erdkröte und Laubfrosch.\n\nDie Erdkröte trennt sich also zuerst von der gemeinsamen Linie von Gecko und Turmfalke. Danach trennen sich Gecko und Turmfalke.\n\n**Paare nächster Verwandter:** Erdkröte und Laubfrosch sowie Gecko und Turmfalke.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden 🎉\n\nDie Bestehensgrenze lag bei 10 Punkten. **„Die Knochen aus dem Flusstal“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| Zeitachse | 3/3 | Reihenfolge K, T, F mit Leitfossilien begründet, den Hang auf 378 bis 376 Millionen Jahre eingegrenzt und zu jedem Fund ein Merkmal genannt |\n| Kraftweg | 3/3 | Aus der Bewegung am Modell auf die Verbindung zwischen Becken und Wirbelsäule geschlossen und F als Fund mit dem ganzen Weg genannt |\n| Verwandtschaft | 3/3 | Die Vermutung mit dem Haken widerlegt und erklärt, warum die ähnlichen Flossen täuschen |\n| Naturpfad-Text | 3/3 | Beide Aussagen richtig beurteilt, die Verzweigungen geordnet und beide Paare genannt |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht denselben Weg wie du. Eine Feinheit zu K und T: Die Kraft endet bei beiden am Becken, bei T aber schon über ein kräftiges Hüftgelenk an einem großen Becken. Das kräftige Gelenk allein reicht also noch nicht zum Gehen, entscheidend ist der Anschluss an die Wirbelsäule.\n\nDamit hast du in deinem aktuellen Lernbereich **alle 21 Ziele geschafft**. Soll ich dir zeigen, welche Lernbereiche du als Nächstes wählen kannst, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+      "expectedStateVersion": 38,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e812290-8d1d-51be-b873-0c3a55e315c1",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 22.4
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Du schreibst, dass ein kräftiges Hüftgelenk allein noch nicht zum Gehen reicht. Heißt das, T konnte sich trotz des großen Beckens nur im Wasser abstützen und noch nicht an Land laufen?\n\nDanach möchte ich gern weiterlernen und gucken, welche Lernbereiche ich als Nächstes wählen kann.",
+   "coach": [
+    "**Nein, so weit kann man nicht gehen.** Der Befund zeigt nicht, dass T an Land laufen *konnte*. Er beweist aber auch nicht, dass T sich *nur* im Wasser abgestützt hat. Meine Formulierung „reicht noch nicht zum Gehen“ war etwas zu knapp.\n\n- **Was dafür spricht, dass T sich abstützen oder abstoßen konnte:** das große Becken und das kräftige Hüftgelenk.\n- **Was gegen richtiges Gehen an Land spricht:** Ohne Verbindung zur Wirbelsäule können die Hinterflossen den Körper schlecht tragen. Außerdem sind es noch Flossen mit Strahlen, keine Beine mit Zehen.\n- **Was offen bleibt:** Ob T sich etwa im Flachwasser oder im Schlamm mit den Hinterflossen abgestoßen hat, lässt sich aus den Knochen allein nicht sicher sagen.\n\nAm saubersten ist also: „T konnte sich wohl kräftiger abstoßen als K, **Gehen an Land ist aber nicht belegt**.“\n\n**Zum Weiterlernen kannst du wählen:**\n\n- **Klasse 9**\n- **Klasse 10**\n- **Infektionen abwehren** (ein enger umrissenes Thema)\n- **Sekundarstufe I** (der ganze Stoff, ohne Einschränkung)\n\nWelchen Bereich möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir! Dann merke ich mir: T konnte sich wohl kräftiger abstoßen als K, aber Gehen an Land ist nicht belegt.\n\nVon den Bereichen nehme ich **Klasse 9**, weil sie als Erstes genannt ist. Du hast keinen davon besonders empfohlen. Ich möchte gern damit weiterlernen.",
+   "coach": [
+    "Dein Merksatz passt genau. **Klasse 9** ist jetzt eingestellt.\n\nDein aktives Lernziel: Eine Spur unter den Pappeln\n\nDas ist direkt eine **Prüfungsaufgabe mit maximal 20 Punkten**, und für Teil C musst du selbst etwas beobachten (am Weg oder in einem Pflanzkasten, bei Tageslicht). Du kannst dir also Zeit nehmen und gibst am Ende **alles auf einmal** ab. Wenn du lieber erst mit einem normalen Lernziel aus Klasse 9 weitermachen möchtest, sag es mir.\n\n---\n\n### A · Vom Blatt zur Raubmilbe\n\nDer Fall ist erfunden. Unter Pappeln jagen Raubmilben winzige Bodentiere, die Springschwänze. Die Springschwänze hier fressen die Fäden eines Pilzes, der tote Pappelblätter abbaut. Stelle in Worten oder mit Pfeilen dar, wie Stoffe und Energie vom Blatt bis zur Raubmilbe gelangen. Welche Lebewesen geben dabei Wärme ab? Später setzen Zersetzer Stickstoff aus den Resten der Raubmilbe in Form von Mineralsalzen frei. Eine Pappel nimmt die gelösten Salze auf. Kommt so auch die Energie aus dem alten Blatt wieder in der Pappel an? Begründe deine Antwort.\n\nIm folgenden Modell lässt sich der Stickstoff aus den Blättern wie an einer Farbmarke wiedererkennen. Stickstoff ist ein Nährstoff. Anfangs stecken die gesamten 90 mg markierten Stickstoffs in den Blattstoffen. In gelöste Mineralsalze gelangt die Markierung in diesem Modell erst, wenn solche Stoffe oder daraus entstandene Reste mineralisiert werden. Es kommt kein markierter Stickstoff dazu und keiner geht verloren. Die Tabelle zeigt alle Orte, an denen er später steckt. Zum Humus zählen wir hier nur umgebaute Reste. Die Werte sind Beispieldaten.\n\n| Zeitpunkt | Blattreste | Lebewesen | Humus | gelöste Mineralsalze |\n| --- | --- | --- | --- | --- |\n| Frühjahr | 45 mg | 7 mg | 22 mg | 16 mg |\n| Herbst | 6 mg | 18 mg | 41 mg | 25 mg |\n\nVergleiche, wie sich vom Frühjahr bis zum Herbst der markierte Stickstoff im Humus und in den gelösten Mineralsalzen verändert. Was belegt dieser Verlauf über Humusbildung und Mineralisierung? Berechne auch die Abnahme des markierten Stickstoffs in den Blattresten.\n\nIm nächsten Sommer stecken 77 mg des markierten Stickstoffs in gelösten Mineralsalzen. Wie viel davon muss im Herbst mindestens im Humus gewesen sein? Begründe in Milligramm. Gib außerdem an, wie viel markierter Stickstoff im Herbst insgesamt außerhalb des Humus steckte. Zähle die bereits gelösten Salze mit.\n\n### B · In der Nacht\n\nEs ist eine milde Nacht unter den Pappeln. „Jetzt fällt das Sonnenlicht aus. Also fehlt den Bodenbewohnern bis morgen die Energie für die Jagd“, meint Pia. Prüfe beide Sätze. Erkläre, wovon eine Raubmilbe nachts zehren kann.\n\n### C · Am Wegrand\n\nUntersuche vom Weg aus den Boden direkt am Rand und etwas weiter im Grün. Auch zwei Stellen in einem Pflanzkasten eignen sich. Schau dir bei Tageslicht je ein Quadrat mit 15 cm Seitenlänge für 75 s an. Nutze ein Lineal und eine Uhr. Lass alles unberührt.\n\nLege dein eigenes digitales Rohprotokoll vor. Trage für jede Stelle sofort Ort, Dauer, Licht, die Form der Bodenoberfläche (zum Beispiel rissig oder krümelig) und die Zahl der lebenden Pflanzentriebe ein, die dort aus der Erde kommen. Zähle hier jeden sichtbaren Stängel, der aus dem Boden kommt, als einen Trieb. Vergleiche anhand deiner Einträge das Biotop und den sichtbaren Teil der Biozönose an beiden Stellen. Siehst du keine Triebe, trage null ein. Erkläre eine Grenze deines Vergleichs.\n\nDu kannst die Auswertung mit Beispieldaten üben. Am Rand stehen 6 Triebe in der Sonne. Die Erde ist rissig. Weiter innen wachsen auf gleich großer Fläche 17 Triebe im Halbschatten. Die Erde ist dort krümelig. Die Suchzeit war gleich. Die eigene Untersuchung zählt nur mit eigenen Aufzeichnungen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-biology:structure:biology-j9",
+       "composition:de-de-gym-seki-biology:structure:45c3ad99-1bfd-5ed8-adfb-e6005d966ee6",
+       "composition:de-de-gym-seki-biology:structure:e4c26a13-dc25-55e5-bdc7-9a1daf9c2295"
+      ],
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "804d7449-c5b5-512f-8f55-a4a6746f678c"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8ca7eb8b-3c1c-52de-85c6-09034639cd80",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2.5
+   }
+  }
+ ]
+}
