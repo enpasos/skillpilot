@@ -1,6 +1,6 @@
 # From “Learn now” to your first problem
 
-You start on the SkillPilot website and learn in your coach’s chat. This example takes you to your first maths problem with Claude. You’ll need a Claude Pro account and must be at least 18.
+You start on the SkillPilot website and learn in your coach’s chat. This example takes you to your first linear algebra problem with Claude. You’ll need a Claude Pro account and must be at least 18.
 
 [Watch the walkthrough](https://skillpilot.com/quickstart/en#video)
 
@@ -18,9 +18,15 @@ Select **Create a new SkillPilot ID**. Your ID gives you access to your learning
 
 ## 2. Choose what you want to learn
 
-Select **Continue to step 2: Choose curriculum**. For this example, choose **Gymnasium (DE)**, the German secondary school curriculum. Under **Set your personal curriculum**, choose **Hesse → G9 → Sekundarstufe I → Mathematik**, then **Finish this selection**. The last two labels are German for lower secondary and mathematics. Your choices are saved for your next visit with the same ID.
+Select **Continue to step 2: Choose curriculum**. Under **Choose curriculum**, select **University & Higher Ed**. Then open the list and choose **Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)**.
 
-![Setting up a personal curriculum for the German Gymnasium programme.](quickstart-curriculum.en.webp)
+That’s all the course needs. Your personal curriculum is set up, and your choice is saved for your next visit with the same ID.
+
+![University and Higher Ed is selected, the list shows Linear Algebra, and step 3 says that the personal curriculum is configured.](quickstart-curriculum.en.webp)
+
+Want to look around first? You can [explore the learning map of the course](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) without signing in.
+
+*Learning for a German secondary school? Choose **School** and **Gymnasium (DE)** instead, then set your state and subjects. The [German quickstart](https://skillpilot.com/quickstart/de) shows this path.*
 
 ## 3. Install the coach in Claude once
 
@@ -56,11 +62,13 @@ Go back to the SkillPilot learning setup and select **Start learning with Claude
 
 *Claude Web, September 13, 2026. The session ID is hidden in the image.*
 
-Your coach knows your curriculum. After the introduction, you choose from the goals you’re ready for if Autopilot is off. With Autopilot on, SkillPilot suggests one of those goals. In this example, you choose the **number line**.
+Your coach knows your course. It begins with a short tour and asks where you’d like to start. Answer **“Let’s start with the refresher.”** The coach then explains the first goal, **Read and write vector components**, and gives you a problem.
 
-![Example chat after the introduction. You choose the number line. The coach asks where 407 and 470 belong on a scale from 400 to 500.](quickstart-chat.en.webp)
+![Excerpt from a real session. The coach explains how to read the components of a vector from its arrow and asks for the components of an arrow that goes 4 units right and 1 unit down.](quickstart-chat.en.webp)
 
-Now it’s your turn. Describe where you would place **407 and 470** on a number line marked in tens. If you get stuck, try asking **“How do I find a number between two marks?”** You can then try another problem. If your coach offers flashcards or an assessment, you can start those in the chat too.
+Now it’s your turn. **An arrow starts at the origin and goes 4 units right and 1 unit down. What are its components?** Type your answer into the chat. If you get stuck, try asking **“Which number comes first?”** A wrong answer is no problem: the coach explains the slip and gives you another try.
+
+Once you’ve shown that you can do it, the coach saves the goal and moves on to the next one. With Autopilot on, SkillPilot picks it for you. With Autopilot off, you choose from the goals you’re ready for. If your coach offers flashcards or an assessment, you can start those in the chat too.
 
 Take a break whenever you need one. If your session has expired when you return, start a new one with the same ID. Your saved progress carries over. To see your progress on the learning map, select **Open Cockpit**.
 

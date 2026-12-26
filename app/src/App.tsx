@@ -147,7 +147,7 @@ const updateQuickstartAlternateLinks = (origin: string, enabled: boolean) => {
   const alternates = [
     { hrefLang: 'de', href: `${origin}/quickstart/de` },
     { hrefLang: 'en', href: `${origin}/quickstart/en` },
-    { hrefLang: 'x-default', href: `${origin}/quickstart/de` },
+    { hrefLang: 'x-default', href: `${origin}/quickstart/en` },
   ]
 
   for (const alternate of alternates) {

@@ -1,0 +1,919 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "7766254b-4659-5146-9efd-ab1d5ec0f04b",
+ "label": "half-life-and-doubling-time",
+ "title": "Halbwertszeit und Verdopplungszeit",
+ "taskId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+ "contentSha256": "sha256:e8b83eb5076481e0f5d4d8f81c131a5c52fe874542e0bffc7990d495cbf570a7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 79,
+   "firstGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 78
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+     "completed": true,
+     "turn": 84,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 81,
+   "conversation": 13,
+   "stoppedAtGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 82,
+   "newLearningSession": true,
+   "resumedAtGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a3ebd60e3d2fd6981e88da235fbc81aca3a02c7cb03a83419122c21ea601c547",
+    "rubricRevision": "sha256:bbf7758f5807ce5adc37dece90532f89cde5920e31dad49c47b913704fc137f4",
+    "fingerprint": "sha256:67b470e208e5c9794736e204d596cdbf9a7f9ca14dc0aa60c0000f1a78f7aca6",
+    "passedAt": "2026-12-26T09:04:10.180585Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 86,
+   "taskCoverage": 1,
+   "handedInTurn": 87,
+   "evaluatedInTurn": 87,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 87,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 87,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a3ebd60e3d2fd6981e88da235fbc81aca3a02c7cb03a83419122c21ea601c547",
+    "rubricRevision": "sha256:bbf7758f5807ce5adc37dece90532f89cde5920e31dad49c47b913704fc137f4",
+    "fingerprint": "sha256:67b470e208e5c9794736e204d596cdbf9a7f9ca14dc0aa60c0000f1a78f7aca6",
+    "passedAt": "2026-12-26T09:04:10.180585Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+   "toTitle": "Bogenmaß am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmaß wechseln",
+   "to": {
+    "block": "angles-of-rotation-and-radians-on-the-unit-circle",
+    "unitId": "103f7c5d-95d9-5851-a0c4-23bcc48cf4c6"
+   },
+   "turn": 88,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 78,
+   "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 86,
+   "goalId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 88,
+   "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:02:16.773Z",
+   "endedAt": "2026-12-26T09:02:43.796Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:02:44.393Z",
+   "endedAt": "2026-12-26T09:04:29.529Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "346efb31-c400-5bd3-a698-dd9a7e1bc3f7": "Parameter exponentieller Funktionen interpretieren",
+  "94c6c19e-b937-57b6-9d8f-2e217cf1be93": "Grüne Teiche im Sommer",
+  "8d30d241-0247-48ac-83d3-4e0de61584d3": "Bogenmaß am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmaß wechseln",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11": "Sinus- und Kosinusfunktionen als periodische Funktionen beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.5226,
+  "learnerUsd": 0.0697,
+  "totalUsd": 0.5923
+ },
+ "startedAt": "2026-12-26T09:02:16.773Z",
+ "finishedAt": "2026-12-26T09:04:29.529Z",
+ "transcript": [
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Parameter exponentieller Funktionen interpretieren**\n\nHier geht es darum, wie lange es dauert, bis sich eine Größe halbiert oder verdoppelt, und was der Faktor $a$ damit zu tun hat.\n\n**Aufgabe: Wach bis in die Nacht**\n\nUm $16{:}00$ Uhr sind nach zwei Tassen Kaffee $200\\,\\mathrm{mg}$ Koffein in einem Körper. Nach $t$ Stunden sind davon noch $k(t)=200\\cdot0{,}87^t$ Milligramm da. Die Werte sind auf ganze Milligramm gerundet:\n\n| $t$ | $k(t)$ |\n|---:|---:|\n| $0$ | $200$ |\n| $1$ | $174$ |\n| $2$ | $151$ |\n| $3$ | $132$ |\n| $4$ | $115$ |\n| $5$ | $100$ |\n| $6$ | $87$ |\n\n1. Lies die Halbwertszeit ab. Prüfe an einem zweiten Startwert aus der Tabelle, dass sie dort gleich ist, und erkläre, warum das so sein muss.\n2. Eine Freundin sagt: „Nach zehn Stunden ist alles weg.“ Wie viel Koffein ist um $2$ Uhr nachts wirklich noch da? Um wie viel Uhr sind es nur noch $25\\,\\mathrm{mg}$?\n3. Bei einem anderen Menschen ist der Faktor $0{,}93$. Ist seine Halbwertszeit kürzer oder länger? Begründe.\n4. Und beim Wachstum? In warmer Milch verdoppelt sich die Zahl der Bakterien alle $3$ Stunden. Auf das Wievielfache wächst sie in $15$ Stunden?\n\nSchick mir deine Ideen, gern auch erst zu einem Teil. Wenn du vorher eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d30d241-0247-48ac-83d3-4e0de61584d3"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameter exponentieller Funktionen interpretieren\n\nWir starten mit einem Beispiel. In zwei Becken zerfällt Farbstoff, und jede Stunde bleiben 70 % übrig. Mit dem Anfangswert b sind nach t Stunden noch **m(t) = b · 0,7ᵗ** Gramm da.\n\n| Zeit in h | Becken A in g | Becken B in g |\n|---:|---:|---:|\n| 0 | 100 | 20 |\n| 1 | 70 | 14 |\n| 2 | 49 | 9,8 |\n\nBecken A enthält anfangs fünfmal so viel Farbstoff wie Becken B.\n\n**Was vermutest du:** In welchem Becken ist zuerst nur noch die Hälfte der Anfangsmenge übrig, oder dauert es in beiden gleich lange? Begründe kurz mit der Tabelle oder dem Term.\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest oder zu diesem Thema schon etwas gelöst hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d30d241-0247-48ac-83d3-4e0de61584d3"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass es in beiden Becken gleich lange dauert. In beiden Termen steht 0,7ᵗ: Die Hälfte ist erreicht, wenn b · 0,7ᵗ = b/2 gilt, also 0,7ᵗ = 0,5, und da fällt b heraus (das wäre etwa nach 2 Stunden, denn bei A sind es dann 49 g und bei B 9,8 g).",
+   "coach": [
+    "Ja, das stimmt, und der entscheidende Punkt ist von dir: Aus b · 0,7ᵗ = b/2 wird 0,7ᵗ = 0,5. Der Anfangswert fällt heraus, deshalb ist die **Halbwertszeit** in beiden Becken gleich. Genau genommen liegt sie etwas unter 2 Stunden, weil 0,7² = 0,49 schon knapp unter 0,5 ist.\n\nJetzt wendest du das auf eine neue Situation an.\n\n**Wach bis in die Nacht**\n\nUm 16:00 Uhr sind nach zwei Tassen Kaffee 200 mg Koffein in einem Körper. Nach t Stunden sind davon noch **k(t) = 200 · 0,87ᵗ** Milligramm da. Die Werte sind auf ganze Milligramm gerundet:\n\n| t in h | k(t) in mg |\n|---:|---:|\n| 0 | 200 |\n| 1 | 174 |\n| 2 | 151 |\n| 3 | 132 |\n| 4 | 115 |\n| 5 | 100 |\n| 6 | 87 |\n\n1. Lies die Halbwertszeit ab. Prüfe an einem zweiten Startwert aus der Tabelle, dass sie dort gleich ist.\n2. Eine Freundin sagt: „Nach zehn Stunden ist alles weg.“ Wie viel Koffein ist um 2 Uhr nachts wirklich noch da? Um wie viel Uhr sind es nur noch 25 mg?\n3. Bei einem anderen Menschen ist der Faktor 0,93. Ist seine Halbwertszeit kürzer oder länger? Begründe.\n4. In warmer Milch verdoppelt sich die Zahl der Bakterien alle 3 Stunden. Auf das Wievielfache wächst sie in 15 Stunden?\n\nDu kannst alles zusammen oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch nicht als gemeistert gespeichert, die Koffein-Aufgabe kannst du beim nächsten Mal angehen. Falls diese Sitzung dann abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Parameter exponentieller Funktionen interpretieren**\n\nEs geht darum, wie schnell etwas zerfällt oder wächst und was der Faktor $a$ in $f(t)=b\\cdot a^t$ darüber verrät. Probier dich gleich an dieser Aufgabe:\n\n### Wach bis in die Nacht\n\nUm 16:00 Uhr sind nach zwei Tassen Kaffee 200 mg Koffein in einem Körper. Nach $t$ Stunden sind davon noch $k(t)=200\\cdot 0{,}87^t$ Milligramm da. Die Werte sind auf ganze Milligramm gerundet:\n\n| $t$ in Stunden | $k(t)$ in mg |\n|---:|---:|\n| 0 | 200 |\n| 1 | 174 |\n| 2 | 151 |\n| 3 | 132 |\n| 4 | 115 |\n| 5 | 100 |\n| 6 | 87 |\n\n1. Lies die Halbwertszeit ab. Prüfe an einem zweiten Startwert aus der Tabelle, dass sie dort gleich ist, und erkläre, warum das so sein muss.\n2. Eine Freundin sagt: „Nach zehn Stunden ist alles weg.“ Wie viel Koffein ist um 2 Uhr nachts wirklich noch da? Um wie viel Uhr sind es nur noch 25 mg?\n3. Bei einem anderen Menschen ist der Faktor 0,93. Ist seine Halbwertszeit kürzer oder länger? Begründe.\n4. Und beim Wachstum? In warmer Milch verdoppelt sich die Zahl der Bakterien alle 3 Stunden. Auf das Wievielfache wächst sie in 15 Stunden?\n\nSchreib deine Ideen mit kurzem Rechenweg auf, gern auch Schritt für Schritt. Wenn dir Halbwertszeit noch neu ist oder du schon einen Teil davon bearbeitet hast, sag mir das. Dann erkläre ich es zuerst an einem Beispiel oder wir machen an der passenden Stelle weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d30d241-0247-48ac-83d3-4e0de61584d3"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Halbwertszeit**\nBei t = 0 sind es 200 mg und bei t = 5 noch 100 mg, also ist die Halbwertszeit etwa **5 Stunden**.\nZweiter Startwert: Bei t = 1 sind es 174 mg, die Hälfte ist 87 mg, und das steht bei t = 6. Das sind wieder 5 Stunden.\nWarum: k(t+5) = 200 · 0,87^(t+5) = k(t) · 0,87^5, und 0,87^5 ≈ 0,498, also fast ½. In 5 Stunden wird also immer mit demselben Faktor multipliziert, egal wo man anfängt.\n\n**2. Die Freundin**\nVon 16 Uhr bis 2 Uhr sind es 10 Stunden, das sind zwei Halbwertszeiten: 200 → 100 → 50. Um 2 Uhr sind also noch etwa **50 mg** da (genauer 200 · 0,87^10 ≈ 49,7 mg). Sie hat nicht recht.\n25 mg sind noch eine Halbierung mehr, also t = 15 Stunden. Das ist um **7 Uhr morgens**.\n\n**3. Faktor 0,93**\nDie Halbwertszeit ist **länger**. Pro Stunde bleiben 93 % statt 87 % übrig, es wird also weniger abgebaut und dauert länger, bis die Hälfte weg ist. Zur Probe: 0,93^5 ≈ 0,70, da ist noch nicht die Hälfte weg. 0,93^10 ≈ 0,48, also liegt die Halbwertszeit etwas unter 10 Stunden.\n\n**4. Bakterien**\n15 : 3 = 5 Verdopplungen, also 2^5 = 32. Die Zahl wächst auf das **32-Fache**.",
+   "coach": [
+    "**Alles richtig**, und sauber begründet. Besonders gut ist deine Rechnung $k(t+5)=k(t)\\cdot 0{,}87^5$: Sie zeigt, warum die Halbwertszeit nicht vom Startwert abhängt. Auch deine Probe bei 0,93 passt.\n\nOffen sind noch der Graph und das Bestimmen einer Verdopplungszeit. Dazu eine neue Aufgabe:\n\n### Algen im Teich\n\nEine Algenfläche wächst nach $A(t)=50\\cdot 1{,}3^t$ ($A$ in m², $t$ in Wochen).\n\n1. Lege eine Wertetabelle für $t=0$ bis $5$ an und **zeichne den Graphen**.\n2. Bestimme am Graphen die Verdopplungszeit, einmal ab dem Startwert und einmal ab einem anderen Punkt. Zeichne die Strecken ein, an denen du sie abliest.\n3. In einem zweiten Teich ist der Faktor $1{,}5$ statt $1{,}3$. Wie verändern sich der Graph und die Verdopplungszeit? Begründe und gib die neue Verdopplungszeit ungefähr an.\n\nSchick mir am besten ein Foto deiner Zeichnung und schreib deine Antworten dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wertetabelle und Graph**\n\n| t in Wochen | 0 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|\n| A(t) in m² | 50 | 65 | 84,5 | 109,9 | 142,8 | 185,6 |\n\nEin Foto kann ich nicht schicken, deshalb beschreibe ich meine Zeichnung. Auf der t-Achse sind 2 cm eine Woche, auf der A-Achse ist 1 cm gleich 20 m². Ich habe die sechs Punkte eingetragen und zu einer glatten Kurve verbunden. Sie beginnt bei (0|50) und steigt nach rechts immer steiler.\n\n**2. Verdopplungszeit**\n\n- **Ab dem Start:** Ich habe bei A = 100 eine waagerechte Strecke von der A-Achse bis zur Kurve gezeichnet und von dort senkrecht nach unten gelotet. Abgelesen: t ≈ 2,6. Die Verdopplungszeit ist also etwa 2,6 Wochen.\n- **Ab t = 1 (65 m²):** Das Doppelte ist 130 m². Waagerecht bis zur Kurve und dann nach unten ergibt t ≈ 3,6. Die Differenz ist 3,6 − 1 = 2,6 Wochen, also dieselbe Zeit.\n\nDas muss so sein, weil A(t + 2,6) = A(t) · 1,3^2,6 ist und 1,3^2,6 ≈ 1,98, also fast 2.\n\n**3. Faktor 1,5**\n\nDer Graph beginnt auch bei (0|50), weil 1,5^0 = 1 ist. Danach verläuft er über dem ersten und steigt steiler, weil jede Woche 50 % statt 30 % dazukommen. Die Werte sind 50, 75, 112,5, 168,8, 253,1 und 379,7.\n\nDie Verdopplungszeit wird **kürzer**, weil man mit dem größeren Faktor schneller beim Doppelten ist. Die 100 m² liegen zwischen t = 1 (75) und t = 2 (112,5). Probe: 1,5^1,7 ≈ 1,99, also sind es etwa **1,7 Wochen**.",
+   "coach": [
+    "**Dein Lernziel „Parameter exponentieller Funktionen interpretieren“ ist geschafft und gespeichert.**\n\n- **Ablesen und prüfen:** Du hast die Verdopplungszeit von etwa 2,6 Wochen an zwei Startpunkten bestimmt und mit $1{,}3^{2{,}6}\\approx 1{,}98$ begründet.\n- **Einfluss des Faktors:** Du hast erklärt, warum ein größerer Faktor beim Wachstum die Verdopplungszeit verkürzt (hier auf etwa 1,7 Wochen). Beim Zerfall verlängert er die Halbwertszeit, wie du beim Koffein gezeigt hast.\n- **Darstellungen verbinden:** Term, Tabelle und deine beschriebene Zeichnung passen zusammen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Grüne Teiche im Sommer“** zu Verdopplungs- und Halbwertszeiten.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "94c6c19e-b937-57b6-9d8f-2e217cf1be93"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht und schreib mir danach „weiter“. Dann geht es zu **„Grüne Teiche im Sommer“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 56,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Grüne Teiche im Sommer**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Du kannst alles als Text schreiben. Bis zur Abgabe gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nWasserlinsen sind kleine Schwimmpflanzen. Im Frühsommer wächst die Fläche, die sie auf einem Teich bedecken, exponentiell. Später werden sie abgefischt.\n\n**A.** Auf dem Schulteich sind nach $t$ Tagen $6\\cdot 1{,}26^t$ Quadratmeter bedeckt. Nach wie vielen Tagen hat sich die Fläche ungefähr verdoppelt? Belege es mit einer Rechnung. Dauert es später von 50 m² auf 100 m² länger, kürzer oder gleich lang? Begründe.\n\n**B.** Auf dem Nachbarteich waren am 4. Juni 15 m² bedeckt und am 24. Juni 240 m². Wie lang ist dort die Verdopplungszeit? An welchem Tag waren 120 m² bedeckt? Zeige deinen Weg.\n\n**C.** Im August fischen zwei Firmen zwei Teiche ab. Auf beiden sind am Anfang 300 m² bedeckt, und die Fläche nimmt exponentiell ab. Bei Firma Blau geht der Graph durch $(0\\mid 300)$ und $(6\\mid 150)$, mit der Zeit in Tagen. Firma Grün nennt den Term $300\\cdot 0{,}8^t$ mit $t$ in Tagen. Bei welcher Firma ist die Halbwertszeit kürzer? Welche Firma hat den kleineren Faktor je Tag? Begründe beides und zeige deine Rechnung.\n\n**D.** Eine dritte Firma schafft es, dass sich die bedeckte Fläche alle 4 Tage halbiert. Bo sagt: „Fängt sie mit 600 m² statt mit 300 m² an, dann dauert es doppelt so lange, bis nur noch 75 m² bedeckt sind.“ Stimmt das? Rechne nach und sage, was der doppelte Anfangswert wirklich ändert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94c6c19e-b937-57b6-9d8f-2e217cf1be93"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8d30d241-0247-48ac-83d3-4e0de61584d3"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schulteich**\n\n1,26² = 1,5876 und 1,26³ ≈ 2,0004. Nach **etwa 3 Tagen** hat sich die Fläche also verdoppelt.\nProbe: Am Anfang sind es 6 m², nach 3 Tagen 6 · 1,26³ ≈ 12,0 m².\n\nVon 50 m² auf 100 m² dauert es **gleich lang**, also wieder etwa 3 Tage (solange das exponentielle Wachstum anhält). In 3 Tagen wird immer mit 1,26³ ≈ 2 multipliziert, egal wie groß die Fläche gerade ist: A(t+3) = A(t) · 1,26³.\n\n**B. Nachbarteich**\n\nVom 4. bis zum 24. Juni sind es 20 Tage. 240 : 15 = 16 = 2⁴, das sind 4 Verdopplungen.\n20 : 4 = 5, die **Verdopplungszeit ist 5 Tage**.\n\n120 : 15 = 8 = 2³, das sind 3 Verdopplungen, also 15 Tage nach dem 4. Juni. 120 m² waren am **19. Juni** bedeckt.\nProbe: 120 · 2 = 240, und vom 19. bis zum 24. Juni sind es 5 Tage.\n\n**C. Firma Blau und Firma Grün**\n\nBlau: Von (0|300) bis (6|150) halbiert sich die Fläche, die Halbwertszeit ist also **6 Tage**.\nFür den Faktor a je Tag gilt a⁶ = 0,5, also a = 0,5^(1/6) ≈ 0,891.\n\nGrün: Der Faktor ist 0,8. Es ist 0,8³ = 0,512 und 0,8^3,1 ≈ 0,501, die Halbwertszeit ist also **etwa 3,1 Tage**.\n\n**Firma Grün hat die kürzere Halbwertszeit** (3,1 < 6 Tage) und auch **den kleineren Faktor je Tag** (0,8 < 0,891).\nDas passt zusammen: Beim Faktor 0,8 bleiben jeden Tag nur 80 % übrig, bei Blau etwa 89 %. Grün nimmt also jeden Tag mehr weg und ist schneller bei der Hälfte.\n\n**D. Bos Aussage**\n\nDie Halbwertszeit ist 4 Tage.\nStart 300: 300 → 150 → 75, das sind 2 Halbierungen, also 8 Tage.\nStart 600: 600 → 300 → 150 → 75, das sind 3 Halbierungen, also 12 Tage.\n\n**Bo hat nicht recht**, denn 12 Tage sind nicht das Doppelte von 8 Tagen.\nDer doppelte Anfangswert bewirkt, dass zu jedem Zeitpunkt doppelt so viel Fläche bedeckt ist. Bis zu einem bestimmten Zielwert dauert es nur **eine Halbwertszeit (4 Tage) länger**. Die Halbwertszeit und der Faktor bleiben gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Aufgabe „Grüne Teiche im Sommer“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Schulteich | 3 / 3 | Etwa 3 Tage, mit $1{,}26^3\\approx 2{,}0004$ belegt. Du hast begründet, warum es von 50 m² auf 100 m² gleich lang dauert. |\n| **B** Nachbarteich | 3 / 3 | Das 16-Fache als 4 Verdopplungen erkannt, also 5 Tage je Verdopplung. 120 m² am 19. Juni. |\n| **C** Zwei Firmen | 3 / 3 | Halbwertszeit und Tagesfaktor richtig verglichen und beides begründet. |\n| **D** Bos Aussage | 3 / 3 | Widerlegt mit 8 gegenüber 12 Tagen. Es kommt genau eine Halbwertszeit dazu. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen damit überein. In B kommt sie etwas kürzer zum 19. Juni: 120 m² sind die Hälfte von 240 m², also eine Verdopplungszeit vor dem 24. Juni. Deine Probe zeigt genau das. In C hast du die Halbwertszeit von Grün mit etwa 3,1 Tagen sogar genauer bestimmt als nötig.\n\nAls Nächstes käme **das Bogenmaß am Einheitskreis**, also der Wechsel zwischen Grad- und Bogenmaß. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+      "expectedStateVersion": 58,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94c6c19e-b937-57b6-9d8f-2e217cf1be93",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8d30d241-0247-48ac-83d3-4e0de61584d3"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Bogenmaß am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmaß wechseln**\n\nBisher hast du Winkel in Grad gemessen. Man kann sie auch als **Länge eines Kreisbogens** angeben.\n\nStell dir zwei Schaukeln vor, mit 1 m und 2 m langen Seilen. Beide schwingen um 36°, also um ein Zehntel einer ganzen Drehung. Der Sitz legt bei der kleinen etwa 0,63 m zurück, bei der großen etwa 1,26 m.\n\nTeilst du den Bogen durch den Radius, kommt beide Male **0,63** heraus. Diese Zahl ist das **Bogenmaß** des Winkels. Es ist die Länge des Bogens am **Einheitskreis**, also am Kreis mit Radius 1.\n\nZum Umrechnen hilft die halbe Drehung: **180° entspricht dem Bogenmaß $\\pi$.**\n\n### Der Knopf am Herd\n\nDer Drehknopf eines Herds hat den Radius 2,5 cm. Bis zur höchsten Stufe dreht er sich um 280°.\n\n1. Gib diesen Winkel im Bogenmaß an, genau und gerundet.\n2. Für eine mittlere Stufe wandert eine Kerbe am Rand 4 cm weit. Um welchen Winkel dreht sich der Knopf dabei, im Bogenmaß und in Grad?\n3. Zeichne einen Kreis mit 5 cm Radius und nimm diesen Radius als 1. Trage den zweiten Winkel ein. Wie viele Zentimeter ist sein Bogen dort lang, und wie viel Grad misst du?\n\nSchreib deine Rechnungen auf und beschreib bei Teil 3 kurz, wie du gezeichnet und gemessen hast. Wenn du vorher eine Frage zur Idee hast oder daran schon gearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.6
+   }
+  }
+ ]
+}

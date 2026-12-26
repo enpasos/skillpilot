@@ -7,7 +7,7 @@ interface QuickstartVideo {
   tracks: readonly MarkdownDocumentVideoTrack[]
 }
 
-// Each page uses its own narrated tutorial, independent of historical review evidence.
+// Each page uses its own tutorial, independent of historical review evidence.
 // A missing export never falls back to a video in the other language.
 // Captions stay available in the player without being enabled by default.
 export const QUICKSTART_VIDEOS: Record<LabelLanguage, QuickstartVideo | null> = {
@@ -24,12 +24,13 @@ export const QUICKSTART_VIDEOS: Record<LabelLanguage, QuickstartVideo | null> = 
       },
     ],
   },
+  // Silent walkthrough: the captions give the written steps and the lesson as text.
   en: {
-    url: '/media/quickstart/learning/2026-11-24/en/sha256-2ae412fb2582a158e98ccec54f33ec4ee87b453341ff56e6e91dd60cd50044eb.mp4',
-    poster: '/media/quickstart/learning/2026-11-24/en/sha256-df511911d1c1f1c63c02ca37a017e71e326e34e1da69ae25cb602a95e7cb001f.webp',
+    url: '/media/quickstart/learning/2026-12-26/en/sha256-9478b30da9784d55b01f6d8a6c317f8a35c928ff0dedd7c6e6fde7a08c37145d.mp4',
+    poster: '/media/quickstart/learning/2026-12-26/en/sha256-2cbd553d701f83c84389567ccf7ed3b916c7958815715ff2a03ccef70b888f44.webp',
     tracks: [
       {
-        src: '/media/quickstart/learning/2026-11-24/en/sha256-e049dfd186796b983ccff92786a7821a0b9594dbdba92ff815d36d789f3188ba.vtt',
+        src: '/media/quickstart/learning/2026-12-26/en/sha256-398071cb7371f5da59f30c1954d30c811195d20978a11b79e3234814d5cdb692.vtt',
         srcLang: 'en',
         label: 'English',
         kind: 'captions',

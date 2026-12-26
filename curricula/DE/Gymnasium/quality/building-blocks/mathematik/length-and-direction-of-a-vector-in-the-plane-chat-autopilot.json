@@ -1,0 +1,1057 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "f48fb1d3-92e5-5816-81e6-eacadebfc78b",
+ "label": "length-and-direction-of-a-vector-in-the-plane",
+ "title": "Länge und Richtung eines Vektors in der Ebene",
+ "taskId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+ "contentSha256": "sha256:b47dcde0adb87aa34b61875e2c779d9f8a20600883f340b00598c68ef5ac3880",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 190,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/autopilot/walk-autopilot-transcript-190.json",
+   "finalSha256": "sha256:a101ab98738d33acd0913de5e137a1b7014e9fa7f65db481b4123b5a6cbbb068",
+   "sha256": "sha256:1f97b04be610139d062f41834a451327cb7ab7f5c69ac291d66b351c5fdd0f3c",
+   "bytes": 583270,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 153,
+   "firstGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+   "chosenBy": "backend",
+   "startedInTurn": 152
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+     "completed": true,
+     "turn": 155,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+     "completed": true,
+     "turn": 161,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 156,
+   "conversation": 27,
+   "stoppedAtGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 157,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:264dc5f7d8641b262de7fba9586bf807dc3fc396ec35d4a439756c75c6f1b14f",
+    "rubricRevision": "sha256:bd3790b34f4afe982bc54def7a6e87b049e5edce112692493bb32864d517067a",
+    "fingerprint": "sha256:f835e870c42c3b3d093faee6d2c38ab9eb1a7dd7601cdaa7d0094337335703d3",
+    "passedAt": "2026-12-26T09:20:15.306122Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 163,
+   "taskCoverage": 1,
+   "handedInTurn": 164,
+   "evaluatedInTurn": 164,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 164,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 164,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:264dc5f7d8641b262de7fba9586bf807dc3fc396ec35d4a439756c75c6f1b14f",
+    "rubricRevision": "sha256:bd3790b34f4afe982bc54def7a6e87b049e5edce112692493bb32864d517067a",
+    "fingerprint": "sha256:f835e870c42c3b3d093faee6d2c38ab9eb1a7dd7601cdaa7d0094337335703d3",
+    "passedAt": "2026-12-26T09:20:15.306122Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d0db87c4-36f5-5ac6-8428-da96d31b253a",
+   "toTitle": "Potenzgleichungen lösen",
+   "to": {
+    "block": "equations-involving-powers-and-roots",
+    "unitId": "02990940-b788-507c-985d-28cfa5c74391"
+   },
+   "turn": 164,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 152,
+   "goalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 155,
+   "goalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 163,
+   "goalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 164,
+   "goalId": "d0db87c4-36f5-5ac6-8428-da96d31b253a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:18:07.678Z",
+   "endedAt": "2026-12-26T09:18:40.244Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:18:40.802Z",
+   "endedAt": "2026-12-26T09:20:20.464Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3b6fa042-af1e-5c48-a9d0-798a2ab876d0": "Den Betrag eines ebenen Vektors bestimmen",
+  "b954088f-edef-5009-b82e-02a2f05d3bc8": "Zwischen Komponenten und Richtungswinkel umrechnen",
+  "6777d9a0-2c6f-5801-a725-489a7d5fee64": "Mit dem Ruderboot durch die Bucht",
+  "d0db87c4-36f5-5ac6-8428-da96d31b253a": "Potenzgleichungen lösen",
+  "0802923c-a0f6-5d6a-be7d-35fd4cf334ef": "Ein Silo für Streusalz",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie"
+ },
+ "cost": {
+  "coachUsd": 0.5634,
+  "learnerUsd": 0.0869,
+  "totalUsd": 0.6503
+ },
+ "startedAt": "2026-12-26T09:18:07.678Z",
+ "finishedAt": "2026-12-26T09:20:20.464Z",
+ "transcript": [
+  {
+   "index": 152,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Mindesttiefe des Trichters**\n\n*Dreieck:* Ich schneide den Trichter senkrecht durch die Spitze. Das rechtwinklige Dreieck hat die Ecken Mittelpunkt des oberen Kreises, Randpunkt und Spitze. Der rechte Winkel liegt am Mittelpunkt.\n- waagerechte Kathete: Radius r = 6 m : 2 = 3 m\n- senkrechte Kathete: Trichtertiefe h\n- Winkel am Randpunkt zwischen Radius und Wand: mindestens 50°\n\ntan 50° = h : r, also h = 3 m · 1,19 = **3,57 m**\n\nDer Trichter muss mindestens etwa **3,6 m** tief sein (aufgerundet, weil es eine Mindesttiefe ist). Je tiefer er ist, desto steiler ist die Wand.\n\n**B. Höhe des Zylinders**\n\n- Grundfläche: G = π · r² ≈ 3,14 · 9 m² = 28,26 m²\n- Volumen des Trichters: V_Ke = 1/3 · 28,26 m² · 4 m = 37,68 m³\n- Salz, das in den Zylinder muss: V_Zy = 377 m³ − 37,68 m³ = 339,32 m³\n- Höhe des Zylinders: h = 339,32 m³ : 28,26 m² ≈ 12,007 m\n\nDer Zylinder muss etwa **12 m** hoch sein.\n\nProbe: 28,26 · 12 + 37,68 = 376,8 m³ ≈ 377 m³ ✓\n\n**C. Anstrichfläche**\n\nIch zähle nur die gekrümmten Außenflächen von Dach und Trichter. Die Kreisflächen zwischen Dach und Zylinder und zwischen Zylinder und Trichter liegen innen bzw. gibt es außen nicht, also werden sie nicht gestrichen. Der Zylindermantel soll laut Aufgabe nicht gestrichen werden. Die dünnen Stützen lasse ich weg.\n\n- Dach (halbe Kugeloberfläche): 2 · π · r² ≈ 2 · 3,14 · 9 m² = 56,52 m²\n- Mantellinie des Trichters (Pythagoras): s = √(3² + 4²) m = 5 m\n- Mantel des Trichters: π · r · s ≈ 3,14 · 3 m · 5 m = 47,1 m²\n- zusammen: 56,52 m² + 47,1 m² = 103,62 m²\n\nEs sind etwa **104 m²**.\n\n**D. Herr Novaks Ergebnis**\n\nDas **kann nicht stimmen**.\n\nObere Grenze: Ein Zylinder mit r = 2 m, der so hoch ist wie Zylinder und Trichter zusammen (9 m), hat ungefähr 3 · 4 · 9 = 108 m³ (mit π ≈ 3,14 etwa 113 m³). Das Silo muss weniger fassen, weil der Trichter spitz zuläuft. 352 m³ ist mehr als das Dreifache.\n\nVermuteter Fehler: Er hat den **Durchmesser 4 m als Radius** eingesetzt. Dann wird r² = 16 statt 4, das Ergebnis also viermal so groß. Kontrolle: 352 : 4 = 88 m³. Das liegt unter der Grenze und passt. Außerdem ist π · 16 · 6 + 1/3 · π · 16 · 3 = 112π ≈ 352 m³.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist „Ein Silo für Streusalz“ gemeistert, und es ist so gespeichert. Glückwunsch!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Trichtertiefe | 3 / 3 | Das Dreieck ist klar beschrieben, der Tangens richtig angesetzt, und 3,57 m hast du als Mindestwert nach oben auf 3,6 m gerundet. |\n| **B** Zylinderhöhe | 3 / 3 | Du hast den Trichter abgezogen, durch die Grundfläche geteilt (12 m) und jedem Zwischenergebnis Bedeutung und Einheit gegeben. |\n| **C** Anstrich | 3 / 3 | Nur die beiden gewölbten Außenflächen, die inneren Kreise begründet weggelassen, etwa 104 m². |\n| **D** Herr Novak | 3 / 3 | Klare obere Grenze und der Fehler gefunden (Durchmesser als Radius), sogar nachgerechnet. |\n\n**Zum Vergleich mit der Musterlösung:**\n- Bei **D** nimmt sie als Grenze einen Quader mit 4 · 4 · 9 = 144 m³. Dafür braucht man gar kein π. Dein Zylinder ist eine engere Grenze und genauso gültig.\n- Bei **C** rechnet sie bis zum Schluss mit π (18π + 15π = 33π) und rundet nur einmal.\n\nEin kleiner Tipp ohne Punktabzug: Du hast sowohl die Trichtertiefe als auch die Zylinderhöhe h genannt. Verschiedene Namen wie h_T und h_Z vermeiden Verwechslungen.\n\nAls Nächstes käme ein neues Thema: **„Den Betrag eines ebenen Vektors bestimmen“**, also wie lang ein Vektorpfeil ist. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum Silo?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+      "expectedStateVersion": 74,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Betrag eines ebenen Vektors bestimmen\n\nWir sind bei **Länge und Richtung eines Vektors in der Ebene**. Du kannst schon mit Vektoren rechnen und den Satz des Pythagoras anwenden, und beides kommt hier zusammen.\n\nEin Storch mit Sender fliegt vom Nest aus um $\\vec v=(-12\\mid 5)$. Die erste Zahl zählt Kilometer nach Osten, die zweite nach Norden.\n\n**Wie weit ist der Storch vom Nest entfernt, und wie kommst du darauf?**\n\nEine erste Idee reicht, gern mit einer kleinen Skizze. Wenn dir das Thema neu ist, sag einfach „erklär mir das“. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d0db87c4-36f5-5ac6-8428-da96d31b253a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Der Storch ist 12 km nach Westen (wegen des Minus) und 5 km nach Norden geflogen. Das sind die beiden Katheten eines rechtwinkligen Dreiecks, und die Entfernung zum Nest ist die Hypotenuse.\n\nSkizze auf Kästchenpapier (1 Kästchen = 1 km): Nest in N(0|0), 12 Kästchen nach links zu A(−12|0), dann 5 nach oben zu S(−12|5). Der rechte Winkel liegt bei A.\n\nRechnung mit Pythagoras:\nd² = 12² + 5² = 144 + 25 = 169\nd = √169 = 13\n\nDer Storch ist also **13 km** vom Nest entfernt. Das Minus gibt nur die Richtung an, für die Länge zählt 12, und beim Quadrieren fällt es sowieso weg.\n\nKurze Probe: 13 ist länger als 12 und kürzer als 12 + 5 = 17, das passt. In der Skizze messe ich von N nach S auch 13 Kästchenlängen.",
+   "coach": [
+    "**Richtig, der Storch ist 13 km vom Nest entfernt.** Du hast die Katheten und den rechten Winkel sauber begründet, und auch dein Gedanke zum Minus stimmt. Damit sitzt das Berechnen eines Betrags.\n\nJetzt geht es um die zweite Frage: Darf man Längen einfach addieren, wenn man Vektoren addiert?\n\n**Zwei Pläne für die Fähre**\n\nEine Fähre legt im Hafen ab und fährt um $\\vec a=(8\\mid-6)$. Die Komponenten zählen Kilometer nach Osten und nach Norden. Für die zweite Fahrt gibt es zwei Pläne: $\\vec b=(-9\\mid-12)$ und $\\vec c=(12\\mid-9)$.\n\nDie Kapitänin sagt: „Beide Pläne sind gleich lang. Also sind wir am Ende bei beiden gleich weit vom Hafen entfernt.“\n\n1. Berechne die Beträge der drei Vektoren.\n2. Wie weit ist die Fähre bei jedem Plan am Ende vom Hafen entfernt? Runde auf ganze Kilometer.\n3. Erkläre an den Richtungen, bei welchem Plan du die Beträge einfach addieren darfst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beträge**\n\n- |a| = √(8² + (−6)²) = √(64 + 36) = √100 = **10 km**\n- |b| = √((−9)² + (−12)²) = √(81 + 144) = √225 = **15 km**\n- |c| = √(12² + (−9)²) = √(144 + 81) = √225 = **15 km**\n\n**2. Entfernung vom Hafen am Ende**\n\nErst addiere ich die Vektoren, dann nehme ich den Betrag.\n\n- Plan b: a + b = (8 − 9 | −6 − 12) = (−1 | −18), also √(1 + 324) = √325 ≈ 18,03, rund **18 km**\n- Plan c: a + c = (8 + 12 | −6 − 9) = (20 | −15), also √(400 + 225) = √625 = **25 km**\n\nDie Kapitänin hat also nicht recht: b und c sind gleich lang, aber am Ende ist man verschieden weit weg.\n\n**3. Richtungen**\n\nBei **Plan c** darf ich die Beträge addieren. Es ist c = 1,5 · a, denn 1,5 · 8 = 12 und 1,5 · (−6) = −9. Die Fähre fährt also in genau derselben Richtung weiter, alles liegt auf einer Geraden, und 10 + 15 = 25 passt.\n\nBei Plan b knickt die Fähre ab. a geht nach Südosten und b nach Südwesten. Auf Kästchenpapier sieht das nach einem rechten Winkel aus: a ist „4 rechts, 3 runter“ und b ist „3 links, 4 runter“. Dann ist a + b die Hypotenuse, und es passt auch: √(10² + 15²) = √325. Sie ist kürzer als der Umweg 10 + 15 = 25.",
+   "coach": [
+    "**Alles richtig. Das Ziel „Den Betrag eines ebenen Vektors bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **Beträge:** 10, 15 und 15 km stimmen.\n- **Summen:** Du hast erst die Vektoren addiert und dann den Betrag gebildet: rund 18 km bei Plan b und 25 km bei Plan c. So hast du die Kapitänin widerlegt.\n- **Begründung:** Mit c = 1,5 · a hast du gezeigt, dass beide Vektoren dieselbe Richtung haben. Nur dann darf man die Beträge addieren. Bei Plan b ist dein Verdacht auf den rechten Winkel richtig.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach käme das Thema „Zwischen Komponenten und Richtungswinkel umrechnen“.\n\nIst es okay, mit den Karten weiterzumachen, oder möchtest du noch bei den Fragen zum Betrag bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Ziel zum Betrag eines Vektors ist gespeichert, und du hast heute sauber gerechnet und begründet.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist gerade 1 Lernkarte fällig. Übe sie im Kartenfenster und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d0db87c4-36f5-5ac6-8428-da96d31b253a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 76,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Noch 1 Lernkarte dieser Einheit ist fällig, diesmal zur Linearen Algebra und Analytischen Geometrie. Übe sie im Kartenfenster und schreib mir danach „weiter“, dann geht es mit deinem Lernziel los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d0db87c4-36f5-5ac6-8428-da96d31b253a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 77,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwischen Komponenten und Richtungswinkel umrechnen**\n\nEinen Flug kann man auf zwei Arten beschreiben: „so weit in diese Richtung“ (Betrag und Winkel) oder „so weit nach Osten und so weit nach Norden“ (Komponenten). Du lernst jetzt, zwischen beiden hin und her zu rechnen.\n\n**Eine erste Idee von dir:** Eine Drohne fliegt 10 km geradeaus. Die x-Achse zeigt nach Osten, die y-Achse nach Norden. Der Richtungswinkel zählt von Osten aus gegen den Uhrzeigersinn und beträgt 120°.\n\n- In welche Richtung zeigt der Pfeil ungefähr, und welche Vorzeichen haben demnach x und y?\n- Wie würdest du x und y berechnen?\n\nEine Vermutung reicht völlig. Wenn dir das neu ist, sag einfach „erklär's mir“, dann zeige ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d0db87c4-36f5-5ac6-8428-da96d31b253a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: 120° liegt 30° hinter der Nordrichtung, der Pfeil zeigt also nach Nordwesten (eher Richtung Norden), damit ist x negativ und y positiv. Ich würde x = 10 · cos(120°) = −5 km und y = 10 · sin(120°) ≈ 8,66 km rechnen.",
+   "coach": [
+    "Alles richtig. Du hast die Vorzeichen aus der Lage des Pfeils begründet, und deine Werte passen dazu. „30° hinter Norden, also eher Richtung Norden“ ist auch eine gute Kontrolle: y muss dem Betrag nach größer sein als x.\n\n**Jetzt der Rückweg.** Ein Rettungshubschrauber fliegt von seinem Stützpunkt aus den Vektor (−24 | 7), Angaben in km. Achsen und Winkelbezug bleiben wie eben, der Winkel liegt zwischen 0° und unter 360°.\n\n1. Bestimme Betrag und Richtungswinkel und begründe, in welchem Quadranten er liegt.\n2. Das Bordgerät rechnet tan⁻¹(7 / (−24)) und zeigt −16,3° an. Wohin zeigt dieser Winkel (Minus heißt: im Uhrzeigersinn), und warum ist er falsch?\n3. Ein andermal bleibt der Hubschrauber am Boden, sein Vektor ist (0 | 0). Welchen Betrag und welchen Richtungswinkel hat er? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Betrag und Winkel**\nBetrag: √((−24)² + 7²) = √(576 + 49) = √625 = 25 km.\nx ist negativ und y positiv, also liegt der Vektor im 2. Quadranten (nordwestlich, eher Richtung Westen).\nDer Hilfswinkel zur negativen x-Achse ist tan⁻¹(7/24) ≈ 16,3°. Also ist φ = 180° − 16,3° = 163,7°.\nProbe: 25 · cos(163,7°) ≈ −24,0 und 25 · sin(163,7°) ≈ 7,0. Das passt.\n\n**2. Die −16,3° vom Bordgerät**\nDer Winkel zeigt 16,3° im Uhrzeigersinn von Osten, also nach Ost-Südost in den 4. Quadranten. Das ist genau die Gegenrichtung zum Flug.\nDer Grund: Beim Teilen ist 7/(−24) dasselbe wie (−7)/24, deshalb geht verloren, welche Komponente das Minus hatte. tan⁻¹ liefert nur Winkel zwischen −90° und 90°. Weil sich der Tangens alle 180° wiederholt, muss man hier 180° addieren: −16,3° + 180° = 163,7°.\n\n**3. Nullvektor (0 | 0)**\nDer Betrag ist √(0² + 0²) = 0 km. Einen Richtungswinkel gibt es nicht, er ist nicht definiert: Der Pfeil hat keine Länge und zeigt nirgendwohin. Jeder Winkel würde mit 0 · cos(φ) = 0 und 0 · sin(φ) = 0 passen, und 0/0 kann man auch nicht rechnen.",
+   "coach": [
+    "Stark gelöst. Nach meiner Einschätzung hast du das Lernziel **„Zwischen Komponenten und Richtungswinkel umrechnen“** erreicht, und es ist als gemeistert gespeichert.\n\n- **Hin und zurück:** Du hast die Komponenten samt Vorzeichen und auch Betrag und Winkel richtig bestimmt, mit begründetem Quadranten und Probe.\n- **Bordgerät:** Du hast erkannt, dass beim Teilen die Information verloren geht, wo das Minus stand.\n- **Nullvektor:** Betrag 0 und kein Richtungswinkel ist richtig. Deine Begründung, dass jeder Winkel passen würde, trifft den Kern. Das „0/0“ betrifft hier y/x, also die Rechnung mit tan⁻¹.\n\nAls Nächstes ist in dieser Einheit 1 Lernkarte fällig. Danach könntest du die Prüfungsaufgabe **„Mit dem Ruderboot durch die Bucht“** angehen, in der du Etappen aus Länge und Richtung berechnest. Ist es okay, mit der Karte weiterzumachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b954088f-edef-5009-b82e-02a2f05d3bc8",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6777d9a0-2c6f-5801-a725-489a7d5fee64"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Lernkarte fällig. Übe sie im Kartenfenster und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 79,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfung gestartet, hier ist die Aufgabe.\n\n**Dein aktives Lernziel: Mit dem Ruderboot durch die Bucht**\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab.\n\n---\n\nEin Ruderteam ist viele Tage in einer großen Meeresbucht unterwegs, jede Etappe ist ein gerader Pfeil. Auf der Karte zählt $x$ Kilometer nach Osten und $y$ nach Norden, Richtungswinkel zählen von Osten aus gegen den Uhrzeigersinn.\n\n**A.** Die erste Etappe ist $30\\,\\mathrm{km}$ lang und hat den Richtungswinkel $160^\\circ$. Schreibe sie als Vektor. Danach rudert das Team genau nach Süden, bis der Startort genau im Osten liegt. Wie lang ist diese zweite Etappe, und wie weit ist der Startort dann noch entfernt?\n\n**B.** Einige Tage später liegt das Boot im Punkt $(-10\\mid24)$. Der Startort ist der Ursprung. Weil ein Sturm kommt, soll es geradeaus dorthin zurück. Bestimme Länge und Richtungswinkel dieser Etappe. Begründe, warum nur dieser Winkel passt.\n\n**C.** An einem anderen Tag rudert das Team zuerst um $(-15\\mid8)$. Seine zweite Etappe ist $8{,}5\\,\\mathrm{km}$ lang. Danach ist es genau $25{,}5\\,\\mathrm{km}$ von der Stelle entfernt, an der es morgens losgefahren ist. Bestimme den Vektor der zweiten Etappe und begründe, warum es nur einen gibt. Ein zweites Boot beginnt genauso, rudert dann aber $8{,}5\\,\\mathrm{km}$ genau nach Norden. Ist es am Ende auch $25{,}5\\,\\mathrm{km}$ entfernt? Begründe.\n\n**D.** Am letzten Tag rudert das Team nacheinander $(9\\mid2)$, $(-4\\mid-7)$ und $(-5\\mid5)$. Im Logbuch steht: „Vom Start zum Ziel: Betrag $0\\,\\mathrm{km}$, Richtungswinkel $0^\\circ$. Wir sind heute also $0\\,\\mathrm{km}$ gerudert.“ Was davon stimmt, was nicht? Begründe.\n\nBerechne alle Größen, Messen in einer Zeichnung genügt nicht. Runde auf ganze Kilometer und ganze Grad, wenn es nicht aufgeht. Winkel gibst du von $0^\\circ$ bis unter $360^\\circ$ an. Du darfst einen Taschenrechner benutzen. Ohne Rechner reichen diese gerundeten Werte:\n\n| Winkel | Sinus | Kosinus | Tangens |\n|---|---:|---:|---:|\n| $20^\\circ$ | $0{,}34$ | $0{,}94$ | $0{,}36$ |\n| $23^\\circ$ | $0{,}39$ | $0{,}92$ | $0{,}42$ |\n| $40^\\circ$ | $0{,}64$ | $0{,}77$ | $0{,}84$ |\n| $50^\\circ$ | $0{,}77$ | $0{,}64$ | $1{,}19$ |\n| $67^\\circ$ | $0{,}92$ | $0{,}39$ | $2{,}36$ |\n| $70^\\circ$ | $0{,}94$ | $0{,}34$ | $2{,}75$ |\n\nDu kannst alles als Text abgeben. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6777d9a0-2c6f-5801-a725-489a7d5fee64"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6777d9a0-2c6f-5801-a725-489a7d5fee64"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d0db87c4-36f5-5ac6-8428-da96d31b253a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erste und zweite Etappe**\n- x = 30 · cos(160°) = −30 · cos(20°) ≈ −28,2\n- y = 30 · sin(160°) = 30 · sin(20°) ≈ 10,3\n- Erste Etappe: etwa **(−28 | 10)** km, also nach Nordwesten (2. Quadrant).\n\nDer Startort liegt genau im Osten, wenn das Boot wieder auf der Höhe y = 0 ist. Es muss also die ganze Nordkomponente nach Süden zurückrudern.\n- Zweite Etappe: **ca. 10 km**, als Vektor etwa (0 | −10)\n- Entfernung zum Startort: **ca. 28 km**\n\n**B. Rückweg bei Sturm**\nVom Punkt (−10 | 24) zum Ursprung geht es mit dem Vektor **(10 | −24)**.\n- Länge: √(10² + (−24)²) = √676 = **26 km**\n- Hilfswinkel: tan⁻¹(24/10) ≈ 67°\n- x ist positiv und y negativ, also 4. Quadrant: φ = 360° − 67° = **293°**\n\nNur dieser Winkel passt: tan φ = −2,4 gilt zwischen 0° und 360° bei etwa 113° und 293°. 113° zeigt nach Nordwesten, also vom Startort weg. Nur 293° (Südsüdost) hat die richtigen Vorzeichen.\n\n**C. Zweite Etappe**\n- Länge der ersten Etappe: √(15² + 8²) = √289 = 17 km\n- 17 km + 8,5 km = 25,5 km\n\nSo weit kommt man nur, wenn die zweite Etappe genau in dieselbe Richtung geht wie die erste. Sie ist halb so lang, also **(−7,5 | 4)** km.\nProbe: Zusammen (−22,5 | 12), Betrag √(506,25 + 144) = √650,25 = 25,5.\n\nEs gibt nur diesen einen Vektor, weil bei jeder anderen Richtung die beiden Pfeile einen Knick bilden. Dann ist die direkte Verbindung (dritte Dreiecksseite) kürzer als 17 + 8,5.\n\nZweites Boot: (−15 | 8) + (0 | 8,5) = (−15 | 16,5), Betrag √(225 + 272,25) = √497,25 ≈ 22 km. Es ist also **nicht 25,5 km** entfernt, weil Norden nicht die Richtung der ersten Etappe ist und der Weg einen Knick hat.\n\n**D. Logbuch**\nSumme: (9 − 4 − 5 | 2 − 7 + 5) = (0 | 0)\n- „Betrag 0 km“ vom Start zum Ziel **stimmt**: Das Boot ist wieder am Start.\n- „Richtungswinkel 0°“ **stimmt nicht**: Der Nullvektor hat keine Richtung, der Winkel ist nicht definiert. 0° würde „nach Osten“ bedeuten.\n- „0 km gerudert“ **stimmt nicht**: Für den geruderten Weg muss man die Längen der Etappen addieren, nicht die Vektoren.\n  √85 + √65 + √50 ≈ 9,22 + 8,06 + 7,07 = 24,35, also **ca. 24 km**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: Die Prüfung ist bestanden.** Die Bestehensgrenze lag bei 10. Nach meiner Bewertung ist **„Mit dem Ruderboot durch die Bucht“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Komponenten (−28 \\| 10) mit richtigem Vorzeichen, 10 km nach Süden, danach noch 28 km bis zum Start. |\n| **B** | 3 / 3 | 26 km und 293°. Du hast 113° ausdrücklich ausgeschlossen und über die Vorzeichen begründet. |\n| **C** | 3 / 3 | Aus 17 + 8,5 = 25,5 hast du auf dieselbe Richtung geschlossen und so (−7,5 \\| 4) gefunden. Das zweite Boot ist mit rund 22 km weniger weit entfernt. |\n| **D** | 3 / 3 | Betrag 0 stimmt, 0° ist falsch, und die geruderte Strecke ist rund 24 km. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In D gehst du sogar etwas weiter: Sie verlangt nur, dass die geruderte Strecke größer als 0 ist, du hast sie ausgerechnet. Ein Gedanke aus der Lösung dazu: Betrag der Summe und geruderte Strecke wären nur dann gleich, wenn alle Etappen in dieselbe Richtung gingen. Das ist dieselbe Idee wie in deiner Begründung zu C.\n\nAls Nächstes kommt **„Potenzgleichungen lösen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+      "expectedStateVersion": 81,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6777d9a0-2c6f-5801-a725-489a7d5fee64",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0db87c4-36f5-5ac6-8428-da96d31b253a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0db87c4-36f5-5ac6-8428-da96d31b253a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 11.7
+   }
+  }
+ ]
+}

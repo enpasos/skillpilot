@@ -1,0 +1,865 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c8a5902a-0aa7-525e-99e7-8c70c2c2b8a0",
+ "label": "approximating-square-roots-using-heron-s-method",
+ "title": "Quadratwurzeln mit dem Heron-Verfahren annähern",
+ "taskId": "16358411-249b-5847-967f-f0982b4e6fb7",
+ "contentSha256": "sha256:4c3947a29bd9d7a7ad655e201a30df625533950fc310a82337c05df2034b50ab",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3e7046096afbdb287e043032d5843cc545bda4946364be7300f62d2302523442"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 21,
+  "sequence": [
+   "powers-with-integer-exponents",
+   "finding-unknown-lengths-using-the-intercept-theorems",
+   "testing-the-converse-of-the-second-intercept-theorem",
+   "square-roots-and-cube-roots",
+   "exploring-irrational-numbers-with-2",
+   "approximating-square-roots-using-heron-s-method",
+   "simplifying-surds-exactly",
+   "describing-positions-and-displacements-using-vectors",
+   "pythagoras-theorem-and-lengths-involving-square-roots",
+   "the-converse-of-pythagoras-theorem",
+   "altitude-and-projection-theorems-for-right-angled-triangles",
+   "sine-cosine-and-tangent-in-right-angled-triangles",
+   "sine-and-cosine-on-the-unit-circle",
+   "the-sine-and-cosine-rules-for-any-triangle",
+   "sine-cosine-and-tangent-at-the-same-point-on-a-circle",
+   "solving-equations-using-the-zero-product-rule",
+   "how-many-real-solutions-does-a-quadratic-equation-have",
+   "the-vertex-and-x-intercepts-of-a-parabola",
+   "modelling-a-parabolic-flight-path-from-measurements",
+   "the-parabola-as-a-locus",
+   "events-and-proportions-in-a-two-by-two-table"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 268,
+  "conversations": 42,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-9/autopilot/walk-autopilot-transcript-268.json",
+   "finalSha256": "sha256:c32d2bc73e48e9002401745e16dbaa5679610aa91985f64ee15cbd60ece9d076",
+   "sha256": "sha256:1666cbaf88a0049a25ceabf034ba7fe95277b21a3c8f44224db1fe977256f0b3",
+   "bytes": 790343,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 100,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+   "chosenBy": "backend",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+     "completed": true,
+     "turn": 59,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 11,
+   "stoppedAtGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "16358411-249b-5847-967f-f0982b4e6fb7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:055b50b4acb0dc8e2f1d8fef528c2401ab5eff555c49de279b963392add7e80b",
+    "rubricRevision": "sha256:3747922c35871edb583dd6b46ab8920f0ad0ddae2bd3faaaa004c6b2117dbff5",
+    "fingerprint": "sha256:ffe51e16c5d4d73b1c38712316f365070c80135c4a174e41359e03ca9a31af15",
+    "passedAt": "2026-12-26T08:26:56.752800Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 61,
+   "taskCoverage": 1,
+   "handedInTurn": 62,
+   "evaluatedInTurn": 62,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 62,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 62,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:055b50b4acb0dc8e2f1d8fef528c2401ab5eff555c49de279b963392add7e80b",
+    "rubricRevision": "sha256:3747922c35871edb583dd6b46ab8920f0ad0ddae2bd3faaaa004c6b2117dbff5",
+    "fingerprint": "sha256:ffe51e16c5d4d73b1c38712316f365070c80135c4a174e41359e03ca9a31af15",
+    "passedAt": "2026-12-26T08:26:56.752800Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+   "toTitle": "Einfache Wurzelterme vollständig radizieren und mit Beträgen vereinfachen",
+   "to": {
+    "block": "simplifying-surds-exactly",
+    "unitId": "ad56bd38-5dc2-582b-9793-12cd353e6e6a"
+   },
+   "turn": 62,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 12
+  },
+  {
+   "turn": 62,
+   "goalId": "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:25:18.530Z",
+   "endedAt": "2026-12-26T08:25:42.043Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:25:42.584Z",
+   "endedAt": "2026-12-26T08:27:01.923Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1": "Quadratwurzeln iterativ mit dem Heron-Verfahren approximieren",
+  "16358411-249b-5847-967f-f0982b4e6fb7": "Eine quadratische Tanzfläche",
+  "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5": "Einfache Wurzelterme vollständig radizieren und mit Beträgen vereinfachen",
+  "f40cfb8f-659e-5349-bfa2-c22d80805d2b": "Quadratische Plakate",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.4749,
+  "learnerUsd": 0.0691,
+  "totalUsd": 0.544
+ },
+ "startedAt": "2026-12-26T08:25:18.530Z",
+ "finishedAt": "2026-12-26T08:27:01.923Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- Dass p und q beide gerade sind, ist allein noch kein Widerspruch, weil über p und q nur gesagt wurde, dass sie natürliche Zahlen sind. Ein Bruch wie $\\frac{2}{4}$ darf ja oben und unten gerade sein.\n- In der ersten Zeile muss ergänzt werden: **„$\\frac{p}{q}$ ist vollständig gekürzt“** (p und q sind teilerfremd). Das darf man annehmen, weil man jeden Bruch vollständig kürzen kann. Wenn dann beide gerade sind, haben sie den gemeinsamen Teiler 2, und das ist ein Widerspruch.\n- Widerlegt ist damit die Annahme, dass $\\sqrt2$ sich als Bruch schreiben lässt. Also ist $\\sqrt2$ irrational, und kein Bruch gibt die Seitenlänge genau an.\n\n**B.**\n- $p^2 = 4q^2$, also p gerade: Das stimmt, denn $4q^2$ ist gerade, und das Quadrat einer ungeraden Zahl wäre ungerade.\n- $p = 2k$ gibt $4k^2 = 4q^2$, also $q^2 = k^2$: Das stimmt auch.\n- **Die erste falsche Folgerung ist „also ist auch q gerade“.** Aus $q^2 = k^2$ folgt nur $q = k$, und k kann ungerade sein. Gegenbeispiel: $p = 2$, $q = 1$, also $\\sqrt4 = \\frac{2}{1}$. Die Wurzel ist rational.\n- Bei $\\sqrt2$ erhält man dagegen $q^2 = 2k^2$. Wegen des Faktors 2 ist $q^2$ gerade, und deshalb ist auch q gerade.\n\n**C.**\n- $1{,}\\overline{7}$: Mit $x = 1{,}777\\ldots$ ist $10x - x = 16$, also $x = \\frac{16}{9}$. Die Zahl ist **rational** und damit auch **reell**.\n- $\\sqrt5$: Angenommen, $\\sqrt5 = \\frac{p}{q}$ ist vollständig gekürzt. Dann ist $p^2 = 5q^2$. Weil 5 eine Primzahl ist, teilt 5 auch p. Mit $p = 5k$ folgt $q^2 = 5k^2$, also teilt 5 auch q. Das ist ein Widerspruch. $\\sqrt5$ ist **irrational**, aber **reell**, denn die reellen Zahlen umfassen die rationalen und die irrationalen.\n- **Bo hat nicht recht.** Die Seitenlänge $2{,}5\\,\\mathrm{m} = \\frac52\\,\\mathrm{m}$ ist rational und ergibt die Fläche $6{,}25\\,\\mathrm{m}^2$, das liegt zwischen 4 und 9. Die Fläche muss keine Quadratzahl (einer natürlichen Zahl) sein. Es reicht eine rationale Seite zwischen 2 m und 3 m.\n\n**D.**\n- Richtig ist der erste Satz: Zwischen zwei rationalen Zahlen a und b liegt immer $\\frac{a+b}{2}$, und das ist wieder rational. So kann man immer weitermachen, die rationalen Zahlen liegen also beliebig dicht.\n- Falsch ist das „Also“: Dicht heißt noch nicht lückenlos. Trägt man die Diagonale des Quadrats mit Seitenlänge 1 von 0 aus auf der Zahlengeraden ab, trifft man den Punkt $\\sqrt2$. Dort liegt keine rationale Zahl.\n- Deshalb hat man die reellen Zahlen eingeführt: Mit den irrationalen Zahlen zusammen gehört zu **jedem** Punkt der Zahlengeraden eine Zahl, und jede Länge wie $\\sqrt2$ m oder $\\sqrt5$ m lässt sich genau angeben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Aus meiner Sicht ist die Prüfung „Quadratische Plakate“ gemeistert, und das ist **gespeichert**.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Die fehlende Annahme „vollständig gekürzt“ ergänzt, mit $\\frac{2}{4}$ gezeigt, dass zwei gerade Zahlen allein kein Widerspruch sind, und die widerlegte Annahme benannt |\n| **B** | 3 / 3 | Den falschen Schluss von $q^2=k^2$ auf „$q$ ist gerade“ gefunden und mit dem Faktor 2 bei $\\sqrt2$ verglichen |\n| **C** | 3 / 3 | Beide Zahlen begründet eingeordnet, beide als reell benannt und Bo mit $\\frac52$ m widerlegt |\n| **D** | 3 / 3 | Den richtigen ersten Satz mit dem Mittelwert belegt und erklärt, warum „dicht“ noch nicht „lückenlos“ heißt |\n\n**Vergleich mit der Musterlösung:** Deine Lösung stimmt in allen Teilen inhaltlich damit überein. Bei $\\sqrt5$ bist du sogar weiter gegangen: Die Musterlösung begründet nur damit, dass 5 keine Quadratzahl ist, du hast den vollen Widerspruchsbeweis geführt. In D nimmt sie für die Lücke dein $\\sqrt2$-Beispiel in derselben Weise.\n\nAls Nächstes kommt **„Quadratwurzeln iterativ mit dem Heron-Verfahren approximieren“**: Damit kannst du Werte wie $\\sqrt5$ Schritt für Schritt sehr genau annähern.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f40cfb8f-659e-5349-bfa2-c22d80805d2b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f40cfb8f-659e-5349-bfa2-c22d80805d2b",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f40cfb8f-659e-5349-bfa2-c22d80805d2b",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quadratwurzeln iterativ mit dem Heron-Verfahren approximieren\n\n**Worum geht's?** Du willst ein quadratisches Beet mit 10 m² abstecken. Wie lang ist eine Seite, also √10, wenn du nur die Grundrechenarten benutzt?\n\n**Die Idee:** Nimm statt des Quadrats erst ein Rechteck mit genau 10 m².\n- Schätzt du eine Seite auf 3 m, muss die andere 10 : 3 ≈ 3,333 m lang sein.\n- √10 liegt zwischen diesen beiden Seiten. Wären beide kleiner als √10, wäre die Fläche zu klein, und wären beide größer, wäre sie zu groß.\n- Als bessere Schätzung nimmst du die Mitte: (3 + 3,333) : 2 ≈ 3,167.\n\nMit diesem neuen Wert machst du dasselbe noch einmal. Das Rechteck wird so immer quadratähnlicher.\n\n**Jetzt du:** Ein Rechteck soll **20 m²** groß sein, und du schätzt eine Seite zuerst auf **4 m**.\n\n1. Wie lang ist dann die andere Seite?\n2. Welchen neuen Schätzwert für √20 bekommst du daraus?\n3. Warum liegt √20 zwischen den beiden Seiten? Erkläre es in eigenen Worten.\n\nDanach machen wir einen zweiten Schritt und lassen eine Tabellenkalkulation das Wiederholen übernehmen. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Dann steigen wir passend dort ein."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Andere Seite: Fläche geteilt durch bekannte Seite, also 20 : 4 = 5 m.\n2. Neuer Schätzwert ist die Mitte: (4 + 5) : 2 = 4,5 m.\nKontrolle: 4,5² = 20,25, das ist schon nah an 20, nur etwas zu groß.\n3. Das Rechteck hat immer 20 m² Fläche. Wären beide Seiten kleiner als √20, wäre das Produkt kleiner als √20 · √20 = 20. Wären beide größer, wäre es größer als 20. Also ist eine Seite höchstens √20 und die andere mindestens √20, hier 4 < √20 < 5.",
+   "coach": [
+    "Alles richtig, auch deine Begründung: Du hast sauber gezeigt, warum √20 zwischen 4 und 5 liegen muss. Deine Kontrolle mit 4,5² = 20,25 ist eine gute Idee.\n\nJetzt wiederholst du den Schritt und gibst die Arbeit dann an den Computer ab.\n\n1. Mach mit **4,5** einen **zweiten Heron-Schritt** für √20. Runde auf vier Nachkommastellen.\n2. In einer Tabellenkalkulation steht der Startwert **4** in Zelle **B2**. Welche Formel tippst du in **B3** ein, sodass du sie einfach nach unten kopieren kannst?\n3. Was steht nach dem Kopieren in **B4**, als Formel und als Zahl?\n\nZur Schreibweise: Eine Formel beginnt mit `=`, und geteilt schreibt man als `/`. Wenn du ein Programm zur Hand hast, probier es gern direkt aus."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, bis zum nächsten Mal! Du hast heute den ersten Heron-Schritt richtig gerechnet und gut begründet. Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quadratwurzeln iterativ mit dem Heron-Verfahren approximieren\n\nDie Frage dahinter: Ein Beet soll **quadratisch** und **10 m²** groß sein. Wie lang ist eine Seite, wenn du keine Wurzeltaste hast?\n\nGesucht ist $\\sqrt{10}$, und 3 m ist eine brauchbare erste Schätzung, aber etwas zu klein. Das Heron-Verfahren macht daraus Schritt für Schritt sehr genaue Werte. Der Trick beginnt mit einem Rechteck, das zwar noch nicht quadratisch ist, aber **genau 10 m²** groß.\n\n**Deine erste Idee:**\n1. Wenn eine Seite dieses Rechtecks 3 m lang ist, wie lang muss dann die andere sein?\n2. Wie könntest du aus den beiden Seitenlängen eine bessere Schätzung für $\\sqrt{10}$ gewinnen?\n\nEine Vermutung reicht. Wenn dir das Verfahren noch ganz neu ist, sag einfach „Erklär es mir“, dann gehen wir es gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die andere Seite muss 10 : 3 = 10/3 ≈ 3,33 m lang sein, weil 3 · 10/3 = 10 ist.\n2. Ich würde den Mittelwert nehmen, also (3 + 3,333) : 2 ≈ 3,167 m, weil die richtige Seitenlänge zwischen den beiden liegen muss. Zur Probe: 3,167² ≈ 10,03, das ist schon ziemlich nah an 10.",
+   "coach": [
+    "Genau richtig, beides. Besonders gut ist deine Begründung: Ist eine Seite kürzer als $\\sqrt{10}$, muss die andere länger sein, damit die Fläche 10 bleibt. Deshalb liegt die gesuchte Länge dazwischen. Auch die Probe passt.\n\nWas du gemacht hast, ist ein Schritt des **Heron-Verfahrens**. Mit 3,167 als neuer Seite kannst du wieder von vorn anfangen. Dieses Wiederholen heißt **Iteration**.\n\n**Jetzt du, mit einer neuen Zahl:** Bestimme Näherungen für $\\sqrt{40}$ und starte mit 6.\n\n1. Rechne **zwei Schritte** und runde auf vier Nachkommastellen.\n2. Nun soll eine Tabellenkalkulation für dich weiterrechnen. Der Startwert 6 steht in Zelle `A2`. Welche Formel tippst du in `A3`, sodass du sie einfach nach unten kopieren kannst?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwei Schritte mit Startwert 6**\n\nSchritt 1: 40 : 6 ≈ 6,6667. Der Mittelwert ist (6 + 6,6667) : 2 ≈ **6,3333**.\n\nSchritt 2: Ich rechne mit dem Bruch 19/3 weiter, damit ich nicht zu früh runde. 40 : 6,3333… ≈ 6,3158. Der Mittelwert ist (6,3333 + 6,3158) : 2 ≈ **6,3246**.\n\nProbe: 6,3246² ≈ 40,0006, also sehr nah an 40.\n\n**2. Formel für A3**\n\n`=(A2+40/A2)/2`\n\nA2 ist die alte Schätzung, 40/A2 die andere Rechteckseite, und davon nehme ich den Mittelwert. Beim Runterkopieren wird aus A2 automatisch A3, A4 usw., sodass immer mit dem vorherigen Wert weitergerechnet wird. Die 40 ist eine feste Zahl und ändert sich dabei nicht.",
+   "coach": [
+    "**Alles richtig, und das Lernziel ist als gemeistert gespeichert.** ✅\n\n- **Rechnung:** Beide Schritte stimmen, und dass du mit 19/3 statt mit dem gerundeten Wert weitergerechnet hast, war sauber.\n- **Tabellenformel:** `=(A2+40/A2)/2` ist korrekt, mit Klammer und mitwanderndem Zellbezug.\n- **Verständnis:** Du hast begründet, warum der Mittelwert hilft: Die Wurzel liegt zwischen den beiden Rechteckseiten.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du zum Beispiel die Prüfung „Eine quadratische Tanzfläche“ zum Heron-Verfahren angehen oder ein anderes Thema wählen.\n\nIst es okay, mit der Karte weiterzumachen, oder hast du noch Fragen zum Heron-Verfahren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "16358411-249b-5847-967f-f0982b4e6fb7"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach kurz „fertig“, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j9",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die Karte ist erledigt, und deine nächste Aufgabe ist geladen. Hier ist sie.\n\nDein aktives Lernziel: Eine quadratische Tanzfläche\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Team legt aus Holzfliesen eine quadratische Tanzfläche von $14\\,\\mathrm{m}^2$ und schätzt ihre Seitenlänge zuerst auf $4\\,\\mathrm{m}$. Rechne ohne Taschenrechner, bei Erklärungen genügen Stichworte.\n\n**A.** Die Fläche eines Quadrats mit deiner Seitenlänge darf am Ende höchstens $0{,}02\\,\\mathrm{m}^2$ von $14\\,\\mathrm{m}^2$ abweichen. Verbessere die Schätzung mit dem Heron-Verfahren, bis das erreicht ist. Schreibe die Rechnungen auf und zeige, nach welchem Schritt du aufhören darfst.\n\n**B.** Eine Helferin fragt: „Was hat diese Rechnung mit einer quadratischen Fläche zu tun? Warum wird die Länge dabei besser?“ Erkläre es ihr an deinem ersten Schritt.\n\n**C.** Für eine andere quadratische Fläche stehen auf einem Zettel zwei Näherungen, die im Heron-Verfahren direkt aufeinander folgen: zuerst $5$, dann $7$. Welche Wurzel sollte bestimmt werden? Zeige deinen Weg. Von welchem anderen Startwert kommt man ebenfalls mit einem Schritt zur $7$?\n\n**D.** Bea rechnet für die Tanzfläche mit einer Tabellenkalkulation. In `A2` steht $4$. In `A3` erscheint nach ihrer Formel $5{,}75$. Woran erkennst du, dass das keine bessere Näherung ist? Was hat sie wahrscheinlich falsch eingetippt? Gib eine richtige Formel für `A3` an, die man nach unten kopieren kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "16358411-249b-5847-967f-f0982b4e6fb7"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "16358411-249b-5847-967f-f0982b4e6fb7"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Seitenlänge verbessern (Start: 4)**\n\nStart: 4² = 16, die Abweichung ist 2 m², also zu groß.\n\n**Schritt 1:**\n14 : 4 = 3,5\n(4 + 3,5) : 2 = 3,75\nProbe: 3,75² = 14,0625. Die Abweichung ist 0,0625 m² und damit mehr als 0,02 m². Ich muss weitermachen.\n\n**Schritt 2:**\n14 : 3,75 = 14 : 15/4 = 56/15\n(15/4 + 56/15) : 2 = (225/60 + 224/60) : 2 = 449/120 ≈ 3,7417\nProbe: (449/120)² = 201601/14400. Wegen 14 = 201600/14400 ist die Abweichung 1/14400 m² ≈ 0,00007 m².\n\nDas ist kleiner als 0,02 m², also darf ich **nach Schritt 2 aufhören**. Die Seite ist ungefähr 3,742 m lang.\n\n**B. Erklärung für die Helferin (1. Schritt)**\n\n- Ein Rechteck mit der Seite 4 m und 14 m² Fläche hat als andere Seite 14 : 4 = 3,5 m. Die Fläche stimmt, aber es ist noch kein Quadrat.\n- Beim gesuchten Quadrat sind beide Seiten √14 lang. Ist eine Rechteckseite länger als √14, muss die andere kürzer sein, sonst käme nicht 14 heraus. √14 liegt also zwischen 3,5 und 4.\n- Der Mittelwert 3,75 liegt in der Mitte dazwischen. Das neue Rechteck ist 3,75 m mal ≈ 3,733 m groß. Die Seiten unterscheiden sich nur noch um etwa 0,017 m statt um 0,5 m, es ist also fast ein Quadrat.\n\n**C. Zettel mit 5 und 7**\n\nDie gesuchte Zahl nenne ich a:\n(5 + a/5) : 2 = 7\n5 + a/5 = 14\na/5 = 9\na = 45\n\nGesucht war **√45**.\n\nAnderer Startwert x:\n(x + 45/x) : 2 = 7\nx + 45/x = 14\nx² − 14x + 45 = 0\n(x − 5)(x − 9) = 0\n\nDer andere Startwert ist **9**. Probe: 45 : 9 = 5 und (9 + 5) : 2 = 7. Es ist dasselbe Rechteck, nur mit vertauschten Seiten.\n\n**D. Beas Tabelle**\n\n- √14 muss zwischen 3,5 und 4 liegen. 5,75 liegt außerhalb und ist sogar weiter weg als der Startwert. Außerdem ist 5,75² ≈ 33 statt 14.\n- Wahrscheinlich hat sie die Klammer vergessen: `=A2+14/A2/2`. Das ergibt 4 + 1,75 = 5,75, weil nur 14/A2 halbiert wird.\n- Richtig ist `=(A2+14/A2)/2`. Das ergibt in A3 den Wert 3,75 und kann nach unten kopiert werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Heron-Schritte | 3 / 3 | Beide Schritte stimmen. Mit 201601/14400 gegenüber 201600/14400 hast du exakt und ohne Taschenrechner gezeigt, dass Schritt 2 reicht. |\n| **B** Erklärung | 3 / 3 | Du hast die beiden Zahlen als Rechteckseiten gedeutet, √14 dazwischen eingeordnet und gezeigt, dass das Rechteck fast zum Quadrat wird. |\n| **C** Rückwärts | 3 / 3 | √45 und der zweite Startwert 9 sind richtig, samt Probe. |\n| **D** Tabelle | 3 / 3 | Du hast den Wert als unplausibel begründet, die fehlende Klammer gefunden und die richtige Formel angegeben. |\n\n**Ein Vergleich zu C:** Die Musterlösung kommt ohne Gleichung aus. 7 ist die Mitte zwischen 5 und der anderen Seite. Von 5 bis 7 sind es 2, also ist die andere Seite 7 + 2 = 9 und die Fläche 5 · 9 = 45. Dein Weg mit den Gleichungen ist genauso richtig und zeigt zusätzlich, dass es nur die Startwerte 5 und 9 gibt.\n\nAls Nächstes käme „Einfache Wurzelterme vollständig radizieren und mit Beträgen vereinfachen“. Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+      "expectedStateVersion": 43,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16358411-249b-5847-967f-f0982b4e6fb7",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 10.2
+   }
+  }
+ ]
+}

@@ -1,0 +1,847 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "7e926bc8-b7cb-5c0e-aeb5-d9cffc04db4c",
+ "label": "simplifying-equations-by-substitution",
+ "title": "Gleichungen durch Substitution vereinfachen",
+ "taskId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+ "contentSha256": "sha256:b87fff16b9fb4a9580f9fffa80a6c4f8582e05f2e7af20248a4e3ff31ee1f6f9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 190,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/autopilot/walk-autopilot-transcript-190.json",
+   "finalSha256": "sha256:a101ab98738d33acd0913de5e137a1b7014e9fa7f65db481b4123b5a6cbbb068",
+   "sha256": "sha256:1f97b04be610139d062f41834a451327cb7ab7f5c69ac291d66b351c5fdd0f3c",
+   "bytes": 583270,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 179,
+   "firstGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+   "chosenBy": "backend",
+   "startedInTurn": 178
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+     "completed": true,
+     "turn": 186,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 181,
+   "conversation": 31,
+   "stoppedAtGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 182,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8532f4b894b29d5df1a75ca6c7b71e7563d2dbf260c015771db0782df7ec8649",
+    "rubricRevision": "sha256:e878fe452b86e397ae0fa5629301b22e641b594ecb6d5fc3e3bd35183fde5f8c",
+    "fingerprint": "sha256:743d932430c4c59131c4273ac23018be08f29cf5707421a8b01b7c9fe07fcb96",
+    "passedAt": "2026-12-26T09:24:39.621425Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 187,
+   "taskCoverage": 1,
+   "handedInTurn": 188,
+   "evaluatedInTurn": 188,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 188,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 188,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8532f4b894b29d5df1a75ca6c7b71e7563d2dbf260c015771db0782df7ec8649",
+    "rubricRevision": "sha256:e878fe452b86e397ae0fa5629301b22e641b594ecb6d5fc3e3bd35183fde5f8c",
+    "fingerprint": "sha256:743d932430c4c59131c4273ac23018be08f29cf5707421a8b01b7c9fe07fcb96",
+    "passedAt": "2026-12-26T09:24:39.621425Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+   "toTitle": "Begriffe präzise verwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 189,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 178,
+   "goalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 186,
+   "goalId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 189,
+   "goalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:23:01.736Z",
+   "endedAt": "2026-12-26T09:23:28.942Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T09:23:29.479Z",
+   "endedAt": "2026-12-26T09:25:07.033Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2bd88d66-5daf-53bb-aa02-4c010963679d": "Substitution zum Lösen von Gleichungen anwenden",
+  "02fabde5-7ff5-5af0-95d0-01e19a1fe886": "Rätselseite mit hohen Potenzen",
+  "4a53a441-3c2a-53aa-8a1a-e08a6898e826": "Begriffe präzise verwenden",
+  "4be0cfb5-301b-52eb-847f-f6a7e9e9487b": "Zahlenschlösser im Rätselraum",
+  "1a25ef44-f310-4c23-9ba8-44baec60d3b0": "Unbegrenztheit der natürlichen Zahlen mit dem Nachfolgerprinzip begründen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.4237,
+  "learnerUsd": 0.1117,
+  "totalUsd": 0.5354
+ },
+ "startedAt": "2026-12-26T09:23:01.736Z",
+ "finishedAt": "2026-12-26T09:25:07.033Z",
+ "transcript": [
+  {
+   "index": 178,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nSchloss 1 öffnet mit $-2$, also gilt $3\\cdot(-2)^n-40=8$. Daraus folgt $(-2)^n=16$, also $n=4$.\n\nSchloss 2: $2x^4+7=1257 \\Leftrightarrow x^4=625 \\Leftrightarrow x=5$ oder $x=-5$.\nProbe: $2\\cdot 5^4+7=1257$ ✓ und $2\\cdot(-5)^4+7=1257$ ✓\n**Schloss 2 öffnet mit $5$ und $-5$.**\n\nMit Exponent $5$ wäre $x^5=625$. Dann öffnet **genau eine Zahl**, nämlich $\\sqrt[5]{625}\\approx 3{,}62$. Bei ungeradem Exponenten ist $x^5$ für negative $x$ negativ und kann nicht $625$ sein. Außerdem wächst $x^5$ immer, nimmt also jeden Wert nur einmal an.\n\n**B.**\nDas Schild zeigt Zeile vier: $2x^2-6x-36=0 \\Leftrightarrow x^2-3x-18=0$, also $x=1{,}5\\pm\\sqrt{2{,}25+18}=1{,}5\\pm 4{,}5$.\n**Das Schloss öffnet mit $6$ und $-3$.**\n\nPfeile:\n- Zeile eins zu zwei: $\\Leftrightarrow$, denn \"mal 2, minus 11\" kann man rückgängig machen (plus 11, durch 2).\n- Zeile zwei zu drei: nur $\\Rightarrow$, denn es wird mit $(x+3)$ multipliziert, und das ist für $x=-3$ gleich $0$. Durch $0$ kann man nicht teilen, also geht es nicht zurück.\n- Zeile drei zu vier: $\\Leftrightarrow$, denn Ausmultiplizieren ändert den Term nicht, und $(x+3)$ kann man wieder addieren.\n\nDie $-3$ kommt also beim zweiten Schritt dazu: In Zeile drei steht dann $(-17)\\cdot 0=0$ ✓, in Zeile zwei aber $-17\\neq 1$. Runa hat zwar auf beiden Seiten dasselbe getan, aber das reicht nicht, weil man nicht jeden Schritt umkehren kann.\n\n**C.**\n$9$ eingesetzt: $\\sqrt{9+d}=4$, also $9+d=16$ und $d=7$.\n\n$\\sqrt{x+7}=x-5 \\Rightarrow x+7=x^2-10x+25 \\Leftrightarrow x^2-11x+18=0$\n$x=5{,}5\\pm\\sqrt{30{,}25-18}=5{,}5\\pm 3{,}5$, die Kandidaten sind $9$ und $2$.\n\nProbe: $x=9$: $\\sqrt{16}=4=9-5$ ✓\n$x=2$: $\\sqrt{9}=3$, aber $2-5=-3$ ✗\n**Es passt keine andere Zahl, nur die $9$.**\n\n**D.**\nMalte hat **für $k\\ge 0$ recht**. Dann sind beide Seiten nicht negativ, und es gilt $\\sqrt{x-3}=k \\Leftrightarrow x-3=k^2 \\Leftrightarrow x=k^2+3$. Es gibt also genau eine Zahl (bei $k=0$ ist es die $3$).\n\n**Für $k<0$ stimmt es nicht.** Eine Wurzel ist nie negativ, also öffnet keine Zahl das Schloss.\nBeispiel: $k=-2$. Malte sagt $x=7$, aber $\\sqrt{7-3}=2\\neq -2$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung „Zahlenschlösser im Rätselraum“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | $n=4$ aus Schloss 1 bestimmt, beide Lösungen $\\pm5$ mit Probe und beim Exponenten 5 genau eine Lösung begründet. |\n| **B** | 3 / 3 | Lösungen $6$ und $-3$, das Malnehmen mit $(x+3)$ als bloße Folgerung erkannt und alle drei Pfeile richtig gesetzt. |\n| **C** | 3 / 3 | $d=7$ bestimmt und die Scheinlösung $2$ durch Einsetzen ausgeschlossen. |\n| **D** | 3 / 3 | Negative $k$ allgemein ausgeschlossen, ein Gegenbeispiel genannt und den Fall $k\\ge0$ begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen damit überein. Besonders gut ist in D, dass du dich nicht auf das Beispiel $k=-2$ verlassen hast, sondern zuerst allgemein begründet hast: Eine Wurzel ist nie negativ.\n\nAls Nächstes käme **„Substitution zum Lösen von Gleichungen anwenden“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4be0cfb5-301b-52eb-847f-f6a7e9e9487b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4be0cfb5-301b-52eb-847f-f6a7e9e9487b",
+      "expectedStateVersion": 88,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4be0cfb5-301b-52eb-847f-f6a7e9e9487b",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Substitution zum Lösen von Gleichungen anwenden**\n\nDie Idee dahinter: Manche Gleichungen sehen neu aus, sind aber eine bekannte Gleichung in Verkleidung. Taucht ein Term zweimal auf, einmal einfach und einmal quadriert, gibst du ihm einen kurzen Namen wie $u$. Dann löst du die einfachere Gleichung und rechnest anschließend **zurück auf $x$**.\n\nProbier es an dieser Aufgabe aus:\n\n**Zwei quadratische Platten**\n\nZwei quadratische Platten sind zusammen $29\\,\\mathrm{dm}^2$ groß. Multiplizierst du ihre Seitenlängen in Dezimetern, erhältst du $10$. Für die Seitenlänge $x$ der einen Platte gilt deshalb\n\n$$x^2+\\left(\\frac{10}{x}\\right)^2=29$$\n\n**a)** Erkläre, wofür $\\frac{10}{x}$ steht. Forme die Gleichung in $x^4-29x^2+100=0$ um.\n\n**b)** Bestimme alle reellen Lösungen der neuen Gleichung und prüfe eine davon. Welche Seitenlängen haben die beiden Platten?\n\nSchick mir deinen Lösungsweg, gern auch erst nur a) oder eine erste Idee. Wenn du lieber zuerst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Wenn eine Platte die Seitenlänge $x$ hat und das Produkt beider Seitenlängen $10$ ist, dann ist $\\frac{10}{x}$ die Seitenlänge der anderen Platte.\n\n$$x^2+\\frac{100}{x^2}=29 \\quad |\\cdot x^2 \\;(x\\neq 0)$$\n$$x^4+100=29x^2 \\quad |-29x^2$$\n$$x^4-29x^2+100=0$$\n\n**b)** Ich setze $u=x^2$, dann ist $u^2-29u+100=0$.\n\n$$u=\\frac{29\\pm\\sqrt{841-400}}{2}=\\frac{29\\pm 21}{2}$$\n\nAlso ist $u_1=25$ und $u_2=4$.\n\nZurück auf $x$: Aus $x^2=25$ folgt $x=\\pm5$, aus $x^2=4$ folgt $x=\\pm2$. Die Lösungen sind also $-5, -2, 2, 5$.\n\n**Probe mit $x=5$:** $625-29\\cdot25+100=625-725+100=0$ ✓\n\n**Platten:** Seitenlängen können nicht negativ sein, deshalb bleiben nur $2$ und $5$. Ist $x=5$, dann hat die andere Platte $\\frac{10}{5}=2$. Bei $x=2$ ist es umgekehrt. Die Platten haben also die Seitenlängen $5\\,\\mathrm{dm}$ und $2\\,\\mathrm{dm}$. Zusammen sind das $25+4=29\\,\\mathrm{dm}^2$ ✓",
+   "coach": [
+    "Alles richtig, und sauber aufgeschrieben. Du hast die Bedingung $x\\neq0$ beachtet, alle vier Lösungen gefunden und danach ausgewählt, welche als Seitenlängen passen.\n\nBisher hast du $u=x^2$ mit zwei positiven Werten für $u$ benutzt. Jetzt kommen die anderen Fälle:\n\n**a)** Löse $x^6-26x^3-27=0$.\n\n**b)** Löse $(x-1)^4-3(x-1)^2-4=0$.\n\n**c)** Kommst du bei $x^4-8x+7=0$ mit $u=x^2$ auf eine quadratische Gleichung in $u$? Begründe kurz.\n\n**d)** Finde eine Gleichung der Form $x^4+bx^2+c=0$, die genau die Lösungen $-4$, $-2$, $2$ und $4$ hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Substitution zum Lösen von Gleichungen anwenden\n\nDie Gleichung\n\n$$x^4 - 13x^2 + 36 = 0$$\n\nsieht nach vierter Potenz aus, und dafür hast du keine Lösungsformel. Du kannst sie aber auf etwas zurückführen, das du schon kannst: quadratische Gleichungen.\n\n**Was fällt dir an $x^4$ und $x^2$ auf, und wie könntest du das zum Lösen nutzen?**\n\nProbier es einfach, auch eine halbe Idee reicht. Wenn dir das Verfahren neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mir fällt auf, dass x⁴ = (x²)² ist, also könnte man für x² eine neue Variable z einsetzen und bekommt z² − 13z + 36 = 0. Das kann ich mit der pq-Formel lösen und danach wieder aus z das x bestimmen.",
+   "coach": [
+    "Genau, das ist der entscheidende Gedanke: $x^4 = (x^2)^2$, und mit $z = x^2$ wird daraus eine quadratische Gleichung. Dieses Ersetzen heißt **Substitution**. Ob der Buchstabe $z$ oder $u$ heißt, ist egal.\n\nJetzt führ deinen Plan zu Ende: **Löse $x^4 - 13x^2 + 36 = 0$ vollständig.** Gib alle Lösungen für $x$ an und prüfe eine davon in der ursprünglichen Gleichung.\n\nSchreib deinen Rechenweg kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich setze z = x², dann wird die Gleichung zu z² − 13z + 36 = 0.\n\npq-Formel mit p = −13 und q = 36:\nz = 13/2 ± √((13/2)² − 36) = 6,5 ± √(42,25 − 36) = 6,5 ± √6,25 = 6,5 ± 2,5\nAlso z₁ = 9 und z₂ = 4.\n\nZurück zu x (x² = z):\nx² = 9 → x = 3 oder x = −3\nx² = 4 → x = 2 oder x = −2\n\n**Lösungsmenge: L = {−3; −2; 2; 3}**\n\nProbe mit x = −2: (−2)⁴ − 13·(−2)² + 36 = 16 − 52 + 36 = 0 ✓\n\nWeil x nur mit geraden Exponenten vorkommt, passen auch die anderen Vorzeichen: Mit x = 2 kommt dasselbe heraus.",
+   "coach": [
+    "Alles richtig: Substitution, pq-Formel, Rücksubstitution mit beiden Vorzeichen und die Probe. Auch deine Begründung stimmt: Bei nur geraden Exponenten erfüllt mit $x$ immer auch $-x$ die Gleichung.\n\nJetzt zwei Gleichungen, bei denen du genauer hinschauen musst:\n\n**a)** $x^6 + 7x^3 - 8 = 0$\n\n**b)** $(x-1)^4 - 3\\,(x-1)^2 - 4 = 0$\n\nBestimme jeweils alle reellen Lösungen. Schreib dazu, was du ersetzt, und begründe bei der Rücksubstitution kurz, was mit jedem Wert der neuen Variable passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)** Ich setze z = x³, denn x⁶ = (x³)². Dann wird die Gleichung zu z² + 7z − 8 = 0.\n\npq-Formel mit p = 7 und q = −8:\nz = −3,5 ± √(12,25 + 8) = −3,5 ± √20,25 = −3,5 ± 4,5\nAlso z₁ = 1 und z₂ = −8.\n\nRücksubstitution (x³ = z):\n- x³ = 1 → x = 1\n- x³ = −8 → x = −2\n\nBei der dritten Potenz gibt es zu jedem z genau eine reelle Lösung, auch wenn z negativ ist, weil (−2)³ = −8 ist. Ein ± kommt hier also nicht dazu.\n\n**L = {−2; 1}**\n\nProbe: x = 1: 1 + 7 − 8 = 0 ✓ und x = −2: 64 + 7·(−8) − 8 = 64 − 56 − 8 = 0 ✓\n\n**b)** Ich setze z = (x − 1)². Dann wird die Gleichung zu z² − 3z − 4 = 0.\n\nz = 1,5 ± √(2,25 + 4) = 1,5 ± 2,5\nAlso z₁ = 4 und z₂ = −1.\n\nRücksubstitution ((x − 1)² = z):\n- (x − 1)² = 4 → x − 1 = 2 oder x − 1 = −2 → x = 3 oder x = −1\n- (x − 1)² = −1 → keine reelle Lösung, weil ein Quadrat nie negativ ist\n\n**L = {−1; 3}**\n\nProbe: x = 3: 2⁴ − 3·2² − 4 = 16 − 12 − 4 = 0 ✓ und x = −1: (−2)⁴ − 3·(−2)² − 4 = 16 − 12 − 4 = 0 ✓",
+   "coach": [
+    "Beide vollständig richtig. Du hast die zwei heiklen Fälle sauber unterschieden: $x^3 = -8$ liefert eine Lösung, $(x-1)^2 = -1$ keine. Auch die Klammer als Ganzes zu ersetzen hat gut geklappt.\n\nZum Schluss noch zwei Aufgaben mit anderem Blickwinkel:\n\n**a)** Jemand will bei $x^4 - 7x + 6 = 0$ ebenfalls $z = x^2$ setzen. Kommt man damit auf eine quadratische Gleichung in $z$? Begründe.\n\n**b)** Jetzt rückwärts: Finde eine Gleichung der Form $x^4 + bx^2 + c = 0$ mit genau den Lösungen $-5$, $-1$, $1$ und $5$. Erkläre, wie du darauf kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)** Nein, damit kommt man nicht auf eine quadratische Gleichung in z. Aus x⁴ wird zwar z², aber in der Mitte steht −7x und nicht x². Es bleibt also\n\nz² − 7x + 6 = 0\n\nmit zwei Variablen. Wenn man x durch z ausdrücken will, ist x = √z oder x = −√z. Dann steht da z² ∓ 7√z + 6 = 0, und das ist wegen der Wurzel auch nicht quadratisch.\n\nDie Substitution z = x² klappt nur, wenn x ausschließlich als x⁴ und x² vorkommt (plus eine Zahl ohne x).\n\n**b)** Ich gehe die Substitution rückwärts. Die Lösungen sind ±1 und ±5, für z = x² gibt es also nur die zwei Werte z₁ = 1 und z₂ = 25.\n\nEine quadratische Gleichung mit diesen Lösungen ist:\n\n(z − 1)(z − 25) = 0\nz² − 26z + 25 = 0\n\nJetzt setze ich wieder z = x² ein:\n\n**x⁴ − 26x² + 25 = 0**, also b = −26 und c = 25.\n\nProbe: x = 1: 1 − 26 + 25 = 0 ✓ und x = 5: 625 − 650 + 25 = 0 ✓\nFür −1 und −5 kommt dasselbe heraus, weil nur gerade Exponenten vorkommen.",
+   "coach": [
+    "Dein Lernziel **„Substitution zum Lösen von Gleichungen anwenden“** ist geschafft und gespeichert. 🎉\n\n- **a)** Du hast richtig erkannt, dass $z = x^2$ hier nicht hilft, weil das einfache $x$ stehen bleibt. Auch mit $x = \\pm\\sqrt{z}$ entsteht keine quadratische Gleichung.\n- **b)** Dein Rückwärtsweg über $(z-1)(z-25) = 0$ führt korrekt zu $x^4 - 26x^2 + 25 = 0$.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Rätselseite mit hohen Potenzen“** (12 Punkte). Du bearbeitest sie allein und gibst alle Teile zusammen ab. Hinweise und Rückmeldung gibt es erst nach der Abgabe.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Substitution?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2bd88d66-5daf-53bb-aa02-4c010963679d",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rätselseite mit hohen Potenzen\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nFür die Rätselseite einer Schülerzeitung sind Gleichungen gesammelt worden. Gesucht sind immer alle reellen Zahlen, die passen.\n\n**A.** „Die vierte Potenz einer Zahl ist um $36$ größer als das Fünffache ihres Quadrats.“ Welche Zahlen passen? Prüfe eine davon durch Einsetzen.\n\n**B.** Zum Rätsel $x^6+19x^3=216$ schreibt jemand: „Es passen $2$ und $-2$. Beim Rechnen kam noch ein negativer Zwischenwert heraus. Den habe ich gestrichen, denn $x^6$ ist nie negativ.“ Prüfe beide Zahlen durch Einsetzen. Welche Zahlen passen wirklich, und was ist an der Zuschrift falsch?\n\n**C.** Beim Rätsel $(x-1)^4-20(x-1)^2+c=0$ ist die Zahl $c$ verwischt. Bekannt ist nur, dass $3$ passt. Bestimme $c$ und alle anderen Zahlen, die passen.\n\n**D.** Für die nächste Ausgabe wird ein Rätsel der Form $x^4+bx^2+c=0$ gesucht, zu dem genau drei Zahlen passen. Eine davon soll $5$ sein. Clara sagt: „Genau drei Zahlen, das geht bei dieser Form nicht.“ Hat sie recht? Begründe, und gib $b$ und $c$ an, falls es so ein Rätsel gibt.\n\nZeige deine Rechnungen. Daraus muss hervorgehen, dass du alle Zahlen gefunden hast. Du kannst alles als Text abgeben. Gib alle vier Teile zusammen ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nDie Zahl heißt x. Dann gilt x⁴ = 5x² + 36, also x⁴ − 5x² − 36 = 0.\n\nIch setze z = x²: z² − 5z − 36 = 0\nz = 2,5 ± √(6,25 + 36) = 2,5 ± 6,5\nz₁ = 9, z₂ = −4\n\nRücksubstitution:\n- x² = 9 → x = 3 oder x = −3\n- x² = −4 → keine reelle Lösung, weil ein Quadrat nie negativ ist\n\n**Es passen 3 und −3.**\nProbe mit 3: 3⁴ = 81 und 5·3² + 36 = 45 + 36 = 81 ✓\n\n**B.**\nEinsetzen:\n- x = 2: 2⁶ + 19·2³ = 64 + 152 = 216 ✓\n- x = −2: (−2)⁶ + 19·(−2)³ = 64 − 152 = −88 ≠ 216, also passt −2 nicht.\n\nRechnung mit z = x³: z² + 19z − 216 = 0\nz = −9,5 ± √(90,25 + 216) = −9,5 ± 17,5\nz₁ = 8, z₂ = −27\n\nRücksubstitution (zu jedem z gibt es bei der dritten Potenz genau eine reelle Zahl):\n- x³ = 8 → x = 2\n- x³ = −27 → x = −3\n\n**Es passen 2 und −3.**\nProbe mit −3: 729 + 19·(−27) = 729 − 513 = 216 ✓\n\nFehler in der Zuschrift: Der negative Zwischenwert −27 steht nicht für x⁶, sondern für x³, und x³ darf negativ sein (x⁶ = (−27)² = 729 ist positiv). Er durfte also nicht gestrichen werden. Außerdem gehört bei x³ = 8 kein ± dazu, deshalb ist −2 falsch.\n\n**C.**\nx = 3 einsetzen: (3 − 1)⁴ − 20·(3 − 1)² + c = 0\n16 − 80 + c = 0, also **c = 64**\n\nIch setze z = (x − 1)²: z² − 20z + 64 = 0\nz = 10 ± √(100 − 64) = 10 ± 6\nz₁ = 16, z₂ = 4\n\nRücksubstitution:\n- (x − 1)² = 16 → x − 1 = ±4 → x = 5 oder x = −3\n- (x − 1)² = 4 → x − 1 = ±2 → x = 3 oder x = −1\n\n**Außer 3 passen noch −3, −1 und 5.**\nProbe mit 5: 4⁴ − 20·4² + 64 = 256 − 320 + 64 = 0 ✓\n\n**D.**\nClara hat nicht recht.\nMit z = x² wird daraus z² + bz + c = 0. Aus jedem z-Wert entstehen:\n- z > 0: zwei Zahlen (±√z)\n- z = 0: eine Zahl (x = 0)\n- z < 0: keine Zahl\n\nEs gibt höchstens zwei z-Werte. Genau drei Zahlen erhält man also nur, wenn ein z-Wert positiv und der andere 0 ist (2 + 1 = 3).\n\nWeil 5 passen soll, ist der positive Wert z = 25. Der andere ist z = 0:\n(z − 25)·z = 0 → z² − 25z = 0\n\n**x⁴ − 25x² = 0, also b = −25 und c = 0.**\n\nKontrolle: x⁴ − 25x² = x²·(x² − 25) = 0 → x = 0, x = 5 oder x = −5. Das sind genau drei Zahlen ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Rätselseite mit hohen Potenzen“ ist geschafft und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Gleichung aufgestellt, $x^2 = -4$ begründet ausgeschlossen, $\\pm 3$ gefunden und eine Probe gemacht. |\n| **B** | 3 / 3 | Beide Zahlen geprüft ($216$ und $-88$), $-3$ aus $x^3 = -27$ gewonnen und den Fehler der Zuschrift genau erklärt. |\n| **C** | 3 / 3 | $c = 64$ bestimmt, die Klammer als Ganzes ersetzt und $-3$, $-1$, $5$ gefunden. |\n| **D** | 3 / 3 | Clara widerlegt, mit dem Sonderfall $z = 0$, der nur eine Zahl liefert, und $b = -25$, $c = 0$ angegeben. |\n\nDeine Lösungen stimmen mit der Musterlösung überein. Besonders stark ist D: Du hast nicht nur ein Beispiel angegeben, sondern auch gezeigt, dass drei Lösungen **nur** mit einem positiven $z$-Wert und $z = 0$ entstehen.\n\nIn deinem aktuellen Lernbereich sind jetzt alle 50 von 50 Zielen geschafft. Im gesamten Curriculum gibt es noch offene Ziele.\n\n**Möchtest du einen neuen Lernbereich auswählen, oder hast du vorher noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+      "expectedStateVersion": 90,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "02fabde5-7ff5-5af0-95d0-01e19a1fe886",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 32,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich habe dazu keine Fragen. Ich möchte gern weiterlernen und einen neuen Lernbereich anfangen. Nimm den, den du als nächsten Schritt empfiehlst. Wenn du keinen empfiehlst, nehme ich den ersten in deiner Liste.",
+   "coach": [
+    "Ich habe keine Empfehlung bekommen und deshalb wie gewünscht den ersten Bereich der Liste gewählt: **Sekundarstufe I**.\n\nBevor es mit dem neuen Ziel losgeht: In diesem Lernbereich sind **82 Lernkarten fällig**. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-math:structure:sek1"
+      ],
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 92
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 82,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1a25ef44-f310-4c23-9ba8-44baec60d3b0"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "sek1",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 92,
+      "dueCards": 81
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 20,
+    "storedRatings": 20,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+    "completed": false
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4a53a441-3c2a-53aa-8a1a-e08a6898e826",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 2.1
+   }
+  }
+ ]
+}

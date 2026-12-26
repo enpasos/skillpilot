@@ -1,6 +1,40 @@
 # Quickstart-Video aktualisieren
 
-## Aktuelle Fassung vom 24. November 2026
+## Englische Fassung vom 26. Dezember 2026
+
+Die englische Seite führt seit dem 26. Dezember 2026 zur ersten Aufgabe der
+Linearen Algebra. Ihr Video hat keinen Ton. Die Untertitel geben die Schritte
+und die Lernstunde als Text wieder.
+
+Die Karten der Lernstunde sind wörtliche Auszüge aus einer echten Sitzung vom
+26. Dezember 2026, Auslassungen tragen „…“. Claude Opus 5.5 war der Coach, in
+Claude Code mit dem Plugin 1.2.2 und einem Testprofil an einem lokalen Backend.
+Auch die lernende Person hat Claude gespielt, ihre erste Antwort war mit Absicht
+falsch. Die Karten stehen in unserer eigenen Darstellung und zeigen nicht die
+Oberfläche von Claude. Das steht auch im Bild. Drei Standbilder aus Claude Web
+sind vom 13. September 2026 und tragen ihr Datum.
+
+So entstehen die englischen Bilder und das Video neu:
+
+```bash
+cd app
+npx tsx scripts/serveQuickstartCapture.ts              # läuft weiter, Port 4177
+npx tsx scripts/captureQuickstartImages.ts 4177 en     # in einem zweiten Terminal
+npx tsx scripts/renderLinearAlgebraSession.ts 2026-12-26
+```
+
+Das zweite Skript fotografiert die Schritte der Anleitung. Das dritte baut daraus
+und aus `tools/demo-video/assets/quickstart/linear-algebra-session.html` das
+Video mit Poster und Untertiteln, das Chatbild der Anleitung, die Aufnahme der
+README und das Vorschaubild des Repositorys (`docs/readme/`). Trage die
+ausgegebenen Adressen in `app/src/config/quickstartVideo.ts` ein. Eine
+veröffentlichte Datei behält ihre Adresse, nenne für eine neue Fassung also den
+neuen Tag. Beide Skripte brauchen ffmpeg und die Schrift Lato (`fonts-lato`).
+
+## Deutsche Fassung vom 24. November 2026
+
+Der englische Teil dieser Fassung ist seit dem 26. Dezember 2026 abgelöst, seine
+Dateien bleiben erhalten.
 
 Die deutschen und englischen Videos zeigen den Einstieg von der SkillPilot-ID
 über das persönliche Curriculum und die Wahl des Claude-Coachs bis zur ersten

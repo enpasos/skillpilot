@@ -1,0 +1,721 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ece62054-87e2-5cb3-aba6-d2fc63046f84",
+ "label": "how-rotating-shapes-creates-solids",
+ "title": "Wie durch Drehen Körper entstehen",
+ "taskId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+ "contentSha256": "sha256:3f177ecd717049cdba24a45a014cbd526c53b05b6131fe3d7f57643be7217059",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 190,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/autopilot/walk-autopilot-transcript-190.json",
+   "finalSha256": "sha256:a101ab98738d33acd0913de5e137a1b7014e9fa7f65db481b4123b5a6cbbb068",
+   "sha256": "sha256:1f97b04be610139d062f41834a451327cb7ab7f5c69ac291d66b351c5fdd0f3c",
+   "bytes": 583270,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+   "chosenBy": "backend",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+     "completed": true,
+     "turn": 28,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 5,
+   "stoppedAtGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:99ff1ce6d7c466ecb9dc068cdbdc163ac8e8ae4bf0f3d70b2e1426961ebfe0fb",
+    "rubricRevision": "sha256:b9fd7f80d53f3ec30799961a40f9dcd8d4906e914b28a75fc74690e0518288b0",
+    "fingerprint": "sha256:f12ae6fc275d395e28ed04d27a6fe5d317875a5ed676a8c61c8e983fa20fc0ca",
+    "passedAt": "2026-12-26T08:52:23.829993Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 29,
+   "taskCoverage": 0.971,
+   "handedInTurn": 30,
+   "evaluatedInTurn": 30,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 30,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 30,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:99ff1ce6d7c466ecb9dc068cdbdc163ac8e8ae4bf0f3d70b2e1426961ebfe0fb",
+    "rubricRevision": "sha256:b9fd7f80d53f3ec30799961a40f9dcd8d4906e914b28a75fc74690e0518288b0",
+    "fingerprint": "sha256:f12ae6fc275d395e28ed04d27a6fe5d317875a5ed676a8c61c8e983fa20fc0ca",
+    "passedAt": "2026-12-26T08:52:23.829993Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+   "toTitle": "Oberfläche von Kugeln deuten und bestimmen",
+   "to": {
+    "block": "surface-area-and-volume-of-a-sphere",
+    "unitId": "a1557f3a-2d42-58f8-83a6-36964463e5ba"
+   },
+   "turn": 30,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:50:41.517Z",
+   "endedAt": "2026-12-26T08:51:05.415Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:51:06.006Z",
+   "endedAt": "2026-12-26T08:52:28.668Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e": "Rotationskörper beschreiben und deuten",
+  "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b": "Pläne für die Drechselbank",
+  "7b01d3d8-1fff-5924-b133-5a4825dc742e": "Oberfläche von Kugeln deuten und bestimmen",
+  "c383cc45-52b8-5de9-9983-76217eaecf51": "Zwei Zelte für die Bühne",
+  "3010d965-b9b9-4dc5-9d04-d706725e9a30": "Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen"
+ },
+ "cost": {
+  "coachUsd": 0.4114,
+  "learnerUsd": 0.0948,
+  "totalUsd": 0.5062
+ },
+ "startedAt": "2026-12-26T08:50:41.517Z",
+ "finishedAt": "2026-12-26T08:52:28.668Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schrägbild**\n\nFotos kann ich hier nicht mitschicken, deshalb beschreibe ich meine Zeichnungen mit Punkten und Maßen.\n\n- Vordere Kante AB = 7,2 cm, waagerecht: A(0|0), B(7,2|0) (Angaben in cm).\n- Von A und B aus je 2 cm unter 45° nach rechts oben: D(1,4|1,4), C(8,6|1,4). Dann DC gezeichnet. AD und DC sind verdeckt, also gestrichelt.\n- Diagonalen AC und BD schneiden sich in M(4,3|0,7).\n- Von M aus 4,8 cm senkrecht nach oben: S(4,3|5,5).\n- S mit A, B, C, D verbunden, SD gestrichelt.\n\nGemessen: SA ≈ 7,0 cm und SB ≈ 6,2 cm.\n\nNach diesem Bild kann man **nicht** zuschneiden. SA und SB sind in Wirklichkeit beide 3,16 m lang, im Bild müssten das 6,3 cm sein. Im Bild sind sie aber verschieden lang (umgerechnet 3,5 m und 3,1 m), weil das Schrägbild schräge Strecken und Winkel verzerrt. Besser ist ein Netz bzw. jedes Stoffstück in wahrer Form.\n\n**B. Stoffstücke**\n\nDer Mantel besteht aus vier gleichschenkligen Dreiecken, je zwei gleiche.\n\nZeichnung für die lange Kante:\n- Grundseite AB = 7,2 cm.\n- Um A und um B je einen Zirkelbogen mit r = 6,3 cm. Der Schnittpunkt ist S.\n- Höhe von S auf die Mitte von AB eingezeichnet, gemessen 5,2 cm.\n\nIn Wirklichkeit ist das Stück also **2,6 m** hoch.\nRechnung zur Probe: √(3,16² − 1,8²) ≈ 2,6.\n\nDas ist mehr als die Zelthöhe von 2,4 m, weil das Stück schräg liegt. Seine Höhe ist die Hypotenuse zu 2,4 m und 1 m (von der Bodenmitte zur langen Kante): √(2,4² + 1²) = 2,6.\n\nDie Stücke an den kurzen Kanten sind **nicht** gleich hoch. Von der Bodenmitte zur kurzen Kante sind es 1,8 m, also √(2,4² + 1,8²) = √9 = 3 m. Die kurze Kante ist weiter von der Mitte weg, deshalb ist dieses Stück länger.\n\n**C. Kegelzelt**\n\nDie Regel im Nähbuch ist falsch. Flach gelegt ist der Mantel ein Kreisausschnitt mit Radius s und Bogenlänge 2πr. Die Höhe h kommt darin gar nicht vor.\n\nRichtig ist: **Umfang des Bodens mal Mantellinie, geteilt durch zwei**, also M = 2πr·s/2 = π·r·s.\n\nBegründung: Der Ausschnitt ist der Anteil 2πr/(2πs) = r/s vom ganzen Kreis. Also ist M = r/s · πs² = πrs. Das gilt für jeden geraden Kegel.\n\nWeil h immer kürzer als s ist, käme mit dem Nähbuch immer zu wenig Stoff heraus.\n\n**D. Kleines Zelt**\n\nr = 1,6 m : 2 = 0,8 m\n\nStoff = Boden + Mantel:\n2π = π·0,8² + π·0,8·s | : π\n2 = 0,64 + 0,8·s\ns = 1,36 : 0,8 = 1,7 m\n\nr, h und s bilden ein rechtwinkliges Dreieck mit s als Hypotenuse:\nh = √(1,7² − 0,8²) = √(2,89 − 0,64) = √2,25 = **1,5 m**\n\nProbe: π·0,64 + π·0,8·1,7 = 0,64π + 1,36π = 2π ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **mit 12 von 12 Punkten bestanden**. „Zwei Zelte für die Bühne“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Schrägbild** | 3 / 3 | Mit SA ≈ 7,0 cm und SB ≈ 6,2 cm belegt, dass das Bild gleich lange Kanten verzerrt. Zuschnitt abgelehnt und Netz bzw. wahre Form genannt. |\n| **B. Stoffstücke** | 3 / 3 | Vier Dreiecke, wahre Höhe 2,6 m statt 2,4 m, und mit √(2,4² + 1,8²) = 3 m begründet, warum die anderen Stücke höher sind. |\n| **C. Regel im Nähbuch** | 3 / 3 | M = π·r·s allgemein am Kreisausschnitt begründet und erklärt, warum h dort nicht hingehört. |\n| **D. Höhe aus dem Stoff** | 3 / 3 | Boden berücksichtigt, s = 1,7 m bestimmt und daraus h = 1,5 m berechnet, mit Probe. |\n\nDeine Zeichnungen hast du mit Koordinaten und Maßen so genau beschrieben, dass sie sich nachvollziehen ließen. Mein Hinweis, dass dafür Fotos nötig seien, war zu streng: Die Bewertungsvorgaben sehen keine abgegebenen Zeichnungen vor.\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. Ein Punkt zu A ist interessant: Im Schrägbild passt die rechte vordere Kante (6,2 cm) fast zur wahren Länge (6,3 cm). Das ist nur Zufall und macht das Bild nicht zum Schnittmuster. Bei D erlaubt die Lösung statt Pythagoras auch eine maßstäbliche Zeichnung mit Messen.\n\nAls Nächstes kommt **„Rotationskörper beschreiben und deuten“**: wie durch Drehen ebener Figuren Körper entstehen. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Zelten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rotationskörper beschreiben und deuten\n\nEs geht darum, wie aus einer flachen Figur durch Drehen ein Körper wird.\n\n**Stell dir vor:** Ein Rechteck aus Papier ist 3 cm breit und 7 cm hoch. Es klebt mit einer langen Seite an einem dünnen Stift. Nun drehst du den Stift sehr schnell, der Stift ist also die Drehachse.\n\n- Welchen Körper siehst du dann?\n- Wie groß sind sein Radius und seine Höhe?\n- Warum entsteht gerade diese Form? Denk an einen einzelnen Punkt auf dem äußeren Rand des Papiers: Wie bewegt er sich?\n\nSchreib einfach deine erste Idee auf, auch wenn du dir nicht sicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3010d965-b9b9-4dc5-9d04-d706725e9a30"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, man sieht einen Zylinder mit dem Radius 3 cm und der Höhe 7 cm, weil die lange Seite (7 cm) am Stift klebt und die 3 cm vom Stift nach außen zeigen.\n\nEin Punkt am äußeren Rand ist immer 3 cm von der Achse entfernt und läuft deshalb auf einem Kreis. Alle Punkte der äußeren Kante zusammen ergeben so den runden Mantel, und die oberen und unteren 3-cm-Seiten überstreichen je eine Kreisscheibe als Deckel und Boden.",
+   "coach": [
+    "Das stimmt alles. Du hast den Körper richtig erkannt, die Maße zugeordnet und auch erklärt, warum er so aussieht: Jeder Randpunkt behält beim Drehen seinen Abstand zur Achse. Auch Mantel, Deckel und Boden hast du sauber aus den Seiten des Rechtecks hergeleitet.\n\nJetzt schauen wir, ob das auch bei anderen Figuren klappt.\n\n**Figuren für die Töpferscheibe**\n\nEine Töpferscheibe dreht sich um eine senkrechte Achse. Eine Werkstatt plant ihre Stücke mit ebenen Figuren, die sich in Gedanken mitdrehen.\n\n1. Ein rechtwinkliges Dreieck hat die Katheten (die beiden Seiten am rechten Winkel) 6 cm und 9 cm. Zuerst liegt die lange Kathete auf der Achse, danach die kurze. Beschreibe beide Körper mit Radius und Höhe.\n2. Ein Punkt liegt beim ersten Körper auf halber Höhe am Rand. Wie weit läuft er bei einer Drehung?\n3. Eine Dose ist ein Zylinder mit 10 cm Durchmesser und 7 cm Höhe. Mitten auf ihr sitzt als Griff eine Kugel mit 2 cm Durchmesser. Welche ebene Figur dreht sich, und wo liegt die Achse?\n\nSchreib zu jedem Teil kurz dazu, wie du darauf kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rotationskörper beschreiben und deuten\n\nEs geht darum, wie durch das Drehen einer flachen Figur ein Körper entsteht.\n\nStell dir vor: Ein Rechteck aus Papier ist 2 cm breit und 5 cm hoch. Es klebt mit einer langen Seite an einem dünnen Holzstäbchen. Nun drehst du das Stäbchen ganz schnell zwischen den Fingern.\n\n**Welchen Körper glaubst du zu sehen, und wie breit und wie hoch ist er? Wie kommst du darauf?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3010d965-b9b9-4dc5-9d04-d706725e9a30"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, man sieht einen Zylinder, also so etwas wie eine Dose. Er ist 5 cm hoch und 4 cm breit (Durchmesser), weil die 2 cm vom Stäbchen aus einmal rundherum gedreht werden und so der Radius sind, also auf beiden Seiten je 2 cm.",
+   "coach": [
+    "Genau richtig, und gut begründet: Die 2 cm sind der **Radius**, weil das Stäbchen die **Drehachse** ist. Deshalb ist der Zylinder 4 cm dick und 5 cm hoch. Ein Körper, der so durch Drehen entsteht, heißt **Rotationskörper**.\n\nJetzt kannst du das auf neue Figuren anwenden.\n\n**Figuren für die Töpferscheibe**\n\nEine Töpferscheibe dreht sich um eine senkrechte Achse. Eine Werkstatt plant ihre Stücke mit ebenen Figuren, die sich in Gedanken mitdrehen.\n\n1. Ein rechtwinkliges Dreieck hat die Katheten (die beiden Seiten am rechten Winkel) 6 cm und 9 cm. Zuerst liegt die lange Kathete auf der Achse, danach die kurze. Beschreibe beide Körper mit Radius und Höhe.\n2. Ein Punkt liegt beim ersten Körper auf halber Höhe am Rand. Wie weit läuft er bei einer Drehung?\n3. Eine Dose ist ein Zylinder mit 10 cm Durchmesser und 7 cm Höhe. Mitten auf ihr sitzt als Griff eine Kugel mit 2 cm Durchmesser. Welche ebene Figur dreht sich, und wo liegt die Achse?\n\nSchreib kurz dazu, wie du auf deine Antworten kommst. Du kannst auch erst mit Teil 1 anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:** Die Kathete, die auf der Achse liegt, wird zur Höhe. Die andere steht senkrecht weg und wird beim Drehen zum Radius. Beide Male entsteht ein **Kegel**.\n- Lange Kathete auf der Achse: Höhe 9 cm, Radius 6 cm (unten 12 cm breit), also eher hoch und spitz.\n- Kurze Kathete auf der Achse: Höhe 6 cm, Radius 9 cm (unten 18 cm breit), also eher flach und breit.\n\n**Teil 2:** Der Punkt läuft auf einem Kreis. Auf halber Höhe (4,5 cm) ist der Kegel nur noch halb so breit wie unten, also ist der Radius dort 3 cm.\nWeg = 2 · π · 3 cm ≈ **18,85 cm**\nKontrolle: Unten wären es 2 · π · 6 cm ≈ 37,70 cm, und die Hälfte davon passt.\n\n**Teil 3:** Die Achse steht senkrecht und geht durch die Mitte der Dose und der Kugel. Gedreht wird nur die Hälfte vom Querschnitt:\n- ein **Rechteck**, 5 cm breit (Radius) und 7 cm hoch, mit einer 7-cm-Seite auf der Achse,\n- darauf ein **Halbkreis** mit Radius 1 cm, dessen gerader Durchmesser (2 cm) auf der Achse liegt, von 7 cm bis 9 cm Höhe.\n\nDer Halbkreis berührt das Rechteck oben an der Achse nur in einem Punkt. Insgesamt ist das Stück dann 9 cm hoch.",
+   "coach": [
+    "Alle drei Teile stimmen.\n\n- **Teil 1:** Du hast beide Kegel richtig beschrieben. Dasselbe Dreieck ergibt je nach Achse einen anderen Körper.\n- **Teil 2:** Der Radius auf halber Höhe ist 3 cm, der Weg also 6π cm ≈ 18,85 cm. Deine Kontrolle ist eine gute Idee.\n- **Teil 3:** Rechteck und Halbkreis mit den richtigen Maßen und in der richtigen Lage, auch der einzelne Berührpunkt stimmt.\n\nZwei Dinge möchte ich noch sehen:\n\n**a)** Warum entsteht beim Drehen eines Halbkreises wirklich eine **Kugel** und nicht bloß irgendein rundlicher Körper? Begründe es mit den Punkten auf dem Bogen.\n\n**b)** Ein Rechteck ist 3 cm breit und 4 cm hoch. Die Drehachse verläuft diesmal **außerhalb**, parallel zu den 4-cm-Seiten und 2 cm von der näheren Seite entfernt. Welcher Körper entsteht, und welche Maße hat er?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 6
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Warum eine Kugel?**\nDer Mittelpunkt M des Halbkreises liegt auf der Achse, deshalb bewegt er sich beim Drehen nicht. Jeder Punkt auf dem Bogen hat von M denselben Abstand r (bei meinem Griff 1 cm). Beim Drehen läuft er auf einem Kreis um die Achse, sein Abstand zu M ändert sich dabei aber nicht. Also liegen alle erzeugten Punkte genau r von M entfernt, und das ist die Eigenschaft einer Kugeloberfläche.\n\nEs fehlen auch keine Stellen: Der Bogen geht auf der Achse von ganz unten bis ganz oben, hat also in jeder Höhe einen Punkt, und der wird zu einem vollen Kreis. Bei einem anderen Bogen, z. B. einer halben Ellipse, wären die Abstände zu M verschieden, und es käme keine Kugel heraus.\n\n**b) Rechteck mit Abstand zur Achse**\nEs entsteht ein **Hohlzylinder**, also wie ein dickes Rohrstück oder ein Ring.\n- Höhe: 4 cm (die Seiten parallel zur Achse)\n- Innenradius: 2 cm (der Abstand zur Achse), also ist das Loch 4 cm breit\n- Außenradius: 2 cm + 3 cm = 5 cm, also ist er außen 10 cm breit\n- Wanddicke: 3 cm\n\nKontrolle: 10 cm außen − 4 cm Loch = 6 cm, das sind zweimal 3 cm Wand. Passt.",
+   "coach": [
+    "Beides stimmt.\n\n- **a)** Du hast den entscheidenden Punkt getroffen: Alle erzeugten Punkte haben vom Mittelpunkt M den Abstand r. Stark ist auch dein Vergleich mit der halben Ellipse, denn er zeigt, warum es gerade ein Halbkreis sein muss.\n- **b)** Es ist ein Hohlzylinder mit 4 cm Höhe, 2 cm Innenradius, 5 cm Außenradius und 3 cm Wanddicke.\n\n**„Rotationskörper beschreiben und deuten“ ist damit gemeistert und gespeichert.** Du hast Zylinder, Kegel und Kugel aus den passenden Figuren erklärt und gezeigt, wie die Lage der Achse die Form bestimmt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Pläne für die Drechselbank“** mit maximal 12 Punkten. Sie passt direkt zu dem, was du gerade geübt hast. Du bearbeitest sie allein und gibst alles auf einmal ab, ohne Hilfen zwischendurch.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen zu den Rotationskörpern?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pläne für die Drechselbank\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Stichworte genügen.\n\n---\n\nAn einer Drechselbank dreht sich ein Holzstück um eine feste Achse, und ein Messer nimmt alles Überflüssige weg. Vorher plant die Werkstatt jedes Stück mit einer ebenen Figur. In Gedanken dreht sie sich einmal ganz um die Achse.\n\n**A.** Bei einem Kreisel ist die \\(x\\)-Achse die Drehachse. Die Figur ist das Dreieck mit den Ecken \\((0\\mid0)\\), \\((5\\mid3{,}5)\\) und \\((13\\mid0)\\). Eine Einheit ist \\(1\\,\\mathrm{cm}\\). Beschreibe den fertigen Körper mit allen Maßen. Erkläre, wie seine Form durch das Drehen entsteht.\n\n**B.** Ein Möbelgriff besteht aus einer Halbkugel mit \\(3\\,\\mathrm{cm}\\) Radius und einem Zylinder. Der Zylinder ist \\(2\\,\\mathrm{cm}\\) dick und \\(4\\,\\mathrm{cm}\\) lang. Er sitzt mit einem Ende genau in der Mitte der flachen Seite der Halbkugel. Welche ebene Figur dreht sich hier, und wo liegt die Achse? Beschreibe beides so genau, dass jemand es zeichnen kann.\n\n**C.** Für eine Walze gibt es zwei Pläne. Im ersten Plan dreht sich ein Rechteck, \\(8\\,\\mathrm{cm}\\) breit und \\(9\\,\\mathrm{cm}\\) hoch, um die senkrechte Gerade durch seine Mitte. Im zweiten dreht sich ein Rechteck, \\(4\\,\\mathrm{cm}\\) breit und \\(9\\,\\mathrm{cm}\\) hoch, um eine seiner \\(9\\,\\mathrm{cm}\\) langen Seiten. Ben sagt: „Die erste Walze wird doppelt so dick, denn ihr Rechteck ist doppelt so breit.“ Ida sagt: „Beide Walzen werden gleich.“ Wer hat recht? Begründe. Würde bei einem der Pläne auch eine halbe Drehung genügen?\n\n**D.** Ein Holzkegel ist \\(15\\,\\mathrm{cm}\\) hoch, sein Grundkreis hat den Radius \\(6\\,\\mathrm{cm}\\). Er dreht sich um die Achse durch die Spitze und die Mitte des Grundkreises. Ein Stift berührt den Mantel und wird dabei still gehalten. So entsteht eine geschlossene Linie, sie ist \\(8\\pi\\,\\mathrm{cm}\\) lang. Wie hoch über dem Grundkreis liegt sie? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kreisel**\nEs entsteht ein **Doppelkegel**, also zwei Kegel, die mit ihren Grundkreisen aneinanderliegen.\n- Gemeinsamer Radius: 3,5 cm (y-Wert der Ecke (5|3,5)), an der dicksten Stelle also 7 cm Durchmesser\n- Linker Kegel: 5 cm hoch (von x = 0 bis x = 5), Spitze bei (0|0)\n- Rechter Kegel: 8 cm hoch (von x = 5 bis x = 13), Spitze bei (13|0)\n- Gesamtlänge: 13 cm\n\nEntstehung: Die Seite von (0|0) nach (13|0) liegt auf der Achse und bewegt sich nicht. Die Ecke (5|3,5) läuft auf einem Kreis mit Radius 3,5 cm. Die beiden schrägen Seiten überstreichen die zwei Kegelmäntel. Die Strecke von (5|0) nach (5|3,5) teilt das Dreieck in zwei rechtwinklige Dreiecke, und jedes ergibt einen Kegel.\n\n**B. Möbelgriff**\nDie Achse ist die x-Achse. Sie geht durch die Mitte der Halbkugel und längs durch die Mitte des Zylinders. Einheit 1 cm. Die Figur liegt oberhalb der Achse:\n- Viertelkreis mit Mittelpunkt (0|0) und Radius 3, von (−3|0) nach (0|3)\n- Strecke von (0|3) nach (0|1)\n- Strecke von (0|1) nach (4|1)\n- Strecke von (4|1) nach (4|0)\n- Strecke auf der Achse von (4|0) zurück nach (−3|0)\n\nDas ist ein Viertelkreis (Radius 3 cm) mit einem daran anschließenden Rechteck (4 cm lang, 1 cm hoch, weil 2 cm Dicke der Durchmesser ist). Der Griff ist insgesamt 7 cm lang.\n\n**C. Walze**\n**Ida hat recht.**\n- Plan 1: Die Achse geht durch die Mitte, also ist der Radius 8 cm : 2 = 4 cm. Durchmesser 8 cm, Höhe 9 cm.\n- Plan 2: Die Achse liegt auf einer Seite, also ist der Radius die ganze Breite von 4 cm. Durchmesser 8 cm, Höhe 9 cm.\n\nBeides ist derselbe Zylinder. Ben schaut nur auf die Breite des Rechtecks, es kommt aber auf den größten Abstand von der Achse an.\n\nHalbe Drehung: **Bei Plan 1 genügt sie.** Das Rechteck hat auf beiden Seiten der Achse eine 4 cm breite Hälfte. Nach 180° hat jede Hälfte einen halben Zylinder überstrichen und ist dort angekommen, wo die andere gestartet ist. Zusammen ergibt das den ganzen Zylinder. Bei Plan 2 liegt alles auf einer Seite der Achse, nach 180° hätte man nur einen halben Zylinder.\n\n**D. Holzkegel**\nDie Linie ist ein Kreis, weil der still gehaltene Stift immer in derselben Höhe bleibt und das Holz sich unter ihm einmal ganz dreht.\n- Radius des Kreises: 2 · π · r = 8π cm, also r = 4 cm\n- Der Kegelradius nimmt von 6 cm (unten) gleichmäßig auf 0 cm in 15 cm Höhe ab, also um 1 cm je 2,5 cm Höhe.\n- Von 6 cm auf 4 cm sind es 2 cm weniger, also 2 · 2,5 cm = 5 cm Höhe.\n\nDie Linie liegt **5 cm über dem Grundkreis**.\nKontrolle: Von der Spitze aus sind das 10 cm, also 10/15 = 2/3 der Höhe, und 2/3 von 6 cm sind 4 cm. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Nach meiner Bewertung ist **„Pläne für die Drechselbank“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Kreisel** | 3 / 3 | Zwei Kegel mit gemeinsamem Radius 3,5 cm, Höhen 5 cm und 8 cm, Entstehung durch das Drehen der Seiten erklärt |\n| **B. Möbelgriff** | 3 / 3 | Viertelkreis und 1 cm hohes Rechteck mit Koordinaten, Achse und Anschlussstelle, sodass man es zeichnen kann |\n| **C. Walze** | 3 / 3 | Ida hat recht, begründet mit dem Abstand zur Achse. Bei Plan 1 genügt die halbe Drehung. |\n| **D. Holzkegel** | 3 / 3 | Aus dem Umfang den Radius 4 cm bestimmt, gleichmäßige Abnahme genutzt, Höhe 5 cm |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse und Wege stimmen mit ihr überein. In B hast du die Figur sogar Strecke für Strecke mit Koordinaten angegeben. In D ist deine Kontrolle von der Spitze aus (2/3 der Höhe, also 2/3 des Radius) ein guter zweiter Weg.\n\nAls Nächstes käme **„Oberfläche von Kugeln deuten und bestimmen“**. Dort geht es darum, wie viel Fläche die Außenseite einer Kugel hat und warum.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 12.7
+   }
+  }
+ ]
+}
