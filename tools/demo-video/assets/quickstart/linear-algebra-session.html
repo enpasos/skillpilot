@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>SkillPilot · a learning session in Linear Algebra</title>
+<!--
+  Scenes for the recording in the README and for the silent English walkthrough.
+  app/scripts/renderLinearAlgebraSession.ts photographs them.
+  The cards are literal excerpts from a session of 26 December 2026 with Claude as the coach and a test learner on a
+  local backend; "…" marks an omission. The two maps show the Cockpit of that learner before and after the goal.
+-->
+<link rel="stylesheet" href="../../../../app/node_modules/katex/dist/katex.min.css">
+<script src="../../../../app/node_modules/katex/dist/katex.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 100vw; height: 625px; overflow: hidden; position: relative; background: #f3f6fa; color: #14202e; font: 500 23px/1.42 Lato, sans-serif }
+  header { height: 58px; padding: 0 28px; display: flex; align-items: center; gap: 11px; background: #fff; border-bottom: 1px solid #dde4ec }
+  header svg { width: 27px; height: 27px }
+  header b { font-size: 23px; font-weight: 800 }
+  header span { margin-left: auto; color: #516274; font-size: 18px }
+  main { position: absolute; top: 58px; left: 0; right: 0; height: 477px; overflow: hidden }
+  footer { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; padding: 0 28px; display: flex; align-items: center; gap: 16px; background: #0f1b2b; color: #fff }
+  footer i { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #f59e0b; color: #14202e; font-size: 23px; font-style: normal; font-weight: 800 }
+  footer strong { display: block; font-size: 27px; font-weight: 800; line-height: 1.2 }
+  footer em { color: #aebccc; font-size: 15px; font-style: normal }
+
+  .chat { position: absolute; top: 0; left: max(28px, calc(50% - 472px)); right: max(28px, calc(50% - 472px)) }
+  .turn { position: absolute; left: 0; right: 0; display: flex }
+  .card { max-width: 850px; padding: 14px 20px 16px; background: #fff; border: 1px solid #d3dde7; border-radius: 16px }
+  .card small { display: block; margin-bottom: 4px; color: #1f6390; font-size: 15px; font-weight: 700; letter-spacing: .01em }
+  .card p + p { margin-top: 11px }
+  .card b { font-weight: 800 }
+  .learner { justify-content: flex-end }
+  .learner .card { min-width: 190px; background: #dcedfb; border-color: #a9cdea; font-size: 27px }
+  .goal { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 24px; font-weight: 800 }
+  .goal svg { flex: none; width: 25px; height: 25px; color: #b45309 }
+  .with-image { display: grid; grid-template-columns: 1fr 318px; gap: 22px; align-items: center }
+  .with-image img { display: block; width: 318px; border: 1px solid #e3ddd0; border-radius: 12px }
+  .keep { white-space: nowrap }
+  .katex { font-size: 1.06em }
+
+  .title { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; text-align: center }
+  .title h1 { font-size: 54px; font-weight: 800; line-height: 1.12 }
+  .title p { color: #435568; font-size: 27px }
+  .step { position: absolute; inset: 0; display: grid; place-items: center }
+  .step > div { position: relative; line-height: 0 }
+  .step img { display: block; border: 1px solid #cfd9e3; border-radius: 14px; box-shadow: 0 6px 24px #14202e1f }
+
+  .map { position: absolute; inset: 0; background: #fff }
+  .map > div { position: absolute; top: 0; bottom: 0; left: calc(50% - 500px); width: 1000px }
+  .map img { position: absolute; left: 0; top: 0; transform-origin: 0 0 }
+  .ring { position: absolute; border: 4px solid #059669; border-radius: 13px }
+  .ring.next { border-color: #d97706 }
+  .tag { position: absolute; padding: 3px 13px 4px; border-radius: 8px; background: #047857; color: #fff; font-size: 18px; font-weight: 800 }
+  .tag.next { background: #b45309 }
+</style>
+<header>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+  <b>SkillPilot</b><span></span>
+</header>
+<main></main>
+<footer><i></i><div><strong></strong><em></em></div></footer>
+<script>
+  const target = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
+  const tex = text => text.replace(/\$([^$]+)\$/gu, (_, formula) => katex.renderToString(formula, { throwOnError: true }))
+  const turn = (who, html) => `<div class="turn ${who.toLowerCase()}"><div class="card"><small>${who}</small>${tex(html)}</div></div>`
+  const cards = {
+    explain: turn('Coach', `<div class="goal">${target}Read and write vector components</div>
+      <div class="with-image"><div><p>An arrow that goes <b>2 units left and 3 units up</b> has components $(-2, 3)$. Left gives the minus sign, and $x$ always comes first.</p>
+      <p><b>Your turn:</b> … An arrow starts at the origin and goes <b>4 units right and 1 unit down</b>. What are its components?</p></div>
+      <img src="../../../../curricula/US/MIT_OCW/18.06-aligned/static/assets/goal-visualizations/mit-1806/u0-coordinates.png" alt=""></div>`),
+    first: turn('Learner', '$(4, 1)$'),
+    correct: turn('Coach', '<p>… nearly there. The <span class="keep">$x$-component</span> $4$ is correct, but check the direction of the second step. The arrow goes <b>1 unit down</b>, and down means a <b>negative</b> <span class="keep">$y$-component</span>. So the components are $(4, -1)$.</p>'),
+    again: turn('Coach', '<p>… An arrow goes <b>3 units left and 2 units down</b>. What are its components?</p>'),
+    second: turn('Learner', '$(-3, -2)$'),
+    passed: turn('Coach', `<p>… After the sign slip in task 1, you got every sign right. In my assessment, <b>“Read and write vector components” is mastered and saved.</b></p>
+      <p>The next topic in the refresher is <b>“Compute a displacement from two points”</b> …</p>`),
+  }
+  const captions = ['Claude explains one small step', 'You solve a problem yourself', 'A slip? The coach explains it and asks again', 'Your progress is saved', 'Your map shows what comes next']
+  const lessonNote = 'Excerpt from a real session, set in our own layout · Claude as the coach, a test learner, waiting time cut'
+  const main = document.querySelector('main')
+  const inHeader = document.querySelector('header span')
+  const [number, text, note] = ['i', 'strong', 'em'].map(name => document.querySelector(`footer ${name}`))
+  let settled = 0
+
+  // A step of the walkthrough: a title page, or a picture with marks given as shares of its width.
+  const showStep = step => {
+    inHeader.textContent = 'Quickstart · Linear Algebra'
+    number.style.display = step.title ? 'none' : ''
+    number.textContent = step.number ?? ''
+    text.textContent = step.text
+    note.textContent = step.note
+    const mark = share => {
+      const [x, y, width, height] = share.map(value => value * step.width)
+      return `<div class="ring next" style="left:${x - 5}px;top:${y - 5}px;width:${width + 10}px;height:${height + 10}px"></div>`
+    }
+    main.innerHTML = step.title ? `<div class="title"><h1>${step.title}</h1><p>${step.lead}</p></div>`
+      : `<div class="step"><div><img src="${step.image}" style="width:${step.width}px" alt="">${(step.marks ?? []).map(mark).join('')}</div></div>`
+  }
+  // The part of the map with the five boxes, 870 pixels wide, enlarged to 1000 pixels.
+  const showMap = (map, ring) => {
+    const scale = 1000 / 870
+    const [x, kind, label] = ring === 'mastered' ? [156, '', 'Mastered'] : [455, 'next', 'Up next']
+    const left = (x - 145) * scale, top = 155 * scale
+    main.innerHTML = `<div class="map"><div><img src="linear-algebra-map-${map}.webp" style="width:${1160 * scale}px;transform:translate(${-145 * scale}px,${-150 * scale}px)" alt="">${ring
+      ? `<div class="ring ${kind}" style="left:${left}px;top:${top}px;width:${249 * scale}px;height:${104 * scale}px"></div><div class="tag ${kind}" style="left:${left + 14}px;top:${top - 17}px">${label}</div>` : ''}</div></div>`
+  }
+  // The cards stand below one another, and the last one is always in full view.
+  const showCards = names => {
+    main.innerHTML = `<div class="chat">${names.map(name => cards[name]).join('')}</div>`
+    let top = 20
+    for (const element of main.querySelectorAll('.turn')) { element.style.top = `${top}px`; top += element.offsetHeight + 14 }
+    settled = Math.max(0, top + 6 - 477)
+    window.lift(0)
+  }
+  window.lift = pixels => { main.querySelector('.chat').style.transform = `translateY(${pixels - settled}px)` }
+  window.show = scene => {
+    if (scene.step) return showStep(scene.step)
+    inHeader.textContent = `${scene.map ? 'Your learning map' : 'Linear Algebra'} · Vector arithmetic refresher`
+    number.style.display = ''
+    number.textContent = scene.number ?? scene.caption + 1
+    text.textContent = captions[scene.caption]
+    note.textContent = lessonNote
+    if (scene.map) showMap(scene.map, scene.ring)
+    else showCards(scene.cards)
+  }
+</script>
+</html>

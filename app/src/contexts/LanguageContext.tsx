@@ -10,16 +10,21 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode; defaultLanguage?: Language }> = ({ children, defaultLanguage = 'de' }) => {
+/** What a visitor sees before choosing a language: German in a German browser, English in every other one. */
+export const languageOfBrowser = (browser = globalThis.navigator?.language ?? 'de'): Language => (
+    /^de(-|$)/iu.test(browser) ? 'de' : 'en'
+);
+
+export const LanguageProvider: React.FC<{ children: React.ReactNode; defaultLanguage?: Language }> = ({ children, defaultLanguage }) => {
     const [language, updateLanguage] = useState<Language>(() => {
         const saved = localStorage.getItem('skillpilot_lang');
-        return (saved === 'en' || saved === 'de') ? saved : defaultLanguage;
+        return (saved === 'en' || saved === 'de') ? saved : defaultLanguage ?? languageOfBrowser();
     });
 
+    // Only a choice is stored (setLanguage). Until then the page keeps following the browser.
     useEffect(() => {
-        if (defaultLanguage === 'de') localStorage.setItem('skillpilot_lang', language);
         document.documentElement.lang = language;
-    }, [defaultLanguage, language]);
+    }, [language]);
 
     const setLanguage = (choice: Language) => {
         localStorage.setItem('skillpilot_lang', choice);
