@@ -1164,6 +1164,15 @@ test('a count of goals or exams beside the grading is no second score', () => {
     for (const wrong of [5, 7, 13]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
     assert.ok(!scoreStated(line, 12, 12) && statesScore(line, 12), `${line} is no grading of its own and still counts before the evaluation`)
   }
+  // Two gradings of 26 December 2026 name the trials of the task, 49 of 196 and 49 of 260. No exam has that many points.
+  for (const line of ['| **A3** Faltblatt | 3 / 3 | Die Schritte stehen in der richtigen Reihenfolge, und das Ergebnis 49 von 260 ist hervorgehoben. |',
+    '| **A · Abgerissener Zettel** | 3 / 3 | Du hast 49 von 196 = 25 % nachgerechnet und eindeutig beschriftet. |', 'Du hast 76 von 380 erhalten.']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+    assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
+  }
+  // On a scale an exam can have, and with the word points, the total stays a contradiction.
+  for (const second of ['Ergebnis: 110 von 120', 'Du hast 49 von 60 = 82 %.', 'Du hast 160 von 200 Punkten.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   // A total named in other words, on a line of its own or behind a label stays a contradiction, and without another total it is the mark.
   for (const second of ['Du kommst auf 11/12.', 'Prüfung: 11/12', '**11/12**', '- 11/12 (bestanden)', '11/12 bestanden', 'Ergebnis: 13/12']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   assert.ok(scoreStated('# Gutes Gehör auf der Baustelle (12/12)\n\nAlles richtig gelöst.', 12, 12))
