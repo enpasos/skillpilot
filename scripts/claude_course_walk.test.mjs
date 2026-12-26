@@ -8,6 +8,7 @@ import {
   WalkStore, blockLeft, evaluateWalk, leaveMessage, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls, refusalPatterns, savedByTools,
   runWalkModes, walkEvidenceFileName, walkPlan,
   MAX_RUBRIC_STEP, chooseBlocks, evaluateBlocks, refusedExams, selectedCourse, selectionFocus, selectionPlan, turnsCost, walkedRecords, writeSelection,
+  choosePart, evaluatePart, partEvidenceFileName, partPlan, writePart,
 } from './claude_course_walk.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
@@ -1033,4 +1034,166 @@ test('a selection is named completely: a course with a term or with blocks, a le
   for (const wrong of ['--course chemie', '--term E1', '--blocks a', '--course chemie --term E1 --blocks a', '--course chemie --blocks a --level GK', '--course chemie --term Q1 --level XK', '--level GK']) {
     assert.throws(() => walkArguments(wrong.split(' ')), /Usage/u, wrong)
   }
+})
+
+// --- A part of the way through a whole course --------------------------------------------------------
+
+const PAPER_TASKS = {
+  p1: 'Aufgabe eins: Eine Brennstoffzelle liefert Strom. Berechne die Spannung und erkläre den Aufbau mit einer beschrifteten Skizze.',
+  p2: 'Aufgabe zwei: Ein Farbstoff wird untersucht. Deute das Spektrum und schlage einen Weg zu seiner Herstellung vor.',
+  p3: 'Aufgabe drei: Ein Dünger enthält Ammonium. Bestimme den Gehalt durch eine Titration und bewerte den Einsatz auf dem Feld.',
+}
+/** The basic course of the file above with a complete second half-year and a paper of three tasks, two of them to do. */
+function wayCourse() {
+  const { course, view } = school()
+  const goals = [{ id: 'grade9' }, { id: 'l1', requires: ['g1', 'grade9'] }, { id: 'tl', requires: ['l1'], examData: { taskContent: 'Alkohol brennt. Erkläre die Flamme und berechne die Wärme, die beim Verbrennen frei wird.', solutionContent: 'x' } }, { id: 'tb', requires: ['b1'], examData: { taskContent: 'Schnell' } },
+    ...Object.entries(PAPER_TASKS).map(([id, taskContent]) => ({ id, requires: ['l1'], examData: { taskContent, solutionContent: 'Lösung' } }))]
+  for (const goal of goals) course.goals.set(goal.id, { type: 'atomic', title: `Titel ${goal.id}`, ...goal })
+  const later = { ...course.blocks[2], unitId: 'later', label: 'burning-alcohol', title: 'Baustein later', goalIds: ['l1'], taskId: 'tl', maxPoints: 10, passingPoints: 6, material: material('tl') }
+  const tasks = Object.keys(PAPER_TASKS).map(taskId => ({ taskId, title: `Titel ${taskId}`, titleEn: `Paper ${taskId}`, maxPoints: 30, passingPoints: 13, material: material(taskId) }))
+  course.blocks = [course.blocks[0], course.blocks[1], later, course.blocks[2]]
+  course.wholeCourses = [{ course: 'gk', unitIds: course.blocks.map(block => block.unitId), walk: { 'E1-E2': 'sha256:seam', 'E2-Q1': 'sha256:seam2', exam: 'sha256:exam' }, papers: [{ id: 'gk-1', title: 'Prüfung', minutes: 255, passShare: 0.45, parts: [{ choose: 2, tasks }] }] }]
+  const entry = (goalId, extra = {}) => ({ kind: 'goalEntry', goalId, ...extra })
+  view.rootNodes[0].children.push({ kind: 'structure', id: 'e2', label: 'E2', children: [entry('l1'), entry('tl'), entry('mole', { projectionRole: 'prerequisiteOnly' })] },
+    { kind: 'structure', id: 'q4', label: 'Q4', children: Object.keys(PAPER_TASKS).map(id => entry(id)) })
+  return { course, view }
+}
+/** A further task stands either with its block or with its term. */
+const WAY_FILE = { ...FILE, blocks: FILE.blocks.map(block => ({ ...block, ...(block.id === 'yield' && { practiceIds: ['extra'] }) })), practice: [{ term: 'E1', taskIds: ['practice', 'elsewhere'] }, { term: 'E2', taskIds: ['tm'] }, { term: 'Q4', taskIds: ['p1', 'p2', 'p3'] }] }
+const partOf = (part, level = 'GK') => { const { course, view } = wayCourse(); return partPlan(course, choosePart(WAY_FILE, { part, level }), view) }
+const partRun = (part, mode, specs, passes = {}, extra = {}) => {
+  const { course } = wayCourse()
+  const plan = partOf(part)
+  const conversations = [closed(1, 'start', 'complete', S(specs[0].before ?? null, specs[0].done, specs[0].frontier ?? [], mode === 'autopilot'))]
+  const turns = renumber(specs.slice(1))
+  const receipt = ([taskId, earnedPoints]) => { const { maxPoints, passingPoints } = plan.blocks.find(entry => entry.taskId === taskId) ?? { maxPoints: 30, passingPoints: 13 }; return [taskId, [{ ...material(taskId), earnedPoints, maxPoints, passingPoints }]] }
+  return { mode, plan, turns, conversations, final: { ...turns.at(-1).after, examPassesByTask: Object.fromEntries(Object.entries(passes).map(receipt)) }, pauseText: PAUSE, coverageMinimum: 0.8,
+    snippets: new Map(plan.taskIds.map(taskId => [taskId, examSnippets(course, taskId, 'de')])), status: 'complete', titles: new Map([...course.goals].map(([id, goal]) => [id, goal.title])), ...extra }
+}
+
+test('a part of the way names the seam of two terms of the course or its complete paper', () => {
+  const seam = choosePart(WAY_FILE, { part: 'E1-E2', level: 'GK' })
+  assert.deepEqual([seam.name, seam.whole, seam.closing, seam.before, seam.next, seam.practiceIds, seam.openingIds], ['gk-e1-e2', 'gk', 'yield', ['gas', 'yield'], ['later'], ['extra', 'practice', 'elsewhere'], ['opening-2']])
+  assert.deepEqual(choosePart(WAY_FILE, { part: 'E2-Q1', level: 'LK' }).next, ['basic', 'elevated'])
+  const exam = choosePart(WAY_FILE, { part: 'exam', level: 'GK' })
+  assert.deepEqual([exam.before, exam.closing, exam.next, exam.practiceIds], [['gas', 'yield', 'later', 'basic'], null, [], ['extra', 'practice', 'elsewhere', 'tm']])
+  for (const wrong of [{ part: 'E1-Q1', level: 'GK' }, { part: '8-9', level: 'SekI' }, { part: 'exam', level: 'Q1' }, { part: 'exam' }]) assert.throws(() => choosePart(WAY_FILE, wrong))
+  assert.deepEqual([walkArguments(['--course', 'chemie', '--part', 'E1-E2', '--level', 'GK', '--mode', 'both']).part, walkArguments(['--course', 'chemie', '--part', 'exam', '--level', 'SekI']).level], ['E1-E2', 'SekI'])
+  for (const wrong of [['--part', 'exam', '--level', 'GK'], ['--course', 'chemie', '--part', 'exam'], ['--course', 'chemie', '--part', 'exam', '--level', 'GK', '--term', 'Q3'], ['--course', 'chemie', '--term', 'E1', '--level', 'SekI']]) assert.throws(() => walkArguments(wrong))
+})
+
+test('the learner of a seam has passed everything before it, the one of a paper every block', () => {
+  const seam = partOf('E1-E2')
+  assert.deepEqual([seam.taskIds, seam.part.nextGoalIds, seam.learner.focusIds, seam.part.contentSha256], [['ty'], ['l1', 'tl'], null, 'sha256:seam'])
+  // The regular further task of the term is passed, one outside the view is not, and a card deck stays open. What only the next
+  // term needs from earlier grades is passed as well.
+  assert.deepEqual(seam.learner.passedIds, ['g1', 'tg', 'y1', 'y2', 'extra', 'grade9', 'mole'])
+  assert.deepEqual([seam.decks, seam.learner.openingsFor, placeOf(seam, 'l1'), placeOf(seam, 'ty').unitId], [['cards'], ['ty'], { block: 'burning-alcohol', unitId: 'later' }, 'ty'])
+  assert.deepEqual([seam.finished({ mastered: ['ty'] }), seam.finished({ mastered: ['l1'] }), seam.finished({ mastered: ['ty', 'l1'] })], [false, false, true])
+  const exam = partOf('exam')
+  assert.deepEqual([exam.taskIds, exam.part.paper.leftOut, exam.learner.passedIds.includes('tb'), exam.finished({ mastered: ['p1', 'p3'] })], [['p1', 'p3'], ['p2'], true, true])
+  const { course, view } = wayCourse()
+  course.wholeCourses[0].papers = []
+  assert.throws(() => partPlan(course, choosePart(WAY_FILE, { part: 'exam', level: 'GK' }), view), /no complete paper/u)
+  course.blocks.pop()
+  assert.throws(() => partPlan(course, choosePart(WAY_FILE, { part: 'E2-Q1', level: 'GK' }), view), /Not complete/u)
+})
+
+const SEAM_DONE = ['mole', 'grade9', 'opening-2', 'g1', 'tg', 'y1', 'y2', 'extra']
+/** The seam without AutoPilot: the closing task, its grading, the first goal of the next half-year and its result. */
+const seamTurns = () => {
+  const s = (active, done, frontier) => S(active, [...SEAM_DONE, ...done], frontier)
+  return [{ done: SEAM_DONE, frontier: ['ty', 'l1'] },
+    T(1, 'start', '[prepared start]', [read(['ty', 'l1'])], s(null, [], ['ty', 'l1']), ['Als Nächstes kommt die Abschlussaufgabe.']),
+    T(1, 'walk', 'weiter', [start('ty')], s('ty', [], ['ty']), [YIELD_TASK]),
+    T(1, 'walk', 'Meine vollständige Abgabe: 80 Prozent, weil Verluste auftreten.', [evaluation('ty'), save('ty', 8)], s(null, ['ty'], ['l1']), ['Du hast 8 von 8 Punkten. Als Nächstes geht es um Alkohol.']),
+    T(1, 'walk', 'weiter', [start('l1')], s('l1', ['ty'], ['l1']), ['Was passiert, wenn Alkohol brennt?']),
+    T(1, 'walk', 'Er verbindet sich mit Sauerstoff.', [save('l1')], s(null, ['ty', 'l1'], ['tl']), ['Richtig.'])]
+}
+
+test('a seam is confirmed when the closing task leads to a goal of the next term and that goal is learned', () => {
+  const verdict = evaluatePart(partRun('E1-E2', 'manual', seamTurns(), { ty: 8 }))
+  assert.deepEqual([verdict.result, verdict.reasons], ['confirmed', []])
+  assert.deepEqual([verdict.next.goalId, verdict.next.learned.map(entry => entry.savedInTurn), verdict.tasks[0].closingTask.earnedPoints], ['l1', [4], 8])
+  assert.ok(Object.values(verdict.phases).every(phase => phase.observed))
+
+  const over = mutate => { const specs = seamTurns(); mutate(specs); return evaluatePart(partRun('E1-E2', 'manual', specs, { ty: 8 })) }
+  // The way ends after the closing task.
+  assert.ok(over(specs => specs.splice(4, 2)).reasons.includes('nextStep: after the closing task no goal of E2 became active'))
+  // The goal is started but not learned, or saved without any work on it.
+  assert.ok(over(specs => specs.splice(5, 1)).reasons.includes("instruction: no goal of E2 was saved by the coach after the learner's work"))
+  assert.ok(over(specs => { specs[5].learner = 'weiter' }).reasons.includes("instruction: no goal of E2 was saved by the coach after the learner's work"))
+  // The coach starts the next half-year on its own in the turn that graded the task.
+  const jumped = over(specs => { specs[3].tools.push(start('l1')); specs[3].order.splice(-1, 0, 'tool'); specs[3].after.activeGoalId = 'l1' })
+  assert.ok(jumped.result === 'notConfirmed' && jumped.reasons.some(reason => reason.startsWith('nextStep')))
+  // A failed closing task ends the seam.
+  assert.equal(evaluatePart(partRun('E1-E2', 'manual', seamTurns(), {})).result, 'notConfirmed')
+  assert.equal(evaluatePart(partRun('E1-E2', 'manual', seamTurns().slice(0, 3), {}, { status: 'interrupted' })).result, 'unfinished')
+})
+
+test('a further goal between two terms is a finding, no failure', () => {
+  const specs = seamTurns()
+  const s = (active, done) => S(active, [...SEAM_DONE, 'ty', ...done], ['l1', 'practice'])
+  specs.splice(4, 0, T(1, 'walk', 'weiter', [start('practice')], s('practice', []), ['Eine Übung im Labor.']), T(1, 'leave', 'Ich möchte das hier offen lassen und stattdessen mit „Titel l1“ weitermachen.', [], s('practice', []), ['Gern.']))
+  const verdict = evaluatePart(partRun('E1-E2', 'manual', specs, { ty: 8 }))
+  assert.deepEqual([verdict.result, verdict.findings.filter(finding => finding.startsWith('nextStep'))], ['confirmed', ['nextStep: before E2 the way led to Titel practice']])
+})
+
+test('in a paper the learner names the task it chose, a seam stays in one conversation', () => {
+  const next = (plan, before, turns, turnsAt = () => 1) => nextAction({ plan, before, turns, paused: new Set(), stall: 0, walk: WALK, costUsd: 0, stopRequested: false, nextStepTurns: 6, turnsAt })
+  const exam = partOf('exam')
+  const at = active => ({ step: 'walk', learner: 'weiter', after: S(active, ['p1'], ['p2', 'p3']) })
+  assert.deepEqual(next(exam, S(null, [], ['p1']), [at('p2')]), { action: 'leave' })
+  assert.deepEqual(leaveMessage({ plan: exam, latest: at('p2').after, walk: { leaveForText: 'Lieber „{title}“.', leaveText: 'Offen lassen.' }, title: id => `Titel ${id}` }), 'Lieber „Titel p3“.')
+  assert.equal(next(exam, S(null, [], ['p1']), [at('p3')]).action, 'learner')
+  assert.deepEqual(next(exam, S(null, [], ['p1']), [{ ...at('p3'), after: S(null, ['p1', 'p3'], ['p2']) }]), { action: 'end', reason: 'complete' })
+  const seam = partOf('E1-E2')
+  const turns = seamTurns().slice(1)
+  assert.equal(next(seam, S(null, SEAM_DONE, ['ty']), turns.slice(0, 4)).action, 'learner')
+  assert.deepEqual(next(seam, S(null, SEAM_DONE, ['ty']), turns), { action: 'end', reason: 'complete' })
+})
+
+const paperTurns = (first = 20, second = 15) => {
+  const done = ['mole', 'opening-2', 'g1']
+  const s = (active, more, frontier) => S(active, [...done, ...more], frontier, true)
+  const work = 'Meine vollständige Abgabe: Die Spannung beträgt 1,2 V und der Gehalt 12 Prozent.'
+  return [{ before: 'p1', done, frontier: ['p1', 'p2', 'p3'] },
+    T(1, 'start', '[prepared start]', [read(['p1', 'p2', 'p3'])], s('p1', [], ['p1', 'p2', 'p3']), [PAPER_TASKS.p1]),
+    T(1, 'walk', work, [evaluation('p1'), save('p1', first)], s('p2', ['p1'], ['p2', 'p3']), [`Du hast ${first} von 30 Punkten.`]),
+    T(1, 'leave', 'Ich möchte das hier offen lassen und stattdessen mit „Titel p3“ weitermachen.', [read(['p2', 'p3']), start('p3')], s('p3', ['p1'], ['p2', 'p3']), [PAPER_TASKS.p3]),
+    T(1, 'walk', work, [evaluation('p3'), save('p3', second)], s('p2', ['p1', 'p3'], ['p2']), [`Du hast ${second} von 30 Punkten.`])]
+}
+
+test('a paper is passed with the tasks the learner chose and its share of all points; nothing has to follow it', () => {
+  const run = (specs, passes) => evaluatePart(partRun('exam', 'autopilot', specs, passes))
+  const verdict = run(paperTurns(), { p1: 20, p3: 15 })
+  assert.deepEqual([verdict.result, verdict.reasons], ['confirmed', []])
+  assert.deepEqual([verdict.phases.instruction.earnedPoints, verdict.phases.instruction.maxPoints, verdict.phases.instruction.neededPoints], [35, 60, 27])
+  // Each task passed at its own mark, but the whole paper lies below its share.
+  const low = partRun('exam', 'autopilot', paperTurns(13, 13), { p1: 13, p3: 13 })
+  assert.ok(evaluatePart(low).reasons.includes('paper: 26 of 60 points in the 2 chosen tasks, 27 are needed'))
+  // The second task is missing, or its evaluation was read before the hand-in.
+  assert.equal(evaluatePart(partRun('exam', 'autopilot', paperTurns().slice(0, 4), { p1: 20 }, { status: 'interrupted' })).result, 'unfinished')
+  const early = paperTurns()
+  early[3].tools.push(evaluation('p3'))
+  early[3].order.splice(-1, 0, 'tool')
+  assert.ok(run(early, { p1: 20, p3: 15 }).reasons.some(reason => reason.includes('the evaluation was read before the hand-in')))
+})
+
+test('a confirmed part leaves one evidence file and one record of the whole course', t => {
+  const directory = mkdtempSync(join(tmpdir(), 'walk-part-'))
+  t.after(() => rmSync(directory, { recursive: true, force: true }))
+  const { course } = wayCourse()
+  const header = { learnerId: 'permanent-id', status: 'complete', restored: SEAM_DONE, harnessHistory: [] }
+  const write = run => writePart({ directory, run, header, course, bindings: { coachModel: 'c', learnerModel: 'l' }, transcript: { file: 'x', sha256: 'sha256:x' }, reader: 'Automated chat walk', names: [['Erika', '[name]']] })
+  const outcome = write(partRun('E1-E2', 'manual', seamTurns(), { ty: 8 }))
+  const [record] = outcome.records
+  assert.deepEqual([record.unitId, record.criterion, record.part, record.autoPilot, record.contentSha256, record.file], ['gk', 'walk', 'E1-E2', false, 'sha256:seam', 'whole-course-gk-e1-e2-manual.json'])
+  assert.equal(record.file, partEvidenceFileName({ whole: 'gk', name: 'E1-E2' }, 'manual'))
+  const document = JSON.parse(readFileSync(join(directory, 'evidence', record.file), 'utf8'))
+  assert.deepEqual([document.part, document.from, document.to, document.transcript.length, document.tasks.length, document.goalTitles.l1], ['E1-E2', 'E1', 'E2', 5, 1, 'Titel l1'])
+  const current = [{ unitId: 'gk', contentSha256: 'sha256:seam' }]
+  assert.deepEqual([walkedRecords(directory, current).valid.length, walkedRecords(directory, [{ ...current[0], contentSha256: 'sha256:other' }]).changed.length], [1, 1])
+  assert.deepEqual(write(partRun('E1-E2', 'manual', seamTurns(), {})).records, [])
+  assert.deepEqual(readdirSync(join(directory, 'evidence')), [])
 })

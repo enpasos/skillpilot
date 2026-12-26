@@ -201,7 +201,7 @@ export function readCourse(config, repositoryRoot = root) {
   const report = readBlocks(repositoryRoot, school).find(entry => entry.landscapeId === catalog.landscapeId)
   assert.ok(report, `The central report computes no building blocks for ${catalog.landscapeId}`)
   // A school block is a section of the learner's view, not a cluster of the catalog, and the course has no root unit.
-  if (school) return { school, landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals: withForeignGoals(new Map(catalog.goals.map(goal => [goal.id, goal])), catalogFile), parents: new Map(), rootUnitId: null, blocks: report.buildingBlocks.map(block => ({ ...block, label: schoolLabel(block.titleEn), focusId: `composition:${config.course.viewId}:structure:${block.unitId}` })) }
+  if (school) return { school, landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals: withForeignGoals(new Map(catalog.goals.map(goal => [goal.id, goal])), catalogFile), parents: new Map(), rootUnitId: null, wholeCourses: report.wholeCourses ?? [], blocks: report.buildingBlocks.map(block => ({ ...block, label: schoolLabel(block.titleEn), focusId: `composition:${config.course.viewId}:structure:${block.unitId}` })) }
   return courseFrom(catalog, report)
 }
 
@@ -1306,15 +1306,17 @@ export class WalkthroughBackend extends BackendClient {
    * (as the Cockpit sets it), the course opening, the opening of its part and the block's earlier results restored, and
    * any further opening guided work on the block waits for. A selection of blocks is given like one block, with all its
    * goals and tasks in `goalIds`, its focus in `focusIds`, its tasks in `taskIds` and every goal of that focus in `scopeGoalIds`.
+   * A part of a whole course (`focusIds: null`) keeps the whole course in view, as a learner has it who set no focus, and
+   * `passedIds` names what that learner passed on the way to it.
    */
   async prepareLearner({ profile, autoPilot, block, course }) {
     const id = await this.freshLearner(profile, autoPilot)
     const base = `/api/ui/learners/${id}`
-    const focus = block.focusIds ?? [block.focusId ?? block.unitId]
-    await this.json('PUT', `${base}/planned`, { goals: focus })
+    const focus = block.focusIds === null ? null : block.focusIds ?? [block.focusId ?? block.unitId]
+    if (focus) await this.json('PUT', `${base}/planned`, { goals: focus })
     const inside = new Set([...block.goalIds, block.taskId].filter(Boolean))
     const restored = new Set()
-    let pending = seededGoalIds(course, block)
+    let pending = unique([...seededGoalIds(course, block), ...(block.passedIds ?? [])])
     for (let round = 0; ; round++) {
       assert.ok(round < 8, 'The openings the block needs did not settle')
       if (pending.length) {
@@ -1323,7 +1325,7 @@ export class WalkthroughBackend extends BackendClient {
       }
       // The opening guided work on a goal of the block waits for, as the Cockpit asks for it, until none is open.
       const openings = new Set()
-      for (const goalId of inside) {
+      for (const goalId of block.openingsFor ?? inside) {
         const opening = (await this.json('GET', `${base}/unit-introduction?goalId=${encodeURIComponent(goalId)}`))?.orientationGoalId
         if (opening && !inside.has(opening) && !restored.has(opening)) openings.add(opening)
       }
@@ -1333,7 +1335,7 @@ export class WalkthroughBackend extends BackendClient {
     await this.cockpitRead(id)
     const state = await this.observe(id, block.taskIds ?? [block.taskId], true)
     assert.deepEqual([...restored].filter(goalId => !state.mastered.includes(goalId)), [], 'The backup import did not restore every earlier result')
-    assert.deepEqual([...state.focusGoalIds].sort(), [...focus].sort(), 'The learning focus is not the block')
+    if (focus) assert.deepEqual([...state.focusGoalIds].sort(), [...focus].sort(), 'The learning focus is not the block')
     assert.equal(state.autoPilot, autoPilot, 'AutoPilot is not set as the run needs it')
     assert.ok(state.frontierGoalIds.some(goalId => inside.has(goalId)), 'The backend offers no goal of the block')
     assert.ok(![...inside].some(goalId => state.mastered.includes(goalId)), 'A goal of the block is already passed')
@@ -1706,9 +1708,14 @@ function gitOutput(args) {
 }
 
 /** The commit the running test backend was built from, as its build wrote it into the served configuration. */
-function backendBuild() {
+export function backendBuild() {
   const file = resolve(root, 'backend/build/resources/main/application.yml')
   return existsSync(file) ? /server-build:\s*"([0-9a-f]{40}|dev)"/u.exec(readFileSync(file, 'utf8'))?.[1] ?? null : null
+}
+
+/** Whether the running backend holds the server and the curricula of this checkout; a commit of tools alone changes neither. */
+export function servesCheckout(commit = backendBuild()) {
+  return /^[0-9a-f]{40}$/u.test(commit ?? '') && spawnSync('git', ['diff', '--quiet', commit, 'HEAD', '--', 'backend', 'curricula'], { cwd: root, env: childEnvironment() }).status === 0
 }
 
 export const harnessDigests = (repositoryRoot = root, files = HARNESS) => Object.fromEntries(files.map(path => [path, `sha256:${sha(readFileSync(resolve(repositoryRoot, path)))}`]))
@@ -1725,7 +1732,7 @@ export function runBindings({ sources, walkthrough, course, cli, connector, mode
     connector: { name: connector.serverInfo?.name ?? null, version: connector.serverInfo?.version ?? null, instructionsSha256: `sha256:${connector.instructionsSha256}`, modelTools: connector.modelTools.length },
     courseSha256: course.courseSha256, harness: harnessDigests(),
   }
-  assert.equal(bindings.backendBuild, bindings.backendCommit, 'The test backend was built from another commit; restart it with this checkout')
+  assert.ok(servesCheckout(bindings.backendBuild), 'The test backend was built from other sources; restart it with this checkout')
   return bindings
 }
 
