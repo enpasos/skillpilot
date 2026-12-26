@@ -4,9 +4,9 @@
 
 Open source. Start with **Linear Algebra** in English or German, or with the curricula of the **German Gymnasium**.
 
-[**Explore the linear algebra map**](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) (no sign-in) · [Start learning](https://skillpilot.com/quickstart) · [Documentation](https://enpasos.github.io/skillpilot/) · [Contribute](https://enpasos.github.io/skillpilot/#contribute)
+[**Explore the linear algebra map**](https://skillpilot.com/explorer/93009908-73e0-50ad-823b-4ba5ed0d465c?l=3bdc6a37-9468-50ab-aee4-0a6180db477b&map=1) (no sign-in) · [Start learning](https://skillpilot.com/quickstart/en) · [Documentation](https://enpasos.github.io/skillpilot/) · [Contribute](https://enpasos.github.io/skillpilot/#contribute)
 
-[![A learning session in five steps: Claude explains how to read the components of a vector. The learner solves a problem and gets one sign wrong. The coach explains the slip and asks again. The goal is saved as mastered. The learning map shows the next goal.](docs/readme/learning-session.en.gif)](https://skillpilot.com/quickstart)
+[![A learning session in five steps: Claude explains how to read the components of a vector. The learner solves a problem and gets one sign wrong. The coach explains the slip and asks again. The goal is saved as mastered. The learning map shows the next goal.](docs/readme/learning-session.en.gif)](https://skillpilot.com/quickstart/en)
 
 *Excerpt from a real session with Claude as the coach and a test learner. You learn in Claude’s own chat; the layout here is ours, and waiting time is cut.*
 
@@ -34,7 +34,7 @@ Mathematics, physics, chemistry, biology and more for German secondary school, i
 
 ## Get started
 
-You need a Claude Pro account and must be at least 18. The [quickstart](https://skillpilot.com/quickstart) takes you from the home page to your first problem. SkillPilot is also available for ChatGPT Desktop as a beta. The [setup guides](https://skillpilot.com/plugins) cover every coach.
+You need a Claude Pro account and must be at least 18. The [quickstart](https://skillpilot.com/quickstart/en) takes you from the home page to your first problem. SkillPilot is also available for ChatGPT Desktop as a beta. The [setup guides](https://skillpilot.com/plugins) cover every coach.
 
 ## How it works
 
