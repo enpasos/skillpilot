@@ -5,32 +5,39 @@
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { courseView } from './generateSchoolBuildingBlockStatus'
+import { courseView, schoolCourses } from './generateSchoolBuildingBlockStatus'
 import { openSchoolCourseMaps } from './lib/schoolCourseMapPage'
+import { wholeCourseKeys } from './lib/schoolCourseQuality'
 import { findingsOf, measureLevel, smallestTitle } from './measureSchoolCourseMap'
 
 const status = JSON.parse(readFileSync(new URL('../../docs/qa-ci/status/curriculum-quality-status.json', import.meta.url), 'utf8')) as {
   curricula: { landscapeId: string; courses?: { course: string; level: string }[] }[] }
+const finished = status.curricula.flatMap(({ landscapeId, courses }) => (courses ?? [])
+  .filter(({ level }) => level === 'M8' || level === 'M9').map(({ course }) => `${landscapeId} ${course}`))
 const maps = await openSchoolCourseMaps()
 try {
   const laptop = { width: 1366, height: 860 }
+  const isFinished = ({ subject, course }: { subject: string; course: string }) => finished.includes(`${maps.landscapeId(subject)} ${course}`)
+  // A finished course on the laptop and an unfinished one on the phone, as long as the published state has both.
+  const all = schoolCourses.flatMap(({ subject }) => wholeCourseKeys.map(course => ({ subject, course })))
+  const onLaptop = { subject: 'chemie', course: 'gk' } as const
+  const onPhone = all.find(entry => isFinished(entry) !== isFinished(onLaptop)) ?? all[0]
   const [german, english] = await Promise.all([
-    maps.open({ subject: 'chemie', course: 'gk', language: 'de', size: laptop }),
-    maps.open({ subject: 'biologie', course: 'seki', language: 'en', size: { width: 390, height: 844 } }),
+    maps.open({ ...onLaptop, language: 'de', size: laptop }),
+    maps.open({ ...onPhone, language: 'en', size: { width: 390, height: 844 } }),
   ])
   // The list of finished school courses is the published state, neither more nor less.
   const listed = await german.page.evaluate(async path => (await import(path)).FINISHED_SCHOOL_COURSES, '/src/utils/publicLearningMap.ts') as { landscapeId: string; course: string }[]
   const name = (entry: { landscapeId: string; course: string }) => `${entry.landscapeId} ${entry.course}`
-  assert.deepEqual(listed.map(name).sort(), status.curricula.flatMap(({ landscapeId, courses }) => (courses ?? [])
-    .filter(({ level }) => level === 'M8' || level === 'M9').map(({ course }) => name({ landscapeId, course }))).sort(),
-  'FINISHED_SCHOOL_COURSES in publicLearningMap.ts names the courses with M8')
+  assert.deepEqual(listed.map(name).sort(), [...finished].sort(), 'FINISHED_SCHOOL_COURSES in publicLearningMap.ts names the courses with M8')
 
-  for (const [{ page, errors, requests }, work, algebra] of [
-    [german, 'An dieser Lernkarte wird noch gearbeitet.', 'Lineare Algebra'],
-    [english, 'This learning map is still being worked on.', 'Linear Algebra'],
+  for (const [{ page, errors, requests }, here, algebra, done, work] of [
+    [german, onLaptop, 'Lineare Algebra', 'Hier stehen die Kurse, deren Lernkarte schon fertig ist.', 'An dieser Lernkarte wird noch gearbeitet.'],
+    [english, onPhone, 'Linear Algebra', 'These are the courses whose learning map is finished.', 'This learning map is still being worked on.'],
   ] as const) {
     const note = page.getByTestId('learning-map-root-note')
-    assert.match(await note.innerText(), new RegExp(`^${work.replaceAll('.', '\\.')}`), 'an unfinished map says so')
+    assert.ok((await note.innerText()).startsWith(isFinished(here) ? done : work), 'the map says whether it is finished')
+    assert.equal(await note.getByRole('link').count(), 1 + finished.length - (isFinished(here) ? 1 : 0), 'it leads to every other finished map')
     assert.match(await note.getByRole('link', { name: algebra, exact: true }).getAttribute('href') ?? '', /^\/explorer\?l=.*&map=1$/u, 'the finished map is one click away')
     assert.deepEqual(errors, [])
     assert.deepEqual(requests.filter(request => !request.startsWith('GET ') || /learners|updates/u.test(request)), [], 'nothing about a learner is read or written')
