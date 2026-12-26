@@ -27,9 +27,13 @@ npx tsx scripts/renderLinearAlgebraSession.ts 2026-12-26
 
 Das zweite Skript fotografiert die Schritte der Anleitung. Das dritte baut daraus
 und aus `tools/demo-video/assets/quickstart/linear-algebra-session.html` das
-Video mit Poster und Untertiteln, das Chatbild der Anleitung, die Aufnahme der
-README und das Vorschaubild des Repositorys (`docs/readme/`). Trage die
-ausgegebenen Adressen in `app/src/config/quickstartVideo.ts` ein. Eine
+Video mit Poster und Untertiteln, das Chatbild der Anleitung und die Aufnahme der
+README. Diese stellt SkillPilot mit einem beliebigen Coach vor. Ihre erste Zeile
+nennt deshalb „The coach“ statt „Claude“, und ihr Hinweis sagt, dass die lernende
+Person simuliert ist. Aus `repository-preview.html` daneben
+entstehen das Bild zum nächsten Lernschritt in der README und das Vorschaubild des
+Repositorys (alle drei in `docs/readme/`). Trage die ausgegebenen Adressen in
+`app/src/config/quickstartVideo.ts` ein. Eine
 veröffentlichte Datei behält ihre Adresse, nenne für eine neue Fassung also den
 neuen Tag. Beide Skripte brauchen ffmpeg und die Schrift Lato (`fonts-lato`).
 
