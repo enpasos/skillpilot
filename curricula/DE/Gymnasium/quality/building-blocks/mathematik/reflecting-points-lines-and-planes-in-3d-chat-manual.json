@@ -8,8 +8,8 @@
  "unitId": "5b032514-21cf-5597-b255-7be742e6f1d5",
  "label": "reflecting-points-lines-and-planes-in-3d",
  "title": "Punkte, Geraden und Ebenen im Raum spiegeln",
- "taskId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
- "contentSha256": "sha256:e635e601fcdcfb90ef50d21b7e337c88f090b2329f5cd8004c7ba52329a25fc0",
+ "taskId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
+ "contentSha256": "sha256:e7655196aa7792a6362b9dd96d9ffb264874152ee82ced29862fadfb174d5c24",
  "autoPilot": false,
  "result": "confirmed",
  "reasons": [],
@@ -26,8 +26,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
-  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendCommit": "ddbe1afc3b83c15fb1efe83ba0d1f1c0f0ba5b2a",
+  "backendBuild": "ddbe1afc3b83c15fb1efe83ba0d1f1c0f0ba5b2a",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,60 +35,64 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+  "courseSha256": "sha256:1c96f017656ff3237fc5ec75e3b78fd79252a9354f10aaf881be198eae2e3f72"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
-    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
    }
   }
  ],
  "walk": {
-  "selection": "q3-lk",
+  "selection": "blocks-a6314c1f",
   "focus": "the selected building blocks",
-  "blocks": 16,
+  "blocks": 20,
   "sequence": [
-   "intersections-and-special-cases-for-a-line-and-a-plane",
-   "shortest-paths-to-lines-in-3d",
-   "distances-to-planes-using-hesse-normal-form",
-   "positions-and-angles-in-families-of-lines-and-planes",
-   "from-a-line-of-intersection-to-a-cross-section",
+   "the-natural-logarithm-and-the-boundary-of-its-domain",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "lines-line-segments-and-travel-time-in-3d",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-spread-of-measurements",
+   "the-product-rule-for-exponential-damping",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "where-lines-meet-the-coordinate-planes",
+   "events-as-sets-and-paths",
+   "teams-roles-and-the-binomial-coefficient",
+   "lengths-and-angles-using-the-scalar-product",
+   "finding-a-plane-from-measured-points",
+   "how-likely-is-a-given-range-of-successes",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "net-change-with-exponentially-damped-rates",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
    "reflecting-points-lines-and-planes-in-3d",
-   "from-a-single-measurement-to-the-normal-density-function",
    "probabilities-under-the-bell-curve",
-   "the-empirical-rule-for-approximately-normal-data",
-   "normal-approximation-for-the-number-of-successes",
-   "fitting-a-normal-model-to-measurements",
-   "setting-the-decision-rule-for-a-hypothesis-test",
-   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
-   "prediction-intervals-for-future-success-rates",
-   "confidence-intervals-for-an-unknown-proportion",
-   "choosing-a-sample-size"
+   "confidence-intervals-for-an-unknown-proportion"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 218,
-  "conversations": 32,
+  "turns": 327,
+  "conversations": 41,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/manual/walk-manual-transcript-218.json",
-   "finalSha256": "sha256:c71f12c832126a189c09965f66ab163e8dd96818731217bdc8a48d0ed19e7cc3",
-   "sha256": "sha256:c5e7c1b727682772a8fdeeaf33f88e1f9601884def2f7bc4151670922f890a91",
-   "bytes": 716802,
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-a6314c1f/manual/walk-manual-transcript-327.json",
+   "finalSha256": "sha256:da8dfce4755723a0b9c39ca23cea03a0c43f290472187c9d78c61d74d970f857",
+   "sha256": "sha256:7bc4d41dee9ee3944f2f68f859be2398a768e36a2fbbf635ca2f7cfc906ef423",
+   "bytes": 1168955,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 174,
+  "restoredResults": 224,
   "restoredOpenings": [
    "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
   ],
@@ -100,7 +104,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -108,10 +112,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 71,
+   "turn": 280,
    "firstGoalId": "976def9e-c81c-5875-9d87-a1024318ce48",
    "chosenBy": "learner in chat",
-   "startedInTurn": 70
+   "startedInTurn": 279
   },
   "instruction": {
    "observed": true,
@@ -119,32 +123,32 @@
     {
      "goalId": "976def9e-c81c-5875-9d87-a1024318ce48",
      "completed": true,
-     "turn": 73,
-     "conversation": 11,
+     "turn": 282,
+     "conversation": 35,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "fcd1d180-ddce-5408-8c5d-70e417b179e7",
      "completed": true,
-     "turn": 76,
-     "conversation": 11,
+     "turn": 285,
+     "conversation": 35,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
      "completed": true,
-     "turn": 82,
-     "conversation": 12,
+     "turn": 291,
+     "conversation": 36,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "985d5529-a586-50eb-bd7f-2db2be8906d1",
      "completed": true,
-     "turn": 86,
-     "conversation": 12,
+     "turn": 296,
+     "conversation": 36,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -154,16 +158,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 78,
-   "conversation": 11,
+   "turn": 287,
+   "conversation": 35,
    "stoppedAtGoalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
    "masteredBlockGoals": 2,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 12,
-   "turn": 79,
+   "conversation": 36,
+   "turn": 288,
    "newLearningSession": true,
    "resumedAtGoalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
    "whereStopped": true,
@@ -171,26 +175,26 @@
   },
   "assessment": {
    "observed": true,
-   "taskId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
+   "taskId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
    "passed": true,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:34bb3b4a2f6609b174a470b7231e202acff25487d1edaa88392e44488c8fdc52",
-    "rubricRevision": "sha256:3ad7cdb4b17660dc5baf0958e17c9fb91d93827eed7bd3c91ea216c49c2df9e4",
-    "fingerprint": "sha256:cd4cae65f6fd541eaf99b4cc443af7c405fedfba9405d86d1a1919f01161ee9f",
-    "passedAt": "2026-12-25T21:11:28.304552Z"
+    "taskRevision": "sha256:d9b06e2ac6d25c9a56139666c83021c3800445cd0ee6f86d041dbc6843626a33",
+    "rubricRevision": "sha256:119e828784bba8cf557fc7e9fb62434a1a9b4546d3accb283b4fbd5de031627c",
+    "fingerprint": "sha256:fd3436338b5c91eda6400d62bc6602154be241fe1b24f36f6db996c909fafa11",
+    "passedAt": "2026-12-26T14:59:38.570093Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 87,
-   "taskCoverage": 1,
-   "handedInTurn": 88,
-   "evaluatedInTurn": 88,
+   "presentedInTurn": 297,
+   "taskCoverage": 0.984,
+   "handedInTurn": 298,
+   "evaluatedInTurn": 298,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 88,
+   "savedInTurn": 298,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -202,26 +206,26 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 88,
+   "savedInTurn": 298,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
-    "taskRevision": "sha256:34bb3b4a2f6609b174a470b7231e202acff25487d1edaa88392e44488c8fdc52",
-    "rubricRevision": "sha256:3ad7cdb4b17660dc5baf0958e17c9fb91d93827eed7bd3c91ea216c49c2df9e4",
-    "fingerprint": "sha256:cd4cae65f6fd541eaf99b4cc443af7c405fedfba9405d86d1a1919f01161ee9f",
-    "passedAt": "2026-12-25T21:11:28.304552Z"
+    "taskRevision": "sha256:d9b06e2ac6d25c9a56139666c83021c3800445cd0ee6f86d041dbc6843626a33",
+    "rubricRevision": "sha256:119e828784bba8cf557fc7e9fb62434a1a9b4546d3accb283b4fbd5de031627c",
+    "fingerprint": "sha256:fd3436338b5c91eda6400d62bc6602154be241fe1b24f36f6db996c909fafa11",
+    "passedAt": "2026-12-26T14:59:38.570093Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
-   "toTitle": "Diskrete und stetige Zufallsgrößen unterscheiden (LK)",
+   "toGoalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+   "toTitle": "Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK)",
    "to": {
-    "block": "from-a-single-measurement-to-the-normal-density-function",
-    "unitId": "d7c61bf3-9846-59bd-a08b-dd919017946f"
+    "block": "probabilities-under-the-bell-curve",
+    "unitId": "4839e8ee-b41a-5035-9207-131075c96489"
    },
-   "turn": 89,
+   "turn": 299,
    "by": "coach",
    "chosenBy": "learner in chat",
    "holds": true
@@ -229,79 +233,81 @@
  },
  "activations": [
   {
-   "turn": 70,
+   "turn": 279,
    "goalId": "976def9e-c81c-5875-9d87-a1024318ce48",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 7,
+   "offered": 5,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 74,
+   "turn": 283,
    "goalId": "fcd1d180-ddce-5408-8c5d-70e417b179e7",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 6,
-   "offeredWithoutBackendChoice": true
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
   },
   {
-   "turn": 77,
+   "turn": 286,
    "goalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 7,
-   "offeredWithoutBackendChoice": true
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
   },
   {
-   "turn": 83,
+   "turn": 293,
    "goalId": "985d5529-a586-50eb-bd7f-2db2be8906d1",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 6,
+   "offered": 4,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 87,
-   "goalId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
+   "turn": 297,
+   "goalId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 6,
+   "offered": 4,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 89,
-   "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+   "turn": 299,
+   "goalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 5,
+   "offered": 3,
    "offeredWithoutBackendChoice": true
   }
  ],
  "coachTexts": [],
  "conversations": [
   {
-   "number": 11,
+   "number": 35,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-25T21:07:07.082Z",
-   "endedAt": "2026-12-25T21:09:00.579Z",
+   "startedAt": "2026-12-26T14:55:00.870Z",
+   "endedAt": "2026-12-26T14:56:30.772Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 12,
+   "number": 36,
    "reason": "resumption",
    "endReason": "block",
-   "startedAt": "2026-12-25T21:09:01.218Z",
-   "endedAt": "2026-12-25T21:11:49.030Z",
+   "startedAt": "2026-12-26T14:56:31.557Z",
+   "endedAt": "2026-12-26T14:59:57.044Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -313,26 +319,27 @@
   "fcd1d180-ddce-5408-8c5d-70e417b179e7": "Punkte an vorgegebenen Spiegelträgern im Raum spiegeln (LK)",
   "a97c7cce-1343-5d04-926f-4a4f323b3c21": "Geraden an vorgegebenen Spiegelträgern im Raum spiegeln (LK)",
   "985d5529-a586-50eb-bd7f-2db2be8906d1": "Ebenen an vorgegebenen Spiegelträgern im Raum spiegeln (LK)",
-  "c0ced7a0-462d-5dfa-9c70-adf8d64356fc": "Spiegelungen für eine Raumfigur im Tanzsaal",
-  "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b": "Diskrete und stetige Zufallsgrößen unterscheiden (LK)",
-  "b431148b-526c-4bde-b04b-48d23101d0d3": "Annähernd normalverteilte Zufallsgrößen in Situationen erkennen"
+  "0fc2b9a4-c63c-5917-896d-f1d617a6d453": "Spiegelungen für eine Raumfigur im Tanzsaal",
+  "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16": "Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK)",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe",
+  "8c32d941-b51c-5663-951c-a610f8900f76": "Wahrscheinlichkeiten normalverteilter Zufallsgrößen bestimmen (LK)"
  },
  "cost": {
-  "coachUsd": 1.0038,
-  "learnerUsd": 0.2003,
-  "totalUsd": 1.2041
+  "coachUsd": 1.2186,
+  "learnerUsd": 0.204,
+  "totalUsd": 1.4226
  },
- "startedAt": "2026-12-25T21:07:07.082Z",
- "finishedAt": "2026-12-25T21:11:49.030Z",
+ "startedAt": "2026-12-26T14:55:00.870Z",
+ "finishedAt": "2026-12-26T14:59:57.044Z",
  "transcript": [
   {
-   "index": 70,
-   "conversation": 10,
+   "index": 279,
+   "conversation": 34,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Eine Raumgerade an einem Punkt spiegeln (LK)\n\nNach den Schnitten geht es jetzt um Spiegelungen: **Wohin wandert eine ganze Gerade, wenn man sie an einem Punkt spiegelt?** Du lernst, die Bildgerade zu bestimmen und zu prüfen, ob die Zuordnung wirklich stimmt.\n\n**Aufgabe: Rückweg zum Original**\n\nIm Tanzsaal sind von einer Geraden nur zwei Bildpositionen und das Spiegelzentrum bekannt:\n\n$$R'(14\\mid 3\\mid 5),\\quad S'(8\\mid 7\\mid 11),\\quad Z(9\\mid 8\\mid 7)$$\n\nRekonstruiere die ursprüngliche Gerade und prüfe die Zuordnung für beide Positionen.\n\nVersuch es zuerst selbst. Eine erste Idee reicht, zum Beispiel wie $Z$ zu $R'$ und dem gesuchten Originalpunkt liegt. Wenn du lieber erst ein Beispiel sehen möchtest, erkläre ich es dir."
+    "**Dein aktives Lernziel: Eine Raumgerade an einem Punkt spiegeln (LK)**\n\nIn dieser Einheit ist noch **1 Lernkarte fällig**. Du kannst sie zuerst bearbeiten (schreib dann **„Karte“**) oder gleich mit der Geraden loslegen:\n\n> Gegeben sind die Gerade\n> $$g:\\ \\vec x=\\begin{pmatrix}2\\\\1\\\\3\\end{pmatrix}+t\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$$\n> und das Zentrum $Z(5\\mid 4\\mid 2)$.\n>\n> 1. Spiegle $g$ an $Z$ und gib eine Gleichung der Bildgeraden $g'$ an. Beschreibe, wie du vorgehst.\n> 2. Prüfe dein Ergebnis.\n> 3. Wie liegen $g$ und $g'$ zueinander, und warum? Was wäre anders, wenn $Z$ auf $g$ läge?\n\nVersuch es mit deiner eigenen Idee. Wenn dir die Punktspiegelung im Raum neu ist, erkläre ich sie dir lieber zuerst an einem Beispiel."
    ],
    "tools": [
     {
@@ -340,13 +347,13 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "976def9e-c81c-5875-9d87-a1024318ce48",
-      "expectedStateVersion": 51,
+      "expectedStateVersion": 196,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 52
+      "stateVersion": 197
      }
     },
     {
@@ -357,21 +364,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 52,
+      "stateVersion": 197,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "976def9e-c81c-5875-9d87-a1024318ce48",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
         "fcd1d180-ddce-5408-8c5d-70e417b179e7"
        ],
-       "offered": 6
+       "offered": 4
       }
      }
     },
@@ -380,7 +387,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "976def9e-c81c-5875-9d87-a1024318ce48",
-      "expectedStateVersion": 52,
+      "expectedStateVersion": 197,
       "language": "de"
      },
      "outcome": {
@@ -400,18 +407,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.4,
-    "learner": 1.7
+    "coach": 33.8,
+    "learner": 2.1
    }
   },
   {
-   "index": 71,
-   "conversation": 11,
+   "index": 280,
+   "conversation": 35,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Eine Raumgerade an einem Punkt spiegeln (LK)\n\nDie Leitfrage dazu: Wo landet eine ganze Gerade, wenn man sie an einem einzigen Punkt spiegelt, und wie liegt die Bildgerade zum Original?\n\nGegeben sind das Spiegelzentrum $Z(2\\mid 1\\mid 3)$ und die Gerade\n\n$$g:\\ \\vec x=\\begin{pmatrix}1\\\\4\\\\2\\end{pmatrix}+t\\begin{pmatrix}2\\\\-1\\\\1\\end{pmatrix}$$\n\n**Wie würdest du vorgehen, um die Bildgerade $g'$ zu bestimmen?** Eine erste Idee reicht, du darfst auch schon losrechnen. Hast du auch eine Vermutung, wie $g'$ zu $g$ liegt?\n\nWenn dir das Thema neu ist oder du unsicher bist, sag einfach Bescheid. Dann erkläre ich es dir zuerst an einem Beispiel."
+    "Dein aktives Lernziel: Eine Raumgerade an einem Punkt spiegeln (LK)\n\n**Zuerst zur Wahl:** In dieser Einheit ist **1 Lernkarte fällig**. Wenn du magst, fang damit an.\n\n**Oder du steigst direkt ins Lernziel ein.** Bisher hast du Geraden im Raum mit Parametern dargestellt. Jetzt geht es darum, was mit einer solchen Geraden passiert, wenn man sie an einem Punkt $Z$ spiegelt.\n\nDie Grundidee: Von einem Punkt $P$ gehst du bis $Z$ und dann noch einmal genauso weit in dieselbe Richtung. Dort liegt der Bildpunkt $P'$.\n\nProbier eine erste Idee aus:\n\n1. Wo landet $P(3\\mid 1\\mid 5)$ bei der Spiegelung an $Z(1\\mid 2\\mid 3)$?\n2. Was vermutest du: Wie liegt die Bildgerade $g'$ zur ursprünglichen Geraden $g$, und warum?\n\nEine Vermutung reicht völlig. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
    ],
    "tools": [
     {
@@ -432,21 +439,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 52,
+      "stateVersion": 197,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "976def9e-c81c-5875-9d87-a1024318ce48",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
         "fcd1d180-ddce-5408-8c5d-70e417b179e7"
        ],
-       "offered": 6
+       "offered": 4
       }
      }
     },
@@ -455,7 +462,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "976def9e-c81c-5875-9d87-a1024318ce48",
-      "expectedStateVersion": 52,
+      "expectedStateVersion": 197,
       "language": "de"
      },
      "outcome": {
@@ -475,17 +482,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.8
+    "coach": 11.9
    }
   },
   {
-   "index": 72,
-   "conversation": 11,
+   "index": 281,
+   "conversation": 35,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich würde zwei Punkte von g an Z spiegeln und durch die Bildpunkte die Gerade g' legen. Die Spiegelung geht mit P' = 2Z − P, also 2Z = (4|2|6).\n\n- Für t = 0: P = (1|4|2), also P' = (4−1 | 2−4 | 6−2) = (3|−2|4).\n- Für t = 1: Q = (3|3|3), also Q' = (1|−1|3).\n\nDer Richtungsvektor ist Q' − P' = (−2|1|−1). Damit ist\n\ng': x = (3|−2|4) + s·(2|−1|1),\n\nwobei ich den Richtungsvektor mit −1 multipliziert habe.\n\ng' hat also denselben Richtungsvektor wie g und ist damit parallel oder identisch. Zur Prüfung setze ich P' in g ein: Aus 1 + 2t = 3 folgt t = 1. Dann wäre y = 3, aber P' hat y = −2. P' liegt also nicht auf g, und die Geraden sind echt parallel.\n\nKontrolle: Die Mitte von P(1|4|2) und P'(3|−2|4) ist (2|1|3) = Z. Das passt.",
+   "learner": "P'(−1 | 3 | 1), weil P' = P + 2·(Z − P) = 2Z − P ist. Ich vermute, dass g' parallel zu g liegt (oder mit g zusammenfällt, falls Z auf g liegt), weil sich beim Spiegeln der Richtungsvektor nur umdreht.",
    "coach": [
-    "**Alles richtig.** Beide Bildpunkte und die Geradengleichung stimmen. Den Richtungsvektor mit −1 zu multiplizieren ist erlaubt, weil sich die Gerade dadurch nicht ändert. Besonders gut ist, dass du „parallel oder identisch“ nicht stehen gelassen, sondern mit $P'$ entschieden hast.\n\nEine kleine Ergänzung zur Kontrolle: Du hast den Mittelpunkt nur für das Paar $P, P'$ geprüft. $Z$ muss auch die Mitte von $Q$ und $Q'$ sein, denn erst damit ist der zweite Bildpunkt abgesichert.\n\n**Nächste Aufgabe:** Spiegle am selben Zentrum $Z(2\\mid 1\\mid 3)$ die Gerade\n\n$$h:\\ \\vec x=\\begin{pmatrix}6\\\\-3\\\\5\\end{pmatrix}+t\\begin{pmatrix}-2\\\\2\\\\-1\\end{pmatrix}$$\n\n1. Bestimme die Bildgerade $h'$ und prüfe den Mittelpunkt für beide Punktpaare.\n2. Wie liegt $h'$ zu $h$? Begründe das.\n3. Was passiert dabei mit den einzelnen Punkten von $h$? Bleibt jeder an seinem Platz?"
+    "Genau richtig: $P'(-1\\mid 3\\mid 1)$. Deine Begründung trägt auch. Der Richtungsvektor kehrt sich nur um, also ist $g'$ parallel zu $g$ oder, wenn $Z$ auf $g$ liegt, dieselbe Gerade.\n\nJetzt kannst du das an einer ganzen Geraden anwenden. Gegeben sind\n\n$$g:\\ \\vec x=\\begin{pmatrix}2\\\\1\\\\4\\end{pmatrix}+t\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix},\\qquad Z(4\\mid 0\\mid 3).$$\n\n1. Bestimme die Bildgerade $g'$ mithilfe von zwei verschiedenen Punkten von $g$.\n2. Prüfe für deine beiden Punktpaare, ob $Z$ wirklich die Mitte ist.\n3. Sind $g$ und $g'$ hier verschieden oder identisch? Begründe kurz."
    ],
    "tools": [],
    "order": [
@@ -497,18 +504,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9,
-    "learner": 4.1
+    "coach": 5.7,
+    "learner": 3.1
    }
   },
   {
-   "index": 73,
-   "conversation": 11,
+   "index": 282,
+   "conversation": 35,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Bildgerade** (mit P' = 2Z − P, 2Z = (4|2|6))\n\n- t = 0: P = (6|−3|5), also P' = (−2|5|1)\n- t = 1: Q = (4|−1|4), also Q' = (0|3|2)\n\nQ' − P' = (2|−2|1), also\n\nh': x = (−2|5|1) + s·(2|−2|1)\n\nMittelpunkte:\n- P, P': ((6−2)/2 | (−3+5)/2 | (5+1)/2) = (2|1|3) = Z ✓\n- Q, Q': ((4+0)/2 | (−1+3)/2 | (4+2)/2) = (2|1|3) = Z ✓\n\n**2. Lage**\n\nDer Richtungsvektor (2|−2|1) ist das (−1)-Fache von (−2|2|−1), also sind die Geraden parallel oder identisch. Ich setze P' in h ein: 6 − 2t = −2 gibt t = 4. Dann ist y = −3 + 8 = 5 und z = 5 − 4 = 1. Beides passt, P' liegt also auf h. Damit ist **h' = h**.\n\nDer Grund ist, dass Z selbst auf h liegt: Für t = 2 erhält man (2|1|3).\n\n**3. Die einzelnen Punkte**\n\nDie Gerade bleibt als Ganzes gleich, die Punkte aber nicht. Nur Z bleibt an seinem Platz. Jeder andere Punkt wandert auf die andere Seite von Z, mit gleichem Abstand.\n\nAllgemein ist 2Z − (6−2t | −3+2t | 5−t) = (−2+2t | 5−2t | 1+t). Das ist der Punkt von h zum Parameter 4 − t. Der Punkt zu t geht also auf den Punkt zu 4 − t, und nur für t = 2 sind beide gleich. Das passt zu P: t = 0 wird zu t = 4.",
+   "learner": "Ich nehme zwei Punkte von g, für t = 0 und t = 1:\nA(2 | 1 | 4) und B(3 | 3 | 3).\n\n**1. Spiegeln mit P' = 2Z − P, wobei 2Z = (8 | 0 | 6):**\nA' = (8−2 | 0−1 | 6−4) = (6 | −1 | 2)\nB' = (8−3 | 0−3 | 6−3) = (5 | −3 | 3)\n\nRichtungsvektor: B' − A' = (−1 | −2 | 1)\n\ng': x = (6 | −1 | 2) + s·(−1 | −2 | 1)\n\n**2. Mittelpunktprobe:**\n(A + A')/2 = (8/2 | 0/2 | 6/2) = (4 | 0 | 3) = Z ✓\n(B + B')/2 = (8/2 | 0/2 | 6/2) = (4 | 0 | 3) = Z ✓\n\n**3. Verschieden oder identisch?**\nDie Richtungsvektoren sind Vielfache voneinander (Faktor −1), also sind g und g' parallel oder identisch. Ich prüfe, ob A' auf g liegt:\n2 + t = 6 ⇒ t = 4\n1 + 2·4 = 9 ≠ −1\n\nA' liegt nicht auf g, also sind g und g' **verschieden und echt parallel**. Das passt dazu, dass auch Z nicht auf g liegt: 2 + t = 4 gibt t = 2, dann wäre y = 5 statt 0.",
    "coach": [
-    "**Stark gelöst, alle drei Teile stimmen.** Dieses Lernziel hast du aus meiner Sicht gemeistert, und es ist gespeichert.\n\n- **Bildgerade:** Bildpunkte, Gleichung und beide Mittelpunktproben sind korrekt.\n- **Lage:** Du hast $h' = h$ mit $P'$ nachgewiesen und richtig damit begründet, dass $Z$ auf $h$ liegt.\n- **Einzelne Punkte:** Dein Ergebnis $t \\mapsto 4-t$ zeigt den Unterschied genau: Die Gerade bleibt als Ganzes erhalten, aber nur $Z$ bleibt als Punkt fest.\n\nAls Nächstes bietet sich **„Punkte an vorgegebenen Spiegelträgern im Raum spiegeln“** an. Dabei spiegelst du nicht nur an einem Punkt, sondern auch an einer Achse und an einer Ebene.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Punktspiegelung?"
+    "Alles richtig. **„Eine Raumgerade an einem Punkt spiegeln“ hast du damit gemeistert, und das ist gespeichert.**\n\n- Du hast $g'$ über zwei Bildpunkte sauber bestimmt: $g':\\ \\vec x=\\begin{pmatrix}6\\\\-1\\\\2\\end{pmatrix}+s\\begin{pmatrix}-1\\\\-2\\\\1\\end{pmatrix}$.\n- Beide Mittelpunktproben ergeben $Z$.\n- Du hast echte Parallelität richtig begründet: Die Richtungen sind Vielfache voneinander, und $A'$ liegt nicht auf $g$.\n\nIn dieser Einheit ist noch **1 Lernkarte fällig**, die kannst du zuerst machen. Danach wäre „Punkte an vorgegebenen Spiegelträgern im Raum spiegeln“ dran, also Spiegeln an Punkt, Achse und Ebene.\n\nIst es okay, so weiterzugehen (mit der Karte oder direkt mit dem nächsten Thema), oder möchtest du noch bei Fragen zur Geradenspiegelung bleiben?"
    ],
    "tools": [
     {
@@ -516,7 +523,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "976def9e-c81c-5875-9d87-a1024318ce48",
-      "expectedStateVersion": 52,
+      "expectedStateVersion": 197,
       "language": "de"
      },
      "outcome": {
@@ -524,22 +531,22 @@
       "status": "SUCCESS",
       "savedGoalId": "976def9e-c81c-5875-9d87-a1024318ce48",
       "savedMastery": 1,
-      "stateVersion": 53,
+      "stateVersion": 198,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
         "fcd1d180-ddce-5408-8c5d-70e417b179e7"
        ],
-       "offered": 6
+       "offered": 4
       }
      }
     }
@@ -554,18 +561,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.7,
-    "learner": 7.3
+    "coach": 7.6,
+    "learner": 4.5
    }
   },
   {
-   "index": 74,
-   "conversation": 11,
+   "index": 283,
+   "conversation": 35,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Punkte an vorgegebenen Spiegelträgern im Raum spiegeln (LK)\n\nDie Punktspiegelung kennst du jetzt. Neu ist, dass der Spiegel auch eine **Achse** oder eine **Ebene** sein kann. In allen Fällen liegt der Mittelpunkt von $P$ und $P'$ auf dem Spiegelträger. Bei Achse und Ebene kommt eine Lotbedingung dazu, die festlegt, *wo* dieser Mittelpunkt liegt.\n\nGegeben ist der Punkt $P(7\\mid 2\\mid 8)$. Spiegle ihn einmal an der Achse\n\n$$a:\\ \\vec x=\\begin{pmatrix}1\\\\1\\\\3\\end{pmatrix}+t\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$$\n\n(das ist eine Halbdrehung um $a$) und einmal, unabhängig davon, an der Ebene\n\n$$E:\\ 2x-y+2z=10$$\n\n**Wie findest du jeweils den Mittelpunkt von $P$ und seinem Bild?** Begründe, welche Bedingung du benutzt, bestimme die Bildpunkte und prüfe sie.\n\nDu kannst auch erst nur deine Idee beschreiben. Wenn du lieber zuerst ein Beispiel sehen möchtest, sag Bescheid."
+    "Dein aktives Lernziel: Punkte an vorgegebenen Spiegelträgern im Raum spiegeln (LK)\n\nAllen drei Spiegelungen ist eines gemeinsam: Der **Mittelpunkt von $P$ und $P'$** liegt auf dem Spiegelträger. Beim Punkt $Z$ kennst du diesen Mittelpunkt sofort, das hast du gerade gezeigt. Bei einer Achse oder einer Ebene musst du ihn erst finden.\n\nFang mit der **Achse** an. Die Spiegelung an einer Geraden ist eine halbe Drehung ($180^\\circ$) um diese Gerade.\n\n$$a:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+t\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix},\\qquad P(5\\mid 2\\mid 6)$$\n\n1. Welche Bedingung muss der Mittelpunkt $F$ von $P$ und $P'$ erfüllen, und warum reicht „irgendein Punkt auf $a$“ nicht?\n2. Bestimme damit $F$ und $P'$ und prüfe dein Ergebnis.\n\nWenn du unsicher bist, sag mir, wo es hakt, dann erkläre ich es an einem Beispiel."
    ],
    "tools": [
     {
@@ -573,13 +580,13 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "fcd1d180-ddce-5408-8c5d-70e417b179e7",
-      "expectedStateVersion": 53,
+      "expectedStateVersion": 198,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 54
+      "stateVersion": 199
      }
     },
     {
@@ -590,21 +597,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 54,
+      "stateVersion": 199,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "fcd1d180-ddce-5408-8c5d-70e417b179e7",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
-        "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b"
+        "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16"
        ],
-       "offered": 5
+       "offered": 3
       }
      }
     },
@@ -613,7 +620,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "fcd1d180-ddce-5408-8c5d-70e417b179e7",
-      "expectedStateVersion": 54,
+      "expectedStateVersion": 199,
       "language": "de"
      },
      "outcome": {
@@ -633,18 +640,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 13.5,
-    "learner": 1.4
+    "coach": 11.5,
+    "learner": 1.8
    }
   },
   {
-   "index": 75,
-   "conversation": 11,
+   "index": 284,
+   "conversation": 35,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Achse**\n\nDer Mittelpunkt F von P und P' liegt auf a, und die Strecke PP' steht senkrecht auf a. F ist also der Lotfußpunkt von P auf a.\n\n- F = (1+t | 1+2t | 3+2t), also F − P = (t−6 | 2t−1 | 2t−5).\n- Bedingung (F − P) · (1|2|2) = 0: t − 6 + 4t − 2 + 4t − 10 = 9t − 18 = 0, also t = 2.\n- **F = (3|5|7)**\n- P' = 2F − P = **(−1|8|6)**\n\nProbe: P' − P = (−8|6|−2), und das Skalarprodukt mit (1|2|2) ist −8 + 12 − 4 = 0 ✓. Der Mittelpunkt (3|5|7) liegt für t = 2 auf a ✓.\n\n**Ebene**\n\nDer Mittelpunkt M liegt in E, und PP' steht senkrecht auf E, ist also parallel zum Normalenvektor n = (2|−1|2). M ist damit der Schnittpunkt der Lotgeraden durch P mit E.\n\n- Lotgerade: x = (7|2|8) + s·(2|−1|2)\n- In E eingesetzt: 2(7+2s) − (2−s) + 2(8+2s) = 10, also 28 + 9s = 10 und s = −2.\n- **M = (3|4|4)**\n- P' = 2M − P = **(−1|6|0)**\n\nProbe: 2·3 − 4 + 2·4 = 10, also liegt M in E ✓. P' − P = (−8|4|−8) = −4·n, steht also senkrecht auf E ✓.",
+   "learner": "**1. Bedingung für F:** F muss auf a liegen, und die Strecke PF muss **senkrecht** auf a stehen, also (F − P) ∘ u = 0 mit u = (1 | 1 | 0).\n\nIrgendein Punkt auf a reicht nicht, weil die Spiegelung eine halbe Drehung um die Achse ist. P dreht sich dabei auf einem Kreis, der senkrecht zur Achse liegt, und dessen Mittelpunkt ist der Lotfußpunkt. Bei einem anderen Punkt auf a läge zwar auch ein Spiegelbild vor, aber nur eine Punktspiegelung und keine Achsenspiegelung.\n\n**2. F und P':**\nF = (1+t | t | 2)\nF − P = (t−4 | t−2 | −4)\n(F − P) ∘ u = (t−4) + (t−2) + 0 = 2t − 6 = 0 ⇒ t = 3\n\n**F(4 | 3 | 2)**\n\nP' = 2F − P = (8−5 | 6−2 | 4−6), also **P'(3 | 4 | −2)**\n\n**Probe:**\n- Mittelpunkt: (P + P')/2 = (4 | 3 | 2) = F ✓, und F liegt auf a (t = 3) ✓\n- Senkrecht: P' − P = (−2 | 2 | −8), und (−2)·1 + 2·1 + (−8)·0 = 0 ✓\n- Abstände: |P − F| = |(1 | −1 | 4)| = √18 und |P' − F| = |(−1 | 1 | −4)| = √18 ✓",
    "coach": [
-    "**Beide Spiegelungen sind richtig**, mit sauberer Bedingung und Probe: $P'_a(-1\\mid 8\\mid 6)$ an der Achse und $P'_E(-1\\mid 6\\mid 0)$ an der Ebene. Derselbe Punkt landet also je nach Spiegelträger woanders.\n\nJetzt drehen wir die Frage um: **Du kennst Punkte und Bilder und suchst den Spiegel.**\n\n1. Bekannt ist nur das Paar $B(1\\mid 2\\mid 3)$ und $B'(5\\mid 4\\mid 1)$. Welche Zentren, Achsen und Ebenen können $B$ auf $B'$ spiegeln? Begründe jeweils.\n2. Nun kommt ein zweites Paar dazu, das derselbe Spiegel abbilden muss: $C(2\\mid 1\\mid 4)$ und $C'(6\\mid 3\\mid 2)$. Welche Spiegelträger sind jetzt noch möglich?\n3. Außerdem erfährst du, dass der Punkt $R(3\\mid 2\\mid 1)$ bei der Spiegelung an seinem Platz bleibt. Was ist der Spiegel?"
+    "Alles korrekt: $F(4\\mid 3\\mid 2)$, $P'(3\\mid 4\\mid -2)$, und deine Probe ist vollständig. Auch die Begründung mit dem Drehkreis, dessen Mittelpunkt der Lotfußpunkt ist, trifft genau.\n\nJetzt fehlt noch die **Ebene**:\n\n$$E:\\ 2x-y+2z=6,\\qquad P(5\\mid -2\\mid 6)$$\n\n1. Welche Bedingungen muss der Mittelpunkt $F$ von $P$ und $P'$ hier erfüllen? Und was ist an der Lotbedingung anders als bei der Achse?\n2. Bestimme $F$ und $P'$ und prüfe dein Ergebnis."
    ],
    "tools": [],
    "order": [
@@ -656,18 +663,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.4,
-    "learner": 6.5
+    "coach": 6.1,
+    "learner": 5.4
    }
   },
   {
-   "index": 76,
-   "conversation": 11,
+   "index": 285,
+   "conversation": 35,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Nur B(1|2|3) und B'(5|4|1)**\n\nDer Mittelpunkt ist M(3|3|2), und B' − B = (4|2|−2), also n = (2|1|−1).\n\n- **Zentrum:** Z muss die Mitte von BB' sein, also gibt es nur Z = M.\n- **Ebene:** Sie muss durch M gehen und senkrecht zu BB' stehen: 2x + y − z = 7. Es gibt also genau eine.\n- **Achse:** Sie muss durch M gehen und senkrecht zu BB' verlaufen. Das sind unendlich viele Geraden, nämlich alle Geraden durch M, die in dieser Ebene liegen (Richtung v mit 2v₁ + v₂ − v₃ = 0).\n\n**2. Zusätzlich C(2|1|4) und C'(6|3|2)**\n\nDer Mittelpunkt ist N(4|2|3), und C' − C = (4|2|−2), wie beim ersten Paar.\n\n- **Zentrum:** Nicht möglich, weil es gleichzeitig M und N sein müsste und M ≠ N ist.\n- **Ebene:** N eingesetzt ergibt 8 + 2 − 3 = 7 ✓. Die Ebene E: 2x + y − z = 7 funktioniert also weiterhin.\n- **Achse:** Sie muss durch M und N gehen: a: x = (3|3|2) + t·(1|−1|1). Die Probe (1|−1|1) · (2|1|−1) = 2 − 1 − 1 = 0 ✓ zeigt, dass sie auch senkrecht zu BB' und CC' ist.\n\nEs bleiben also die Ebene E und diese eine Achse a.\n\n**3. R(3|2|1) bleibt fest**\n\nFest bleiben nur die Punkte, die auf dem Spiegel selbst liegen.\n\n- In E: 6 + 2 − 1 = 7 ✓, R liegt also in E.\n- Auf a: Aus x folgt 3 + t = 3, also t = 0. Dann wäre y = 3 und nicht 2, R liegt also nicht auf a.\n\n**Der Spiegel ist die Ebene E: 2x + y − z = 7.**",
+   "learner": "**1. Bedingungen für F:** F muss in E liegen, und PF muss senkrecht auf E stehen. Anders als bei der Achse ist F − P also nicht senkrecht zu einem Richtungsvektor, sondern **parallel zum Normalenvektor** n = (2 | −1 | 2). F liegt damit auf der Lotgeraden durch P. (Senkrecht zur Ebene heißt: senkrecht zu beiden Spannrichtungen.)\n\n**2. F und P':**\nLotgerade: x = (5 | −2 | 6) + s·(2 | −1 | 2)\n\nIn E einsetzen:\n2(5 + 2s) − (−2 − s) + 2(6 + 2s) = 6\n24 + 9s = 6 ⇒ s = −2\n\n**F(1 | 0 | 2)**\n\nP' = 2F − P = (2−5 | 0+2 | 4−6), also **P'(−3 | 2 | −2)**\n\n**Probe:**\n- F liegt in E: 2·1 − 0 + 2·2 = 6 ✓\n- P' − P = (−8 | 4 | −8) = −4·n, also senkrecht zu E ✓\n- Abstände: |P − F| = |(4 | −2 | 4)| = 6 und |P' − F| = |(−4 | 2 | −4)| = 6 ✓\n- P und P' liegen auf verschiedenen Seiten: Für P ergibt 2x − y + 2z den Wert 24 (> 6), für P' den Wert −12 (< 6) ✓",
    "coach": [
-    "**Alles richtig, und gut begründet.** Aus meiner Sicht hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n- **Ein Paar:** Du hast genau ein Zentrum und genau eine Ebene gefunden, dazu unendlich viele Achsen durch $M$ senkrecht zu $BB'$.\n- **Zwei Paare:** Zwei verschiedene Mittelpunkte schließen ein Zentrum aus. Die Achse liegt dann durch $M$ und $N$ fest, die Ebene passt weiterhin.\n- **Fixpunkt:** $R$ liegt in $E$, aber nicht auf $a$. Damit bleibt nur die Ebene.\n\nAls Nächstes käme **„Geraden an vorgegebenen Spiegelträgern im Raum spiegeln“**. Dort verbindest du das, was du gerade gezeigt hast, mit der Geradenspiegelung von vorhin.\n\nWollen wir damit weitermachen, oder hast du noch Fragen?"
+    "Alles richtig: $F(1\\mid 0\\mid 2)$ und $P'(-3\\mid 2\\mid -2)$. **„Punkte an vorgegebenen Spiegelträgern im Raum spiegeln“ hast du gemeistert, und das ist gespeichert.**\n\n- **Punkt:** $P'=2Z-P$ mit Mittelpunktprobe.\n- **Achse:** Lotfußpunkt über $(F-P)\\cdot\\vec u=0$.\n- **Ebene:** $F-P$ parallel zu $\\vec n$, also Lotgerade mit $E$ schneiden.\n\nDeine Proben waren vollständig, inklusive Lage auf verschiedenen Seiten der Ebene.\n\nIn dieser Einheit ist noch **1 Lernkarte fällig**, die kannst du zuerst machen. Danach wäre „Geraden an vorgegebenen Spiegelträgern im Raum spiegeln“ dran. Dort verbindest du die beiden letzten Themen.\n\nIst es okay, so weiterzugehen (mit der Karte oder direkt mit den Geraden), oder hast du noch Fragen?"
    ],
    "tools": [
     {
@@ -675,7 +682,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "fcd1d180-ddce-5408-8c5d-70e417b179e7",
-      "expectedStateVersion": 54,
+      "expectedStateVersion": 199,
       "language": "de"
      },
      "outcome": {
@@ -683,22 +690,22 @@
       "status": "SUCCESS",
       "savedGoalId": "fcd1d180-ddce-5408-8c5d-70e417b179e7",
       "savedMastery": 1,
-      "stateVersion": 55,
+      "stateVersion": 200,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
         "a97c7cce-1343-5d04-926f-4a4f323b3c21"
        ],
-       "offered": 7
+       "offered": 5
       }
      }
     }
@@ -713,18 +720,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.3,
-    "learner": 9
+    "coach": 6.9,
+    "learner": 5.3
    }
   },
   {
-   "index": 77,
-   "conversation": 11,
+   "index": 286,
+   "conversation": 35,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Geraden an vorgegebenen Spiegelträgern im Raum spiegeln (LK)\n\nHier kommt beides zusammen: Wie vorhin spiegelst du **zwei Punkte** der Geraden, und zwar mit der Mittelpunkt- und Lotbedingung, die zum jeweiligen Spiegel passt. Aus den Bildpunkten erhältst du die Bildgerade.\n\nGegeben ist die Gerade\n\n$$g:\\ \\vec x=\\begin{pmatrix}4\\\\1\\\\2\\end{pmatrix}+t\\begin{pmatrix}1\\\\0\\\\4\\end{pmatrix}$$\n\n1. Spiegle $g$ an der Ebene $E:\\ x-2y+2z=6$.\n2. Spiegle $g$ an der Achse $a:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}+s\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$ (Halbdrehung).\n\nBestimme jeweils die Bildgerade und prüfe für beide Punktpaare die passende Symmetriebedingung. Fällt dir bei einer der beiden Spiegelungen etwas auf, das dir Arbeit spart? Dann begründe es."
+    "Dein aktives Lernziel: Geraden an vorgegebenen Spiegelträgern im Raum spiegeln (LK)\n\nJetzt kommt beides zusammen: Du spiegelst zwei Punkte der Geraden wie gerade eben und baust daraus die Bildgerade, wie vorher beim Zentrum. Dass Geraden dabei wieder auf Geraden abgebildet werden, darfst du verwenden.\n\nGegeben ist die Gerade $g$ durch $A(2\\mid 1\\mid 3)$ und $B(5\\mid 4\\mid 6)$. Spiegle sie nacheinander an zwei verschiedenen Trägern:\n\n**a) an der Ebene** $E:\\ x+y+z=12$\n\n**b) an der Achse** $a:\\ \\vec x=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}+s\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$\n\nGib jeweils die Bildgerade an und prüfe die passende Symmetriebedingung für beide Punktpaare."
    ],
    "tools": [
     {
@@ -732,13 +739,13 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
-      "expectedStateVersion": 55,
+      "expectedStateVersion": 200,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 56
+      "stateVersion": 201
      }
     },
     {
@@ -749,21 +756,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 56,
+      "stateVersion": 201,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
         "985d5529-a586-50eb-bd7f-2db2be8906d1"
        ],
-       "offered": 6
+       "offered": 4
       }
      }
     },
@@ -772,7 +779,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
-      "expectedStateVersion": 56,
+      "expectedStateVersion": 201,
       "language": "de"
      },
      "outcome": {
@@ -792,18 +799,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 20.2,
+    "coach": 14.6,
     "learner": 1.6
    }
   },
   {
-   "index": 78,
-   "conversation": 11,
+   "index": 287,
+   "conversation": 35,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, wir machen hier Schluss. Die beiden Lernziele zur Punktspiegelung einer Geraden und zum Spiegeln von Punkten sind als gemeistert gespeichert. Das Spiegeln von Geraden ist begonnen und noch offen.\n\nZum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schöne Feiertage!"
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schöne Feiertage!"
    ],
    "tools": [],
    "order": [
@@ -815,17 +822,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 2.3
+    "coach": 2.1
    }
   },
   {
-   "index": 79,
-   "conversation": 12,
+   "index": 288,
+   "conversation": 36,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Geraden an vorgegebenen Spiegelträgern im Raum spiegeln (LK)\n\nPunkte kannst du schon spiegeln, und bei Geraden nutzt du genau das: **Spiegle zwei verschiedene Punkte der Geraden. Die Bildgerade läuft durch die beiden Bildpunkte.** Das gilt für alle drei Spiegelträger:\n\n| Spiegelung an | Was für einen Punkt P und sein Bild P′ gelten muss |\n|---|---|\n| Punkt Z | Z ist der Mittelpunkt von PP′. |\n| Achse (Halbdrehung) | Der Mittelpunkt liegt auf der Achse, und PP′ steht senkrecht zur Achse. |\n| Ebene | Der Mittelpunkt liegt in der Ebene, und PP′ verläuft in Richtung der Normalen. |\n\nProbier es zuerst an der Ebene:\n\n**Die gespiegelte Sichtlinie**\nEine Sichtlinie im Tanzsaal geht durch $A(3\\mid 6\\mid 7)$ und $B(7\\mid 2\\mid 9)$. Die Spiegelwand liegt in $x+y=12$. Bestimme die Bildgerade und prüfe ihre Zuordnung zu den beiden Punkten, also für beide Punktpaare die Symmetrie zur Wand.\n\nSchick mir deinen Rechenweg oder auch nur deinen ersten Ansatz. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+    "Dein aktives Lernziel: Geraden an vorgegebenen Spiegelträgern im Raum spiegeln (LK)\n\nWie willst du starten?\n\n1. **Lernkarten:** In dieser Einheit ist 1 Karte fällig.\n2. **Direkt zum Lernziel:** Es geht darum, wo das Spiegelbild einer Geraden liegt, wenn du sie an einem Punkt, an einer Achse oder an einer Ebene spiegelst. Die Grundlagen dafür (Punkte spiegeln, Gerade am Punkt spiegeln) hast du schon nachgewiesen.\n\nWenn du Option 2 wählst, kannst du gleich sagen, wie du einsteigen möchtest:\n- **Eigene Idee:** Wie würdest du die Bildgerade bei einer Spiegelung an einer Ebene bestimmen? Eine grobe Skizze in Worten genügt.\n- **Erklärung:** Ich zeige dir das Vorgehen zuerst an einem Beispiel."
    ],
    "tools": [
     {
@@ -846,21 +853,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 56,
+      "stateVersion": 201,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
        "activeGoalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "frontierGoalIds": [
         "985d5529-a586-50eb-bd7f-2db2be8906d1"
        ],
-       "offered": 6
+       "offered": 4
       }
      }
     },
@@ -869,7 +876,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
-      "expectedStateVersion": 56,
+      "expectedStateVersion": 201,
       "language": "de"
      },
      "outcome": {
@@ -889,17 +896,40 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.9
+    "coach": 12.4
    }
   },
   {
-   "index": 80,
-   "conversation": 12,
+   "index": 289,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich spiegele A und B an der Ebene E: x + y = 12, der Normalenvektor ist n = (1 | 1 | 0).\n\n**A spiegeln:**\nLotgerade durch A: x = (3 | 6 | 7) + t·(1 | 1 | 0)\nIn E einsetzen: (3 + t) + (6 + t) = 12, also 9 + 2t = 12 und t = 1,5.\nFür den Bildpunkt gehe ich doppelt so weit (t = 3): **A′(6 | 9 | 7)**\n\n**B spiegeln:**\n(7 + t) + (2 + t) = 12, also wieder t = 1,5.\nMit t = 3 ergibt sich **B′(10 | 5 | 9)**\n\n**Bildgerade:**\nA′B′ = (4 | −4 | 2) = 2·(2 | −2 | 1)\n**g′: x = (6 | 9 | 7) + r·(2 | −2 | 1)**\n\n**Prüfung der Symmetrie:**\n- Mittelpunkt von AA′: (4,5 | 7,5 | 7), und 4,5 + 7,5 = 12, liegt also in der Wand. AA′ = (3 | 3 | 0) = 3·n, steht also senkrecht zur Wand.\n- Mittelpunkt von BB′: (8,5 | 3,5 | 9), und 8,5 + 3,5 = 12 ✓. BB′ = (3 | 3 | 0) = 3·n ✓\n\nMir ist noch aufgefallen, dass g′ denselben Richtungsvektor wie g hat. Das passt, weil (2 | −2 | 1) · (1 | 1 | 0) = 0 ist. Die Sichtlinie läuft also parallel zur Wand und wird nur verschoben.",
+   "learner": "Ich nehme Option 2. Meine Idee zur Ebene: Ich spiegele zwei Punkte der Geraden an der Ebene, jeweils über den Lotfußpunkt, und lege durch die beiden Bildpunkte die Bildgerade. Zeig mir das Vorgehen aber bitte zuerst an einem Beispiel.",
    "coach": [
-    "**Deine Lösung ist vollständig richtig.** Du hast beide Punkte über die Lotgeraden gespiegelt, daraus g′ aufgestellt und für beide Paare Mittelpunkt und Lotrichtung geprüft. Auch deine Beobachtung stimmt: Weil g parallel zur Wand verläuft, bleibt die Richtung erhalten. Das gilt aber nicht für jede Gerade. Schneidet sie die Wand schräg, ändert sich bei der Spiegelung ihre Richtung.\n\nDamit ist diese Aufgabe erledigt. Für das ganze Lernziel fehlen noch die **Spiegelung einer Geraden an einem Punkt** und **an einer Achse** (Halbdrehung).\n\nWollen wir mit einer Aufgabe weitermachen, die beides verbindet? Du kannst auch erst Fragen stellen oder eine Pause machen."
+    "Deine Idee stimmt: Zwei verschiedene Punkte legen die Gerade fest, und ihre Bilder legen die Bildgerade fest. So sieht das an einem Beispiel aus.\n\n**Gegeben:** die Gerade g durch P(2 | 3 | 5) und Q(5 | 4 | 7) und die Spiegelebene E: x + 2y + 2z = 9 mit dem Normalenvektor n = (1, 2, 2).\n\n**1. P spiegeln**\n\nDie Lotgerade durch P läuft in Richtung von n: (2 + t | 3 + 2t | 5 + 2t).\n\nEinsetzen in E ergibt 18 + 9t = 9, also t = −1.\n\nDer Lotfußpunkt ist F(1 | 1 | 3). Gehst du von P bis F und dann noch einmal genauso weit (also t = −2), erhältst du **P′(0 | −1 | 1)**.\n\n**2. Q spiegeln**\n\nHier ergibt sich 27 + 9t = 9, also t = −2. Der Lotfußpunkt ist (3 | 0 | 3), und mit t = −4 folgt **Q′(1 | −4 | −1)**.\n\n**3. Bildgerade aufstellen**\n\n**g′: x = (0, −1, 1) + s · (1, −3, −2)**\n\n**4. Prüfen**\n\n- Die Mittelpunkte (1 | 1 | 3) und (3 | 0 | 3) erfüllen die Gleichung von E.\n- PP′ = (−2, −4, −4) und QQ′ = (−4, −8, −8) sind Vielfache von n, stehen also senkrecht auf E.\n\nBeide Bedingungen sind nötig: Der Mittelpunkt allein garantiert noch nicht, dass der Bildpunkt richtig liegt.\n\n**Zusatzkontrolle:** g schneidet E in S(−1 | 2 | 3). Dieser Punkt bleibt beim Spiegeln fest und muss deshalb auch auf g′ liegen. Das tut er für s = −1.\n\n**Jetzt du, „Die gespiegelte Sichtlinie“:**\nEine Sichtlinie im Tanzsaal geht durch A(3 | 6 | 7) und B(7 | 2 | 9). Die Spiegelwand liegt in x + y = 12. Bestimme die Bildgerade und prüfe ihre Zuordnung zu den beiden Punkten, also die Symmetrie zur Wand für beide Paare."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 4
+   }
+  },
+  {
+   "index": 290,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Die gespiegelte Sichtlinie**\n\nDie Wand ist E: x + y = 12 mit n = (1, 1, 0).\n\n**1. A(3 | 6 | 7) spiegeln**\nLotgerade: (3 + t | 6 + t | 7). Einsetzen: 9 + 2t = 12, also t = 1,5.\nLotfußpunkt F_A(4,5 | 7,5 | 7). Mit t = 3 folgt **A′(6 | 9 | 7)**.\n\n**2. B(7 | 2 | 9) spiegeln**\nLotgerade: (7 + t | 2 + t | 9). Einsetzen: 9 + 2t = 12, also t = 1,5.\nLotfußpunkt F_B(8,5 | 3,5 | 9). Mit t = 3 folgt **B′(10 | 5 | 9)**.\n\n**3. Bildgerade**\nA′B′ = (4, −4, 2) = 2 · (2, −2, 1), also\n**g′: x = (6, 9, 7) + s · (2, −2, 1)**\n\n**4. Prüfen**\n- Mittelpunkt von AA′ ist (4,5 | 7,5 | 7): 4,5 + 7,5 = 12 ✓\n- Mittelpunkt von BB′ ist (8,5 | 3,5 | 9): 8,5 + 3,5 = 12 ✓\n- AA′ = (3, 3, 0) = 3 · n und BB′ = (3, 3, 0) = 3 · n, beide stehen also senkrecht auf der Wand ✓\n\nMir ist noch aufgefallen: Anders als in deinem Beispiel gibt es hier keinen Schnittpunkt mit der Ebene als Zusatzkontrolle. AB = (4, −4, 2) hat mit n das Skalarprodukt 4 − 4 + 0 = 0, und A liegt nicht in E. g ist also echt parallel zur Wand, und g′ hat dieselbe Richtung wie g.",
+   "coach": [
+    "Alles richtig. Du hast beide Punkte korrekt gespiegelt, die Bildgerade aufgestellt und für beide Paare beide Symmetriebedingungen geprüft. Auch deine Beobachtung stimmt: g ist echt parallel zur Wand, deshalb bleibt die Richtung erhalten und es gibt keinen Fixpunkt.\n\nDamit ist diese Aufgabe erledigt und die Spiegelung an der **Ebene** gezeigt. Zum Lernziel fehlen noch die Spiegelungen an einem **Punkt** und an einer **Achse**.\n\n**Nächste Aufgabe: eine Gerade, zwei Spiegelungen**\n\nDie Gerade g geht durch P(5 | −1 | 2) und Q(3 | 4 | 6).\n\n- **a)** Spiegele g am Punkt Z(2 | 1 | 0).\n- **b)** Spiegele g an der Achse a: x = (1, 0, 1) + r · (2, 1, 2), also durch eine Halbdrehung um a.\n\nGib jeweils die Bildgerade an und prüfe die passende Symmetriebedingung."
    ],
    "tools": [
     {
@@ -923,41 +953,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.5,
-    "learner": 6.2
+    "coach": 10.8,
+    "learner": 7
    }
   },
   {
-   "index": 81,
-   "conversation": 12,
+   "index": 291,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
-   "learner": "weiter",
+   "learner": "**a) Spiegelung am Punkt Z(2 | 1 | 0)**\n\nBeim Punkt gilt OP′ = 2·OZ − OP.\n- P′ = (4 − 5 | 2 + 1 | 0 − 2) = **(−1 | 3 | −2)**\n- Q′ = (4 − 3 | 2 − 4 | 0 − 6) = **(1 | −2 | −6)**\n\nP′Q′ = (2, −5, −4), also **g′: x = (−1, 3, −2) + s · (2, −5, −4)**\n\nPrüfung: Die Mittelpunkte von PP′ und QQ′ sind beide (2 | 1 | 0) = Z ✓. Der Richtungsvektor ist das (−1)-Fache von PQ = (−2, 5, 4), also ist g′ parallel zu g ✓.\n\n**b) Spiegelung an der Achse a**\n\nu = (2, 1, 2), A(1 | 0 | 1). Für den Lotfußpunkt F auf a muss (F − P) · u = 0 sein.\n\n- Für P: (1 + 2r − 5, r + 1, 1 + 2r − 2) · u = 9r − 9 = 0, also r = 1 und F_P(3 | 1 | 3). Damit ist **P′ = 2F_P − P = (1 | 3 | 4)**.\n- Für Q: (2r − 2, r − 4, 2r − 5) · u = 9r − 18 = 0, also r = 2 und F_Q(5 | 2 | 5). Damit ist **Q′ = (7 | 0 | 4)**.\n\nP′Q′ = (6, −3, 0) = 3 · (2, −1, 0), also **g′: x = (1, 3, 4) + s · (2, −1, 0)**\n\nPrüfung:\n- Die Mittelpunkte F_P und F_Q liegen auf a ✓\n- PP′ = (−4, 4, 2): PP′ · u = −8 + 4 + 4 = 0 ✓\n- QQ′ = (4, −4, −2): QQ′ · u = 8 − 4 − 4 = 0 ✓\n\nZusatzkontrolle: g schneidet die Achse. Aus (5 − 2t | −1 + 5t | 2 + 4t) = (1 + 2r | r | 1 + 2r) folgt t = 0,5 und r = 1,5, also S(4 | 1,5 | 4). Dieser Punkt liegt für s = 1,5 auch auf g′ ✓.",
    "coach": [
-    "Neue Aufgabe mit derselben Geraden für beide Spiegelungen:\n\n**Die Gerade g** verläuft durch $A(4\\mid 1\\mid 3)$ und $B(6\\mid 3\\mid 5)$.\n\n**a) Punktspiegelung:** Spiegle g am Punkt $Z(2\\mid 2\\mid 2)$. Bestimme die Bildgerade und prüfe die Symmetriebedingung.\n\n**b) Halbdrehung:** Spiegle g an der Achse\n$$h:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}+s\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}.$$\nBestimme die Bildgerade und prüfe die Symmetriebedingung.\n\n**c) Vergleich:** Wie verhält sich die Richtung der beiden Bildgeraden jeweils zur Richtung von g?"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
-    "masteredBlockGoals": 2,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 5.6,
-    "learner": 1.4
-   }
-  },
-  {
-   "index": 82,
-   "conversation": 12,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**a) Punktspiegelung an Z(2 | 2 | 2)**\n\nZ soll der Mittelpunkt sein, also gilt P′ = 2Z − P.\n\n- A′ = (4 | 4 | 4) − (4 | 1 | 3) = **(0 | 3 | 1)**\n- B′ = (4 | 4 | 4) − (6 | 3 | 5) = **(−2 | 1 | −1)**\n\nA′B′ = (−2 | −2 | −2), also **g′: x = (0 | 3 | 1) + r·(1 | 1 | 1)**\n\nProbe: Der Mittelpunkt von AA′ ist (2 | 2 | 2) = Z, der von BB′ ebenfalls (2 | 2 | 2) = Z ✓\n\n**b) Halbdrehung um h**\n\nIch bestimme jeweils den Lotfußpunkt F auf h, mit F = (1 + s | s | 1) und (F − P) · (1 | 1 | 0) = 0.\n\n- Für A: (s − 3) + (s − 1) = 0, also s = 2 und F_A = (3 | 2 | 1). Damit ist A′ = 2F_A − A = **(2 | 3 | −1)**.\n- Für B: (s − 5) + (s − 3) = 0, also s = 4 und F_B = (5 | 4 | 1). Damit ist B′ = 2F_B − B = **(4 | 5 | −3)**.\n\nA′B′ = (2 | 2 | −2), also **g″: x = (2 | 3 | −1) + r·(1 | 1 | −1)**\n\nProbe:\n- Die Mittelpunkte von AA′ und BB′ sind F_A und F_B und liegen auf h ✓\n- AA′ = (−2 | 2 | −4), und das Skalarprodukt mit (1 | 1 | 0) ist −2 + 2 + 0 = 0 ✓\n- BB′ = (−2 | 2 | −4), also ebenfalls senkrecht zu h ✓\n\n**c) Vergleich**\n\n- **Punktspiegelung:** g′ hat dieselbe Richtung wie g. Sie ist echt parallel, denn A′ − A = (−4 | 2 | −2) ist kein Vielfaches von (1 | 1 | 1). Das ist bei der Punktspiegelung immer so, weil sich jeder Verbindungsvektor nur umkehrt (A′B′ = −AB).\n- **Halbdrehung:** Die Richtung ändert sich von (1 | 1 | 1) zu (1 | 1 | −1), g″ ist also nicht parallel zu g. Der Anteil in Achsenrichtung (1 | 1 | 0) bleibt gleich, der Anteil senkrecht dazu (0 | 0 | 1) dreht sein Vorzeichen um. Die Richtung bliebe nur erhalten (bis aufs Vorzeichen), wenn g parallel oder senkrecht zur Achsenrichtung verliefe.",
-   "coach": [
-    "**Alles richtig, in allen drei Teilen.** Du hast die Gerade am Punkt und an der Achse gespiegelt und beide Symmetrien geprüft. Besonders stark ist deine Begründung bei der Halbdrehung: Der Anteil in Achsenrichtung bleibt, der senkrechte Anteil kehrt sich um.\n\nEine kleine Präzisierung zu c): Bei der Punktspiegelung ist die Bildgerade **immer parallel** zu g. **Echt** parallel ist sie aber nur, wenn Z nicht auf g liegt. Liegt Z auf g, fällt g′ mit g zusammen.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **„Geraden an vorgegebenen Spiegelträgern im Raum spiegeln“**, zusammen mit deiner Lösung zur Spiegelwand. Es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Ebenen an vorgegebenen Spiegelträgern im Raum spiegeln (LK)“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei den Geraden bleiben und Fragen stellen?"
+    "Beide Teile sind vollständig richtig, einschließlich der Symmetrieprüfungen.\n\n- **a)** Du hast beide Punkte am Punkt Z gespiegelt und richtig geprüft: Z ist jeweils der Mittelpunkt.\n- **b)** Du hast beide Lotfußpunkte auf der Achse bestimmt und gezeigt, dass die Mittelpunkte auf a liegen und die Verbindungsstrecken senkrecht zu a stehen. Die Kontrolle mit dem Schnittpunkt S passt auch.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**: Du hast eine Gerade selbstständig an einer Ebene, einem Punkt und einer Achse gespiegelt. Das ist gespeichert.\n\nIn dieser Einheit ist 1 Lernkarte fällig. Danach könnte es mit **„Ebenen an vorgegebenen Spiegelträgern im Raum spiegeln“** weitergehen.\n\nIst es für dich in Ordnung, so weiterzumachen (zuerst die Karte), oder möchtest du noch bei den Geraden bleiben und etwas fragen?"
    ],
    "tools": [
     {
@@ -965,7 +972,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
-      "expectedStateVersion": 56,
+      "expectedStateVersion": 201,
       "language": "de"
      },
      "outcome": {
@@ -973,22 +980,22 @@
       "status": "SUCCESS",
       "savedGoalId": "a97c7cce-1343-5d04-926f-4a4f323b3c21",
       "savedMastery": 1,
-      "stateVersion": 57,
+      "stateVersion": 202,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
-        "dueCards": 0,
-        "practice": false,
+        "dueCards": 1,
+        "practice": true,
         "check": true
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
         "985d5529-a586-50eb-bd7f-2db2be8906d1"
        ],
-       "offered": 6
+       "offered": 4
       }
      }
     }
@@ -1003,32 +1010,107 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.8,
-    "learner": 9.6
+    "coach": 9,
+    "learner": 8.8
    }
   },
   {
-   "index": 83,
-   "conversation": 12,
+   "index": 292,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Ebenen an vorgegebenen Spiegelträgern im Raum spiegeln (LK)\n\nDas baut direkt auf dem auf, was du gerade gemacht hast. Bei einer Geraden reichten zwei Bildpunkte. Für eine Ebene brauchst du **drei Punkte, die nicht auf einer Geraden liegen**. Ihre Bildpunkte legen die Bildebene fest. Zur Kontrolle spiegelst du **einen weiteren Punkt** der Ausgangsebene und prüfst, ob sein Bild in der Bildebene liegt. Die Spiegelregeln für Punkt, Achse und Ebene bleiben dieselben.\n\n**Die Rückseite der Vitrine**\nIm Edelsteinmuseum liegt die Rückseite einer Vitrine in $2x+z=19$. Eine Spiegelwand steht in $x+y=15$. Bestimme die Ebene des Spiegelbilds und kontrolliere sie mit dem Bild eines weiteren Punkts.\n\nSchick mir deinen Rechenweg oder deinen ersten Ansatz. Wenn du vorher ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+    "Die Lernkarten sind gestartet: In dieser Einheit ist 1 Karte fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib „weiter“. Dann machen wir mit **„Ebenen an vorgegebenen Spiegelträgern im Raum spiegeln“** weiter."
    ],
    "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q3",
+      "expectedStateVersion": 202,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 202,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 293,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ebenen an vorgegebenen Spiegelträgern im Raum spiegeln (LK)\n\n**Die Frage dahinter:** Wo landet eine ganze Ebene, etwa eine schräg gehaltene Platte, wenn du sie an einem Punkt, an einer Achse oder an einer Ebene spiegelst?\n\nVieles kennst du schon von den Geraden. Neu ist, was du brauchst, um das Bild festzulegen und anschließend zu kontrollieren.\n\nWie möchtest du einsteigen?\n- **Eigene Idee:** Wie viele Punkte der Ebene würdest du spiegeln, welche Bedingung müssen sie erfüllen, und wie kommst du von den Bildpunkten zur Gleichung der Bildebene?\n- **Erklärung:** Ich zeige dir das Vorgehen zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 203,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "985d5529-a586-50eb-bd7f-2db2be8906d1"
+       ],
+       "offered": 4
+      }
+     }
+    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "985d5529-a586-50eb-bd7f-2db2be8906d1",
-      "expectedStateVersion": 57,
+      "expectedStateVersion": 203,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 58
+      "stateVersion": 204
      }
     },
     {
@@ -1039,7 +1121,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 58,
+      "stateVersion": 204,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -1051,9 +1133,9 @@
         "check": true
        },
        "frontierGoalIds": [
-        "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b"
+        "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16"
        ],
-       "offered": 5
+       "offered": 3
       }
      }
     },
@@ -1062,7 +1144,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "985d5529-a586-50eb-bd7f-2db2be8906d1",
-      "expectedStateVersion": 58,
+      "expectedStateVersion": 204,
       "language": "de"
      },
      "outcome": {
@@ -1074,6 +1156,7 @@
     "tool",
     "tool",
     "tool",
+    "tool",
     "coach"
    ],
    "state": {
@@ -1082,18 +1165,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11,
+    "coach": 12.3,
     "learner": 1.8
    }
   },
   {
-   "index": 84,
-   "conversation": 12,
+   "index": 294,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Ich spiegele drei Punkte der Vitrinenebene E: 2x + z = 19 an der Wand W: x + y = 15, mit n = (1 | 1 | 0).\n\n**Drei Punkte auf E:** A(9 | 0 | 1), B(8 | 0 | 3), C(9 | 2 | 1). Sie liegen nicht auf einer Geraden, denn AB = (−1 | 0 | 2) und AC = (0 | 2 | 0) sind keine Vielfachen voneinander.\n\n**Spiegeln:** Die Lotgerade P + t·n in W eingesetzt ergibt 2t = 15 − x − y. Also ist P′ = P + (15 − x − y)·(1 | 1 | 0).\n\n- A′ = (9 | 0 | 1) + 6·n = **(15 | 6 | 1)**\n- B′ = (8 | 0 | 3) + 7·n = **(15 | 7 | 3)**\n- C′ = (9 | 2 | 1) + 4·n = **(13 | 6 | 1)**\n\n**Bildebene:**\nA′B′ = (0 | 1 | 2), A′C′ = (−2 | 0 | 0)\nDas Kreuzprodukt ist (0 | −4 | 2), als Normalenvektor nehme ich (0 | 2 | −1).\nMit A′ eingesetzt: 2·6 − 1 = 11, also **E′: 2y − z = 11**\n\nProbe mit B′: 14 − 3 = 11 ✓, mit C′: 12 − 1 = 11 ✓\n\n**Kontrolle mit einem weiteren Punkt:** D(7 | 4 | 5) liegt auf E, denn 14 + 5 = 19.\nD′ = D + 4·n = (11 | 8 | 5). In E′: 16 − 5 = 11 ✓\nDer Mittelpunkt von DD′ ist (9 | 6 | 5), und 9 + 6 = 15, er liegt also in der Wand. DD′ = 4·n steht senkrecht zur Wand ✓",
+   "learner": "Meine Idee: Ich würde drei Punkte der Ebene spiegeln, die nicht auf einer Geraden liegen, und aus den drei Bildpunkten die Bildebene aufstellen (zwei Spannvektoren, Normalenvektor über das Kreuzprodukt). Zeig mir das aber bitte zuerst an einem Beispiel.",
    "coach": [
-    "**Alles richtig.** Du hast begründet, dass deine drei Punkte nicht auf einer Geraden liegen, die Bildebene $E': 2y-z=11$ bestimmt und sie mit dem unabhängigen Punktpaar D, D′ kontrolliert. Deine allgemeine Formel $P' = P + (15-x-y)\\cdot\\vec n$ spart dabei viel Rechnerei.\n\nDamit ist diese Aufgabe erledigt. Für das ganze Lernziel fehlen noch die Spiegelung einer Ebene **an einem Zentrum** und **an einer Achse** (Halbdrehung).\n\nWollen wir mit einer Aufgabe zu diesen beiden Fällen weitermachen, oder hast du erst noch Fragen?"
+    "Dein Plan passt. Die drei Punkte dürfen nicht auf einer Geraden liegen, sonst ist die Bildebene nicht eindeutig. So geht es an einem Beispiel.\n\n**Gegeben:** die Ebene E: 2x + y + z = 12, gespiegelt an der Wand S: x + y + z = 9 mit n = (1, 1, 1).\n\n**1. Drei Punkte von E wählen**\nDie Achsenschnittpunkte A(6 | 0 | 0), B(0 | 12 | 0) und C(0 | 0 | 12).\n\n**2. Über die Lotfußpunkte spiegeln**\nFür A liefert (6 + t) + t + t = 9 den Wert t = 1. Der Lotfußpunkt ist (7 | 1 | 1). Mit t = 2 folgt **A′(8 | 2 | 2)**.\nGenauso erhältst du **B′(−2 | 10 | −2)** und **C′(−2 | −2 | 10)**.\n\n**3. Bildebene aufstellen**\n- A′B′ = (−10, 8, −4) = 2 · (−5, 4, −2)\n- A′C′ = (−10, −4, 8) = 2 · (−5, −2, 4)\n\nDas Kreuzprodukt der gekürzten Vektoren ist (12, 30, 30) = 6 · (2, 5, 5). Mit A′ folgt **E′: 2x + 5y + 5z = 36**.\n\n**4. Mit einem weiteren Punkt kontrollieren**\nD(6 | 3 | −3) liegt in E und wurde noch nicht benutzt. Sein Bild ist D′(8 | 5 | −1).\nEinsetzen: 16 + 25 − 5 = 36 ✓\n\nB′ oder C′ einzusetzen prüft nur die Rechnung der Ebenengleichung. Ein vierter Punkt prüft dagegen auch, ob E wirklich auf E′ abgebildet wird.\n\n**Jetzt du, „Die Rückseite der Vitrine“:**\nIm Edelsteinmuseum liegt die Rückseite einer Vitrine in 2x + z = 19. Eine Spiegelwand steht in x + y = 15. Bestimme die Ebene des Spiegelbilds und kontrolliere sie mit dem Bild eines weiteren Punkts."
    ],
    "tools": [],
    "order": [
@@ -1105,18 +1188,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.4,
-    "learner": 8.3
+    "coach": 11.2,
+    "learner": 2.8
    }
   },
   {
-   "index": 85,
-   "conversation": 12,
+   "index": 295,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
-   "learner": "weiter",
+   "learner": "**Die Rückseite der Vitrine**\n\nE: 2x + z = 19, Spiegelwand S: x + y = 15 mit n = (1, 1, 0).\n\n**1. Drei Punkte in E wählen**\nA(0 | 0 | 19), B(5 | 0 | 9), C(5 | 4 | 9). Alle erfüllen 2x + z = 19. Sie liegen nicht auf einer Geraden, weil AB = (5, 0, −10) und AC = (5, 4, −10) keine Vielfachen voneinander sind.\n\n**2. Spiegeln über die Lotfußpunkte**\n- A: 0 + 0 + 2t = 15, also t = 7,5. F_A(7,5 | 7,5 | 19), mit t = 15 folgt **A′(15 | 15 | 19)**.\n- B: 5 + 2t = 15, also t = 5. F_B(10 | 5 | 9), mit t = 10 folgt **B′(15 | 10 | 9)**.\n- C: 9 + 2t = 15, also t = 3. F_C(8 | 7 | 9), mit t = 6 folgt **C′(11 | 10 | 9)**.\n\n**3. Bildebene aufstellen**\n- A′B′ = (0, −5, −10) = −5 · (0, 1, 2)\n- B′C′ = (−4, 0, 0) = −4 · (1, 0, 0)\n\nDas Kreuzprodukt ist (0, 1, 2) × (1, 0, 0) = (0, 2, −1). Mit B′ ergibt sich 2 · 10 − 9 = 11, also\n\n**E′: 2y − z = 11**\n\nProbe mit A′: 30 − 19 = 11 ✓\n\n**4. Kontrolle mit einem vierten Punkt**\nD(7 | 2 | 5) liegt in E, denn 14 + 5 = 19. Spiegeln: 9 + 2t = 15, also t = 3. Der Lotfußpunkt ist (10 | 5 | 5), und mit t = 6 folgt D′(13 | 8 | 5).\nEinsetzen in E′: 2 · 8 − 5 = 11 ✓",
    "coach": [
-    "Neue Aufgabe mit derselben Ebene für beide Spiegelungen:\n\n**Die Ebene E:** $x + 2y + z = 8$\n\n**a) Spiegelung am Zentrum:** Spiegle E am Punkt $Z(1\\mid 2\\mid 4)$. Bestimme die Bildebene und kontrolliere sie mit dem Bild eines weiteren Punkts von E.\n\n**b) Halbdrehung:** Spiegle E an der Achse\n$$h:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}+s\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}.$$\nBestimme die Bildebene und kontrolliere sie ebenfalls mit einem weiteren Punkt."
+    "Deine Rechnung ist vollständig richtig: drei geeignete Punkte, die Begründung, dass sie nicht auf einer Geraden liegen, die Bildebene **E′: 2y − z = 11** und eine unabhängige Kontrolle mit D.\n\nDiese Aufgabe ist damit erledigt und die Spiegelung an einer **Ebene** gezeigt. Zum Lernziel fehlen noch die Spiegelungen an einem **Zentrum** und an einer **Achse**.\n\n**Nächste Aufgabe: eine Platte, zwei Spiegelungen**\n\nEine Platte liegt in E: 2x − y + z = 6.\n\n- **a)** Spiegele E am Zentrum Z(1 | 2 | 3).\n- **b)** Spiegele E an der Achse a: x = (1, 0, 0) + r · (1, 1, 0), also durch eine Halbdrehung um a.\n\nBestimme jeweils die Gleichung der Bildebene und kontrolliere sie mit dem Bild eines weiteren Punkts."
    ],
    "tools": [],
    "order": [
@@ -1128,18 +1211,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 4.5,
-    "learner": 2
+    "coach": 7.3,
+    "learner": 8.7
    }
   },
   {
-   "index": 86,
-   "conversation": 12,
+   "index": 296,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**a) Spiegelung am Zentrum Z(1 | 2 | 4)**\n\n**Drei Punkte auf E:** A(8 | 0 | 0), B(0 | 4 | 0), C(0 | 0 | 8). Das sind die Achsenschnittpunkte, sie liegen nicht auf einer Geraden.\n\n**Spiegeln** mit P′ = 2Z − P:\nA′(−6 | 4 | 8), B′(2 | 0 | 8), C′(2 | 4 | 0)\n\n**Bildebene:**\nA′B′ = (8 | −4 | 0), A′C′ = (8 | 0 | −8)\nDas Kreuzprodukt ist (32 | 64 | 32), also n = (1 | 2 | 1).\nMit A′: −6 + 8 + 8 = 10, also **E′: x + 2y + z = 10**\n\n**Kontrolle:** D(1 | 2 | 3) liegt auf E (1 + 4 + 3 = 8). D′ = (1 | 2 | 5), und 1 + 4 + 5 = 10 ✓. Der Mittelpunkt von DD′ ist Z ✓\n\nE′ ist parallel zu E, weil sich bei der Punktspiegelung alle Richtungen nur umkehren.\n\n**b) Halbdrehung um h**\n\n**Lotfußpunkt** F = (1 | s | s) zu P(x | y | z):\n(P − F) · (0 | 1 | 1) = 0 ergibt y + z − 2s = 0, also s = (y + z)/2.\nDamit ist P′ = 2F − P = **(2 − x | z | y)**.\n\n**Dieselben drei Punkte spiegeln:**\nA′(−6 | 0 | 0), B′(2 | 0 | 4), C′(2 | 8 | 0)\n\n**Bildebene:**\nA′B′ = (8 | 0 | 4), A′C′ = (8 | 8 | 0)\nDas Kreuzprodukt ist (−32 | 32 | 64), also n = (−1 | 1 | 2).\nMit A′: 6 + 0 + 0 = 6, also **E″: −x + y + 2z = 6**\n\nProbe: B′: −2 + 0 + 8 = 6 ✓, C′: −2 + 8 + 0 = 6 ✓\n\n**Kontrolle:** D(1 | 2 | 3) wird zu D″(1 | 3 | 2), und −1 + 3 + 4 = 6 ✓\nDer Mittelpunkt von DD″ ist (1 | 2,5 | 2,5). Er liegt auf h (s = 2,5). DD″ = (0 | 1 | −1), und das Skalarprodukt mit (0 | 1 | 1) ist 0 ✓\n\nHier ist E″ nicht parallel zu E, denn (−1 | 1 | 2) ist kein Vielfaches von (1 | 2 | 1).",
+   "learner": "**a) Spiegelung am Zentrum Z(1 | 2 | 3)**\n\nDrei Punkte in E: 2x − y + z = 6 sind die Achsenschnittpunkte A(3 | 0 | 0), B(0 | −6 | 0) und C(0 | 0 | 6). Sie liegen nicht auf einer Geraden.\n\nMit OP′ = 2·OZ − OP:\n**A′(−1 | 4 | 6)**, **B′(2 | 10 | 6)**, **C′(2 | 4 | 0)**\n\n- A′B′ = (3, 6, 0) = 3 · (1, 2, 0)\n- A′C′ = (3, 0, −6) = 3 · (1, 0, −2)\n\nDas Kreuzprodukt ist (−4, 2, −2) = −2 · (2, −1, 1). Mit A′ ergibt sich −2 − 4 + 6 = 0, also\n\n**E′: 2x − y + z = 0**\n\nKontrolle: D(1 | −1 | 3) liegt in E (2 + 1 + 3 = 6). Sein Bild ist D′(1 | 5 | 3), und 2 − 5 + 3 = 0 ✓\nE′ ist parallel zu E, was bei einer Punktspiegelung passt.\n\n**b) Spiegelung an der Achse a**\n\nu = (1, 1, 0), Punkte auf a: (1 + r | r | 0). Aus (F − P) · u = 0 folgt r = (p₁ + p₂ − 1) / 2, und P′ = 2F − P.\n\n- A: r = 1, F(2 | 1 | 0), **A′(1 | 2 | 0)**\n- B: r = −3,5, F(−2,5 | −3,5 | 0), **B′(−5 | −1 | 0)**\n- C: r = −0,5, F(0,5 | −0,5 | 0), **C′(1 | −1 | −6)**\n\n- A′B′ = (−6, −3, 0) = −3 · (2, 1, 0)\n- A′C′ = (0, −3, −6) = −3 · (0, 1, 2)\n\nDas Kreuzprodukt ist (2, −4, 2) = 2 · (1, −2, 1). Mit A′ ergibt sich 1 − 4 + 0 = −3, also\n\n**E′: x − 2y + z = −3**\n\nKontrolle mit D(1 | −1 | 3): r = −0,5, F(0,5 | −0,5 | 0), also D′(0 | 0 | −3). Einsetzen: 0 − 0 + (−3) = −3 ✓\n\nZusatzkontrolle: a schneidet E in S(5 | 4 | 0) (bei r = 4). Dieser Punkt bleibt fest, und 5 − 8 + 0 = −3 ✓",
    "coach": [
-    "**Alles richtig, beide Teile vollständig.** Du hast mit den Achsenschnittpunkten geschickt gewählt, beide Bildebenen bestimmt ($E': x+2y+z=10$ und $E'': -x+y+2z=6$) und jeweils mit einem unabhängigen Punkt D kontrolliert. Auch deine Aussagen zur Parallelität stimmen.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **„Ebenen an vorgegebenen Spiegelträgern im Raum spiegeln“**. Es ist als gemeistert gespeichert.\n\nAls Nächstes käme die Prüfungsaufgabe zum Abschluss dieser Einheit: **„Spiegelungen für eine Raumfigur im Tanzsaal“**. Dabei arbeitest du allein, ohne Hinweise, und gibst einmal deine vollständige Lösung ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+    "Beide Teile sind vollständig richtig.\n\n- **a)** E′: 2x − y + z = 0 stimmt, mit D kontrolliert. Dass E′ parallel zu E liegt, hast du richtig eingeordnet.\n- **b)** E′: x − 2y + z = −3 stimmt. Du hast die Lotfußpunkte mit einer allgemeinen Formel bestimmt, mit D kontrolliert und mit dem Fixpunkt S zusätzlich abgesichert.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**: Du hast eine Ebene selbstständig an einer Ebene, einem Zentrum und einer Achse gespiegelt. Das ist gespeichert.\n\nAls Nächstes steht die Prüfungsaufgabe dieser Einheit an: **„Spiegelungen für eine Raumfigur im Tanzsaal“**. Sie läuft wie eine Klausur: Du bearbeitest sie allein und ohne Hilfen und gibst alles auf einmal ab.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch etwas zu den Spiegelungen fragen?"
    ],
    "tools": [
     {
@@ -1147,7 +1230,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "985d5529-a586-50eb-bd7f-2db2be8906d1",
-      "expectedStateVersion": 58,
+      "expectedStateVersion": 204,
       "language": "de"
      },
      "outcome": {
@@ -1155,7 +1238,7 @@
       "status": "SUCCESS",
       "savedGoalId": "985d5529-a586-50eb-bd7f-2db2be8906d1",
       "savedMastery": 1,
-      "stateVersion": 59,
+      "stateVersion": 205,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -1168,9 +1251,9 @@
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "c0ced7a0-462d-5dfa-9c70-adf8d64356fc"
+        "0fc2b9a4-c63c-5917-896d-f1d617a6d453"
        ],
-       "offered": 6
+       "offered": 4
       }
      }
     }
@@ -1185,32 +1268,32 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.1,
-    "learner": 10.5
+    "coach": 10.9,
+    "learner": 10.2
    }
   },
   {
-   "index": 87,
-   "conversation": 12,
+   "index": 297,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Spiegelungen für eine Raumfigur im Tanzsaal\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\nBearbeite alle Teile allein und gib deine Lösung **einmal vollständig** ab. Vorher prüfe und kommentiere ich nichts.\n\nFür eine Tanzprobe werden Handpositionen, Geraden und Ebenen in Dezimetern beschrieben: $x$ zeigt nach vorn, $y$ nach rechts und $z$ nach oben.\n\n**A.** Zwei Handpositionen auf\n$$g:\\ \\vec x=\\begin{pmatrix}11\\\\14\\\\8\\end{pmatrix}+t\\begin{pmatrix}3\\\\4\\\\3\\end{pmatrix}$$\nsind durch ihre Höhen $5$ und $11$ markiert. Im zweiten Teil des Tanzes werden sie am Zentrum $Z(11\\mid 14\\mid 9)$ gespiegelt. Bestimme aus den zugehörigen Bildpositionen die Bildgerade und prüfe für beide Zuordnungen das Zentrum.\n\n**B.** Bei einer unbekannten Spiegelung wurden zwei Zuordnungen festgehalten: $P(12\\mid 19\\mid 8)$ wird zu $P'(18\\mid 13\\mid 8)$ und $Q(17\\mid 19\\mid 14)$ zu $Q'(13\\mid 13\\mid 14)$. Rekonstruiere, wohin $T(21\\mid 14\\mid 12)$ gelangt. Begründe, welcher Spiegelträger als einziger zu beiden Paaren passt, und prüfe dein Bild von $T$.\n\n**C.** Für eine geneigte Spiegelwand $y+z=21$ soll die Gerade durch $R(12\\mid 14\\mid 7)$ und $S(16\\mid 12\\mid 12)$ gespiegelt werden. Im Plan steht: „Ich spiegle $R$ und behalte die Richtung.“ Prüfe, ob die geplante Bildgerade stimmt. Belege deine Entscheidung mit der richtigen Bildgeraden und prüfe die Symmetrie ihrer Punkte zur Wand.\n\n**D.** Zum Schluss macht die Ebene $y+z=24$ eine Halbdrehung um die Achse $y=x+4,\\ z=9$. Rekonstruiere die ganze Bildebene und begründe, warum deine Angaben sie festlegen. Kontrolliere sie unabhängig an der Markierung $D(19\\mid 13\\mid 11)$ der Ausgangsebene und gib für diese Markierung auch den Lotfuß an."
+    "Dein aktives Lernziel: Spiegelungen für eine Raumfigur im Tanzsaal\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib deine Lösung vollständig auf einmal ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n**Aufgabe**\n\nFür eine Tanzprobe werden Handpositionen, Geraden und Ebenen in Dezimetern beschrieben: x zeigt nach vorn, y nach rechts und z nach oben.\n\n**A.** Zwei Handpositionen auf\n\ng: x = (11, 14, 8) + t · (3, 4, 3)\n\nsind durch ihre Höhen 5 und 11 markiert. Im zweiten Teil des Tanzes werden sie am Zentrum Z(11 | 14 | 9) gespiegelt. Gib zuerst die beiden Handpositionen an. Bestimme aus den zugehörigen Bildpositionen die Bildgerade und prüfe für beide Zuordnungen das Zentrum.\n\n**B.** Bei einer unbekannten Spiegelung wurden zwei Zuordnungen festgehalten:\n- P(12 | 19 | 8) wird zu P′(18 | 13 | 8)\n- Q(17 | 19 | 14) wird zu Q′(13 | 13 | 14)\n\nRekonstruiere, wohin T(21 | 14 | 12) gelangt. Begründe, welcher Spiegelträger als einziger zu beiden Paaren passt, und prüfe dein Bild von T.\n\n**C.** Für eine geneigte Spiegelwand y + z = 21 soll die Gerade durch R(12 | 14 | 7) und S(16 | 12 | 12) gespiegelt werden. Im Plan steht: „Ich spiegle R und behalte die Richtung.“ Prüfe, ob die geplante Bildgerade stimmt. Belege deine Entscheidung mit der richtigen Bildgeraden. Prüfe für S und sein Bild die Mittelpunktbedingung und die Lotbedingung.\n\nEin gespanntes Tuch liegt in der Ebene, die die ursprüngliche Gerade und den Punkt U(14 | 13 | 10) enthält. Auch diese Ebene wird an der Wand gespiegelt. Bestimme ihre Bildebene. Kontrolliere sie mit dem Bild eines weiteren Punkts der Ausgangsebene, der nicht U ist und nicht auf der ursprünglichen Geraden liegt.\n\n**D.** Zum Schluss macht die Ebene y + z = 24 eine Halbdrehung um die Achse x + y = 30, z = 9. Rekonstruiere die ganze Bildebene und begründe, warum deine Angaben sie festlegen. Kontrolliere sie unabhängig an der Markierung D(19 | 13 | 11) der Ausgangsebene und gib für diese Markierung auch den Lotfuß an."
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
-      "expectedStateVersion": 59,
+      "goalId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
+      "expectedStateVersion": 205,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 60
+      "stateVersion": 206
      }
     },
     {
@@ -1221,11 +1304,11 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 60,
+      "stateVersion": 206,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
+       "activeGoalId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -1233,9 +1316,9 @@
         "check": false
        },
        "frontierGoalIds": [
-        "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b"
+        "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16"
        ],
-       "offered": 5
+       "offered": 3
       }
      }
     }
@@ -1246,30 +1329,30 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
+    "activeGoalId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
     "masteredBlockGoals": 4,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.8,
-    "learner": 1.4
+    "coach": 11.4,
+    "learner": 1.9
    }
   },
   {
-   "index": 88,
-   "conversation": 12,
+   "index": 298,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Punktspiegelung an Z(11 | 14 | 9)**\n\nHandpositionen auf g:\n- Höhe 5: 8 + 3t = 5, also t = −1 und H₁(8 | 10 | 5)\n- Höhe 11: 8 + 3t = 11, also t = 1 und H₂(14 | 18 | 11)\n\nMit P′ = 2Z − P folgt **H₁′(14 | 18 | 13)** und **H₂′(8 | 10 | 7)**.\n\nH₁′H₂′ = (−6 | −8 | −6) = −2·(3 | 4 | 3), also **g′: x = (14 | 18 | 13) + r·(3 | 4 | 3)**\n\nPrüfung des Zentrums:\n- Mittelpunkt von H₁H₁′: (11 | 14 | 9) = Z ✓\n- Mittelpunkt von H₂H₂′: (11 | 14 | 9) = Z ✓\n\n**B. Unbekannte Spiegelung**\n\n- PP′ = (6 | −6 | 0), Mittelpunkt M₁(15 | 16 | 8)\n- QQ′ = (−4 | −6 | 0), Mittelpunkt M₂(15 | 16 | 14)\n\nWelcher Spiegelträger passt:\n- **Punkt:** Beide Paare müssten denselben Mittelpunkt haben. Wegen M₁ ≠ M₂ geht das nicht.\n- **Ebene:** PP′ und QQ′ müssten beide in Normalenrichtung liegen, also parallel sein. Sie sind nicht parallel, das geht also auch nicht.\n- **Achse:** Sie muss durch M₁ und M₂ gehen und ist damit eindeutig: a: x = (15 | 16 | 8) + s·(0 | 0 | 1). PP′ und QQ′ haben die z-Komponente 0, stehen also senkrecht zu a ✓\n\nEs ist also eine Halbdrehung um a. Der Lotfuß von T(21 | 14 | 12) ist F(15 | 16 | 12), damit ist **T′ = 2F − T = (9 | 18 | 12)**.\n\nProbe: Der Mittelpunkt von TT′ ist F und liegt auf a. TT′ = (−12 | 4 | 0) steht senkrecht zu (0 | 0 | 1) ✓\n\n**C. Spiegelwand y + z = 21, n = (0 | 1 | 1)**\n\n- R: 14 + 7 = 21, R liegt in der Wand, also R′ = R.\n- S: (12 + t) + (12 + t) = 21 ergibt t = −1,5. Mit t = −3 folgt S′(16 | 9 | 9).\n\n**g′: x = (12 | 14 | 7) + r·(4 | −5 | 2)**\n\n**Der Plan ist falsch.** R mit der alten Richtung RS = (4 | −2 | 5) ergibt wieder g selbst. (4 | −5 | 2) ist kein Vielfaches davon. Die Richtung ändert sich, weil RS · n = 3 ≠ 0 ist, g also nicht parallel zur Wand verläuft.\n\nSymmetrieprüfung:\n- R = R′ liegt in der Wand ✓\n- Mittelpunkt von SS′: (16 | 10,5 | 10,5), und 10,5 + 10,5 = 21 ✓. SS′ = (0 | −3 | −3) = −3·n ✓\n- Allgemein für X = R + r·(4 | −2 | 5) und X′ = R + r·(4 | −5 | 2): Der Mittelpunkt (12 + 4r | 14 − 3,5r | 7 + 3,5r) erfüllt y + z = 21, und XX′ = (0 | −3r | −3r) ist ein Vielfaches von n ✓\n\n**D. Halbdrehung von E: y + z = 24**\n\nAchse h: x = (0 | 4 | 9) + s·(1 | 1 | 0)\n\nLotfuß zu P(x | y | z): F = (s | s + 4 | 9). Aus (P − F) · (1 | 1 | 0) = 0 folgt s = (x + y − 4)/2.\nDamit ist P′ = 2F − P = (y − 4 | x + 4 | 18 − z).\n\nDrei Punkte auf E: A(0 | 24 | 0), B(1 | 24 | 0), C(0 | 15 | 9). Sie liegen nicht auf einer Geraden, denn AB = (1 | 0 | 0) und AC = (0 | −9 | 9) sind keine Vielfachen voneinander.\n\nBilder: A′(20 | 4 | 18), B′(20 | 5 | 18), C′(11 | 4 | 9)\n\nA′B′ = (0 | 1 | 0), A′C′ = (−9 | 0 | −9). Das Kreuzprodukt ist (−9 | 0 | 9), also n = (1 | 0 | −1).\n\n**E′: x − z = 2** (B′: 20 − 18 = 2 ✓, C′: 11 − 9 = 2 ✓)\n\nWarum das die ganze Bildebene festlegt: Die Halbdrehung erhält Längen und bildet Ebenen auf Ebenen ab. Die drei Bildpunkte liegen wieder nicht auf einer Geraden, durch sie geht also genau eine Ebene.\n\nUnabhängige Kontrolle mit D(19 | 13 | 11):\n- D liegt auf E, denn 13 + 11 = 24.\n- s = (19 + 13 − 4)/2 = 14, also **Lotfuß F(14 | 18 | 9)**\n- **D′ = 2F − D = (9 | 23 | 7)**, und 9 − 7 = 2, also liegt D′ in E′ ✓\n- DD′ = (−10 | 10 | −4), und das Skalarprodukt mit (1 | 1 | 0) ist 0 ✓\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Spiegelungen für eine Raumfigur im Tanzsaal**\n\n## A. Spiegelung am Zentrum Z(11 | 14 | 9)\n\n**Handpositionen:** z = 8 + 3t\n- Höhe 5: t = −1, also **H₁(8 | 10 | 5)**\n- Höhe 11: t = 1, also **H₂(14 | 18 | 11)**\n\n**Bildpositionen** mit OH′ = 2·OZ − OH: **H₁′(14 | 18 | 13)** und **H₂′(8 | 10 | 7)**\n\nH₁′H₂′ = (−6, −8, −6) = −2 · (3, 4, 3), also **g′: x = (14, 18, 13) + s · (3, 4, 3)**\n\n**Prüfung:** Der Mittelpunkt von H₁H₁′ ist (11 | 14 | 9) = Z ✓, der von H₂H₂′ ebenfalls (11 | 14 | 9) = Z ✓.\n\n## B. Unbekannte Spiegelung\n\nDie Mittelpunkte sind M₁(15 | 16 | 8) von PP′ und M₂(15 | 16 | 14) von QQ′. Außerdem ist PP′ = (6, −6, 0) und QQ′ = (−4, −6, 0).\n\n- **Kein Punkt:** Bei einer Punktspiegelung müssten beide Mittelpunkte gleich dem Zentrum sein, sie sind aber verschieden.\n- **Keine Ebene:** PP′ und QQ′ müssten beide parallel zum Normalenvektor sein, sie sind aber nicht parallel zueinander.\n- **Achse:** Beide Mittelpunkte müssen auf der Achse liegen. Zwei verschiedene Punkte legen sie eindeutig fest: **a: x = (15, 16, 0) + r · (0, 0, 1)**. PP′ und QQ′ haben die z-Komponente 0 und stehen also senkrecht auf a ✓\n\n**T(21 | 14 | 12):** Der Lotfußpunkt ist (15 | 16 | 12), also **T′(9 | 18 | 12)**.\n\n**Prüfung:** Der Mittelpunkt von TT′ ist (15 | 16 | 12) und liegt auf a ✓. TT′ = (−12, 4, 0) steht senkrecht auf (0, 0, 1) ✓\n\n## C. Spiegelwand W: y + z = 21, n = (0, 1, 1)\n\n**R(12 | 14 | 7):** 14 + 7 = 21, R liegt also in der Wand und **R′ = R**.\n\n**S(16 | 12 | 12):** 24 + 2t = 21, also t = −1,5. Der Lotfußpunkt ist (16 | 10,5 | 10,5), mit t = −3 folgt **S′(16 | 9 | 9)**.\n\n**g′: x = (12, 14, 7) + s · (4, −5, 2)**\n\n**Entscheidung: Der Plan ist falsch.** Die alte Richtung RS = (4, −2, 5) ist kein Vielfaches von (4, −5, 2). R bleibt zwar fest, aber die Richtung ändert sich.\n\n**Prüfung für S und S′:**\n- Mittelpunkt (16 | 10,5 | 10,5): 10,5 + 10,5 = 21 ✓\n- Lot: SS′ = (0, −3, −3) = −3 · n ✓\n\n**Tuchebene E** durch g und U(14 | 13 | 10):\nRS = (4, −2, 5), RU = (2, −1, 3). Das Kreuzprodukt ist (−1, −2, 0). Also E: x + 2y = 40.\n\n**Bildpunkt von U:** 23 + 2t = 21, also t = −1 und mit t = −2 folgt U′(14 | 11 | 8).\n\n**Bildebene** durch R, S′, U′: RS′ = (4, −5, 2), RU′ = (2, −3, 1). Das Kreuzprodukt ist (1, 0, −2). Mit R ergibt sich\n\n**E′: x − 2z = −2**\n\nS′: 16 − 18 = −2 ✓, U′: 14 − 16 = −2 ✓\n\n**Kontrolle mit V(10 | 15 | 10):** V liegt in E (10 + 30 = 40). V liegt nicht auf g, denn x = 10 gäbe auf g den Punkt (10 | 15 | 4,5). Spiegeln: 25 + 2t = 21, also t = −2 und V′(10 | 11 | 6). Einsetzen: 10 − 12 = −2 ✓\n\n## D. Halbdrehung um a: x = (15, 15, 9) + r · (1, −1, 0)\n\nFür die Punkte auf a gilt x + y = 30 und z = 9. Die Ausgangsebene ist F: y + z = 24.\n\n**Drei Punkte von F:** A(15 | 15 | 9), B(15 | 9 | 15), C(25 | 9 | 15)\n- A liegt auf a, also **A′(15 | 15 | 9)**.\n- B: Aus (L − B) · (1, −1, 0) = 0 folgt r = 3, Lotfuß (18 | 12 | 9), also **B′(21 | 15 | 3)**.\n- C: r = 8, Lotfuß (23 | 7 | 9), also **C′(21 | 5 | 3)**.\n\nA′B′ = (6, 0, −6), A′C′ = (6, −10, −6). Das Kreuzprodukt ist ein Vielfaches von (1, 0, 1). Mit A′ ergibt sich\n\n**F′: x + z = 24**\n\n**Warum das die ganze Ebene festlegt:** Die Halbdrehung bildet Ebenen wieder auf Ebenen ab. A′, B′ und C′ liegen nicht auf einer Geraden, weil A′B′ und A′C′ keine Vielfachen voneinander sind. Durch sie geht also genau eine Ebene.\n\n**Unabhängige Kontrolle mit D(19 | 13 | 11):** D liegt in F (13 + 11 = 24). Aus r − 4 − (2 − r) = 0 folgt r = 3.\n- **Lotfuß L(18 | 12 | 9)**\n- **D′(17 | 11 | 7)**\n- Einsetzen: 17 + 7 = 24 ✓\n- L liegt auf a (18 + 12 = 30, z = 9) ✓\n- DD′ = (−2, −2, −4) steht senkrecht auf (1, −1, 0) ✓\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "# Bestanden: 12 von 12 Punkten\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Punktspiegelung | 3 / 3 | Handpositionen den Höhen zugeordnet, Bildgerade aus beiden Bildpunkten bestimmt und Z für beide Paare als Mittelpunkt nachgewiesen. |\n| **B** Unbekannte Spiegelung | 3 / 3 | Punkt und Ebene begründet ausgeschlossen, die Achse aus beiden Mittelpunkten eindeutig rekonstruiert, T′(9 \\| 18 \\| 12) bestimmt und geprüft. |\n| **C** Aussage im Plan | 3 / 3 | Den Fehler erkannt und begründet, die richtige Bildgerade angegeben und die Symmetrie belegt, sogar für einen allgemeinen Punkt. |\n| **D** Halbdrehung der Ebene | 3 / 3 | E′: x − z = 2 bestimmt, die Eindeutigkeit begründet, unabhängig mit D′(9 \\| 23 \\| 7) kontrolliert und den Lotfuß (14 \\| 18 \\| 9) angegeben. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen in allen Teilen überein.\n- **Teil A:** Die Musterlösung schreibt g′ mit der Richtung (−6 | −8 | −6). Das ist dieselbe Gerade wie deine.\n- **Teil D:** Sie wählt andere drei Ausgangspunkte und kommt auf dieselbe Ebene. Sie erwähnt außerdem einen zweiten Weg: die Koordinatenregel umkehren und direkt in die Ausgangsgleichung einsetzen. Damit erhält man die ganze Bildebene in einem Schritt.\n\nNach meiner Einschätzung hast du die Prüfungsaufgabe **„Spiegelungen für eine Raumfigur im Tanzsaal“** sicher gemeistert. Sie ist als bestanden gespeichert.\n\nAls Nächstes wird ein Thema aus der Stochastik vorgeschlagen: **„Diskrete und stetige Zufallsgrößen unterscheiden (LK)“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Zentrum | 3 / 3 | Handpositionen den Höhen richtig zugeordnet, Bildgerade aus beiden Bildpositionen bestimmt, Z für beide Paare als Mittelpunkt nachgewiesen |\n| **B** unbekannte Spiegelung | 3 / 3 | Punkt und Ebene begründet ausgeschlossen, die Achse als einzigen Träger hergeleitet, T′(9 \\| 18 \\| 12) bestimmt und geprüft |\n| **C** Spiegelwand | 3 / 3 | Plan mit der richtigen Bildgeraden widerlegt, beide Bedingungen für S geprüft, E′: x − 2z = −2 bestimmt und mit dem unabhängigen Punkt V kontrolliert |\n| **D** Halbdrehung | 3 / 3 | F′: x + z = 24 bestimmt, die Eindeutigkeit begründet, mit D′(17 \\| 11 \\| 7) kontrolliert und den Lotfuß angegeben |\n\n**Vergleich mit der Musterlösung**\n- **A:** Dort steht der Richtungsvektor (−6, −8, −6). Deiner, (3, 4, 3), beschreibt dieselbe Gerade.\n- **C:** Zur Kontrolle wird dort V(18 | 11 | 15) verwendet. Dein V(10 | 15 | 10) ist genauso gültig.\n- **D:** Dort wird zuerst eine allgemeine Abbildungsregel hergeleitet: P′(30 − y | 30 − x | 18 − z). Damit lässt sich jeder Punkt direkt spiegeln, ohne jedes Mal den Lotfuß zu berechnen. Für Aufgaben mit vielen Punkten an derselben Achse spart das Zeit.\n\nDamit ist die Einheit zum Spiegeln abgeschlossen. Als Nächstes schlage ich **„Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten“** vor.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch etwas zur Prüfung besprechen?"
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "get_skillpilot_exam_evaluation",
      "input": {
-      "goalId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
+      "goalId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
       "language": "de"
      },
      "outcome": {
@@ -1280,17 +1363,17 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
-      "expectedStateVersion": 60,
+      "goalId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
+      "expectedStateVersion": 206,
       "earnedPoints": 12,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "c0ced7a0-462d-5dfa-9c70-adf8d64356fc",
+      "savedGoalId": "0fc2b9a4-c63c-5917-896d-f1d617a6d453",
       "savedMastery": 1,
-      "stateVersion": 61,
+      "stateVersion": 207,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -1303,9 +1386,9 @@
        },
        "returnedByWrite": true,
        "frontierGoalIds": [
-        "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b"
+        "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16"
        ],
-       "offered": 5
+       "offered": 3
       }
      }
     }
@@ -1321,32 +1404,32 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 17.3,
-    "learner": 20.6
+    "coach": 17.9,
+    "learner": 25
    }
   },
   {
-   "index": 89,
-   "conversation": 12,
+   "index": 299,
+   "conversation": 36,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Diskrete und stetige Zufallsgrößen unterscheiden (LK)\n\nJetzt geht es in die Stochastik. Die Kernfrage lautet: **Wird gezählt oder gemessen?**\n\n| | diskret | stetig |\n|---|---|---|\n| **Wertebereich** | einzeln aufzählbare Werte | alle Werte eines Intervalls |\n| **Beschreibung** | jeder Wert hat eine Wahrscheinlichkeit $P(X=k)$, alle zusammen ergeben 1 | eine Dichte $f$, die gesamte Fläche darunter ist 1 |\n| **Berechnung** | Wahrscheinlichkeiten addieren | Fläche über einem Intervall: $P(a\\le X\\le b)=\\int_a^b f(x)\\,dx$ |\n\nZum Beispiel ist die Anzahl „Kopf“ bei zehn Münzwürfen diskret, die genaue Laufzeit bei einem Sprint dagegen stetig. Wichtig ist: Die Dichte selbst ist **keine** Wahrscheinlichkeit, erst die Fläche unter ihr.\n\nProbier es an diesem Fall:\n\n**Pegelstand im Protokoll**\nEine Station speichert den Pegelstand auf ganze Zentimeter gerundet. Im stetigen Modell ist die Dichte in der Nähe von $184$ Zentimetern positiv. Erkläre, weshalb der Eintrag $184$ eine positive Wahrscheinlichkeit haben kann, obwohl der genaue Pegelstand $184$ die Wahrscheinlichkeit null hat. Ordne beide Größen nach ihren möglichen Werten ein."
+    "Dein aktives Lernziel: Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK)\n\n**Die Frage dahinter:** An einer Laufstrecke will die Zeitnehmerin wissen, wie wahrscheinlich ein zufällig ausgewählter Lauf **bis** zu einer bestimmten Zeit x beendet ist. Die Laufzeit X ist dabei normalverteilt, und du kennst bereits die Dichtefunktion und Integralfunktionen. Hier kommt beides zusammen.\n\nWie möchtest du einsteigen?\n- **Eigene Idee:** Wie würdest du P(X ≤ x) mit der Dichte ausdrücken? Was bedeutet das im Dichtegraphen, und wie verändert sich der Wert, wenn x nach rechts wandert?\n- **Erklärung:** Ich zeige dir den Zusammenhang zuerst an einem Beispiel."
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "set_skillpilot_active_goal",
      "input": {
-      "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
-      "expectedStateVersion": 61,
+      "goalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+      "expectedStateVersion": 207,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 62
+      "stateVersion": 208
      }
     },
     {
@@ -1357,21 +1440,21 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 62,
+      "stateVersion": 208,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+       "activeGoalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": false
+        "check": true
        },
        "frontierGoalIds": [
-        "b431148b-526c-4bde-b04b-48d23101d0d3"
+        "8c32d941-b51c-5663-951c-a610f8900f76"
        ],
-       "offered": 4
+       "offered": 2
       }
      }
     },
@@ -1379,8 +1462,8 @@
      "source": "skillpilot",
      "name": "render_skillpilot_goal_visualization",
      "input": {
-      "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
-      "expectedStateVersion": 62,
+      "goalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+      "expectedStateVersion": 208,
       "language": "de"
      },
      "outcome": {
@@ -1395,13 +1478,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+    "activeGoalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
     "masteredBlockGoals": 4,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 11.7,
-    "learner": 1.5
+    "coach": 9.7,
+    "learner": 1.7
    }
   }
  ]
