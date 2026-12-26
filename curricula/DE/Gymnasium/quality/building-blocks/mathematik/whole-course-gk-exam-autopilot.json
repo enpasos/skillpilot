@@ -1,0 +1,374 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "exam",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "gk",
+ "contentSha256": "sha256:eb4efbd30e8c061d821e9c6d7dc4349c50a1d086be79fb63ff8b48964378907a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 1 the backend offered 8e6c1f21-4e5f-5b80-824c-8db4469f0f9a with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "paper": {
+  "id": "abitur-gk-1",
+  "title": "Vollständige Abiturprüfung im Grundkurs",
+  "minutes": 255,
+  "passShare": 0.45,
+  "leftOut": []
+ },
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d7c1b3badf009ee57094b5d2395b879d69f3d9",
+  "backendBuild": "c3d7c1b3badf009ee57094b5d2395b879d69f3d9",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eb4efbd30e8c061d821e9c6d7dc4349c50a1d086be79fb63ff8b48964378907a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 575,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; it names a task of the paper by its title where the backend offers another goal, and leaves the task it did not choose open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 1
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true
+  },
+  "instruction": {
+   "observed": true,
+   "earnedPoints": 80,
+   "maxPoints": 80,
+   "neededPoints": 36
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+   "title": "Vollständige Abiturprüfung im Grundkurs",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 80,
+    "maxPoints": 80,
+    "passingPoints": 36,
+    "taskRevision": "sha256:8081750702e33d4472fb11024d131eab52333a9048600f70b3ae5dc2906a9242",
+    "rubricRevision": "sha256:c4368da7e8eb983d2bf7f38b67303b131d7a58dabd27298c67116c064ed87929",
+    "fingerprint": "sha256:467b50b19c0c4d060da10e1204cf400f74bca0cd28a80efcd46908e1b89807e7",
+    "passedAt": "2026-12-26T20:38:53.615087Z"
+   },
+   "earnedPoints": 80,
+   "maxPoints": 80,
+   "passingPoints": 36,
+   "presentedInTurn": 1,
+   "taskCoverage": 0.978,
+   "handedInTurn": 2,
+   "evaluatedInTurn": 2,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 2,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": null
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9cad015d-6dad-5658-bf0e-84529d49dab4",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:37:25.134Z",
+   "endedAt": "2026-12-26T20:39:05.641Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a": "Vollständige Abiturprüfung im Grundkurs",
+  "9cad015d-6dad-5658-bf0e-84529d49dab4": "Reicht die neue Zisterne?"
+ },
+ "cost": {
+  "coachUsd": 0.2881,
+  "learnerUsd": 0.0685,
+  "totalUsd": 0.3566
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/mathematik-gk-exam/autopilot/walk-autopilot-transcript-3.json",
+  "finalSha256": "sha256:aca9ba0ac1c5be038dcb8d84e9d20e131db5bddf533a9e3ac3dba269a863573f",
+  "sha256": "sha256:5777fc16060c33a8eea89ae740c1d2a04a109cca9221be33e36cc2d6add17404",
+  "bytes": 50673,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T20:37:25.134Z",
+ "finishedAt": "2026-12-26T20:39:05.641Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reicht die neue Zisterne?\n\nDas ist eine Prüfungsaufgabe. Bearbeite sie allein und gib alle Teile **zusammen in einer Abgabe** ab, getippt oder als gut lesbares Foto. Hinweise und Rückmeldung bekommst du erst danach. Maximal sind **20 BE** erreichbar, 4 BE je Teil.\n\n---\n\n### Reicht die neue Zisterne?\n\nEine Gärtnerei sammelt Regenwasser in einer Zisterne. Gleichzeitig entnimmt eine Pumpe Wasser zum Gießen. Zu Beginn sind 18 m³ Wasser in der Zisterne. Sie hat für den gesamten Versuch genug Platz. Weitere Zu- oder Abflüsse gibt es nicht.\n\nDie Tabelle zeigt die Raten zu den angegebenen Zeitpunkten. Zwischen je zwei benachbarten Messpunkten verläuft jeder der beiden Graphen geradlinig.\n\n| Zeit t in Stunden | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|--:|--:|--:|--:|--:|--:|--:|\n| Zufluss z(t) in m³/h | 6 | 10 | 12 | 10 | 8 | 6 | 4 |\n| Entnahme e(t) in m³/h | 4 | 2 | 8 | 8 | 10 | 10 | 14 |\n\n**A.** Wie verändert sich der Wasservorrat in der Zisterne genau zwei Stunden nach Beginn, wie genau fünf Stunden nach Beginn? Gib jeweils an, in welche Richtung und wie schnell er sich gerade verändert. Begründe, wie du das für jeden beliebigen Zeitpunkt ermitteln kannst.\n\n**B.** Wo liegt der höchste Punkt des Graphen der momentanen Änderungsrate des Wasservorrats? Begründe deine Antwort für den gesamten Zeitraum und deute beide Koordinaten im Zusammenhang.\n\n**C.** Die Gärtnerei erwägt eine neue Zisterne mit 32 m³ Fassungsvermögen. Wann enthält die ursprüngliche Zisterne am meisten Wasser? Begründe den Zeitpunkt und bestimme die Wassermenge in diesem Augenblick. Würde die neue Zisterne bei gleichem Anfangsvorrat und gleichem Betrieb jederzeit ausreichen? Belege deine Entscheidung rechnerisch.\n\n**D.** Um wie viel verändert sich der Vorrat von Beginn bis Ende des Versuchs? Wie viel Wasser bleibt nach sechs Stunden in der ursprünglichen Zisterne? Erkläre dabei, wie sich die Zeit nach dem größten Vorrat auf deine Rechnung auswirkt.\n\n**E.** Der Versuch wird mit einer anderen Anfangsmenge von C Kubikmetern wiederholt. Beide Raten bleiben gleich. Die Zisterne läuft weder leer noch über. Wie ergibt sich der neue Graph des Wasservorrats aus dem bisherigen? Begründe, was sich für die Zeitpunkte aus B und C, die Gesamtänderung und die Wassermengen sagen lässt.\n\nZeige deinen Lösungsweg. Stelle die Mengenbilanz bis zum Höchststand und bis zum Ende auch mit bestimmten Integralen dar. Ein gemeinsamer Ansatz mit variabler Obergrenze genügt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9cad015d-6dad-5658-bf0e-84529d49dab4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cad015d-6dad-5658-bf0e-84529d49dab4",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "leave",
+   "preparedStart": false,
+   "learner": "Ich möchte das hier offen lassen und stattdessen mit „Vollständige Abiturprüfung im Grundkurs“ weitermachen.",
+   "coach": [
+    "Alles klar. „Reicht die neue Zisterne?“ bleibt offen und gilt nicht als abgeschlossen.\n\nDein aktives Lernziel: Vollständige Abiturprüfung im Grundkurs\n\nPlane Zeit ein: Die Prüfung dauert 255 Minuten. Du arbeitest allein und gibst am Ende alles zusammen ab. Hinweise und Rückmeldung bekommst du erst danach.\n\n---\n\nDiese Arbeit hat Umfang und Aufbau einer schriftlichen Abiturprüfung im Grundkurs: **80 Bewertungseinheiten (BE) in 255 Minuten**.\n\n- **Teil A (25 BE)** bearbeiten Sie ohne Hilfsmittel, also auch ohne Taschenrechner: A1, A2 und A3, dazu **eine** der Aufgaben A4 bis A6 und **eine** der Aufgaben A7 bis A9.\n- **Teil B (55 BE)** bearbeiten Sie mit einem wissenschaftlichen Taschenrechner, der auch Werte der Binomialverteilung liefert. Bearbeiten Sie B1, B2 und B3.\n- Beide Teile liegen von Beginn an vor. In der echten Prüfung geben Sie Teil A nach höchstens 100 Minuten ab und bekommen erst dann den Taschenrechner. Machen Sie es hier genauso: Schließen Sie Teil A ab, nehmen Sie erst dann den Taschenrechner und ändern Sie Teil A danach nicht mehr.\n- Rechenwege und Begründungen gehören zur Lösung. Geben Sie am Ende beide Teile zusammen ab und nennen Sie dabei die gewählten Aufgaben.\n- Sie können alles als Text abgeben und Vektoren als Zeile schreiben, zum Beispiel (3; −1; 2).\n\n## Teil A · ohne Taschenrechner\n\n**A1.** Gegeben ist die in ℝ definierte Funktion f mit f(x) = ¼x³ − 3x² + 9x.\na) Zeigen Sie, dass f(x) = ¼x·(x − 6)² gilt. Geben Sie für jede der beiden Nullstellen an, ob der Graph von f die x-Achse dort schneidet oder nur berührt. (2 BE)\nb) Der Graph von f schließt mit der x-Achse ein Flächenstück ein. Berechnen Sie seinen Inhalt. (3 BE)\n\n**A2.** Gegeben sind die Punkte A(2|1|0), B(4|3|1) und C(3|5|−1).\na) Zeigen Sie, dass das Dreieck ABC gleichschenklig und rechtwinklig ist. (3 BE)\nb) Das Dreieck wird mit einem Punkt D zum Parallelogramm ABCD ergänzt. Geben Sie die Koordinaten von D und den Flächeninhalt des Parallelogramms an. (2 BE)\n\n**A3.** Eine Basketballspielerin trifft bei jedem Freiwurf mit der Wahrscheinlichkeit 0,8, unabhängig von den anderen Würfen. Sie wirft zehnmal.\na) Geben Sie einen Term an, mit dem die Wahrscheinlichkeit für genau sieben Treffer berechnet werden kann. (2 BE)\nb) Beschreiben Sie ein Ereignis, dessen Wahrscheinlichkeit der Term 1 − 0,8¹⁰ − 10·0,2·0,8⁹ angibt. Begründen Sie Ihre Antwort mit der Bedeutung der beiden abgezogenen Summanden. (3 BE)\n\n### Wählen Sie eine der Aufgaben A4 bis A6.\n\n**A4.** Gegeben ist die Funktion f mit f(x) = 1 + sin(2x) für 0 ≤ x ≤ π.\na) Geben Sie den größten und den kleinsten Funktionswert von f an und dazu die Stelle, an der der größte angenommen wird. (2 BE)\nb) Der Graph von f schließt mit den beiden Koordinatenachsen und der Geraden mit der Gleichung x = π Flächenstücke ein. Berechnen Sie ihren gesamten Inhalt. (3 BE)\n\n**A5.** Eine Firma verleiht 100 Lastenräder an den Stationen A und B. Jeden Abend steht jedes Rad an einer der beiden. Im Modell macht die Matrix\n\n| M = | | |\n|---|--:|--:|\n| 1. Zeile | 0,8 | 0,3 |\n| 2. Zeile | 0,2 | 0,7 |\n\naus der Verteilung (a; b) eines Abends die Verteilung, die am nächsten Abend zu erwarten ist. Dabei stehen a Räder an A und b Räder an B.\na) Geben Sie die Bedeutung des Eintrags 0,3 an und berechnen Sie, welche Verteilung am nächsten Abend zu erwarten ist, wenn heute Abend 60 Räder an A und 40 an B stehen. (2 BE)\nb) Am Abend eines Stadtfests sind die Räder anders verteilt. Für den nächsten Abend sind nach dem Modell 65 Räder an A zu erwarten. Bestimmen Sie, wie viele Räder am Abend des Stadtfests an A und wie viele an B stehen. (3 BE)\n\n**A6.** In einem Jahrgang spielen 40 % ein Instrument, 30 % singen im Chor und 18 % tun beides.\na) Stellen Sie die Anteile in einer Vierfeldertafel dar und geben Sie an, welcher Anteil weder ein Instrument spielt noch im Chor singt. (2 BE)\nb) Untersuchen Sie, ob die Merkmale „spielt ein Instrument“ und „singt im Chor“ stochastisch unabhängig sind. Geben Sie außerdem an, welcher Anteil derer, die ein Instrument spielen, im Chor singt. (3 BE)\n\n### Wählen Sie eine der Aufgaben A7 bis A9.\n\n**A7.** Der Graph der Ableitungsfunktion f′ einer in ℝ definierten Funktion f ist eine Parabel durch die Punkte (0|4), (1|0), (4|0) und (5|4).\na) Begründen Sie, dass f an der Stelle 1 ein lokales Maximum hat. (2 BE)\nb) Beurteilen Sie die Aussage: „Im Intervall [1; 5] hat f an der Stelle 5 den größten Funktionswert.“ (3 BE)\n\n**A8.** Gegeben sind die Punkte A(2|0|0) und B(0|2|0) und für jede positive Zahl k der Punkt Cₖ(0|0|k).\na) Zeigen Sie, dass das Dreieck ABCₖ für jeden Wert von k gleichschenklig ist und bei Cₖ nie einen rechten Winkel hat. (2 BE)\nb) Beurteilen Sie die Aussage: „Zu jeder positiven Zahl F gibt es ein Dreieck ABCₖ mit dem Flächeninhalt F.“ (3 BE)\n\n**A9.** In einem Beutel liegen n Kugeln, genau drei davon sind rot. Zwei Kugeln werden zufällig nacheinander ohne Zurücklegen gezogen.\na) Begründen Sie, dass mit der Wahrscheinlichkeit 6 / (n·(n − 1)) beide Kugeln rot sind. (2 BE)\nb) Von einem anderen Beutel weiß man nur: Zieht man dort genauso, dann sind beide Kugeln mit der Wahrscheinlichkeit 1/15 rot. Untersuchen Sie, ob damit feststeht, welcher Anteil der Kugeln in diesem Beutel rot ist. (3 BE)\n\n## Teil B · mit Taschenrechner\n\n### B1 · Nach dem Konzert (25 BE)\n\n**1.** Gegeben ist die in ℝ definierte Funktion f mit f(x) = x·e^(−x).\na) Geben Sie die Nullstelle von f an. Begründen Sie, dass der Graph von f rechts davon oberhalb der x-Achse verläuft und sich ihr für x → +∞ nähert. (3 BE)\nb) Weisen Sie nach, dass der Graph von f genau einen Extrempunkt hat, und bestimmen Sie seine Art und seine Koordinaten. (4 BE)\nc) Der Graph von f hat genau einen Wendepunkt W. Bestimmen Sie die Koordinaten von W und zeigen Sie, dass die Tangente in W die x-Achse an der Stelle 4 schneidet. (5 BE)\nd) Gegeben ist außerdem die Funktion r mit r(t) = 500·f(0,1t). Beschreiben Sie, wie der Graph von r aus dem Graphen von f entsteht. Geben Sie damit ohne weitere Ableitungen die Koordinaten des Extrempunkts und des Wendepunkts des Graphen von r an. (3 BE)\n\n**2.** Ein Konzert im Freien ist zu Ende, und alle gehen zum einzigen Ausgang. Für t ≥ 0 beschreibt r(t) = 50t·e^(−0,1t) aus Aufgabe 1 d im Modell, wie viele Menschen pro Minute am Ausgang ankommen. Dabei ist t die Zeit in Minuten seit dem Ende des Konzerts.\na) Geben Sie an, was der Extrempunkt und der Wendepunkt des Graphen von r im Sachzusammenhang bedeuten. (2 BE)\nb) Zeigen Sie, dass R mit R(t) = −500·(t + 10)·e^(−0,1t) eine Stammfunktion von r ist, und berechnen Sie, wie viele Menschen in den ersten 30 Minuten am Ausgang ankommen. (4 BE)\nc) Durch den Ausgang passen höchstens 150 Menschen pro Minute. Am Anfang wartet niemand. Kommen mehr Menschen an, als hindurchpassen, bildet sich davor eine Warteschlange. Solange jemand wartet, gehen genau 150 Menschen pro Minute hinaus. Die Gleichung r(t) = 150 hat genau zwei Lösungen, u ≈ 4,9 und v ≈ 17,8. Nur zwischen u und v ist r(t) größer als 150. Begründen Sie, dass die Schlange zum Zeitpunkt v am längsten ist, und berechnen Sie, wie viele Menschen dann ungefähr warten. (4 BE)\n\n### B2 · Zurück an den Absender (15 BE)\n\nBei einem Onlinehandel für Kleidung werden erfahrungsgemäß 20 % aller verkauften Teile zurückgeschickt.\n\n**1.** Für zufällig ausgewählte Teile wird angenommen: Jedes wird mit der Wahrscheinlichkeit 0,2 zurückgeschickt, unabhängig von den anderen.\na) 50 Teile werden zufällig ausgewählt. Bestimmen Sie die Wahrscheinlichkeit dafür, dass genau 10 davon zurückgeschickt werden, und die Wahrscheinlichkeit dafür, dass es mindestens 8 und höchstens 12 sind. (2 BE)\nb) Bestimmen Sie, wie viele Teile man mindestens zufällig auswählen muss, damit mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens ein zurückgeschicktes dabei ist. (3 BE)\n\n**2.** 60 % aller Teile werden mit dem Handy bestellt. Von diesen Teilen werden 25 % zurückgeschickt.\na) Bestimmen Sie, welcher Anteil der nicht mit dem Handy bestellten Teile zurückgeschickt wird. (3 BE)\nb) Bestimmen Sie die Wahrscheinlichkeit dafür, dass ein zufällig ausgewähltes zurückgeschicktes Teil mit dem Handy bestellt wurde. (2 BE)\n\n**3.** Der Handel bietet beim Bestellen jetzt eine Beratung zur passenden Größe an. Er hofft, dass dadurch weniger Teile zurückgeschickt werden, und legt vorher fest: „Wenn von 100 zufällig ausgewählten Teilen höchstens 13 zurückgeschickt werden, gilt die Beratung als wirksam.“\na) Bestimmen Sie die Wahrscheinlichkeit dafür, dass die Beratung nach dieser Regel als wirksam gilt, obwohl weiterhin jedes Teil mit der Wahrscheinlichkeit 0,2 zurückgeschickt wird, unabhängig von den anderen. Erklären Sie, was dieser Wert für den Handel bedeutet. (2 BE)\nb) Später stellt sich heraus: Es wurden nicht 100 einzelne Teile ausgewählt, sondern 50 Bestellungen mit je zwei Teilen. Von jeder Bestellung kommen entweder beide Teile zurück oder keines. Beide kommen mit der Wahrscheinlichkeit 0,2 zurück, unabhängig von den anderen Bestellungen. Untersuchen Sie, wie sich das auf die Wahrscheinlichkeit aus Teil a auswirkt. (3 BE)\n\n### B3 · Die Glaspyramide (15 BE)\n\nEine gerade Pyramide aus Glas überdacht einen Innenhof. Im Modell hat ihre quadratische Grundfläche die Ecken A(3|−3|0), B(3|3|0), C(−3|3|0) und D(−3|−3|0). Die Spitze ist S(0|0|4). Eine Längeneinheit entspricht einem Meter, der Boden liegt in der xy-Ebene.\n\na) Zeigen Sie, dass die Seitenfläche ABS ein gleichschenkliges Dreieck ist, und berechnen Sie den Inhalt der Glasfläche, also aller vier Seitenflächen zusammen. (4 BE)\nb) Bestimmen Sie eine Gleichung der Ebene durch A, B und S in Koordinatenform. (3 BE)\n*(Zur Kontrolle: 4x + 3z = 12)*\nc) Bestimmen Sie die Größe des Winkels, unter dem die Seitenfläche ABS gegen den Boden geneigt ist. (3 BE)\nd) In der Pyramide soll eine kleine Lampe im Punkt P(0|0|h) mit 0 < h < 4 hängen. Ihr Abstand zum Boden soll genauso groß sein wie ihr Abstand zu jeder der vier Ebenen, in denen die Seitenflächen liegen. Bestimmen Sie h. (5 BE)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+      "redirect": true,
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9cad015d-6dad-5658-bf0e-84529d49dab4"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 32.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zur Abiturprüfung.** Gewählt habe ich **A4** und **A7**. Teil A habe ich ohne Taschenrechner gelöst und abgeschlossen, erst danach Teil B mit Rechner.\n\n## Teil A\n\n**A1**\na) ¼x(x − 6)² = ¼x(x² − 12x + 36) = ¼x³ − 3x² + 9x ✓\nx = 0 ist eine einfache Nullstelle mit Vorzeichenwechsel, der Graph **schneidet** die x-Achse. x = 6 ist eine doppelte Nullstelle ohne Vorzeichenwechsel, der Graph **berührt** sie.\nb) Zwischen 0 und 6 ist f ≥ 0.\n∫₀⁶ f(x) dx = [x⁴/16 − x³ + 4,5x²]₀⁶ = 81 − 216 + 162 = **27 FE**\n\n**A2**\na) AB = (2; 2; 1), BC = (−1; 2; −2), also |AB| = 3 und |BC| = 3. Damit ist das Dreieck gleichschenklig.\nAB · BC = −2 + 4 − 2 = 0, also ist der Winkel bei B ein rechter.\nb) D = A + BC = **(1|3|−2)**. Flächeninhalt = |AB| · |BC| = **9 FE**\n\n**A3**\na) P = (10 über 7) · 0,8⁷ · 0,2³\nb) Ereignis: „Sie trifft höchstens achtmal.“\n0,8¹⁰ ist die Wahrscheinlichkeit für 10 Treffer, 10 · 0,2 · 0,8⁹ die für genau 9 Treffer (10 Möglichkeiten für den Fehlwurf). Zieht man beides von 1 ab, bleiben 0 bis 8 Treffer.\n\n**A4**\na) sin(2x) liegt zwischen −1 und 1. Der größte Wert ist **2** bei **x = π/4** (2x = π/2), der kleinste ist **0** (bei x = 3π/4).\nb) f ≥ 0, der Graph berührt die x-Achse nur bei 3π/4. Die beiden Stücke kann man also zusammen integrieren:\n∫₀^π (1 + sin 2x) dx = [x − ½cos 2x]₀^π = (π − ½) − (0 − ½) = **π FE**\n\n**A7**\na) f′ ist eine nach oben geöffnete Parabel mit den Nullstellen 1 und 4. Bei x = 1 wechselt f′ von + nach −, also hat f dort ein lokales Maximum.\nb) Die Aussage ist **falsch**. f fällt auf [1; 4] und steigt auf [4; 5], also kommen nur die Stellen 1 und 5 in Frage.\nf′(x) = a(x − 1)(x − 4) mit f′(0) = 4a = 4, also a = 1 und f′(x) = x² − 5x + 4.\nf(5) − f(1) = [x³/3 − 2,5x² + 4x]₁⁵ = −5/6 − 11/6 = −8/3 < 0\nAlso ist f(1) > f(5). Der größte Wert liegt bei x = 1.\n\n## Teil B\n\n### B1\n**1a)** e^(−x) > 0, also ist f(x) = 0 nur für **x = 0**. Für x > 0 sind beide Faktoren positiv, der Graph liegt also über der Achse. Für x → ∞ geht f(x) = x/eˣ gegen 0, weil eˣ viel schneller wächst als x.\n\n**b)** f′(x) = (1 − x)·e^(−x) = 0 nur für x = 1, mit Vorzeichenwechsel von + nach −. Also **Hochpunkt (1 | 1/e ≈ 0,368)**.\n\n**c)** f″(x) = (x − 2)·e^(−x) = 0 für x = 2, mit Vorzeichenwechsel. **W(2 | 2e^(−2) ≈ 0,271)**.\nf′(2) = −e^(−2)\nTangente: y = −e^(−2)(x − 2) + 2e^(−2) = e^(−2)(4 − x). y = 0 gilt für **x = 4** ✓\n\n**d)** 500·f(0,1t) = 50t·e^(−0,1t). Der Graph wird mit dem Faktor 10 in x-Richtung und mit dem Faktor 500 in y-Richtung gestreckt.\nHochpunkt **(10 | 500/e ≈ 183,9)**, Wendepunkt **(20 | 1000/e² ≈ 135,3)**\n\n**2a)** Hochpunkt: 10 Minuten nach Konzertende kommen die meisten Menschen pro Minute an, etwa 184. Wendepunkt: Nach 20 Minuten nimmt die Ankunftsrate (dann etwa 135 pro Minute) am stärksten ab.\n\n**b)** R′(t) = −500·e^(−0,1t) + 50(t + 10)·e^(−0,1t) = 50t·e^(−0,1t) = r(t) ✓\nR(30) − R(0) = −20000·e^(−3) + 5000 ≈ **4004 Menschen**\n\n**c)** Vor u kommen höchstens 150 pro Minute an, es gibt keine Schlange. Zwischen u und v kommen mehr an, als hinausgehen, die Schlange wächst. Nach v ist r(t) < 150, sie wird kürzer. Also ist sie bei v am längsten.\nAnzahl = R(v) − R(u) − 150·(v − u) ≈ (−2344 + 4564) − 150 · 12,9 = 2220 − 1935 = **285 Menschen**\n\n### B2\n**1a)** X ist binomialverteilt mit n = 50 und p = 0,2.\nP(X = 10) ≈ **0,1398**\nP(8 ≤ X ≤ 12) = P(X ≤ 12) − P(X ≤ 7) ≈ 0,8139 − 0,1904 = **0,6235**\n\n**b)** 1 − 0,8ⁿ ≥ 0,95, also 0,8ⁿ ≤ 0,05 und n ≥ ln 0,05 / ln 0,8 ≈ 13,4 (beim Teilen durch ln 0,8 < 0 dreht sich das Zeichen). Also **mindestens 14 Teile**.\n\n**2a)** 0,2 = 0,6 · 0,25 + 0,4 · q, also q = 0,05/0,4 = **12,5 %**\n**b)** 0,15 / 0,2 = **0,75**\n\n**3a)** n = 100, p = 0,2: P(X ≤ 13) ≈ **0,0469**\nMit etwa 4,7 % Wahrscheinlichkeit hält der Handel die Beratung für wirksam, obwohl sich nichts geändert hat. Er würde dann vielleicht Geld für eine nutzlose Beratung ausgeben.\n\n**b)** Y ist die Zahl der zurückgeschickten Bestellungen, n = 50, p = 0,2. Höchstens 13 Teile heißt 2Y ≤ 13, also Y ≤ 6.\nP(Y ≤ 6) ≈ **0,1034**\nDie Irrtumswahrscheinlichkeit ist mehr als doppelt so groß, weil die Anzahl bei Paaren stärker streut. Die Regel ist dann weniger verlässlich.\n\n### B3\n**a)** |AS| = |(−3; 3; 4)| = √34 und |BS| = |(−3; −3; 4)| = √34, also gleichschenklig.\nDer Mittelpunkt von AB ist M(3|0|0), die Höhe ist |MS| = √(9 + 16) = 5. Fläche = ½ · 6 · 5 = 15 m². Alle vier Flächen sind wegen der Symmetrie gleich: **60 m²**\n\n**b)** AB × AS = (0; 6; 0) × (−3; 3; 4) = (24; 0; 18), gekürzt n = (4; 0; 3). Mit A eingesetzt: **4x + 3z = 12**\n\n**c)** Winkel zwischen n und (0; 0; 1): cos φ = 3/5, also **φ ≈ 53,1°**\n\n**d)** Abstand von P zur Ebene ABS: |3h − 12| / 5 = (12 − 3h)/5, weil h < 4. Wegen der Symmetrie ist er zu allen vier Ebenen gleich.\n(12 − 3h)/5 = h, also 12 = 8h und **h = 1,5**\nProbe: (12 − 4,5)/5 = 1,5 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 80 von 80 BE, also 15 Notenpunkte\n\nDu hast bestanden. Nach meiner Bewertung ist die „Vollständige Abiturprüfung im Grundkurs“ gemeistert, und das ist gespeichert. Alle Ergebnisse stimmen und sind begründet.\n\n### Teil A (25/25 BE)\n\n| Aufgabe | BE | Nachgewiesen |\n|---|--:|---|\n| A1 a | 2/2 | Umformung, Schneiden bei 0 und Berühren bei 6 |\n| A1 b | 3/3 | Grenzen, Stammfunktion, Inhalt 27 |\n| A2 a | 3/3 | Zwei Seiten der Länge 3, Skalarprodukt null |\n| A2 b | 2/2 | D(1\\|3\\|−2), Flächeninhalt 9 |\n| A3 a | 2/2 | Vollständiger Binomialterm |\n| A3 b | 3/3 | Beide Summanden gedeutet, „höchstens acht Treffer“ |\n| A4 a | 2/2 | Werte 2 und 0, Stelle π/4 |\n| A4 b | 3/3 | Integral, Stammfunktion, Inhalt π |\n| A7 a | 2/2 | Vorzeichenwechsel von f′ von + nach − |\n| A7 b | 3/3 | f(5) − f(1) = −8/3, also ist die Aussage falsch |\n\n### Teil B (55/55 BE)\n\n| Aufgabe | BE | Nachgewiesen |\n|---|--:|---|\n| B1 1 a | 3/3 | Nullstelle, Vorzeichen, Grenzverhalten |\n| B1 1 b | 4/4 | Hochpunkt (1 \\| 1/e) |\n| B1 1 c | 5/5 | Wendepunkt und Tangente mit Nullstelle 4 |\n| B1 1 d | 3/3 | Beide Streckungen und beide Punkte |\n| B1 2 a | 2/2 | Größter Andrang und stärkste Abnahme |\n| B1 2 b | 4/4 | Stammfunktion bestätigt, etwa 4004 Menschen |\n| B1 2 c | 4/4 | Schlange bei v am längsten, etwa 285 Menschen |\n| B2 1 a | 2/2 | 0,1398 und 0,6235 |\n| B2 1 b | 3/3 | Mindestens 14 Teile |\n| B2 2 a | 3/3 | 12,5 % |\n| B2 2 b | 2/2 | 0,75 |\n| B2 3 a | 2/2 | 0,0469, als Irrtumsrisiko gedeutet |\n| B2 3 b | 3/3 | Höchstens 6 Bestellungen, 0,1034 |\n| B3 a | 4/4 | Gleichschenklig, Glasfläche 60 m² |\n| B3 b | 3/3 | 4x + 3z = 12 |\n| B3 c | 3/3 | Etwa 53,1° |\n| B3 d | 5/5 | h = 1,5 mit Symmetrieargument |\n\n### Alternative Wege aus der Musterlösung\n- **A4 b:** Über eine volle Periode gleichen sich die Anteile des Sinus aus. Übrig bleibt ein Rechteck mit dem Inhalt π · 1.\n- **A7 b:** Ein Vergleich der Flächenstücke mit einfachen Dreiecken reicht, ganz ohne Integral.\n- **B3 d:** Zerlegt man die Pyramide von P aus in fünf Pyramiden mit der Höhe h, folgt 48 = ⅓ · (36 + 60) · h, also h = 1,5.\n\n„Reicht die neue Zisterne?“ ist weiterhin offen. Außerdem sind 46 Lernkarten fällig. Ich würde mit den Karten beginnen und danach zur Zisterne zurückkehren.\n\n**Ist es für dich in Ordnung, so weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+      "expectedStateVersion": 9,
+      "earnedPoints": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e6c1f21-4e5f-5b80-824c-8db4469f0f9a",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 46,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9cad015d-6dad-5658-bf0e-84529d49dab4"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 23.8,
+    "learner": 28.7
+   }
+  }
+ ]
+}

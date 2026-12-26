@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-25T15:14:22.978Z
+Generated: 2026-12-26T15:21:36.454Z
 
 Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1030 |
-| Atomare Ziele im Visualisierungs-Scope | 480 |
-| Ziele mit primaerem Visualisierungslink | 480 |
+| Alle Ziele in der Landschaft | 1057 |
+| Atomare Ziele im Visualisierungs-Scope | 493 |
+| Ziele mit primaerem Visualisierungslink | 493 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 480 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 493 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,14 +30,14 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 0 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 150 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 163 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 34 |
+| `accepted` | 33 |
 | `accepted_pilot` | 2 |
 | `ai_candidate` | 1 |
 | `ai-reviewed` | 4 |
@@ -45,7 +45,7 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 | `draft` | 8 |
 | `needs_review` | 6 |
 | `pending-independent-actual-review` | 3 |
-| `pilot` | 415 |
+| `pilot` | 429 |
 
 ## Ledger Decisions
 
@@ -123,6 +123,8 @@ Keine Eintraege.
 | `f79f15c0-e848-5e17-9eb5-26753d35c93b` | Anspruchsvolle chemische Experimente selbstständig durchführen | `pilot` | - |
 | `d815960a-21ab-5a42-8b23-ecd20d03db19` | Anwendungsorientierte Farbstoffforschung im zeitlichen Wandel erklären | `pilot` | - |
 | `3d6699ae-ebbd-5a55-8798-b809a9d74f0a` | Ascorbinsäure quantitativ bestimmen (LK) | `pilot` | - |
+| `a8e5ff00-d0f5-5213-ae2d-42c7cc89db54` | Auf Einwände fachlich antworten | `pilot` | - |
+| `205e3389-6280-5ea4-8b9b-142ab9b93ef9` | Aussagen aus Medien chemisch prüfen | `pilot` | - |
 | `981242bb-a729-5701-b02d-c2f7f489e5af` | Azofarbstoff-Synthese mechanistisch darstellen | `pilot` | - |
 | `f0f67a7a-b06a-50b9-8edc-1f2a0d97520d` | Bindungsverhältnisse aromatischer Systeme modellieren | `pilot` | `deferred_provider_limitation` |
 | `6fa55d29-9d79-5b80-92f2-01f9bb64ef35` | Biobasierte PLA-Proben kontrolliert untersuchen | `pilot` | - |
@@ -133,6 +135,7 @@ Keine Eintraege.
 | `2193bc07-a0e3-5ea8-a9cc-064e7353aa39` | Brennerflammen erklären und auswählen | `pilot` | - |
 | `0cf2ffe1-a988-5ffb-ab37-0ac7d58b23dd` | Brennstoffzellen und Verbrennungskraftwerke multiperspektivisch bewerten | `pilot` | `deferred_provider_limitation` |
 | `abfa609d-9764-5bd8-999c-1d10a7eeac78` | BTL-Kraftstoffe über Fischer–Tropsch erklären | `pilot` | - |
+| `51f254c7-9b09-5c81-bc1a-d681e0c0c1a0` | Chemie, Physik und Biologie vergleichen | `pilot` | - |
 | `75e2eff1-f871-5461-9e3f-26d0b333ce2f` | Chemische Alltagsfragen und prüfbare Hypothesen formulieren | `pilot` | - |
 | `7f140b34-ed26-59e7-8ad2-ccb6b56bc9d6` | Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren | `pilot` | - |
 | `6c9adc36-b6d0-57fa-8e02-5e156aebfecc` | Chemische Berufsfelder in eine begründete Berufswahl einbeziehen | `pilot` | - |
@@ -140,11 +143,8 @@ Keine Eintraege.
 | `9fc800d1-92d1-5ef6-81c1-33960ae034dd` | Chemische Daten nachvollziehbar dokumentieren | `pilot` | - |
 | `9e3fae29-84d5-5600-bfb3-82d49ea3f1b5` | Chemische Daten quantitativ und hypothesenbezogen auswerten | `pilot` | - |
 | `a8800c36-d13c-5f63-962c-cf18c3795c63` | Chemische Erkenntniswege und ihre Reichweite erklären | `pilot` | - |
-| `503dedcb-0efc-5e6b-bbc9-20761a0951f5` | Chemische Fragestellungen und Hypothesen theoriegestützt formulieren | `pilot` | - |
-| `5b1bb5d9-07b1-5ba9-b320-cc97be917c60` | Chemische Informationen aus Quellen erschließen | `pilot` | - |
-| `31781d00-8f20-5041-bd7f-e261b27af162` | Chemische Informationen in geeignete Darstellungen überführen | `pilot` | - |
 
-Weitere 120 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 133 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 

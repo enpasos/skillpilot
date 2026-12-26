@@ -181,6 +181,8 @@ const missingByView: string[] = []
 const files = readdirSync(resolve(repoRoot, viewDir)).filter(entry => entry.endsWith('.view.json'))
 const archive: Record<string, string> = JSON.parse(gunzipSync(readFileSync(resolve(repoRoot,
   'backend/src/main/resources/curriculum-compatibility/mathematik-20261217.json.gz'))).toString('utf8'))
+const withdrawn = new Set<string>(readJson(
+  'backend/src/main/resources/curriculum-compatibility/withdrawn-national-tasks-20261225.json')[rawLandscape.landscapeId])
 assert.equal(files.length, 100)
 assert.equal(Object.keys(archive).length, 5)
 assert.deepEqual(Object.keys(archive).sort(), files.filter(name => name.startsWith('de-de-')).sort())
@@ -195,7 +197,9 @@ for (const name of files) {
     for (const id of [examId, ...coveredIds]) assert.equal(earlier.targetGoalIds.has(id), upper, name + ': ' + id)
     // The new isolated upper courses bring in the first three skills from Sek I.
     const isolatedUpper = name.startsWith('de-de-sekii-')
-    for (const id of [examId, limits]) assert.equal(targetGoalIds.has(id), upper, name + ': ' + id)
+    assert.equal(targetGoalIds.has(limits), upper, name + ': ' + limits)
+    // The course closes these skills with a task of its own. The caterer exam stays in the Länder and left the views without a Land.
+    assert(withdrawn.has(examId) && !targetGoalIds.has(examId), name + ': ' + examId)
     for (const id of [equations, calculation, interpretation]) {
       assert.equal(targetGoalIds.has(id), !isolatedUpper, name + ': ' + id)
       assert.equal(prerequisiteOnlyGoalIds.has(id), isolatedUpper, name + ': ' + id)

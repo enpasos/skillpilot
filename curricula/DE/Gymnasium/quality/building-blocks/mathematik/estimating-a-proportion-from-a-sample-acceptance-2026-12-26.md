@@ -1,5 +1,6 @@
 Verdict: confirmed
-Edition: sha256:78fcbf85a017c4cc2d2968abc3700ea9186c75bab6ef8d4269a0bdc93970b5dc
+Edition: sha256:62f60652bb261fa9087037f68a3762bd3f48fdf5795fa783c05a1cd0f99befce
+Same reading as for edition sha256:78fcbf85a017c4cc2d2968abc3700ea9186c75bab6ef8d4269a0bdc93970b5dc: since then only the name of the source file of the closing task was corrected. The packets for the reader are identical in both languages apart from the number of the edition.
 Closing task: Seagrass in the bay (2b7a8a26-72fc-51a1-9955-107f0174bf33)
 Two readings by independent models: the first read the complete former edition sha256:4fc90fef4d73fcb174d3d5a98fdcd3b67d9b469d0091b139c66e43e4d90de9ed, the second the corrections made after it and the complete present edition.
 Corrections: After the first reading, the lesson question about a miscount was replaced by the neutral question whether the second sample contradicts the first, the third bay in E was given its $90000$ squares, and the core of E now also names the comparison of the estimates. I checked all three in German and English: the lesson calculation with $10$ and $3$ answers the new question, $400$ of $90000$ supports the binomial model used in the solution, and $0.005$ against $0.02$ is the same ratio as $2$ against $8$. Each change settles the remark it belongs to and brings no new error or contradiction. In the prior goal on tree diagrams the short names Produktregel and Summenregel were added; they fit the rules described there, and the value $\frac5{18}$ is correct.

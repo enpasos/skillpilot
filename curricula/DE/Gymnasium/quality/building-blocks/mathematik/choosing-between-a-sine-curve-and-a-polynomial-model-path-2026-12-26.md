@@ -1,5 +1,6 @@
 Verdict: confirmed
-Edition: sha256:153fd4d028e1fcb0b9e3d9f3ae3b58e243f2a881458d6627d71d58d53387b748
+Edition: sha256:a4957e8ed1f74991a20e1b053461f5f0d4464a6caa3e8764648d019bb8b7afeb
+Same reading as for edition sha256:153fd4d028e1fcb0b9e3d9f3ae3b58e243f2a881458d6627d71d58d53387b748: since then only the name of the source file of the closing task was corrected. The packets for the reader are identical in both languages apart from the number of the edition.
 Closing task: How long does the polynomial fit the thread guide? (8e11f089-9c6a-515a-a369-bbdd156c0598)
 Two readings by independent models: the first read the complete former edition sha256:ca4b7d40621ffa7fde5d0010d93384afa74ca477dc165712b56cfb8d5340bddf, the second the corrections made after it and the complete present edition.
 Corrections: The lesson of goal 2 now gives the reason for the factor in $(\sin(3x))'=3\cos(3x)$ and splits the argument for the slopes $\pm3$ into short sentences; I recomputed it, and it settles the first reader's first remark in both languages. The scoring now says that a demonstrated core always keeps its $2.5$ points; I checked this against the slip rule, the ceilings of $12$ and the pass mark, and it closes the case in which five cores with one slip would have given $12$ points. The prior goal on necessary and sufficient conditions has a new example with $x^6+cx$; both directions are correct, and it anticipates no part of the closing task. The closing task, the model solution and the exercises have no new numbers.

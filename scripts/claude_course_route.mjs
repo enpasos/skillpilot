@@ -16,7 +16,7 @@
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BackendClient, checkedSources, childEnvironment, readBackendState } from './claude_plugin_e2e.mjs'
@@ -138,7 +138,10 @@ export function readWholeCourse(subject, level, repositoryRoot = root) {
   const whole = report?.wholeCourses?.find(entry => entry.course === level)
   assert.ok(whole, `The report knows no course ${subject} ${level}`)
   assert.equal(whole.viewId, config.course.viewId, 'The learner of the walk configuration has another view')
-  const view = readJson(resolve(repositoryRoot, config.course.directory, 'composition-views', subject, `${whole.viewId}.view.json`))
+  // The file name follows the subject, not the view ID, so the view is found by the ID it states.
+  const views = resolve(repositoryRoot, config.course.directory, 'composition-views', subject)
+  const view = readdirSync(views).filter(name => name.endsWith('.view.json')).map(name => readJson(resolve(views, name))).find(entry => entry.viewId === whole.viewId)
+  assert.ok(view, `No view ${whole.viewId} for ${subject}`)
   const courseFile = readJson(resolve(repositoryRoot, `scripts/config/canonical-course-${subject}.json`))
   const goals = new Map(catalog.goals.map(goal => [goal.id, goal]))
   const byId = new Map(report.buildingBlocks.map(block => [block.unitId, block]))

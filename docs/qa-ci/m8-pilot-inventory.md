@@ -1,6 +1,6 @@
 # M8-Pilotinventar: Physik im hessischen Grundkurs und fachliche Kontrollen
 
-Der CI-Bericht erfasst ein Schulangebot: Physik im hessischen Gymnasium bei ausschließlicher Wahl der Sekundarstufe II und des Grundkurses. Dazu kommen fachliche Kontrollen einzelner Aufgaben aus Physik und Linearer Algebra. Schulkurse bekommen noch kein M8. Der Bericht zeigt, wie weit dieses Angebot von einer Vergabe entfernt ist. Ob der eigenständige Kurs Lineare Algebra M8 hat, steht im [zentralen Vergabebericht](status/learning-unit-quality-status.json). [Kriterien für M8 und M9](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8)
+Der CI-Bericht erfasst ein Schulangebot: Physik im hessischen Gymnasium bei ausschließlicher Wahl der Sekundarstufe II und des Grundkurses. Dazu kommen fachliche Kontrollen einzelner Aufgaben aus Physik und Linearer Algebra. Dieses Angebot eines Landes bekommt noch kein M8. Der Bericht zeigt, wie weit es davon entfernt ist. Ob ein Schulkurs ohne Land M8 und M9 hat, steht im [Bericht der Schulkurse](status/school-building-block-quality-status.json). Ob der eigenständige Kurs Lineare Algebra M8 hat, steht im [zentralen Vergabebericht](status/learning-unit-quality-status.json). [Kriterien für M8 und M9](../concept/curriculum-quality-and-human-trial.md#sec-qa-unit-quality-m8)
 
 ## Das Physik-Angebot
 

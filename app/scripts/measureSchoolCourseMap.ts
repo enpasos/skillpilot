@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * Opens every level of the learning map of a school course in both languages, on a laptop and on a phone, and reports what
- * a reader could not see: a cut title, an arrow behind a box or under a button, two arrows on one line, overlapping boxes and
- * titles below 9 px. It is the first half of the reading "readable" (M8, condition 5); the second half is a reader who
+ * a reader could not see: a cut title or heading, an arrow behind a box or under a button, two arrows on one line, overlapping
+ * boxes and titles below 9 px. It is the first half of the reading "readable" (M8, condition 5); the second half is a reader who
  * looks at the pictures. The report names the digest of the map it measured (lib/schoolCourseQuality.ts).
  *
  * Usage, in app/: npx tsx scripts/measureSchoolCourseMap.ts --subject <mathematik|physik|chemie|biologie>
@@ -23,7 +23,7 @@ export const smallestTitle = 9
 /** What one level shows. Every list names boxes by their titles. */
 export interface LevelMeasure {
   boxes: number; arrows: number; titlePx: number; outside: number
-  cutTitles: string[]; hiddenArrows: string[]; joinedArrows: string[]; overlappingBoxes: string[]; smallTitles: boolean
+  cutHeading: string[]; cutTitles: string[]; hiddenArrows: string[]; joinedArrows: string[]; overlappingBoxes: string[]; smallTitles: boolean
 }
 
 /** Runs in the page: reads the drawn boxes and arrows of the level on screen, in the units of the board, so that the zoom does not count. */
@@ -55,6 +55,8 @@ export function measureLevel(smallest: number): LevelMeasure {
     }
     return false
   }
+  const heading = document.querySelector<HTMLElement>('.lum-breadcrumb h1')
+  const cutHeading = heading && heading.scrollWidth > heading.clientWidth + 1 ? [heading.title] : []
   const up = document.querySelector('.lum-up')?.getBoundingClientRect(), button = up && onBoard(up)
   const arrows = [...document.querySelectorAll<SVGGElement>('.react-flow__edge')].flatMap(edge => {
     const path = edge.querySelector<SVGPathElement>('.react-flow__edge-path')
@@ -81,12 +83,12 @@ export function measureLevel(smallest: number): LevelMeasure {
   const overlappingBoxes = boxes.flatMap((a, index) => boxes.slice(index + 1).filter(b => Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left) > 1
     && Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top) > 1).map(b => `${titleOf(a.id)} = ${titleOf(b.id)}`))
   const titlePx = Math.round(120 * zoom) / 10
-  return { boxes: boxes.length, arrows: arrows.length, titlePx, cutTitles: boxes.filter(cut).map(box => titleOf(box.id)), hiddenArrows, joinedArrows, overlappingBoxes,
+  return { boxes: boxes.length, arrows: arrows.length, titlePx, cutHeading, cutTitles: boxes.filter(cut).map(box => titleOf(box.id)), hiddenArrows, joinedArrows, overlappingBoxes,
     outside: boxes.filter(({ screen }) => screen.left < flow.left - 1 || screen.right > flow.right + 1 || screen.top < flow.top - 1 || screen.bottom > flow.bottom + 1).length,
     smallTitles: titlePx < smallest }
 }
 
-export const findingsOf = (level: LevelMeasure) => [...level.cutTitles.map(title => `Titel abgeschnitten: ${title}`), ...level.hiddenArrows.map(arrow => `Pfeil verdeckt: ${arrow}`),
+export const findingsOf = (level: LevelMeasure) => [...level.cutHeading.map(title => `Überschrift abgeschnitten: ${title}`), ...level.cutTitles.map(title => `Titel abgeschnitten: ${title}`), ...level.hiddenArrows.map(arrow => `Pfeil verdeckt: ${arrow}`),
   ...level.joinedArrows.map(arrows => `Pfeile auf einer Linie: ${arrows}`), ...level.overlappingBoxes.map(pair => `Kästen übereinander: ${pair}`),
   ...(level.smallTitles ? [`Titel nur ${level.titlePx} px groß`] : [])]
 

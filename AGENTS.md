@@ -23,8 +23,9 @@ serves criterion 4. The state per block is computed in
 The same day the Product Owner decided that he approves no paths or stories
 in this work. He looks at samples of what is built, so every delivery ends
 with links he can open. This replaces the path approval of 15 December 2026.
-Deletions still need his approval of a concrete list. He set no usage limit
-and asked for efficient work.
+He set no usage limit and asked for efficient work. On 26 December 2026 he approved in advance everything that is
+sensible and necessary on the way to M9 in both subjects, without questions back, and examines the result closely.
+Each pull request therefore lists what leaves a course and why. Merging, publishing and deployment stay with him.
 
 Lessons are built: `goalLessons` in `curricula/unit-learning-materials.json`
 names the files (`materials/<subject>/lessons/`), each lesson with `de` and
@@ -38,7 +39,7 @@ digest of its block.
 `app/` writes the packets for an independent reader.
 
 Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 394 blocks with
-lessons, exercises, closing tasks and the readings of path, level and approval. All 237 blocks of Mathematics
+lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics all 237 blocks
 have M9 since 26 December 2026. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
 grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 107 extensions of both subjects follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
@@ -47,12 +48,25 @@ task its complete route once it places it.
 
 **Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year or grade closes
 with its own task, the older tasks that examine the same goals a second time leave the views without a Land.
-The Product Owner sees their list first. In the introductory phase these are 35 Mathematics and 34 Physics tasks,
+In the introductory phase these are 35 Mathematics and 34 Physics tasks,
 from Q1 to Q3 another 45 and 36, and since 26 December 2026 another 85 and 73: 152 of grades 5 to 10 and six of
 Q1 and Q3 whose last goals the closing tasks of those grades cover (`withdrawn-national-tasks-20261225.json`).
+In Mathematics 27 single Abitur tasks of Q4 and the extensions followed the same day, because a complete paper for the
+basic and one for the advanced course now stand in Q4 (`papers` in `canonical-course-mathematik.json`, 80 and 100 points).
+A complete paper requires the subject's opening only and credits no goal.
 One older task of Q3 remains (`d0eb16e9`), because it also examines Bohr's postulates, which no closing task covers
 yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without
 them.
+**Whole courses (26 December 2026).** The requirements of the KMK standards and of the IQB for upper secondary
+Mathematics stand with their goals in `scripts/config/canonical-course-mathematik.requirements.json`. Every folder of the basic course
+has a question of its own and a last block whose closing task brings the answers of the others together. Such a task may
+require goals of other blocks without examining them (`alsoRequires` in `scripts/config/mathematics-course-tasks.json`).
+A new edition of a closing task has its own ID, and the former one goes into the archive of the catalog.
+The basic course of Mathematics is the first school course with M8 and M9 (26 December 2026): 92 blocks, 17 folders, a
+complete paper, a reading of the map and one of the whole course, and the walk in chat with every transition, the paper
+and the free route, each with and without AutoPilot. It stands under "Lernkarte erkunden", and CI stops a change by
+which it loses M8 (`courseFloors`).
+
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
 
@@ -60,7 +74,7 @@ The learning flow of `S1.06` without a Land rests on the M9 of its four blocks s
 
 Chemistry takes the same way, side by side with
 Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical
-course is cut in `scripts/config/canonical-course-chemie.json` (263 blocks, 479 goals). The basic
+course is cut in `scripts/config/canonical-course-chemie.json` (273 blocks, 492 goals). The basic
 level of the KMK standards decides the GK, the elevated level the LK core, everything else is an
 extension: the Land counts for the Chemistry GK are known to be too high. The five views without a Land
 follow this cut since 23 December 2026, and stored plans stay valid. Each Land has its own Chemistry view
@@ -75,7 +89,10 @@ in both languages. The walk in chat has confirmed every block, so all 247 of the
 needs a supervised experiment stands behind the closing task of its block
 (`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
 goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
-further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions), and all 263 have M9. A Land requires such a goal
+further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions). On 26 December 2026
+ten more followed for requirements of the KMK standards the course did not teach yet. All 273 have M9. Every requirement
+of the standards of 2020 and 2024 names its goals in
+`scripts/config/canonical-course-chemie.requirements.json`, compared with the documents by an uninvolved model. A Land requires such a goal
 only where its official row names it. All 6186 official rows of the Länder have been read
 again since then (`*.row-reading-20261225.review.json`). A mapping file with `replacesEarlierMappings: true` replaces the
 earlier entries of exactly the rows it decides. This settles what is compulsory. The Länder a goal applies in still
@@ -146,8 +163,9 @@ criteria stand in the
 Built for Linear Algebra: the central award gives M8 by these rules
 (`learning-unit-quality-v2`; cut, blocks, folders and order computed,
 readability and the whole as recorded readings bound to the map, in
-`reviews/course-map/`), and the Champion page shows it. School courses get no
-M8 yet. M9 per block is computed by the central building-block report
+`reviews/course-map/`), and the Champion page shows it. A school
+course gets M8 and M9 as a whole by the same rules (`app/scripts/lib/schoolCourseQuality.ts`, guide "Den ganzen Kurs
+belegen" in the [working plan](docs/dev/m9-mathematik-physik.md)). M9 per block is computed by the central building-block report
 (`building-block-quality-v2`,
 `docs/qa-ci/status/building-block-quality-status.json`): criterion 2 from the
 indispensable performances the course names beside its catalog
@@ -417,6 +435,39 @@ start page that greets them, and the review of the AI-written teacher notes
 of the first unit by a person. Entries in directories and communities are the
 Product Owner's steps. See
 [the concept](docs/concept/idea-comics.md).
+
+## Product decision of 26 December 2026: SkillPilot introduces itself with its idea
+
+SkillPilot is an idea before it is an offer: a curriculum becomes an open map
+of learning goals, an AI coach guides the learner through it, and SkillPilot
+saves the progress and works out the next step. It is not primarily about
+Claude or about the curricula that happen to exist already. They are examples
+(#677).
+
+- **Public texts.** The README, the description and the preview picture of the
+  repository, posts and entries elsewhere begin with the idea: "Every learner
+  has a next step. Make it visible." They name an AI provider or a curriculum
+  as an example, or where the reader needs it, for instance in setup steps and
+  requirements. What exists today stands apart from the idea and promises
+  nothing that is only planned.
+- **Example for visitors from all over the world.** The Linear Algebra course
+  exists in English and German and has a public learning map. An excerpt from a
+  recorded learning session and this map show the idea at work.
+- **Language of the website.** A first visit follows the browser: German in a
+  German browser, English in every other one (`LanguageContext`). Only a choice
+  is stored, and it counts from then on. The documentation site follows the
+  browser as well. There, opening a page of one language stores that language.
+- **Quickstart.** The English page leads to the first problem in Linear
+  Algebra, the German one to the first problem at the Gymnasium. Their text,
+  pictures and videos therefore differ on purpose. How the English edition is
+  made stands in `docs/quickstart/video-production.md`.
+- **Honest pictures.** A picture of a learning session says where it comes
+  from: a recorded session, its coach, a simulated learner, our own layout,
+  waiting time cut. A drawn map shows real goals with all prerequisites the
+  next step needs. The course is "aligned with" MIT 18.06, links to MIT
+  OpenCourseWare and claims no cooperation.
+- **Announcements.** Posts and entries outside the repository need the Product
+  Owner's word each time.
 
 ## Product decision of 12 December 2026: curriculum scope, timing and a coherent learning path
 

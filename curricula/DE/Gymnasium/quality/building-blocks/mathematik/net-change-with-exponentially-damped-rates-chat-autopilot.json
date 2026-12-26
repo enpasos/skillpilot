@@ -8,8 +8,8 @@
  "unitId": "b1667ebd-39cc-5906-ad1c-ba1963fa07c9",
  "label": "net-change-with-exponentially-damped-rates",
  "title": "Bilanzen bei exponentiell gedämpften Raten",
- "taskId": "9d65098a-e993-5873-9659-2601901263fb",
- "contentSha256": "sha256:757cd7e96280ca9595a4ceaa56aab4025223367fd70e23b68d999086db2b07bd",
+ "taskId": "9178e879-f471-5781-a207-e980c9777f04",
+ "contentSha256": "sha256:eb081ab23ae8619afadfd30d146d6a01ce63b60b46c3c4517c08e8351fb99279",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
@@ -26,8 +26,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
-  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendCommit": "c3d7c1b3badf009ee57094b5d2395b879d69f3d9",
+  "backendBuild": "c3d7c1b3badf009ee57094b5d2395b879d69f3d9",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,53 +35,55 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+  "courseSha256": "sha256:65739c86b164a9aa302182968297053f29202139b610583c9faa1d7e2276d7a6"
  },
  "harness": [
   {
    "fromConversation": 1,
    "harness": {
-    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
-    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_block_walkthrough.mjs": "sha256:2536cba8b57f75a63a42ff52569af410369aae7b2a32f2fc4bd7ff7e9b1c2804",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
-    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
-    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
    }
   }
  ],
  "walk": {
-  "selection": "q2-lk",
+  "selection": "blocks-c53bd12f",
   "focus": "the selected building blocks",
-  "blocks": 9,
+  "blocks": 11,
   "sequence": [
+   "distinguishing-area-from-net-change",
+   "angles-between-lines-and-planes-in-3d",
+   "how-likely-is-a-given-range-of-successes",
    "relative-spread-as-sample-size-increases",
    "justifying-the-fundamental-theorem-of-calculus",
-   "the-natural-logarithm-as-an-antiderivative",
-   "volume-of-a-solid-of-revolution",
-   "relative-positions-of-two-planes",
-   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
-   "integrals-of-a-family-of-polynomials",
-   "choosing-a-family-of-functions-to-model-a-flash-of-light",
-   "net-change-with-exponentially-damped-rates"
+   "fitting-a-parameter-to-a-requirement",
+   "net-change-with-exponentially-damped-rates",
+   "distances-to-planes-using-hesse-normal-form",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "estimating-a-proportion-from-a-sample",
+   "probabilities-under-the-bell-curve"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 91,
-  "conversations": 18,
+  "turns": 128,
+  "conversations": 22,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/autopilot/walk-autopilot-transcript-91.json",
-   "finalSha256": "sha256:83f4b0c3bfb11a4ae51e31fe881d793ce5bea5e926490bd785ef85debbbabaee",
-   "sha256": "sha256:05c6b669d3b68903d1321a83e69378836be86010ceb40227fef03e2b2f91e2cf",
-   "bytes": 282027,
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-c53bd12f/autopilot/walk-autopilot-transcript-128.json",
+   "finalSha256": "sha256:97451836046386cfa42e58845178767f76889453755aa3e855c0b2f7121c438d",
+   "sha256": "sha256:c87998d6547d5461b01788cee7d36d808fcca04ff0284b50cc9707769ff0836b",
+   "bytes": 403051,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 180,
+  "restoredResults": 215,
   "restoredOpenings": [
    "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
   ],
@@ -93,7 +95,7 @@
    "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
   ],
   "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
-  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
   "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
   "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
   "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
@@ -101,10 +103,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 79,
+   "turn": 74,
    "firstGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
    "chosenBy": "backend",
-   "startedInTurn": 78
+   "startedInTurn": 73
   },
   "instruction": {
    "observed": true,
@@ -112,16 +114,16 @@
     {
      "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
      "completed": true,
-     "turn": 82,
-     "conversation": 17,
+     "turn": 76,
+     "conversation": 13,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
      "completed": true,
-     "turn": 86,
-     "conversation": 18,
+     "turn": 79,
+     "conversation": 14,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -131,16 +133,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 83,
-   "conversation": 17,
+   "turn": 77,
+   "conversation": 13,
    "stoppedAtGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 18,
-   "turn": 84,
+   "conversation": 14,
+   "turn": 78,
    "newLearningSession": true,
    "resumedAtGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
    "whereStopped": true,
@@ -148,26 +150,26 @@
   },
   "assessment": {
    "observed": true,
-   "taskId": "9d65098a-e993-5873-9659-2601901263fb",
+   "taskId": "9178e879-f471-5781-a207-e980c9777f04",
    "passed": true,
    "receipt": {
-    "earnedPoints": 12,
-    "maxPoints": 12,
-    "passingPoints": 10,
-    "taskRevision": "sha256:261f64066a156c81c9c26f16ac956145adc9aa881a225ce439494e8d29f9fa08",
-    "rubricRevision": "sha256:987030117992a32ddf50d4d114921d31eb91f81366f3accd33860650c2ab3372",
-    "fingerprint": "sha256:e2d26ff1baca2638e95ed17d6d17632fe8fd7011e45babaf9043a6828b2fbaf9",
-    "passedAt": "2026-12-25T20:11:52.583980Z"
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:1aec7ecef0c0d32e4e3c142e4eee2a046a52cb28c3595a6385a8180b5791830c",
+    "rubricRevision": "sha256:e95888d3626f8e54493eb0b93c7a1d3b1db258d0673e547e259cf02ebaf08f5b",
+    "fingerprint": "sha256:ab3f8f6d165148753e1fe72dd8859387d402edb20b9278a5e4858807490765ec",
+    "passedAt": "2026-12-26T20:19:43.662333Z"
    },
-   "earnedPoints": 12,
-   "maxPoints": 12,
-   "passingPoints": 10,
-   "presentedInTurn": 87,
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 80,
    "taskCoverage": 1,
-   "handedInTurn": 88,
-   "evaluatedInTurn": 88,
+   "handedInTurn": 81,
+   "evaluatedInTurn": 81,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 88,
+   "savedInTurn": 81,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -178,76 +180,77 @@
   },
   "feedback": {
    "observed": true,
-   "earnedPoints": 12,
-   "savedInTurn": 88,
+   "earnedPoints": 15,
+   "savedInTurn": 81,
    "receipt": {
-    "earnedPoints": 12,
-    "maxPoints": 12,
-    "passingPoints": 10,
-    "taskRevision": "sha256:261f64066a156c81c9c26f16ac956145adc9aa881a225ce439494e8d29f9fa08",
-    "rubricRevision": "sha256:987030117992a32ddf50d4d114921d31eb91f81366f3accd33860650c2ab3372",
-    "fingerprint": "sha256:e2d26ff1baca2638e95ed17d6d17632fe8fd7011e45babaf9043a6828b2fbaf9",
-    "passedAt": "2026-12-25T20:11:52.583980Z"
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:1aec7ecef0c0d32e4e3c142e4eee2a046a52cb28c3595a6385a8180b5791830c",
+    "rubricRevision": "sha256:e95888d3626f8e54493eb0b93c7a1d3b1db258d0673e547e259cf02ebaf08f5b",
+    "fingerprint": "sha256:ab3f8f6d165148753e1fe72dd8859387d402edb20b9278a5e4858807490765ec",
+    "passedAt": "2026-12-26T20:19:43.662333Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
-   "toTitle": "Zufallsgrößen als Zuordnungen einführen und beschreiben",
+   "toGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+   "toTitle": "Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)",
    "to": {
-    "outside": true
+    "block": "distances-to-planes-using-hesse-normal-form",
+    "unitId": "e9ab0ef7-1baa-539f-92a5-856281cd6b1c"
    },
-   "turn": 90,
-   "by": "coachFocus",
-   "chosenBy": "area by the learner in chat, goal by the backend",
+   "turn": 81,
+   "by": "backend",
+   "chosenBy": "backend",
    "holds": true
   }
  },
  "activations": [
   {
-   "turn": 78,
+   "turn": 73,
    "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 82,
+   "turn": 76,
    "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 86,
-   "goalId": "9d65098a-e993-5873-9659-2601901263fb",
+   "turn": 79,
+   "goalId": "9178e879-f471-5781-a207-e980c9777f04",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 90,
-   "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
+   "turn": 81,
+   "goalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
    "preparedStart": false,
-   "by": "coachFocus"
+   "by": "backend"
   }
  ],
  "coachTexts": [],
  "conversations": [
   {
-   "number": 17,
+   "number": 13,
    "reason": "continue",
    "endReason": "pause",
-   "startedAt": "2026-12-25T20:09:46.677Z",
-   "endedAt": "2026-12-25T20:10:43.058Z",
+   "startedAt": "2026-12-26T20:17:46.050Z",
+   "endedAt": "2026-12-26T20:18:35.757Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 18,
+   "number": 14,
    "reason": "resumption",
-   "endReason": "complete",
-   "startedAt": "2026-12-25T20:10:43.709Z",
-   "endedAt": "2026-12-25T20:12:23.221Z",
+   "endReason": "block",
+   "startedAt": "2026-12-26T20:18:36.593Z",
+   "endedAt": "2026-12-26T20:19:50.111Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -257,34 +260,33 @@
  "goalTitles": {
   "ccfd4e60-5728-568f-adb7-0b932d8e5aac": "Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen",
   "0e8417d7-effb-5314-93ba-a571b01726ce": "Integrale bei verknüpften Exponential- und ganzrationalen Funktionen berechnen",
-  "9d65098a-e993-5873-9659-2601901263fb": "Wann kommt mehr Wirkstoff an?",
-  "d711bc18-c27c-4739-8289-edac53dc8ba3": "Zufallsgrößen als Zuordnungen einführen und beschreiben",
-  "90993d15-1f8c-5398-93ac-1357ff8095c1": "Der Puls nach einem kurzen Antritt",
-  "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c": "Empirische und theoretische Wahrscheinlichkeit unterscheiden"
+  "9178e879-f471-5781-a207-e980c9777f04": "Wann kommt mehr Wirkstoff an?",
+  "36e0de23-1e3b-5c69-888f-e5e19e79cbbe": "Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)",
+  "123d9c07-4574-576a-b706-6c4ec0f5da7f": "Der Abstand im Schriftzug"
  },
  "cost": {
-  "coachUsd": 0.5486,
-  "learnerUsd": 0.1393,
-  "totalUsd": 0.6879
+  "coachUsd": 0.4869,
+  "learnerUsd": 0.1178,
+  "totalUsd": 0.6047
  },
- "startedAt": "2026-12-25T20:09:46.677Z",
- "finishedAt": "2026-12-25T20:12:23.221Z",
+ "startedAt": "2026-12-26T20:17:46.050Z",
+ "finishedAt": "2026-12-26T20:19:50.111Z",
  "transcript": [
   {
-   "index": 78,
-   "conversation": 16,
+   "index": 73,
+   "conversation": 12,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Parabel**\n\nDie Anzeigen trifft sie: Q(0) = 64, Q(3) = 64 + 444/12 = 101, Q(12) = 64 + 348/12 = 93.\n\nFür eine Vorhersage bis weit nach dem Antritt ist sie trotzdem ungeeignet:\n- Sie ist nach unten geöffnet. Bei z = 563/119 ≈ 4,73, also t ≈ 14,2 s, fällt sie wieder auf 64, danach unter den Ruhewert und irgendwann sogar ins Negative. Sie nähert sich nicht von oben dem Ruhewert.\n- Sie startet nicht waagerecht, denn Q'(0) = 563/36 ≈ 15,6 Schläge pro Minute je Sekunde.\n\nFür die Zeiten dazwischen belegen die Messwerte nichts. Durch drei Punkte (noch dazu gerundete) lassen sich viele verschiedene Kurven legen. Der Parabelgipfel (bei t ≈ 7,1 s mit etwa 119,5) ist also nur eine Folge der Modellwahl und nicht gemessen.\n\n**B. Klasse**\n\nIch wähle P(t) = 64 + A·t²·e^(−kt).\n- P(0) = 64.\n- P'(t) = A·t·e^(−kt)·(2 − kt), also P'(0) = 0 (waagerechter Start).\n- Für t > 0 wechselt P' nur bei t = 2/k das Vorzeichen, von + nach −. Es gibt also genau einen Gipfel.\n- Für t → ∞ gilt P(t) → 64, und wegen A·t²·e^(−kt) > 0 für t > 0 geschieht das von oben.\n\nDie anderen scheiden für alle A, k > 0 aus:\n- A·e^(−kt): Die Kurve startet bei 64 + A statt beim Ruhewert und fällt nur. Sie hat weder einen waagerechten Start noch einen Anstieg zu einem Gipfel.\n- A·t·e^(−kt): Sie startet bei 64 und hat einen Gipfel, aber die Anfangssteigung ist A > 0 und damit nicht waagerecht.\n\n**C. Parameter**\n\nGipfelzeit: t_G − 0 = 12 − t_G, also t_G = 6 s. Aus 2/k = 6 folgt **k = 1/3** (pro Sekunde).\n\n91 ist die Hälfte des Anstiegs: 91 − 64 = 27. Der ganze Anstieg ist also 54, der Gipfel liegt bei 118.\n\nA·36·e^(−2) = 54, also **A = 1,5·e²** ≈ 11,08.\n\n**P(t) = 64 + 1,5·e²·t²·e^(−t/3)**\n\nPrüfung:\n- P(3) = 64 + 13,5·e ≈ 64 + 36,69 = 100,69, gerundet 101 ✓\n- P(12) = 64 + 216/e² ≈ 64 + 29,24 = 93,24, gerundet 93 ✓\n\nBeide Werte sind mit den gerundeten Anzeigen verträglich. Das bestätigt das Modell an diesen Stellen, beweist aber nicht den Verlauf dazwischen.\n\n**D. Zweite Kurve**\n\nIch verstehe „gleiche absolute Höhe“ so, dass der Gipfelpuls wieder 118 ist. Der Anstieg über den Ruhewert ist dann nur noch 118 − 73 = 45.\n\n- Dämpfung: 2/k₂ = 9, also k₂ = 2/9. Der Änderungsfaktor ist k₂/k = (2/9)/(1/3) = **2/3**. Ein späterer Gipfel braucht eine schwächere Dämpfung.\n- Vorfaktor: A₂·81·e^(−2) = 45, also A₂ = 5e²/9. Der Änderungsfaktor ist A₂/A = (5/9)/(3/2) = **10/27**.\n\nBegründung für den Vorfaktor: Die Gipfelhöhe über dem Ruhewert ist A·t_G²·e^(−2). Der Anstieg sinkt auf 45/54 = 5/6, und t_G² wächst um den Faktor 9/4. Also gilt (5/6)·(4/9) = 10/27.\n\nProbe: P₂(9) = 73 + (5e²/9)·81·e^(−2) = 73 + 45 = 118 ✓\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**A.** Die Animation läuft für $0\\le t\\le a$. Der Parameter $a$ ist also die **Dauer** der Animation, mit der Einheit **Sekunden**. Am Ende ist $f_a(a)=196$ mm, für jedes $a$.\n\nEin Viertel davon sind 49 mm:\n$$196\\left(\\tfrac{t}{a}\\right)^2=49 \\Rightarrow \\tfrac{t}{a}=\\tfrac12 \\quad(\\text{da } t\\ge0) \\Rightarrow a=2t$$\n\nMan verdoppelt also den protokollierten Zeitpunkt.\n\n**B.** Für $0<t\\le a$ laufen beide Fassungen:\n$$f_{2a}(t)=196\\cdot\\frac{t^2}{4a^2}=\\tfrac14 f_a(t)$$\n\nDie Vorhersage ist **falsch**. Die zweite Fassung hat nicht den doppelten, sondern nur ein Viertel des Abstands der ersten.\n\nBeim selben Anteil $p$ der eigenen Dauer ($0<p\\le1$) ist $t=pa$ bzw. $t=p\\cdot 2a$. Beide Male ergibt sich $196p^2$, das Verhältnis ist also **1 : 1**.\n\n**C.**\n$$196\\left(\\tfrac{t}{a}\\right)^2=64 \\Rightarrow \\tfrac{t}{a}=\\tfrac{8}{14}=\\tfrac47$$\n\nDie Änderungsrate ist $f_a'(t)=\\dfrac{392\\,t}{a^2}=\\dfrac{392}{a}\\cdot\\dfrac{t}{a}$. Damit gilt:\n$$\\frac{392}{a}\\cdot\\frac47=\\frac{224}{a}=7 \\Rightarrow a=32\\text{ s}$$\n\nDer Zeitpunkt ist $t=\\frac47\\cdot32=\\frac{128}{7}\\approx18{,}3$ s. Wegen $0\\le 18{,}3\\le 32$ liegt er im laufenden Abschnitt.\n\n**D.**\n\n*Vorgabe 1:* $196(t/a)^2=16$ ergibt $t=\\frac{2}{7}a$. Aus $\\frac27a\\le12$ folgt $a\\le42$.\n\n*Vorgabe 2:* Die Animation läuft nach 25 s noch, also ist $a>25$. Außerdem muss gelten:\n$$f_a'(25)=\\frac{9800}{a^2}\\le 8 \\Rightarrow a^2\\ge1225 \\Rightarrow a\\ge35$$\n\n*Vorschlag $a=28$:*\n- 16 mm sind nach 8 s erreicht, das ist höchstens 12 s. Vorgabe 1 ist erfüllt.\n- Die Animation läuft bei 25 s noch, aber $f'_{28}(25)=\\frac{9800}{784}=12{,}5$ mm/s ist größer als 8 mm/s. Vorgabe 2 ist verletzt.\n\nDer Vorschlag ist also **nicht geeignet**. Beide Vorgaben sind für $35\\text{ s}\\le a\\le 42\\text{ s}$ erfüllt.\n\n**E.** Es ist $g_b(t)=t^2(3b-t)\\ge0$ auf $[0,6]$, weil $3b\\ge6$ ist. $g_b$ gibt also wirklich den Abstand an.\n\nDie Ableitung ist $g_b'(t)=3t\\,(2b-t)$. Sie ist für $0<t<2b$ positiv und danach negativ. Der Hochpunkt liegt also bei $t=2b$.\n\n*Wert des Kollegen:* $b=\\sqrt[3]{54}\\approx3{,}78$. Dann ist $2b\\approx7{,}56>6$, der Hochpunkt liegt also außerhalb der sechs Sekunden. $g_b$ wächst auf $[0,6]$ durchgehend, und der größte Abstand ist $g_b(6)=108b-216\\approx192{,}2$ mm. Das sind nicht 216 mm, **die Vorgabe ist nicht erfüllt**.\n\n*Größter Abstand $M(b)$:*\n- $2\\le b\\le3$ (Hochpunkt im Intervall): $M(b)=g_b(2b)=4b^3$\n- $b>3$ (Maximum am Rand $t=6$): $M(b)=108b-216$\n\nBei $b=3$ liefern beide Terme 108, und $M$ wächst in beiden Bereichen streng.\n\n*Passende Werte:*\n- Im ersten Bereich ist $32\\le M(b)\\le108$, 216 wird dort nicht erreicht.\n- Im zweiten Bereich gilt $108b-216=216 \\Rightarrow b=4$.\n\nProbe: $g_4(6)=12\\cdot36-216=216$ mm. Die **einzige Lösung ist $b=4$**.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast die Parabel am Langzeitverhalten verworfen: Sie fällt unter den Ruhewert und wird schließlich negativ. Du hast auch klar gesagt, dass drei gerundete Werte die Zwischenzeiten nicht festlegen. |\n| **B** | 3/3 | Du hast $At^2e^{-kt}$ gewählt, beide Alternativen am Start ausgeschlossen und den einzigen Gipfel sowie die Annäherung von oben begründet. |\n| **C** | 3/3 | $k=\\tfrac13$ und $A=\\tfrac32e^2$ sind richtig, und beide späteren Anzeigen passen nach Rundung. |\n| **D** | 3/3 | Beide Faktoren, $\\tfrac23$ und $\\tfrac{10}{27}$, sind exakt und begründet. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In A hast du zusätzlich gezeigt, dass die Parabel schon nicht waagerecht startet. Bei $P(12)$ steht bei dir $93{,}24$ statt etwa $93{,}23$. Das ist nur eine Rundungsabweichung und kostet nichts.\n\nEine Ergänzung zu B: Weil sich die Kurve dem Ruhewert immer weiter nähert, ist der Puls irgendwann im Rahmen der Ablesegenauigkeit nicht mehr von 64 zu unterscheiden.\n\nAls Nächstes käme das Lernziel **„Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Bewertung beherrschst du „Der Abstand im Schriftzug“, und die Prüfung ist als bestanden gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Bedeutung von $a$ | 3/3 | $a$ als Dauer in Sekunden erkannt. Aus dem Viertel des Abstands folgt die halbe Dauer, also $a=2t$. |\n| **B** Doppelter Parameter | 3/3 | Vorhersage allgemein am Term widerlegt: Der Abstand ist nur ein Viertel so groß. Bei gleichem Zeitanteil gilt 1 : 1. |\n| **C** Änderungsrate | 3/3 | $a=32$ s aus der momentanen Rate bestimmt und $t=\\frac{128}{7}$ s im laufenden Abschnitt nachgewiesen. |\n| **D** Zwei Vorgaben | 3/3 | $a=28$ an beiden Vorgaben geprüft und begründet verworfen, dazu das Intervall $35\\le a\\le42$ bestimmt. |\n| **E** Hochpunkt und Rand | 3/3 | Den Fehler des Kollegen aufgedeckt, die Fälle $b\\le3$ und $b>3$ unterschieden und $b=4$ als einzige Lösung gefunden. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Bei E hast du zusätzlich begründet, dass $g_b(t)\\ge0$ ist und deshalb wirklich den Abstand angibt. Die Kernidee dort lohnt sich zu merken: Ein Hochpunkt zählt nur, wenn er im betrachteten Zeitfenster liegt. Sonst musst du den Rand prüfen.\n\nAls Nächstes käme **„Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "get_skillpilot_exam_evaluation",
      "input": {
-      "goalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+      "goalId": "123d9c07-4574-576a-b706-6c4ec0f5da7f",
       "language": "de"
      },
      "outcome": {
@@ -295,17 +297,17 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
-      "expectedStateVersion": 37,
-      "language": "de",
-      "earnedPoints": 12
+      "goalId": "123d9c07-4574-576a-b706-6c4ec0f5da7f",
+      "expectedStateVersion": 39,
+      "earnedPoints": 15,
+      "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+      "savedGoalId": "123d9c07-4574-576a-b706-6c4ec0f5da7f",
       "savedMastery": 1,
-      "stateVersion": 38,
+      "stateVersion": 40,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -334,18 +336,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 13.2,
-    "learner": 15.8
+    "coach": 13.1,
+    "learner": 16
    }
   },
   {
-   "index": 79,
-   "conversation": 17,
+   "index": 74,
+   "conversation": 13,
    "step": "continue",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "**Dein aktives Lernziel: Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen**\n\nEs geht darum, wie ein Parameter den Graphen verändert, wenn eine Exponentialfunktion mit einem Polynom verknüpft ist: durch Addition, Multiplikation oder Verkettung.\n\nEin Beispiel ist eine Zuflussrate $f_k(t)=t\\,e^{-kt}$ mit $t\\ge0$ (in Stunden) und Dämpfung $k>0$. Der Faktor $t$ treibt die Rate nach oben, $e^{-kt}$ drückt sie nach unten. Mit Produkt- und Kettenregel folgt:\n\n$$f_k'(t)=e^{-kt}\\,(1-kt)$$\n\nDa $e^{-kt}$ immer positiv ist, entscheidet allein die Klammer über das Vorzeichen. Der Gipfel liegt also bei $t=\\tfrac1k$: Je stärker die Dämpfung, desto früher kommt er.\n\n**Jetzt du.** Für $t\\ge0$ und $k>0$ gilt $f_k(t)=t^2e^{-kt}$.\n\n1. Beschreibe die Nullstellen, den Gipfel und das Verhalten für große Zeiten. Leite den Verlauf und den Grenzwert her. Du darfst verwenden, dass eine fallende Exponentialfunktion $e^{-kt}$ jede feste Potenz von $t$ im Produkt gegen null zieht.\n2. Für welche Dämpfung $k$ ist die Rate gerade am Ende des Zeitfensters von $t=0$ bis $t=11$ am größten und hat dort eine waagerechte Tangente?\n3. Vergleiche diese Kurve mit jeder stärker gedämpften Kurve bei derselben positiven Zeit und begründe den Vergleich.\n\nSchreib deinen Lösungsweg so auf, wie du ihn dir denkst. Wenn du lieber erst Fragen klären oder eine Erklärung haben möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+    "**Dein aktives Lernziel: Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen**\n\nDie Leitfrage dabei ist: **Wie verändert ein Parameter den Graphen, und woran erkennt man das am Term und an den Ableitungen?** Bei einer Zuflussrate wie \\(t\\,e^{-kt}\\) wächst zum Beispiel der Faktor \\(t\\), während \\(e^{-kt}\\) dämpft. Der Parameter \\(k\\) entscheidet mit, wann die Dämpfung die Oberhand gewinnt.\n\n**Deine Aufgabe: Der Gipfel am Ende des Zeitfensters**\n\nFür \\(t\\ge0\\) und \\(k>0\\) gilt \\(f_k(t)=t^2e^{-kt}\\).\n\n1. Beschreibe Nullstellen, Gipfel und Verhalten für große Zeiten. Leite den Verlauf her.\n2. Für welche Dämpfung \\(k\\) ist die Rate gerade am Ende des Zeitfensters von \\(t=0\\) bis \\(t=11\\) am größten und hat dort eine waagerechte Tangente?\n3. Vergleiche diese Kurve mit jeder stärker gedämpften Kurve bei derselben positiven Zeit und begründe den Vergleich.\n\nDu darfst verwenden, dass \\(t^2e^{-kt}\\) für \\(k>0\\) und \\(t\\to\\infty\\) gegen null geht.\n\nSchreib deinen Ansatz oder Rechenweg einfach hier auf, auch wenn er noch unvollständig ist. Wenn du lieber erst eine Erklärung mit einem Beispiel möchtest, sag Bescheid."
    ],
    "tools": [
     {
@@ -366,7 +368,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 38,
+      "stateVersion": 40,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -377,8 +379,10 @@
         "practice": false,
         "check": true
        },
-       "frontierGoalIds": [],
-       "offered": 0
+       "frontierGoalIds": [
+        "36e0de23-1e3b-5c69-888f-e5e19e79cbbe"
+       ],
+       "offered": 6
       }
      }
     },
@@ -387,7 +391,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
-      "expectedStateVersion": 38,
+      "expectedStateVersion": 40,
       "language": "de"
      },
      "outcome": {
@@ -407,52 +411,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.8
+    "coach": 13
    }
   },
   {
-   "index": 80,
-   "conversation": 17,
+   "index": 75,
+   "conversation": 13,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Verlauf**\n\n*Nullstellen:* $t^2e^{-kt}=0$ gilt nur bei $t=0$, weil $e^{-kt}>0$ ist. Es ist eine doppelte Nullstelle.\n\n*Ableitung* mit Produkt- und Kettenregel:\n$$f_k'(t)=2t\\,e^{-kt}+t^2\\cdot(-k)e^{-kt}=t\\,e^{-kt}(2-kt)$$\n\n$f_k'(t)=0$ gilt bei $t=0$ und $t=\\frac2k$. Für $t>0$ ist $t\\,e^{-kt}>0$, also entscheidet $2-kt$:\n- für $0<t<\\frac2k$ ist $f_k'>0$, die Kurve steigt,\n- für $t>\\frac2k$ ist $f_k'<0$, die Kurve fällt.\n\nDer Gipfel ist also bei $t=\\frac2k$ mit dem Wert $f_k\\!\\left(\\frac2k\\right)=\\frac{4}{k^2}e^{-2}=\\frac{4}{k^2e^2}$. Bei $t=0$ liegt ein Minimum mit Wert 0 und waagerechter Tangente, denn sonst ist $f_k>0$.\n\n*Große Zeiten:* $e^{-kt}$ zieht $t^2$ gegen null, also $f_k(t)\\to0$. Die $t$-Achse ist waagerechte Asymptote.\n\nDie Rate startet also bei 0, steigt bis $t=\\frac2k$ und klingt dann gegen 0 ab.\n\n**2. Gipfel am Ende des Fensters**\n\n$\\frac2k=11$, also $k=\\frac{2}{11}$.\n\nProbe: $f'(11)=11e^{-2}\\left(2-\\frac{2}{11}\\cdot11\\right)=0$. Auf $[0;11]$ steigt die Kurve durchgehend, deshalb ist der Wert bei $t=11$ wirklich der größte. Er beträgt $121e^{-2}\\approx16{,}38$.\n\n**3. Vergleich mit stärkerer Dämpfung**\n\nSei $k>\\frac2{11}$ und $t>0$. Dann ist $-kt<-\\frac2{11}t$, und weil die e-Funktion streng wachsend ist, gilt $e^{-kt}<e^{-2t/11}$. Multiplizieren mit $t^2>0$ erhält das Zeichen:\n$$f_k(t)<f_{2/11}(t)$$\n\nJede stärker gedämpfte Kurve liegt für $t>0$ also überall unter dieser Kurve. Nur bei $t=0$ sind beide gleich 0.",
+   "learner": "**1. Verlauf**\n\n- **Nullstellen:** \\(e^{-kt}\\) ist immer positiv, also ist \\(f_k(t)=0\\) nur für \\(t=0\\). Für \\(t>0\\) ist \\(f_k(t)>0\\).\n- **Ableitung** (Produkt- und Kettenregel):\n  \\(f_k'(t)=2t\\,e^{-kt}-kt^2e^{-kt}=t\\,e^{-kt}(2-kt)\\)\n- **Vorzeichen:** Waagerechte Tangenten gibt es bei \\(t=0\\) und \\(t=\\frac{2}{k}\\). Für \\(0<t<\\frac2k\\) ist \\(f_k'>0\\), für \\(t>\\frac2k\\) ist \\(f_k'<0\\).\n- **Gipfel:** Bei \\(t=\\frac2k\\) liegt also ein Hochpunkt mit \\(f_k\\!\\left(\\frac2k\\right)=\\frac{4}{k^2}e^{-2}=\\frac{4}{e^2k^2}\\).\n- **Verlauf:** Der Graph startet im Ursprung (dort Minimum), steigt bis zum Gipfel, fällt danach und geht für \\(t\\to\\infty\\) gegen 0. Je größer \\(k\\) ist, desto früher und niedriger ist der Gipfel.\n\n**2. Gipfel bei \\(t=11\\)**\n\nWaagerechte Tangente bei \\(t=11\\): \\(f_k'(11)=11e^{-11k}(2-11k)=0\\), also \\(k=\\frac{2}{11}\\).\n\nProbe: Auf \\(0<t<11\\) ist \\(f'>0\\), die Rate steigt also durchgehend und ist am Ende des Fensters am größten. Der Wert dort ist \\(121e^{-2}\\approx16{,}38\\).\n\n**3. Vergleich mit stärkerer Dämpfung**\n\nSei \\(k>\\frac{2}{11}\\) und \\(t>0\\). Dann ist \\(-kt<-\\frac{2}{11}t\\). Weil die e-Funktion streng wächst, gilt \\(e^{-kt}<e^{-2t/11}\\). Multiplizieren mit \\(t^2>0\\) ändert das Zeichen nicht:\n\n\\(f_k(t)<f_{2/11}(t)\\)\n\nJede stärker gedämpfte Kurve liegt also für alle \\(t>0\\) echt unter der Kurve mit \\(k=\\frac{2}{11}\\). Nur bei \\(t=0\\) treffen sich alle. Außerdem liegt ihr Gipfel wegen \\(\\frac2k<11\\) schon innerhalb des Zeitfensters.",
    "coach": [
-    "**Deine Lösung ist vollständig richtig.**\n\n- **Verlauf:** Ableitung, Vorzeichenwechsel, Gipfel bei $t=\\frac2k$ und Grenzwert hast du sauber begründet. Auch den Randpunkt $t=0$ als Minimum hast du richtig eingeordnet.\n- **Dämpfung:** Du hast nicht nur $k=\\frac2{11}$ berechnet, sondern auch begründet, warum dort im Fenster wirklich der größte Wert liegt.\n- **Vergleich:** Dein Argument über die strenge Monotonie der e-Funktion gilt für jede positive Zeit.\n\nDamit ist diese Aufgabe abgeschlossen. Du hast gezeigt, wie der Parameter bei einer **Multiplikation** von Polynom und Exponentialfunktion wirkt.\n\nFür das ganze Lernziel fehlen noch die beiden anderen Verknüpfungen, **Addition** und **Verkettung**. Wollen wir damit weitermachen, oder hast du erst noch eine Frage?"
-   ],
-   "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 7.3,
-    "learner": 7.9
-   }
-  },
-  {
-   "index": 81,
-   "conversation": 17,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "weiter",
-   "coach": [
-    "Hier ist die nächste Aufgabe zu den beiden fehlenden Verknüpfungen.\n\n**A) Addition:** Für $x\\in\\mathbb{R}$ und $a>0$ gilt $h_a(x)=e^{x}-ax$.\n\n1. Untersuche, wie sich $h_a$ für $x\\to\\infty$ und $x\\to-\\infty$ verhält.\n2. Bestimme den Extrempunkt und seine Art.\n3. Für welches $a$ berührt der Graph die $x$-Achse? Was passiert bei kleineren und bei größeren $a$ mit der Anzahl der Nullstellen?\n\n**B) Verkettung:** Für $x\\in\\mathbb{R}$ und $a\\in\\mathbb{R}$ gilt $g_a(x)=e^{x^2-2ax}$.\n\n1. Wo liegt der Extrempunkt, welche Art hat er, und wie wandert er, wenn sich $a$ ändert?\n2. Wie verändert ein größeres $a$ den Funktionswert an einer festen Stelle $x$? Unterscheide nach dem Vorzeichen von $x$.\n3. Nun sei nur $x\\ge0$ zugelassen. Wo nimmt $g_a$ für $a<0$ den kleinsten Wert an, und warum?\n\nBegründe deine Schritte wie eben. Du kannst beide Teile zusammen schicken oder mit A anfangen."
+    "**Alles richtig und sauber begründet.** Besonders gut ist, dass du nach \\(f_k'(11)=0\\) noch über das Vorzeichen geprüft hast, dass bei \\(t=11\\) wirklich der größte Wert des Fensters liegt. Auch der Vergleich über die Monotonie der e-Funktion passt genau.\n\nDamit hast du die Verknüpfung durch **Multiplikation** gezeigt. Zum Lernziel gehören noch **Addition** und **Verkettung**.\n\n**Nächste Aufgabe**\n\n**a) Addition:** Für \\(x\\in\\mathbb{R}\\) und \\(a>0\\) gilt \\(s_a(x)=e^x-a\\,x\\).\nUntersuche die Extrempunkte. Wie wandert der Tiefpunkt, wenn \\(a\\) wächst, sowohl in der Stelle als auch im Funktionswert? Für welche \\(a\\) hat der Graph Nullstellen?\n\n**b) Verkettung:** Für \\(x\\ge0\\) und \\(a\\in\\mathbb{R}\\) gilt \\(h_a(x)=e^{x^2-2ax}\\).\nWo nimmt \\(h_a\\) seinen kleinsten Wert an, und wie groß ist er? Unterscheide dabei nach \\(a\\). Wie verändert ein größeres \\(a\\) den Graphen an einer festen Stelle \\(x>0\\)?\n\nBegründe jeweils am Term oder an der Ableitung."
    ],
    "tools": [],
    "order": [
@@ -464,18 +433,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.5,
-    "learner": 1.8
+    "coach": 7.7,
+    "learner": 8
    }
   },
   {
-   "index": 82,
-   "conversation": 17,
+   "index": 76,
+   "conversation": 13,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A) Addition: $h_a(x)=e^x-ax$, $a>0$**\n\n**1. Randverhalten**\n- $x\\to\\infty$: $h_a(x)=e^x\\left(1-a\\,x\\,e^{-x}\\right)$. Weil $x\\,e^{-x}\\to0$, geht die Klammer gegen 1, also $h_a(x)\\to\\infty$.\n- $x\\to-\\infty$: $e^x\\to0$ und $-ax\\to\\infty$, also auch $h_a(x)\\to\\infty$. Der Graph nähert sich der Geraden $y=-ax$.\n\n**2. Extrempunkt**\n$h_a'(x)=e^x-a=0$ ergibt $x=\\ln a$. Wegen $h_a''(x)=e^x>0$ ist das ein Tiefpunkt, und zwar der globale:\n$$T\\big(\\ln a \\mid a(1-\\ln a)\\big)$$\n\n**3. Nullstellen**\nBerühren heißt, dass der Tiefpunkt auf der $x$-Achse liegt: $a(1-\\ln a)=0$. Wegen $a>0$ folgt $\\ln a=1$, also $a=e$ mit Berührpunkt bei $x=1$.\n- $0<a<e$: Das Minimum ist positiv, es gibt keine Nullstelle.\n- $a=e$: genau eine (doppelte) Nullstelle.\n- $a>e$: Das Minimum ist negativ und beide Ränder gehen gegen $\\infty$. Nach dem Zwischenwertsatz und wegen der Monotonie links und rechts von $\\ln a$ gibt es genau zwei Nullstellen.\n\n**B) Verkettung: $g_a(x)=e^{x^2-2ax}$**\n\n**1. Extrempunkt**\nKettenregel: $g_a'(x)=(2x-2a)\\,e^{x^2-2ax}$. Der e-Term ist positiv, also wechselt $g_a'$ bei $x=a$ von negativ zu positiv. Das ist ein globaler Tiefpunkt $T(a\\mid e^{-a^2})$.\nWächst $a$, wandert er nach rechts auf der Kurve $y=e^{-x^2}$: Er steigt bis $a=0$ (Höhe 1) und sinkt danach wieder.\n\n**2. Fester Wert $x$, größeres $a$**\nDer Exponent $x^2-2ax$ hängt linear von $a$ ab, mit der Steigung $-2x$. Die e-Funktion ist streng wachsend, also gilt:\n- $x>0$: Der Funktionswert wird kleiner.\n- $x<0$: Der Funktionswert wird größer.\n- $x=0$: Er bleibt immer 1.\n\n**3. $x\\ge0$ und $a<0$**\nFür $x\\ge0$ ist $x-a>0$, also $g_a'(x)>0$. Die Funktion steigt streng, der kleinste Wert liegt daher am Rand: $g_a(0)=1$. Der Tiefpunkt bei $x=a<0$ gehört nicht zum Definitionsbereich. Am Rand ist die Tangente auch nicht waagerecht, denn $g_a'(0)=-2a>0$.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**a) Addition: \\(s_a(x)=e^x-ax\\), \\(a>0\\)**\n\n- **Ableitungen:** \\(s_a'(x)=e^x-a\\) und \\(s_a''(x)=e^x>0\\).\n- **Extrempunkt:** \\(s_a'(x)=0\\) gilt nur für \\(x=\\ln a\\). Wegen \\(s_a''>0\\) ist das ein Tiefpunkt, und zwar der einzige Extrempunkt: \\(T\\big(\\ln a \\mid a(1-\\ln a)\\big)\\).\n- **Wanderung der Stelle:** \\(\\ln a\\) wächst mit \\(a\\), der Tiefpunkt wandert also nach rechts.\n- **Wanderung des Werts:** Ich leite \\(m(a)=a-a\\ln a\\) nach \\(a\\) ab: \\(m'(a)=1-\\ln a-1=-\\ln a\\). Für \\(0<a<1\\) steigt der Tiefpunkt, bei \\(a=1\\) ist er am höchsten (Wert 1), für \\(a>1\\) sinkt er.\n- **Nullstellen:** Für \\(x\\to\\pm\\infty\\) geht \\(s_a(x)\\to\\infty\\). Es kommt also auf das Vorzeichen von \\(a(1-\\ln a)\\) an. Wegen \\(a>0\\) entscheidet \\(1-\\ln a\\):\n  - \\(0<a<e\\): keine Nullstelle\n  - \\(a=e\\): genau eine, bei \\(x=1\\) (Probe: \\(e^1-e\\cdot1=0\\))\n  - \\(a>e\\): zwei Nullstellen, eine links und eine rechts von \\(\\ln a\\)\n\n**b) Verkettung: \\(h_a(x)=e^{x^2-2ax}\\), \\(x\\ge0\\)**\n\nDie äußere e-Funktion wächst streng, also ist \\(h_a\\) dort am kleinsten, wo der Exponent \\(u(x)=x^2-2ax=(x-a)^2-a^2\\) am kleinsten ist.\n\n- **\\(a>0\\):** Minimum bei \\(x=a\\) mit \\(h_a(a)=e^{-a^2}\\).\n- **\\(a\\le0\\):** \\(u'(x)=2x-2a>0\\) für \\(x>0\\), also steigt \\(h_a\\). Das Minimum liegt am Rand \\(x=0\\) mit \\(h_a(0)=1\\).\n\n**Größeres \\(a\\) bei festem \\(x>0\\):** Der Exponent \\(x^2-2ax\\) wird kleiner, weil \\(-2x<0\\) ist. Damit wird auch \\(h_a(x)\\) kleiner, der Graph liegt für \\(x>0\\) tiefer. Bei \\(x=0\\) gehen alle Kurven durch \\((0\\mid1)\\). Für positive \\(a\\) wandert der Tiefpunkt mit wachsendem \\(a\\) nach rechts und nach unten.",
    "coach": [
-    "**Alles richtig.** Nach meiner Einschätzung hast du dieses Lernziel erreicht, und es ist jetzt gespeichert.\n\n- **Addition:** Randverhalten, globaler Tiefpunkt und alle drei Fälle für die Nullstellen sind sauber begründet. Bei $a>e$ sicherst du auch ab, dass es *genau* zwei sind.\n- **Verkettung:** Du hast die Wanderung des Tiefpunkts auf $y=e^{-x^2}$ gezeigt und die Vorzeichen von $x$ richtig unterschieden.\n- **Eingeschränkter Bereich:** Du hast erkannt, dass der Randwert bei $x=0$ das Minimum ist, obwohl die Tangente dort nicht waagerecht ist.\n\nZusammen mit der Aufgabe zu $t^2e^{-kt}$ sind damit Multiplikation, Addition und Verkettung abgedeckt.\n\nAls nächstes Thema folgen **Integrale bei verknüpften Exponential- und ganzrationalen Funktionen**. Wollen wir damit weitermachen, oder möchtest du erst noch Fragen zum bisherigen Stoff klären?"
+    "**Alles korrekt. Das Lernziel „Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen“ ist damit gemeistert und gespeichert.**\n\n- **Addition:** Du hast nicht nur den Tiefpunkt bestimmt, sondern auch seinen Wert \\(m(a)\\) als Funktion von \\(a\\) untersucht. Daraus folgt die Fallunterscheidung für die Nullstellen mit der Grenze \\(a=e\\) sauber.\n- **Verkettung:** Du hast die Monotonie der e-Funktion genutzt, um alles auf den Exponenten zurückzuführen. Auch den Randfall \\(a\\le0\\) hast du richtig behandelt.\n\nEine kleine Präzisierung zu a): Dass es für \\(a>e\\) wirklich zwei Nullstellen sind, folgt aus drei Dingen zusammen. Der Tiefpunkt liegt unter null, \\(s_a\\) geht auf beiden Seiten gegen \\(+\\infty\\), und \\(s_a\\) ist links und rechts von \\(\\ln a\\) streng monoton. Die ersten beiden hast du genannt, die Monotonie sichert, dass es auf jeder Seite genau eine ist.\n\nMöchtest du zum nächsten Thema weitergehen, oder hast du noch Fragen zu diesem?"
    ],
    "tools": [
     {
@@ -483,7 +452,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
-      "expectedStateVersion": 38,
+      "expectedStateVersion": 40,
       "language": "de"
      },
      "outcome": {
@@ -491,7 +460,7 @@
       "status": "SUCCESS",
       "savedGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
       "savedMastery": 1,
-      "stateVersion": 39,
+      "stateVersion": 41,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -519,18 +488,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.5,
-    "learner": 9.9
+    "coach": 9.4,
+    "learner": 8.8
    }
   },
   {
-   "index": 83,
-   "conversation": 17,
+   "index": 77,
+   "conversation": 13,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest und die jetzige Sitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“.\n\nBis zum nächsten Mal und schöne Weihnachtstage!"
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg von heute ist gespeichert.\n\nWenn du weitermachen möchtest und diese Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald und schöne Feiertage!"
    ],
    "tools": [],
    "order": [
@@ -542,17 +511,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.7
+    "coach": 1.9
    }
   },
   {
-   "index": 84,
-   "conversation": 18,
+   "index": 78,
+   "conversation": 14,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Integrale bei verknüpften Exponential- und ganzrationalen Funktionen berechnen\n\nDie Frage dahinter: **Wie viel Wasser kommt in der ersten Stunde an**, wenn es mit der Rate $f(t)=t\\,e^{-t}$ Liter pro Stunde zufließt ($t$ in Stunden)?\n\nDie Menge ist $\\int_0^1 t\\,e^{-t}\\,\\mathrm dt$, dafür brauchst du eine Stammfunktion. Ein naheliegender Versuch ist $F(t)=-t\\,e^{-t}$.\n\n**Deine erste Idee:** Leite diesen Versuch ab. Was passt noch nicht zu $f(t)$, und wie könntest du $F$ ändern, damit es passt?\n\nEine grobe Vermutung reicht. Wenn dir das neu ist, erkläre ich es dir an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits allein gelöst hast."
+    "Dein aktives Lernziel: Integrale bei verknüpften Exponential- und ganzrationalen Funktionen berechnen\n\nEs geht darum, aus einer Rate eine Menge zu bestimmen, etwa wie viel von einem Stoff in einem Zeitraum im Körper ankommt. Wichtig ist dabei, deine Stammfunktion durch Ableiten nachzuweisen.\n\n**Aufnahme in einem Zeitfenster**\n\nIm Modell gelangt ein Stoff mit der Rate\n\n$$r_k(t)=(8t+6)\\,e^{-kt}$$\n\nin Milligramm pro Stunde in den Körper. Die Zeit $t\\ge0$ zählt Stunden, $k>0$ ist fest.\n\nFür $k=4$:\n\n1. Finde eine Stammfunktion.\n2. Weise sie durch Ableiten nach.\n3. Berechne die Menge, die vom Ende der ersten bis zum Ende der dritten Stunde aufgenommen wird.\n\nSchick mir deinen Rechenweg, auch gern erst einmal nur deinen Ansatz. Wenn du unsicher bist oder lieber zuerst ein erklärtes Beispiel möchtest, sag einfach Bescheid."
    ],
    "tools": [
     {
@@ -573,7 +542,7 @@
      },
      "outcome": {
       "ok": true,
-      "stateVersion": 39,
+      "stateVersion": 41,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -584,8 +553,10 @@
         "practice": false,
         "check": true
        },
-       "frontierGoalIds": [],
-       "offered": 0
+       "frontierGoalIds": [
+        "36e0de23-1e3b-5c69-888f-e5e19e79cbbe"
+       ],
+       "offered": 6
       }
      }
     },
@@ -594,7 +565,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
-      "expectedStateVersion": 39,
+      "expectedStateVersion": 41,
       "language": "de"
      },
      "outcome": {
@@ -614,40 +585,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.7
+    "coach": 11.5
    }
   },
   {
-   "index": 85,
-   "conversation": 18,
+   "index": 79,
+   "conversation": 14,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Beim Ableiten mit der Produktregel bekomme ich $F'(t)=-e^{-t}+t\\,e^{-t}$, also ist ein $-e^{-t}$ zu viel. Das könnte man ausgleichen, indem man noch $-e^{-t}$ an $F$ anhängt: $F(t)=-t\\,e^{-t}-e^{-t}$, denn die Ableitung von $-e^{-t}$ ist $+e^{-t}$ und dann bleibt genau $t\\,e^{-t}$ übrig.",
+   "learner": "Mein Ansatz ist F(t) = (at+b)·e^(−4t), weil beim Ableiten von „linear mal e-Funktion“ wieder diese Form herauskommt.\n\n**1. Stammfunktion**\n\nMit der Produktregel:\nF'(t) = a·e^(−4t) + (at+b)·(−4)·e^(−4t) = (−4at + a − 4b)·e^(−4t)\n\nKoeffizientenvergleich mit (8t+6):\n- −4a = 8, also a = −2\n- a − 4b = 6, also −2 − 4b = 6 und damit b = −2\n\nAlso ist **F(t) = (−2t − 2)·e^(−4t)**.\n\n**2. Nachweis durch Ableiten**\n\nF'(t) = −2·e^(−4t) + (−2t−2)·(−4)·e^(−4t)\n= (−2 + 8t + 8)·e^(−4t)\n= (8t+6)·e^(−4t) = r₄(t) ✓\n\n**3. Menge von t = 1 bis t = 3**\n\n∫₁³ r₄(t) dt = F(3) − F(1) = −8e^(−12) − (−4e^(−4)) = 4e^(−4) − 8e^(−12)\n\n≈ 0,07326 − 0,00005 = **0,0732 mg**\n\nKurzer Check: Die Rate ist immer positiv, also passt das positive Ergebnis. Bei t = 1 ist die Rate 14e^(−4) ≈ 0,26 mg/h und fällt dann schnell ab, deshalb ist eine kleine Menge plausibel.",
    "coach": [
-    "Richtig, und den entscheidenden Schritt hast du selbst gefunden. Mit $F(t)=-t\\,e^{-t}-e^{-t}=-(t+1)\\,e^{-t}$ ist\n\n$$F'(t)=-e^{-t}+t\\,e^{-t}+e^{-t}=t\\,e^{-t}=f(t).$$\n\nJetzt fehlt noch, mit einer Stammfunktion eine Menge auszurechnen. Probier das an einem neuen Fall:\n\n**Aufnahme in einem Zeitfenster**\n\nIm Modell gelangt ein Stoff mit der Rate $r_k(t)=(8t+6)\\,e^{-kt}$ in Milligramm pro Stunde in den Körper. Die Zeit $t\\ge0$ zählt Stunden, $k>0$ ist fest.\n\nFür $k=4$:\n1. Finde eine Stammfunktion.\n2. Weise sie durch Ableiten nach.\n3. Berechne die Menge, die vom Ende der ersten bis zum Ende der dritten Stunde aufgenommen wird."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
-    "masteredBlockGoals": 1,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 4.5,
-    "learner": 3.4
-   }
-  },
-  {
-   "index": 86,
-   "conversation": 18,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**1. Stammfunktion**\n\nWie beim letzten Mal bleibt beim Ableiten der e-Term erhalten, deshalb setze ich $F(t)=(at+b)\\,e^{-4t}$ an.\n\n$F'(t)=a\\,e^{-4t}-4(at+b)\\,e^{-4t}=(-4at+a-4b)\\,e^{-4t}$\n\nVergleich mit $(8t+6)\\,e^{-4t}$:\n- $-4a=8$, also $a=-2$\n- $a-4b=6$, also $-4b=8$ und $b=-2$\n\nDamit ist $F(t)=-(2t+2)\\,e^{-4t}$.\n\n**2. Nachweis durch Ableiten**\n\n$F'(t)=-2\\,e^{-4t}+(-(2t+2))\\cdot(-4)\\,e^{-4t}=(-2+8t+8)\\,e^{-4t}=(8t+6)\\,e^{-4t}=r_4(t)$ ✓\n\n**3. Menge von $t=1$ bis $t=3$**\n\n$\\int_1^3 r_4(t)\\,\\mathrm dt=F(3)-F(1)=-8e^{-12}-(-4e^{-4})=4e^{-4}-8e^{-12}$\n\n$\\approx 0{,}07326-0{,}00005=0{,}07321$\n\nEs werden also etwa $0{,}073$ mg aufgenommen. Das Ergebnis ist positiv, was zur positiven Rate passt. Es ist auch klein, weil $e^{-4t}$ ab $t=1$ schon fast abgeklungen ist.\n\nDas ist meine vollständige Abgabe.",
-   "coach": [
-    "Alles stimmt: Ansatz, Koeffizientenvergleich, Nachweis mit der Produktregel und das Ergebnis $4e^{-4}-8e^{-12}\\approx0{,}073$ mg. Dein Ansatz $(at+b)\\,e^{-4t}$ hat die passende Stammfunktion direkt geliefert, und du hast auch geprüft, ob das Ergebnis plausibel ist.\n\n**Aus meiner Sicht beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.**\n\nAls Nächstes käme die Prüfungsaufgabe **„Wann kommt mehr Wirkstoff an?“** (12 Punkte). Du bearbeitest sie allein und gibst einmal alles zusammen ab, Rückmeldung gibt es erst danach.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum letzten Thema bleiben?"
+    "**Alles richtig, das Lernziel ist damit gemeistert und gespeichert.** 🎉\n\n- **Ansatz und Koeffizientenvergleich:** Du hast die passende Form gewählt und begründet, und $a=b=-2$ stimmt.\n- **Nachweis:** Mit der Produktregel kommt genau die ganze Rate $(8t+6)e^{-4t}$ heraus.\n- **Menge:** $F(3)-F(1)=4e^{-4}-8e^{-12}\\approx 0{,}0732$ mg, mit richtigen Grenzen und Einheit.\n- **Plausibilitätscheck:** Gut, dass du Vorzeichen und Größenordnung geprüft hast.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wann kommt mehr Wirkstoff an?“** (15 Punkte). Sie baut auf genau diesem Thema auf. Du bearbeitest sie allein und gibst einmal alles zusammen ab, Rückmeldung gibt es erst danach.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch bei Fragen zum bisherigen Thema bleiben?"
    ],
    "tools": [
     {
@@ -655,7 +603,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
-      "expectedStateVersion": 39,
+      "expectedStateVersion": 41,
       "language": "de"
      },
      "outcome": {
@@ -663,11 +611,11 @@
       "status": "SUCCESS",
       "savedGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
       "savedMastery": 1,
-      "stateVersion": 40,
+      "stateVersion": 42,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "9d65098a-e993-5873-9659-2601901263fb",
+       "activeGoalId": "9178e879-f471-5781-a207-e980c9777f04",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -686,53 +634,53 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "9d65098a-e993-5873-9659-2601901263fb",
+    "activeGoalId": "9178e879-f471-5781-a207-e980c9777f04",
     "masteredBlockGoals": 2,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.4,
-    "learner": 6
+    "coach": 8.9,
+    "learner": 5.6
    }
   },
   {
-   "index": 87,
-   "conversation": 18,
+   "index": 80,
+   "conversation": 14,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Wann kommt mehr Wirkstoff an?\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nBei einer Modellrechnung zur Wirkstoffaufnahme beginnt die Uhr mitten im Vorgang. Für die Zeit $t\\ge0$ in Minuten beträgt die Aufnahmerate $r_k(t)=(t+5)e^{-kt}$ Milligramm pro Minute. Die Dämpfung $k>0$ hat die Einheit $1/\\mathrm{min}$.\n\n**A.** Für eine Einstellung liegt die höchste Rate sieben Minuten nach dem Start der Uhr. Rekonstruiere die Dämpfung und erkläre, wie sich die Gipfelzeit bei stärkerer Dämpfung verändert und ab welchem $k$ der Gipfel am Rand liegt.\n\n**B.** Die Rate bei doppelter Dämpfung wird für einen Vergleich dreifach vergrößert angezeigt, also als $3r_{2k}(t)$. Wann fällt diese Anzeige erstmals auf die Hälfte von $r_k(t)$? Jemand behauptet: In jedem Zeitfenster danach ist die tatsächlich aufgenommene Menge bei doppelter Dämpfung kleiner als $20$ Prozent der Menge bei einfacher Dämpfung $k$. Die Vergrößerung der Anzeige zählt dabei nicht mit. Beurteile das für alle solchen Zeitfenster und begründe.\n\n**C.** Für die seit dem Start der Uhr aufgenommene Menge wird $G_k(t)=(5-(t+5)e^{-kt})/k$ vorgeschlagen. Korrigiere das Mengenmodell. Weise durch Ableiten nach, dass es die ursprüngliche Rate liefert, und prüfe den Startwert.\n\n**D.** Für einen Vergleich gilt nun $k=\\ln(2)/13$. In welchem der ersten beiden aufeinanderfolgenden Abschnitte von je $13$ Minuten wird mehr aufgenommen, und um wie viel? Begründe rechnerisch. Du darfst $\\ln(2)\\approx0{,}6931$ verwenden.\n\n---\n\nBearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab, getippt oder als gut lesbares Foto. Hinweise und Rückmeldung zu einzelnen Teilen gibt es erst nach der Bewertung."
+    "Dein aktives Lernziel: Wann kommt mehr Wirkstoff an?\n\n**Prüfungsaufgabe, maximal 15 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Rückmeldung bekommst du erst danach.\n\n---\n\nBei einer Modellrechnung zur Wirkstoffaufnahme beginnt die Uhr mitten im Vorgang. Für die Zeit $t\\ge0$ in Minuten beträgt die Aufnahmerate $r_k(t)=(t+5)e^{-kt}$ Milligramm pro Minute. Die Dämpfung $k>0$ hat die Einheit $1/\\mathrm{min}$.\n\n**A.** Für eine Einstellung liegt die höchste Rate sieben Minuten nach dem Start der Uhr. Rekonstruiere die Dämpfung und erkläre, wie sich die Gipfelzeit bei stärkerer Dämpfung verändert und ab welchem $k$ der Gipfel am Rand liegt.\n\n**B.** Die Rate bei doppelter Dämpfung wird für einen Vergleich dreifach vergrößert angezeigt, also als $3r_{2k}(t)$. Wann fällt diese Anzeige erstmals auf die Hälfte von $r_k(t)$? Jemand behauptet: In jedem Zeitfenster danach ist die tatsächlich aufgenommene Menge bei doppelter Dämpfung kleiner als $20$ Prozent der Menge bei einfacher Dämpfung $k$. Die Vergrößerung der Anzeige zählt dabei nicht mit. Beurteile das für alle solchen Zeitfenster und begründe.\n\n**C.** Für die seit dem Start der Uhr aufgenommene Menge wird $G_k(t)=(5-(t+5)e^{-kt})/k$ vorgeschlagen. Korrigiere das Mengenmodell. Weise durch Ableiten nach, dass es die ursprüngliche Rate liefert, und prüfe den Startwert.\n\n**D.** Für einen Vergleich gilt nun $k=\\ln(2)/13$. In welchem der ersten beiden aufeinanderfolgenden Abschnitte von je $13$ Minuten wird mehr aufgenommen, und um wie viel? Begründe rechnerisch. Du darfst $\\ln(2)\\approx0{,}6931$ verwenden.\n\n**E.** Für die ersten drei Minuten nach dem Start der Uhr rechnet ein Anzeigegerät mit der vereinfachten Rate $p_k(t)=(t+5)(1-kt)$. Es ist für Dämpfungen mit $0<k<\\frac13$ gedacht.\n- Gib die Menge, die es für diese drei Minuten anzeigt, als Term in $k$ an.\n- Einmal zeigt es $18{,}24$ Milligramm an. Welche Dämpfung war eingestellt?\n- Um wie viel Milligramm ändert sich die Anzeige, wenn $k$ um $0{,}01$ je Minute größer ist als eben bestimmt?\n- Zeigt das Gerät mehr oder weniger an, als bei derselben Dämpfung mit der Rate $r_k(t)$ in diesen drei Minuten aufgenommen wird? Begründe das für alle diese Dämpfungen, ohne die bei der Rate $r_k(t)$ aufgenommene Menge auszurechnen. Du darfst verwenden, dass $e^{-x}>1-x$ für alle $x>0$ gilt."
    ],
    "tools": [],
    "order": [
     "coach"
    ],
    "state": {
-    "activeGoalId": "9d65098a-e993-5873-9659-2601901263fb",
+    "activeGoalId": "9178e879-f471-5781-a207-e980c9777f04",
     "masteredBlockGoals": 2,
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.1,
+    "coach": 7.2,
     "learner": 1.8
    }
   },
   {
-   "index": 88,
-   "conversation": 18,
+   "index": 81,
+   "conversation": 14,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A. Dämpfung rekonstruieren**\n\n$r_k'(t)=e^{-kt}-k(t+5)e^{-kt}=(1-k(t+5))\\,e^{-kt}$\n\nWegen $e^{-kt}>0$ ist $r_k'(t)=0$ genau für $t^*=\\frac1k-5$. Davor ist $r_k'>0$, danach $r_k'<0$, also liegt dort ein Maximum.\n\n$\\frac1k-5=7$ ergibt $k=\\frac1{12}$ pro Minute.\n\n- Bei stärkerer Dämpfung wird $\\frac1k$ kleiner, der Gipfel kommt also früher (solange $k<\\frac15$).\n- Für $k=\\frac15$ ist $t^*=0$, ab da liegt der Gipfel am Rand. Für $k>\\frac15$ ist $r_k'(t)<0$ für alle $t\\ge0$, das Maximum bleibt also bei $t=0$.\n\n**B. Vergleich der Anzeige**\n\n$3(t+5)e^{-2kt}=\\frac12(t+5)e^{-kt}$\n\nWegen $t+5>0$ und $e^{-kt}>0$ darf ich teilen: $e^{-kt}=\\frac16$, also $t=\\frac{\\ln 6}{k}$.\n\nDas Verhältnis Anzeige zu $r_k$ ist $3e^{-kt}$. Es startet bei $3$ und fällt streng monoton, also ist die Hälfte bei $t=\\frac{\\ln6}{k}$ erstmals erreicht.\n\nDie Behauptung **stimmt**: Ohne Vergrößerung ist $\\frac{r_{2k}(t)}{r_k(t)}=e^{-kt}$. Für $t\\ge\\frac{\\ln6}{k}$ gilt also $r_{2k}(t)\\le\\frac16 r_k(t)$. Für jedes Fenster $[a;b]$ mit $\\frac{\\ln6}{k}\\le a<b$ folgt\n\n$\\int_a^b r_{2k}\\,dt\\le\\frac16\\int_a^b r_k\\,dt<0{,}2\\int_a^b r_k\\,dt$,\n\nweil $\\int_a^b r_k\\,dt>0$ und $\\frac16<\\frac15$ ist.\n\n**C. Mengenmodell korrigieren**\n\nAbleiten des Vorschlags: $G_k'(t)=\\left(t+5-\\frac1k\\right)e^{-kt}$. Das ist nicht $r_k$, es fehlt $\\frac1k e^{-kt}$.\n\nAnsatz $(at+b)e^{-kt}$ mit Ableitung $(-kat+a-kb)e^{-kt}$. Vergleich ergibt $a=-\\frac1k$ und $b=-\\frac5k-\\frac1{k^2}$. Die Konstante wähle ich so, dass $G_k(0)=0$ ist:\n\n$G_k(t)=\\frac5k+\\frac1{k^2}-\\left(\\frac{t+5}{k}+\\frac1{k^2}\\right)e^{-kt}$\n\nNachweis: $G_k'(t)=-\\frac1k e^{-kt}+\\left(t+5+\\frac1k\\right)e^{-kt}=(t+5)e^{-kt}$ ✓\n\nStartwert: $G_k(0)=\\frac5k+\\frac1{k^2}-\\frac5k-\\frac1{k^2}=0$ ✓\n\n**D. Vergleich der 13-Minuten-Abschnitte**\n\nMit $c=\\frac1k=\\frac{13}{\\ln2}\\approx18{,}756$ ist $e^{-13k}=\\frac12$, $e^{-26k}=\\frac14$ und $G(t)=c\\,\\big(5+c-(t+5+c)e^{-kt}\\big)$.\n\n- $G(0)=0$\n- $G(13)=c\\left(5+c-\\frac{18+c}{2}\\right)=\\frac{c(c-8)}{2}$\n- $G(26)=c\\left(5+c-\\frac{31+c}{4}\\right)=\\frac{c(3c-11)}{4}$\n\n1. Abschnitt: $\\frac{c(c-8)}{2}\\approx100{,}87$ mg\n\n2. Abschnitt: $G(26)-G(13)=\\frac{c(c+5)}{4}\\approx111{,}39$ mg\n\nDifferenz: $\\frac{c(c+5)}{4}-\\frac{c(c-8)}{2}=\\frac{c(21-c)}{4}\\approx10{,}52$ mg. Wegen $c<21$ ist sie positiv.\n\nIm **zweiten** Abschnitt wird also etwa $10{,}5$ mg mehr aufgenommen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**A. Dämpfung rekonstruieren**\n\nr_k'(t) = e^(−kt) − k(t+5)e^(−kt) = (1 − k(t+5))·e^(−kt)\n\nWegen e^(−kt) > 0 ist r_k'(t) = 0 genau für t = 1/k − 5. Dort wechselt die Ableitung von + nach −, also ist es ein Maximum.\n\n- 1/k − 5 = 7 ⇒ **k = 1/12 pro Minute**\n- Bei stärkerer Dämpfung wird 1/k kleiner, der Gipfel kommt also **früher**.\n- 1/k − 5 ≤ 0 gilt für **k ≥ 1/5**. Dann liegt der Gipfel am Rand t = 0. Für k = 1/5 ist dort r' = 0, für k > 1/5 ist r' < 0 für alle t ≥ 0, die Rate fällt also von Anfang an.\n\n**B. Vergleich mit doppelter Dämpfung**\n\n3(t+5)e^(−2kt) = ½·(t+5)e^(−kt)\nTeilen durch (t+5)e^(−kt) > 0: 3e^(−kt) = ½, also e^(−kt) = 1/6 und **t = ln(6)/k**.\n\nDas Verhältnis 3r_(2k)/r_k = 3e^(−kt) fällt streng monoton, also ist das der erste und einzige Zeitpunkt.\n\n**Die Behauptung stimmt.** Für t ≥ ln(6)/k ist r_(2k)(t) = e^(−kt)·r_k(t) ≤ (1/6)·r_k(t).\nFür jedes Fenster [a; b] mit ln(6)/k ≤ a < b folgt:\n∫ r_(2k) dt ≤ (1/6)·∫ r_k dt < 0,2·∫ r_k dt,\nweil 1/6 < 1/5 und das Integral von r_k positiv ist.\n\n**C. Mengenmodell korrigieren**\n\nDer Vorschlag liefert G'(t) = (t + 5 − 1/k)·e^(−kt). Das ist nicht r_k, obwohl G(0) = 0 stimmt.\n\nAnsatz F(t) = (at+b)e^(−kt), also F'(t) = (−kat + a − kb)e^(−kt).\nKoeffizientenvergleich: −ka = 1 ⇒ a = −1/k; a − kb = 5 ⇒ b = −5/k − 1/k².\nMit G(0) = 0:\n\n**G_k(t) = 5/k + 1/k² − ((t+5)/k + 1/k²)·e^(−kt)**\n\nProbe: G_k'(t) = −(1/k)e^(−kt) + k·((t+5)/k + 1/k²)e^(−kt) = (−1/k + t + 5 + 1/k)e^(−kt) = (t+5)e^(−kt) ✓\nStartwert: G_k(0) = 5/k + 1/k² − 5/k − 1/k² = 0 ✓\n\n**D. Zwei Abschnitte von je 13 Minuten**\n\nMit k = ln(2)/13 ist e^(−13k) = ½ und e^(−26k) = ¼.\n\n- G(13) = 5/k + 1/k² − ½(18/k + 1/k²) = −4/k + 1/(2k²)\n- G(26) = 5/k + 1/k² − ¼(31/k + 1/k²) = −11/(4k) + 3/(4k²)\n- 2. Abschnitt: G(26) − G(13) = 5/(4k) + 1/(4k²)\n\n2. Abschnitt minus 1. Abschnitt: 21/(4k) − 1/(4k²) = (21k − 1)/(4k²)\n\nMit k ≈ 0,05332 ist 21k ≈ 1,120 > 1, die Differenz ist also positiv.\n**Im zweiten Abschnitt wird mehr aufgenommen, und zwar um etwa 10,5 mg.**\nKontrolle: erster Abschnitt ≈ 100,9 mg, zweiter ≈ 111,4 mg.\n\n**E. Vereinfachtes Anzeigegerät**\n\nMenge: ∫₀³ (t+5)(1−kt) dt = ∫₀³ (5 + t − 5kt − kt²) dt = 15 + 4,5 − 22,5k − 9k\n**P(k) = 19,5 − 31,5k** (in mg)\n\nDämpfung: 19,5 − 31,5k = 18,24 ⇒ 31,5k = 1,26 ⇒ **k = 0,04 pro Minute** (liegt im erlaubten Bereich).\n\nÄnderung: −31,5·0,01 = −0,315. Die Anzeige **sinkt um 0,315 mg**.\n\nVergleich: **Das Gerät zeigt weniger an.** Für 0 < t ≤ 3 ist x = kt > 0, also e^(−kt) > 1 − kt. Wegen t+5 > 0 folgt r_k(t) > p_k(t). Bei t = 0 sind beide gleich 5. Damit ist ∫₀³ r_k dt > ∫₀³ p_k dt für alle k mit 0 < k < 1/3. Für diese k ist außerdem 1 − kt > 0 auf [0; 3], die Geräterate bleibt also positiv.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung damit gemeistert, und sie ist so gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | $k=\\frac1{12}$ aus dem Maximum hergeleitet, mit Vorzeichenwechsel begründet. Der Gipfel rückt bei stärkerer Dämpfung nach vorn und liegt ab $k=\\frac15$ am Rand. |\n| **B** | 3/3 | $t=\\frac{\\ln 6}{k}$ berechnet, Anzeige und tatsächliche Rate sauber getrennt. Aus $r_{2k}\\le\\frac16 r_k$ hast du auf alle späteren Zeitfenster geschlossen. |\n| **C** | 3/3 | Den Fehler im Vorschlag gefunden, $G_k$ korrigiert, vollständig abgeleitet und $G_k(0)=0$ geprüft. |\n| **D** | 3/3 | Beide Abschnittsmengen berechnet. Im zweiten sind es rund $10{,}5$ mg mehr, das Vorzeichen hast du mit $c<21$ begründet. |\n\n**Vergleich mit der Musterlösung**\n- **C:** Dort wird der Vorschlag um $\\frac{1-e^{-kt}}{k^2}$ ergänzt. Dein Ansatz mit Koeffizientenvergleich führt auf dieselbe Funktion.\n- **D:** Dort wird die Differenz direkt als $\\frac{21k-1}{4k^2}$ geschrieben. Mit $c=\\frac1k$ ist das genau dein $\\frac{c(21-c)}{4}$.\n\nDamit sind alle 27 Ziele in deinem aktuellen Fokus gemeistert. Als Nächstes kannst du hier im Chat einen neuen Lernbereich wählen.\n\nMöchtest du das jetzt tun, oder hast du noch Fragen zur Prüfung?"
+    "**Bestanden mit 15 von 15 Punkten.** Die Prüfung ist damit gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Dämpfung und Gipfel | 3/3 | $k=\\tfrac1{12}$ aus dem Maximum hergeleitet, „früher“ bei stärkerer Dämpfung, Randschwelle $k=\\tfrac15$ erklärt, auch den Grenzfall |\n| **B** Doppelte Dämpfung | 3/3 | $t=\\ln(6)/k$ berechnet, die Anzeige sauber von der tatsächlichen Rate getrennt und $\\tfrac16<20\\,\\%$ für jedes spätere Fenster begründet |\n| **C** Mengenmodell | 3/3 | Fehler gefunden, korrigierte Funktion vollständig abgeleitet, Startwert geprüft |\n| **D** Zwei Abschnitte | 3/3 | Beide Mengen als Integrale bestimmt, zweiter Abschnitt um rund $10{,}5$ mg größer |\n| **E** Anzeigegerät | 3/3 | $19{,}5-31{,}5k$, $k=0{,}04$, Rückgang um $0{,}315$ mg und „zu wenig“ über die Ordnung der Raten begründet |\n\n**Vergleich mit der Musterlösung**\n- **C:** Dort wird $M_k(t)=G_k(t)+\\dfrac{1-e^{-kt}}{k^2}$ geschrieben. Das ist dieselbe Funktion wie deine, sie zeigt nur direkt, welcher Summand im Vorschlag gefehlt hat.\n- **D:** Die Musterlösung rechnet die Differenz in einem Schritt als $F_k(26)-2F_k(13)+F_k(0)$. Das erspart die beiden Zwischenterme. Das Vorzeichen lässt sich auch ohne gerundetes $k$ begründen, denn $21k>1$ bedeutet $21\\ln(2)>13$.\n\nAls Nächstes käme **„Normalenform und Hessesche Normalenform einer Ebene anwenden“**. Wollen wir damit weitermachen, oder möchtest du vorher noch Fragen zur Prüfung klären?"
    ],
    "tools": [
     {
      "source": "skillpilot",
      "name": "get_skillpilot_exam_evaluation",
      "input": {
-      "goalId": "9d65098a-e993-5873-9659-2601901263fb",
+      "goalId": "9178e879-f471-5781-a207-e980c9777f04",
       "language": "de"
      },
      "outcome": {
@@ -743,26 +691,26 @@
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
-      "goalId": "9d65098a-e993-5873-9659-2601901263fb",
-      "expectedStateVersion": 40,
-      "earnedPoints": 12,
+      "goalId": "9178e879-f471-5781-a207-e980c9777f04",
+      "expectedStateVersion": 42,
+      "earnedPoints": 15,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "savedGoalId": "9d65098a-e993-5873-9659-2601901263fb",
+      "savedGoalId": "9178e879-f471-5781-a207-e980c9777f04",
       "savedMastery": 1,
-      "stateVersion": 41,
+      "stateVersion": 43,
       "offer": {
-       "requiredAction": "setScope",
+       "requiredAction": "teachActiveGoal",
        "guidance": "paused",
-       "activeGoalId": null,
+       "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -777,140 +725,13 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": null,
+    "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
     "masteredBlockGoals": 2,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 15.7,
-    "learner": 15.6
-   }
-  },
-  {
-   "index": 89,
-   "conversation": 18,
-   "step": "escalation",
-   "preparedStart": false,
-   "learner": "Danke für die Bewertung! Zur Prüfung habe ich keine Fragen mehr. Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns jetzt den nächsten Lernbereich wählen. Welche stehen zur Auswahl, und welchen empfiehlst du?",
-   "coach": [
-    "Diese Bereiche stehen zur Auswahl:\n\n1. **Gewinne und Trefferzahlen:** ein überschaubarer Stochastik-Bereich\n2. **Halbjahr Q2:** das ganze Halbjahr, breiter als Option 1 und diese eingeschlossen\n3. **Sekundarstufe II:** die gesamte Oberstufe\n4. **Mathematik:** der weiteste Rahmen\n\n**Ich empfehle „Gewinne und Trefferzahlen“.** Das ist ein klar abgegrenztes Thema und eine Abwechslung nach den Integralen. Von den 7 Pflichtprüfungen dort hast du erst eine bestanden („Lose für den Gartentag“).\n\nWenn du lieber breit im aktuellen Halbjahr weiterarbeiten willst, nimm **Halbjahr Q2**.\n\nWelchen Bereich möchtest du?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_navigation_options",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 41
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "coach"
-   ],
-   "escalated": true,
-   "state": {
-    "activeGoalId": null,
-    "masteredBlockGoals": 2,
-    "closingTaskPassed": true
-   },
-   "seconds": {
-    "coach": 6.5,
-    "learner": 2.7
-   }
-  },
-  {
-   "index": 90,
-   "conversation": 18,
-   "step": "escalation",
-   "preparedStart": false,
-   "learner": "Ich nehme deine Empfehlung: **„Gewinne und Trefferzahlen“**. Damit würde ich gern weitermachen.",
-   "coach": [
-    "Alles klar, wir machen mit **„Gewinne und Trefferzahlen“** weiter.\n\nDein aktives Lernziel: Zufallsgrößen als Zuordnungen einführen und beschreiben\n\nBei einem Glücksspiel interessiert dich oft nicht, *was genau* gefallen ist, sondern nur eine Zahl: Wie viel habe ich gewonnen? Diese Zahlen beschreibt man mit einer Zufallsgröße, der Grundlage für die Gewinnverteilung.\n\n**Ein Spiel zum Einstieg:** Du wirfst eine Münze zweimal. Das Spiel kostet 2 € Einsatz, und für jeden Kopf bekommst du 3 € ausgezahlt.\n\n**Deine erste Idee:**\n1. Welchen Gewinn (Auszahlung minus Einsatz) hast du bei jedem möglichen Ergebnis?\n2. Kannst du aus dem Gewinn immer eindeutig sagen, was gefallen ist?\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_focus",
-     "input": {
-      "goalIds": [
-       "composition:de-de-gym-sekii-math-lk:structure:303d1f07-d561-58b7-88ef-7e9029876017",
-       "composition:de-de-gym-sekii-math-lk:structure:51a5fc0f-40ad-5472-af55-a5a257505942",
-       "composition:de-de-gym-sekii-math-lk:structure:4432ce77-0da4-55d3-8144-6309fc15cdc4",
-       "composition:de-de-gym-sekii-math-lk:structure:196e674f-05dc-5eff-b17b-956d78478028",
-       "composition:de-de-gym-sekii-math-lk:structure:b1667ebd-39cc-5906-ad1c-ba1963fa07c9",
-       "composition:de-de-gym-sekii-math-lk:structure:b44c7664-9027-5b90-ae46-e3ab22d21db4",
-       "composition:de-de-gym-sekii-math-lk:structure:b6d95790-58e4-5d61-9ede-b0b1ad28bad6",
-       "composition:de-de-gym-sekii-math-lk:structure:69fc1b90-dbab-5787-9eb9-c40f3d9bf94d",
-       "composition:de-de-gym-sekii-math-lk:structure:cdda295b-ecf3-5f18-99b6-0c43142c251b"
-      ],
-      "expectedStateVersion": 41,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "stateVersion": 42
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true,
-      "stateVersion": 42,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "frontierGoalIds": [
-        "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c"
-       ],
-       "offered": 4
-      }
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "render_skillpilot_goal_visualization",
-     "input": {
-      "goalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
-      "expectedStateVersion": 42,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "escalated": true,
-   "state": {
-    "activeGoalId": "d711bc18-c27c-4739-8289-edac53dc8ba3",
-    "masteredBlockGoals": 2,
-    "closingTaskPassed": true
-   },
-   "seconds": {
-    "coach": 13.1,
-    "learner": 1.8
+    "coach": 17.3,
+    "learner": 20.4
    }
   }
  ]
