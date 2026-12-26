@@ -1,0 +1,1503 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "8be121f9-8273-5140-b9cc-bf8b09016b66",
+ "label": "exponential-growth-and-decay",
+ "title": "Exponentielles Wachstum und Zerfall",
+ "taskId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+ "contentSha256": "sha256:ba6ad99eb5c61fc76930c4f3c853389fd667464f654b0c9535929e056c479704",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 48,
+   "firstGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 47
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+     "completed": true,
+     "turn": 50,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+     "completed": true,
+     "turn": 54,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+     "completed": true,
+     "turn": 59,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+     "completed": true,
+     "turn": 63,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 9,
+   "stoppedAtGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5af6623fb0455b417857a7810bf36ecb629640f0776326f8c9d5fecf334220b8",
+    "rubricRevision": "sha256:afccb88ab359b9806ff2277f663f13657c05d6925e522014029bd4930f7f5c4d",
+    "fingerprint": "sha256:7560f3e93f89f03723f26bfddc0cc8c60ac2cf506bbb1a94dbc3e1963a419fa3",
+    "passedAt": "2026-12-26T08:59:25.732471Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 64,
+   "taskCoverage": 1,
+   "handedInTurn": 65,
+   "evaluatedInTurn": 65,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 65,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 65,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5af6623fb0455b417857a7810bf36ecb629640f0776326f8c9d5fecf334220b8",
+    "rubricRevision": "sha256:afccb88ab359b9806ff2277f663f13657c05d6925e522014029bd4930f7f5c4d",
+    "fingerprint": "sha256:7560f3e93f89f03723f26bfddc0cc8c60ac2cf506bbb1a94dbc3e1963a419fa3",
+    "passedAt": "2026-12-26T08:59:25.732471Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+   "toTitle": "Parameter exponentieller Funktionen aus Gleichung und Werten deuten",
+   "to": {
+    "block": "initial-value-and-growth-factor-of-an-exponential-function",
+    "unitId": "a567af7b-678b-5a54-b7d4-3e268b80dc1c"
+   },
+   "turn": 66,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 47,
+   "goalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 55,
+   "goalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 66,
+   "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:55:30.433Z",
+   "endedAt": "2026-12-26T08:57:27.135Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:57:27.694Z",
+   "endedAt": "2026-12-26T08:59:42.013Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3010d965-b9b9-4dc5-9d04-d706725e9a30": "Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen",
+  "31207307-0cf9-4a56-bf14-90196dc2b3d4": "Exponentielles Wachstum in Graphen, Tabellen und Kontexten deuten",
+  "781f133a-08bb-54b9-8fda-efa2f8f9b12c": "Exponentielles Wachstum und Zerfall deuten",
+  "42e19186-6769-41ac-a7bf-ab39bdb50661": "Exponentielles Wachstum in Termen, Tabellen und Graphen beschreiben",
+  "ca4cdd00-540d-511f-b224-1d6a3f2a5018": "Blaues Wasser wird klar",
+  "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7": "Parameter exponentieller Funktionen aus Gleichung und Werten deuten",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "78238608-aaaa-4d12-a9de-54f325e9cf6f": "Graphverlauf exponentieller Funktionen der Form $b\\cdot a^x$ anhand von $a$ und $b$ beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.9641,
+  "learnerUsd": 0.1506,
+  "totalUsd": 1.1147
+ },
+ "startedAt": "2026-12-26T08:55:30.433Z",
+ "finishedAt": "2026-12-26T08:59:42.013Z",
+ "transcript": [
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen\n\nEin Beispiel zum Einstieg: Am Anfang sind $200\\,\\mathrm{mg}$ eines Medikaments im Körper. Jeden Tag baut er **30 % der Menge ab, die noch da ist**.\n\nNach dem ersten Tag sind also 70 % übrig:\n\n$$200 \\cdot 0{,}7 = 140\\,\\mathrm{mg}$$\n\nEs sind $60\\,\\mathrm{mg}$ verschwunden.\n\n**Deine erste Idee:**\n\n1. Jemand sagt: „Dann verschwinden jeden Tag $60\\,\\mathrm{mg}$, am zweiten Tag sind also noch $80\\,\\mathrm{mg}$ da.“ Stimmt das? Was würdest du rechnen?\n2. Was bleibt bei deiner Rechnung von Tag zu Tag gleich, und was ändert sich?\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "31207307-0cf9-4a56-bf14-90196dc2b3d4"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen**\n\nEs geht darum, ob bei jedem Schritt gleich viel dazukommt oder wegfällt, oder ob jedes Mal mit demselben Faktor multipliziert wird. Probier es an diesem Beispiel aus:\n\n### Zwei Kaffeedosen\n\nZwei Büros bekommen am Montag je $800\\,\\mathrm g$ Kaffee. **Büro Nord** verbraucht jeden Tag $160\\,\\mathrm g$. **Büro Süd** verbraucht jeden Tag ein Fünftel von dem, was am Morgen noch da ist.\n\n1. Berechne für beide Büros, wie viel nach einem, zwei und drei Tagen übrig ist.\n2. Welcher Vorrat nimmt linear ab, welcher exponentiell? Begründe.\n3. Zeichne für jeden Tag eine senkrechte Strecke, $1\\,\\mathrm{cm}$ für $100\\,\\mathrm g$. Wie liegen die oberen Enden bei Nord, wie bei Süd?\n4. Jemand aus Büro Süd sagt: „Fünfmal ein Fünftel ist alles. Nach fünf Tagen ist unsere Dose leer.“ Was antwortest du?\n\nSchreib mir deine Rechnungen und Ideen, auch wenn du noch unsicher bist. Die Zeichnung kannst du als Foto schicken. Wenn du lieber erst eine Erklärung mit einem Beispiel möchtest, sag Bescheid.\n\nFalls du zu diesem Ziel früher schon etwas gelöst hast: Was war das? Dann passe ich die Aufgabe an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "31207307-0cf9-4a56-bf14-90196dc2b3d4"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung**\n\nNord, jeden Tag 160 g weg:\n800 − 160 = 640 g, 640 − 160 = 480 g, 480 − 160 = 320 g\n\nSüd, jeden Tag ein Fünftel vom Rest weg, also bleiben vier Fünftel (mal 0,8):\n800 · 0,8 = 640 g, 640 · 0,8 = 512 g, 512 · 0,8 = 409,6 g\n\n**2. Linear oder exponentiell**\n\nNord nimmt linear ab, weil jeden Tag gleich viel wegkommt (immer 160 g).\nSüd nimmt exponentiell ab, weil jeden Tag mit demselben Faktor 0,8 multipliziert wird. Die weggenommene Menge wird dabei immer kleiner: 160 g, 128 g, 102,4 g.\n\n**3. Zeichnung**\n\nIch habe auf Kästchenpapier für die Tage 0 bis 3 senkrechte Strecken im Abstand von 2 cm gezeichnet, alle auf derselben Grundlinie.\nNord: 8 cm; 6,4 cm; 4,8 cm; 3,2 cm\nSüd: 8 cm; 6,4 cm; 5,1 cm; 4,1 cm\n\nBei Nord liegen die oberen Enden auf einer geraden Linie, das Lineal passt genau an alle vier. Bei Süd nicht: Die Enden liegen auf einer Kurve, die nach unten geht und immer flacher wird.\n\n**4. Antwort an Büro Süd**\n\nDas stimmt nicht. Das Fünftel ist jedes Mal ein Fünftel von etwas anderem, nämlich vom Rest und nicht von den 800 g. Nach 5 Tagen sind noch 800 · 0,8⁵ = 800 · 0,32768 ≈ 262 g da.\nProbe: 409,6 · 0,8 = 327,68 und 327,68 · 0,8 ≈ 262,1.\nBei Nord wäre die Dose nach 5 Tagen wirklich leer, weil 5 · 160 g = 800 g ist.",
+   "coach": [
+    "**Alles richtig, stark gelöst.** Deine Rechnungen stimmen. Du hast die gleiche Differenz (160 g) klar vom gleichen Faktor (0,8) unterschieden und beide Verläufe an den Streckenenden richtig beschrieben. Auch dein Einwand gegen Büro Süd trifft genau den Punkt: Das Fünftel bezieht sich jedes Mal auf einen kleineren Rest.\n\nBisher ging es um **Abnahme**. Zum Lernziel fehlt noch die **Zunahme**:\n\n### Zwei Sparmodelle\n\nZwei Konten starten mit je 500 €. Der Stand wird alle **zwei Jahre** abgelesen:\n\n| Jahre | 0 | 2 | 4 | 6 |\n|---|---:|---:|---:|---:|\n| Konto A | 500 € | 600 € | 720 € | 864 € |\n| Konto B | 500 € | 600 € | 700 € | 800 € |\n\n1. Welches Konto wächst linear, welches exponentiell? Begründe mit Rechnungen.\n2. Wie viel ist auf jedem Konto nach 8 Jahren, wenn es so weitergeht?\n3. Stell dir wieder für jeden Ablesezeitpunkt eine senkrechte Strecke vor. Wie liegen die oberen Enden bei A und bei B?\n4. Jemand sagt: „Konto A wächst alle zwei Jahre um 20 %, also pro Jahr um 10 %.“ Stimmt das? Prüfe es nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Linear oder exponentiell**\n\nKonto A, Unterschiede: 600 − 500 = 100, 720 − 600 = 120, 864 − 720 = 144. Die sind nicht gleich.\nQuotienten: 600 : 500 = 1,2, 720 : 600 = 1,2, 864 : 720 = 1,2. Immer derselbe Faktor, also wächst **A exponentiell**.\n\nKonto B, Unterschiede: immer 100 €. Also wächst **B linear**. Die Quotienten sind verschieden (1,2; etwa 1,17; etwa 1,14).\n\n**2. Nach 8 Jahren**\n\nA: 864 · 1,2 = 1036,80 €\nB: 800 + 100 = 900 €\n\n**3. Streckenenden**\n\nBei B liegen die oberen Enden auf einer geraden Linie, weil alle zwei Jahre gleich viel dazukommt.\nBei A liegen sie auf einer Kurve, die nach oben geht und immer steiler wird, weil der Zuwachs immer größer wird.\n\n**4. 10 % pro Jahr?**\n\nDas stimmt nicht. Zweimal 10 % wäre 500 · 1,1 = 550 und dann 550 · 1,1 = 605 €, nicht 600 €. Das sind 21 % in zwei Jahren, weil es im zweiten Jahr auch auf die 50 € Zuwachs wieder 10 % gibt.\n\nGesucht ist ein Faktor q pro Jahr mit q · q = 1,2. Also q = √1,2 ≈ 1,0954, das sind ungefähr 9,5 % pro Jahr.\nProbe: 500 · 1,0954 = 547,70 und 547,70 · 1,0954 ≈ 599,95, also passt es bis auf das Runden.",
+   "coach": [
+    "**Alles richtig. Aus meiner Sicht beherrschst du das Lernziel, und es ist als gemeistert gespeichert.**\n\n- **Linear oder exponentiell:** Du hast bei A den gleichen Faktor 1,2 und bei B die gleiche Differenz von 100 € nachgerechnet.\n- **Verlauf:** Die Gerade bei B und die immer steiler werdende Kurve bei A passen. Zusammen mit deiner Kaffee-Aufgabe hast du damit Zunahme und Abnahme abgedeckt.\n- **10 % pro Jahr:** Das war besonders gut. Du hast nicht nur gezeigt, dass daraus 21 % in zwei Jahren werden, sondern auch den richtigen Jahresfaktor $\\sqrt{1{,}2}\\approx 1{,}0954$ bestimmt.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema „Exponentielles Wachstum in Graphen, Tabellen und Kontexten deuten“ dran.\n\nMöchtest du jetzt mit der Lernkarte weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "31207307-0cf9-4a56-bf14-90196dc2b3d4"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Bearbeite sie im Lernkarten-Fenster: erst selbst beantworten, dann aufdecken und bewerten.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit „Exponentielles Wachstum in Graphen, Tabellen und Kontexten deuten“ los. Falls bei dir kein Fenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 35,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentielles Wachstum in Graphen, Tabellen und Kontexten deuten**\n\nDen gleichen Faktor kennst du schon. Jetzt geht es darum, ihn auch dort zu erkennen, wo nicht jede Zeile dasteht, und eine passende Funktion der Form $f(x)=b\\cdot a^x$ zuzuordnen.\n\n### Vom Plakat zum Schreibblatt\n\nEin Bogen Papier im Format A0 ist fast genau $10\\,000\\,\\mathrm{cm^2}$ groß. Halbiert man ihn, entsteht das Format A1, daraus A2 und so weiter. Eine Druckerei hat für vier Formate notiert:\n\n| Format A | Fläche in $\\mathrm{cm^2}$ | Preis in Cent |\n|---:|---:|---:|\n| $0$ | $10\\,000$ | $160$ |\n| $1$ | $5000$ | $80$ |\n| $2$ | $2500$ | $50$ |\n| $4$ | $625$ | $20$ |\n\n1. Prüfe beide Spalten mit dem Quotiententest (jeden Wert durch den davor teilen). Welche nimmt exponentiell ab?\n2. Gib zu dieser Spalte eine Exponentialfunktion an und erkläre deine Wahl.\n3. Welche Fläche hat A3?\n4. Kim zeichnet zu den Preisen einen Graphen und sagt: „Er fällt und wird immer flacher, also nimmt der Preis exponentiell ab.“ Stimmt der Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "31207307-0cf9-4a56-bf14-90196dc2b3d4"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "781f133a-08bb-54b9-8fda-efa2f8f9b12c"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Quotiententest**\n\nFläche: 5000 : 10000 = 0,5 und 2500 : 5000 = 0,5. Dann 625 : 2500 = 0,25. Von Format 2 auf 4 sind es aber **zwei** Schritte, und 0,5 · 0,5 = 0,25. Also ist der Faktor pro Schritt immer 0,5.\n\nPreis: 80 : 160 = 0,5 und 50 : 80 = 0,625. Dann 20 : 50 = 0,4 für zwei Schritte, pro Schritt also √0,4 ≈ 0,632. Die Faktoren sind nicht gleich.\n\nAlso nimmt nur die **Fläche** exponentiell ab.\n\n**2. Funktion**\n\nf(x) = 10000 · 0,5^x, wobei x die Formatnummer ist und f(x) die Fläche in cm².\nb = 10000 ist der Wert bei A0, und a = 0,5, weil sich die Fläche bei jedem Schritt halbiert.\nProbe: f(1) = 5000, f(2) = 2500, f(4) = 10000 · 0,0625 = 625. Passt.\n\n**3. A3**\n\nf(3) = 10000 · 0,5³ = 1250 cm²\n\n**4. Kim**\n\nDer Schluss stimmt nicht. Fallen und flacher werden reicht nicht, das können auch andere Kurven. Entscheidend ist, ob der Faktor bei gleich großen Schritten immer gleich ist, und das ist bei den Preisen nicht so.\nZum Vergleich: Bei exponentieller Abnahme mit 160 und 80 am Anfang müsste A2 40 Cent kosten und A4 10 Cent. In der Tabelle stehen aber 50 und 20 Cent.",
+   "coach": [
+    "**Alles richtig.** Die Lücke bei A4 hast du richtig behandelt, weil zweimal 0,5 eben 0,25 ergibt. Auch die Begründung zu $b$ und $a$ stimmt, und Kim hast du mit einem sauberen Vergleich widerlegt.\n\nJetzt fehlt noch, dass du **Wachstum** erkennst und **aus einem Graphen** selbst abliest.\n\n### Zwei Algenteiche\n\n**Graph P**\n```\n  y\n 24 |                         ●\n 21 |\n 18 |\n 15 |\n 12 |                 ●\n  9 |\n  6 |         ●\n  3 | ●\n  0 +-+-------+-------+-------+--> x\n      0       1       2       3\n```\n\n**Graph Q**\n```\n  y\n 24 |\n 21 |                         ●\n 18 |\n 15 |\n 12 |                 ●\n  9 |\n  6 |         ●\n  3 | ●\n  0 +-+-------+-------+-------+--> x\n      0       1       2       3\n```\n\n$x$ ist die Zeit in Wochen (0 bis 3), $y$ die von Algen bedeckte Fläche in m² (0 bis 24). Beide Graphen beginnen bei $(0\\mid3)$, gehen durch $(1\\mid6)$ und werden immer steiler.\n\n1. Welcher Graph zeigt exponentielles Wachstum? Lies die nötigen Werte ab und begründe.\n2. Welche dieser Funktionen passt zu ihm? Begründe auch kurz, warum die beiden anderen nicht passen.\n   - $f(x)=3+3x$\n   - $g(x)=3\\cdot 2^x$\n   - $h(x)=2\\cdot 3^x$"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welcher Graph?**\n\nAbgelesen für x = 0, 1, 2, 3:\nP: 3, 6, 12, 24\nQ: 3, 6, 12, 21\n\nQuotienten bei P: 6 : 3 = 2, 12 : 6 = 2, 24 : 12 = 2\nQuotienten bei Q: 6 : 3 = 2, 12 : 6 = 2, 21 : 12 = 1,75\n\n**Graph P** zeigt exponentielles Wachstum, weil sich die Fläche jede Woche verdoppelt. Q sieht bis Woche 2 genauso aus, aber danach ist der Faktor nicht mehr 2. Dass eine Kurve immer steiler wird, reicht also nicht.\n\n**2. Welche Funktion?**\n\nEs passt **g(x) = 3 · 2^x**: Der Startwert ist 3 und der Faktor pro Woche ist 2.\nProbe: g(0) = 3, g(1) = 6, g(2) = 12, g(3) = 24. Passt.\n\nf(x) = 3 + 3x passt nicht, weil es linear ist (immer 3 m² dazu). Es stimmt bei x = 0 und x = 1, aber f(2) = 9 statt 12.\n\nh(x) = 2 · 3^x passt nicht, weil h(0) = 2 ist statt 3. Startwert und Faktor sind vertauscht. h(1) = 6 stimmt zwar, aber h(2) = 18 statt 12.",
+   "coach": [
+    "**Alles richtig. Aus meiner Sicht beherrschst du auch dieses Lernziel, und es ist als gemeistert gespeichert.**\n\n- **Graph ablesen:** Du hast alle Werte richtig abgelesen. P und Q unterscheiden sich erst im letzten Schritt, und genau den hast du geprüft.\n- **Funktion zuordnen:** $g(x)=3\\cdot 2^x$ stimmt. Bei $f$ und $h$ hast du gezeigt, dass ein einzelner passender Punkt nicht reicht.\n\nAls nächstes Thema wäre **„Exponentielles Wachstum und Zerfall deuten“** dran. Es liegt nah an dem, was du gerade gemacht hast.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zu diesen Aufgaben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31207307-0cf9-4a56-bf14-90196dc2b3d4",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "781f133a-08bb-54b9-8fda-efa2f8f9b12c"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentielles Wachstum und Zerfall deuten**\n\nNeu ist hier vor allem der Weg von Prozentangaben zum Faktor, also von „steigt um“, „sinkt um“ und „sinkt auf“ zum Term.\n\n### Koffein am Nachmittag\n\nNach einer Tasse Kaffee sind bei Aylin $90\\,\\mathrm{mg}$ Koffein im Körper. Die Menge sinkt jede Stunde um $10\\,\\%$. Mit $t$ zählen wir die Stunden. Drei Terme stehen zur Wahl:\n\n$$90\\cdot0{,}1^t\\qquad90\\cdot0{,}9^t\\qquad90\\cdot1{,}1^t$$\n\nVon drei Graphen kennst du je zwei Punkte:\n\n| Graph | 1. Punkt | 2. Punkt |\n|---|---|---|\n| R | $(0\\mid90)$ | $(1\\mid99)$ |\n| S | $(0\\mid90)$ | $(1\\mid9)$ |\n| T | $(1\\mid81)$ | $(2\\mid72{,}9)$ |\n\n1. Welcher Graph gehört zu welchem Term?\n2. Welcher Term beschreibt Aylins Koffein?\n3. Sage in je einem Satz, was die beiden anderen Terme bedeuten würden.\n4. Bei Jaron gilt $120\\cdot0{,}85^t$. Um wie viel Prozent sinkt die Menge bei ihm in jeder Stunde?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "42e19186-6769-41ac-a7bf-ab39bdb50661"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden gemeisterten Lernziele von heute sind gespeichert. Die Koffein-Aufgabe ist noch offen.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentielles Wachstum und Zerfall deuten**\n\nDie Grundidee: Bei exponentiellen Prozessen wird in gleichen Zeitabständen immer mit **demselben Faktor** multipliziert.\n\nEin Beispiel: Auf einem Teich bedecken Wasserlinsen $50\\,\\mathrm{m^2}$, und die Fläche wächst jeden Tag um $20\\,\\%$. Die alten $100\\,\\%$ bleiben, $20\\,\\%$ kommen dazu. Der Faktor ist also $1{,}2$ und der Term $50\\cdot1{,}2^t$ (mit $t$ in Tagen).\n\nJetzt bist du dran:\n\n**Koffein am Nachmittag**\n\nNach einer Tasse Kaffee sind bei Aylin $90\\,\\mathrm{mg}$ Koffein im Körper. Die Menge sinkt jede Stunde um $10\\,\\%$. Mit $t$ zählen wir die Stunden. Drei Terme stehen zur Wahl:\n\n$$90\\cdot0{,}1^t\\qquad 90\\cdot0{,}9^t\\qquad 90\\cdot1{,}1^t$$\n\nVon drei Graphen kennst du je zwei Punkte:\n\n- **Graph R:** $(0\\mid90)$ und $(1\\mid99)$\n- **Graph S:** $(0\\mid90)$ und $(1\\mid9)$\n- **Graph T:** $(1\\mid81)$ und $(2\\mid72{,}9)$\n\n1. Welcher Graph gehört zu welchem Term? Wie erkennst du das?\n2. Welcher Term beschreibt Aylins Koffein?\n3. Was würden die beiden anderen Terme bedeuten? Je ein Satz genügt.\n4. Bei Jaron gilt $120\\cdot0{,}85^t$. Um wie viel Prozent sinkt die Menge bei ihm in jeder Stunde?\n\nSchreib einfach deine Ideen auf, auch wenn du noch unsicher bist. Wenn du lieber erst eine Erklärung zum Abnehmen möchtest, sag Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "42e19186-6769-41ac-a7bf-ab39bdb50661"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung:** Ich rechne aus, mit welchem Faktor man von einer Stunde zur nächsten kommt.\n\n- Graph R: 99 : 90 = 1,1, also gehört er zu 90 · 1,1^t.\n- Graph S: 9 : 90 = 0,1, also gehört er zu 90 · 0,1^t.\n- Graph T: 72,9 : 81 = 0,9, also gehört er zu 90 · 0,9^t. Probe: Bei t = 0 ist es 90, bei t = 1 ist es 90 · 0,9 = 81. Das passt.\n\n**2. Aylin:** 90 · 0,9^t. Wenn 10 % weggehen, bleiben 90 % übrig, der Faktor ist also 0,9.\n\n**3. Die anderen Terme:**\n\n- 90 · 0,1^t: Die Menge sinkt jede Stunde um 90 %, es bleiben nur 10 % übrig.\n- 90 · 1,1^t: Die Menge steigt jede Stunde um 10 %.\n\n**4. Jaron:** 0,85 = 85 % bleiben übrig. 100 % − 85 % = 15 %, also sinkt die Menge jede Stunde um 15 %.",
+   "coach": [
+    "**Alles richtig.** Du hast alle drei Graphen über den Faktor zugeordnet, „sinkt um 10 %“ korrekt in den Faktor 0,9 übersetzt und bei Jaron die 15 % sauber abgelesen. Auch deine Probe bei Graph T war gut.\n\nBisher hattest du meist nur zwei Werte pro Verlauf. Ob etwas wirklich exponentiell ist, zeigt sich erst daran, ob der Faktor **gleich bleibt**. Das schauen wir uns jetzt an Tabellen an.\n\n**Drei Messreihen** ($t$ in Stunden):\n\n**Reihe A**\n\n| $t$ | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| Wert | 200 | 240 | 288 | 345,6 |\n\n**Reihe B**\n\n| $t$ | 0 | 1 | 2 | 3 |\n|---|---|---|---|---|\n| Wert | 200 | 160 | 120 | 80 |\n\n**Reihe C**\n\n| $t$ | 0 | 2 | 4 | 6 |\n|---|---|---|---|---|\n| Wert | 640 | 480 | 360 | 270 |\n\n1. Welche Reihen sind exponentiell, welche nicht? Begründe jeweils mit einer Rechnung.\n2. Gib für Reihe A einen passenden Funktionsterm an.\n3. Zu Reihe C schlägt jemand zwei Terme vor: $640\\cdot0{,}75^{t}$ oder $640\\cdot0{,}75^{t/2}$. Welcher passt, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Reihen sind exponentiell?**\n\nIch teile jeweils einen Wert durch den davor.\n\n- **Reihe A:** 240 : 200 = 1,2, 288 : 240 = 1,2, 345,6 : 288 = 1,2. Der Faktor bleibt gleich, also ist sie **exponentiell**.\n- **Reihe B:** 160 : 200 = 0,8, 120 : 160 = 0,75, 80 : 120 ≈ 0,67. Der Faktor ändert sich, also ist sie **nicht exponentiell**. Es werden jede Stunde 40 abgezogen, deshalb ist sie linear.\n- **Reihe C:** 480 : 640 = 0,75, 360 : 480 = 0,75, 270 : 360 = 0,75. Die Zeitabstände sind immer 2 Stunden und der Faktor ist gleich, also ist sie **exponentiell**.\n\n**2. Term für Reihe A**\n\n200 · 1,2^t (Startwert 200, Faktor 1,2 pro Stunde). Probe für t = 3: 200 · 1,728 = 345,6. Das passt.\n\n**3. Term für Reihe C**\n\nEs passt **640 · 0,75^(t/2)**. Der Faktor 0,75 gilt nämlich für 2 Stunden und nicht für 1 Stunde. t/2 zählt, wie viele 2-Stunden-Schritte vergangen sind.\n\nProbe für t = 2: 640 · 0,75^1 = 480, das stimmt. Beim anderen Term käme 640 · 0,75² = 360 heraus, das ist aber erst der Wert bei t = 4.",
+   "coach": [
+    "**Sehr gut, alle drei Aufgaben stimmen.** Das Lernziel **„Exponentielles Wachstum und Zerfall deuten“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\n- Du hast den Faktor in Reihe A und C an allen Schritten geprüft, nicht nur an einem.\n- Bei Reihe B hast du erkannt, dass sich der Faktor ändert, aber die Differenz von 40 gleich bleibt. Das ist der Unterschied zwischen linear und exponentiell.\n- Bei Reihe C hast du richtig gesehen, dass 0,75 für 2 Stunden gilt, und den Exponenten $t/2$ mit einem Wert überprüft.\n\nIn dieser Einheit sind gerade **2 Lernkarten fällig**. Danach wäre als nächstes Thema **„Exponentielles Wachstum in Termen, Tabellen und Graphen beschreiben“** dran.\n\nIst es für dich okay, mit den Karten weiterzumachen, oder möchtest du vorher noch Fragen zum bisherigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "781f133a-08bb-54b9-8fda-efa2f8f9b12c",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "42e19186-6769-41ac-a7bf-ab39bdb50661"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **2 fälligen Lernkarten** sind bereit. Bearbeite sie in der Kartenansicht und bewerte dort selbst, wie gut du sie konntest.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit **„Exponentielles Wachstum in Termen, Tabellen und Graphen beschreiben“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentielles Wachstum in Termen, Tabellen und Graphen beschreiben**\n\nBisher hast du Verläufe am Faktor erkannt. Jetzt geht es darum, **denselben Vorgang als Term, Tabelle und Graph** darzustellen und zu erklären, was man daran im Sachzusammenhang sieht.\n\n**Ein Ton klingt aus**\n\nEine Klaviersaite wird angeschlagen und schwingt immer schwächer. Nach $t$ Sekunden schlägt sie noch\n\n$$s(t)=2\\cdot0{,}36^t$$\n\nMillimeter weit zur Seite aus.\n\n1. Was bedeuten die Zahlen $2$ und $0{,}36$ für die Saite?\n2. Erstelle eine Tabelle für $t=0$, $t=0{,}5$, $t=1$ und $t=1{,}5$.\n3. Zeichne den Graphen und beschreibe ihn.\n4. Frieda kennt nur die Werte für $t=0$ und $t=1$. Sie verbindet beide Punkte mit dem Lineal und liest für $t=0{,}5$ den Wert $1{,}36\\,\\mathrm{mm}$ ab. Warum ist das zu viel?\n5. Erkläre, warum der Ausschlag in der ersten halben Sekunde stärker abnimmt als in der zweiten.\n\nDen Graphen kannst du auf Papier zeichnen und als Foto schicken. Wenn du erst ein erklärtes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "42e19186-6769-41ac-a7bf-ab39bdb50661"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bedeutung der Zahlen**\n- 2: Am Anfang (t = 0) schlägt die Saite 2 mm weit aus.\n- 0,36: In jeder Sekunde bleiben 36 % des Ausschlags übrig, er nimmt also pro Sekunde um 64 % ab.\n\n**2. Tabelle**\n\nEs ist 0,36^0,5 = √0,36 = 0,6. Pro halbe Sekunde ist der Faktor also 0,6.\n\n| t in s | 0 | 0,5 | 1 | 1,5 |\n|---|---|---|---|---|\n| s(t) in mm | 2 | 1,2 | 0,72 | 0,432 |\n\nProbe: 2 · 0,36 = 0,72, das passt zu t = 1.\n\n**3. Graph** (auf Kästchenpapier gezeichnet, ich beschreibe ihn)\n\nWaagerecht ist t (1 s = 4 cm), senkrecht s (1 mm = 4 cm). Ich habe die Punkte (0|2), (0,5|1,2), (1|0,72) und (1,5|0,43) eingetragen und mit einer glatten Kurve verbunden.\n\nDer Graph startet bei 2 auf der s-Achse und fällt die ganze Zeit. Am Anfang ist er steil, dann wird er immer flacher (eine Linkskurve). Er nähert sich der t-Achse, erreicht sie aber nicht, weil 2 · 0,36^t immer größer als 0 ist.\n\n**4. Frieda**\n\nMit dem Lineal nimmt sie an, dass der Ausschlag gleichmäßig abnimmt, also linear. Dann bekommt sie die Mitte zwischen den beiden Werten: (2 + 0,72) : 2 = 1,36. Die Kurve hängt aber unter dieser geraden Strecke durch. Der richtige Wert ist 1,2 mm, ihrer ist also 0,16 mm zu groß.\n\n**5. Erste und zweite halbe Sekunde**\n- Erste halbe Sekunde: 2 − 1,2 = 0,8 mm\n- Zweite halbe Sekunde: 1,2 − 0,72 = 0,48 mm\n\nIn beiden gehen 40 % weg (Faktor 0,6). In der zweiten sind es aber 40 % von nur noch 1,2 mm statt von 2 mm, deshalb ist die Abnahme kleiner.",
+   "coach": [
+    "**Alles richtig, und gut begründet.** Du hast beide Parameter im Zusammenhang gedeutet, die Tabelle über den Faktor 0,6 je halbe Sekunde berechnet und den Graphen treffend beschrieben. Bei Frieda hast du sogar den Fehler von 0,16 mm beziffert.\n\nBisher ging es hier um **Zerfall**. Jetzt kommt das **Wachstum**, und zwar in umgekehrter Richtung, vom Graphen zum Term.\n\n**Eine Hefekultur**\n\nDer Graph zur Fläche einer Hefekultur auf einer Nährplatte zeigt exponentielles Wachstum. Er geht durch die Punkte $(0\\mid3)$ und $(2\\mid6{,}75)$. Dabei ist $t$ die Zeit in Stunden und die Fläche wird in $\\mathrm{cm^2}$ gemessen.\n\n1. Stelle den Term auf und erkläre, was seine beiden Zahlen für die Hefekultur bedeuten.\n2. Erstelle eine Tabelle für $t=0,1,2,3,4$.\n3. Wie verläuft der Graph? Erkläre mit Werten aus deiner Tabelle, warum er so verläuft und was das für die Kultur bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Term**\n\nGesucht ist A(t) = a · b^t.\n\n- Bei (0|3) ist a = 3.\n- Bei (2|6,75) gilt 3 · b² = 6,75, also b² = 2,25 und b = 1,5. (−1,5 geht nicht, weil der Faktor beim Wachstum positiv ist.)\n\n**A(t) = 3 · 1,5^t**\n\nDie 3 heißt, dass die Hefe am Anfang 3 cm² bedeckt. Die 1,5 heißt, dass die Fläche jede Stunde mit 1,5 multipliziert wird, also um 50 % wächst.\n\n**2. Tabelle**\n\n| t in h | 0 | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|---|\n| A(t) in cm² | 3 | 4,5 | 6,75 | 10,125 | 15,1875 |\n\nProbe: Bei t = 2 kommt 6,75 heraus, wie beim Graphen.\n\n**3. Verlauf**\n\nDer Graph startet bei 3 und steigt die ganze Zeit, und zwar immer steiler (eine Linkskurve).\n\nDie Zunahmen pro Stunde sind:\n- 4,5 − 3 = 1,5\n- 6,75 − 4,5 = 2,25\n- 10,125 − 6,75 = 3,375\n- 15,1875 − 10,125 = 5,0625\n\nEs kommen immer 50 % dazu, aber von einer immer größeren Fläche. Deshalb wächst die Kultur in jeder Stunde um mehr cm² als in der Stunde davor. Ewig kann das aber nicht so weitergehen, weil die Nährplatte nur begrenzt Platz und Nahrung hat. Der Term passt also nur für eine gewisse Zeit.",
+   "coach": [
+    "**Alles richtig.** Das Lernziel **„Exponentielles Wachstum in Termen, Tabellen und Graphen beschreiben“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\n- Du hast aus zwei Punkten den Term $3\\cdot1{,}5^t$ aufgestellt und auch begründet, warum $-1{,}5$ ausscheidet.\n- Tabelle und Verlauf stimmen. Mit den wachsenden Zunahmen hast du gezeigt, warum der Graph immer steiler wird.\n- Stark war dein Hinweis, dass das Modell wegen Platz und Nahrung nur für eine gewisse Zeit gilt.\n\nAls Nächstes ist die **Prüfungsaufgabe „Blaues Wasser wird klar“** vorgeschlagen. Darin untersuchst du, wie Farbstoff aus Wasser verschwindet, mit Messwerten, Termen, Graphen und Berichten. Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein, ohne Hilfen, und gibst einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42e19186-6769-41ac-a7bf-ab39bdb50661",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ca4cdd00-540d-511f-b224-1d6a3f2a5018"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Blaues Wasser wird klar**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Färberei testet, wie man blauen Farbstoff aus gebrauchtem Wasser entfernt. In einem Becken arbeitet ein Filter, in einem anderen bauen Pilze den Farbstoff ab. Die Tabelle nennt die Menge, die noch im Wasser ist.\n\n| Zeit in Tagen | Filter, Menge in $\\mathrm g$ | Pilze, Menge in $\\mathrm g$ |\n|---:|---:|---:|\n| $0$ | $1000$ | $1000$ |\n| $2$ | $800$ | $810$ |\n| $3$ | $700$ | $729$ |\n| $5$ | $500$ | $590{,}49$ |\n\n**A.** In welchem Becken passen die Werte zu einer linearen Abnahme, in welchem zu einer exponentiellen? Begründe mit allen vier Zeilen. Gib für das exponentielle Becken einen Term für die Menge nach $t$ Tagen an.\n\n**B.** In einem dritten Becken nimmt der Farbstoff exponentiell ab. Ein Gerät misst dort nur, wie viel an einem Tag verschwindet: am ersten Tag $120\\,\\mathrm g$, am zweiten $72\\,\\mathrm g$. Wie viel Farbstoff war am Anfang in diesem Becken? Erkläre deinen Weg.\n\n**C.** Ein Bericht beschreibt auf drei Arten, wie sich die Pilze auf einer Platte ausbreiten:\n\n- **Satz:** „Am Anfang bedecken sie $40\\,\\mathrm{cm^2}$, und jeden Tag kommen $5\\,\\%$ dazu.“\n- **Term:** $40\\cdot1{,}5^t$ mit $t$ in Tagen\n- **Graph:** Er steigt immer steiler und geht durch $(0\\mid40)$ und $(2\\mid90)$.\n\nEine Angabe passt nicht zu den beiden anderen. Welche? Zeige, dass die beiden anderen zusammenpassen, und begründe, was an der dritten falsch ist. Berichtige sie.\n\n**D.** In einem vierten Becken sind nach $t$ Tagen noch $m(t)=250\\cdot0{,}512^t$ Gramm Farbstoff. Gemessen wird alle acht Stunden. Welche Werte erwartest du nach $8$, $16$ und $24$ Stunden? Wann verschwindet an diesem Tag am meisten Farbstoff, und warum ist das so? Beschreibe auch, wie der Graph an diesem Tag verläuft.\n\n---\n\nStichworte genügen. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Linear oder exponentiell?**\n\n**Filter: linear.** Ich rechne die Abnahme pro Tag aus:\n- Tag 0 bis 2: (800 − 1000) : 2 = −100 g\n- Tag 2 bis 3: 700 − 800 = −100 g\n- Tag 3 bis 5: (500 − 700) : 2 = −100 g\n\nDie Abnahme pro Tag ist immer gleich.\n\n**Pilze: exponentiell.** Ich rechne die Faktoren aus:\n- Tag 0 bis 2: 810 : 1000 = 0,81 = 0,9², also 0,9 pro Tag\n- Tag 2 bis 3: 729 : 810 = 0,9\n- Tag 3 bis 5: 590,49 : 729 = 0,81 = 0,9²\n\nDer Faktor pro Tag ist immer gleich. **Term: P(t) = 1000 · 0,9^t**\n\n**B. Anfangsmenge im dritten Becken**\n\nBei exponentieller Abnahme verschwindet jeden Tag derselbe Anteil von dem, was noch da ist. Deshalb ändern sich auch die verschwundenen Mengen mit demselben Faktor b:\n- b = 72 : 120 = 0,6\n- Es bleiben also pro Tag 60 %, und 40 % verschwinden.\n- Am ersten Tag sind 40 % vom Anfang gleich 120 g, also Anfang = 120 : 0,4 = **300 g**.\n\nProbe: 300 → 180 (120 g weg) → 108 (72 g weg). Das passt.\n\n**C. Bericht über die Pilze**\n\n**Term und Graph passen zusammen:** 40 · 1,5^0 = 40 und 40 · 1,5² = 40 · 2,25 = 90. Beide Punkte stimmen. Weil 1,5 größer als 1 ist, steigt der Graph auch immer steiler.\n\n**Der Satz ist falsch:** Bei 5 % Zuwachs wäre der Faktor 1,05 und nicht 1,5. Nach 2 Tagen wären es dann nur 40 · 1,05² = 44,1 cm² statt 90 cm².\n\n**Berichtigt:** „Am Anfang bedecken sie 40 cm², und jeden Tag kommen **50 %** dazu.“\n\n**D. Viertes Becken**\n\n8 Stunden sind 1/3 Tag. Weil 0,8³ = 0,512 ist, ist der Faktor für 8 Stunden 0,8.\n\n| Zeit in h | 0 | 8 | 16 | 24 |\n|---|---|---|---|---|\n| t in Tagen | 0 | 1/3 | 2/3 | 1 |\n| Menge in g | 250 | 200 | 160 | 128 |\n\nProbe: 250 · 0,512 = 128.\n\nVerschwunden sind in den drei Abschnitten 50 g, 40 g und 32 g. **Am meisten verschwindet also in den ersten 8 Stunden**, am schnellsten ganz am Anfang. Es verschwinden immer 20 % von dem, was noch da ist, und am Anfang ist am meisten da.\n\n**Graph:** Er startet bei (0 | 250) und fällt den ganzen Tag bis (1 | 128). Zuerst ist er am steilsten, dann wird er flacher (Linkskurve). Die t-Achse erreicht er nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung **„Blaues Wasser wird klar“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Filter linear (immer −100 g je Tag), Pilze exponentiell (Faktor 0,9 je Tag). Du hast die ungleichen Zeitabstände richtig umgerechnet, alle Zeilen genutzt und den Term $1000\\cdot0{,}9^t$ angegeben. |\n| **B** | 3 / 3 | Faktor 0,6 aus den beiden Verlusten, dann 120 g als 40 % gedeutet. Ergebnis 300 g, mit Probe bestätigt. |\n| **C** | 3 / 3 | Term und Graph mit beiden Punkten abgeglichen, den Satz als falsch erkannt und auf 50 % berichtigt. |\n| **D** | 3 / 3 | 200 g, 160 g und 128 g über den Faktor 0,8 je 8 Stunden. Du hast erklärt, warum am Anfang am meisten verschwindet, und den Graphen beschrieben. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen in allen Teilen damit überein. Besonders schön ist in B die Probe $300\\to180\\to108$. Damit prüfst du dein Ergebnis direkt an den gemessenen Verlusten.\n\nAls Nächstes ist **„Parameter exponentieller Funktionen aus Gleichung und Werten deuten“** vorgeschlagen.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ca4cdd00-540d-511f-b224-1d6a3f2a5018",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Parameter exponentieller Funktionen aus Gleichung und Werten deuten**\n\nIn $f(t)=b\\cdot a^t$ ist $b$ der Anfangswert und $a$ der Faktor je Zeitschritt. Neu ist jetzt, dass der **Anfangswert nicht gegeben** ist. Du musst ihn aus späteren Werten erschließen.\n\n**Wie grün war der Teich am Anfang?**\n\nAuf zwei Teichen breiten sich Wasserlinsen exponentiell aus. Mit $t$ zählen wir die Wochen.\n\n**Waldteich:** Nach einer Woche waren $30\\,\\mathrm{m^2}$ bedeckt, nach zwei Wochen $45\\,\\mathrm{m^2}$.\n\n1. Wie groß war die Fläche am Anfang? Gib die Funktionsgleichung an und deute ihre beiden Zahlen.\n2. Ilja rechnet: „In einer Woche kommen $15\\,\\mathrm{m^2}$ dazu. Am Anfang waren es also $30-15=15$ Quadratmeter.“ Prüfe das mit deiner Gleichung oder einer Probe.\n\n**Dorfteich:** Der Graph geht durch $(1\\mid60)$ und $(3\\mid86{,}4)$.\n\n3. Bestimme auch hier den Faktor und den Anfangswert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "78238608-aaaa-4d12-a9de-54f325e9cf6f"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.5
+   }
+  }
+ ]
+}

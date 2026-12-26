@@ -1,0 +1,1126 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "a567af7b-678b-5a54-b7d4-3e268b80dc1c",
+ "label": "initial-value-and-growth-factor-of-an-exponential-function",
+ "title": "Anfangswert und Faktor einer Exponentialfunktion",
+ "taskId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+ "contentSha256": "sha256:aa3055b2a54eb103be7af4d71a78dac0277600be251ae37c4c2c9ea8a098b550",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 67,
+   "firstGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 66
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+     "completed": true,
+     "turn": 69,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+     "completed": true,
+     "turn": 74,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 11,
+   "stoppedAtGoalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:74c2f1a5ff38e13ae7cb6f3cbf7c7d3b3c931828c7c5575e859af92461dd7940",
+    "rubricRevision": "sha256:cc650a72a2816dd8f3ec5d87a2939df0e8c0bbebd62f2036a461c4cd53655541",
+    "fingerprint": "sha256:fcf9a3f5e99636a8f0d24977c5e7efeeb39f4c9d95ca5b2e17168cba71fe881e",
+    "passedAt": "2026-12-26T09:01:57.399170Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 76,
+   "taskCoverage": 0.982,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:74c2f1a5ff38e13ae7cb6f3cbf7c7d3b3c931828c7c5575e859af92461dd7940",
+    "rubricRevision": "sha256:cc650a72a2816dd8f3ec5d87a2939df0e8c0bbebd62f2036a461c4cd53655541",
+    "fingerprint": "sha256:fcf9a3f5e99636a8f0d24977c5e7efeeb39f4c9d95ca5b2e17168cba71fe881e",
+    "passedAt": "2026-12-26T09:01:57.399170Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+   "toTitle": "Parameter exponentieller Funktionen interpretieren",
+   "to": {
+    "block": "half-life-and-doubling-time",
+    "unitId": "7766254b-4659-5146-9efd-ab1d5ec0f04b"
+   },
+   "turn": 78,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 66,
+   "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 76,
+   "goalId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:59:42.558Z",
+   "endedAt": "2026-12-26T09:00:39.289Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:00:39.980Z",
+   "endedAt": "2026-12-26T09:02:15.953Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7": "Parameter exponentieller Funktionen aus Gleichung und Werten deuten",
+  "78238608-aaaa-4d12-a9de-54f325e9cf6f": "Graphverlauf exponentieller Funktionen der Form $b\\cdot a^x$ anhand von $a$ und $b$ beschreiben",
+  "ea326df4-4680-5206-bc5f-80a35042cea4": "Kurven auf dem Klinikbildschirm",
+  "346efb31-c400-5bd3-a698-dd9a7e1bc3f7": "Parameter exponentieller Funktionen interpretieren",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "8d30d241-0247-48ac-83d3-4e0de61584d3": "Bogenmaß am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmaß wechseln"
+ },
+ "cost": {
+  "coachUsd": 0.6429,
+  "learnerUsd": 0.0783,
+  "totalUsd": 0.7212
+ },
+ "startedAt": "2026-12-26T08:59:42.558Z",
+ "finishedAt": "2026-12-26T09:02:15.953Z",
+ "transcript": [
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Parameter exponentieller Funktionen aus Gleichung und Werten deuten**\n\nIn $f(t)=b\\cdot a^t$ ist $b$ der Anfangswert und $a$ der Faktor je Zeitschritt. Neu ist jetzt, dass der **Anfangswert nicht gegeben** ist. Du musst ihn aus späteren Werten erschließen.\n\n**Wie grün war der Teich am Anfang?**\n\nAuf zwei Teichen breiten sich Wasserlinsen exponentiell aus. Mit $t$ zählen wir die Wochen.\n\n**Waldteich:** Nach einer Woche waren $30\\,\\mathrm{m^2}$ bedeckt, nach zwei Wochen $45\\,\\mathrm{m^2}$.\n\n1. Wie groß war die Fläche am Anfang? Gib die Funktionsgleichung an und deute ihre beiden Zahlen.\n2. Ilja rechnet: „In einer Woche kommen $15\\,\\mathrm{m^2}$ dazu. Am Anfang waren es also $30-15=15$ Quadratmeter.“ Prüfe das mit deiner Gleichung oder einer Probe.\n\n**Dorfteich:** Der Graph geht durch $(1\\mid60)$ und $(3\\mid86{,}4)$.\n\n3. Bestimme auch hier den Faktor und den Anfangswert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "78238608-aaaa-4d12-a9de-54f325e9cf6f"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameter exponentieller Funktionen aus Gleichung und Werten deuten\n\n**Worum geht's?** Ein Becken mit gefärbtem Wasser steht in der Sonne, und der Farbstoff zerfällt exponentiell. Nach 1 Stunde sind noch **80 g** da, nach 2 Stunden noch **64 g**. Wie viel es am Anfang war, hat niemand gemessen.\n\nDas lässt sich mit einer Gleichung der Form **m(t) = b · aᵗ** herausfinden:\n\n- **t** ist die Zeit in Stunden.\n- **m(t)** ist die Masse in Gramm nach t Stunden.\n- **b** ist der Anfangswert, also die Masse bei t = 0.\n- **a** ist der Faktor, mit dem sich die Masse in jeder Stunde ändert.\n\n**Dein erster Versuch:** Wie groß sind a und b, und was bedeuten die beiden Zahlen für das Becken? Schreib auch kurz auf, wie du darauf kommst.\n\nEine Vermutung reicht. Wenn das Thema neu für dich ist, sag einfach „erklär mal“, dann gehen wir das Beispiel zusammen durch. Falls du schon an diesem Ziel gearbeitet hast, schreib mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "78238608-aaaa-4d12-a9de-54f325e9cf6f"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Bei exponentiellem Zerfall wird die Masse jede Stunde mit demselben Faktor a multipliziert.\n\n- **a:** Von Stunde 1 zu Stunde 2 geht es von 80 g auf 64 g, also a = 64 : 80 = 0,8.\n- **b:** Nach 1 Stunde gilt b · 0,8 = 80, also b = 80 : 0,8 = 100.\n\nDamit ist m(t) = 100 · 0,8ᵗ.\n\n**Probe:** 100 · 0,8 = 80 und 100 · 0,8² = 64. Das passt.\n\n**Bedeutung:** Am Anfang waren 100 g Farbstoff im Becken. In jeder Stunde bleiben 80 % der vorhandenen Menge übrig, es zerfallen also 20 %. Das sind nicht jedes Mal gleich viele Gramm: in der ersten Stunde 20 g, in der zweiten nur 16 g.",
+   "coach": [
+    "**Alles richtig.** Du hast a und b sauber bestimmt, mit beiden Werten geprüft und richtig gedeutet. Besonders gut ist dein Hinweis, dass der *Faktor* gleich bleibt und nicht die Anzahl der Gramm.\n\nJetzt ein Fall, der etwas anders liegt:\n\n**Der Dorfteich:** Auf einem Teich breiten sich Wasserlinsen exponentiell aus. t zählt die Wochen, f(t) ist die bedeckte Fläche in m². Der Graph von f geht durch die Punkte **(1 | 60)** und **(3 | 86,4)**.\n\n1. Bestimme die Funktionsgleichung f(t) = b · aᵗ.\n2. Was bedeuten deine beiden Zahlen für den Teich? Gib die Veränderung pro Woche auch in Prozent an.\n\nSchreib deinen Rechenweg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gleichung**\n\nZwischen den beiden Punkten liegen 2 Wochen, also wird zweimal mit a multipliziert:\n\n60 · a² = 86,4\na² = 86,4 : 60 = 1,44\na = 1,2 (−1,2 geht nicht, weil der Faktor beim exponentiellen Wachstum positiv sein muss)\n\nFür b gehe ich von Woche 1 eine Woche zurück:\nb · 1,2 = 60, also b = 60 : 1,2 = 50\n\n**f(t) = 50 · 1,2ᵗ**\n\n**Probe:** f(1) = 50 · 1,2 = 60 und f(3) = 50 · 1,728 = 86,4. Das passt.\n\n**2. Bedeutung**\n\n- **b = 50:** Zu Beginn (t = 0) waren 50 m² des Teichs mit Wasserlinsen bedeckt.\n- **a = 1,2:** Jede Woche wird die bedeckte Fläche 1,2-mal so groß, sie wächst also **um 20 % pro Woche**, immer bezogen auf die Fläche der Vorwoche.\n\nIn zwei Wochen sind es deshalb nicht 40 %, sondern 44 % Zuwachs (Faktor 1,44).",
+   "coach": [
+    "**Richtig, und sauber begründet.** Du hast erkannt, dass der Faktor zwischen den beiden Punkten zweimal wirkt, und b = 50 und a = 1,2 korrekt bestimmt und gedeutet. Auch die 44 % statt 40 % in zwei Wochen stimmen. Nach meiner Einschätzung beherrschst du das Lernziel **„Parameter exponentieller Funktionen aus Gleichung und Werten deuten“**, und das ist jetzt gespeichert.\n\nWenn du weitermachst, ist zuerst **1 Lernkarte** aus dieser Einheit fällig. Danach wäre als nächstes Thema der **Graphverlauf von b · aˣ** dran, also wie a und b die Form des Graphen bestimmen.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c74d0c7e-44e2-46ab-8f95-b8dc45fcfae7",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "78238608-aaaa-4d12-a9de-54f325e9cf6f"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Bearbeite sie direkt im Kartenfenster und schreib danach einfach **„weiter“**, dann geht es mit dem Graphverlauf von b · aˣ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Graphverlauf exponentieller Funktionen der Form $b\\cdot a^x$ anhand von $a$ und $b$ beschreiben\n\n**Worum geht's?** Heißer Kaffee ist am Anfang 50 Grad wärmer als das Zimmer, Eiskaffee ist 20 Grad kälter. Nach jeder Viertelstunde sind von der Abweichung noch 80 % da. Nach x Viertelstunden gilt also:\n\n- heißer Kaffee: **h(x) = 50 · 0,8ˣ**\n- Eiskaffee: **k(x) = −20 · 0,8ˣ**\n\nBeide haben denselben Faktor a = 0,8, aber verschiedene b.\n\n**Deine Vermutung:** Beschreibe für beide Graphen:\n\n1. Wo schneidet er die y-Achse?\n2. Steigt oder fällt er?\n3. Was passiert mit ihm für immer größere x?\n\nBegründe jeweils kurz mit a und b. Eine erste Idee reicht, und wenn du lieber zuerst eine Erklärung möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "78238608-aaaa-4d12-a9de-54f325e9cf6f"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "346efb31-c400-5bd3-a698-dd9a7e1bc3f7"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Ergebnis zu den Parametern aus Gleichung und Werten ist gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Graphverlauf exponentieller Funktionen der Form $b\\cdot a^x$ anhand von $a$ und $b$ beschreiben**\n\nEs geht darum, einem Term wie $f(x)=b\\cdot a^x$ schon ohne Rechnen anzusehen, wie sein Graph verläuft.\n\n**Aufgabe: Zu hoch, zu niedrig**\n\nBei drei Teichen weicht der Wasserstand vom normalen Stand ab. Die Terme geben die Abweichung nach $x$ Tagen in Zentimetern an. Ein Minus heißt: Das Wasser steht zu niedrig.\n\n| Teich | Abweichung |\n|---|---|\n| Nord | $f(x)=12\\cdot0{,}5^x$ |\n| Mitte | $g(x)=-30\\cdot0{,}8^x$ |\n| Süd | $h(x)=-2\\cdot1{,}5^x$ |\n\n1. Beschreibe jeden Graphen zuerst **nur mit den Parametern**: Wo schneidet er die $y$-Achse? Steigt oder fällt er? Nähert er sich der $x$-Achse nach rechts oder nach links? Begründe.\n2. Skizziere danach die drei Graphen. Prüfe deine Skizze mit Werten für $x=0$, $x=1$ und $x=2$ oder mit einem Funktionsplotter. Welchen Ausschnitt brauchst du, damit man alle drei Schnittpunkte mit der $y$-Achse sieht?\n3. Malte sagt: „Bei Mitte ist $a$ kleiner als $1$, also fällt der Graph.“ Was antwortest du?\n\nDu kannst mit Teil 1 anfangen, auch nur mit einem Teich. Die Skizze kannst du als Foto schicken.\n\nWenn du erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst? Dann stelle ich dir eine passende neue Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "346efb31-c400-5bd3-a698-dd9a7e1bc3f7"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nur mit den Parametern**\n\nDen y-Achsenabschnitt gibt b an, weil a⁰ = 1 ist. a sagt, ob der Betrag wächst (a > 1) oder schrumpft (0 < a < 1). Ist b negativ, wird der Graph an der x-Achse gespiegelt.\n\n- **Nord**, f: Schnittpunkt (0|12). Wegen b > 0 und a = 0,5 < 1 **fällt** der Graph. Er nähert sich **nach rechts** der x-Achse (von oben), weil immer wieder halbiert wird.\n- **Mitte**, g: Schnittpunkt (0|−30). a = 0,8 < 1, also wird der Betrag kleiner. Weil b negativ ist, **steigt** der Graph. Er nähert sich **nach rechts** der x-Achse (von unten).\n- **Süd**, h: Schnittpunkt (0|−2). a = 1,5 > 1, also wird der Betrag größer. Weil b negativ ist, **fällt** der Graph. Er nähert sich **nach links** der x-Achse (von unten).\n\n**2. Skizze**\n\nWertetabelle zur Probe:\n\n| x | 0 | 1 | 2 | 6 |\n|---|---|---|---|---|\n| f | 12 | 6 | 3 | ≈ 0,2 |\n| g | −30 | −24 | −19,2 | ≈ −7,9 |\n| h | −2 | −3 | −4,5 | ≈ −22,8 |\n\nIch habe auf Kästchenpapier gezeichnet: x-Achse von 0 bis 6 (1 cm pro Tag), y-Achse von −35 bis 15 (1 cm für 5 cm Wasserstand). So sieht man alle drei Schnittpunkte 12, −2 und −30. Negative x habe ich weggelassen, weil es um die Tage ab jetzt geht.\n\n- f startet bei (0|12), geht durch (1|6) und (2|3) und liegt bei x = 6 fast auf der x-Achse.\n- g startet bei (0|−30), geht durch (1|−24) und (2|−19,2) und steigt immer flacher bis etwa (6|−7,9).\n- h startet bei (0|−2), geht durch (1|−3) und (2|−4,5) und fällt immer steiler bis etwa (6|−22,8).\n\nDie Werte passen zu meiner Beschreibung aus Teil 1.\n\n**3. Malte**\n\nDas stimmt nicht. a < 1 allein reicht nicht, man muss auch das Vorzeichen von b anschauen. Bei Mitte ist b = −30 < 0, deshalb **steigt** der Graph: von −30 auf −24 und dann auf −19,2. Es wird nur der Abstand zur x-Achse kleiner. Für den Teich heißt das, dass das Wasser immer noch zu niedrig steht, sich aber dem normalen Stand nähert.",
+   "coach": [
+    "**Das ist alles richtig. Das Lernziel ist aus meiner Sicht erreicht und gespeichert.** 🎉\n\n- **Parameter:** Du hast alle drei Schnittpunkte an $b$ abgelesen und mit $a^0=1$ begründet. Steigen, Fallen und die Richtung der Annäherung stimmen jeweils.\n- **Skizze:** Deine Werte passen, und mit dem Bereich von $-35$ bis $15$ sind alle drei Schnittpunkte sichtbar.\n- **Malte:** Du hast ihn mit konkreten Werten widerlegt und das Ergebnis am Teich gedeutet: Das Wasser steht noch zu niedrig, nähert sich aber dem normalen Stand.\n\nEine kleine Ergänzung zu Süd, damit die Begründung ganz rund ist: Nach links wird bei jedem Schritt **durch $1{,}5$ geteilt**. Deshalb kommt $h(x)$ dort der $0$ beliebig nahe, ohne sie zu erreichen.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach wäre die Prüfungsaufgabe **„Kurven auf dem Klinikbildschirm“** der nächste Vorschlag.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du noch eine Frage zu den Graphen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78238608-aaaa-4d12-a9de-54f325e9cf6f",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ea326df4-4680-5206-bc5f-80a35042cea4"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Bearbeite sie bitte im Kartenfenster: erst selbst antworten, dann aufdecken und dich bewerten.\n\nSchreib **„weiter“**, wenn du fertig bist. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 51,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kurven auf dem Klinikbildschirm**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie **zusammen in einer Abgabe** als Text ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nIn einer Klinik zeigt ein Programm, wie viel Milligramm eines Medikaments im Blut sind. Nach einer Spritze nimmt die Menge exponentiell ab.\n\n**A.** Eine Patientin bekam um $7$ Uhr eine Spritze. Um $9$ Uhr waren noch $90\\,\\mathrm{mg}$ in ihrem Blut, um $11$ Uhr noch $32{,}4\\,\\mathrm{mg}$. Wie viel war es um $7$ Uhr? Erkläre deinen Weg.\n\n**B.** Bei einem Patienten geht der Graph durch $(0\\mid125)$ und $(3\\mid8)$. Nach rechts ist die Zeit in Stunden aufgetragen, nach oben die Menge in Milligramm. Wie lautet die Funktionsgleichung? Zeige deinen Weg. Was bedeuten die beiden Zahlen in der Gleichung für den Patienten, und wie viel Prozent baut er in jeder Stunde ab?\n\n**C.** Eine andere Person bekommt ihr Medikament langsam durch einen Schlauch. Das Programm zeichnet, wie weit sie vom gewünschten Wert abweicht. Ein Minus heißt: Es ist noch zu wenig. Nach $t$ Stunden ist die Abweichung $d(t)=b\\cdot a^t$. Der Graph schneidet die senkrechte Achse bei $-30$ und kommt der Zeitachse nach rechts beliebig nahe. Was weißt du über $b$ und über $a$? Steigt oder fällt der Graph? Begründe.\n\n**D.** Für einen weiteren Patienten zeichnet das Programm die Menge $m(t)=160\\cdot0{,}5^t$ nach $t$ Stunden. Bei $t=12$ liegt die Kurve auf dem Bildschirm genau auf der Zeitachse. Kaja sagt: „Also hat die Funktion dort den Wert null.“ Stimmt das? Begründe. Was kann Kaja am Programm ändern, um ihre Aussage zu prüfen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ea326df4-4680-5206-bc5f-80a35042cea4"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "346efb31-c400-5bd3-a698-dd9a7e1bc3f7"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Menge um 7 Uhr**\n\nVon 9 bis 11 Uhr sind es 2 Stunden, also wurde zweimal mit dem Stundenfaktor a multipliziert:\n\na² = 32,4 : 90 = 0,36, also a = 0,6 (a muss positiv sein).\n\nVon 7 bis 9 Uhr sind es auch 2 Stunden, also derselbe Faktor 0,36. Rückwärts muss man teilen:\n\n90 : 0,36 = **250 mg**\n\nProbe: 250 · 0,36 = 90 und 90 · 0,36 = 32,4. ✓\n\n**B. Funktionsgleichung**\n\nAnsatz: f(t) = b · aᵗ\n\n- Aus (0|125) folgt b = 125, weil a⁰ = 1 ist.\n- Aus (3|8) folgt 125 · a³ = 8, also a³ = 8 : 125 = 0,064 und damit a = 0,4.\n\n**f(t) = 125 · 0,4ᵗ**\n\nProbe: 125 · 0,064 = 8 ✓\n\nDie 125 bedeutet, dass zu Beginn (t = 0) 125 mg im Blut sind. Die 0,4 bedeutet, dass nach jeder Stunde noch 40 % der vorherigen Menge da sind. Er baut also **60 % pro Stunde** ab, bezogen auf die Menge am Anfang der jeweiligen Stunde.\n\n**C. Abweichung d(t) = b · aᵗ**\n\n- **b = −30**, weil d(0) = b der Schnittpunkt mit der senkrechten Achse ist. Am Anfang fehlen also 30 mg.\n- **0 < a < 1**, weil sich der Graph nach rechts der Zeitachse nähert. Dafür muss der Betrag der Abweichung immer kleiner werden. Bei a > 1 würde er wachsen, bei a = 1 bliebe er gleich. Den genauen Wert von a kennt man nicht.\n- Der Graph **steigt**: Er beginnt bei −30, also unter der Achse, und kommt der 0 von unten immer näher. Die Werte werden dabei größer. Zum Beispiel wäre bei a = 0,5 die Folge −30, −15, −7,5.\n\n**D. Kajas Aussage**\n\nDas stimmt nicht:\n\nm(12) = 160 · 0,5¹² = 160 : 4096 ≈ 0,039 mg\n\nDer Wert ist sehr klein, aber nicht null. Er wird auch nie null, denn 160 ist positiv, und beim Halbieren einer positiven Zahl bleibt immer etwas Positives übrig. Auf dem Bildschirm liegt die Kurve nur scheinbar auf der Achse, weil 0,039 mg bei einer Skala bis 160 mg weniger als einen Pixel ausmacht.\n\nKaja kann den Ausschnitt ändern, also die senkrechte Achse stark vergrößern, z. B. von 0 bis 0,1 mg, und die Zeitachse etwa von 10 bis 14 Stunden einstellen. Dann sieht man die Kurve bei t = 12 deutlich über der Achse, ungefähr bei 0,04. Sie könnte sich auch den Funktionswert oder eine Wertetabelle mit genügend Nachkommastellen anzeigen lassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\nDie Prüfung **„Kurven auf dem Klinikbildschirm“** ist aus meiner Bewertung erfolgreich abgeschlossen und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du hast mit dem Faktor $0{,}36$ zurückgerechnet (**250 mg**), die gleich langen Zeitabschnitte erklärt und eine Probe gemacht. |\n| **B** | 3 / 3 | $f(t)=125\\cdot0{,}4^t$ ist richtig hergeleitet. $0{,}4$ hast du als verbleibenden Anteil gedeutet und **60 %** Abbau pro Stunde genannt. |\n| **C** | 3 / 3 | $b=-30$ und $0<a<1$ sind begründet, ebenso das **Steigen**. Auch $a>1$ und $a=1$ hast du ausgeschlossen. |\n| **D** | 3 / 3 | Du hast Kaja widersprochen, $m(12)\\approx0{,}039$ mg berechnet und einen passenden Ausschnitt vorgeschlagen. |\n\n**Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr. Bei A gibt es noch eine Variante mit dem Stundenfaktor $0{,}6$: Man geht zweimal eine Stunde zurück, also $90:0{,}6=150$ und $150:0{,}6=250$.\n\nAls Nächstes wird **„Parameter exponentieller Funktionen interpretieren“** vorgeschlagen, mit Verdopplungs- und Halbwertszeiten.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ea326df4-4680-5206-bc5f-80a35042cea4",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "346efb31-c400-5bd3-a698-dd9a7e1bc3f7"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Parameter exponentieller Funktionen interpretieren**\n\nHier geht es darum, wie lange es dauert, bis sich eine Größe halbiert oder verdoppelt, und was der Faktor $a$ damit zu tun hat.\n\n**Aufgabe: Wach bis in die Nacht**\n\nUm $16{:}00$ Uhr sind nach zwei Tassen Kaffee $200\\,\\mathrm{mg}$ Koffein in einem Körper. Nach $t$ Stunden sind davon noch $k(t)=200\\cdot0{,}87^t$ Milligramm da. Die Werte sind auf ganze Milligramm gerundet:\n\n| $t$ | $k(t)$ |\n|---:|---:|\n| $0$ | $200$ |\n| $1$ | $174$ |\n| $2$ | $151$ |\n| $3$ | $132$ |\n| $4$ | $115$ |\n| $5$ | $100$ |\n| $6$ | $87$ |\n\n1. Lies die Halbwertszeit ab. Prüfe an einem zweiten Startwert aus der Tabelle, dass sie dort gleich ist, und erkläre, warum das so sein muss.\n2. Eine Freundin sagt: „Nach zehn Stunden ist alles weg.“ Wie viel Koffein ist um $2$ Uhr nachts wirklich noch da? Um wie viel Uhr sind es nur noch $25\\,\\mathrm{mg}$?\n3. Bei einem anderen Menschen ist der Faktor $0{,}93$. Ist seine Halbwertszeit kürzer oder länger? Begründe.\n4. Und beim Wachstum? In warmer Milch verdoppelt sich die Zahl der Bakterien alle $3$ Stunden. Auf das Wievielfache wächst sie in $15$ Stunden?\n\nSchick mir deine Ideen, gern auch erst zu einem Teil. Wenn du vorher eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d30d241-0247-48ac-83d3-4e0de61584d3"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "346efb31-c400-5bd3-a698-dd9a7e1bc3f7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,1155 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3b2b0018-0d09-548b-ada0-77d58938a3ea",
+ "label": "square-roots-and-cube-roots",
+ "title": "Quadratwurzeln und Kubikwurzeln",
+ "taskId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+ "contentSha256": "sha256:a0fc1d80e6aeee571b2f6b584c46cbc0c749bae2728655e4b3e3296d6abc0487",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3e7046096afbdb287e043032d5843cc545bda4946364be7300f62d2302523442"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 21,
+  "sequence": [
+   "powers-with-integer-exponents",
+   "finding-unknown-lengths-using-the-intercept-theorems",
+   "testing-the-converse-of-the-second-intercept-theorem",
+   "square-roots-and-cube-roots",
+   "exploring-irrational-numbers-with-2",
+   "approximating-square-roots-using-heron-s-method",
+   "simplifying-surds-exactly",
+   "describing-positions-and-displacements-using-vectors",
+   "pythagoras-theorem-and-lengths-involving-square-roots",
+   "the-converse-of-pythagoras-theorem",
+   "altitude-and-projection-theorems-for-right-angled-triangles",
+   "sine-cosine-and-tangent-in-right-angled-triangles",
+   "sine-and-cosine-on-the-unit-circle",
+   "the-sine-and-cosine-rules-for-any-triangle",
+   "sine-cosine-and-tangent-at-the-same-point-on-a-circle",
+   "solving-equations-using-the-zero-product-rule",
+   "how-many-real-solutions-does-a-quadratic-equation-have",
+   "the-vertex-and-x-intercepts-of-a-parabola",
+   "modelling-a-parabolic-flight-path-from-measurements",
+   "the-parabola-as-a-locus",
+   "events-and-proportions-in-a-two-by-two-table"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 298,
+  "conversations": 42,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-9/manual/walk-manual-transcript-298.json",
+   "finalSha256": "sha256:b5c5912a7c5562bdb58a12e7be33ea1fd4d5b2ec1e7031d9b10b69c22b4a837e",
+   "sha256": "sha256:aa772962ae39775e5d7604dec8ad6fde359b1876457717c7e9abb4b2a2ad95c8",
+   "bytes": 936169,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 100,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 36,
+   "firstGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 35
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+     "completed": true,
+     "turn": 38,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+     "completed": true,
+     "turn": 44,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 41,
+   "conversation": 7,
+   "stoppedAtGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 42,
+   "newLearningSession": true,
+   "resumedAtGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a020135ae7c67133ea36e88d62ccbc8b1454e2124f561f0976d022f929fd20ab",
+    "rubricRevision": "sha256:42e61f00dade18946ac396a4f291dbcbb93984b306cf80df0c694b007c28dc8f",
+    "fingerprint": "sha256:6a7a93fac6d5031861a388896198a86aa1025ba48c000ea4046a5715a35da340",
+    "passedAt": "2026-12-26T08:24:16.536136Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 46,
+   "taskCoverage": 1,
+   "handedInTurn": 47,
+   "evaluatedInTurn": 47,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 47,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 47,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a020135ae7c67133ea36e88d62ccbc8b1454e2124f561f0976d022f929fd20ab",
+    "rubricRevision": "sha256:42e61f00dade18946ac396a4f291dbcbb93984b306cf80df0c694b007c28dc8f",
+    "fingerprint": "sha256:6a7a93fac6d5031861a388896198a86aa1025ba48c000ea4046a5715a35da340",
+    "passedAt": "2026-12-26T08:24:16.536136Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7676b0f9-340d-4a91-ab1f-92745a8f88db",
+   "toTitle": "Irrationalität von $\\sqrt{2}$ indirekt begründen",
+   "to": {
+    "block": "exploring-irrational-numbers-with-2",
+    "unitId": "c2d9639a-9aa1-52a0-be98-4d60b757122e"
+   },
+   "turn": 48,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 35,
+   "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 40,
+   "goalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 46,
+   "goalId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 48,
+   "goalId": "7676b0f9-340d-4a91-ab1f-92745a8f88db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:22:13.064Z",
+   "endedAt": "2026-12-26T08:23:09.307Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:23:09.970Z",
+   "endedAt": "2026-12-26T08:24:34.526Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f8704a7b-e93d-4e32-b0f9-1b171545fe28": "Quadratwurzeln definieren und schätzen",
+  "47d8d47c-7c59-5394-9098-11d9ad3723f1": "Kubikwurzeln über die Wurzeldefinition bestimmen",
+  "98dd23ba-e05e-549f-8507-1a2166b4ac73": "Würfel aus Bildschirmen",
+  "7676b0f9-340d-4a91-ab1f-92745a8f88db": "Irrationalität von $\\sqrt{2}$ indirekt begründen",
+  "94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6": "Vektoren als Orts- und Verschiebungsvektoren deuten",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1": "Quadratwurzeln iterativ mit dem Heron-Verfahren approximieren"
+ },
+ "cost": {
+  "coachUsd": 0.6316,
+  "learnerUsd": 0.0703,
+  "totalUsd": 0.7019
+ },
+ "startedAt": "2026-12-26T08:22:13.064Z",
+ "finishedAt": "2026-12-26T08:24:34.526Z",
+ "transcript": [
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quadratwurzeln definieren und schätzen\n\nBei einem Quadrat ist die Fläche „Seite mal Seite“. Hier geht es um den umgekehrten Weg: **Die Fläche ist bekannt, gesucht ist die Seite.** Dafür gibt es die Quadratwurzel.\n\n**Zwei quadratische Fliesen**\n\nEine quadratische Fliese ist 225 cm² groß, eine andere 300 cm². Wie lang sind die Seiten? Gib die zweite auf Zehntel Zentimeter gerundet an und zeige, wie du sie ohne Taschenrechner findest. Wie viele Zahlen x erfüllen die Gleichung x² = 225, und wie viele Werte hat √225? Erkläre den Unterschied.\n\nSchreib dabei bitte auch in einem Satz dazu, was für dich die Quadratwurzel einer Zahl ist.\n\nWenn dir etwas davon neu ist, sag „Erklär es mir“, dann gehen wir zuerst ein Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Quadratwurzeln definieren und schätzen\n\nStell dir ein quadratisches Beet vor. Bei **3 m Seitenlänge** hat es eine Fläche von 3 · 3 = 3² = **9 m²**. Oft braucht man aber den umgekehrten Weg: Die Fläche ist bekannt und die Seite gesucht. Genau dabei hilft die Quadratwurzel.\n\n**Was meinst du:** Wie lang ist die Seite eines quadratischen Beets mit 49 m²? Und was ungefähr bei 20 m²? Beschreib auch kurz, wie du darauf kommst. Eine erste Vermutung reicht völlig.\n\nWenn dir Wurzeln noch neu sind, sag einfach „Erklär's mir“, dann zeige ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "94b48b93-473f-4bc5-8c93-8c1a5e2cd1a6"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die 49 m² sind leicht: Die Seite ist 7 m, weil 7 · 7 = 49.\n\nBei 20 m² vermute ich etwa 4,5 m. 4 · 4 = 16 ist zu klein und 5 · 5 = 25 zu groß, also liegt die Seite dazwischen. Zur Probe: 4,5 · 4,5 = 20,25, das ist schon ein bisschen zu viel, also eher knapp unter 4,5 m.",
+   "coach": [
+    "Beides stimmt. 7 m ist exakt, und bei 20 m² hast du die Seite gut eingegrenzt und mit der Probe richtig erkannt, dass sie knapp unter 4,5 m liegt.\n\nFür diese Seitenlängen schreibt man √49 und √20, gelesen „Quadratwurzel aus 49“ bzw. „aus 20“.\n\nJetzt geht es einen Schritt weiter:\n\n1. **Genauer schätzen:** Was ist √20 auf eine Nachkommastelle gerundet? Zeig mit Rechnungen, warum es diese Zahl ist und nicht die Nachbarzahl.\n2. **Genau hinschauen:** Welche Zahlen x erfüllen x² = 49? Und was ist √49? Falls das nicht dasselbe ist, erkläre den Unterschied.\n3. **In eigenen Worten:** Was bedeutet √a allgemein? Und kann man auch √(−49) bestimmen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. √20 auf eine Nachkommastelle: 4,5**\n\n- 4,4 · 4,4 = 19,36, also zu klein.\n- 4,5 · 4,5 = 20,25, also zu groß.\n\n√20 liegt also zwischen 4,4 und 4,5. Um zu wissen, zu welcher Zahl gerundet wird, prüfe ich die Mitte: 4,45 · 4,45 = 19,8025. Das ist noch kleiner als 20, also ist √20 größer als 4,45 und wird auf **4,5** aufgerundet.\n\n**2. x² = 49 und √49**\n\nx² = 49 erfüllen zwei Zahlen: **x = 7 und x = −7**, denn 7 · 7 = 49 und (−7) · (−7) = 49 (minus mal minus ergibt plus).\n\n√49 ist aber nur **7**. Der Unterschied: Die Gleichung fragt nach allen Zahlen, deren Quadrat 49 ist. Das Wurzelzeichen meint nur die eine, die nicht negativ ist.\n\n**3. Allgemein**\n\n√a ist die Zahl, die **nicht negativ** ist und mit sich selbst multipliziert a ergibt. Dabei darf a nicht negativ sein.\n\n√(−49) kann man nicht bestimmen (jedenfalls nicht mit den Zahlen, die wir kennen). Ein Quadrat ist nie negativ: Positiv mal positiv ist positiv, negativ mal negativ auch, und 0 · 0 = 0. Es gibt also keine Zahl, deren Quadrat −49 ist.",
+   "coach": [
+    "**Stark, alles richtig.** Das Ziel „Quadratwurzeln definieren und schätzen“ ist aus meiner Sicht erreicht und gespeichert. 🎉\n\n- **Schätzen:** Du hast √20 zwischen 4,4 und 4,5 eingeschachtelt und dann mit der Mitte 4,45 begründet, warum aufgerundet wird. Nur zu sehen, dass 4,5² näher an 20 liegt, hätte als Begründung nicht sicher gereicht.\n- **Gleichung und Wurzel:** x² = 49 hat die zwei Lösungen 7 und −7, √49 ist dagegen nur 7. Diesen Unterschied hast du sauber erklärt.\n- **Definition:** √a ist die nicht negative Zahl, deren Quadrat a ergibt. Auch deine Begründung, warum √(−49) nicht geht, passt.\n\nIn dieser Einheit sind gerade **2 Lernkarten fällig**. Danach wären die **Kubikwurzeln** dran: Dort geht es statt um die Seite eines Quadrats um die Kante eines Würfels.\n\nIst es okay, mit den 2 Lernkarten weiterzumachen, oder hast du erst noch Fragen zu den Quadratwurzeln?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "47d8d47c-7c59-5394-9098-11d9ad3723f1"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarten sind bereit: **2 sind heute fällig**. Bearbeite sie in der Kartenansicht und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit den Kubikwurzeln los. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j9",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kubikwurzeln über die Wurzeldefinition bestimmen\n\nBisher ging es um Quadrate, jetzt kommt eine Dimension dazu. In eine würfelförmige Kiste mit **4 cm Kantenlänge** passen 4 · 4 · 4 = 4³ = **64 kleine Würfel** mit 1 cm Kante. Ihr Volumen ist also 64 cm³.\n\nDie umgekehrte Frage führt zur **Kubikwurzel**, geschrieben ∛: Das Volumen ist bekannt und die Kante gesucht.\n\n**Probier es mit deinem Wissen über Quadratwurzeln:**\n\n1. Wie lang ist die Kante eines Würfels mit 216 cm³? Was bedeutet dann ∛a in deinen Worten?\n2. Zwischen welchen zwei ganzen Zahlen liegt ∛50, und woran erkennst du das?\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „Erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "47d8d47c-7c59-5394-9098-11d9ad3723f1"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7676b0f9-340d-4a91-ab1f-92745a8f88db"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Heute hast du die **Quadratwurzeln** abgeschlossen, und das mit sehr sauberen Begründungen. 👍\n\nDie Kubikwurzeln sind noch offen. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**.\n\nBis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kubikwurzeln über die Wurzeldefinition bestimmen\n\nQuadratwurzeln kennst du schon: Aus dem Flächeninhalt eines Quadrats bekommst du seine Seitenlänge. Jetzt geht es eine Dimension höher, **vom Volumen eines Würfels zurück zu seiner Kantenlänge**.\n\n**Deine erste Idee ist gefragt:** Ein Würfel hat das Volumen $64\\,\\mathrm{cm}^3$.\n\n1. Wie lang ist eine Kante?\n2. Wie kannst du prüfen, dass dein Ergebnis stimmt?\n3. Was bedeutet dann wohl die Schreibweise $\\sqrt[3]{64}$?\n\nSchreib einfach, was du vermutest, es muss noch nicht perfekt sein. Wenn dir das neu ist, sag „Erklär es mir“, dann zeige ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7676b0f9-340d-4a91-ab1f-92745a8f88db"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich glaube, eine Kante ist 4 cm lang.\n2. Prüfen kann ich das, indem ich 4 cm · 4 cm · 4 cm rechne: 4 · 4 = 16 und 16 · 4 = 64, also 64 cm³. Passt.\n3. $\\sqrt[3]{64}$ ist dann wohl die Zahl, die dreimal mit sich selbst multipliziert 64 ergibt, also $\\sqrt[3]{64} = 4$.",
+   "coach": [
+    "Alles richtig, und deine Probe ist genau der entscheidende Punkt: $\\sqrt[3]{64}=4$, **weil** $4^3=64$. Ergänzen kann man nur, dass sowohl die Zahl unter der Wurzel als auch das Ergebnis nicht negativ sind.\n\nBisher ging die Wurzel glatt auf. Probier jetzt selbst, was passiert, wenn sie das nicht tut.\n\n**Kerzen in Würfelform**\n\nEine würfelförmige Kerze besteht aus $125\\,\\mathrm{cm}^3$ Wachs, eine zweite aus $75\\,\\mathrm{cm}^3$.\n\n1. Wie lang sind die Kanten der beiden Kerzen? Gib die zweite auf Zehntel Zentimeter gerundet an und zeige deine Rechnungen.\n2. Eine dritte würfelförmige Kerze braucht achtmal so viel Wachs wie die erste. Ist ihre Kante auch achtmal so lang? Begründe.\n\nZum Multiplizieren darfst du gern einen Taschenrechner nehmen, aber lass die Wurzeltaste weg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Erste Kerze:** $\\sqrt[3]{125} = 5$, weil $5 \\cdot 5 \\cdot 5 = 125$. Die Kante ist also **5 cm** lang.\n\n**Zweite Kerze:** Ich suche eine Zahl, die hoch 3 genau 75 ergibt. $4^3 = 64$ ist zu klein und $5^3 = 125$ zu groß, also liegt sie dazwischen. Dann probiere ich:\n- $4{,}2^3 = 17{,}64 \\cdot 4{,}2 = 74{,}088$ (etwas zu klein)\n- $4{,}3^3 = 18{,}49 \\cdot 4{,}3 = 79{,}507$ (zu groß)\n\nZum Runden prüfe ich noch die Mitte: $4{,}25^3 = 76{,}765625$. Das ist schon größer als 75, also liegt die Zahl zwischen 4,2 und 4,25. Die Kante ist **ungefähr 4,2 cm** lang.\n\n2. **Nein**, die Kante ist nicht achtmal so lang. Die dritte Kerze hat $8 \\cdot 125 = 1000\\,\\mathrm{cm}^3$, und $10^3 = 1000$. Die Kante ist also 10 cm lang und damit nur **doppelt** so lang wie 5 cm.\n\nDas liegt daran, dass sich beim Verdoppeln der Kante Länge, Breite und Höhe alle verdoppeln, also $2 \\cdot 2 \\cdot 2 = 8$-mal so viel Volumen. Wäre die Kante achtmal so lang (40 cm), bräuchte man $40^3 = 64\\,000\\,\\mathrm{cm}^3$, also 512-mal so viel Wachs.",
+   "coach": [
+    "Sehr gut gelöst, alles stimmt. **Das Lernziel „Kubikwurzeln über die Wurzeldefinition bestimmen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Exakte Wurzel:** Du hast 5 cm bestimmt und mit $5^3=125$ belegt.\n- **Näherung:** Du hast 75 sauber eingeschachtelt. Besonders stark ist die Probe mit $4{,}25^3$, denn erst sie zeigt, dass du auf 4,2 abrunden musst.\n- **Achtfaches Volumen:** Du hast richtig erkannt, dass sich die Kante nur verdoppelt, und das über alle drei Richtungen begründet. Dein Gegenbeispiel mit dem 512-fachen Volumen passt auch.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach käme die Prüfungsaufgabe **„Würfel aus Bildschirmen“**, die du ohne Hilfen allein bearbeitest.\n\nIst es okay, mit der Lernkarte weiterzumachen, oder hast du noch Fragen zu den Kubikwurzeln?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "47d8d47c-7c59-5394-9098-11d9ad3723f1",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "98dd23ba-e05e-549f-8507-1a2166b4ac73"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite sie direkt im Lernkarten-Fenster und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es zur Prüfungsaufgabe „Würfel aus Bildschirmen“. Falls kein Lernkarten-Fenster zu sehen ist, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j9",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Würfel aus Bildschirmen\n\nDas ist eine **Prüfungsaufgabe** mit maximal **12 Punkten**. Du arbeitest allein und gibst alle Teile zusammen in **einer** Nachricht ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nEine Firma baut Würfel, bei denen jede der sechs Seitenflächen ein quadratischer Bildschirm ist. Rechne ohne Taschenrechner und begründe deine Antworten, Stichworte genügen.\n\n**A.** Der erste Würfel hat ein Volumen von $343\\,\\mathrm{cm}^3$. Wie lang ist eine Kante? Wie groß sind alle sechs Bildschirme zusammen?\n\n**B.** Beim zweiten Würfel sind alle sechs Bildschirme zusammen $240\\,\\mathrm{cm}^2$ groß. Bestimme die Kantenlänge auf Zehntel Zentimeter gerundet und zeige, dass dein Wert stimmt.\n\n**C.** Zu einem dritten Würfel steht im Katalog nur: „Kante gerundet $4\\,\\mathrm{cm}$“. Gerundet wurde auf ganze Zentimeter. Das genaue Volumen ist eine ganze Zahl von Kubikzentimetern. Welches Volumen kann der Würfel mindestens haben und welches höchstens?\n\n**D.** Zu den Würfeln gehört ein Programm, das Gleichungen löst. Für $x^2=0{,}81$ meldet es die Lösungen $0{,}9$ und $-0{,}9$.\nJonas: „Das Programm irrt. Die Gleichung hat nur die Lösung $0{,}9$.“\nNaomi: „Das Programm hat recht. Also hat auch $\\sqrt{0{,}81}$ zwei Werte.“\nBeurteile beide Aussagen. Für welche Zahl $a$ hat die Gleichung $x^2=a$ nur eine einzige Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "98dd23ba-e05e-549f-8507-1a2166b4ac73"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7676b0f9-340d-4a91-ab1f-92745a8f88db"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- Kante: ∛343 = 7 cm, weil 7 · 7 · 7 = 49 · 7 = 343.\n- Ein Bildschirm: 7 · 7 = 49 cm².\n- Alle sechs Bildschirme: 6 · 49 = **294 cm²**.\n\n**B.**\n- 6 · a² = 240, also a² = 40 und a = √40 (nur positiv, weil es eine Länge ist).\n- 6² = 36 und 7² = 49, also liegt a zwischen 6 und 7.\n- 6,3² = 39,69 (zu klein) und 6,4² = 40,96 (zu groß).\n- Mitte: 6,35² = 40,3225 (zu groß), also liegt a zwischen 6,3 und 6,35.\n- **a ≈ 6,3 cm**\n- Probe: 6 · 39,69 = 238,14 cm², das ist knapp unter 240. 6 · 40,3225 = 241,935 cm², das ist darüber. Die 240 liegen dazwischen, also stimmt die Rundung.\n\n**C.**\n- Auf 4 cm gerundet heißt: 3,5 cm ≤ Kante < 4,5 cm.\n- 3,5³ = 12,25 · 3,5 = 42,875\n- 4,5³ = 20,25 · 4,5 = 91,125\n- Also gilt 42,875 cm³ ≤ V < 91,125 cm³.\n- Weil V eine ganze Zahl ist: **mindestens 43 cm³, höchstens 91 cm³**.\n\n**D.**\n- **Jonas hat unrecht:** 0,9² = 0,81, aber auch (−0,9)² = 0,81, weil Minus mal Minus Plus ergibt. Die Gleichung hat also zwei Lösungen.\n- **Naomi:** Dass das Programm recht hat, stimmt. Ihre Folgerung ist aber falsch. √0,81 ist als die nicht negative Zahl definiert, deren Quadrat 0,81 ist. Also ist √0,81 = 0,9, nur ein Wert. Die Lösungen der Gleichung sind dagegen √0,81 und −√0,81.\n- **Nur eine Lösung** gibt es für **a = 0**, nämlich x = 0, weil +0 und −0 dieselbe Zahl sind. (Für a > 0 gibt es zwei Lösungen, für a < 0 keine.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Würfel aus Bildschirmen“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Kante 7 cm mit $7^3=343$ belegt, alle Bildschirme 294 cm². |\n| **B** | 3/3 | Erst durch 6 geteilt, dann $\\sqrt{40}$ eingeschachtelt und mit $6{,}35^2$ die Rundung auf 6,3 cm abgesichert. |\n| **C** | 3/3 | Von der gerundeten Kante auf $3{,}5 \\le a < 4{,}5$ geschlossen, daraus 43 cm³ bis 91 cm³. |\n| **D** | 3/3 | Zwei Lösungen der Gleichung klar vom einen Wert der Wurzel unterschieden und $a=0$ begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen Teilen. Besonders gut ist in C, dass du nicht einfach $4^3=64$ gerundet, sondern zuerst die Grenzen der **Kante** bestimmt hast. In B hätte $6{,}35^2 > 40$ als Begründung schon gereicht, deine zusätzliche Probe mit den sechs Flächen war nicht nötig.\n\nAls Nächstes käme **„Irrationalität von $\\sqrt{2}$ indirekt begründen“**: Warum lässt sich $\\sqrt{2}$ nicht als Bruch schreiben?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98dd23ba-e05e-549f-8507-1a2166b4ac73",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7676b0f9-340d-4a91-ab1f-92745a8f88db"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Irrationalität von $\\sqrt{2}$ indirekt begründen\n\nEin quadratisches Beet soll genau $2\\,\\mathrm{m}^2$ groß werden. Seine Seite ist also $\\sqrt{2}$ Meter lang. Lässt sich diese Länge als Bruch angeben?\n\n$\\frac{7}{5}$ ist nah dran, aber $\\left(\\frac{7}{5}\\right)^2 = \\frac{49}{25}$, und für 2 müssten es $\\frac{50}{25}$ sein. Vielleicht klappt es mit einem riesigen Nenner? Alle Brüche durchzuprobieren geht nicht, es gibt unendlich viele.\n\nHier hilft ein **indirekter Beweis**: Man nimmt an, es gäbe einen passenden Bruch, und folgert so lange, bis etwas Unmögliches herauskommt.\n\n**Deine erste Idee:** Nimm an, $\\sqrt{2} = \\frac{p}{q}$ mit natürlichen Zahlen $p$ und $q$, vollständig gekürzt. Was kannst du daraus über $p$ folgern? Tipp für den Anfang: Quadriere beide Seiten.\n\nWenn dir das neu ist, sag „Erklär es mir“, dann gehen wir den Beweis zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7676b0f9-340d-4a91-ab1f-92745a8f88db",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7676b0f9-340d-4a91-ab1f-92745a8f88db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c9eb293a-9be7-4a3d-8cd0-a1d885a3fdc1"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7676b0f9-340d-4a91-ab1f-92745a8f88db",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7676b0f9-340d-4a91-ab1f-92745a8f88db",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.7
+   }
+  }
+ ]
+}

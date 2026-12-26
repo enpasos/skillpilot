@@ -38,10 +38,9 @@ digest of its block.
 `app/` writes the packets for an independent reader.
 
 Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 394 blocks with
-lessons, exercises, closing tasks and the readings of path, level and approval. The 210 of the
-upper secondary had M9 on 25 December 2026; one Mathematics block of Q2 (`efff336c`) waits for a new reading of its changed idea comic.
-In grades 5 to 10, 81 of the 184 have it: Mathematics and Physics of grades 5 to 7 except two Physics blocks, and ten Mathematics
-blocks of grade 8 (26 December 2026). The other 103 still need the walk in chat, and the 107 extensions follow. The new closing tasks of grades 5 to 10 and eight new goals
+lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics 235 of the 237 blocks
+have M9 since 26 December 2026; two blocks of Q1 (`d57ad7aa`, `286d0478`) wait for the reading with their new idea comics. In Physics the 84 of the upper secondary have it and 19 of the 73 of grades 5 to 10. The other 54,
+grades 8 to 10 and two blocks of grade 7, still need the walk in chat, and the 107 extensions of both subjects follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
 task its complete route once it places it.

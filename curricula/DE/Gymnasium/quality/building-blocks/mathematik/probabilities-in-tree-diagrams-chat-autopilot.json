@@ -1,0 +1,868 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3133bdc0-71f1-5e9b-9bb4-e07f3ac51390",
+ "label": "probabilities-in-tree-diagrams",
+ "title": "Wahrscheinlichkeiten im Baumdiagramm",
+ "taskId": "fe001119-64cc-5e25-9839-ccd29db08999",
+ "contentSha256": "sha256:f2628b168bf86a178f10a0504ae70ed0aaa9684d761548872387105e21d6e1f6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 161,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/autopilot/walk-autopilot-transcript-161.json",
+   "finalSha256": "sha256:ef6ae8c292f051a457b22c98c4ec4589614c03a6d49b79d35908fa84df11772d",
+   "sha256": "sha256:72f3fde67e16ccd65fe45c6fa9685c961427a26a5dd5f9949158a1d980cdf614",
+   "bytes": 458235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 110,
+   "firstGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+   "chosenBy": "backend",
+   "startedInTurn": 109
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+     "completed": true,
+     "turn": 115,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 112,
+   "conversation": 15,
+   "stoppedAtGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 113,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fe001119-64cc-5e25-9839-ccd29db08999",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:27af4f01c0f122d23003ff86dac4ff1f2cd71611d2bbb6d14ea6407a89cdbdc4",
+    "rubricRevision": "sha256:db4538f1f542b3afff3b08b7c1808f50998756860bf19563bfef57a75ec9d52f",
+    "fingerprint": "sha256:22bf75e90e41639fb9f42efd67c6471406e08bdc4b0a7852d8923e6cb9504f64",
+    "passedAt": "2026-12-26T08:37:02.620060Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 117,
+   "taskCoverage": 1,
+   "handedInTurn": 118,
+   "evaluatedInTurn": 118,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 118,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 118,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:27af4f01c0f122d23003ff86dac4ff1f2cd71611d2bbb6d14ea6407a89cdbdc4",
+    "rubricRevision": "sha256:db4538f1f542b3afff3b08b7c1808f50998756860bf19563bfef57a75ec9d52f",
+    "fingerprint": "sha256:22bf75e90e41639fb9f42efd67c6471406e08bdc4b0a7852d8923e6cb9504f64",
+    "passedAt": "2026-12-26T08:37:02.620060Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+   "toTitle": "Empirische und theoretische Wahrscheinlichkeit unterscheiden",
+   "to": {
+    "block": "relative-frequency-and-probability",
+    "unitId": "65ad575e-449f-5d65-a9f1-4a9a2b323360"
+   },
+   "turn": 118,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 109,
+   "goalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 117,
+   "goalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 118,
+   "goalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:35:13.257Z",
+   "endedAt": "2026-12-26T08:35:35.145Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:35:35.788Z",
+   "endedAt": "2026-12-26T08:37:07.091Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2a1158e5-d4ca-51d4-860c-f43bd5a86836": "Ereignisse darstellen und Baumdiagramme nutzen",
+  "fe001119-64cc-5e25-9839-ccd29db08999": "Erst drehen, dann ziehen",
+  "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c": "Empirische und theoretische Wahrscheinlichkeit unterscheiden",
+  "21ef5fbf-7cb4-5ad5-93a1-7fc8f158384d": "Das Spiel mit dem Unterschied",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.4956,
+  "learnerUsd": 0.0713,
+  "totalUsd": 0.5669
+ },
+ "startedAt": "2026-12-26T08:35:13.257Z",
+ "finishedAt": "2026-12-26T08:37:07.091Z",
+ "transcript": [
+  {
+   "index": 109,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Hat Mira recht?**\n\nNein. Gleich wahrscheinlich sind nicht die 6 Unterschiede, sondern die 6 · 6 = 36 Würfelpaare (rot|weiß), weil beide Würfel fair sind. Die Unterschiede kommen verschieden oft vor:\n\n- Unterschied 0: (1|1), (2|2), (3|3), (4|4), (5|5), (6|6), also 6 Paare\n- Unterschied 5: nur (1|6) und (6|1), also 2 Paare\n\nDamit ist P(0) = 6/36 und P(5) = 2/36, sie sind also nicht gleich.\n\n**B. Unterschied 1**\n\nGünstig sind die Nachbarzahlen:\n(1|2), (2|3), (3|4), (4|5), (5|6) und umgekehrt (2|1), (3|2), (4|3), (5|4), (6|5).\n\nDas sind 5 · 2 = 10 Paare, also P = 10/36 = 5/18.\n\nBei 180 Runden: 180 · 5/18 = 50. Man kann also etwa 50-mal den Unterschied 1 erwarten. Das ist nicht garantiert, es können auch mehr oder weniger sein.\n\nProbe: Die Anzahlen für die Unterschiede 0 bis 5 sind 6, 10, 8, 6, 4, 2, zusammen 36.\n\n**C. Glücksräder**\n\nJedes Rad hat n Felder. Dann gibt es n · n = n² gleich wahrscheinliche Paare. Günstig sind genau 2, nämlich (1|1) und (2|2).\n\n2/n² = 1/32, also n² = 64 und damit n = 8 (−8 geht nicht, weil es eine Anzahl ist).\n\nJedes Rad hat **8 Felder**. Probe: 2/64 = 1/32.\n\n**D. Karten ohne Zurücklegen**\n\nFür die erste Karte gibt es 6 Möglichkeiten, für die zweite noch 5, also 30 gleich wahrscheinliche geordnete Paare.\n\nFür den Unterschied 1 sind es dieselben 10 Paare wie bei B, denn sie enthalten keine gleichen Zahlen.\n\nP = 10/30 = 1/3 = 12/36, und das ist größer als 10/36.\n\n**Ja, mit den Karten ist der Unterschied 1 wahrscheinlicher.** Die Zahl der günstigen Paare bleibt gleich, aber die 6 Paare mit gleichen Zahlen (Unterschied 0) fallen weg. Deshalb gibt es insgesamt nur 30 statt 36 Möglichkeiten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast Mira widersprochen, die 36 Paare als gleich wahrscheinlich benannt und es mit den Unterschieden 0 (6 Paare) und 5 (2 Paare) belegt. |\n| **B** | 3 / 3 | Du hast alle 10 günstigen Paare gefunden, 10/36 = 5/18 berechnet und bei 180 Runden etwa 50-mal erwartet. Richtig ist auch dein Hinweis, dass das nicht garantiert ist. |\n| **C** | 3 / 3 | Aus 2/n² = 1/32 folgt n² = 64, also 8 Felder je Rad. |\n| **D** | 3 / 3 | Du hast 30 Paare gezählt, davon 10 günstige, also 1/3, und erklärt, warum die Wahrscheinlichkeit steigt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. Bei C hast du zusätzlich eine Gleichung mit n aufgestellt, das ist sehr sauber. In D bringt deine Erklärung den Kern auf den Punkt: Die günstigen Paare bleiben gleich, nur die 6 Paare mit gleichen Zahlen fallen weg.\n\nAls nächstes Thema steht **„Ereignisse darstellen und Baumdiagramme nutzen“** an. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "21ef5fbf-7cb4-5ad5-93a1-7fc8f158384d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "21ef5fbf-7cb4-5ad5-93a1-7fc8f158384d",
+      "expectedStateVersion": 63,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "21ef5fbf-7cb4-5ad5-93a1-7fc8f158384d",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ereignisse darstellen und Baumdiagramme nutzen\n\nEin Laplace-Experiment auszuwerten hast du schon nachgewiesen. Jetzt kommen mehrere Stufen hintereinander dazu. Probier es an diesem Beispiel:\n\n**Ein Glücksrad hat drei gleich große Felder: eins ist rot, zwei sind weiß. Es wird zweimal gedreht. Was ist wahrscheinlicher: genau einmal Rot oder gar kein Rot?**\n\nSchreib mir deine erste Idee, gern auch nur eine Vermutung mit kurzer Begründung. Wenn du Baumdiagramme noch nicht kennst oder lieber erst eine Erklärung möchtest, sag es einfach. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, beides ist gleich wahrscheinlich: Wenn ich die Felder als R, W1, W2 unterscheide, gibt es 3 · 3 = 9 gleich wahrscheinliche Ergebnisse. Davon haben 2 · 2 = 4 gar kein Rot und 1 · 2 + 2 · 1 = 4 genau einmal Rot, also jeweils 4/9.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Indem du W1 und W2 unterscheidest, werden alle 9 Ergebnisse gleich wahrscheinlich. Nur deshalb darfst du hier einfach abzählen.\n\nJetzt fehlen noch das Baumdiagramm und die Pfadregeln. Dafür eine neue Aufgabe:\n\n**Zwei Steine aus dem Säckchen**\n\nFür ein Brettspiel liegen in einem Säckchen drei schwarze (s) und fünf weiße (w) Steine. Du ziehst zwei nacheinander, ohne hinzusehen und **ohne den ersten zurückzulegen**.\n\na) Zeichne ein Baumdiagramm. Schreibe auf, welche Wahrscheinlichkeit an jedem Ast steht.\n\nb) Wie wahrscheinlich ist genau ein schwarzer Stein? Gib die passenden Pfade an und erkläre, wo du malnimmst und wo du addierst, und warum.\n\nc) Wie wahrscheinlich ist mindestens ein schwarzer Stein? Suche einen kurzen Weg.\n\nd) Mats schreibt an alle Äste der zweiten Stufe wieder 3/8 und 5/8. Zu welchem Versuch würde sein Baum passen?\n\nDen Baum kannst du fotografieren oder als Text schreiben, zum Beispiel so: „Start → s: …, danach s → s: …“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Begründung beim Glücksrad war richtig. Das Lernziel ist noch nicht abgeschlossen: Baumdiagramm und Pfadregeln fehlen noch.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ereignisse darstellen und Baumdiagramme nutzen\n\nStarten wir mit einer Frage, bei der das Bauchgefühl leicht danebenliegt:\n\n**Ein Glücksrad hat drei gleich große Felder, eines ist rot und zwei sind weiß. Es wird zweimal gedreht. Was ist wahrscheinlicher: genau einmal Rot oder gar kein Rot?**\n\nProbier es mit einem Baumdiagramm:\n\n1. Welche Äste gehen bei jeder Drehung ab, und welche Wahrscheinlichkeit steht daran?\n2. Welche Pfade gehören zu „genau einmal Rot“ und welche zu „gar kein Rot“?\n3. Wie rechnest du daraus die beiden Wahrscheinlichkeiten aus, und warum so?\n\nDu kannst den Baum zeichnen und ein Foto schicken oder die Pfade einfach aufschreiben, zum Beispiel mit r und w. Eine erste Vermutung reicht auch. Wenn dir Baumdiagramme noch neu sind, sag Bescheid, dann erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Bauchgefühl war, dass „gar kein Rot“ wahrscheinlicher ist, weil es doppelt so viele weiße Felder gibt. Ich hab nachgerechnet:\n\n1. Bei jeder Drehung gehen zwei Äste ab: r mit 1/3 und w mit 2/3. Beim zweiten Drehen sind es dieselben Zahlen, weil sich das Rad nicht merkt, was vorher kam.\n2. „Genau einmal Rot“ sind die Pfade rw und wr. „Gar kein Rot“ ist nur der Pfad ww.\n3. Entlang eines Pfades multipliziere ich, weil ich z. B. bei rw nur in 1/3 der Fälle zuerst Rot habe und davon dann in 2/3 der Fälle Weiß. Passen mehrere Pfade zum Ereignis, addiere ich sie, weil immer nur einer davon eintreten kann.\n   - rw: 1/3 · 2/3 = 2/9\n   - wr: 2/3 · 1/3 = 2/9\n   - genau einmal Rot: 2/9 + 2/9 = 4/9\n   - gar kein Rot: 2/3 · 2/3 = 4/9\n\nBeides ist also **gleich wahrscheinlich**, mein Bauchgefühl war falsch.\n\nProbe: rr = 1/3 · 1/3 = 1/9, und 1/9 + 4/9 + 4/9 = 9/9 = 1. Passt.",
+   "coach": [
+    "**Alles richtig, und gut begründet.** Du hast die Äste samt Wahrscheinlichkeiten beschrieben, die passenden Pfade gefunden und erklärt, warum man multipliziert und addiert. Auch die Probe mit der Summe 1 ist stark. Dein Bauchgefühl hatte übersehen, dass „genau einmal Rot“ auf zwei Wegen passieren kann.\n\nFür das ganze Lernziel fehlt noch etwas, zum Beispiel ein Versuch, bei dem die zweite Stufe von der ersten abhängt.\n\n### Zwei Steine aus dem Säckchen\n\nFür ein Brettspiel liegen in einem Säckchen drei schwarze ($s$) und fünf weiße ($w$) Steine. Du ziehst zwei nacheinander, ohne hinzusehen und ohne den ersten zurückzulegen.\n\n**a)** Zeichne ein Baumdiagramm. Schreibe auf, welche Wahrscheinlichkeit an jedem Ast steht.\n\n**b)** Wie wahrscheinlich ist genau ein schwarzer Stein? Erkläre, wo du malnimmst und wo du addierst.\n\n**c)** Wie wahrscheinlich ist mindestens ein schwarzer Stein? Suche einen kurzen Weg.\n\n**d)** Mats schreibt an alle Äste der zweiten Stufe wieder $\\frac{3}{8}$ und $\\frac{5}{8}$. Zu welchem Versuch würde sein Baum passen?\n\n**e)** Noch einmal rückwärts gedacht: Ein anderes Glücksrad wird zweimal gedreht. Die Wahrscheinlichkeit für zweimal Rot ist $\\frac{4}{25}$. Welcher Anteil des Rades ist rot, und warum?\n\nSchick mir am besten ein Foto von deinem Baum. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Baumdiagramm** (als Text, mit s = schwarz und w = weiß)\n\n```\nStart\n├── s (3/8)\n│    ├── s (2/7)   → ss = 6/56\n│    └── w (5/7)   → sw = 15/56\n└── w (5/8)\n     ├── s (3/7)   → ws = 15/56\n     └── w (4/7)   → ww = 20/56\n```\n\nAm Anfang liegen 8 Steine im Säckchen. Nach dem ersten Zug sind es nur noch 7, und von der gezogenen Farbe fehlt einer. Deshalb hängt die zweite Stufe davon ab, was zuerst kam.\n\n**b) Genau ein schwarzer Stein** (Pfade sw und ws)\n\n- sw: 3/8 · 5/7 = 15/56\n- ws: 5/8 · 3/7 = 15/56\n- zusammen: 15/56 + 15/56 = 30/56 = **15/28**\n\nEntlang eines Pfades nehme ich mal, weil ich vom Anteil der ersten Stufe noch einmal einen Anteil nehme. Die beiden Pfade addiere ich, weil sie nicht gleichzeitig passieren können.\n\n**c) Mindestens ein schwarzer Stein**\n\nDer kurze Weg geht über das Gegenereignis „kein schwarzer Stein“, also ww:\n1 − 5/8 · 4/7 = 1 − 20/56 = 36/56 = **9/14**\n\nProbe: ss + sw + ws = 6/56 + 15/56 + 15/56 = 36/56. Passt.\n\n**d) Mats' Baum**\n\nEr passt zum Ziehen **mit Zurücklegen**: Man zieht einen Stein, merkt sich die Farbe, legt ihn zurück, mischt und zieht noch einmal. Dann sind wieder 3 schwarze und 5 weiße von 8 Steinen drin.\n\n**e) Glücksrad rückwärts**\n\nDer rote Anteil sei p. Das Rad merkt sich nichts, also ist er bei beiden Drehungen gleich:\np · p = 4/25, also p = **2/5**, weil 2/5 · 2/5 = 4/25. Die −2/5 geht nicht, weil ein Anteil nicht negativ sein kann.\n\nAlso sind 2/5 des Rades rot, das sind 40 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle fünf Teile stimmen.** Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n- **Baum:** Du hast beim Ziehen ohne Zurücklegen die zweite Stufe richtig angepasst, mit 7 Steinen und je nach erstem Zug anderen Zahlen.\n- **Pfadregeln:** 15/28 für genau einen schwarzen Stein ist richtig, samt Begründung für Malnehmen und Addieren.\n- **Gegenereignis:** 9/14 über den einen Pfad ww ist der kurze Weg, und deine Probe bestätigt ihn.\n- **Mats und rückwärts:** Du hast seinen Baum dem Ziehen mit Zurücklegen zugeordnet und p = 2/5 sauber begründet.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach kannst du dein nächstes Ziel wählen, zum Beispiel die Prüfungsaufgabe „Erst drehen, dann ziehen“.\n\nIst es für dich in Ordnung, mit den Karten weiterzumachen, oder hast du noch Fragen zu den Baumdiagrammen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fe001119-64cc-5e25-9839-ccd29db08999"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir, wenn du fertig bist. Dann geht es mit dem nächsten Ziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "3133bdc0-71f1-5e9b-9bb4-e07f3ac51390",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 65,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dein nächstes Ziel gestartet, eine Prüfungsaufgabe. Hier ist sie.\n\nDein aktives Lernziel: Erst drehen, dann ziehen\n\nDas läuft wie eine kleine Klassenarbeit mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAm Stand einer Klasse drehst du zuerst ein Glücksrad mit fünf gleich großen Feldern. Eines ist blau, vier sind gelb. Bei Blau ziehst du danach ein Los aus Topf B, bei Gelb eines aus Topf G.\n\n| Topf | Gewinne | Nieten |\n|---|---:|---:|\n| B | $3$ | $1$ |\n| G | $1$ | $3$ |\n\n**A.** Zeichne ein Baumdiagramm. Schreibe für beide Stufen auf, welche Wahrscheinlichkeit an jedem Ast steht. Wie wahrscheinlich ist „erst Blau, dann Gewinn“? Erkläre deine Rechnung mit Anteilen.\n\n**B.** Amir sagt: „In beiden Töpfen zusammen sind vier von acht Losen Gewinne. Also gewinnt man in der Hälfte der Runden.“ Was antwortest du? Berechne auch die richtige Gewinnwahrscheinlichkeit.\n\n**C.** Morgen soll man mit der Wahrscheinlichkeit $\\frac{9}{20}$ gewinnen. Rad und Topf B bleiben gleich, in Topf G liegen diesmal acht Lose. Wie viele davon müssen Gewinne sein? Zeige deinen Weg.\n\n**D.** Am Nachbarstand wird ein anderes Rad zweimal gedreht. Zwei von sieben gleich großen Feldern sind rot. Auf einem Zettel steht dazu $1-\\frac{25}{49}=\\frac{24}{49}$. Welches Ereignis hat die Wahrscheinlichkeit $\\frac{24}{49}$? Erkläre, wofür $\\frac{25}{49}$ und wofür die $1$ steht.\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen. Für den Baum in A schick am besten ein Foto deiner Zeichnung oder zeichne ihn mit Textzeichen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe001119-64cc-5e25-9839-ccd29db08999"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fe001119-64cc-5e25-9839-ccd29db08999"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Baumdiagramm** (B/G = Topf nach Blau/Gelb, Gew = Gewinn, N = Niete)\n\n```\nStart\n├── Blau (1/5) → Topf B\n│    ├── Gew (3/4)   → 3/20\n│    └── N   (1/4)   → 1/20\n└── Gelb (4/5) → Topf G\n     ├── Gew (1/4)   → 4/20\n     └── N   (3/4)   → 12/20\n```\n\n„Erst Blau, dann Gewinn“: 1/5 · 3/4 = **3/20**\n\nBlau kommt in 1/5 aller Runden vor. Von diesen Runden gewinnt man in 3/4 der Fälle. 3/4 von 1/5 sind 3/20, deshalb multipliziere ich.\n\nProbe: 3/20 + 1/20 + 4/20 + 12/20 = 20/20 = 1.\n\n**B. Amir**\n\nAmir hat nicht recht. Man darf die Lose nicht zusammenzählen, weil man nicht aus einem gemeinsamen Topf zieht. Die Töpfe kommen verschieden oft dran: Topf B mit den vielen Gewinnen nur in 1/5 der Runden, Topf G mit den wenigen Gewinnen in 4/5 der Runden.\n\nGewinnen kann man auf zwei Wegen, die sich ausschließen, also addiere ich:\n1/5 · 3/4 + 4/5 · 1/4 = 3/20 + 4/20 = **7/20**\n\nDas sind 35 % und nicht 50 %.\n\n**C. Neuer Topf G**\n\ng ist die Anzahl der Gewinne unter den 8 Losen.\n\n- 3/20 + 4/5 · g/8 = 9/20\n- 4/5 · g/8 = 6/20\n- 4g/40 = g/10 = 3/10\n- g = 3\n\nEs müssen **3 Gewinne** sein (und damit 5 Nieten).\n\nProbe: 3/20 + 4/5 · 3/8 = 3/20 + 12/40 = 3/20 + 6/20 = 9/20. Passt.\n\n**D. Nachbarstand**\n\nRot hat bei jeder Drehung 2/7, nicht Rot 5/7.\n\n- 25/49 = 5/7 · 5/7 ist die Wahrscheinlichkeit für „zweimal nicht Rot“, also gar kein Rot.\n- Die 1 steht für alle möglichen Ausgänge zusammen, also das sichere Ereignis (alle vier Pfade addiert).\n- 24/49 gehört zum Gegenereignis von „gar kein Rot“, also **„mindestens einmal Rot“**.\n\nProbe über die Pfade: rr + rn + nr = 4/49 + 10/49 + 10/49 = 24/49 (n = nicht Rot). Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung hast du „Erst drehen, dann ziehen“ gemeistert, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** | 3 / 3 | Alle Äste stimmen, auf der zweiten Stufe je nach Topf verschieden. 3/20 hast du als „3/4 von 1/5“ erklärt. |\n| **B** | 3 / 3 | Du hast Amir widersprochen, seinen Fehler benannt (die Töpfe kommen verschieden oft dran) und 7/20 aus beiden Pfaden berechnet. |\n| **C** | 3 / 3 | Du hast vom Ziel 9/20 den Anteil über Blau abgezogen und 3 Gewinne bestimmt, mit passender Probe. |\n| **D** | 3 / 3 | Du hast „mindestens einmal Rot“ erkannt und erklärt, wofür 25/49 und die 1 stehen. |\n\n**Zur Musterlösung:** Sie geht denselben Weg wie du. Bei C gibt es dort eine hübsche Abkürzung: Jeder Gewinn unter den acht Losen bringt 4/5 · 1/8 = 1/10. Für die fehlenden 3/10 braucht man also genau drei.\n\nAls Nächstes käme **„Empirische und theoretische Wahrscheinlichkeit unterscheiden“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+      "expectedStateVersion": 68,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 8.6
+   }
+  }
+ ]
+}

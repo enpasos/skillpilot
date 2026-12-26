@@ -1,0 +1,982 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "ca66cd8c-31d5-5916-b1b1-6dcd7138b267",
+ "label": "interest-rate-payment-and-term-from-account-balances",
+ "title": "Zinssatz, Rate und Laufzeit aus dem Kontoverlauf",
+ "taskId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+ "contentSha256": "sha256:471eca45202d992dce095e05c31272438268606097dc3f3e07175bb1f19e6b37",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 161,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/autopilot/walk-autopilot-transcript-161.json",
+   "finalSha256": "sha256:ef6ae8c292f051a457b22c98c4ec4589614c03a6d49b79d35908fa84df11772d",
+   "sha256": "sha256:72f3fde67e16ccd65fe45c6fa9685c961427a26a5dd5f9949158a1d980cdf614",
+   "bytes": 458235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 148,
+   "firstGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+   "chosenBy": "backend",
+   "startedInTurn": 147
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+     "completed": true,
+     "turn": 150,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+     "completed": true,
+     "turn": 154,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+     "completed": true,
+     "turn": 157,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 151,
+   "conversation": 23,
+   "stoppedAtGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 152,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:61f28611c1b4d6924348ee349fb6d2c79adb2347961587e5dde3b39f35955a12",
+    "rubricRevision": "sha256:1c58e5ff734ed1ab071b9d0d28a93e51a470734d308a12b6317dab303b5d3ceb",
+    "fingerprint": "sha256:9a3c2497101093525571c0249f2a3f55964860a5ab68ed6c1245c72f42aaa5b8",
+    "passedAt": "2026-12-26T08:44:53.055511Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 158,
+   "taskCoverage": 1,
+   "handedInTurn": 159,
+   "evaluatedInTurn": 159,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 159,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 159,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:61f28611c1b4d6924348ee349fb6d2c79adb2347961587e5dde3b39f35955a12",
+    "rubricRevision": "sha256:1c58e5ff734ed1ab071b9d0d28a93e51a470734d308a12b6317dab303b5d3ceb",
+    "fingerprint": "sha256:9a3c2497101093525571c0249f2a3f55964860a5ab68ed6c1245c72f42aaa5b8",
+    "passedAt": "2026-12-26T08:44:53.055511Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+   "toTitle": "Zahl Pi als Verhältnis am Kreis erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 160,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 147,
+   "goalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 150,
+   "goalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 154,
+   "goalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 157,
+   "goalId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 160,
+   "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:42:36.779Z",
+   "endedAt": "2026-12-26T08:43:12.507Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T08:43:13.104Z",
+   "endedAt": "2026-12-26T08:45:17.086Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1842da92-ca2c-5fed-a946-e6413a6285bb": "Zinssatz tabellarisch näherungsweise bestimmen",
+  "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be": "Tilgung oder Sparrate tabellarisch näherungsweise bestimmen",
+  "fc34449a-fbf4-574c-884f-ecdf48b42d2e": "Laufzeit tabellarisch näherungsweise bestimmen",
+  "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae": "Drei Wege zum E-Piano",
+  "8a691345-3216-522c-a898-d65e8e94db28": "Zahl Pi als Verhältnis am Kreis erklären",
+  "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41": "Das Konto für die Abschlussfahrt",
+  "aeae526e-b3a4-5a17-b177-351df0307cb9": "Notation adressatengerecht erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.5735,
+  "learnerUsd": 0.1314,
+  "totalUsd": 0.7049
+ },
+ "startedAt": "2026-12-26T08:42:36.779Z",
+ "finishedAt": "2026-12-26T08:45:17.086Z",
+ "transcript": [
+  {
+   "index": 147,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zinssatz**\n\nIm 2. Jahr gibt es 84 € − 80 € = 4 € mehr Zinsen. Das Geld vom Anfang bringt wieder 80 €, also kommen die 4 € allein von den 80 € Zinsen aus dem 1. Jahr, die jetzt mitverzinst werden.\n\n4 € : 80 € = 0,05 = **5 %**\n\n**B. Anfangskapital und Auszahlung**\n\n5 % vom Anfangskapital sind 80 €, also: 80 € : 0,05 = **1 600 €**\n\n| Jahr | Guthaben am Anfang | Zinsen (5 %) | Guthaben am Ende |\n|---:|---:|---:|---:|\n| 1 | 1 600,00 € | 80,00 € | 1 680,00 € |\n| 2 | 1 680,00 € | 84,00 € | 1 764,00 € |\n| 3 | 1 764,00 € | 88,20 € | 1 852,20 € |\n\nDie Klasse bekommt **1 852,20 €** ausgezahlt.\nProbe: 1 600 € · 1,05 · 1,05 · 1,05 = 1 852,20 €\n\n**C. Möwen**\n\nNils hat nicht recht. Die 10 % beziehen sich jedes Jahr auf den Bestand vom Vorjahr, und der wird immer größer. Man darf die Prozente also nicht einfach addieren.\n\n- nach 1 Jahr: 2 000 · 1,1 = 2 200\n- nach 2 Jahren: 2 200 · 1,1 = 2 420\n- nach 3 Jahren: 2 420 · 1,1 = **2 662**\n\nDas sind 662 Möwen mehr, also 33,1 % und nicht 30 %.\n\nOhne „Zinseszins“ kämen jedes Jahr nur 200 Möwen dazu, das wären 2 600. Dem Zinseszins entsprechen also 2 662 − 2 600 = **62 Möwen**.\n\n**D. Wörter zum Konto**\n\n- **Anfangskapital:** Geld, das am Anfang eingezahlt wird: 1 600 €\n- **Zinssatz:** wie viel Prozent vom jeweiligen Guthaben man pro Jahr dazubekommt: 5 %\n- **Laufzeit:** wie lange das Geld auf dem Konto liegt: 3 Jahre\n- **Endkapital:** Guthaben am Ende der Laufzeit, also Anfangskapital plus alle Zinsen: 1 852,20 € (1 600 € + 252,20 €)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 12 von 12 Punkten\n\nDie Prüfung „Das Konto für die Abschlussfahrt“ ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Zinssatz | 3 / 3 | Du hast die 4 € als Zinsen auf die 80 € erkannt und daraus 5 % berechnet. |\n| **B** Anfangskapital und Auszahlung | 3 / 3 | 1 600 € und 1 852,20 €, Jahr für Jahr vom gewachsenen Guthaben gerechnet, mit Probe. |\n| **C** Möwen | 3 / 3 | Du hast Nils begründet widersprochen (2 662 statt 2 600) und die 62 Möwen dem Zinseszins zugeordnet. |\n| **D** Fachwörter | 3 / 3 | Alle vier Wörter verständlich erklärt und mit den Zahlen des Kontos verbunden. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr. In A hast du direkt 4 : 80 = 0,05 gerechnet, sie geht über 1 % von 80 €. Beides ist gleich gut.\n\nAls Nächstes käme **Zinssatz tabellarisch näherungsweise bestimmen**: Du findest einen Zinssatz durch geschicktes Probieren, auch mit einer Tabellenkalkulation.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+      "expectedStateVersion": 82,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Zinssatz tabellarisch näherungsweise bestimmen**\n\nEs geht um eine Frage, die man nicht einfach im Kopf beantwortet:\n\n> Auf einem Sparbuch standen vor drei Jahren **2 000 €**, heute sind es **2 250 €**. Die Zinsen wurden jedes Jahr gutgeschrieben und danach mitverzinst. Sonst wurde nichts ein- oder ausgezahlt. **Wie hoch war der Zinssatz?**\n\nJemand rechnet so: „250 € Zinsen in drei Jahren sind etwa 83,33 € pro Jahr. Das sind rund 4,2 % von 2 000 €.“\n\n**Was meinst du: Ist der echte Zinssatz höher oder niedriger als 4,2 %, und warum? Und wie könntest du ihn mit einer Tabelle herausfinden?**\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, der echte Zinssatz ist niedriger als 4,2 %, weil die Zinsen mitverzinst werden und man deshalb weniger Prozent braucht, um auf 2 250 € zu kommen. In einer Tabelle würde ich verschiedene Zinssätze ausprobieren, z. B. 3 %, 4 % und 5 %, jeweils dreimal hintereinander rechnen und schauen, welcher am nächsten an 2 250 € landet.",
+   "coach": [
+    "Genau, beides stimmt. Ab dem zweiten Jahr gibt es auch Zinsen auf die früheren Zinsen, deshalb reicht ein kleinerer Zinssatz als 4,2 %. Und dein Plan, Zinssätze auszuprobieren und jeweils drei Jahre vorwärts zu rechnen, ist der richtige Weg.\n\nJetzt führst du ihn selbst durch, an einem neuen Fall:\n\n**Der Sparbrief im Prospekt**\n\nBei einem Sparbrief legst du Geld für eine feste Zeit an. In einem Prospekt steht: „Aus 1 000 Euro werden in drei Jahren 1 175 Euro. Das sind fast 6 % im Jahr!“ Die Zinsen werden am Ende jedes Jahres gutgeschrieben und bringen danach selbst Zinsen.\n\n1. Berechne in einer Tabelle, was nach drei Jahren bei 6 % auf dem Konto wäre.\n2. Bestimme dann den Zinssatz auf halbe Prozent genau. Runde Beträge auf Cent.\n3. Wie kommt der Prospekt wohl auf seine Zahl?\n4. Eine Tabellenkalkulation hat das Startguthaben in `B2`. Welche Formel tippst du für 6 % in `B3`?\n\nSchreib mir deine Zwischenwerte mit auf, nicht nur das Ergebnis."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tabelle mit 6 %** (Faktor 1,06)\n\n| Jahr | Rechnung | Guthaben |\n|---|---|---|\n| 0 | Start | 1 000,00 € |\n| 1 | 1 000,00 · 1,06 | 1 060,00 € |\n| 2 | 1 060,00 · 1,06 | 1 123,60 € |\n| 3 | 1 123,60 · 1,06 | 1 191,02 € |\n\nDas ist mehr als 1 175 €, also sind 6 % zu viel.\n\n**2. Zinssatz auf halbe Prozent**\n\n| Jahr | 5 % | 5,5 % |\n|---|---|---|\n| 1 | 1 050,00 € | 1 055,00 € |\n| 2 | 1 102,50 € | 1 113,03 € |\n| 3 | 1 157,63 € | 1 174,25 € |\n\nBei 5,5 % fehlen nur 0,75 € bis 1 175 €, bei 6 % sind es 16,02 € zu viel. Der Zinssatz liegt also zwischen 5,5 % und 6 % und auf halbe Prozent gerundet bei **etwa 5,5 %**.\n\n**3. Prospekt**\n\nIch vermute, die haben den gesamten Zuwachs einfach durch 3 geteilt: 175 € : 3 ≈ 58,33 €, und das sind ≈ 5,8 % von 1 000 €, also „fast 6 %“. Dabei wird der Zinseszins nicht beachtet, deshalb klingt der Zinssatz höher, als er ist.\n\n**4. Formel in B3**\n\n`=B2*1,06`\n\nNach unten gezogen rechnet B4 dann mit B3 weiter und B5 mit B4. In B5 steht das Guthaben nach drei Jahren.",
+   "coach": [
+    "Alles richtig, und du hast es selbstständig gelöst:\n\n- **6 %:** 1 191,02 € sind mehr als 1 175 €, also ist der Zinssatz zu hoch.\n- **Einschränken:** Mit 5,5 % (1 174,25 €) und 6 % hast du das Ziel von beiden Seiten eingegrenzt. 5,5 % passt am besten.\n- **Prospekt:** Er verteilt die 175 € gleichmäßig auf drei Jahre und übergeht den Zinseszins.\n- **Formel:** `=B2*1,06` ist dasselbe wie `=B2+B2*6/100`, nur kürzer.\n\nDamit ist **„Zinssatz tabellarisch näherungsweise bestimmen“** gemeistert und gespeichert. 🎉\n\nAls Nächstes käme **Tilgung oder Sparrate tabellarisch näherungsweise bestimmen**: Da ist der Zinssatz bekannt, und du suchst den Betrag, den man regelmäßig einzahlen oder zurückzahlen muss.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum Zinssatz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Lernziel zum Zinssatz ist gespeichert, das hast du heute gut gemacht.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Tilgung oder Sparrate tabellarisch näherungsweise bestimmen**\n\nDen Zinssatz hast du schon tabellarisch angenähert. Jetzt ist der Zinssatz bekannt, und du suchst die **Rate**: Wie viel musst du regelmäßig sparen oder zurückzahlen, damit das Ziel erreicht wird? Das findest du durch Probieren mit einer Tabelle.\n\n**Aufgabe: Der Laptop auf Raten**\n\nSelma kauft einen Laptop für 900 Euro auf Raten. Am Ende jedes Jahres kommen erst 10 % Zinsen zur Schuld dazu, gleich danach zahlt Selma eine Rate. Alle Raten sind gleich, nur die letzte darf kleiner sein. Nach der dritten Rate soll nichts mehr offen sein.\n\nSelma meint: „900 : 3 = 300, also zahle ich jedes Jahr 300 Euro.“\n\n1. Prüfe das mit einer Tabelle.\n2. Finde durch Probieren die kleinste Rate in vollen zehn Euro, die reicht.\n3. Zeige, dass zehn Euro weniger nicht genügen.\n4. Wie viel muss Selma beim dritten Mal nur noch zahlen?\n5. Wie viel von ihrer ersten Rate ist Tilgung?\n\nDu kannst eine Tabellenkalkulation nutzen und mir deine Werte und Formeln schicken. Fang gern nur mit Teil 1 an. Wenn dir das Vorgehen noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Tabelle in LibreOffice Calc gemacht. In B1 steht die Rate, in A4 die Startschuld 900. Die Formeln sind:\n\n- Zinsen: B4 = A4*0,1\n- Schuld mit Zinsen: C4 = A4+B4\n- Restschuld: D4 = C4−$B$1\n- nächstes Jahr: A5 = D4, dann alles nach unten gezogen\n\n**1. Rate 300 €**\n\n| Jahr | Schuld vorher | Zinsen | mit Zinsen | Rest nach Rate |\n|---|---|---|---|---|\n| 1 | 900,00 | 90,00 | 990,00 | 690,00 |\n| 2 | 690,00 | 69,00 | 759,00 | 459,00 |\n| 3 | 459,00 | 45,90 | 504,90 | 204,90 |\n\n300 € reichen nicht, es bleiben 204,90 € offen. Selma hat die Zinsen vergessen.\n\n**2. und 3. Probieren**\n\n| Rate | Rest nach Jahr 1 | Rest nach Jahr 2 | Schuld mit Zinsen in Jahr 3 | reicht? |\n|---|---|---|---|---|\n| 350 | 640,00 | 354,00 | 389,40 | nein, 39,40 € offen |\n| 360 | 630,00 | 333,00 | 366,30 | nein, 6,30 € offen |\n| 370 | 620,00 | 312,00 | 343,20 | ja |\n\nDie kleinste Rate in vollen Zehnern ist **370 €**. Mit 360 € bleiben nach der dritten Rate noch 6,30 € offen, also genügen zehn Euro weniger nicht. Noch kleinere Raten lassen noch mehr übrig.\n\n**4.** Beim dritten Mal muss Selma nur noch **343,20 €** zahlen.\n\n**5.** Von der ersten Rate sind 90 € Zinsen, die Tilgung ist 370 € − 90 € = **280 €**.\n\nProbe: 900 − 620 = 280, das passt.",
+   "coach": [
+    "Alles richtig gerechnet. Deine Formeln passen, auch der feste Bezug `$B$1`: So änderst du für jeden Versuch nur eine Zelle. Du hast außerdem sauber begründet, warum 370 € die kleinste Rate in vollen Zehnern ist, und Zinsen und Tilgung richtig getrennt.\n\nDamit hast du das **Zurückzahlen** gezeigt. Zum Lernziel gehört auch das **Sparen**, das fehlt noch:\n\n**Aufgabe: Sparen für ein E-Bike**\n\nJonas möchte in 3 Jahren 1500 € für ein E-Bike haben. 400 € liegen schon auf seinem Konto, der Zinssatz ist 4 %. Am Ende jedes Jahres kommen erst die Zinsen dazu, gleich danach zahlt Jonas immer denselben Betrag ein.\n\n1. Passe deine Tabelle an und nenne die geänderten Formeln.\n2. Finde die kleinste Sparrate in vollen zehn Euro, mit der er sein Ziel erreicht. Gib dazu die Guthabenentwicklung an.\n3. Begründe, warum zehn Euro weniger nicht genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe meine Tabelle in LibreOffice Calc angepasst.\n\n**1. Geänderte Formeln**\n\n- A4: Startguthaben 400 (statt 900)\n- Zinsen: B4 = A4*0,04 (statt 0,1)\n- neues Guthaben: D4 = C4**+**$B$1 (plus statt minus, weil Jonas einzahlt)\n\nC4 = A4+B4 und A5 = D4 bleiben gleich.\n\n**2. Probieren**\n\nZuerst habe ich 300 € probiert: Das ergibt nach 3 Jahren 1386,43 € und ist zu wenig. Danach 330 € und 340 €.\n\n**Rate 340 €**\n\n| Jahr | Guthaben vorher | Zinsen | mit Zinsen | nach Einzahlung |\n|---|---|---|---|---|\n| 1 | 400,00 | 16,00 | 416,00 | 756,00 |\n| 2 | 756,00 | 30,24 | 786,24 | 1126,24 |\n| 3 | 1126,24 | 45,05 | 1171,29 | 1511,29 |\n\nDie kleinste Sparrate in vollen Zehnern ist **340 €**. Damit hat Jonas 1511,29 €, also 11,29 € mehr als nötig.\n\n**3. Warum 330 € nicht genügen**\n\n| Jahr | Guthaben vorher | Zinsen | mit Zinsen | nach Einzahlung |\n|---|---|---|---|---|\n| 1 | 400,00 | 16,00 | 416,00 | 746,00 |\n| 2 | 746,00 | 29,84 | 775,84 | 1105,84 |\n| 3 | 1105,84 | 44,23 | 1150,07 | 1480,07 |\n\nMit 330 € fehlen noch 19,93 €. Kleinere Raten reichen erst recht nicht, weil dann weniger eingezahlt wird und es auch weniger Zinsen gibt.",
+   "coach": [
+    "Stark, auch alle Werte beim Sparen stimmen. Du hast die Tabelle richtig umgestellt (**plus** statt minus), mit 340 € die kleinste passende Rate gefunden und mit 330 € gezeigt, dass zehn Euro weniger nicht reichen.\n\n**„Tilgung oder Sparrate tabellarisch näherungsweise bestimmen“ ist damit aus meiner Sicht gemeistert und gespeichert.** Du hast beide Richtungen selbst gelöst, Zurückzahlen und Sparen.\n\nAls Nächstes käme **„Laufzeit tabellarisch näherungsweise bestimmen“**: Dabei stehen Zinssatz und Rate fest, und du suchst, wie lange es dauert. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Raten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Laufzeit tabellarisch näherungsweise bestimmen**\n\nBisher hast du die Rate gesucht. Jetzt steht alles fest, und du findest heraus, **wie viele Jahre** es dauert. Dafür verlängerst du die Tabelle Zeile für Zeile, bis das Ziel erreicht ist.\n\n**Aufgabe: Rahmen für die Fotoausstellung**\n\nEine Schule möchte für eine Fotoausstellung 37 Bilderrahmen zu je 25 Euro kaufen. Auf dem Konto sind 800 Euro. Am Ende jedes Jahres kommen 5 % Zinsen dazu, eingezahlt wird nichts.\n\nHannah meint: „Es fehlen 125 Euro, und im Jahr gibt es 40 Euro Zinsen. 125 : 40 ist etwas mehr als drei, also dauert es vier Jahre.“\n\n1. Prüfe das mit einer Tabelle.\n2. Nach wie vielen Jahren reicht das Geld zum ersten Mal?\n3. Woran siehst du, dass es ein Jahr früher noch nicht reicht?\n4. In deiner Tabellenkalkulation steht das Startguthaben in `B2`, darunter folgt für jedes Jahr eine Zeile. In welcher Zelle reicht das Geld zum ersten Mal?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das in LibreOffice Calc gemacht. Das Ziel ist 37 · 25 € = **925 €**. In B2 steht 800, in B3 die Formel `=B2*1,05`, und die habe ich nach unten gezogen. In Spalte A stehen die Jahre.\n\n**1. Tabelle**\n\n| Zelle | Jahr | Zinsen | Guthaben | reicht? (≥ 925 €) |\n|---|---|---|---|---|\n| B2 | 0 | | 800,00 | nein |\n| B3 | 1 | 40,00 | 840,00 | nein |\n| B4 | 2 | 42,00 | 882,00 | nein |\n| B5 | 3 | 44,10 | 926,10 | ja |\n\n**2.** Das Geld reicht zum ersten Mal **nach 3 Jahren**. Es sind 926,10 €, also 1,10 € mehr als nötig.\n\nHannah liegt falsch, weil sie jedes Jahr nur mit 40 € Zinsen rechnet. Die Zinsen werden aber mitverzinst und dadurch größer (40 €, 42 €, 44,10 €). Mit immer 40 € hätte man nach 3 Jahren nur 920 €.\n\n**3.** Nach 2 Jahren (Zelle B4) sind es erst 882 €, da fehlen noch 43 €. Weil das Guthaben jedes Jahr wächst, war es davor auch nie genug.\n\n**4.** Zum ersten Mal reicht das Geld in Zelle **B5**. B2 ist das Jahr 0, deshalb liegt Jahr 3 drei Zeilen darunter.",
+   "coach": [
+    "Alles richtig. Du hast mit 926,10 € nach 3 Jahren die Laufzeit gefunden, mit der Zeile davor kontrolliert und Hannahs Fehler genau erklärt. Auch Zelle `B5` stimmt.\n\nDamit hast du die Laufzeit **beim Sparen** bestimmt. Es fehlt noch das **Zurückzahlen mit Raten**:\n\n**Aufgabe: Das Fahrrad auf Raten**\n\nMira kauft ein Fahrrad für 800 Euro auf Raten. Am Ende jedes **Monats** kommen erst 1 % Zinsen zur Schuld dazu, gleich danach zahlt Mira 160 Euro zurück. Die letzte Rate darf kleiner sein.\n\nMira meint: „800 : 160 = 5, also bin ich nach 5 Monaten fertig.“\n\n1. Prüfe das mit deiner Tabellenkalkulation und nenne deine Formel.\n2. Wie lang ist die Laufzeit?\n3. Wie hoch ist die letzte Rate, und wie viel zahlt Mira insgesamt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe wieder LibreOffice Calc benutzt. In B2 steht die Startschuld 800, in Spalte A die Monate. In B3 steht die Formel `=B2*1,01-160`, die habe ich nach unten gezogen.\n\n**1. Tabelle**\n\n| Zelle | Monat | Zinsen | Schuld mit Zinsen | Rate | Restschuld |\n|---|---|---|---|---|---|\n| B2 | 0 | | | | 800,00 |\n| B3 | 1 | 8,00 | 808,00 | 160,00 | 648,00 |\n| B4 | 2 | 6,48 | 654,48 | 160,00 | 494,48 |\n| B5 | 3 | 4,94 | 499,42 | 160,00 | 339,42 |\n| B6 | 4 | 3,39 | 342,82 | 160,00 | 182,82 |\n| B7 | 5 | 1,83 | 184,65 | 160,00 | 24,65 |\n| B8 | 6 | 0,25 | 24,89 | 24,89 | 0,00 |\n\nIn B8 zeigt die gezogene Formel erst −135,11 an. Das heißt, eine volle Rate wäre zu viel. Deshalb zahlt Mira dort nur die restliche Schuld mit Zinsen, also `=B7*1,01`.\n\nMira liegt falsch, weil sie die Zinsen vergessen hat. Nach 5 Monaten sind noch 24,65 € offen.\n\n**2.** Die Laufzeit ist **6 Monate**. Nach Monat 5 ist noch etwas offen, nach Monat 6 ist alles bezahlt.\n\n**3.** Die letzte Rate ist **24,89 €**. Insgesamt zahlt Mira 5 · 160 € + 24,89 € = **824,89 €**.\n\nProbe: 824,89 € − 800 € = 24,89 € Zinsen. Die Summe der Zinsen aus der Tabelle ist 8 + 6,48 + 4,94 + 3,39 + 1,83 + 0,25 = 24,89 €. Das passt.",
+   "coach": [
+    "Alles stimmt: Deine Formel passt, die Laufzeit ist **6 Monate**, die letzte Rate 24,89 € und die Gesamtzahlung 824,89 €. Gut ist auch, dass du das negative Ergebnis richtig gedeutet und die Zinsen mit der Probe kontrolliert hast.\n\n**„Laufzeit tabellarisch näherungsweise bestimmen“ ist damit aus meiner Sicht gemeistert und gespeichert.** Du hast sie beim Sparen und beim Zurückzahlen selbst bestimmt.\n\nAls Nächstes käme die Prüfung **„Drei Wege zum E-Piano“** (12 Punkte). Darin geht es um Zinssatz, Rate und Laufzeit. Du bearbeitest sie allein und gibst einmal vollständig ab, Hinweise gibt es erst nach der Bewertung.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Drei Wege zum E-Piano**\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen einmal ab.\n\n---\n\nEine Musikschule kann ein E-Piano für 2500 Euro auf drei Wegen bezahlen. Am Ende jedes Jahres kommen zuerst die Zinsen zur Schuld oder zum Guthaben dazu. Gleich danach wird gezahlt oder eingezahlt.\n\n| Weg | Abmachung |\n|---|---|\n| später zahlen | 2500 Euro Schuld, nach zwei Jahren einmal 3250 Euro zahlen |\n| Raten | 2500 Euro Schuld, Zinssatz 10 %, jedes Jahr dieselbe Rate |\n| sparen | 1500 Euro Guthaben, Zinssatz 5 %, jedes Jahr 250 Euro einzahlen |\n\n**A.** Welcher Zinssatz steckt im ersten Weg? Bestimme ihn auf ganze Prozent genau und zeige, dass er passt.\n\n**B.** Beim zweiten Weg sollen nach zwei Raten höchstens 300 Euro Schulden übrig sein. Finde die kleinste Rate in vollen hundert Euro, die das schafft. Zeige, dass sie reicht und hundert Euro weniger nicht.\n\n**C.** Der Preis bleibt gleich. Nach wie vielen Jahren reicht beim dritten Weg das Guthaben zum ersten Mal für das E-Piano? Schreibe das Guthaben für jedes Jahr auf. Wie viel Geld bleibt nach dem Kauf übrig?\n\n**D.** Levi rechnet das Sparen mit einer Tabellenkalkulation. In `B2` steht das Startguthaben. Für das Guthaben nach dem ersten Jahr schreibt er in `B3` die Formel `=(B2+250)+(B2+250)*5/100`. Für welche Abmachung wäre das richtig? Wie muss die Formel hier heißen?\n\n---\n\nDu kannst alles als Text abgeben, Zahlenreihen genügen statt ganzer Tabellen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe: Drei Wege zum E-Piano**\n\n**A. Zinssatz beim späteren Zahlen**\n\nAus 2500 € sollen in zwei Jahren 3250 € werden. Ich habe probiert:\n\n| Zinssatz | nach Jahr 1 | nach Jahr 2 |\n|---|---|---|\n| 13 % | 2825,00 | 3192,25 |\n| 14 % | 2850,00 | 3249,00 |\n| 15 % | 2875,00 | 3306,25 |\n\nDer Zinssatz ist auf ganze Prozent genau **14 %**. Damit kommt man auf 3249 €, das ist nur 1 € weniger als 3250 €. 13 % und 15 % liegen mit 57,75 € und 56,25 € viel weiter daneben.\n\n**B. Kleinste Rate**\n\nRate 1300 €:\n- Jahr 1: 2500 + 250 = 2750, minus 1300 = 1450\n- Jahr 2: 1450 + 145 = 1595, minus 1300 = **295 €**\n\n295 € ≤ 300 €, die Rate reicht.\n\nRate 1200 €:\n- Jahr 1: 2750 − 1200 = 1550\n- Jahr 2: 1550 + 155 = 1705, minus 1200 = **505 €**\n\n505 € > 300 €, das reicht nicht. Die kleinste Rate in vollen Hundertern ist also **1300 €**, denn noch kleinere Raten lassen noch mehr Schulden übrig.\n\n**C. Sparen**\n\n| Jahr | mit Zinsen | nach Einzahlung | ≥ 2500 €? |\n|---|---|---|---|\n| 0 | | 1500,00 | nein |\n| 1 | 1575,00 | 1825,00 | nein |\n| 2 | 1916,25 | 2166,25 | nein |\n| 3 | 2274,56 | 2524,56 | ja |\n\nDas Guthaben reicht zum ersten Mal **nach 3 Jahren**. Nach dem Kauf bleiben 2524,56 € − 2500 € = **24,56 €** übrig.\n\n**D. Levis Formel**\n\n`=(B2+250)+(B2+250)*5/100` addiert zuerst die 250 € und berechnet dann die Zinsen auf alles. Das wäre richtig, wenn man **am Anfang jedes Jahres** 250 € einzahlt, also vor den Zinsen, sodass die Einzahlung im selben Jahr schon mitverzinst wird.\n\nHier kommen aber erst die Zinsen und dann die Einzahlung. Die Formel muss also heißen:\n\n`=B2+B2*5/100+250`\n\nProbe: Meine Formel ergibt 1825 € wie in C. Levis Formel ergäbe 1837,50 €, also 12,50 € zu viel (die Zinsen auf 250 €).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Drei Wege zum E-Piano“ aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Zinssatz | 3 / 3 | 14 % über beide Jahre durchgerechnet, 3249 € mit 3250 € verglichen und die Nachbarwerte 13 % und 15 % geprüft |\n| **B** Rate | 3 / 3 | 1300 € mit 295 € Rest, 1200 € mit 505 € Rest, also die kleinste Rate in vollen Hundertern |\n| **C** Laufzeit | 3 / 3 | Guthaben für jedes Jahr, 3 Jahre, 24,56 € Rest |\n| **D** Formel | 3 / 3 | Erkannt, dass Levi die Einzahlung schon am Jahresanfang verzinst, und die richtige Formel angegeben |\n\n**Zur Musterlösung:** Sie geht im Wesentlichen wie deine. Bei A erwähnt sie eine Falle: 750 € Aufschlag auf zwei Jahre verteilt sieht nach 15 % aus. Das ist zu viel, weil im zweiten Jahr auch die Zinsen verzinst werden.\n\nIn deinem aktuellen Lernbereich sind jetzt alle 48 Ziele geschafft, starke Leistung! Möchtest du gleich den nächsten Lernbereich aussuchen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+      "expectedStateVersion": 86,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Die 750-€-Falle bei A kann ich gut nachvollziehen, weil bei 15 % schon 3306,25 € herauskämen. Ich habe dazu keine Fragen und möchte gern weiterlernen. Welchen Lernbereich empfiehlst du als nächsten? Den nehme ich. Wenn du keinen empfiehlst, nehme ich den ersten, den du nennst.",
+   "coach": [
+    "Ich habe **Klasse 8** als Lernbereich eingestellt. Dort warten noch Ziele und Prüfungen auf dich.\n\n**Dein aktives Lernziel: Zahl Pi als Verhältnis am Kreis erklären**\n\nEs geht um die Frage, wie **Umfang** (einmal außen um den Kreis herum) und **Durchmesser** (quer durch die Mitte) zusammenhängen.\n\n**Aufgabe: Zehn Runden Faden**\n\nDu wickelst einen dünnen Faden zehnmal eng nebeneinander um eine leere Garnrolle. Ihr Durchmesser ist 50 mm. Abgewickelt sind die zehn Runden zusammen 158 cm lang.\n\n1. Bestimme daraus das Verhältnis von Umfang zu Durchmesser.\n2. Was hat dein Ergebnis mit π zu tun, und warum ist es nicht genau π?\n3. Juri will es mit einer doppelt so dicken Rolle versuchen und sagt: „Dort kommt das Doppelte heraus.“ Hat er recht? Begründe.\n\nSchreib ruhig deine ersten Ideen auf. Wenn π für dich noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-math:structure:math-layout-seki-j8"
+      ],
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "aeae526e-b3a4-5a17-b177-351df0307cb9"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2.5
+   }
+  }
+ ]
+}

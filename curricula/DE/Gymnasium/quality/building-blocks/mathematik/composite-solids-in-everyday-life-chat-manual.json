@@ -1,0 +1,1227 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "892765f1-e906-566d-877c-c141f79b1a8c",
+ "label": "composite-solids-in-everyday-life",
+ "title": "Zusammengesetzte Körper im Alltag",
+ "taskId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+ "contentSha256": "sha256:cad51377380b139d0106a6690c8d8a96aede04a454536d6aac6710117b82cca6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 156,
+   "firstGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 155
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+     "completed": true,
+     "turn": 158,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8d2021d0-aa14-5023-998b-187356de7986",
+     "completed": true,
+     "turn": 163,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+     "completed": true,
+     "turn": 166,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 160,
+   "conversation": 25,
+   "stoppedAtGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 161,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a90e27ae87ae4245dff475c4298e474fc41f7b8dd98a7a8f60426499db5aa7f1",
+    "rubricRevision": "sha256:bb442ccc99461391ba7c9264f31708e70838c717d44fefee172b95c63e975f40",
+    "fingerprint": "sha256:335321b74a76f6bab5ac738b8d9bf2d484e0d3571e09288a53bcf96463f18de9",
+    "passedAt": "2026-12-26T09:21:41.069855Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 167,
+   "taskCoverage": 1,
+   "handedInTurn": 168,
+   "evaluatedInTurn": 168,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 168,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 168,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a90e27ae87ae4245dff475c4298e474fc41f7b8dd98a7a8f60426499db5aa7f1",
+    "rubricRevision": "sha256:bb442ccc99461391ba7c9264f31708e70838c717d44fefee172b95c63e975f40",
+    "fingerprint": "sha256:335321b74a76f6bab5ac738b8d9bf2d484e0d3571e09288a53bcf96463f18de9",
+    "passedAt": "2026-12-26T09:21:41.069855Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+   "toTitle": "Den Betrag eines ebenen Vektors bestimmen",
+   "to": {
+    "block": "length-and-direction-of-a-vector-in-the-plane",
+    "unitId": "f48fb1d3-92e5-5816-81e6-eacadebfc78b"
+   },
+   "turn": 169,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 155,
+   "goalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 159,
+   "goalId": "8d2021d0-aa14-5023-998b-187356de7986",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 165,
+   "goalId": "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 167,
+   "goalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 169,
+   "goalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:18:55.387Z",
+   "endedAt": "2026-12-26T09:19:58.782Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:19:59.311Z",
+   "endedAt": "2026-12-26T09:21:55.682Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9": "Raumgeometrische Anwendungen mit Körpern modellieren und lösen",
+  "8d2021d0-aa14-5023-998b-187356de7986": "Modell rechnerisch lösen",
+  "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020": "Plausibilität prüfen",
+  "0802923c-a0f6-5d6a-be7d-35fd4cf334ef": "Ein Silo für Streusalz",
+  "3b6fa042-af1e-5c48-a9d0-798a2ab876d0": "Den Betrag eines ebenen Vektors bestimmen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "d0db87c4-36f5-5ac6-8428-da96d31b253a": "Potenzgleichungen lösen"
+ },
+ "cost": {
+  "coachUsd": 0.6755,
+  "learnerUsd": 0.1039,
+  "totalUsd": 0.7794
+ },
+ "startedAt": "2026-12-26T09:18:55.387Z",
+ "finishedAt": "2026-12-26T09:21:55.682Z",
+ "transcript": [
+  {
+   "index": 155,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Raumgeometrische Anwendungen mit Körpern modellieren und lösen\n\nJetzt bringst du Volumen, Oberflächen, Längen und Winkel in Sachsituationen zusammen. Die Grundidee: Zerlege das Objekt in Körper, die du berechnen kannst, und frage bei jeder Fläche und jedem Teil, ob es **für diese Frage** zählt. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid.\n\n**Eine Vogeltränke aus Stein**\n\nDie Tränke ist ein Zylinder mit $20\\,\\mathrm{cm}$ Radius und $30\\,\\mathrm{cm}$ Höhe. In die Oberseite ist eine Mulde geschliffen. Sie ist ein Kegel mit der Spitze nach unten, hat oben $12\\,\\mathrm{cm}$ Radius und ist $5\\,\\mathrm{cm}$ tief. Rechne mit $\\pi\\approx3{,}14$.\n\n1. Wie viel Wasser passt in die Mulde?\n2. Die Tränke steht auf dem Boden. Alle Flächen, die man von außen berühren kann, bekommen einen Frostschutz. Welche sind das, und wie groß sind sie zusammen?\n3. Wie steil fällt die Mulde zur Mitte hin ab? Zeichne ein passendes Dreieck und miss den Winkel zur Waagerechten. Du darfst ihn stattdessen auch berechnen.\n\nSchreib kurz dazu, warum du welche Flächen mitzählst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d2021d0-aa14-5023-998b-187356de7986"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Raumgeometrische Anwendungen mit Körpern modellieren und lösen\n\n**Zuerst zur Wahl:** In dieser Einheit ist 1 Lernkarte fällig. Magst du damit anfangen?\n\n**Oder du steigst direkt ins Lernziel ein.** Die Grundidee: Du zerlegst einen Gegenstand in Körper, die du berechnen kannst. Dann prüfst du bei jeder Fläche, ob sie für die Frage zählt.\n\n**Eine Vogeltränke aus Stein**\n\nDie Tränke ist ein Zylinder mit 20 cm Radius und 30 cm Höhe. In die Oberseite ist eine Mulde geschliffen. Sie ist ein Kegel mit der Spitze nach unten, hat oben 12 cm Radius und ist 5 cm tief. Rechne mit π ≈ 3,14.\n\n1. Wie viel Wasser passt in die Mulde?\n2. Die Tränke steht auf dem Boden. Alle Flächen, die man von außen berühren kann, bekommen einen Frostschutz. Welche sind das, und wie groß sind sie zusammen?\n3. Wie steil fällt die Mulde zur Mitte hin ab? Zeichne ein passendes Dreieck und miss den Winkel zur Waagerechten.\n\nSchick mir deine Lösung mit Rechenweg, die Zeichnung gern als Foto. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d2021d0-aa14-5023-998b-187356de7986"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wasser in der Mulde (Kegel)**\nV = 1/3 · π · r² · h = 1/3 · 3,14 · 12² · 5 = 3,14 · 240 = **753,6 cm³**, also etwa 0,75 Liter.\n\n**2. Frostschutz**\nBerühren kann man den Mantel des Zylinders, den Ring oben um die Mulde und die Innenfläche der Mulde. Die Unterseite zählt nicht, weil sie auf dem Boden steht. Der volle Deckkreis zählt auch nicht, weil in der Mitte die Mulde ist.\n\n- Mantel: 2 · 3,14 · 20 · 30 = 3768 cm²\n- Ring: 3,14 · (20² − 12²) = 3,14 · 256 = 803,84 cm²\n- Mulde: Zuerst brauche ich die Mantellinie: s = √(12² + 5²) = √169 = 13 cm. Dann M = 3,14 · 12 · 13 = 489,84 cm²\n\nZusammen: 3768 + 803,84 + 489,84 = **5061,68 cm²**, also etwa 50,6 dm².\n\nKurze Probe: Die Mulde (489,84) ist etwas größer als der Kreis darüber (3,14 · 144 = 452,16). Das passt, weil sie schräg nach unten geht.\n\n**3. Neigung der Mulde**\nIch habe den halben Querschnitt im Maßstab 1:1 gezeichnet:\n- Strecke MR = 12 cm waagerecht (von der Mitte der Öffnung zum Rand)\n- in M rechtwinklig 5 cm nach unten bis zur Spitze S\n- S mit R verbunden, diese Strecke ist 13 cm lang\n\nDen Winkel bei R zwischen RM und RS habe ich mit dem Geodreieck gemessen: **ungefähr 23°**.\nProbe: tan α = 5/12 ≈ 0,417, also α ≈ 22,6°. Das passt. Die Mulde ist also eher flach.",
+   "coach": [
+    "**Alle drei Teile sind richtig.**\n\n1. Du hast erkannt, dass für das Wasser nur der Kegel zählt: 753,6 cm³.\n2. Du hast genau die richtigen Flächen gewählt und begründet. Die Mantellinie mit 13 cm und die Summe von 5061,68 cm² stimmen.\n3. Deine gemessenen 23° passen zum berechneten Wert von etwa 22,6°.\n\nAuch deine Probe ist gut: Eine schräge Fläche muss größer sein als der Kreis darüber.\n\nFür das ganze Lernziel fehlt noch ein Stück: ein Rauminhalt aus mehreren Teilen und der Weg rückwärts vom Winkel zu einer Länge.\n\n**Eine hängende Laterne**\n\nEine Laterne besteht aus einem Zylinder mit 10 cm Radius und 25 cm Höhe. Unten ist sie mit einer flachen Kreisscheibe geschlossen. Oben sitzt ein Kegeldach mit demselben Radius. Die Dachfläche ist um 35° gegen die Waagerechte geneigt. Die Laterne hängt frei an einer Kette. Rechne mit π ≈ 3,14.\n\n1. Wie hoch ist das Dach?\n2. Wie viel Raum umschließt die Laterne insgesamt?\n3. Die Laterne wird außen komplett lackiert. Wie groß ist die Fläche?\n\nDie Höhe kannst du mit dem Taschenrechner oder mit einer genauen Zeichnung bestimmen. Die Kette lässt du weg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Höhe des Dachs**\nIm halben Querschnitt des Kegels entsteht ein rechtwinkliges Dreieck: unten der Radius mit 10 cm, rechts daneben der 35°-Winkel am Rand und senkrecht in der Mitte die Höhe h.\n\ntan 35° = h / 10, also h = 10 · tan 35° ≈ 10 · 0,7002 ≈ **7,0 cm**\n\n**2. Rauminhalt (Zylinder + Kegel)**\n- Zylinder: 3,14 · 10² · 25 = 7850 cm³\n- Kegel: 1/3 · 3,14 · 10² · 7,0 ≈ 732,7 cm³\n\nZusammen: **ungefähr 8582,7 cm³**, also etwa 8,6 Liter.\n\n**3. Lackierte Fläche**\nAußen sieht man die Bodenscheibe, den Zylindermantel und das Kegeldach. Die Kreisfläche zwischen Zylinder und Dach liegt innen und zählt nicht. Die Unterseite zählt diesmal mit, weil die Laterne frei hängt.\n\n- Boden: 3,14 · 10² = 314 cm²\n- Zylindermantel: 2 · 3,14 · 10 · 25 = 1570 cm²\n- Dach: s = √(10² + 7,0²) = √149 ≈ 12,21 cm, M = 3,14 · 10 · 12,21 ≈ 383,4 cm²\n\nZusammen: **ungefähr 2267,4 cm²**, also etwa 22,7 dm².\n\nProbe: Das Dach (383,4) ist größer als der Kreis darunter (314), das passt zur Schräge. Und s = 10 / cos 35° ≈ 12,21 cm ergibt dasselbe.",
+   "coach": [
+    "**Alles richtig, auch die Zusatzaufgabe.**\n\n- **Dachhöhe:** Du bist vom Winkel zur Länge zurückgerechnet: 10 · tan 35° ≈ 7,0 cm.\n- **Rauminhalt:** Zylinder und Kegel ergeben zusammen etwa 8 583 cm³.\n- **Lackfläche:** Etwa 2 267 cm². Du hast richtig entschieden, dass der Boden bei der hängenden Laterne mitzählt und der Kreis im Inneren nicht.\n\nDamit hast du das Lernziel **„Raumgeometrische Anwendungen mit Körpern modellieren und lösen“** gemeistert, und das ist gespeichert.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Magst du zuerst die machen und danach mit **„Modell rechnerisch lösen“** weitermachen? Oder hast du noch Fragen zur Laterne oder zur Vogeltränke?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8d2021d0-aa14-5023-998b-187356de7986"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modell rechnerisch lösen\n\nHier geht es um das Rechnen, wenn das Modell schon feststeht. Drei Dinge helfen dabei:\n\n- Jedes Zwischenergebnis bekommt einen Namen und eine Einheit.\n- π bleibt möglichst lange stehen, denn oft kürzt es sich weg.\n- Gerundet wird erst am Schluss, und zwar so, wie es die Frage verlangt.\n\n**Glaskugeln im Messbecher**\n\nEin zylindrischer Messbecher hat innen 6 cm Durchmesser und ist 20 cm hoch. Das Wasser steht 4,8 cm unter dem Rand. Nun legst du Glaskugeln mit 3 cm Durchmesser hinein. Sie liegen immer ganz unter Wasser.\n\n1. Wie viele Kugeln kannst du höchstens hineinlegen, ohne dass Wasser überläuft? Gib jedem Zwischenergebnis einen Namen und eine Einheit.\n2. Wie weit steht das Wasser danach noch unter dem Rand?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8d2021d0-aa14-5023-998b-187356de7986",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d2021d0-aa14-5023-998b-187356de7986",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Schöne Feiertage noch und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Modell rechnerisch lösen\n\nHier geht es darum, eine fertig aufgestellte Aufgabe sauber durchzurechnen: Jedes Zwischenergebnis bekommt einen Namen und eine Einheit, und gerundet wird erst am Schluss.\n\nWomit möchtest du anfangen?\n\n1. **Lernkarten:** In dieser Einheit ist 1 Lernkarte fällig.\n2. **Direkt zum Lernziel:** Wir üben das Rechnen an einer Aufgabe mit Glaskugeln in einem Messbecher. Wenn dir das Vorgehen noch unklar ist, erkläre ich es vorher an einem Beispiel.\n\nFalls du zu diesem Ziel schon etwas gerechnet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d2021d0-aa14-5023-998b-187356de7986",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann rechnen wir. Die Karte kannst du auch später noch machen.\n\n**Glaskugeln im Messbecher**\n\nEin zylindrischer Messbecher hat innen $6\\,\\mathrm{cm}$ Durchmesser und ist $20\\,\\mathrm{cm}$ hoch. Das Wasser steht $4{,}8\\,\\mathrm{cm}$ unter dem Rand. Nun legst du Glaskugeln mit $3\\,\\mathrm{cm}$ Durchmesser hinein. Sie liegen immer ganz unter Wasser.\n\n1. Wie viele Kugeln kannst du höchstens hineinlegen, ohne dass Wasser überläuft?\n2. Wie weit steht das Wasser danach noch unter dem Rand?\n\n**Darauf kommt es an:**\n- Mach zuerst aus beiden Durchmessern die Radien.\n- Gib jedem Zwischenergebnis einen Namen und eine Einheit.\n- Lass $\\pi$ stehen, bis es wegfällt.\n- Runde das Endergebnis so, dass kein Wasser überläuft.\n\nSchick mir deinen Rechenweg, gern auch als Foto. Wenn du irgendwo hängst, sag mir, an welcher Stelle."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Radien:**\n- Messbecher: r_B = 6 cm : 2 = 3 cm\n- Kugel: r_K = 3 cm : 2 = 1,5 cm\n\n**Freies Volumen bis zum Rand:**\nV_frei = π · (3 cm)² · 4,8 cm = 43,2π cm³\n\n**Volumen einer Kugel:**\nV_K = 4/3 · π · (1,5 cm)³ = 4/3 · π · 3,375 cm³ = 4,5π cm³\n\n**1. Anzahl der Kugeln:**\nn = V_frei : V_K = 43,2π : 4,5π = 9,6\n\nπ kürzt sich weg. Ich runde ab, weil bei 10 Kugeln das Wasser überlaufen würde. Also passen **höchstens 9 Kugeln** hinein.\n\n**2. Abstand zum Rand danach:**\n- Volumen der 9 Kugeln: 9 · 4,5π = 40,5π cm³\n- Restliches freies Volumen: 43,2π − 40,5π = 2,7π cm³\n- Restliche Höhe: h = 2,7π cm³ : (π · 9 cm²) = **0,3 cm**\n\nDas Wasser steht dann noch 3 mm unter dem Rand.\n\n**Probe:** 10 Kugeln hätten 45π cm³, das ist mehr als 43,2π cm³ und würde also überlaufen. 9 Kugeln mit 40,5π cm³ passen.",
+   "coach": [
+    "**Alles richtig: 9 Kugeln, und das Wasser steht danach noch $3\\,\\mathrm{mm}$ unter dem Rand.**\n\nBesonders gelungen:\n- Deine Zwischenergebnisse haben Namen und Einheiten, und $\\pi$ bleibt stehen, bis es sich wegkürzt.\n- Du hast $9{,}6$ passend zur Situation **ab**gerundet, obwohl man rein rechnerisch auf $10$ runden würde.\n- Deine Probe mit $10$ Kugeln zeigt, warum $9$ das Maximum ist.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Modell rechnerisch lösen“**, und das ist gespeichert.\n\nJetzt ist 1 Lernkarte dieser Einheit fällig, danach käme **„Plausibilität prüfen“**. Ist es für dich in Ordnung, mit der Karte weiterzumachen, oder möchtest du noch bei dieser Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d2021d0-aa14-5023-998b-187356de7986",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d2021d0-aa14-5023-998b-187356de7986",
+      "savedMastery": 1,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Beantworte sie direkt im Kartenfenster und bewerte dich dort. Schreib mir danach **„weiter“**, dann geht es mit **„Plausibilität prüfen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 104,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Plausibilität prüfen\n\nJetzt prüfst du Ergebnisse, ohne alles noch einmal genau zu rechnen. Dafür brauchst du immer einen **Vergleichswert**: „Klingt vernünftig“ reicht nicht. Drei Werkzeuge helfen dir dabei:\n\n- **Überschlag:** mit gerundeten Zahlen grob nachrechnen, zum Beispiel $\\pi \\approx 3$\n- **Grenzfall:** überlegen, zwischen welchen Werten das Ergebnis liegen muss\n- **Einsetzen:** den behaupteten Wert in die Formel einsetzen und vergleichen\n\n**Kann das stimmen?**\n\nEine Papiertüte hat die Form eines Kegels. Die Öffnung hat $10\\,\\mathrm{cm}$ Durchmesser, die Tüte ist $12\\,\\mathrm{cm}$ tief. Zwei Ergebnisse stehen an der Tafel:\n\n> **Ayla:** „In die Tüte passen $942\\,\\mathrm{cm}^3$.“\n>\n> **Bjarne:** „Eine Tüte mit derselben Öffnung, in die $942\\,\\mathrm{cm}^3$ passen, ist $36\\,\\mathrm{cm}$ tief.“\n\n1. Prüfe Aylas Ergebnis mit einem Überschlag.\n2. Was hat Ayla vermutlich vergessen?\n3. Prüfe Bjarnes Ergebnis durch Einsetzen.\n\nSchreib mir zu jedem Teil deinen Vergleichswert und dein Urteil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 106
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3b6fa042-af1e-5c48-a9d0-798a2ab876d0"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aylas Ergebnis (Überschlag)**\nr = 10 cm : 2 = 5 cm, h = 12 cm, π ≈ 3\n\nV ≈ ⅓ · 3 · (5 cm)² · 12 cm = **300 cm³** (Vergleichswert)\n\n**Urteil:** 942 cm³ kann nicht stimmen, das ist etwa dreimal so viel. Als Grenzfall sieht man das auch: Ein Zylinder mit derselben Öffnung und Tiefe fasst nur etwa 3 · 25 · 12 = 900 cm³, und der Kegel muss deutlich weniger fassen.\n\n**2. Was hat Ayla vergessen?**\nVermutlich den Faktor ⅓. Sie hat wie beim Zylinder gerechnet: π · 25 · 12 = 300π ≈ 942 cm³. Richtig wären 100π ≈ 314 cm³.\n\n**3. Bjarnes Ergebnis (Einsetzen)**\nh = 36 cm in die Kegelformel:\n\nV = ⅓ · π · (5 cm)² · 36 cm = 300π cm³ ≈ **942 cm³** (Vergleichswert)\n\n**Urteil:** Bjarne hat recht. Eine Tüte mit dieser Öffnung, in die 942 cm³ passen, ist wirklich 36 cm tief. Das passt auch zu Teil 1: Sie ist dreimal so tief wie unsere Tüte und fasst deshalb dreimal so viel (3 · 314 cm³ ≈ 942 cm³).",
+   "coach": [
+    "**Alles richtig, in allen drei Teilen.**\n\n- **Überschlag:** Mit dem Vergleichswert $300\\,\\mathrm{cm}^3$ hast du klar gezeigt, dass Aylas $942\\,\\mathrm{cm}^3$ nicht stimmen können.\n- **Grenzfall:** Den Zylinder als Obergrenze hast du von dir aus ergänzt, ein starkes zusätzliches Argument.\n- **Fehlersuche:** Der vergessene Faktor $\\tfrac13$ erklärt Aylas Ergebnis genau.\n- **Einsetzen:** Du hast Bjarnes Angabe bestätigt und mit „dreimal so tief, also dreimal so viel“ noch einmal gegengeprüft.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Plausibilität prüfen“**, und das ist gespeichert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Ein Silo für Streusalz“**. Die bearbeitest du allein, ohne Hinweise, und gibst alles auf einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+      "savedMastery": 1,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0802923c-a0f6-5d6a-be7d-35fd4cf334ef"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Silo für Streusalz\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und schick mir deine Lösung **vollständig in einem Mal**.\n\n---\n\n**Ein Silo für Streusalz**\n\nEin Winterdienst plant ein Silo für Streusalz. Es steht auf dünnen Stützen und hat drei Teile, alle mit $6\\,\\mathrm m$ Durchmesser.\n\n| Teil | Form |\n|---|---|\n| Dach | halbe Kugel |\n| Mitte | Zylinder |\n| Trichter unten | Kegel, die Spitze zeigt nach unten |\n\n**A.** Das Salz rutscht nur nach, wenn die Wand des Trichters mit der Waagerechten einen Winkel von mindestens $50^\\circ$ bildet. Wie tief muss der Trichter mindestens sein? Du kannst $\\sin50^\\circ\\approx0{,}77$, $\\cos50^\\circ\\approx0{,}64$ und $\\tan50^\\circ\\approx1{,}19$ benutzen. Beschreibe das Dreieck, mit dem du rechnest.\n\n**B.** Gebaut wird ein Trichter mit $4\\,\\mathrm m$ Tiefe. Das Salz soll den Trichter und den Zylinder füllen, zusammen $377\\,\\mathrm m^3$. Das Dach bleibt leer. Wie hoch muss der Zylinder sein? Rechne mit $\\pi\\approx3{,}14$ und schreibe zu jedem Zwischenergebnis, was es bedeutet und welche Einheit es hat.\n\n**C.** Das Dach und der Trichter bekommen außen einen Schutzanstrich, der Zylinder nicht. Wie viele Quadratmeter sind das? Begründe, welche Flächen du mitzählst und welche nicht.\n\n**D.** Herr Novak berechnet ein kleineres Silo, das genauso gebaut ist. Es hat $4\\,\\mathrm m$ Durchmesser, der Zylinder ist $6\\,\\mathrm m$ hoch, der Trichter $3\\,\\mathrm m$ tief. Für Zylinder und Trichter zusammen erhält er $352\\,\\mathrm m^3$. Kann das stimmen? Entscheide, ohne das Volumen genau auszurechnen, und begründe. Falls nicht: Welcher Fehler könnte dahinterstecken?\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn der Grund erkennbar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 108
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b6fa042-af1e-5c48-a9d0-798a2ab876d0"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ein Silo für Streusalz: meine Lösung**\n\nFür alle Teile (A bis C): r = 6 m : 2 = 3 m\n\n**A. Mindesttiefe des Trichters**\n\nIch schneide den Trichter senkrecht durch die Achse und nehme eine Hälfte. Das ergibt ein rechtwinkliges Dreieck:\n- waagerechte Kathete: Radius r = 3 m (vom Rand zur Achse)\n- senkrechte Kathete: Trichtertiefe t (auf der Achse bis zur Spitze)\n- Hypotenuse: die schräge Trichterwand\n\nDer rechte Winkel liegt in der Mitte der oberen Kreisfläche. Der Winkel α zwischen Wand und Waagerechter liegt oben am Rand. t ist seine Gegenkathete und r seine Ankathete.\n\ntan α = t : r\nt = 3 m · tan 50° ≈ 3 m · 1,19 = 3,57 m\n\nDer Trichter muss **mindestens etwa 3,57 m** tief sein (praktisch aufgerundet 3,6 m). Ist er tiefer, wird die Wand steiler.\n\n**B. Höhe des Zylinders (t = 4 m)**\n\n- Volumen des Trichters: V_T = ⅓ · 3,14 · (3 m)² · 4 m = 37,68 m³\n- Salz, das in den Zylinder muss: V_Z = 377 m³ − 37,68 m³ = 339,32 m³\n- Grundfläche des Zylinders: G = 3,14 · (3 m)² = 28,26 m²\n- Höhe des Zylinders: h = V_Z : G = 339,32 m³ : 28,26 m² ≈ **12,0 m**\n\nProbe: 28,26 m² · 12 m + 37,68 m³ = 376,8 m³ ≈ 377 m³\n\n**C. Anstrichfläche**\n\nIch zähle nur die gekrümmten Außenflächen von Dach und Trichter:\n- Dach (halbe Kugeloberfläche): A_D = 2 · π · (3 m)² = 18π m² ≈ 56,52 m²\n- Mantellinie des Trichters (Pythagoras): s = √((3 m)² + (4 m)²) = 5 m\n- Trichter (Kegelmantel): A_T = π · 3 m · 5 m = 15π m² ≈ 47,10 m²\n- zusammen: 33π m² ≈ **103,6 m²**\n\nNicht mitgezählt:\n- Die Kreisflächen zwischen Dach und Zylinder sowie zwischen Zylinder und Trichter liegen innen bzw. sind gar keine Außenwände.\n- Der Zylindermantel bekommt laut Aufgabe keinen Anstrich.\n- Die Stützen gehören nicht zu Dach oder Trichter.\n\n**D. Kann 352 m³ stimmen?**\n\nNein. Hier ist r = 2 m. Als Obergrenze nehme ich einen durchgehenden Zylinder mit der Höhe 6 m + 3 m = 9 m und runde π auf 3,2 auf:\n\nV < 3,2 · (2 m)² · 9 m = 115,2 m³\n\nDas Silo muss sogar noch weniger fassen, weil der Trichter spitz zuläuft. 352 m³ ist mehr als das Dreifache der Obergrenze.\n\nVermuteter Fehler: Herr Novak hat den **Durchmesser 4 m als Radius** eingesetzt. Weil der Radius quadriert wird, kommt dann das Vierfache heraus. Überschlag mit π ≈ 3 und dem richtigen Radius: 72 m³ + 12 m³ = 84 m³, und 4 · 84 m³ = 336 m³. Das liegt nah bei 352 m³.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist die Prüfung **„Ein Silo für Streusalz“** gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Trichtertiefe | 3 / 3 | Das Dreieck ist genau beschrieben, der Tangens richtig angesetzt, und 3,57 m ist als Mindestwert gedeutet. |\n| **B** Zylinderhöhe | 3 / 3 | Trichtervolumen abgezogen, durch die Grundfläche geteilt, etwa 12 m. Jeder Wert hat Bedeutung und Einheit. |\n| **C** Anstrichfläche | 3 / 3 | Genau Halbkugelfläche und Kegelmantel, $33\\pi \\approx 103{,}6\\,\\mathrm m^2$, mit Begründung für die weggelassenen Flächen. |\n| **D** Kontrolle | 3 / 3 | Sichere Obergrenze, klares Urteil und eine passende Fehlerursache. |\n\n**Vergleich mit der Musterlösung**\n- **A bis C** stimmen im Weg und in den Ergebnissen überein.\n- **Bei D** nimmt die Musterlösung als Obergrenze einen umschließenden Quader: $4 \\cdot 4 \\cdot 9 = 144\\,\\mathrm m^3$. Dein Zylinder mit aufgerundetem $\\pi$ liefert mit $115{,}2\\,\\mathrm m^3$ eine noch engere Grenze und ist genauso gültig. Der Quader kommt ganz ohne $\\pi$ aus und geht deshalb etwas schneller.\n\nAls Nächstes käme **„Den Betrag eines ebenen Vektors bestimmen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+      "expectedStateVersion": 108,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0802923c-a0f6-5d6a-be7d-35fd4cf334ef",
+      "savedMastery": 1,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3b6fa042-af1e-5c48-a9d0-798a2ab876d0"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Betrag eines ebenen Vektors bestimmen\n\nDer **Betrag** eines Vektors ist die Länge seines Pfeils. Seine beiden Komponenten stehen senkrecht aufeinander, also hilft der Satz des Pythagoras:\n\n$$|(x \\mid y)| = \\sqrt{x^2 + y^2}$$\n\n**Beispiel:** $|(-3 \\mid 4)| = \\sqrt{9 + 16} = 5$. Das Minuszeichen gibt nur die Richtung an und verschwindet beim Quadrieren.\n\n**Zwei Pläne für die Fähre**\n\nEine Fähre legt im Hafen ab und fährt um $\\vec a=(8\\mid-6)$. Die Komponenten zählen Kilometer nach Osten und nach Norden. Für die zweite Fahrt gibt es zwei Pläne: $\\vec b=(-9\\mid-12)$ und $\\vec c=(12\\mid-9)$.\n\nDie Kapitänin sagt: „Beide Pläne sind gleich lang. Also sind wir am Ende bei beiden gleich weit vom Hafen entfernt.“\n\n1. Berechne die Beträge der drei Vektoren.\n2. Wie weit ist die Fähre bei jedem Plan am Ende vom Hafen entfernt? Runde auf ganze Kilometer.\n3. Erkläre an den Richtungen, bei welchem Plan du die Beträge einfach addieren darfst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 110
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d0db87c4-36f5-5ac6-8428-da96d31b253a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

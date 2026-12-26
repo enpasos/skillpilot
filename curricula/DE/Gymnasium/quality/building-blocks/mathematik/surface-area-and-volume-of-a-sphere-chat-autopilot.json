@@ -1,0 +1,1029 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "a1557f3a-2d42-58f8-83a6-36964463e5ba",
+ "label": "surface-area-and-volume-of-a-sphere",
+ "title": "Oberfläche und Volumen einer Kugel",
+ "taskId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+ "contentSha256": "sha256:2c4d959c798912f5026f034706111397ea838c2f64d6b78fc5ce6ad52dc7ff8d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 190,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/autopilot/walk-autopilot-transcript-190.json",
+   "finalSha256": "sha256:a101ab98738d33acd0913de5e137a1b7014e9fa7f65db481b4123b5a6cbbb068",
+   "sha256": "sha256:1f97b04be610139d062f41834a451327cb7ab7f5c69ac291d66b351c5fdd0f3c",
+   "bytes": 583270,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 31,
+   "firstGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+   "chosenBy": "backend",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+     "completed": true,
+     "turn": 34,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+     "completed": true,
+     "turn": 39,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 35,
+   "conversation": 7,
+   "stoppedAtGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 36,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4b36adfd567cc2219f34541cb2ee2cfee625fa4e4f724117fd37318f5e41383b",
+    "rubricRevision": "sha256:44bc4b6d0457d49e96a1d37f689c242a24dc8702a7d40eca7018b4445778bec3",
+    "fingerprint": "sha256:34db93ce46e2da36a90c760f3892a86eb1af26908fe6ecea62f9018b484c8111",
+    "passedAt": "2026-12-26T08:54:40.825976Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4b36adfd567cc2219f34541cb2ee2cfee625fa4e4f724117fd37318f5e41383b",
+    "rubricRevision": "sha256:44bc4b6d0457d49e96a1d37f689c242a24dc8702a7d40eca7018b4445778bec3",
+    "fingerprint": "sha256:34db93ce46e2da36a90c760f3892a86eb1af26908fe6ecea62f9018b484c8111",
+    "passedAt": "2026-12-26T08:54:40.825976Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+   "toTitle": "Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen",
+   "to": {
+    "block": "exponential-growth-and-decay",
+    "unitId": "8be121f9-8273-5140-b9cc-bf8b09016b66"
+   },
+   "turn": 42,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 16
+  },
+  {
+   "turn": 42,
+   "goalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:52:29.246Z",
+   "endedAt": "2026-12-26T08:53:14.054Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:53:14.717Z",
+   "endedAt": "2026-12-26T08:54:45.632Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7b01d3d8-1fff-5924-b133-5a4825dc742e": "Oberfläche von Kugeln deuten und bestimmen",
+  "bb227e31-0b0b-544a-b5e0-548256a70dec": "Volumen von Kugeln deuten und bestimmen",
+  "ee528b37-40c0-5d2b-a5aa-f96b2048de05": "Kugeln für den Weihnachtsbaum",
+  "3010d965-b9b9-4dc5-9d04-d706725e9a30": "Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen",
+  "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b": "Pläne für die Drechselbank",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.5944,
+  "learnerUsd": 0.0859,
+  "totalUsd": 0.6803
+ },
+ "startedAt": "2026-12-26T08:52:29.246Z",
+ "finishedAt": "2026-12-26T08:54:45.632Z",
+ "transcript": [
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kreisel**\nEs entsteht ein **Doppelkegel**, also zwei Kegel, die mit ihren Grundkreisen aneinanderliegen.\n- Gemeinsamer Radius: 3,5 cm (y-Wert der Ecke (5|3,5)), an der dicksten Stelle also 7 cm Durchmesser\n- Linker Kegel: 5 cm hoch (von x = 0 bis x = 5), Spitze bei (0|0)\n- Rechter Kegel: 8 cm hoch (von x = 5 bis x = 13), Spitze bei (13|0)\n- Gesamtlänge: 13 cm\n\nEntstehung: Die Seite von (0|0) nach (13|0) liegt auf der Achse und bewegt sich nicht. Die Ecke (5|3,5) läuft auf einem Kreis mit Radius 3,5 cm. Die beiden schrägen Seiten überstreichen die zwei Kegelmäntel. Die Strecke von (5|0) nach (5|3,5) teilt das Dreieck in zwei rechtwinklige Dreiecke, und jedes ergibt einen Kegel.\n\n**B. Möbelgriff**\nDie Achse ist die x-Achse. Sie geht durch die Mitte der Halbkugel und längs durch die Mitte des Zylinders. Einheit 1 cm. Die Figur liegt oberhalb der Achse:\n- Viertelkreis mit Mittelpunkt (0|0) und Radius 3, von (−3|0) nach (0|3)\n- Strecke von (0|3) nach (0|1)\n- Strecke von (0|1) nach (4|1)\n- Strecke von (4|1) nach (4|0)\n- Strecke auf der Achse von (4|0) zurück nach (−3|0)\n\nDas ist ein Viertelkreis (Radius 3 cm) mit einem daran anschließenden Rechteck (4 cm lang, 1 cm hoch, weil 2 cm Dicke der Durchmesser ist). Der Griff ist insgesamt 7 cm lang.\n\n**C. Walze**\n**Ida hat recht.**\n- Plan 1: Die Achse geht durch die Mitte, also ist der Radius 8 cm : 2 = 4 cm. Durchmesser 8 cm, Höhe 9 cm.\n- Plan 2: Die Achse liegt auf einer Seite, also ist der Radius die ganze Breite von 4 cm. Durchmesser 8 cm, Höhe 9 cm.\n\nBeides ist derselbe Zylinder. Ben schaut nur auf die Breite des Rechtecks, es kommt aber auf den größten Abstand von der Achse an.\n\nHalbe Drehung: **Bei Plan 1 genügt sie.** Das Rechteck hat auf beiden Seiten der Achse eine 4 cm breite Hälfte. Nach 180° hat jede Hälfte einen halben Zylinder überstrichen und ist dort angekommen, wo die andere gestartet ist. Zusammen ergibt das den ganzen Zylinder. Bei Plan 2 liegt alles auf einer Seite der Achse, nach 180° hätte man nur einen halben Zylinder.\n\n**D. Holzkegel**\nDie Linie ist ein Kreis, weil der still gehaltene Stift immer in derselben Höhe bleibt und das Holz sich unter ihm einmal ganz dreht.\n- Radius des Kreises: 2 · π · r = 8π cm, also r = 4 cm\n- Der Kegelradius nimmt von 6 cm (unten) gleichmäßig auf 0 cm in 15 cm Höhe ab, also um 1 cm je 2,5 cm Höhe.\n- Von 6 cm auf 4 cm sind es 2 cm weniger, also 2 · 2,5 cm = 5 cm Höhe.\n\nDie Linie liegt **5 cm über dem Grundkreis**.\nKontrolle: Von der Spitze aus sind das 10 cm, also 10/15 = 2/3 der Höhe, und 2/3 von 6 cm sind 4 cm. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Nach meiner Bewertung ist **„Pläne für die Drechselbank“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Kreisel** | 3 / 3 | Zwei Kegel mit gemeinsamem Radius 3,5 cm, Höhen 5 cm und 8 cm, Entstehung durch das Drehen der Seiten erklärt |\n| **B. Möbelgriff** | 3 / 3 | Viertelkreis und 1 cm hohes Rechteck mit Koordinaten, Achse und Anschlussstelle, sodass man es zeichnen kann |\n| **C. Walze** | 3 / 3 | Ida hat recht, begründet mit dem Abstand zur Achse. Bei Plan 1 genügt die halbe Drehung. |\n| **D. Holzkegel** | 3 / 3 | Aus dem Umfang den Radius 4 cm bestimmt, gleichmäßige Abnahme genutzt, Höhe 5 cm |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse und Wege stimmen mit ihr überein. In B hast du die Figur sogar Strecke für Strecke mit Koordinaten angegeben. In D ist deine Kontrolle von der Spitze aus (2/3 der Höhe, also 2/3 des Radius) ein guter zweiter Weg.\n\nAls Nächstes käme **„Oberfläche von Kugeln deuten und bestimmen“**. Dort geht es darum, wie viel Fläche die Außenseite einer Kugel hat und warum.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fa0f3d0b-7a57-54fc-911d-e791b4cfda8b",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Oberfläche von Kugeln deuten und bestimmen\n\n**Wie viel Schale hat eine Orange?** Nimm sie als Kugel mit dem Radius r = 4 cm. Flach drücken lässt sich die Schale nicht, sie reißt. Deshalb vergleichen wir sie mit etwas, das sich abrollen lässt.\n\nStell dir eine Papierrolle vor, die die Orange ringsum berührt und genauso hoch ist wie sie, also 2r. Abgerollt ist diese Rolle ein Rechteck:\n\n- Die eine Seite ist der Umfang des Kreises: 2πr.\n- Die andere Seite ist die Höhe: 2r.\n\nDas Überraschende: **Die Orangenschale ist genauso groß wie dieses Rechteck.** Warum das so ist, können wir gemeinsam anschauen.\n\nIch sehe nicht, was du in früheren Gesprächen dazu schon bearbeitet hast. **Was kannst du zur Kugeloberfläche schon?** Wenn das Thema neu für dich ist: Wie groß ist nach deiner Idee das Rechteck, ausgedrückt mit r? Du kannst auch einfach sagen „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bb227e31-0b0b-544a-b5e0-548256a70dec"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das Rechteck ist 2πr · 2r = 4πr² groß, bei r = 4 cm also 64π ≈ 201 cm². Die Formel O = 4πr² habe ich schon mal gehört, aber warum die Schale genau so groß ist wie das Rechteck, weiß ich nicht, kannst du mir das erklären?",
+   "coach": [
+    "Ja, dein Rechteck stimmt: 2πr · 2r = 4πr², für die Orange also 64π cm² ≈ 201 cm².\n\n**Die Idee: in Ringe schneiden**\n\nSchneide Orange und Papierrolle zusammen in viele sehr dünne waagerechte Scheiben, alle mit derselben Höhe h. Jede Scheibe liefert zwei Ringe: einen auf der Schale und einen auf der Rolle.\n\n**Der Ring auf der Rolle** hat die Länge 2πr und die Breite h. Seine Fläche ist also 2πr · h.\n\n**Der Ring auf der Schale** unterscheidet sich in zwei Punkten:\n\n1. **Er ist kürzer.** Er hat nur den Abstand ρ („rho“) von der senkrechten Mittelachse, und ρ ist höchstens so groß wie r. Seine Länge ist 2πρ.\n2. **Er ist breiter.** Die Schale liegt dort schräg. Um die Höhe h zu überwinden, brauchst du auf der Schale einen längeren Weg s.\n\n**Wie viel breiter?** Vom Mittelpunkt zum Ring führt ein Radius der Länge r. Sein waagerechter Anteil ist ρ. Die Schale steht senkrecht auf diesem Radius. Dadurch ist das kleine Dreieck an der Schale (h und s) ähnlich zum großen Dreieck (ρ und r):\n\n$$\\frac{s}{h}=\\frac{r}{\\rho}\\qquad\\Rightarrow\\qquad s=h\\cdot\\frac{r}{\\rho}$$\n\n**Zusammen:**\n\n$$\\text{Länge}\\cdot\\text{Breite}=2\\pi\\rho\\cdot h\\cdot\\frac{r}{\\rho}=2\\pi r\\cdot h$$\n\nDas ρ kürzt sich weg. Jeder Ring der Schale ist so groß wie sein Partnerring auf der Rolle (umso genauer, je dünner die Scheiben sind). Alle Ringe zusammen ergeben deshalb O = 4πr².\n\n**Probier es selbst:** Ein Ring weit oben auf der Schale hat von der Achse nur den Abstand ρ = r/2. **Wie lang und wie breit ist er im Vergleich zu seinem Partnerring auf der Rolle, und was folgt daraus für seine Fläche?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Ring auf der Schale hat den Abstand ρ = r/2 von der Achse.\n\n- **Länge:** 2πρ = 2π · r/2 = πr. Der Partnerring auf der Rolle ist 2πr lang, also ist der Schalenring **halb so lang**.\n- **Breite:** s = h · r/ρ = h · r/(r/2) = 2h. Er ist also **doppelt so breit**, weil die Schale dort oben schräg liegt.\n- **Fläche:** πr · 2h = 2πr · h. Das ist **genau so groß** wie beim Partnerring auf der Rolle.\n\nHalb so lang und doppelt so breit gleicht sich also aus (½ · 2 = 1).",
+   "coach": [
+    "Alles richtig. Du hast selbst gezeigt, warum sich die kürzere Länge und die größere Breite genau ausgleichen.\n\nJetzt wendest du die Formel an:\n\n**Papier für den Globus**\n\nEin Globus hat **30 cm Durchmesser** und wird vollständig mit bedrucktem Papier beklebt (ohne Überlappung).\n\n1. Wie groß ist die beklebte Fläche? Gib das Ergebnis mit Einheit an und erkläre, was die Zahl zählt.\n2. Ein kleiner Globus hat ein Drittel dieses Durchmessers. Jemand bestellt dafür ein Drittel des Papiers. Was sagst du dazu? Begründe mit Länge und Breite, ohne nur beide Flächen auszurechnen und zu vergleichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Großer Globus**\n\nDurchmesser 30 cm, also r = 15 cm.\n\nO = 4πr² = 4π · (15 cm)² = 900π cm² ≈ **2827 cm²** (etwa 0,28 m²)\n\nDie Zahl zählt, wie viele Quadrate von 1 cm × 1 cm man braucht, um die Oberfläche des Globus zu bedecken. Es sind also rund 2827 solche Quadrate Papier, wenn man sie passend zerschneiden darf.\n\nKontrolle mit dem Rechteck: Umfang π · 30 cm ≈ 94,2 cm, Höhe 30 cm, und 94,2 · 30 ≈ 2827 cm². Passt.\n\n**2. Kleiner Globus**\n\nEin Drittel des Papiers ist **zu viel**. Die Fläche ist so groß wie das Rechteck der Papierrolle. Beim kleinen Globus wird davon **beides** kleiner:\n\n- Die Länge (der Umfang 2πr) ist nur noch ein Drittel.\n- Die Breite (die Höhe 2r) ist auch nur noch ein Drittel.\n\nDie Fläche ist deshalb ⅓ · ⅓ = **⅑** so groß. Man braucht nur ein Neuntel des Papiers, mit einem Drittel hätte man dreimal so viel wie nötig.",
+   "coach": [
+    "Sehr gut, beide Teile stimmen:\n\n- **Großer Globus:** Du hast aus dem Durchmesser den Radius bestimmt, 900π cm² ≈ 2827 cm² erhalten und die Einheit richtig gedeutet. Die Kontrolle mit dem Rechteck war eine gute Idee.\n- **Kleiner Globus:** Länge und Breite schrumpfen jeweils auf ⅓, die Fläche also auf ⅑.\n\n**Damit ist „Oberfläche von Kugeln deuten und bestimmen“ gemeistert und gespeichert.** 🎉\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit **Volumen von Kugeln deuten und bestimmen** weiter.\n\n**Ist es okay, wenn wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur Kugeloberfläche?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7b01d3d8-1fff-5924-b133-5a4825dc742e",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Die Kugeloberfläche ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) einfach wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und melde dich danach, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3010d965-b9b9-4dc5-9d04-d706725e9a30"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Es kann weitergehen.",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Kugeln deuten und bestimmen\n\nDie Leitfrage dazu: **Wie viel Luft passt in einen Fußball?**\n\nStell dir den Ball als Kugel mit dem Radius r vor, in einer Dose, die ihn ringsum, unten und oben gerade berührt. Die Dose ist also ein Zylinder mit dem Radius r und der Höhe 2r.\n\n**Was meinst du:** Wie groß ist das Volumen dieser Dose, und welchen Teil davon füllt die Kugel ungefähr aus?\n\nEine begründete Vermutung reicht. Wenn das Thema neu für dich ist, sag einfach „erklär es mir“, dann gehe ich es mit dir an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3010d965-b9b9-4dc5-9d04-d706725e9a30"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Dose hat das Volumen V = Grundfläche · Höhe = π·r² · 2r = 2π·r³. Ich vermute, dass die Kugel etwa zwei Drittel davon füllt, weil sie in der Mitte fast bis an den Rand geht, aber oben und unten viel Platz frei lässt (dann wäre V = 4/3·π·r³).",
+   "coach": [
+    "**Sehr gut.** Dein Dosenvolumen 2π·r³ stimmt, und zwei Drittel ist genau der richtige Anteil.\n\nPrüfen kann man das mit Wasser: Man füllt die Dose randvoll und taucht eine knapp passende Kugel ganz ein. Dann laufen zwei Drittel des Wassers über. Also gilt, wie du vermutet hast:\n\nV = ⅔ · 2π·r³ = 4/3 · π·r³\n\nDer Versuch macht die Formel glaubhaft, beweist sie aber noch nicht.\n\n**Jetzt bist du dran, mit Eiskugeln:**\n\n1. Ein Portionierer formt Eiskugeln mit **5 cm Durchmesser**. Wie viel Eis ist in einer Kugel? Gib das Ergebnis in cm³ und in ml an. Warum wäre cm² hier falsch?\n2. Aus einer solchen Kugel werden Minikugeln mit **einem Drittel des Durchmessers** geformt. Wie viele ergibt das, wenn nichts übrig bleibt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der Durchmesser ist 5 cm, also ist r = 2,5 cm.\n\nV = 4/3 · π · r³ = 4/3 · π · (2,5 cm)³ = 4/3 · π · 15,625 cm³ ≈ 65,4 cm³\n\nWeil 1 cm³ = 1 ml ist, sind das etwa **65,4 ml** Eis.\n\ncm² wäre falsch, weil das eine Einheit für Flächen ist. Hier geht es darum, wie viel Raum das Eis ausfüllt, und in r³ werden drei Längen multipliziert: cm · cm · cm = cm³.\n\n**2.** Es ergibt **27 Minikugeln**.\n\nBegründung: Der Durchmesser und damit auch der Radius werden auf ein Drittel verkleinert. Weil der Radius in der Formel hoch 3 vorkommt, wird das Volumen auf (1/3)³ = 1/27 verkleinert. In die große Kugel passt die Eismenge also 27-mal.\n\nProbe: r = 2,5 cm : 3 = 5/6 cm, V = 4/3 · π · (5/6 cm)³ ≈ 2,42 cm³ und 27 · 2,42 cm³ ≈ 65,4 cm³. Das passt.",
+   "coach": [
+    "**Alles richtig, und das Lernziel „Volumen von Kugeln deuten und bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **Herleitung:** Du hast das Dosenvolumen selbst aufgestellt und mit dem Anteil ⅔ auf 4/3·π·r³ geschlossen.\n- **Anwendung:** Du hast den Durchmesser richtig in den Radius umgerechnet und 65,4 cm³ ≈ 65,4 ml erhalten.\n- **Einheit und Skalierung:** Du hast cm³ und die 27 sauber begründet und die 27 sogar mit einer Probe geprüft.\n\nNur eine Formulierung: Gemeint ist, dass die Eismenge **einer Minikugel** 27-mal in die große Kugel passt.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach können wir das nächste Thema wählen. Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Kugel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb227e31-0b0b-544a-b5e0-548256a70dec",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ee528b37-40c0-5d2b-a5aa-f96b2048de05"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, weiter mit der Karte, zur Kugel habe ich keine Fragen.",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und melde dich danach, dann wählen wir das nächste Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 22,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Es kann weitergehen.",
+   "coach": [
+    "Die Karte ist erledigt. Als Nächstes kommt eine Prüfungsaufgabe, hier ist sie vollständig.\n\nDein aktives Lernziel: Kugeln für den Weihnachtsbaum\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in **einer** Nachricht ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Glasbläserei stellt Christbaumkugeln her. Ihr Glas ist so dünn, dass du innen und außen mit demselben Radius rechnen darfst.\n\n**A.** Drei gleiche Kugeln mit dem Radius $r$ liegen übereinander in einer Röhre. Die Röhre ist ein Zylinder, der sie ringsum sowie ganz unten und ganz oben gerade berührt. Zwei Dinge wurden gemessen. Neben den Kugeln bleibt ein Drittel des Innenraums frei, und der Mantel der Röhre ist so groß wie die Oberflächen der drei Kugeln zusammen. Leite allein daraus her, welche Oberfläche und welches Volumen eine Kugel mit dem Radius $r$ hat. Sind die beiden Formeln damit bewiesen?\n\n**B.** Eine große Kugel zum Befüllen wird außen lackiert. Die lackierte Fläche ist $324\\pi\\,\\mathrm{cm}^2$ groß. Wie viele Liter fasst die Kugel? Zeige deinen Weg.\n\n**C.** Statt einer großen Kugel hängt Fynn acht kleine auf, jede mit dem halben Durchmesser. Er sagt: „Zusammen fassen sie so viel wie die große. Also braucht man für sie auch gleich viel Lack.“ Prüfe beide Sätze. Deine Begründung soll für jede Kugelgröße gelten.\n\n**D.** Bei einer Kugel mit $3\\,\\mathrm{cm}$ Radius kommt für Oberfläche und Volumen dieselbe Zahl heraus, nämlich $36\\pi$. Im Werkstattheft steht deshalb: „Oberfläche und Volumen dieser Kugel sind gleich groß.“ Berechne beide noch einmal mit dem Radius in Millimetern. Was sagst du zu dem Satz? Warum ändern sich die beiden Zahlen verschieden stark?\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ee528b37-40c0-5d2b-a5aa-f96b2048de05"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ee528b37-40c0-5d2b-a5aa-f96b2048de05"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3010d965-b9b9-4dc5-9d04-d706725e9a30"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Die Röhre ist ein Zylinder mit dem Radius r. Drei Kugeln liegen übereinander, also ist die Höhe h = 3 · 2r = 6r.\n\n*Volumen:*\n- Röhre: V_R = π·r² · 6r = 6π·r³\n- Ein Drittel bleibt frei, also füllen die drei Kugeln zwei Drittel: ⅔ · 6π·r³ = 4π·r³\n- Eine Kugel: **V = 4/3 · π·r³**\n\n*Oberfläche:*\n- Mantel: M = 2π·r · 6r = 12π·r²\n- Der Mantel ist so groß wie drei Kugeloberflächen, also gilt für eine Kugel: **O = 12π·r² : 3 = 4π·r²**\n\n*Bewiesen?* **Nein.** Die beiden Angaben (ein Drittel frei, Mantel = drei Oberflächen) wurden nur gemessen, und Messungen sind immer etwas ungenau. Außerdem wurden sie nicht allgemein begründet. Gezeigt ist nur: *Wenn* die beiden Beziehungen genau stimmen, *dann* folgen diese Formeln.\n\n**B.** Lackiert ist die Oberfläche:\n\n4π·r² = 324π cm² | : 4π\nr² = 81 cm², also r = 9 cm\n\nV = 4/3 · π · (9 cm)³ = 4/3 · π · 729 cm³ = 972π cm³ ≈ 3053,6 cm³\n\n1 l = 1000 cm³, also fasst die Kugel etwa **3,05 Liter**.\n\n**C.** Die große Kugel hat den Radius r, jede kleine den Radius r/2.\n\n*Satz 1 (Inhalt):* 8 · 4/3 · π·(r/2)³ = 8 · 4/3 · π·r³/8 = 4/3 · π·r³. Das ist genau das Volumen der großen Kugel, **der Satz ist wahr**.\n\n*Satz 2 (Lack):* 8 · 4π·(r/2)² = 8 · 4π·r²/4 = 8π·r². Die große Kugel hat nur 4π·r². **Der Satz ist falsch:** Für die acht kleinen braucht man doppelt so viel Lack (bei gleich dicker Schicht).\n\nBeides gilt für jede Größe, weil ich mit r allgemein gerechnet habe.\n\n**D.** r = 3 cm = 30 mm\n\nO = 4π · (30 mm)² = 4π · 900 mm² = **3600π mm²**\nV = 4/3 · π · (30 mm)³ = 4/3 · π · 27 000 mm³ = **36 000π mm³**\n\nDer Satz im Werkstattheft ist **falsch**. Eine Fläche und ein Volumen haben verschiedene Einheiten, man kann sie nicht gleichsetzen. Dass bei cm beide Male 36π herauskommt, liegt nur an der gewählten Einheit. In mm sind die Zahlen schon verschieden.\n\nSie ändern sich verschieden stark, weil 1 cm = 10 mm ist: Bei der Fläche werden zwei Längen multipliziert, die Zahl wird also 10² = 100-mal so groß. Beim Volumen sind es drei Längen, die Zahl wird also 10³ = 1000-mal so groß.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Damit ist „Kugeln für den Weihnachtsbaum“ aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Formeln herleiten | 3 / 3 | Höhe 6r richtig erkannt, beide Formeln aus Mantel und Volumen hergeleitet und begründet, warum Messungen kein Beweis sind |\n| **B** Liter bestimmen | 3 / 3 | Aus der Oberfläche auf r = 9 cm zurückgerechnet, 972π cm³ ≈ 3,05 l |\n| **C** Fynns Behauptung | 3 / 3 | Ersten Satz bestätigt, zweiten widerlegt (doppelt so viel Lack), allgemein mit r |\n| **D** Einheiten | 3 / 3 | 3600π mm² und 36 000π mm³, Satz widerlegt, Faktoren 100 und 1000 erklärt |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In C argumentiert sie zusätzlich anschaulich: Beim Halbieren zählen für die Oberfläche zwei Richtungen (¼), für das Volumen drei (⅛). Deine Rechnung mit den Formeln ist genauso gültig.\n\nAls Nächstes käme **„Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+      "expectedStateVersion": 24,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ee528b37-40c0-5d2b-a5aa-f96b2048de05",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3010d965-b9b9-4dc5-9d04-d706725e9a30",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 10.5
+   }
+  }
+ ]
+}
