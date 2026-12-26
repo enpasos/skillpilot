@@ -27,8 +27,8 @@ export const winningsAndSuccessCounts: AuthoredBlocks = {
       source: 'assessments/mathematik/colour-patterns-20261218-v5/author-assessment.json',
     },
     {
-      blockId: '5061ee84-ccf0-5b9d-a255-1717bc4f9b9e', goalId: 'da541e89-01bf-5d65-895d-c1bb86793e1f',
-      source: 'assessments/mathematik/late-packets-20261218-v7/author-assessment.json',
+      blockId: '5061ee84-ccf0-5b9d-a255-1717bc4f9b9e', goalId: '6d1f4293-2973-5b1c-94bd-f3f61af2470d',
+      source: 'assessments/mathematik/late-packets-20261226-v8/author-assessment.json',
       preparations: ['71d1fd4d-8471-5f25-94a0-4c531a74783c'], // disjoint events in part C
     },
     {

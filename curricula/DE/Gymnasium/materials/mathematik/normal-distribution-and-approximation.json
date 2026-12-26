@@ -121,20 +121,24 @@
       "goalId": "8c32d941-b51c-5663-951c-a610f8900f76",
       "de": {
         "title": "Zwei Wege aus dem Zeitfenster",
-        "prompt": "Die Zeit einer Trainingsrunde ist normalverteilt mit $\\mu=264$ und $\\sigma=16$ Sekunden. Gezählt werden Runden unter $258$ oder über $278$ Sekunden. Welchen Anteil erwartest du zusammen, und auf welcher Seite liegen mehr dieser Runden?\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-0{,}8750$ | $0{,}1908$ |\n| $-0{,}3750$ | $0{,}3538$ |\n| $0{,}3750$ | $0{,}6462$ |\n| $0{,}8750$ | $0{,}8092$ |",
-        "hint": "Welche der beiden Flächen kannst du unmittelbar in der Tabelle ablesen?",
-        "solution": "Die Grenzen haben $z=-0{,}375$ und $z=0{,}875$. Links liegen rund $0{,}3538$, rechts rund $1-0{,}8092=0{,}1908$. Die Bereiche sind getrennt. Zusammen sind das rund $0{,}5446$ aller Runden, mit mehr kurzen als langen.",
+        "prompt": "Die Zeit einer Trainingsrunde in Sekunden ist normalverteilt mit der Dichte $f(x)=k\\cdot e^{-\\frac{(x-264)^2}{512}}$. Die positive Zahl $k$ sorgt dafür, dass die gesamte Fläche unter dem Graphen $1$ beträgt. Bestimme aus dem Term den Erwartungswert und die Standardabweichung.\n\nGezählt werden Runden unter $258$ oder über $278$ Sekunden. Schreib den Anteil dieser Runden mit Integralen von $f$. Welchen Anteil erwartest du zusammen, und auf welcher Seite liegen mehr dieser Runden?\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-0{,}8750$ | $0{,}1908$ |\n| $-0{,}3750$ | $0{,}3538$ |\n| $0{,}3750$ | $0{,}6462$ |\n| $0{,}8750$ | $0{,}8092$ |",
+        "hint": "Wofür steht der Nenner im Exponenten einer Normaldichte? Welche der beiden Flächen kannst du danach unmittelbar in der Tabelle ablesen?",
+        "solution": "In der Klammer wird $264$ abgezogen, also ist $\\mu=264$ Sekunden. Der Nenner im Exponenten ist $2\\sigma^2=512$. Daraus folgen $\\sigma^2=256$ und $\\sigma=16$ Sekunden. Der gesuchte Anteil ist $\\int_{-\\infty}^{258}f(x)\\,\\mathrm dx+\\int_{278}^{\\infty}f(x)\\,\\mathrm dx$.\n\nDie Grenzen haben $z=-0{,}375$ und $z=0{,}875$. Links liegen rund $0{,}3538$, rechts rund $1-0{,}8092=0{,}1908$. Die Bereiche sind getrennt. Zusammen sind das rund $0{,}5446$ aller Runden, mit mehr kurzen als langen.",
         "evidenceCriteria": [
+          "Lies den Erwartungswert aus der Klammer ab und erschließe die Standardabweichung aus dem Nenner im Exponenten.",
+          "Schreib den Anteil als Summe zweier Integrale der Dichte mit den passenden Grenzen.",
           "Bestimme beide Randflächen aus den standardisierten Grenzen.",
           "Gib den Gesamtanteil an und vergleiche die Seiten."
         ]
       },
       "en": {
         "title": "Outside the time window",
-        "prompt": "Training lap times are normally distributed with $\\mu=264$ and $\\sigma=16$ seconds. Laps shorter than $258$ or longer than $278$ seconds are flagged. What fraction is flagged in total, and which side accounts for more of them?\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-0.8750$ | $0.1908$ |\n| $-0.3750$ | $0.3538$ |\n| $0.3750$ | $0.6462$ |\n| $0.8750$ | $0.8092$ |",
-        "hint": "Which of the two areas can you read directly from the table?",
-        "solution": "The limits give $z=-0.375$ and $z=0.875$. The left tail contains about $0.3538$ and the right tail about $1-0.8092=0.1908$. The two ranges are disjoint, giving about $0.5446$ of all laps, with more short laps than long ones.",
+        "prompt": "Training lap times in seconds are normally distributed with density $f(x)=k\\cdot e^{-\\frac{(x-264)^2}{512}}$. The positive number $k$ makes the total area under the graph equal to $1$. Use the formula to find the mean and the standard deviation.\n\nLaps shorter than $258$ or longer than $278$ seconds are flagged. Write the fraction of flagged laps using integrals of $f$. What fraction is flagged in total, and which side accounts for more of them?\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-0.8750$ | $0.1908$ |\n| $-0.3750$ | $0.3538$ |\n| $0.3750$ | $0.6462$ |\n| $0.8750$ | $0.8092$ |",
+        "hint": "What does the denominator in the exponent of a normal density stand for? Once you know that, which of the two areas can you read directly from the table?",
+        "solution": "The number subtracted in the bracket is $264$, so $\\mu=264$ seconds. The denominator in the exponent is $2\\sigma^2=512$. This gives $\\sigma^2=256$ and $\\sigma=16$ seconds. The required fraction is $\\int_{-\\infty}^{258}f(x)\\,\\mathrm dx+\\int_{278}^{\\infty}f(x)\\,\\mathrm dx$.\n\nThe limits give $z=-0.375$ and $z=0.875$. The left tail contains about $0.3538$ and the right tail about $1-0.8092=0.1908$. The two ranges are disjoint, giving about $0.5446$ of all laps, with more short laps than long ones.",
         "evidenceCriteria": [
+          "Read the mean from the bracket and work out the standard deviation from the denominator in the exponent.",
+          "Write the fraction as the sum of two integrals of the density with the correct limits.",
           "Find both tail areas from the standardised limits.",
           "Give the overall fraction and compare the two tails."
         ]
@@ -146,7 +150,7 @@
         "title": "Welcher Pegel ist die Mitte?",
         "prompt": "In einem Normalmodell liegen rund $8{,}46\\,\\%$ der Wasserstände über $218{,}5$ Zentimetern. Die Standardabweichung beträgt $12$ Zentimeter. Bestimme den mittleren Stand und prüfe dein Ergebnis am angegebenen Anteil.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-1{,}3850$ | $0{,}0830$ |\n| $-1{,}3750$ | $0{,}0846$ |\n| $1{,}3650$ | $0{,}9139$ |\n| $1{,}3750$ | $0{,}9154$ |\n| $1{,}3850$ | $0{,}9170$ |",
         "hint": "Welche Fläche muss links der bekannten Marke liegen?",
-        "solution": "Links liegen $0{,}9154$. Das gehört zu $z=1{,}375$, also $\\mu=218{,}5-1{,}375\\cdot12=202$ Zentimeter. Die Marke liegt oberhalb der Mitte, und $1-\\Phi((218{,}5-202)/12)\\approx0{,}0846$ bestätigt den Anteil.",
+        "solution": "Links liegen rund $1-0{,}0846=0{,}9154$. Das gehört zu $z\\approx1{,}375$, also $\\mu\\approx218{,}5-1{,}375\\cdot12=202$. Der mittlere Wasserstand beträgt rund $202\\,\\mathrm{cm}$. Die Marke liegt oberhalb der Mitte, und $1-\\Phi((218{,}5-202)/12)\\approx0{,}0846$ bestätigt den Anteil.",
         "evidenceCriteria": [
           "Leite die Mitte aus der passenden Seite der Verteilung ab.",
           "Prüfe die Mitte am vorgegebenen Anteil."
@@ -156,7 +160,7 @@
         "title": "Where is the mean level?",
         "prompt": "In a normal model about $8.46\\,\\%$ of water levels exceed $218.5$ centimetres. The standard deviation is $12$ centimetres. Find the mean level and check it against the stated proportion.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-1.3850$ | $0.0830$ |\n| $-1.3750$ | $0.0846$ |\n| $1.3650$ | $0.9139$ |\n| $1.3750$ | $0.9154$ |\n| $1.3850$ | $0.9170$ |",
         "hint": "What area must lie to the left of the known mark?",
-        "solution": "The left area is $0.9154$, corresponding to $z=1.375$, so $\\mu=218.5-1.375\\cdot12=202$ centimetres. The mark lies above the mean and $1-\\Phi((218.5-202)/12)\\approx0.0846$ confirms the fraction.",
+        "solution": "The left area is about $1-0.0846=0.9154$. This corresponds to $z\\approx1.375$, so $\\mu\\approx218.5-1.375\\cdot12=202$. The mean water level is about $202\\,\\mathrm{cm}$. The mark lies above the mean and $1-\\Phi((218.5-202)/12)\\approx0.0846$ confirms the fraction.",
         "evidenceCriteria": [
           "Derive the mean from the appropriate tail probability.",
           "Check the mean against the given fraction."

@@ -27,7 +27,9 @@ const SCHOOL_COURSES = {
 type SchoolCourse = { landscapeId: string; course: keyof typeof SCHOOL_COURSES }
 
 /** The school courses whose map has M8. `testPublicSchoolMapUi.ts` compares the list with the published levels. */
-export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = []
+export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = [
+  { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', course: 'gk' },
+]
 
 /** Opens the learning map at once instead of the goal behind it. */
 const OPEN_MAP_PARAMETER = 'map'
