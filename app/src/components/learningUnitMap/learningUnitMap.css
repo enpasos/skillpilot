@@ -68,7 +68,8 @@
 .lum-breadcrumb { display: flex; align-items: center; gap: 3px; min-width: 0; flex: 1; overflow: hidden; }
 .lum-breadcrumb > span { display: inline-flex; align-items: center; gap: 3px; color: var(--lum-faint); min-width: 28px; flex: 0 4 auto; }
 .lum-breadcrumb > span > svg { flex-shrink: 0; }
-.lum-breadcrumb > span.lum-crumb-current { min-width: 60px; flex-shrink: 1; }
+.lum-breadcrumb > span.lum-crumb-current { min-width: 60px; max-width: 65%; flex-shrink: 0; }
+.lum-breadcrumb > span.lum-crumb-current:first-child { max-width: 100%; }
 .lum-breadcrumb button { min-width: 0; border: 0; background: none; padding: 5px 3px; color: var(--lum-meta); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 225px; }
 .lum-breadcrumb button[aria-current] { color: var(--lum-ink); font-weight: 600; }
 .lum-breadcrumb h1 { min-width: 0; margin: 0; padding: 4px 3px; color: var(--lum-ink); font-size: 14px; line-height: 1.4; font-weight: 600; letter-spacing: -.1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -118,7 +119,8 @@
 .lum-node-icon { flex-shrink: 0; }
 /* A title with a tall formula (a matrix) may also use the button's vertical padding (2 × 8px), then it gives way at its bottom: the meta line stays in the box. */
 .lum-node-copy { display: flex; min-width: 0; max-height: calc(100% + 16px); flex-direction: column; gap: 4px; }
-.lum-node-copy > strong { font-size: 12px; line-height: 1.3; font-weight: 550; display: -webkit-box; -webkit-line-clamp: var(--lum-title-lines, 3); -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 13 5 6; }
+/* The room above the first line belongs to the dots of a capital Ä, Ö or Ü, which the clamp would cut off. */
+.lum-node-copy > strong { margin-top: -.2em; padding-top: .2em; font-size: 12px; line-height: 1.3; font-weight: 550; display: -webkit-box; -webkit-line-clamp: var(--lum-title-lines, 3); -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 13 5 6; }
 .lum-node-meta { flex-shrink: 0; font-size: 9px; line-height: 1.35; color: var(--lum-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lum-node-comic { display: inline-block; vertical-align: -2px; margin-right: 4px; color: var(--lum-meta); }
 .lum-node-open { flex-shrink: 0; align-self: center; display: grid; place-items: center; width: 21px; height: 40px; border: 0; background: none; color: var(--lum-faint) !important; border-radius: 3px; padding: 0; }
@@ -210,10 +212,14 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   .lum-toolbar { grid-column: 1 / 3; flex-wrap: nowrap; justify-content: space-between; gap: 8px; margin-left: 0; }
   .lum-subject-filter > button { padding: 3px 8px; }
   .lum-search-results { width: 100%; right: 0; }
-  .lum-breadcrumb { gap: 0; }
+  /* The path gives way letter by letter; the level shown keeps its whole title in a row of its own. */
+  .lum-breadcrumb { gap: 0; flex-wrap: wrap; }
+  .lum-breadcrumb > span:not(.lum-crumb-current) { flex: 1 1 0; max-width: max-content; }
+  .lum-breadcrumb > span.lum-crumb-current:not(:first-child) { flex: 0 0 100%; max-width: none; }
+  .lum-breadcrumb > .lum-crumb-current:not(:first-child) > svg { display: none; }
   .lum-breadcrumb > span { gap: 0; }
   .lum-breadcrumb button { max-width: 130px; font-size: 10px; padding: 4px 2px; }
-  .lum-breadcrumb h1 { font-size: 12px; padding: 4px 2px; }
+  .lum-breadcrumb h1 { font-size: 12px; padding: 1px 2px 3px; white-space: normal; }
   .lum-map-summary { padding: 0 15px; height: 53px; }
   .lum-map-summary h1 { font-size: 12px; }
   .lum-map-summary > span { font-size: 9px; }
