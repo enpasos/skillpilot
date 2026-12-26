@@ -1,0 +1,919 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "58bb096b-ea18-53e4-8182-7ddda8fe6564",
+ "label": "volume-of-oblique-prisms",
+ "title": "Das Volumen schiefer Prismen",
+ "taskId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+ "contentSha256": "sha256:c1788bd8cf0a19a1bac4eab5669c17d79a1b5d4763f29ecb5b613f9de01d07df",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 118,
+   "firstGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 117
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+     "completed": true,
+     "turn": 123,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 120,
+   "conversation": 19,
+   "stoppedAtGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 121,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:257be7c06e3e88ba72f2834e94f98162918eca258765ba4ea58a5b3fa9fc1286",
+    "rubricRevision": "sha256:66f69cbf5d606b8665cbd1ccfe2f18ccf3e8d45705ad4e673b1474ab11646489",
+    "fingerprint": "sha256:d699bf31ab733321c39b0b6069cdd9e56171b57e703cd5723010454cf04e1c51",
+    "passedAt": "2026-12-26T09:12:40.866771Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 125,
+   "taskCoverage": 1,
+   "handedInTurn": 126,
+   "evaluatedInTurn": 126,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 126,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 126,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:257be7c06e3e88ba72f2834e94f98162918eca258765ba4ea58a5b3fa9fc1286",
+    "rubricRevision": "sha256:66f69cbf5d606b8665cbd1ccfe2f18ccf3e8d45705ad4e673b1474ab11646489",
+    "fingerprint": "sha256:d699bf31ab733321c39b0b6069cdd9e56171b57e703cd5723010454cf04e1c51",
+    "passedAt": "2026-12-26T09:12:40.866771Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+   "toTitle": "Volumen von Prismen und Pyramiden berechnen",
+   "to": {
+    "block": "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+    "unitId": "01f1f211-b9f0-5600-8875-19bc9baf408d"
+   },
+   "turn": 127,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 117,
+   "goalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 125,
+   "goalId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 127,
+   "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:11:03.647Z",
+   "endedAt": "2026-12-26T09:11:23.816Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:11:24.492Z",
+   "endedAt": "2026-12-26T09:13:00.897Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a506fc1d-b784-548f-90c3-5aae1b819b68": "Die Volumenformel schiefer Prismen mit Cavalieri plausibilisieren",
+  "b7a2e297-0119-5780-8665-f8a9e835ed3d": "Schiefe Gefäße",
+  "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5": "Volumen von Prismen und Pyramiden berechnen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "8d2021d0-aa14-5023-998b-187356de7986": "Modell rechnerisch lösen"
+ },
+ "cost": {
+  "coachUsd": 0.4808,
+  "learnerUsd": 0.0601,
+  "totalUsd": 0.5409
+ },
+ "startedAt": "2026-12-26T09:11:03.647Z",
+ "finishedAt": "2026-12-26T09:13:00.897Z",
+ "transcript": [
+  {
+   "index": 117,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Volumenformel schiefer Prismen mit Cavalieri plausibilisieren**\n\n**Die Idee am Kartenstapel**\n\nStell dir einen geraden Stapel Spielkarten vor und schieb ihn seitlich schräg. Keine Karte kommt dazu, keine wird größer, und der Stapel bleibt gleich hoch. Der Rauminhalt bleibt also gleich.\n\nDaraus wird das **Prinzip von Cavalieri**: Zwei Körper stehen auf derselben Ebene und sind gleich hoch. Sind ihre waagerechten Schnittflächen **in jeder Höhe** gleich groß, haben beide dasselbe Volumen.\n\nEin **schiefes Prisma** hat gleiche, parallele Boden- und Deckflächen. Seine Seitenkanten sind zueinander parallel, stehen aber schräg.\n\n**Jetzt du: Zwei Türme im Park**\n\nFür einen Park sind zwei Türme geplant. Boden und Dach sind bei beiden das gleiche Quadrat mit $6\\,\\mathrm m$ Seitenlänge. Beide Dächer liegen waagerecht in $24\\,\\mathrm m$ Höhe. Turm A steht gerade. Bei Turm B ist das Dach zur Seite verschoben. Seine vier Kanten sind parallel, stehen schräg und sind je $26\\,\\mathrm m$ lang.\n\n1. Vergleiche die Rauminhalte der Türme mit dem Prinzip von Cavalieri. Begründe dabei auch, wie die Schnittflächen von Turm B aussehen.\n2. Berechne den Rauminhalt von Turm B.\n3. Das Dach von Turm B rückt in derselben Höhe noch weiter zur Seite. Was wird aus der Länge der Kanten, was aus dem Rauminhalt? Warum?\n\nWenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Volumenformel schiefer Prismen mit Cavalieri plausibilisieren\n\nDu kannst schon das Volumen gerader Prismen berechnen. Jetzt geht es darum, was passiert, wenn so ein Körper schief steht.\n\nStell dir einen geraden Stapel aus gleichen Spielkarten vor. Jetzt schiebst du die Karten seitlich gegeneinander, sodass der Stapel schräg wird.\n\n**Was passiert dabei mit dem Volumen des Stapels, und warum?**\n\nSchreib einfach deine erste Idee in eigenen Worten auf, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das Volumen bleibt gleich, weil es immer noch dieselben Karten sind und beim Verschieben nichts dazukommt oder wegfällt. Jede Karte ist gleich groß wie vorher und der Stapel auch gleich hoch, nur die Form sieht schräg aus.",
+   "coach": [
+    "Ja, das Volumen bleibt gleich, und deine Begründung passt: Es sind dieselben Karten, und der Stapel ist noch genauso hoch.\n\nEin **schiefes Prisma** ist wie so ein verschobener Stapel, nur ohne Stufen. Damit man das auch ohne Karten begründen kann, gibt es das **Prinzip von Cavalieri**: Sind zwei Körper gleich hoch und haben sie beim waagerechten Durchschneiden **in jeder Höhe gleich große Schnittflächen**, dann haben sie dasselbe Volumen.\n\nWende das jetzt selbst an:\n\n**Zwei Türme im Park**\n\nFür einen Park sind zwei Türme geplant. Boden und Dach sind bei beiden das gleiche Quadrat mit $6\\,\\mathrm m$ Seitenlänge. Beide Dächer liegen waagerecht in $24\\,\\mathrm m$ Höhe. Turm A steht gerade. Bei Turm B ist das Dach zur Seite verschoben. Seine vier Kanten sind parallel, stehen schräg und sind je $26\\,\\mathrm m$ lang.\n\n1. Vergleiche die Rauminhalte der Türme mit dem Prinzip von Cavalieri.\n2. Berechne den Rauminhalt von Turm B.\n3. Das Dach von Turm B rückt in derselben Höhe noch weiter zur Seite. Was wird aus der Länge der Kanten, was aus dem Rauminhalt?\n\nSchreib zu 1 und 3 auch dazu, **warum** das so ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Du hast schon gut begründet, warum das Volumen beim Verschieben des Kartenstapels gleich bleibt. Das Lernziel ist aber noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Die Aufgabe mit den zwei Türmen kannst du dir bis dahin notieren.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Volumenformel schiefer Prismen mit Cavalieri plausibilisieren\n\nBeim geraden Prisma kennst du schon **V = G · h**. Jetzt geht es darum, warum das auch gilt, wenn das Prisma schief steht.\n\nStell dir einen geraden Stapel aus gleichen Spielkarten vor. Nun schiebst du die Karten seitlich gegeneinander, sodass der Stapel schräg steht.\n\n**Was passiert dabei mit dem Volumen des Stapels, und warum?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Das Volumen bleibt gleich, weil es immer noch dieselben Karten sind. Jede Karte wird nur zur Seite geschoben, und die Höhe des Stapels ändert sich dabei auch nicht.",
+   "coach": [
+    "Genau, deine Idee trifft den Kern: Es kommt nichts dazu, nichts geht weg, und die Höhe bleibt gleich.\n\nBei einem glatten schiefen Prisma gibt es aber keine einzelnen Karten. Dafür hilft das **Prinzip von Cavalieri**: Sind zwei Körper gleich hoch und ihre waagerechten Schnittflächen **in jeder Höhe** gleich groß, dann haben sie das gleiche Volumen.\n\nProbier das an einem neuen Beispiel aus:\n\n**Zwei Türme im Park**\nFür einen Park sind zwei Türme geplant. Boden und Dach sind bei beiden das gleiche Quadrat mit 6 m Seitenlänge. Beide Dächer liegen waagerecht in 24 m Höhe. Turm A steht gerade. Bei Turm B ist das Dach zur Seite verschoben. Seine vier Kanten sind parallel, stehen schräg und sind je 26 m lang.\n\n1. Vergleiche die Rauminhalte der Türme mit dem Prinzip von Cavalieri. Erkläre dabei auch, wie die Schnittflächen von Turm B aussehen und warum.\n2. Berechne den Rauminhalt von Turm B.\n3. Das Dach von Turm B rückt in derselben Höhe noch weiter zur Seite. Was wird aus der Länge der Kanten, was aus dem Rauminhalt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich mit Cavalieri**\nWenn man Turm B in irgendeiner Höhe waagerecht durchschneidet, ist die Schnittfläche wieder ein Quadrat mit 6 m Seitenlänge. Das liegt daran, dass die vier schrägen Kanten parallel sind. Auf gleicher Höhe sind also alle vier Ecken gleich weit in dieselbe Richtung verschoben. Das Quadrat wird nur verschoben, aber nicht größer, kleiner oder verzerrt.\n\nBei Turm A ist die Schnittfläche auch überall 6 m · 6 m = 36 m². Beide Türme sind 24 m hoch und haben in jeder Höhe gleich große Schnittflächen. Also haben sie **den gleichen Rauminhalt**.\n\n**2. Rauminhalt von Turm B**\nV = G · h = 36 m² · 24 m = **864 m³**\n\nDie 26 m braucht man dafür nicht, weil die Höhe senkrecht gemessen wird und nicht entlang der schrägen Kante. Mit 26 m käme 936 m³ heraus, das wäre zu viel.\n\n**3. Dach noch weiter zur Seite**\nDie **Kanten werden länger**. Eine Kante, die Höhe und die seitliche Verschiebung v bilden ein rechtwinkliges Dreieck: Kante² = 24² + v².\nJetzt ist v² = 26² − 24² = 676 − 576 = 100, also v = 10 m. Wird v größer, wird auch die Kante länger als 26 m.\n\nDer **Rauminhalt bleibt 864 m³**, weil die Höhe gleich bleibt und jede Schnittfläche immer noch ein 36 m² großes Quadrat ist, nur weiter verschoben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst, alle drei Teile stimmen:\n\n- **Cavalieri:** Du hast begründet, warum jeder Schnitt durch Turm B dasselbe 36-m²-Quadrat ist, nur verschoben, und auch die gleiche Höhe genannt.\n- **Rauminhalt:** 864 m³ ist richtig. Du hast mit der senkrechten Höhe statt mit der schrägen Kante gerechnet.\n- **Weiter verschobenes Dach:** Die Kanten werden länger, der Rauminhalt bleibt gleich. Deine Begründung mit dem rechtwinkligen Dreieck ist sehr schön.\n\nDas Lernziel zur Volumenformel schiefer Prismen ist damit **gemeistert und gespeichert**. 🎉\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig, danach kommt die Prüfungsaufgabe **„Schiefe Gefäße“**.\n\n**Ist es okay, mit der Lernkarte weiterzumachen, oder möchtest du noch bei Fragen zu den schiefen Prismen bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b7a2e297-0119-5780-8665-f8a9e835ed3d"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Bearbeite sie in der Kartenansicht: erst selbst überlegen, dann umdrehen und bewerten.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es zur Prüfungsaufgabe **„Schiefe Gefäße“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 82,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schiefe Gefäße\n\nDas ist eine **Prüfungsaufgabe** mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal gemeinsam** ab. Vor der Abgabe gibt es keine Hinweise oder Rückmeldungen. Du kannst alles als Text abgeben, Stichworte genügen, wenn der Grund erkennbar ist.\n\n---\n\nEine Werkstatt baut Gefäße mit hauchdünnen Wänden, Boden und Öffnung sind immer waagerecht.\n\n| Gefäß | Körper | Boden | Höhe |\n|---|---|---|---|\n| P | schiefes Prisma, schräge Kanten je 23 cm lang | Dreieck, Grundseite 12 cm, Höhe darauf 6 cm | 20 cm |\n| Q | Quader | Rechteck, 9 cm mal 4 cm | 20 cm |\n\n**A.** Gefäß P ist randvoll mit Sand. Du schüttest alles in das leere Gefäß Q. Läuft etwas über, bleibt Platz, oder ist es genau voll? Begründe, ohne eine Volumenformel für schiefe Körper vorauszusetzen. Welche Formel folgt daraus für Gefäß P?\n\n**B.** Gefäß S ist auch ein schiefes Prisma. Sein Boden ist 50 cm² groß. Randvoll fasst es genau 1 Liter und 200 Milliliter. Seine parallelen Kanten nach oben sind je 26 cm lang. Passt es aufrecht in ein Regalfach, das 25 cm hoch ist? Begründe mit einer Rechnung.\n\n**C.** Eine Laterne hat als Boden und Deckel zwei gleiche Rechtecke aus Holz. Ihre Wände sind aus dehnbarem Stoff, der straff und eben bleibt. Vier gleich lange Stäbe mit Gelenken an beiden Enden verbinden die Ecken von Boden und Deckel. Zuerst stehen die Stäbe senkrecht. Dann schiebt Tarek den Deckel zur Seite, bis alle Stäbe schräg stehen. Der Deckel bleibt waagerecht. Tarek sagt: „Das ist wie bei einem verschobenen Kartenstapel. Boden und Deckel sind so groß wie vorher, also ist auch der Rauminhalt gleich geblieben.“ Hat er recht? Begründe und vergleiche mit dem Kartenstapel.\n\n**D.** Eine Vase ist innen 30 cm hoch. Jule hat drei waagerechte Schnittflächen bestimmt: am Boden, in 15 cm Höhe und an der Öffnung. Jede ist 60 cm² groß. Sie rechnet 60 · 30 = 1800 und sagt: „Die Vase fasst 1800 cm³.“ Muss das stimmen? Begründe deine Antwort und beschreibe dazu als Beispiel eine Vase, zu der Jules drei Messungen passen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b7a2e297-0119-5780-8665-f8a9e835ed3d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gefäß P in Gefäß Q**\nEs ist **genau voll**.\n\n- Die schrägen Kanten von P sind parallel. Jeder waagerechte Schnitt ist deshalb das gleiche Dreieck wie am Boden, nur verschoben. Seine Fläche ist 12 cm · 6 cm : 2 = 36 cm².\n- Bei Q ist jede Schnittfläche ein Rechteck mit 9 cm · 4 cm = 36 cm².\n- Beide Gefäße sind 20 cm hoch und haben in jeder Höhe gleich große Schnittflächen. Nach Cavalieri sind die Rauminhalte also gleich.\n\nDaraus folgt für P: **V = G · h** = 36 cm² · 20 cm = 720 cm³. Dabei ist h die senkrechte Höhe, nicht die schräge Kante von 23 cm.\n\n**B. Gefäß S**\n1 l 200 ml = 1200 cm³\nh = V : G = 1200 cm³ : 50 cm² = 24 cm\nProbe: 50 · 24 = 1200\n\n**Ja, es passt**, weil 24 cm < 25 cm ist. Es bleibt 1 cm Platz. Die 26 cm sind nur die schräge Kante und nicht die Höhe.\n\n**C. Laterne**\nTarek hat **nicht recht**. Der Rauminhalt wird **kleiner**.\n\nDie Stäbe behalten ihre Länge s. Stehen sie senkrecht, ist die Höhe gleich s. Stehen sie schräg, bilden Stab, Höhe h und seitliche Verschiebung v ein rechtwinkliges Dreieck mit h² = s² − v². Also ist h kleiner als s, der Deckel sinkt ab.\n\nDie Schnittflächen sind weiterhin so groß wie der Boden, weil die Stäbe parallel sind. Mit V = G · h wird aber V kleiner, weil h kleiner ist.\n\nBeim Kartenstapel bleibt die Höhe gleich, weil jede Karte ihre Dicke behält und nur zur Seite rutscht. Dabei wird die schräge Seite länger. Bei der Laterne ist es umgekehrt: Die schräge Länge bleibt gleich und die Höhe nimmt ab.\n\n**D. Vase**\nDas **muss nicht stimmen**. Drei Messungen sagen nichts darüber, wie groß die Schnittflächen dazwischen sind. 60 · 30 gilt nur sicher, wenn die Schnittfläche in **jeder** Höhe 60 cm² groß ist.\n\nBeispiel: eine Vase mit zwei Ausbuchtungen.\n\n| Höhe | Schnittfläche |\n|---|---|\n| 0 bis 5 cm | 60 cm² |\n| 5 bis 10 cm | 100 cm² |\n| 10 bis 20 cm | 60 cm² |\n| 20 bis 25 cm | 100 cm² |\n| 25 bis 30 cm | 60 cm² |\n\nAm Boden, in 15 cm Höhe und an der Öffnung sind es jeweils 60 cm², so wie Jule gemessen hat. Der Rauminhalt ist aber\n60 · 5 + 100 · 5 + 60 · 10 + 100 · 5 + 60 · 5 = 2200 cm³, also mehr als 1800 cm³.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 „Schiefe Gefäße“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast die Schnittflächen in jeder Höhe (36 cm²) und die gleiche Höhe verglichen und daraus V = G · h gefolgert. |\n| **B** | 3 / 3 | Richtig in 1200 cm³ umgerechnet, senkrechte Höhe 24 cm bestimmt und entschieden, dass das Gefäß passt. |\n| **C** | 3 / 3 | Die Stäbe bleiben gleich lang, also sinkt der Deckel und der Rauminhalt wird kleiner. Auch den Unterschied zum Kartenstapel hast du genau benannt. |\n| **D** | 3 / 3 | Du hast erkannt, dass drei Schnittflächen nicht reichen, und ein passendes Gegenbeispiel mit 2200 cm³ angegeben. |\n\n**Vergleich mit der Musterlösung**\n- **A bis C:** Deine Wege stimmen im Kern mit ihr überein. In C hast du zusätzlich mit dem rechtwinkligen Dreieck begründet, warum die Höhe abnimmt.\n- **D:** Die Musterlösung nennt als Beispiel Einschnürungen, dann passt **weniger** als 1800 cm³ hinein. Du hast Ausbuchtungen gewählt, dann passt **mehr** hinein. Beides widerlegt Jules Schluss.\n\nAls Nächstes käme **„Volumen von Prismen und Pyramiden berechnen“**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+      "expectedStateVersion": 84,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7a2e297-0119-5780-8665-f8a9e835ed3d",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Prismen und Pyramiden berechnen\n\nPrismen kennst du jetzt gut. Neu dazu kommt die Pyramide:\n\n| Körper | Merkmal | Volumen |\n|---|---|---|\n| Prisma | zwei gleiche, parallele Vielecke, dazwischen parallele Kanten | V = G · h |\n| Pyramide | ein Vieleck, gegenüber eine Spitze | V = ⅓ · G · h |\n\n**h** wird immer senkrecht zur Grundfläche gemessen, bei der Pyramide bis zur Spitze. Den Faktor ⅓ darfst du hier einfach benutzen, begründet wird er später.\n\n**Beispiel:** Ein Messbecher in Pyramidenform (Spitze nach unten) hat eine Öffnung von 100 cm² und ist 12 cm tief. Er fasst ⅓ · 100 · 12 = 400 cm³, also 400 ml.\n\n**Jetzt du: Ein Silo mit Trichter**\n\nEin Silo besteht aus zwei Teilen. Oben ist ein Quader mit quadratischer Grundfläche, 6 m mal 6 m, und 7 m Höhe. Darunter hängt ein Trichter. Er ist eine Pyramide mit der Spitze nach unten und hat oben dasselbe Quadrat. Der Trichter ist 4 m tief. In der Mitte seiner schrägen Wände misst man vom Rand bis zur Spitze 5 m.\n\n1. Wie viele Kubikmeter fasst das ganze Silo?\n2. Ein anderer Trichter mit demselben Quadrat soll allein 96 m³ fassen. Wie tief muss er sein?\n3. Woran siehst du, dass dein Ergebnis für den ersten Trichter nicht zu groß ist?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d2021d0-aa14-5023-998b-187356de7986"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.7
+   }
+  }
+ ]
+}

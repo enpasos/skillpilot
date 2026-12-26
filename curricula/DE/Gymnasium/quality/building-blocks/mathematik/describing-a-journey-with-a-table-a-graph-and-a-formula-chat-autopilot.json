@@ -1,0 +1,1396 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "1d03d241-7939-5b27-8c51-d5a12a8af93f",
+ "label": "describing-a-journey-with-a-table-a-graph-and-a-formula",
+ "title": "Eine Fahrt in Tabelle, Graph und Formel",
+ "taskId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+ "contentSha256": "sha256:449f08d9cfd9dc91eb8826123ffc115dd1b2940d968c3860b485d7f1bb6540b0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 161,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/autopilot/walk-autopilot-transcript-161.json",
+   "finalSha256": "sha256:ef6ae8c292f051a457b22c98c4ec4589614c03a6d49b79d35908fa84df11772d",
+   "sha256": "sha256:72f3fde67e16ccd65fe45c6fa9685c961427a26a5dd5f9949158a1d980cdf614",
+   "bytes": 458235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+   "chosenBy": "backend",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0272c501-2931-5e52-b62f-af068db63c44",
+     "completed": true,
+     "turn": 19,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+     "completed": true,
+     "turn": 22,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "99bfb566-f875-5646-ac3e-05a039838c54",
+     "completed": true,
+     "turn": 24,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+     "completed": true,
+     "turn": 27,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b04d65dc-1214-5323-89a7-317d6b099e1a",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "42b57670-d2be-5da2-be2f-d58055901813",
+     "completed": true,
+     "turn": 31,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "11f7090c-3e44-522f-9b77-1e07cceffc0f",
+     "completed": true,
+     "turn": 33,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 3,
+   "stoppedAtGoalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:dbde10cedc3a08962d0b21a9bcb3af59a3659e3fb6e621333d3e79dbd7679213",
+    "rubricRevision": "sha256:7a1f349ea2dfbb8c03538cbd29ebfd133981b3c86dd12ba44899bf7279c72f8c",
+    "fingerprint": "sha256:b2f10fd8b6881157e6b95bd47c53a24c684fda856e167c8aa8ea9291f4715e29",
+    "passedAt": "2026-12-26T08:21:20.214024Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 34,
+   "taskCoverage": 1,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:dbde10cedc3a08962d0b21a9bcb3af59a3659e3fb6e621333d3e79dbd7679213",
+    "rubricRevision": "sha256:7a1f349ea2dfbb8c03538cbd29ebfd133981b3c86dd12ba44899bf7279c72f8c",
+    "fingerprint": "sha256:b2f10fd8b6881157e6b95bd47c53a24c684fda856e167c8aa8ea9291f4715e29",
+    "passedAt": "2026-12-26T08:21:20.214024Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c420e0be-1e74-4050-834c-d8da7f41095a",
+   "toTitle": "Bruchterme strukturieren, erweitern und kürzen",
+   "to": {
+    "block": "working-with-algebraic-fractions",
+    "unitId": "0ca8517a-1ddf-5cfb-824e-0cdc3258f38d"
+   },
+   "turn": 35,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "0272c501-2931-5e52-b62f-af068db63c44",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 22,
+   "goalId": "99bfb566-f875-5646-ac3e-05a039838c54",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "b04d65dc-1214-5323-89a7-317d6b099e1a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "42b57670-d2be-5da2-be2f-d58055901813",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "11f7090c-3e44-522f-9b77-1e07cceffc0f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 33,
+   "goalId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "c420e0be-1e74-4050-834c-d8da7f41095a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:17:32.439Z",
+   "endedAt": "2026-12-26T08:19:14.271Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:19:15.005Z",
+   "endedAt": "2026-12-26T08:21:25.538Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0272c501-2931-5e52-b62f-af068db63c44": "Aus Term einen Graphen erstellen",
+  "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0": "Bei einfachen Funktionen zwischen Tabelle, Graph und Term wechseln",
+  "99bfb566-f875-5646-ac3e-05a039838c54": "Termmerkmale aus Graphen ableiten",
+  "1801c759-d92d-5bfb-a44f-cfd2455d207b": "Funktionsgleichungen aus Graphen bestimmen",
+  "b04d65dc-1214-5323-89a7-317d6b099e1a": "Zwischen Tabelle, Graph und Term wechseln",
+  "42b57670-d2be-5da2-be2f-d58055901813": "Übertragungen begründen und prüfen",
+  "11f7090c-3e44-522f-9b77-1e07cceffc0f": "Modellgrenzen diskutieren",
+  "e0a8e145-2965-5bd5-9176-e9ab2145e2aa": "Zwei Reisebusse zur Burg",
+  "c420e0be-1e74-4050-834c-d8da7f41095a": "Bruchterme strukturieren, erweitern und kürzen",
+  "f9277795-521b-55fd-9eec-421d7b97e812": "Zwei Aufzüge im Bergwerk",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.8612,
+  "learnerUsd": 0.1588,
+  "totalUsd": 1.02
+ },
+ "startedAt": "2026-12-26T08:17:32.439Z",
+ "finishedAt": "2026-12-26T08:21:25.538Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aufzüge**\n\nt ist die Zeit in Sekunden, mit 0 ≤ t ≤ 25.\nHöhe Nord: 15 − 2t, Höhe Süd: −6 − 0,5t\n\nNord ist tiefer, wenn seine Höhe kleiner ist:\n\n15 − 2t < −6 − 0,5t  | +2t\n15 < −6 + 1,5t  | +6\n21 < 1,5t  | : 1,5\nt > 14\n\nMit der Fahrzeit: **t ∈ (14; 25]**\n\nProbe: Bei t = 14 sind beide auf −13 m, also ist Nord dort noch nicht tiefer. Bei t = 20 ist Nord auf −25 m und Süd auf −16 m, das passt.\n\n**B. Kisten**\n\nk ist die Masse einer Kiste in kg, mit k > 0.\n\n- 7 Kisten dürfen mit: 80 + 7k ≤ 500, also 7k ≤ 420 und **k ≤ 60**\n- 8 Kisten sind zu viel: 80 + 8k > 500, also 8k > 420 und **k > 52,5**\n\nEine Kiste kann **mehr als 52,5 kg und höchstens 60 kg** wiegen: k ∈ (52,5; 60].\n\nBei genau 60 kg sind es mit 7 Kisten 500 kg, das ist noch erlaubt. Bei genau 52,5 kg wären es mit 8 Kisten 500 kg, dann dürften also auch 8 mit. Deshalb gehört 52,5 nicht dazu.\n\n**C. Tür und Lampe**\n\n- **Amir kann nicht sicher sein.** Bei der Tür steht nur ⇒. Aus mehr als 600 kg folgt, dass die Tür offen bleibt, aber nicht umgekehrt. Die Tür kann auch aus einem anderen Grund offen sein, zum Beispiel weil gerade jemand einsteigt.\n- **Lotte kann sicher sein.** Bei der Lampe steht ⇔, das gilt in beide Richtungen. Wenn die Lampe leuchtet, ist m ∈ (600; ∞).\n- **Bei genau 600 kg leuchtet die Lampe nicht.** 600 gehört nicht zu (600; ∞), weil die runde Klammer die Grenze ausschließt. Wegen ⇔ leuchtet die Lampe nur, wenn m in dem Intervall liegt.\n\n**D. Pumpe**\n\nZeile 2 stimmt (auf beiden Seiten −190). **Falsch ist der Schritt von Zeile 2 zu Zeile 3:** Es wird durch −8 geteilt, also durch eine negative Zahl, und dabei muss sich das Zeichen umdrehen. Richtig ist **x ≤ 18,75**.\n\nMit Zahlen: x = 20 liegt in Yaras Lösungsmenge, aber 190 − 8 · 20 = 30 cm. Das ist weniger als 40 cm. x = 10 liegt nicht in ihrer Menge, aber 190 − 80 = 110 cm ist völlig in Ordnung.\n\nDie Zeit kann nicht negativ sein, also x ≥ 0.\n\n**Richtige Lösungsmenge: [0; 18,75]**, die Pumpe darf also höchstens 18 Stunden und 45 Minuten laufen. Probe: 190 − 8 · 18,75 = 40 cm.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** 🎉 „Zwei Aufzüge im Bergwerk“ ist gemeistert und gespeichert. Zum Bestehen waren $10$ Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Aufzüge | 3 / 3 | Ungleichung richtig aufgestellt und gelöst, Intervall $(14;25]$ mit dem Ende der Fahrt |\n| **B** Kisten | 3 / 3 | Beide Grenzen mit der mitfahrenden Person, $(52{,}5;60]$, mit Begründung für die Ränder |\n| **C** Tür und Lampe | 3 / 3 | $\\Rightarrow$ und $\\Leftrightarrow$ richtig unterschieden, $600$ ausgeschlossen |\n| **D** Pumpe | 3 / 3 | Fehler gefunden, mit Zahlen belegt, Zeichen umgedreht, $[0;18{,}75]$ |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Dort bleibt $t$ links, und man teilt durch $-1{,}5$, wobei sich das Zeichen umdreht. Du hast $t$ nach rechts gebracht und so das Teilen durch eine negative Zahl vermieden. Beide Wege sind richtig.\n- **D:** Dort genügt $x=2$ als Gegenbeispiel: Die Zahl erfüllt Zeile $2$, aber nicht Zeile $3$. Deine Proben mit $20$ und $10$ zeigen den Fehler genauso, und zwar direkt an der Wassertiefe.\n\nAls Nächstes sind **5 Lernkarten** fällig, danach folgt das Lernziel **„Aus Term einen Graphen erstellen“**. Wollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f9277795-521b-55fd-9eec-421d7b97e812",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9277795-521b-55fd-9eec-421d7b97e812",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9277795-521b-55fd-9eec-421d7b97e812",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Zuerst sind **5 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir „fertig“, wenn du zurück bist. Danach machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "0272c501-2931-5e52-b62f-af068db63c44",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Aus Term einen Graphen erstellen\n\nDie Frage dahinter: Wie wird aus einer Formel ein Bild, an dem man den ganzen Verlauf einer Fahrt ablesen kann?\n\n**Beispiel:** Ein Aufzug fährt aus einer Tiefgarage nach oben. Nach $t$ Sekunden ist er auf der Höhe\n$$h(t)=1{,}5t-6$$\n(in Metern). Die Fahrt dauert 12 Sekunden.\n\n**Wie würdest du vorgehen, um daraus den Graphen zu zeichnen?** Eine erste Idee reicht, zum Beispiel was du zuerst ausrechnen würdest.\n\nWenn dir das noch neu ist, erkläre ich es dir gern Schritt für Schritt. Kannst du es schon, bekommst du direkt eine Zeichenaufgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0272c501-2931-5e52-b62f-af068db63c44",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich rechne für ein paar Zeiten, zum Beispiel t = 0, 4, 8 und 12, die Höhe aus, trage die Punkte in ein Koordinatensystem ein (t nach rechts, h nach oben) und verbinde sie. Weil der Term linear ist, müsste das eine gerade Linie von −6 m bei t = 0 bis 12 m bei t = 12 sein.",
+   "coach": [
+    "Dein Plan stimmt: Werte ausrechnen, Punkte eintragen, verbinden. Du hast auch richtig erkannt, dass der Term linear ist und der Graph deshalb gerade verläuft, von −6 m bis 12 m.\n\nZwei Ergänzungen dazu:\n- Bei einer linearen Funktion reichen **zwei Punkte** zum Zeichnen. Ein dritter ist eine gute Kontrolle.\n- Der Graph ist hier eine **Strecke** und keine unendliche Gerade, weil die Fahrt nur von $t=0$ bis $t=12$ dauert.\n\nJetzt bist du dran, mit einer neuen Situation:\n\n**Der Radweg hinter dem Deich**\n\nEin Radweg beginnt hinter einem Deich, tiefer als das Meer. Nach $x$ Kilometern liegt er auf der Höhe\n$$h(x)=0{,}5x-4$$\nDie Höhe ist in Metern über dem Meer gemessen. Der Weg ist $20\\,\\mathrm{km}$ lang.\n\n1. Zeichne den Graphen für den ganzen Weg.\n2. Nenne deine Skala, die beiden Punkte, mit denen du gezeichnet hast, und einen dritten Punkt zur Kontrolle.\n3. Wo trifft der Graph die Achsen, und was bedeuten diese Punkte?\n4. Lies ab, nach wie vielen Kilometern der Weg $3\\,\\mathrm{m}$ über dem Meer liegt.\n\nDu kannst auf Papier zeichnen und ein Foto davon schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe auf Kästchenpapier gezeichnet und beschreibe es dir.\n\n**1. Zeichnung und Skala**\n- x-Achse (Strecke in km) nach rechts von 0 bis 20, mit 1 cm = 2 km\n- h-Achse (Höhe in m) von −5 bis 7, mit 1 cm = 1 m\n- Zwei Punkte eingetragen und mit dem Lineal verbunden. Der Graph ist nur eine Strecke von x = 0 bis x = 20.\n\n**2. Punkte**\n- h(0) = 0,5 · 0 − 4 = −4, also A(0 | −4)\n- h(20) = 0,5 · 20 − 4 = 6, also B(20 | 6)\n- Kontrolle: h(10) = 0,5 · 10 − 4 = 1, also C(10 | 1). C liegt in der Zeichnung genau auf der Strecke.\n\n**3. Schnittpunkte mit den Achsen**\n- h-Achse: (0 | −4). Am Start liegt der Weg 4 m unter dem Meeresspiegel.\n- x-Achse: 0,5x − 4 = 0, also 0,5x = 4 und x = 8, Punkt (8 | 0). Nach 8 km ist der Weg genau auf Meereshöhe. Davor liegt er darunter, danach darüber.\n\n**4. 3 m über dem Meer**\nIch bin bei h = 3 waagerecht bis zum Graphen gegangen und dann senkrecht nach unten. Dort lese ich x = 14 ab, also nach **14 km**.\nProbe: h(14) = 0,5 · 14 − 4 = 3 ✓",
+   "coach": [
+    "Sehr gut gemacht, deine Lösung stimmt vollständig:\n\n- **Zeichnung:** Die Skala passt, alles hat Platz, und du hast nur die Strecke von $x=0$ bis $x=20$ gezeichnet.\n- **Punkte:** $(0\\mid-4)$ und $(20\\mid6)$ sind richtig, und $(10\\mid1)$ ist eine saubere Kontrolle.\n- **Achsenschnittpunkte:** Du hast beide bestimmt und im Zusammenhang gedeutet: 4 m unter dem Meeresspiegel am Start und Meereshöhe nach 8 km.\n- **Ablesen:** 14 km ist richtig, und du hast es mit dem Term geprüft.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel „Aus Term einen Graphen erstellen“. Es ist gespeichert.\n\nAls Nächstes käme **„Bei einfachen Funktionen zwischen Tabelle, Graph und Term wechseln“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0272c501-2931-5e52-b62f-af068db63c44",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0272c501-2931-5e52-b62f-af068db63c44",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bei einfachen Funktionen zwischen Tabelle, Graph und Term wechseln\n\nVorhin ging es vom Term zum Graphen. Jetzt kommen alle Richtungen dazu. Der Kern: Eine Tabellenzeile, ein Punkt im Graphen und ein Einsetzen in den Term sagen dasselbe. Bei linearen Funktionen bekommst du aus zwei Tabellenzeilen die Steigung (Änderung des Werts geteilt durch Änderung der Eingabe).\n\nProbier es direkt aus. Wenn du lieber erst ein vorgerechnetes Beispiel möchtest, sag Bescheid.\n\n**Was kostet der Bus?**\n\nEine Klasse mietet einen Bus. Der Preis besteht aus einem festen Grundpreis und einem Betrag, der für jeden Kilometer gleich ist.\n\n| Strecke $x$ in km | Preis in Euro |\n|---:|---:|\n| 40 | 150 |\n| 60 | 180 |\n| 120 | 270 |\n\n1. Finde den Term $P(x)$ für den Preis. Kontrolliere ihn mit einer Zeile, die du vorher nicht benutzt hast.\n2. Zeichne den Graphen. Wo trifft er die senkrechte Achse, und was bedeutet das?\n3. Eine andere Klasse zahlt 225 Euro. Lies am Graphen ab, wie weit sie gefahren ist, und prüfe es mit dem Term."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Term**\nVon 40 km auf 60 km sind es 20 km mehr, und der Preis steigt von 150 € auf 180 €, also um 30 €.\nSteigung: 30 : 20 = 1,50 € pro km.\nGrundpreis: 150 − 1,5 · 40 = 150 − 60 = 90 €.\nAlso **P(x) = 1,5x + 90**.\nKontrolle mit der dritten Zeile: P(120) = 1,5 · 120 + 90 = 180 + 90 = 270 ✓\n\n**2. Graph** (auf Kästchenpapier)\n- x-Achse von 0 bis 120 km, 1 cm = 10 km\n- P-Achse von 0 bis 300 €, 1 cm = 30 €\n- Punkte (40 | 150) und (120 | 270) eingetragen und eine gerade Linie von x = 0 bis x = 120 gezogen. Der Kontrollpunkt (60 | 180) liegt darauf.\n\nDer Graph trifft die senkrechte Achse bei **(0 | 90)**. Das ist der Grundpreis: 90 € zahlt man für den Bus schon, bevor er einen Kilometer gefahren ist.\n\n**3. 225 Euro**\nBei 225 € (7,5 cm hoch) bin ich waagerecht zum Graphen und dann senkrecht nach unten gegangen. Ich lese **90 km** ab.\nProbe: P(90) = 1,5 · 90 + 90 = 135 + 90 = 225 ✓",
+   "coach": [
+    "Diese Aufgabe hast du vollständig richtig gelöst:\n\n- **Tabelle → Term:** $1{,}50$ € pro km, $90$ € Grundpreis, also $P(x)=1{,}5x+90$, kontrolliert mit der unbenutzten dritten Zeile.\n- **Tabelle und Term → Graph:** Die Skala passt, $(0\\mid 90)$ hast du richtig als Grundpreis gedeutet.\n- **Graph → Wert:** $90$ km abgelesen und mit dem Term geprüft.\n\nFür das ganze Lernziel fehlt mir noch eine Richtung: **vom Graphen zum Term**.\n\n**Die Kerze**\n\nEin Graph zeigt die Höhe $h$ einer brennenden Kerze (in cm) nach $t$ Stunden. Er ist eine gerade Strecke vom Punkt $(0\\mid 18)$ auf der senkrechten Achse bis zum Punkt $(12\\mid 0)$ auf der waagerechten Achse. Auf ihr liegt auch der Punkt $(4\\mid 12)$.\n\n1. Stelle den Term $h(t)$ auf und erkläre, was die Zahlen darin für die Kerze bedeuten.\n2. Lege eine Wertetabelle für $t=2$, $6$ und $10$ an.\n3. Kontrolliere deinen Term mit einem Punkt, den du zum Aufstellen nicht benutzt hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Term**\nIch nehme die beiden Achsenpunkte (0 | 18) und (12 | 0).\nIn 12 Stunden geht die Höhe von 18 cm auf 0 cm zurück, also Steigung: (0 − 18) : (12 − 0) = −18 : 12 = −1,5.\nBei t = 0 ist h = 18, also **h(t) = −1,5t + 18**.\n\nFür die Kerze heißt das:\n- **18:** Am Anfang ist sie 18 cm hoch.\n- **−1,5:** Sie wird pro Stunde 1,5 cm kürzer. Das Minus zeigt, dass die Höhe abnimmt.\n- Nach 12 Stunden ist sie ganz abgebrannt. Der Term gilt also nur für t von 0 bis 12.\n\n**2. Wertetabelle**\n\n| t in h | 2 | 6 | 10 |\n|---|---|---|---|\n| h(t) in cm | 15 | 9 | 3 |\n\nRechnung: −1,5 · 2 + 18 = 15, −1,5 · 6 + 18 = 9, −1,5 · 10 + 18 = 3\n\n**3. Kontrolle**\nDen Punkt (4 | 12) habe ich noch nicht benutzt: h(4) = −1,5 · 4 + 18 = −6 + 18 = 12 ✓",
+   "coach": [
+    "Alles richtig:\n\n- **Graph → Term:** $h(t)=-1{,}5t+18$, mit der Steigung aus den beiden Achsenpunkten.\n- **Bedeutung:** Die Kerze ist am Anfang 18 cm hoch und wird pro Stunde 1,5 cm kürzer. Du hast auch den gültigen Bereich von 0 bis 12 Stunden genannt.\n- **Term → Tabelle:** 15, 9 und 3 cm stimmen.\n- **Kontrolle:** Du hast mit $(4\\mid12)$ einen Punkt genommen, den du vorher nicht benutzt hattest.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel „Bei einfachen Funktionen zwischen Tabelle, Graph und Term wechseln“. Es ist gespeichert.\n\nAls Nächstes käme **„Termmerkmale aus Graphen ableiten“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9d284a3-1a47-4aaa-bde2-3dac1c3bb0f0",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99bfb566-f875-5646-ac3e-05a039838c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99bfb566-f875-5646-ac3e-05a039838c54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Termmerkmale aus Graphen ableiten\n\nJetzt liest du am Graphen ab, wie der Term gebaut ist: Funktionstyp, Steigung, $y$-Achsenabschnitt und Nullstelle. Wichtig ist, das auch mit diesen Fachwörtern zu beschreiben.\n\nVieles davon hast du schon benutzt, deshalb gleich eine Aufgabe. Wenn du vorher ein Beispiel möchtest, sag Bescheid.\n\n**Hinunter ins Tal**\n\nEin Graph zeigt für eine Abfahrt mit dem Rad, wie hoch man noch über dem Tal ist. Nach rechts steht die Strecke, ein Kästchen für **2 km**. Nach oben steht die Höhe, ein Kästchen für **60 m**. Die gerade Linie beginnt bei $(0\\mid480)$, geht durch $(6\\mid300)$ und endet auf der waagerechten Achse.\n\n1. Beschreibe die Funktion mit Fachwörtern: Funktionstyp, $y$-Achsenabschnitt, Steigung und Nullstelle.\n2. Ole zählt Kästchen: „Drei nach rechts und drei nach unten, die Steigung ist $-1$.“ Was sagst du dazu?\n3. Der Graph eines anderen Wegs geht durch $(0\\mid480)$, $(8\\mid160)$ und $(16\\mid0)$. Kann er zu einer linearen Funktion gehören? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "99bfb566-f875-5646-ac3e-05a039838c54",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99bfb566-f875-5646-ac3e-05a039838c54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beschreibung**\n- **Funktionstyp:** linear, weil der Graph eine gerade Linie ist. Sie fällt.\n- **y-Achsenabschnitt:** 480. Beim Start ist man 480 m über dem Tal.\n- **Steigung:** (300 − 480) : (6 − 0) = −180 : 6 = **−30**. Pro Kilometer geht es 30 m nach unten.\n- **Nullstelle:** 480 − 30x = 0, also x = **16**. Nach 16 km ist man unten im Tal.\n- Der Term wäre h(x) = −30x + 480 für x von 0 bis 16. Probe: h(6) = −180 + 480 = 300 ✓\n\n**2. Zu Ole**\nEr hat richtig Kästchen gezählt, aber die Steigung stimmt nicht, weil die Kästchen auf den beiden Achsen verschieden viel bedeuten. Drei Kästchen nach rechts sind 3 · 2 km = 6 km, drei nach unten sind 3 · 60 m = 180 m. Die Steigung ist also −180 m : 6 km = **−30 m pro km** und nicht −1.\n\n**3. Der andere Weg**\nIch vergleiche die Steigung in beiden Abschnitten:\n- von (0 | 480) bis (8 | 160): (160 − 480) : 8 = −40\n- von (8 | 160) bis (16 | 0): (0 − 160) : 8 = −20\n\n**Nein**, er kann nicht zu einer linearen Funktion gehören. Bei einer linearen Funktion müsste die Steigung überall gleich sein. Hier geht es zuerst steiler bergab und dann flacher, die drei Punkte liegen also nicht auf einer Geraden.",
+   "coach": [
+    "Alles richtig gelöst:\n\n- **Merkmale:** linear und fallend, $y$-Achsenabschnitt $480$, Steigung $-30$ und Nullstelle $16$, jeweils auch im Zusammenhang gedeutet.\n- **Oles Fehler:** Du hast ihn mit den verschiedenen Skalen erklärt und richtig auf $-30$ m pro km umgerechnet.\n- **Anderer Weg:** Die Steigungen $-40$ und $-20$ sind verschieden, also ist die Funktion nicht linear.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel „Termmerkmale aus Graphen ableiten“. Es ist gespeichert.\n\nAls Nächstes käme **„Funktionsgleichungen aus Graphen bestimmen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99bfb566-f875-5646-ac3e-05a039838c54",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99bfb566-f875-5646-ac3e-05a039838c54",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die bestätigten Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Funktionsgleichungen aus Graphen bestimmen\n\nEs gehört zum Abschnitt „Eine Fahrt in Tabelle, Graph und Formel“: Aus einem Bild liest du ab, welche Rechenvorschrift dahintersteckt, und begründest sie.\n\n**Zum Einstieg:** Eine Werbung für einen Handyvertrag zeigt die monatlichen Kosten als gerade Linie.\n\n- Nach rechts stehen die Gesprächsminuten \\(x\\), nach oben die Kosten \\(y\\) in Euro.\n- Die Minutenachse beginnt am linken Bildrand erst bei \\(100\\). Dort steht die Linie bei \\(12\\) Euro.\n- Weiter rechts geht sie durch den Punkt \\((300\\mid 20)\\).\n\n**Welche Gleichung \\(y=mx+b\\) passt dazu? Und woran erkennst du die Werte von \\(m\\) und \\(b\\)?**\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unfertig ist. Wenn dir das Thema neu ist, sag „erklär es mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b04d65dc-1214-5323-89a7-317d6b099e1a"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, es ist y = 0,04x + 8: m = (20 − 12) : (300 − 100) = 0,04, also 4 Cent pro Minute. b ist nicht 12, weil die Achse erst bei 100 beginnt, sondern man muss bis x = 0 zurückrechnen: 12 − 100 · 0,04 = 8 (Probe: 0,04 · 300 + 8 = 20).",
+   "coach": [
+    "**Richtig, und gut begründet!**\n\n- **\\(m\\):** Du hast die Steigung aus zwei Punkten berechnet und als 4 Cent pro Minute gedeutet.\n- **\\(b\\):** Du hast die Falle erkannt: Die \\(12\\) Euro gehören zu \\(x=100\\), nicht zu \\(x=0\\). Deshalb hast du richtig auf \\(8\\) zurückgerechnet.\n- **Kontrolle:** Die Probe mit \\((300\\mid 20)\\) passt.\n\nEin kleiner Zusatz: Zurückrechnen darfst du, weil die Linie gerade ist. Dabei nimmt man an, dass sie auch links vom Bildrand so weiterläuft.\n\nNach meiner Einschätzung beherrschst du das Lernziel „Funktionsgleichungen aus Graphen bestimmen“, und es ist gespeichert.\n\nAls Nächstes käme **„Zwischen Tabelle, Graph und Term wechseln“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b04d65dc-1214-5323-89a7-317d6b099e1a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b04d65dc-1214-5323-89a7-317d6b099e1a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwischen Tabelle, Graph und Term wechseln\n\nDu kennst schon den Weg vom Graphen zur Gleichung. Jetzt übersetzt du zwischen allen drei Darstellungen, auch wenn sich der Verlauf unterwegs ändert.\n\n**Hinauf, Halt, hinunter**\n\nEin Glasaufzug fährt gleichmäßig nach oben, hält und fährt dann gleichmäßig bis zum Erdboden hinunter.\n\n| Zeit \\(t\\) in s | Höhe \\(h\\) in m |\n|---:|---:|\n| \\(0\\) | \\(3\\) |\n| \\(8\\) | \\(15\\) |\n| \\(20\\) | \\(15\\) |\n| \\(32\\) | \\(0\\) |\n\n1. Beschreibe den Graphen. Welches Stück gehört zum Halt?\n2. Gib für jedes der drei Stücke einen Term an und dazu die Zeiten, für die er gilt.\n3. Kontrolliere deine Terme an den Nahtstellen, also dort, wo zwei Stücke zusammenstoßen.\n4. Zu welchen beiden Zeiten ist der Aufzug \\(7{,}5\\,\\mathrm{m}\\) hoch?\n\nProbier es ruhig erst einmal, auch Teil für Teil. Wenn du lieber zuerst ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b04d65dc-1214-5323-89a7-317d6b099e1a",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b04d65dc-1214-5323-89a7-317d6b099e1a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Graph:** t kommt nach rechts, h nach oben. Er besteht aus drei geraden Stücken durch die Punkte (0|3), (8|15), (20|15) und (32|0). Zuerst steigt er, dann verläuft er von t = 8 bis t = 20 waagerecht (das ist der Halt), und danach fällt er bis zum Boden.\n\n**2. Terme:**\n- **Hoch** (0 ≤ t ≤ 8): m = (15 − 3) : 8 = 1,5 und b = 3, also **h = 1,5t + 3**\n- **Halt** (8 ≤ t ≤ 20): **h = 15**\n- **Runter** (20 ≤ t ≤ 32): m = (0 − 15) : (32 − 20) = −1,25. Dann h = 15 − 1,25 · (t − 20), also **h = −1,25t + 40**\n\n**3. Nahtstellen:**\n- t = 8: 1,5 · 8 + 3 = 15, passt zum Halt.\n- t = 20: −1,25 · 20 + 40 = 15, passt auch.\n- Zusätzlich das Ende: −1,25 · 32 + 40 = 0, also am Boden.\n\n**4. Höhe 7,5 m:** Beim Halt ist er auf 15 m, also geht es nur beim Hoch- oder Runterfahren.\n- Hoch: 1,5t + 3 = 7,5, also 1,5t = 4,5 und **t = 3 s**\n- Runter: −1,25t + 40 = 7,5, also 1,25t = 32,5 und **t = 26 s**\n\nBeide Zeiten liegen im jeweils gültigen Bereich. 7,5 m ist genau die Hälfte von 15 m, und t = 26 liegt auch genau in der Mitte zwischen 20 und 32.",
+   "coach": [
+    "**Alle vier Teile stimmen.**\n\n- **Graph und Terme:** Die drei Stücke, ihre Terme und die Zeitbereiche passen zur Tabelle. Beim Runterfahren hast du richtig von \\(t=20\\) aus gerechnet.\n- **Kontrolle:** Du hast beide Nahtstellen geprüft und zusätzlich das Ende am Boden.\n- **Rückwärts:** \\(t=3\\,\\mathrm{s}\\) und \\(t=26\\,\\mathrm{s}\\) sind richtig, und du hast auf den gültigen Bereich geachtet.\n\nNach meiner Einschätzung beherrschst du das Lernziel „Zwischen Tabelle, Graph und Term wechseln“, und es ist gespeichert.\n\nAls Nächstes käme **„Übertragungen begründen und prüfen“**. Dabei geht es darum, Fehler in Darstellungen zu finden und ihre Ursache zu benennen. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum Aufzug?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b04d65dc-1214-5323-89a7-317d6b099e1a",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b04d65dc-1214-5323-89a7-317d6b099e1a",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42b57670-d2be-5da2-be2f-d58055901813",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42b57670-d2be-5da2-be2f-d58055901813",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Übertragungen begründen und prüfen\n\nJetzt bist du die Prüfinstanz: Passen die Darstellungen wirklich zusammen, und wenn nicht, was ist schiefgegangen?\n\n**Drei Bilder von einem Handytarif**\n\nEin Handytarif hat einen Grundpreis und einen festen Preis je Minute. Auf der Rechnung stehen drei Monate:\n\n| Minuten | Kosten in Euro |\n|---:|---:|\n| \\(40\\) | \\(11\\) |\n| \\(100\\) | \\(14\\) |\n| \\(160\\) | \\(17\\) |\n\nDrei Leute stellen den Tarif dar, mit den Minuten \\(x\\) nach rechts:\n\n- **Nils** zeichnet eine Gerade durch \\((0\\mid 9)\\) und \\((100\\mid 14)\\).\n- **Fatma** schreibt den Term \\(9x+0{,}05\\).\n- **Enno** schreibt den Term \\(0{,}1x+4\\) und sagt: „Bei \\(100\\) Minuten kommt \\(14\\) heraus, also stimmt er.“\n\n1. Stelle selbst einen Term auf und begründe, warum der Tarif zu einer Geraden passt.\n2. Wessen Darstellung passt zur Tabelle? Prüfe jede und benenne bei den anderen, was schiefgegangen ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42b57670-d2be-5da2-be2f-d58055901813",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42b57670-d2be-5da2-be2f-d58055901813",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mein Term**\n- Von 40 auf 100 Minuten sind es 60 Minuten mehr und 3 € mehr. Von 100 auf 160 ist es genauso.\n- Pro Minute sind das 3 : 60 = 0,05 €.\n- Grundpreis: 11 − 40 · 0,05 = 9 €.\n- Also **y = 0,05x + 9**.\n\nEs ist eine Gerade, weil jede Minute gleich viel kostet. Gleich viele Minuten mehr geben also immer gleich viel mehr Kosten. Probe: x = 40 gibt 11, x = 100 gibt 14, x = 160 gibt 17.\n\n**2. Die drei Darstellungen**\n- **Nils passt.** Seine Gerade beginnt beim Grundpreis 9 und hat die Steigung (14 − 9) : 100 = 0,05. Bei 40 Minuten ist sie bei 11 und bei 160 Minuten bei 17.\n- **Fatma passt nicht.** Sie hat Grundpreis und Minutenpreis vertauscht. Bei ihr kostet jede Minute 9 € und der Grundpreis ist 5 Cent. Für 40 Minuten käme 9 · 40 + 0,05 = 360,05 € heraus statt 11 €.\n- **Enno passt nicht.** Bei 100 Minuten stimmt sein Term zwar, aber bei 40 Minuten kommt 8 statt 11 heraus und bei 160 Minuten 20 statt 17. Er hat nur einen Punkt geprüft, und durch einen Punkt gehen viele verschiedene Geraden. Seine Steigung (10 Cent statt 5 Cent) und sein Grundpreis (4 € statt 9 €) sind falsch. Die beiden Fehler heben sich genau bei x = 100 auf. Um eine Gerade zu prüfen, braucht man mindestens zwei Punkte.",
+   "coach": [
+    "**Sauber geprüft, alles stimmt.**\n\n- **Term:** \\(y=0{,}05x+9\\) ist richtig, und die Gerade hast du mit dem festen Preis je Minute begründet.\n- **Nils und Fatma:** Nils hast du bestätigt und bei Fatma die vertauschten Zahlen mit ihrer Folge (360,05 € statt 11 €) gezeigt.\n- **Enno:** Du hast erklärt, warum sein Test bei \\(x=100\\) täuscht: Dort gleichen sich die beiden Fehler genau aus.\n\nEine Präzisierung: Zwei richtige Punkte reichen als Prüfung, **wenn** beide Darstellungen Geraden sind. Bei krummen Verläufen genügt das nicht.\n\nNach meiner Einschätzung beherrschst du das Lernziel „Übertragungen begründen und prüfen“, und es ist gespeichert.\n\nAls Nächstes käme **„Modellgrenzen diskutieren“**: Wie weit darf man einer Formel trauen? Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum Handytarif?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42b57670-d2be-5da2-be2f-d58055901813",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42b57670-d2be-5da2-be2f-d58055901813",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "11f7090c-3e44-522f-9b77-1e07cceffc0f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11f7090c-3e44-522f-9b77-1e07cceffc0f",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Modellgrenzen diskutieren\n\nEine Formel vereinfacht die Wirklichkeit. Du schätzt jetzt ein, wie weit man ihr trauen kann und was das für das Ergebnis bedeutet.\n\n**Der Aufzug im Handy**\n\nEin Handy misst, wie hoch ein Aufzug schon gefahren ist. Die Messung ist auf \\(0{,}3\\,\\mathrm{m}\\) genau. Als Modell dient \\(h(t)=2t-2\\), mit \\(t\\) in Sekunden und der Höhe in Metern.\n\n| Zeit \\(t\\) in s | gemessen in m |\n|---:|---:|\n| \\(1\\) | \\(0{,}6\\) |\n| \\(2\\) | \\(2{,}1\\) |\n| \\(4\\) | \\(6{,}2\\) |\n| \\(6\\) | \\(9{,}8\\) |\n| \\(8\\) | \\(14{,}1\\) |\n| \\(10\\) | \\(16{,}6\\) |\n\n1. Für welche Zeiten der Tabelle passt die Gerade, für welche nicht?\n2. Welche Abweichungen erklärst du mit dem Messfehler, welche mit einer falschen Annahme? Nenne die Annahme.\n3. Der Aufzug hält in \\(17\\,\\mathrm{m}\\) Höhe. Welche Zeit sagt das Modell dafür voraus? Kommt der Aufzug früher oder später an?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "11f7090c-3e44-522f-9b77-1e07cceffc0f",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "11f7090c-3e44-522f-9b77-1e07cceffc0f",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wo passt die Gerade?**\n\n| t in s | Modell 2t − 2 | gemessen | gemessen − Modell |\n|---:|---:|---:|---:|\n| 1 | 0 | 0,6 | +0,6 |\n| 2 | 2 | 2,1 | +0,1 |\n| 4 | 6 | 6,2 | +0,2 |\n| 6 | 10 | 9,8 | −0,2 |\n| 8 | 14 | 14,1 | +0,1 |\n| 10 | 18 | 16,6 | −1,4 |\n\nSie passt bei t = 2, 4, 6 und 8, weil die Abweichung dort höchstens 0,3 m ist. Bei t = 1 und t = 10 passt sie nicht.\n\n**2. Messfehler oder falsche Annahme?**\nDie kleinen Abweichungen (0,1 bis 0,2 m) kann der Messfehler erklären. 0,6 m und 1,4 m sind dafür zu groß.\n\nFalsch ist die Annahme, dass der Aufzug **die ganze Zeit gleich schnell** fährt (2 m pro Sekunde):\n- Am Anfang muss er erst anfahren. Das Modell sagt sogar h(0) = −2 m, obwohl der Aufzug beim Start bei 0 m ist.\n- Am Ende bremst er vor dem Halt ab und kommt deshalb weniger weit, als die Gerade sagt.\n\n**3. Ankunft in 17 m**\n2t − 2 = 17, also 2t = 19 und **t = 9,5 s**.\n\nDer Aufzug kommt **später** an. Bei t = 10 s misst das Handy erst 16,6 m, mit Messfehler also höchstens 16,9 m. Er ist dann noch nicht bei 17 m und braucht daher mehr als 10 s, also mindestens eine halbe Sekunde länger als vorhergesagt. Wie viel später genau, kann ich aus der Tabelle nicht sagen.",
+   "coach": [
+    "**Sehr gründlich, alles richtig.**\n\n- **Vergleich:** Deine Abweichungstabelle stimmt, und du hast sauber mit der Messgenauigkeit von \\(0{,}3\\,\\mathrm{m}\\) verglichen.\n- **Grenzen:** Du hast Messfehler und falsche Annahme getrennt und Anfahren und Bremsen als vernachlässigt benannt. Auch dass \\(h(0)=-2\\,\\mathrm{m}\\) nicht sein kann, hast du gesehen.\n- **Folge:** \\(t=9{,}5\\,\\mathrm{s}\\) ist richtig. Du hast begründet, warum der Aufzug später ankommt, und offen gesagt, was die Daten nicht hergeben.\n\nNach meiner Einschätzung beherrschst du das Lernziel „Modellgrenzen diskutieren“, und es ist gespeichert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Zwei Reisebusse zur Burg“** zu diesem Abschnitt (15 Punkte). Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein, gibst einmal ab, und erst danach bekommst du Rückmeldung.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "11f7090c-3e44-522f-9b77-1e07cceffc0f",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "11f7090c-3e44-522f-9b77-1e07cceffc0f",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 7
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Reisebusse zur Burg\n\n**Prüfungsaufgabe, maximal 15 Punkte.** Bearbeite alle Teile allein und gib sie zusammen ab.\n\nEin roter und ein blauer Reisebus starten gleichzeitig zu einer Burg. Ein Programm sagt für beide voraus: Nach \\(t\\) Minuten sind es noch \\(r(t)=90-1{,}2t\\) Kilometer.\n\n**A.** Zeichne den Graphen der Vorhersage für die ganze Fahrt auf Papier, abgeben musst du ihn nicht. In welchen Punkten trifft er die beiden Achsen? Lies ab, nach wie vielen Minuten es noch \\(24\\,\\mathrm{km}\\) sind.\n\n**B.** Unterwegs messen beide Busse, wie viele Kilometer es noch sind. Jede Messung kann um bis zu \\(0{,}5\\,\\mathrm{km}\\) falsch sein.\n\n| Zeit \\(t\\) in \\(\\mathrm{min}\\) | roter Bus | blauer Bus |\n|---:|---:|---:|\n| \\(10\\) | \\(78{,}3\\) | \\(78{,}9\\) |\n| \\(20\\) | \\(65{,}8\\) | \\(67{,}6\\) |\n| \\(40\\) | \\(41{,}7\\) | \\(45{,}5\\) |\n\nPasst die Vorhersage zu den Messwerten des roten Busses? Passt sie zu denen des blauen? Begründe für beide. Was folgt daraus jeweils für die Ankunft?\n\n**C.** Auf der Rückfahrt zählt der rote Bus den Weg ab der Burg. Er ist \\(s\\) Kilometer weit gefahren, wenn \\(t\\) Minuten vorbei sind. Der Graph besteht aus drei geraden Stücken. Er steigt von \\((0\\mid0)\\) bis \\((25\\mid30)\\), ist dann waagerecht und steigt zuletzt wieder. Dieses letzte Stück geht durch \\((60\\mid42)\\) und \\((80\\mid58)\\). Gib dafür eine Gleichung \\(s=mt+b\\) an. Begründe \\(m\\) und \\(b\\) mit dem Graphen, je ein Satz genügt.\n\n**D.** Von wann bis wann stand der rote Bus? Zeige, wie du darauf kommst.\n\n**E.** Für den blauen Bus gibt es nur eine Tabelle vom Kilometerzähler.\n\n| Zeit in \\(\\mathrm{min}\\) | Kilometerzähler |\n|---:|---:|\n| \\(10\\) | \\(16\\) |\n| \\(25\\) | \\(25\\) |\n| \\(40\\) | \\(34\\) |\n\nMika will die Zeit nach rechts eintragen und zeichnet eine Gerade durch \\((16\\mid10)\\) und \\((34\\mid40)\\). Mika sagt: „Der Punkt \\((25\\mid25)\\) liegt auf meiner Geraden und steht in der Tabelle. Also ist alles richtig.“ Prüfe das mit der Tabelle. Wenn etwas nicht stimmt, sage genau, was schiefgegangen ist. Was ist an dem Punkt \\((25\\mid25)\\) besonders?\n\nDu kannst alles als Text abgeben, Stichworte genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Zwei Reisebusse zur Burg**\n\n**A. Graph**\nIch habe eine Gerade von (0|90) bis (75|0) gezeichnet (nach rechts t in min, nach oben die restlichen km).\n- **y-Achse:** (0|90), also 90 km beim Start.\n- **t-Achse:** (75|0), denn 90 − 1,2t = 0 gibt t = 75. Dann ist der Bus an der Burg.\n- **24 km:** Abgelesen bei **t = 55 min**. Probe: 90 − 1,2 · 55 = 24.\n\n**B. Messwerte**\n\n| t | Vorhersage | rot (Abweichung) | blau (Abweichung) |\n|---:|---:|---:|---:|\n| 10 | 78 | 78,3 (+0,3) | 78,9 (+0,9) |\n| 20 | 66 | 65,8 (−0,2) | 67,6 (+1,6) |\n| 40 | 42 | 41,7 (−0,3) | 45,5 (+3,5) |\n\n- **Rot passt:** Alle Abweichungen sind höchstens 0,5 km und damit durch den Messfehler erklärbar. Wenn er so weiterfährt, kommt er nach etwa 75 min an. Sicher ist das nicht, weil die Messungen nur bis 40 min gehen.\n- **Blau passt nicht:** Alle Abweichungen sind größer als 0,5 km und wachsen. Er hat noch mehr Strecke vor sich als vorhergesagt, ist also langsamer als 1,2 km pro Minute. Er kommt **später als nach 75 min** an, falls er nicht noch deutlich schneller wird.\n\n**C. Gleichung des letzten Stücks**\nm = (58 − 42) : (80 − 60) = 16 : 20 = 0,8\nb = 42 − 0,8 · 60 = −6\nAlso **s = 0,8t − 6**.\n- m: Das Stück steigt in 20 min um 16 km, also um 0,8 km pro Minute.\n- b: Verlängert man das Stück geradlinig nach links, trifft es die s-Achse bei −6. Das ist nur ein Rechenwert, denn der Bus ist bei 0 gestartet.\n\n**D. Halt**\nDas waagerechte Stück beginnt bei (25|30), dort bleibt s = 30. Es endet, wo das letzte Stück die Höhe 30 hat:\n0,8t − 6 = 30, also t = 45.\nDer rote Bus stand **von Minute 25 bis Minute 45**, also 20 min.\n\n**E. Mikas Gerade**\n- **Richtige Punkte** (Zeit | Zähler): (10|16), (25|25), (40|34). In 15 min kommen immer 9 km dazu, also gilt k = 0,6t + 10.\n- **Mikas Gerade:** m = (40 − 10) : (34 − 16) = 5/3, also y = 5/3 · x − 50/3. Bei x = 10 gibt das 0 statt 16, bei x = 40 gibt es 50 statt 34. Sie stimmt also **nicht**.\n- **Fehler:** Mika hat bei den beiden äußeren Wertepaaren Zeit und Kilometerstand vertauscht: (16|10) statt (10|16) und (34|40) statt (40|34).\n- **Besonderheit von (25|25):** Zeit und Zählerstand sind gleich groß. Vertauschen ändert diesen Punkt nicht, deshalb liegt er auf beiden Geraden und taugt allein nicht als Kontrolle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 15 von 15 Punkten.** Nach meiner Einschätzung hast du die Prüfung „Zwei Reisebusse zur Burg“ gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Graph | 3/3 | Achsenpunkte \\((0\\mid90)\\) und \\((75\\mid0)\\), und nach \\(55\\) Minuten sind es noch \\(24\\,\\mathrm{km}\\). |\n| **B** Messwerte | 3/3 | Mit dem Messfehler begründet: Rot passt (Ankunft nach etwa \\(75\\) min), Blau passt nicht und kommt später. |\n| **C** Gleichung | 3/3 | \\(s=0{,}8t-6\\), mit Begründung für \\(m\\) und \\(b\\). |\n| **D** Halt | 3/3 | Von Minute \\(25\\) bis \\(45\\), über die Nahtstelle bei \\(30\\,\\mathrm{km}\\). |\n| **E** Mikas Gerade | 3/3 | Vertauschte Größen benannt und erklärt, warum \\((25\\mid25)\\) den Fehler verdeckt. |\n\n**Zur Lösung:** Deine Wege decken sich im Wesentlichen mit der Musterlösung. In E bist du noch weiter gegangen und hast mit beiden Gleichungen gezeigt, wie weit Mikas Gerade danebenliegt. In C ist dein Hinweis gut, dass \\(b=-6\\) hier nur ein Rechenwert ist.\n\nAls Nächstes käme ein neues Thema: **„Bruchterme strukturieren, erweitern und kürzen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+      "expectedStateVersion": 27,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c420e0be-1e74-4050-834c-d8da7f41095a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c420e0be-1e74-4050-834c-d8da7f41095a",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 12.8
+   }
+  }
+ ]
+}

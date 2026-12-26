@@ -1,0 +1,1119 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "5ad27d30-48da-5a4b-a629-6b0a584dd16a",
+ "label": "nets-of-pyramids-and-cones",
+ "title": "Netze von Pyramiden und Kegeln",
+ "taskId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+ "contentSha256": "sha256:ff47b7e6adba1e66629f44754ccc3e43ce121eed844869f172a0f2ddea968ec2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+     "completed": true,
+     "turn": 20,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 16,
+   "conversation": 3,
+   "stoppedAtGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 17,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:25216f874fadcaeb5e4507f16746af076caf85c539592dbcc59182a74f9dea9b",
+    "rubricRevision": "sha256:c6cdce050c8428f3a707295ff20086b4a5979c7d0c1af8a84b62227c1f222796",
+    "fingerprint": "sha256:2bf4acbaa43a3c06eb2560d15d70092f4af0bd101b45d8a99023fef141548653",
+    "passedAt": "2026-12-26T08:50:31.701892Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 22,
+   "taskCoverage": 0.986,
+   "handedInTurn": 23,
+   "evaluatedInTurn": 23,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 23,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 23,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:25216f874fadcaeb5e4507f16746af076caf85c539592dbcc59182a74f9dea9b",
+    "rubricRevision": "sha256:c6cdce050c8428f3a707295ff20086b4a5979c7d0c1af8a84b62227c1f222796",
+    "fingerprint": "sha256:2bf4acbaa43a3c06eb2560d15d70092f4af0bd101b45d8a99023fef141548653",
+    "passedAt": "2026-12-26T08:50:31.701892Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+   "toTitle": "Rotationskörper beschreiben und deuten",
+   "to": {
+    "block": "how-rotating-shapes-creates-solids",
+    "unitId": "ece62054-87e2-5cb3-aba6-d2fc63046f84"
+   },
+   "turn": 24,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:47:39.514Z",
+   "endedAt": "2026-12-26T08:48:55.637Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:48:56.265Z",
+   "endedAt": "2026-12-26T08:50:48.864Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "74d29d0c-80b3-4d46-a5f5-3c2f609e8483": "Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden",
+  "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83": "Oberflächeninhalte von Kegeln begründen und berechnen",
+  "c383cc45-52b8-5de9-9983-76217eaecf51": "Zwei Zelte für die Bühne",
+  "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e": "Rotationskörper beschreiben und deuten",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "3010d965-b9b9-4dc5-9d04-d706725e9a30": "Exponentielle Zunahme und Abnahme beschreiben und von linearem Wachstum abgrenzen"
+ },
+ "cost": {
+  "coachUsd": 0.6951,
+  "learnerUsd": 0.1147,
+  "totalUsd": 0.8098
+ },
+ "startedAt": "2026-12-26T08:47:39.514Z",
+ "finishedAt": "2026-12-26T08:50:48.864Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden\n\n**Worum geht's?** Eine Eisdiele hat zwei geschlossene Kartons für Eiskonfekt:\n- eine **Pyramide** mit quadratischer Grundfläche,\n- einen **geraden Kegel** mit kreisförmiger Grundfläche.\n\nBei beiden liegt die Spitze senkrecht über der Mitte der Grundfläche.\n\n**Zwei Begriffe vorweg:**\n- **Grundfläche** ist die Fläche, auf der der Körper steht.\n- **Mantelfläche** (kurz Mantel) ist alles andere.\n\nUm so einen Karton zuzuschneiden, braucht man sein **Netz**: alle Flächen aufgeklappt und in wahrer Größe nebeneinander.\n\n**Deine erste Idee:** Stell dir vor, du schneidest beide Mäntel auf und legst sie flach auf den Tisch.\n1. Aus welchen Figuren besteht der Mantel der **Pyramide**?\n2. Welche Form hat der Mantel des **Kegels**, und warum vermutest du das?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Pyramiden und Kegel darstellen, Netze nutzen und Fachbegriffe verwenden\n\nStell dir vor, eine Eisdiele verpackt Eiskonfekt in zwei geschlossenen Kartons:\n\n- eine **Pyramide** mit einem Quadrat als Boden\n- einen **Kegel** mit einem Kreis als Boden\n\nBeide sind 5 cm breit und rund 5,5 cm hoch, und die Spitze liegt jeweils senkrecht über der Mitte des Bodens.\n\nDen Boden nennt man **Grundfläche**, alles andere ist die **Mantelfläche** (kurz: Mantel). Zeichnen kannst du so einen Körper auf zwei Arten:\n\n- Das **Schrägbild** zeigt, wie der Körper räumlich aussieht.\n- Das **Netz** zeigt alle Flächen flach ausgebreitet und in wahrer Größe, also so, wie man sie zum Basteln ausschneidet.\n\n**Deine erste Idee:** Du schneidest bei beiden Kartons den Mantel auf und legst ihn flach auf den Tisch. Welche Form entsteht bei der Pyramide und welche beim Kegel, und warum?\n\nDu darfst ruhig vermuten. Wenn du lieber erst eine Erklärung möchtest oder an diesem Thema schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Bei der Pyramide entstehen vier gleich große gleichschenklige Dreiecke, die an der Spitze zusammenhängen, weil jede Seitenfläche von einer Quadratkante zur Spitze geht. Beim Kegel entsteht ein Stück von einem Kreis (wie ein großes Pizzastück), weil jeder Punkt am Bodenrand gleich weit von der Spitze entfernt ist.",
+   "coach": [
+    "**Deine Vermutung stimmt, und die Begründungen passen.** Bei der Pyramide sind es vier gleich große gleichschenklige Dreiecke. Beim Kegel ist es ein **Kreisausschnitt**: Weil jeder Randpunkt gleich weit von der Spitze entfernt ist, wird der Rand zu einem Kreisbogen. Diese Strecke vom Rand zur Spitze heißt **Mantellinie**.\n\nJetzt kannst du das selbst zeichnen.\n\n**Zwei Tannen aus Papier**\n\nFür eine Winterlandschaft bastelst du zwei Tannen aus Papier, beide mit Boden:\n\n- Die erste ist eine **Pyramide**. Ihr Boden ist ein Quadrat mit 4 cm Seitenlänge, von jeder Ecke zur Spitze sind es 6 cm.\n- Die zweite ist ein **gerader Kegel**. Ihr Grundkreis hat 4 cm Durchmesser, die Mantellinie ist 5 cm lang, die Höhe beträgt rund 4,6 cm.\n\n1. Zeichne das **Schrägbild des Kegels**. Wie weit ist die Spitze darin vom linken Ende des Ovals entfernt?\n2. Zeichne das **Netz der Pyramide**. Wie hoch sind die Dreiecke in deiner Zeichnung?\n3. Aus welchen Flächen besteht das **Netz des Kegels**? Bestimme alle Maße, die du zum Zeichnen brauchst, und begründe sie.\n\n**Tipp zum Schrägbild:** Den Grundkreis zeichnest du vereinfacht als flaches Oval, das halb so hoch wie breit ist.\n\nSchick mir am besten ein Foto deiner Zeichnungen und schreib deine Maße und Begründungen dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich nicht schicken, deshalb beschreibe ich meine Zeichnungen.\n\n**1. Schrägbild des Kegels**\n- Ich habe eine waagerechte Strecke AB = 4 cm gezeichnet, mit dem Mittelpunkt M.\n- Um M habe ich ein Oval gezeichnet, 4 cm breit und 2 cm hoch. Die hintere Hälfte ist gestrichelt, weil man sie nicht sieht.\n- Von M aus bin ich 4,6 cm senkrecht nach oben gegangen, das ist die Spitze S. Die Höhe MS ist auch gestrichelt.\n- S habe ich mit A und B verbunden.\n\nGemessen ist S vom linken Ende A ungefähr **5 cm** entfernt. Kontrolle mit Pythagoras: √(2² + 4,6²) = √25,16 ≈ 5,0 cm. Das passt zur Mantellinie.\n\n**2. Netz der Pyramide**\n- Zuerst habe ich ein Quadrat mit 4 cm Seitenlänge gezeichnet.\n- Über jeder Seite habe ich mit dem Zirkel von beiden Ecken aus Bögen mit 6 cm Radius gezeichnet. Der Schnittpunkt außen ist die Spitze des Dreiecks.\n\nDie Dreiecke sind in meiner Zeichnung etwa **5,7 cm** hoch. Kontrolle: Die Höhe trifft die Seite in der Mitte, also h = √(6² − 2²) = √32 ≈ 5,66 cm.\n\n**3. Netz des Kegels**\nEs besteht aus einem Kreis (Boden) und einem Kreisausschnitt (Mantel).\n- **Bodenkreis:** Radius 2 cm, weil der Durchmesser 4 cm ist.\n- **Radius des Ausschnitts:** 5 cm, das ist die Mantellinie (nicht die Höhe 4,6 cm, weil man auf dem Mantel schräg vom Rand zur Spitze misst).\n- **Bogenlänge:** Der Bogen liegt beim Zusammenkleben genau um den Boden, also ist er so lang wie der Umfang des Bodens: π · 4 cm ≈ 12,6 cm.\n- **Winkel:** Der ganze Kreis mit 5 cm Radius hätte den Umfang 2 · π · 5 cm = 10π cm. Ich brauche davon 4π cm, also 4/10. Damit ist der Winkel 4/10 · 360° = **144°**.\n\nGezeichnet habe ich einen Kreisbogen mit 5 cm Radius um S, mit dem Geodreieck 144° abgetragen und den Bodenkreis außen so angesetzt, dass er den Bogen in einem Punkt berührt.",
+   "coach": [
+    "**Alle drei Teile stimmen.** Die rund 5 cm im Schrägbild, die rund 5,7 cm Dreieckshöhe und die 144° sind richtig und gut kontrolliert. Stark ist auch, dass du Mantellinie und Höhe auseinanderhältst und den Winkel über den Umfang des Bodens begründest.\n\nEs fehlt noch das Schrägbild einer Pyramide.\n\n**Ein Zelt als Pyramide**\n\nEin Zelt hat die Form einer Pyramide mit quadratischem Boden. Der Boden hat 6 cm Seitenlänge (als Modell), die Höhe ist 5 cm, und die Spitze liegt senkrecht über der Mitte.\n\nFür das Schrägbild gilt: Kanten, die nach hinten laufen, zeichnest du im Winkel von 45° und halb so lang.\n\n1. Beschreibe Schritt für Schritt, wie du das **Schrägbild** zeichnest. Wie findest du die Stelle, über der die Spitze liegt, und welche Linien sind gestrichelt?\n2. Kannst du die Länge der Kante von der vorderen linken Ecke zur Spitze einfach im Schrägbild **abmessen**? Begründe.\n3. Du willst den Stoff für das Zelt samt Boden **zuschneiden**. Nimmst du dafür Schrägbild oder Netz, und warum? Benenne dabei die Teile mit den **Fachbegriffen** für die Flächen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schrägbild zeichnen**\n1. Die vordere Kante AB zeichne ich waagerecht, 6 cm lang.\n2. Von A und B aus zeichne ich die nach hinten laufenden Kanten im 45°-Winkel, aber nur 3 cm lang. So bekomme ich D (hinter A) und C (hinter B).\n3. Ich verbinde D und C. Der Boden sieht jetzt wie ein Parallelogramm aus.\n4. Ich zeichne die Diagonalen AC und BD. Ihr Schnittpunkt M ist die Mitte des Bodens.\n5. Von M gehe ich 5 cm senkrecht nach oben, dort ist die Spitze S.\n6. Ich verbinde S mit A, B, C und D.\n\nGestrichelt sind die verdeckten Kanten AD, DC und DS, außerdem die Hilfslinien (Diagonalen und Höhe MS). Alles andere ist durchgezogen.\n\n**2. Kante AS abmessen**\nNein, das geht nicht. Im Schrägbild sind die nach hinten laufenden Längen verkürzt und die Winkel verzerrt, deshalb stimmen schräge Strecken meistens nicht. In meiner Zeichnung messe ich AS ≈ 7,3 cm, aber BS nur ≈ 6,4 cm, obwohl beide in Wirklichkeit gleich lang sind.\n\nZur Kontrolle habe ich die wahre Länge ausgerechnet: Die halbe Bodendiagonale ist AM = √(3² + 3²) = √18 cm. Damit ist AS = √(18 + 5²) = √43 ≈ 6,6 cm.\n\n**3. Zuschneiden**\nIch nehme das Netz, weil dort alle Flächen in wahrer Größe und Form sind. Im Schrägbild ist zum Beispiel der quadratische Boden nur ein Parallelogramm.\n\n- **Grundfläche:** ein Quadrat mit 6 cm Seitenlänge\n- **Mantelfläche:** vier gleich große gleichschenklige Dreiecke mit der Grundseite 6 cm und den Schenkeln ≈ 6,6 cm\n\nDie Höhe eines Dreiecks ist √(5² + 3²) = √34 ≈ 5,8 cm. Probe: √(5,8² + 3²) ≈ 6,5 bis 6,6 cm, das passt zu den Schenkeln.",
+   "coach": [
+    "**Auch das ist alles richtig.** Deine Werte 7,3 cm und 6,4 cm zeigen sehr gut, warum man im Schrägbild nicht einfach abmessen darf: In Wirklichkeit sind beide Kanten √43 ≈ 6,6 cm lang. Auch die gestrichelten Kanten und die Wahl des Netzes zum Zuschneiden passen.\n\nDu hast Schrägbilder und Netze von Pyramide und Kegel selbstständig beschrieben und begründet. **Damit beherrschst du das Lernziel, und es ist gespeichert.** 🎉\n\nAls Nächstes käme **„Oberflächeninhalte von Kegeln begründen und berechnen“**. Das passt gut, weil du den Kreisausschnitt schon verstanden hast. Wollen wir damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74d29d0c-80b3-4d46-a5f5-3c2f609e8483",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Oberflächeninhalte von Kegeln begründen und berechnen\n\nDas Wichtigste dafür hast du schon beim Kegelnetz benutzt: Der Bogen des Mantels ist so lang wie der Umfang des Grundkreises. Jetzt geht es darum, wie viel Papier der Mantel braucht.\n\nDie **Oberfläche** O eines geschlossenen Kegels besteht aus der Grundfläche G (dem Kreis unten) und der Mantelfläche M:\n\n**O = G + M**\n\nFür den Kreis darfst du benutzen: **A = π · r²**.\n\n**Jetzt bist du dran:** Ein gerader Kegel hat den Grundkreisradius **r** und die Mantellinie **s**, also allgemein ohne Zahlen. Flach gelegt ist sein Mantel ein Ausschnitt aus einem Kreis mit dem Radius s.\n\n1. Welcher **Anteil** des ganzen Kreises ist dieser Ausschnitt? Begründe das.\n2. Leite daraus eine Formel für die **Mantelfläche M** her.\n3. Wie lautet dann die Formel für die ganze **Oberfläche O**?\n\nDas geht genauso wie bei deinem Winkel von 144°, nur mit Buchstaben. Wenn du lieber erst ein Zahlenbeispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**.\n\nBis zum nächsten Mal und schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Oberflächeninhalte von Kegeln begründen und berechnen\n\nStell dir eine Eiswaffel in einer Papierhülle vor. Die Hülle ist der **Mantel** eines geraden Kegels:\n\n- Der Rand oben ist ein Kreis mit dem Radius **r = 3 cm**.\n- Die **Mantellinie** von der Spitze bis zum Rand ist **s = 12 cm** lang.\n\n**Wie viel Papier steckt in der Hülle?**\n\nSchneide sie in Gedanken entlang einer Mantellinie auf und leg sie flach hin:\n\n1. Welche Form entsteht, und welchen Radius hat sie?\n2. Welcher Anteil eines ganzen Kreises ist das? Vergleiche dazu ihren Bogen mit dem Rand der Waffel.\n\nSchreib einfach deine Idee auf, auch wenn sie noch unfertig ist. Wenn dir das Thema ganz neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Wenn ich die Hülle entlang einer Mantellinie aufschneide und flach hinlege, entsteht ein Kreisausschnitt, also wie ein Tortenstück. Sein Radius ist die Mantellinie, also s = 12 cm.\n\nDer Bogen des Ausschnitts ist der Rand der Waffel: 2 · π · 3 cm = 6π cm. Ein ganzer Kreis mit Radius 12 cm hätte den Umfang 2 · π · 12 cm = 24π cm. Der Anteil ist also 6π / 24π = 1/4, ein Viertelkreis.\n\nDann müsste das Papier 1/4 · π · (12 cm)² = 36π cm² ≈ 113,1 cm² sein.",
+   "coach": [
+    "**Alles richtig, und gut begründet.** Du hast erkannt, dass die Mantellinie zum Radius des Ausschnitts wird. Und du hast den Anteil aus den beiden Bögen hergeleitet: 6π / 24π = 1/4.\n\nJetzt prüfen wir, ob dein Weg auch allgemein und an einem neuen Kegel trägt.\n\n**1. Allgemein:** Ein gerader Kegel hat den Grundkreisradius r und die Mantellinie s. Leite mit deinem Weg eine Formel für den Mantel M her. Wie lautet dann die Formel für die gesamte Oberfläche O eines geschlossenen Kegels?\n\n**2. Ein Spielkegel wird lackiert:** Er ist aus Holz und hat den Grundkreisradius 4 cm. Er ist rund 9,2 cm hoch, seine Mantellinie ist 10 cm lang. Er wird rundum lackiert, auch unten.\n\n- Wie groß ist die lackierte Fläche?\n- Timo rechnet für den Mantel π · 4 · 9,2. Was hat er verwechselt? Woran erkennst du am flach gelegten Mantel, welche Länge richtig ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Allgemein**\n\nDer flach gelegte Mantel ist ein Kreisausschnitt mit dem Radius s. Sein Bogen ist der Rand des Grundkreises, also 2πr. Der ganze Kreis mit Radius s hätte den Umfang 2πs.\n\n- Anteil: 2πr / (2πs) = r/s\n- Mantel: M = r/s · π · s² = π · r · s\n- Oberfläche mit Boden: O = π · r² + π · r · s = π · r · (r + s)\n\nKurze Probe mit der Waffel: π · 3 · 12 = 36π. Das passt.\n\n**2. Spielkegel** (r = 4 cm, s = 10 cm)\n\n- Boden: G = π · 4² = 16π cm²\n- Mantel: M = π · 4 · 10 = 40π cm²\n- Lackierte Fläche: O = 56π cm² ≈ 175,9 cm²\n\nTimo hat die Höhe (9,2 cm) mit der Mantellinie (10 cm) verwechselt. Die Höhe geht innen im Kegel senkrecht von der Spitze zur Mitte des Bodens. Sie liegt gar nicht auf dem Mantel und kommt deshalb im flach gelegten Ausschnitt nicht vor. Dort ist der Radius der Weg von der Spitze außen an der Fläche entlang bis zum Rand, und das ist die Mantellinie s = 10 cm.\n\nZur Kontrolle: Höhe, Radius und Mantellinie bilden ein rechtwinkliges Dreieck, und √(10² − 4²) = √84 ≈ 9,2. Die Mantellinie ist die Hypotenuse, also muss sie länger als die Höhe sein.",
+   "coach": [
+    "**Beides ist vollständig richtig.** Du hast die Formel für jeden geraden Kegel begründet, nicht nur für die Waffel. Auch Timos Fehler erklärst du genau: Die Höhe liegt innen im Kegel, im Netz kommt nur die Mantellinie vor. Deine gerundeten 175,9 cm² stimmen.\n\nZwei Fälle fehlen noch: Die Mantellinie ist nicht gegeben, oder du musst rückwärts rechnen.\n\n**a) Turmdach:** Ein kegelförmiges Dach hat den Radius 8 m und ist 15 m hoch. Wie viele Quadratmeter Blech braucht man für das Dach (ohne Boden)?\n\n**b) Papierhut:** Ein kegelförmiger Hut ohne Boden besteht aus 135π cm² Papier. Seine Mantellinie ist 15 cm lang. Welchen Radius hat die Öffnung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Turmdach** (r = 8 m, h = 15 m)\n\nFür den Mantel brauche ich die Mantellinie, nicht die Höhe. Höhe, Radius und Mantellinie bilden ein rechtwinkliges Dreieck:\n\n- s = √(8² + 15²) = √(64 + 225) = √289 = 17 m\n- M = π · r · s = π · 8 · 17 = 136π m² ≈ 427,3 m²\n\nMan braucht also etwa 427,3 m² Blech, ohne Verschnitt und Überlappungen.\n\n**b) Papierhut** (M = 135π cm², s = 15 cm)\n\nDer Hut hat keinen Boden, also sind die 135π cm² nur der Mantel:\n\n- 135π = π · r · 15, durch 15π teilen\n- r = 9 cm\n\nProbe: π · 9 · 15 = 135π. Das passt, und r = 9 cm ist auch kleiner als s = 15 cm.",
+   "coach": [
+    "**Beide Ergebnisse stimmen.** Beim Turmdach hast du erkannt, dass du erst die Mantellinie s = 17 m brauchst, und kommst auf 136π m² ≈ 427,3 m². Beim Papierhut hast du richtig rückwärts auf r = 9 cm geschlossen und das mit einer Probe geprüft.\n\nDu hast die Formel allgemein begründet und sie vorwärts wie rückwärts sicher angewendet. **Damit ist „Oberflächeninhalte von Kegeln begründen und berechnen“ aus meiner Sicht gemeistert, und das ist gespeichert.**\n\nVon dieser Lerneinheit ist **1 Lernkarte fällig**. Ich würde sie zuerst wiederholen. Danach wäre als Nächstes die Prüfungsaufgabe **„Zwei Zelte für die Bühne“** dran, der Abschluss der Einheit.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zum Kegel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a4f6f5e4-f790-48d1-8b49-c9dc048c9d83",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c383cc45-52b8-5de9-9983-76217eaecf51"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Beantworte sie im Kartenfenster, decke dann die Lösung auf und bewerte dich selbst.\n\nSchreib **„weiter“**, wenn du fertig bist, dann geht es mit dem nächsten Schritt weiter. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Zelte für die Bühne\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen einmal ab. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab.\n\n---\n\nEine Theatergruppe näht zwei Zelte. Das erste ist eine Pyramide mit einem rechteckigen Boden, 3,6 m lang und 2 m breit. Die Spitze liegt 2,4 m über der Mitte des Bodens, und jede der vier Kanten von der Spitze zu einer Ecke des Bodens ist rund 3,16 m lang.\n\n**A.** Zeichne ein Schrägbild des ersten Zelts mit 2 cm für 1 m. Die lange Bodenkante liegt vorn. Die Kanten nach hinten laufen im Winkel von 45° nach rechts oben und sind halb so lang. Miss im Bild die Kanten von der Spitze zu den beiden vorderen Ecken. Kann man nach diesem Bild den Stoff zuschneiden? Begründe mit deinen Maßen und nenne gegebenenfalls eine bessere Zeichnung.\n\n**B.** Der Mantel des ersten Zelts wird aus einzelnen Stoffstücken genäht. Welche Form haben sie? Zeichne ein Stück, das zu einer langen Bodenkante gehört, in wahrer Form, wieder mit 2 cm für 1 m. Wie hoch ist es in Wirklichkeit? Vergleiche mit der Höhe des Zelts. Sind die Stücke an den kurzen Bodenkanten genauso hoch? Begründe.\n\n**C.** Das zweite Zelt ist ein gerader Kegel mit der Höhe h. Sein Boden hat den Radius r, seine Mantellinie die Länge s. Im Nähbuch steht: „Den Mantel berechnest du wie ein Dreieck: Umfang des Bodens mal Höhe des Zelts, geteilt durch zwei.“ Prüfe das am flach gelegten Mantel. Gib eine Regel an, die für jeden geraden Kegel stimmt, und begründe sie.\n\n**D.** Für ein kleineres Kegelzelt braucht man genau 2π m² Stoff. Darin ist der Boden enthalten, Nähte sind nicht mitgerechnet. Der Boden hat 1,6 m Durchmesser. Wie hoch ist dieses Zelt in der Mitte? Zeige, wie du vom Stoff auf die Höhe kommst. Du darfst rechnen oder im Maßstab zeichnen und messen.\n\nDu kannst alles als Text abgeben. Stichworte genügen.\n\n---\n\n**Zur Abgabe:** Die Zeichnungen in A und B müssen wirklich gezeichnet sein, auch wenn der Aufgabentext von Textabgabe spricht. Schick sie am besten als gut lesbares Foto. Die Erklärungen und Rechnungen kannst du tippen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c383cc45-52b8-5de9-9983-76217eaecf51"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schrägbild** (2 cm für 1 m; auf Kästchenpapier gezeichnet, hier genau beschrieben)\n\n- Vordere Kante AB = 7,2 cm waagerecht.\n- Von A und B je 2 cm unter 45° nach rechts oben zu D und C (2 m wären 4 cm, halbiert 2 cm). Dann DC = 7,2 cm. Die verdeckten Kanten AD, DC und DS sind gestrichelt.\n- Die Diagonalen AC und BD schneiden sich in M. Von M aus 4,8 cm senkrecht nach oben liegt S (2,4 m).\n- S mit A, B, C, D verbunden.\n\nGemessen: **SA ≈ 7,0 cm** und **SB ≈ 6,2 cm**.\n\nIn Wirklichkeit sind beide Kanten gleich lang (3,16 m, also müssten es 6,3 cm sein). Nach dem Schrägbild kann man deshalb **nicht zuschneiden**, weil es schräge Längen und Winkel verzerrt. Besser ist ein Netz, also die Stoffstücke in wahrer Größe.\n\n**B. Stoffstücke**\n\nDer Mantel besteht aus vier **gleichschenkligen Dreiecken**, je zwei gleiche.\n\nStück an der langen Kante: Grundseite 7,2 cm zeichnen, um beide Endpunkte Zirkelbögen mit 6,3 cm, der Schnittpunkt ist die Spitze. Die Höhe auf die Grundseite eingezeichnet und gemessen: 5,2 cm, also **2,6 m**.\n\nRechnung zur Kontrolle: √(3,16² − 1,8²) ≈ 2,6 m.\n\nDas ist mehr als die Zelthöhe von 2,4 m, weil das Stück schräg liegt. Es ist die Hypotenuse zur Zelthöhe 2,4 m und zum Abstand 1 m von der Bodenmitte zur langen Kante: √(2,4² + 1²) = 2,6 m.\n\nDie Stücke an den kurzen Kanten sind **nicht gleich hoch**. Die Mitte der kurzen Kante ist 1,8 m von der Bodenmitte entfernt statt 1 m: √(2,4² + 1,8²) = **3,0 m**.\n\n**C. Regel aus dem Nähbuch**\n\nFlach gelegt ist der Mantel ein Kreisausschnitt mit Radius s und Bogen 2πr. Die Höhe h kommt darin nicht vor. Die Regel ist also **falsch**: Weil h < s ist, kommt zu wenig Stoff heraus.\n\nRichtig ist: **Mantel = Umfang des Bodens · Mantellinie : 2**\n\nBegründung: Der Ausschnitt ist der Anteil 2πr / (2πs) = r/s vom ganzen Kreis. Also ist M = r/s · π · s² = π · r · s. Das ist dasselbe wie 2πr · s : 2.\n\n**D. Kleines Kegelzelt** (r = 0,8 m)\n\n- 2π = π · 0,8² + π · 0,8 · s\n- durch π: 2 = 0,64 + 0,8 · s\n- s = 1,36 : 0,8 = 1,7 m\n- Höhe, Radius und Mantellinie bilden ein rechtwinkliges Dreieck: h = √(1,7² − 0,8²) = √2,25 = **1,5 m**\n\nProbe: π · 0,64 + π · 0,8 · 1,7 = 0,64π + 1,36π = 2π. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Zwei Zelte für die Bühne“ ist damit gemeistert und gespeichert.\n\nZu meinem Hinweis bei der Aufgabe: Ein Foto war doch nicht nötig. Laut Bewertungsvorgabe werden die Zeichnungen nicht abgegeben, deine Maße und Beschreibungen zählen.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Schrägbild | 3/3 | Mit 7,0 cm und 6,2 cm hast du gezeigt, dass gleich lange Kanten verzerrt erscheinen. Du hast den Zuschnitt danach abgelehnt und das Netz genannt. |\n| **B** Stoffstücke | 3/3 | Dreiecke, wahre Höhe 2,6 m und damit mehr als 2,4 m. Die 3,0 m an den kurzen Kanten hast du mit dem größeren Abstand zur Bodenmitte begründet. |\n| **C** Nähbuch | 3/3 | Du hast π · r · s allgemein am Kreisausschnitt hergeleitet und erklärt, warum die Höhe falsch ist. |\n| **D** Kleines Zelt | 3/3 | Erst den Boden abgezogen, dann s = 1,7 m und daraus h = 1,5 m bestimmt, mit Probe. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein. Zwei Gedanken daraus lohnen sich noch:\n\n- **Zu A:** Dass SB (6,2 cm) fast zur wahren Länge von rund 6,3 cm passt, ist Zufall. Einer einzelnen Länge im Schrägbild darf man deshalb auch dann nicht trauen, wenn sie richtig aussieht.\n- **Zu D:** Statt mit Pythagoras kannst du auch den Querschnitt maßstäblich zeichnen (Grundseite 1,6 m, zwei Seiten 1,7 m) und die Höhe messen.\n\nAls Nächstes käme **„Rotationskörper beschreiben und deuten“**. Sollen wir damit weitermachen, oder hast du noch Fragen zu den Zelten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c383cc45-52b8-5de9-9983-76217eaecf51",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 14.9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rotationskörper beschreiben und deuten\n\nStell dir ein Rechteck aus Papier vor, **2 cm breit und 5 cm hoch**. Seine lange Seite klebt an einem dünnen Stift. Nun drehst du den Stift sehr schnell zwischen den Fingern.\n\n1. **Welchen Körper siehst du dann?** Gib seine Höhe, seinen Radius und seinen Durchmesser an.\n2. **Warum entsteht gerade diese Form?** Verfolge dazu einen Punkt am Rand des Papiers: Welchen Weg nimmt er, und was ändert sich dabei nicht?\n\nSchreib deine Idee einfach auf. Wenn du lieber zuerst eine Erklärung möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3010d965-b9b9-4dc5-9d04-d706725e9a30"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9f2cf6b-f892-46a5-8f0b-2a916f0f2f8e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

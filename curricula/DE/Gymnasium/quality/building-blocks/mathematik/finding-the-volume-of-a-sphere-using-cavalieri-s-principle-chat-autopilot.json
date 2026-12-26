@@ -1,0 +1,696 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "02c2137c-417d-5e5f-8756-1808f145fdee",
+ "label": "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+ "title": "Das Kugelvolumen nach Cavalieri",
+ "taskId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+ "contentSha256": "sha256:2c5ddbccffac4f073a13e0846473119d191487f2c05ee03446d6e559f59a6fbc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 190,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/autopilot/walk-autopilot-transcript-190.json",
+   "finalSha256": "sha256:a101ab98738d33acd0913de5e137a1b7014e9fa7f65db481b4123b5a6cbbb068",
+   "sha256": "sha256:1f97b04be610139d062f41834a451327cb7ab7f5c69ac291d66b351c5fdd0f3c",
+   "bytes": 583270,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 135,
+   "firstGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+   "chosenBy": "backend",
+   "startedInTurn": 134
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+     "completed": true,
+     "turn": 140,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 137,
+   "conversation": 23,
+   "stoppedAtGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 138,
+   "newLearningSession": true,
+   "resumedAtGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8425da048862feafd03561b1ad35acf235a16db86c9c7e46f75975149475f798",
+    "rubricRevision": "sha256:aa2cd8549f93629010384d7efdf4565d912726886cb37f1cafc9283eabdef6ee",
+    "fingerprint": "sha256:31f60cbff0685ca6d7c314680b39baec4946e7603d4636fc5f7e041865e8bb37",
+    "passedAt": "2026-12-26T09:15:45.070661Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 141,
+   "taskCoverage": 0.983,
+   "handedInTurn": 142,
+   "evaluatedInTurn": 142,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 142,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 142,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8425da048862feafd03561b1ad35acf235a16db86c9c7e46f75975149475f798",
+    "rubricRevision": "sha256:aa2cd8549f93629010384d7efdf4565d912726886cb37f1cafc9283eabdef6ee",
+    "fingerprint": "sha256:31f60cbff0685ca6d7c314680b39baec4946e7603d4636fc5f7e041865e8bb37",
+    "passedAt": "2026-12-26T09:15:45.070661Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+   "toTitle": "Raumgeometrische Anwendungen mit Körpern modellieren und lösen",
+   "to": {
+    "block": "composite-solids-in-everyday-life",
+    "unitId": "892765f1-e906-566d-877c-c141f79b1a8c"
+   },
+   "turn": 142,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 134,
+   "goalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 140,
+   "goalId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:14:15.153Z",
+   "endedAt": "2026-12-26T09:14:38.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:14:39.291Z",
+   "endedAt": "2026-12-26T09:15:50.583Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "baea3966-5d10-53bf-8193-3fcda7b1e73f": "Kugelvolumen mit Cavalieri herleiten",
+  "a79052e3-4a6c-586b-99ec-178a5d6bb778": "Zwei Messbecher, ein Wasserstand",
+  "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9": "Raumgeometrische Anwendungen mit Körpern modellieren und lösen",
+  "c5c9feb1-4ad6-534a-a526-7afc4e48e16e": "Sand in hohlen Körpern"
+ },
+ "cost": {
+  "coachUsd": 0.3648,
+  "learnerUsd": 0.0806,
+  "totalUsd": 0.4454
+ },
+ "startedAt": "2026-12-26T09:14:15.153Z",
+ "finishedAt": "2026-12-26T09:15:50.583Z",
+ "transcript": [
+  {
+   "index": 134,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. In welchen Körper passt mehr Sand?**\n\nX ist ein liegendes Prisma mit dreieckiger Grundfläche. Das Dreieck steht auf der 10-cm-Seite und ist 12 cm hoch, das Prisma ist 15 cm lang.\nV_X = (½ · 10 · 12) · 15 = 60 · 15 = 900 cm³\n\nY ist eine Pyramide mit rechteckiger Grundfläche.\nV_Y = ⅓ · (15 · 10) · 12 = ⅓ · 150 · 12 = 600 cm³\n\nIn **X** passt mehr, und zwar 300 cm³ = **300 ml**.\n\n**B. Ein Fach im Würfel**\n\nDer Würfel hat 12³ = 1728 cm³. Die sechs Fächer sind gleich groß und füllen ihn ganz aus (die dünnen Scheiben vernachlässige ich). Ein Fach hat also 1728 : 6 = **288 cm³**.\n\nBedeutung von ⅓: Ein Fach hat die Grundfläche G = 144 cm² und die Höhe h = 6 cm (halbe Kante, weil die Spitze in der Würfelmitte liegt). Ein Quader mit derselben Grundfläche und Höhe fasst 144 · 6 = 864 cm³. Es ist 288 : 864 = ⅓. Die Pyramide fasst also ein Drittel des Quaders (Prismas) mit gleicher Grundfläche und Höhe. An diesem Würfel sieht man das für diese besondere Pyramide.\n\nDie schiefe Pyramide fasst **auch 288 cm³**. Nach Cavalieri sind bei gleicher Grundfläche und Höhe die Schnittflächen in jeder Höhe gleich groß. Die Schichten sind nur seitlich verschoben, das ändert das Volumen nicht.\n\n**C. Ivos Aussage**\n\nIvo hat unrecht. Von der Seite vergleicht er nur Flächen, nicht Volumina. Das Dreieck ist zwar halb so groß wie das Rechteck, aber der Körper geht auch nach hinten. Auf halber Höhe hat der Kegel nur den Radius r/2, seine Schnittfläche ist also nur ¼ so groß wie beim Zylinder, nicht halb so groß.\n\nKegel als Grenzfall: In den Grundkreis lege ich ein regelmäßiges Vieleck mit den Ecken auf dem Kreis und verbinde die Ecken mit der Kegelspitze. Für diese Pyramide gilt V = ⅓ · G · h. Mit immer mehr Ecken füllt das Vieleck den Kreis immer besser aus, die Lücke wird beliebig klein. G nähert sich π · r², h und ⅓ bleiben gleich. Also gilt für den Kegel **V = ⅓ · π · r² · h**.\n\nEr fasst damit ein Drittel so viel wie der Zylinder, nicht die Hälfte.\n\n**D. Zylinder und Kegel**\n\nr = 5 cm, h = 9 cm\nZylinder: V = 3,14 · 5² · 9 = **706,5 cm³**\n\nKegel mit gleichem Grundkreis und gleichem Volumen: ⅓ · 3,14 · 25 · h = 706,5. Er muss dreimal so hoch sein wie der Zylinder, also **h = 27 cm**.\n\nBos Kegel fasst **weniger**. Bei ihm ist s = 27 cm die schräge Länge. Radius, Höhe und Mantellinie bilden ein rechtwinkliges Dreieck mit s als Hypotenuse, deshalb ist die Höhe kleiner als s:\nh = √(27² − 5²) = √704 ≈ 26,53 cm\nV ≈ ⅓ · 3,14 · 25 · 26,53 ≈ 694,3 cm³, also weniger als 706,5 cm³.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten 🎉\n\n**„Sand in hohlen Körpern“ ist gemeistert und gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | X als Prisma mit Dreiecksgrundfläche (900 cm³), Y als Pyramide (600 cm³), Unterschied 300 ml |\n| **B** | 3 / 3 | 288 cm³ allein aus der Zerlegung, ein Drittel von 864 cm³, die schiefe Pyramide mit Cavalieri |\n| **C** | 3 / 3 | Ivo widerlegt, Kegel als Grenzfall sauber beschrieben, V = ⅓ · π · r² · h |\n| **D** | 3 / 3 | 706,5 cm³, Höhe 27 cm, Bos Kegel fasst weniger, weil s länger als h ist |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. An zwei Stellen gehst du darüber hinaus:\n\n- **C:** Dein Argument mit der halben Höhe (Radius r/2, also nur ¼ der Schnittfläche) zeigt anschaulich, warum die Seitenansicht täuscht.\n- **D:** Du hast Bos Kegel sogar ausgerechnet (etwa 694,3 cm³). Verlangt war nur die Begründung.\n\nAls Nächstes käme **Kugelvolumen mit Cavalieri herleiten**. Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+      "expectedStateVersion": 68,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kugelvolumen mit Cavalieri herleiten\n\nEine Kugel mit 6 cm Radius passt genau in eine zylinderförmige Dose (Radius 6 cm, Höhe 12 cm). **Wie viel Platz in der Dose nimmt die Kugel ein?** Die Formel dafür wollen wir nicht einfach benutzen, sondern selbst herleiten.\n\nDer Trick ist ein Vergleichskörper: Aus einem Zylinder, so groß wie die Dose, nehmen wir zwei Kegel heraus. Ihre Grundkreise sind Deckel und Boden, und ihre Spitzen treffen sich genau in der Mitte. Jeder Kegel ist also 6 cm hoch. Was übrig bleibt, nennen wir **Restkörper**.\n\nNun schneiden wir Kugel und Restkörper **2 cm über der Mitte** waagerecht durch.\n\n- Welche Form hat die Schnittfläche bei der Kugel, und welche beim Restkörper?\n- Hast du eine Idee, wie groß die beiden Flächen sind?\n\nEine Skizze im Querschnitt kann dabei helfen. Schreib einfach deine erste Idee auf, auch wenn sie noch unfertig ist. Wenn dir das Thema neu ist, sag „Erklär es mir“, dann gehen wir es gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei der Kugel ist die Schnittfläche ein Kreis, beim Restkörper ein Kreisring, und ich glaube, beide sind gleich groß.\n\n- **Kugel:** Im Querschnitt entsteht ein rechtwinkliges Dreieck aus dem Kugelradius 6, der Höhe 2 und dem Schnittradius r. Also ist r² = 6² − 2² = 32 und die Fläche **32π cm² ≈ 100,5 cm²**.\n- **Restkörper:** Außen ist der Radius 6 cm. Der Kegel hat Radius 6 und Höhe 6, deshalb ist sein Radius 2 cm über der Spitze auch 2 cm. Die Ringfläche ist π·6² − π·2² = **32π cm²**.\n\nDie beiden Flächen sind also wirklich gleich.",
+   "coach": [
+    "Stark, das stimmt alles. Du hast den Kugelschnitt mit Pythagoras bestimmt und den Ring als großen Kreis minus Loch berechnet. Auch deine Begründung für den Lochradius passt: Beim Kegel sind Radius und Höhe gleich, deshalb ist das Loch immer so weit wie der Abstand zur Spitze.\n\nBisher wissen wir das aber nur für **einen** Schnitt. Für das Volumen brauchen wir alle. Jetzt allgemein, mit Kugelradius r:\n\n1. Zeige, dass die beiden Schnittflächen in **jedem** Abstand z von der Mitte gleich groß sind.\n2. Was folgt daraus für die Volumina der beiden Körper? Begründe, warum du das schließen darfst.\n3. Leite daraus die Formel für das Kugelvolumen her. Wie groß ist es dann bei unserer Kugel mit 6 cm Radius?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Gespeichert ist das Lernziel noch nicht als gemeistert, der allgemeine Teil steht noch aus.\n\nWenn du weitermachst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, und sag mir am besten kurz, dass du den Schnitt bei 2 cm schon gelöst hattest. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kugelvolumen mit Cavalieri herleiten\n\n**Die Frage:** Eine Kugel mit 6 cm Radius passt genau in eine zylindrische Dose (Radius 6 cm, Höhe 12 cm). Wie viel Volumen hat die Kugel? Die Formel dafür wollen wir selbst herleiten, nur mit dem, was du über Zylinder, Kegel und Pythagoras schon weißt.\n\n**Die Idee:** Wir suchen einen Vergleichskörper, der in jeder Höhe dieselbe Schnittfläche hat wie die Kugel. Dann haben nach Cavalieri beide dasselbe Volumen.\n\n**Der Vergleichskörper:** Aus einem Zylinder, so groß wie die Dose, nehmen wir zwei Kegel heraus. Ihre Grundflächen sind Boden und Deckel, ihre Spitzen treffen sich in der Mitte. Jeder Kegel hat also 6 cm Radius und 6 cm Höhe. Was übrig bleibt, nennen wir Restkörper.\n\n**Dein erster Schritt:** Schneide beide Körper waagerecht, **2 cm über der Mitte**.\n\n1. Welche Form hat der Schnitt durch die Kugel, und wie groß ist seine Fläche?\n2. Welche Form hat der Schnitt durch den Restkörper, und wie groß ist seine Fläche?\n\nSchreib deinen Rechenweg dazu, gern mit π im Ergebnis. Eine erste Vermutung reicht auch. Wenn dir das neu ist, sag einfach „erklär mir das“. Und falls du an diesem Ziel schon gearbeitet hast, schreib kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schnitt durch die Kugel:** Das ist ein Kreis. Seinen Radius ρ finde ich mit Pythagoras: Der Kugelradius (6 cm) ist die Hypotenuse, die Höhe über der Mitte (2 cm) und ρ sind die Katheten.\n\nρ² = 6² − 2² = 36 − 4 = 32\nA = π · ρ² = 32π cm² ≈ 100,5 cm²\n\n**2. Schnitt durch den Restkörper:** Das ist ein Kreisring, außen der Zylinder und innen das Loch vom oberen Kegel.\n\nAußenradius: 6 cm.\nInnenradius: Die Kegelspitze liegt in der Mitte, und nach 6 cm Höhe ist der Radius 6 cm. Der Radius ist also immer so groß wie die Höhe über der Mitte, bei 2 cm Höhe also 2 cm.\n\nA = π · 6² − π · 2² = 36π − 4π = 32π cm²\n\n**Kontrolle:** Beide Flächen sind gleich groß, nämlich 32π cm². Ich vermute, dass das in jeder Höhe h klappt, weil beide Male π · (36 − h²) herauskommt.",
+   "coach": [
+    "**Alles richtig.** Du hast beide Flächen sauber bestimmt, und du hast auch begründet, warum das Loch bei 2 cm Höhe genau 2 cm Radius hat. Deine Vermutung mit π · (36 − h²) stimmt für diese Kugel.\n\nJetzt machst du daraus die **allgemeine Herleitung**. Der Kugelradius heißt r (statt 6 cm), h ist der Abstand des Schnitts von der Mitte.\n\n1. **Jede Höhe:** Zeige, dass beide Schnittflächen für jedes h gleich groß sind. Was gilt für Schnitte *unterhalb* der Mitte?\n2. **Cavalieri:** Was darfst du daraus für die beiden Körper folgern? Nenne alle Voraussetzungen, die dafür erfüllt sein müssen.\n3. **Volumen:** Berechne das Volumen des Restkörpers und leite so die Formel für das Kugelvolumen her."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 5
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Jede Höhe (0 ≤ h ≤ r)**\n\n*Kugel:* Der Schnitt ist ein Kreis mit Radius ρ. Nach Pythagoras ist ρ² = r² − h², also\nA_Kugel = π · (r² − h²)\n\n*Restkörper:* Der Schnitt ist ein Kreisring mit Außenradius r. Der Kegel hat den Radius r und die Höhe r. Nach dem Strahlensatz gilt für den Lochradius x: x : h = r : r, also x = h.\nA_Ring = π · r² − π · h² = π · (r² − h²)\n\nAlso ist A_Kugel = A_Ring für jedes h.\n\n*Unterhalb der Mitte:* Beide Körper sind symmetrisch zur waagerechten Mittelebene. Die Kugel sieht unten genauso aus wie oben, und beim Restkörper kommt das Loch vom unteren Kegel, das im Abstand h auch den Radius h hat. Die Flächen sind also auch dort gleich.\n\n*Probe an den Rändern:* Bei h = 0 sind beide Flächen π · r². Bei h = r sind beide 0.\n\n**2. Cavalieri**\n\nDie Voraussetzungen sind:\n- Beide Körper stehen zwischen denselben zwei parallelen Ebenen, sind also gleich hoch (2r).\n- Jede Ebene parallel dazu schneidet aus beiden Körpern gleich große Flächen aus, und zwar in **jeder** Höhe, nicht nur in einigen.\n\nDie Form der Schnitte darf verschieden sein (hier Kreis und Kreisring). Beides ist erfüllt, also gilt V_Kugel = V_Restkörper.\n\n**3. Volumen**\n\nV_Zylinder = π · r² · 2r = 2πr³\nV_beide Kegel = 2 · (1/3) · π · r² · r = (2/3)πr³\nV_Rest = 2πr³ − (2/3)πr³ = (4/3)πr³\n\nAlso ist **V_Kugel = (4/3) · π · r³**.\n\n**Kontrolle für die Dose:** V = (4/3) · π · 6³ = 288π cm³ ≈ 904,8 cm³. Die Dose hat π · 36 · 12 = 432π cm³. Die Kugel ist kleiner, das passt, und sie füllt genau 2/3 der Dose.",
+   "coach": [
+    "**Sehr gut, das ist eine vollständige Herleitung.** Das Lernziel „Kugelvolumen mit Cavalieri herleiten“ ist damit gemeistert und gespeichert.\n\n- **Schnittflächen:** Du hast allgemein gezeigt, dass Kreis und Kreisring in jeder Höhe π · (r² − h²) groß sind, und das Loch mit dem Strahlensatz begründet. Auch die untere Hälfte ist durch die Symmetrie abgedeckt.\n- **Cavalieri:** Du hast beide Voraussetzungen genannt und richtig betont, dass die Gleichheit in *jeder* Höhe gelten muss, die Schnittformen aber verschieden sein dürfen.\n- **Volumen:** Zylinder minus zwei Kegel ergibt (4/3) · π · r³. Deine Kontrolle mit den 2/3 der Dose ist eine gute Probe.\n\nAls Nächstes steht eine Prüfungsaufgabe an, die du allein bearbeitest und in einem Stück abgibst. **Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Kugel?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Messbecher, ein Wasserstand\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Du arbeitest allein und gibst alle Teile **zusammen in einer Nachricht** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Du kannst alles als Text schreiben, Stichworte genügen, wenn der Grund erkennbar ist.\n\n---\n\nZwei Messbecher haben innen denselben Radius r, und beide sind innen so hoch wie dieser Radius.\n\n| Becher | Form innen |\n|---|---|\n| H | halbe Kugel, die Öffnung zeigt nach oben |\n| Z | Zylinder mit einem festen Kegel darin: Er bedeckt den ganzen Boden, seine Spitze liegt in der Mitte der Öffnung |\n\n**A.** Zuerst ist r = 10 cm. In Becher H ist die Wasseroberfläche ein Kreis mit 64π cm². Wie hoch steht das Wasser? Zeige deinen Weg. In Becher Z steht das Wasser genauso hoch. Berechne dort die Größe der Wasseroberfläche aus den Maßen von Zylinder und Kegel.\n\n**B.** Jetzt hat r einen beliebigen Wert. Das Wasser steht in beiden Bechern gleich hoch. Vergleiche die beiden Wasseroberflächen und begründe dein Ergebnis so, dass es für jede Wasserhöhe gilt.\n\n**C.** Leite daraus eine Formel für das Volumen einer ganzen Kugel mit Radius r her. Die Formeln für Zylinder und Kegel darfst du benutzen, die Formel für die Kugel nicht. Wie viele Liter fasst Becher H bei r = 10 cm ungefähr?\n\n**D.** Ein dritter Becher K ist innen ein Kegel mit der Spitze nach unten. Öffnung und Höhe sind so groß wie bei Becher H. Kim sagt: „H und K sind gleich hoch. Oben haben sie die gleiche Öffnung, ganz unten nur einen Punkt. Nach Cavalieri fassen sie gleich viel.“ Beurteile Kims Begründung. Wie oft kannst du K mit dem Wasser aus einem vollen Becher H füllen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. (r = 10 cm)**\n\n*Wasserstand in H:* Aus π · ρ² = 64π folgt ρ = 8 cm. Die Kugelmitte liegt in der Mitte der Öffnung. Ist d der Abstand der Wasseroberfläche von der Öffnung, gilt nach Pythagoras:\nd² = 10² − 8² = 36, also d = 6 cm\nDas Wasser steht damit 10 − 6 = **4 cm hoch**.\n\n*Oberfläche in Z:* Sie ist ein Kreisring. Der Kegel hat Radius 10 cm und Höhe 10 cm. In 4 cm Höhe sind es bis zur Spitze noch 6 cm, nach dem Strahlensatz ist der Kegelradius dort also 6 cm.\nA = π · 10² − π · 6² = **64π cm²** ≈ 201 cm²\n\n**B. (beliebiges r, Wasserhöhe y mit 0 ≤ y ≤ r)**\n\n*H:* Der Abstand zur Kugelmitte ist r − y. Also ist ρ² = r² − (r − y)² und\nA_H = π · (r² − (r − y)²)\n\n*Z:* Der Kegelradius in der Höhe y ist r − y (Strahlensatz, weil Kegelradius und Kegelhöhe beide r sind). Also\nA_Z = π · r² − π · (r − y)² = π · (r² − (r − y)²)\n\nDie **Wasseroberflächen sind bei jeder Wasserhöhe gleich groß**, auch wenn die eine ein Kreis und die andere ein Kreisring ist.\n\n**C.**\n\nBeide Innenräume liegen zwischen denselben parallelen Ebenen (Höhe 0 und Höhe r) und haben in jeder Höhe gleich große Schnittflächen. Nach Cavalieri haben sie also dasselbe Volumen.\n\nV_H = V_Z = π · r² · r − (1/3) · π · r² · r = (2/3) · π · r³\n\nDie ganze Kugel besteht aus zwei solchen Halbkugeln:\n**V_Kugel = (4/3) · π · r³**\n\n*Becher H bei r = 10 cm:* V = (2/3) · π · 1000 cm³ ≈ 2094 cm³, also **ungefähr 2,1 Liter**.\n\n**D.**\n\nKims Begründung ist **falsch**. Für Cavalieri müssen die Schnittflächen in **jeder** Höhe gleich sein, Kim vergleicht aber nur ganz unten und ganz oben.\n\nIn K ist der Radius in der Höhe y gleich y, also A_K = π · y². In H ist A_H = π · (r² − (r − y)²). Zum Beispiel bei y = r/2:\n- A_H = (3/4) · π · r²\n- A_K = (1/4) · π · r²\n\nDazwischen ist H also weiter als K.\n\n*Volumen:* V_K = (1/3) · π · r³\nV_H : V_K = (2/3) : (1/3) = 2\n\nMit einem vollen Becher H kann man **K genau 2-mal füllen**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Abstand 6 cm mit Pythagoras, Wasserhöhe 4 cm, Kreisring mit 100π − 36π = 64π cm² |\n| **B** | 3 / 3 | Beide Flächen allgemein bestimmt und ihre Gleichheit für jede Höhe gezeigt, den Kegelradius mit dem Strahlensatz begründet |\n| **C** | 3 / 3 | Mit Cavalieri auf gleiche Volumina geschlossen, Zylinder minus Kegel gerechnet, Kugelformel hergeleitet, etwa 2,1 Liter |\n| **D** | 3 / 3 | Kims Begründung widerlegt, mit einem Gegenbeispiel in halber Höhe, und „genau 2-mal“ bestimmt |\n\n**Zum Vergleich mit der Musterlösung:**\n- Sie misst die Höhe z von der Öffnung aus, du hast die Wasserhöhe y vom Boden aus benutzt, mit dem Abstand r − y. Beides ist gleichwertig.\n- In C zeigt sie noch eine Ergänzung: Setzt man an jeden Becher sein Spiegelbild, entstehen eine ganze Kugel und ein Zylinder ohne zwei Kegel. Das ist genau der Körper aus deiner Herleitung vorhin.\n- Besonders stark war in D, dass du nicht nur den Denkfehler benannt, sondern ihn auch mit zwei berechneten Flächen belegt hast.\n\n**Ist es für dich okay, zum nächsten Thema weiterzugehen, oder möchtest du noch bei dieser Aufgabe bleiben und etwas fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+      "expectedStateVersion": 70,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a79052e3-4a6c-586b-99ec-178a5d6bb778",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 10.9
+   }
+  }
+ ]
+}

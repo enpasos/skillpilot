@@ -1694,8 +1694,10 @@ try {
       const guideText = await guide.innerText()
       assert.match(guideText, /ChatGPT Desktop/u)
       assert.match(guideText, /Gemini/u)
-      assert.match(guideText, language === 'de' ? /Zahlenstrahl/u : /number line/u)
-      assert.match(guideText, /407 (?:und|and) 470/u)
+      // German leads to the first Gymnasium problem, English to the first one in Linear Algebra.
+      for (const wording of language === 'de'
+        ? [/Zahlenstrahl/u, /407 und 470/u]
+        : [/Linear Algebra · aligned with MIT 18\.06/u, /4 units right and 1 unit down/u]) assert.match(guideText, wording)
       assert.match(guideText, /https:\/\/github\.com\/enpasos\/skillpilot-claude-marketplace/u)
       assert.match(guideText, language === 'de' ? /Konnektoren → skillpilot/u : /Connectors → skillpilot/u)
       for (const scene of ['home', 'start', 'curriculum', 'provider', 'claude-marketplace', 'claude-connector', 'claude-start-message', 'chat']) {

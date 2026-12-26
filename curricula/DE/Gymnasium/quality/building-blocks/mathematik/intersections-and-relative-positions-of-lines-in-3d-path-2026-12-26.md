@@ -1,0 +1,16 @@
+Verdict: confirmed
+Edition: sha256:87afdf5ea1aa179484748455ee587f3ea9558fb1cfa95513f166562dc4a503d9
+Closing task: Two moving dots (24df6f5f-30fc-54d0-b89d-43dfafd293ee)
+Read with its idea comics: q1-geo-06-lage-zweier-geraden
+The texts of the block are unchanged since the former reading (intersections-and-relative-positions-of-lines-in-3d-path-2026-12-25.md); the comics are new or changed.
+
+Idea comics: Rows 1 and 2 give $r=2s$ and $4-2s=1+s$, so $s=1$, $r=2$ and the map crossing $(2|2)$; the heights are $1+2=3$ on $g$ and $5-1=4$ on $h$, so the lines are skew, as both language versions state. With start height $k$, $k-1=3$ gives $k=4$ and $S(2|2|3)$, reached at $s=1$ and $r=2$, which matches the answer on the page. In the enlarged German diagram $(2|2|0)$ lies about 156 px below $G$ and 208 px below $H$, i.e. 52 px per unit for heights 3 and 4; the English diagram gives the same distances. The shadow of $g$ runs from $(4|0)$ to $(0|4)$ and the shadow of $h$ from $(0|1)$ to $(4|3)$, both through $(2|2)$, and the drawn slopes of $g$ and $h$ agree with their direction vectors in this projection. At the apparent crossing of the two lines in the picture $h$ is drawn in front of $g$, which is correct for this viewing direction. The vectors on the boards, the four-case chart and the sheet texts agree with each other in German and English.
+
+Path: The prior goals secure parametric lines, the collinearity test and column notation, so the equations in the comic are readable at goal 1. Lesson 1 teaches the same order as the comic: compare directions, then a point test or equating with two parameters, then the third coordinate; its own example gives heights 11 and 14 at $t=2$, $s=1$. The first exercise repeats this with $t=6$, $s=2$ and heights 10 and 19, which prepares part A. The comic's closing question on $k$ needs only the steps of lesson 1 and leads to lesson 2, where $k=9$ is recovered and path crossing is separated from collision. Lesson 2 also teaches adding a start delay ($4+3=7$) and the parameter relation $u=3+3w$, which parts C and D need. The second exercise trains identical, distinct parallel and intersecting lines with $g(3)=(10|7|3)$ and the intersection $(7|6|5)$, so every method of the closing task was taught before.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic, panels 3 and 4 and core idea, German and English: The letter $k$ is the collinearity factor in the chart ($v=k \cdot u$) and in the core idea ($k=2$), but the unknown start height in panel 4 and in the closing question.
+- Comic, panel 3, German speech bubble: The bubble says that the same place 'zu verschiedenen Schritten gehört', as if the parameters always differed; the English bubble says 'can be reached' and the German lesson says 'auch wenn'.
+- Comic, panel 3, diagram, German and English: The pale boxes behind the labels of $H$ and $G$ fade a section of line $g$ and a section of line $h$, so both lines look interrupted to the left of the marked points.
+- Comic, English version, chart and summary: The comic says 'strictly parallel' and writes points as $(2, 2, 3)$, while the English lessons beside it say 'distinct and parallel' and write points as $(6|8|9)$.

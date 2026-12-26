@@ -1,0 +1,1068 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "2098577e-dad4-5ee7-a61c-dd673c7e7304",
+ "label": "rearranging-formulae-and-solving-equations-with-fractions",
+ "title": "Formeln und Gleichungen mit Brüchen lösen",
+ "taskId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+ "contentSha256": "sha256:9edc1e9091e5ac31125129f1f9e2a623e572279a74d823049f9e508c10463671",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 161,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/autopilot/walk-autopilot-transcript-161.json",
+   "finalSha256": "sha256:ef6ae8c292f051a457b22c98c4ec4589614c03a6d49b79d35908fa84df11772d",
+   "sha256": "sha256:72f3fde67e16ccd65fe45c6fa9685c961427a26a5dd5f9949158a1d980cdf614",
+   "bytes": 458235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 85,
+   "firstGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+   "chosenBy": "backend",
+   "startedInTurn": 84
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+     "completed": true,
+     "turn": 86,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+     "completed": true,
+     "turn": 91,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+     "completed": true,
+     "turn": 94,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 87,
+   "conversation": 11,
+   "stoppedAtGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 88,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:43483bd40ebe14170c65c348701010c4174786a32e884880cbfce1ac66c67469",
+    "rubricRevision": "sha256:e106ee7295efe261486f8578ffd84eee005c47652ef7a5da1c48b8405b91a473",
+    "fingerprint": "sha256:9ed339d6d19ff46c5b384eb2962627c1cf02889363854651e540a06f21b5587b",
+    "passedAt": "2026-12-26T08:32:40.768165Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 96,
+   "taskCoverage": 1,
+   "handedInTurn": 97,
+   "evaluatedInTurn": 97,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 97,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 97,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:43483bd40ebe14170c65c348701010c4174786a32e884880cbfce1ac66c67469",
+    "rubricRevision": "sha256:e106ee7295efe261486f8578ffd84eee005c47652ef7a5da1c48b8405b91a473",
+    "fingerprint": "sha256:9ed339d6d19ff46c5b384eb2962627c1cf02889363854651e540a06f21b5587b",
+    "passedAt": "2026-12-26T08:32:40.768165Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5ab17678-bba7-4e6b-9aff-5a909e24d40e",
+   "toTitle": "Laplace-Experimente auswerten",
+   "to": {
+    "block": "counting-equally-likely-outcomes",
+    "unitId": "5049df5b-3160-5a2c-bf51-5bdddf271f93"
+   },
+   "turn": 97,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 84,
+   "goalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 86,
+   "goalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 91,
+   "goalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 96,
+   "goalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 97,
+   "goalId": "5ab17678-bba7-4e6b-9aff-5a909e24d40e",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:30:07.572Z",
+   "endedAt": "2026-12-26T08:30:36.181Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:30:36.816Z",
+   "endedAt": "2026-12-26T08:32:46.102Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "08259bad-eb0c-5bd3-b2a1-b6673f796605": "Anwendbarkeitsbedingungen prüfen",
+  "0a154cbd-1218-4553-835c-a754e9901bba": "Formeln mit Brüchen nach Variablen auflösen",
+  "797ee047-b8dd-45cf-880e-98571a56c690": "Bruchgleichungen lösen und als Schnittprobleme deuten",
+  "4e8c0929-1702-5d06-8f23-2c4069306b59": "Strom an der Gabelung",
+  "5ab17678-bba7-4e6b-9aff-5a909e24d40e": "Laplace-Experimente auswerten",
+  "5b18abf9-b120-5f97-88b2-474496fa616e": "Fotos mit weißem Rand",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.6357,
+  "learnerUsd": 0.1134,
+  "totalUsd": 0.7491
+ },
+ "startedAt": "2026-12-26T08:30:07.572Z",
+ "finishedAt": "2026-12-26T08:32:46.102Z",
+ "transcript": [
+  {
+   "index": 84,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Bei umgekehrter Proportionalität muss x · y immer gleich sein.\n- Rot: 4 · 9 = 36, 6 · 6 = 36, 10 · 3,6 = 36. Das Produkt ist immer gleich, also sind Breite und Höhe **umgekehrt proportional**: y = 36/x (mit x > 0).\n- Blau: 4 · 9 = 36, 6 · 7 = 42, 10 · 3 = 30. Das Produkt ist verschieden, also **nicht** umgekehrt proportional.\n\n**B.** Selma hat **nicht** recht.\n- x ist jetzt die Breite der Karte. Das Foto ist 3 cm schmaler, also x − 3 breit.\n- Die Fotohöhe ist dann 36/(x − 3), und die Karte ist 4 cm höher.\n- **f(x) = 36/(x − 3) + 4** (mit x > 3)\n- Der Graph rückt **3 nach rechts und 4 nach oben**. Die Asymptoten sind jetzt x = 3 und y = 4.\n- Probe: Das Foto (4 | 9) wird zur Karte (7 | 13). f(7) = 36/4 + 4 = 13. Passt.\n\n**C.** g(x) = −4/(x + 1) + 2\n- Asymptoten: **x = −1** und **y = 2**\n- Punkte für die Zeichnung:\n\n| x | −5 | −3 | −2 | −1,5 | −0,5 | 0 | 1 | 3 |\n|---|---|---|---|---|---|---|---|---|\n| g(x) | 3 | 4 | 6 | 10 | −6 | −2 | 0 | 1 |\n\n- Der **linke Ast** (x < −1) liegt über y = 2. Dort ist x + 1 negativ, und weil der Zähler −4 auch negativ ist, ist der Bruch positiv. Es kommt also zu der 2 etwas dazu.\n- Die Gerade durch (−5 | 5) und (3 | −3) habe ich mit dem Lineal gezeichnet (sie ist y = −x).\n- Abgelesene Schnittpunkte: **S₁ ≈ (−3,6 | 3,6)** und **S₂ ≈ (0,6 | −0,6)**\n\n**D.**\n- Aus den Asymptoten folgt d = 2 und e = 5, also h(x) = a/(x − 2) + 5.\n- Mit (8 | 13): 13 = a/6 + 5, also a/6 = 8 und a = 48.\n- **h(x) = 48/(x − 2) + 5**\n- Probe mit dem unbenutzten Punkt (14 | 9): h(14) = 48/12 + 5 = 4 + 5 = 9. Passt.\n- Der Rand macht die Karte 2 cm breiter und 5 cm höher. Das Foto ist also x − 2 breit und 48/(x − 2) hoch. Breite mal Höhe ergibt den **Flächeninhalt 48 cm²**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten. Die Prüfung „Fotos mit weißem Rand“ ist bestanden und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Rot am gleichen Produkt 36 erkannt, y = 36/x angegeben und Blau mit verschiedenen Produkten ausgeschlossen |\n| **B** | 3 / 3 | Selma widersprochen, f(x) = 36/(x − 3) + 4 und die Verschiebung um 3 nach rechts und 4 nach oben, mit passender Probe |\n| **C** | 3 / 3 | Asymptoten x = −1 und y = 2, Lage der Äste mit dem negativen Zähler begründet, beide Schnittpunkte (−3,6 \\| 3,6) und (0,6 \\| −0,6) |\n| **D** | 3 / 3 | h(x) = 48/(x − 2) + 5 bestimmt, mit dem zweiten Punkt geprüft und den Flächeninhalt 48 cm² gefunden |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. In B zeigt sie zusätzlich, dass Selmas x + 3 bei der 7 cm breiten Karte nur 7,6 cm Höhe liefern würde statt 13 cm. So kann man den Fehler auch direkt widerlegen.\n\nAls Nächstes käme das Lernziel **„Anwendbarkeitsbedingungen prüfen“**: Wann darf man ein Rechenverfahren überhaupt benutzen, und passt das Ergebnis dann zur Sache?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b18abf9-b120-5f97-88b2-474496fa616e",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Anwendbarkeitsbedingungen prüfen\n\nBevor du ein Verfahren benutzt, prüfst du zwei Dinge:\n\n1. **Darf ich so rechnen?** Teilst du zum Beispiel durch einen Term, darf er nicht null sein.\n2. **Passt das Ergebnis zur Sache?** Eine Zeit, Länge oder Anzahl kann etwa nicht einfach negativ sein.\n\n**Kurzes Beispiel:** In $(a-2)\\cdot y = 10$ darfst du nur dann durch $a-2$ teilen, wenn $a \\neq 2$ ist. Den Fall $a=2$ lässt du nicht weg, sondern setzt ihn in die Gleichung **vor** dem Teilen ein: $0\\cdot y = 10$. Dafür gibt es keine Lösung.\n\nJetzt bist du dran:\n\n**Holt das Boot das Floß ein?**\n\nEin Floß treibt mit $5$ Kilometern je Stunde flussabwärts. Ein Boot startet $6$ Kilometer dahinter und kommt in jeder Stunde $x$ Kilometer weit. Nach $t$ Stunden hat es $(x-5)\\cdot t$ Kilometer aufgeholt. Pia schreibt:\n\n$$t=\\frac{6}{x-5}$$\n\n**a)** Durch welchen Term hat Pia geteilt? Welche Bedingungen gehören zu ihrer Formel, eine für die Rechnung und eine für die Sache?\n\n**b)** Unterscheide alle Fälle für $x$ und sag jeweils, was auf dem Fluss geschieht.\n\n**c)** Pia setzt $x=3$ ein und meint: „Es kommt $-3$ heraus, also dauert es $3$ Stunden.“ Was sagst du dazu?\n\nSchreib deine Lösung in deinen eigenen Worten auf. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0a154cbd-1218-4553-835c-a754e9901bba"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Pia hat durch $x-5$ geteilt. Sie kommt von $(x-5)\\cdot t = 6$, denn das Boot muss genau die $6$ km Vorsprung aufholen.\n- Für die Rechnung: $x-5\\neq 0$, also $x\\neq 5$.\n- Für die Sache: $t$ darf nicht negativ sein. Weil $6$ positiv ist, muss dafür $x-5>0$ sein, also $x>5$.\n\n**b)**\n- **$x>5$:** Das Boot ist schneller als das Floß und holt es nach $t=\\frac{6}{x-5}$ Stunden ein. Beispiel: Bei $x=8$ ist $t=2$. Probe: Das Boot fährt $16$ km, das Floß ist bei $6+10=16$ km. Passt.\n- **$x=5$:** In die Gleichung vor dem Teilen eingesetzt: $0\\cdot t=6$. Dafür gibt es keine Lösung. Beide sind gleich schnell, der Abstand bleibt immer $6$ km.\n- **$x<5$:** Das Boot ist langsamer, der Abstand wird immer größer. Die Formel liefert ein negatives $t$, also holt das Boot das Floß nie ein. (Ich nehme $x\\ge 0$ an, weil das Boot flussabwärts hinterherfährt.)\n\n**c)** Das stimmt nicht, man darf das Minus nicht einfach weglassen. Bei $x=3$ ist $t=\\frac{6}{3-5}=-3$. Probe mit $3$ Stunden: Das Boot ist bei $9$ km, das Floß bei $6+15=21$ km. Der Abstand ist also auf $12$ km gewachsen.\n\nDie $-3$ würde nur bedeuten, dass beide $3$ Stunden *vor* dem Start am selben Ort gewesen wären, wenn sie damals schon so gefahren wären. Das Boot startet aber erst jetzt, deshalb holt es das Floß nie ein.",
+   "coach": [
+    "Sehr gut gelöst! **Das Lernziel „Anwendbarkeitsbedingungen prüfen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- Du hast die Bedingung für die Rechnung ($x\\neq 5$) von der für die Sache ($x>5$) getrennt und beide begründet.\n- Den verbotenen Fall $x=5$ hast du in die Gleichung vor dem Teilen eingesetzt und gedeutet.\n- Das negative $t$ hast du mit einer Probe erklärt, statt das Minus wegzulassen.\n- Auch dein Hinweis $x\\ge 0$ ist sinnvoll.\n\nAls Nächstes käme **„Formeln mit Brüchen nach Variablen auflösen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Floß und zum Boot?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "08259bad-eb0c-5bd3-b2a1-b6673f796605",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Erfolg bei „Anwendbarkeitsbedingungen prüfen“ ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis zum nächsten Mal und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Formeln mit Brüchen nach Variablen auflösen\n\nDu kannst schon lineare Gleichungen lösen und mit Bruchtermen rechnen. Jetzt wendest du beides auf Formeln an, in denen fast nur Buchstaben stehen.\n\n**Ein Beispiel:** Eine Linse wirft ein scharfes Bild einer Kerze auf ein Blatt Papier. Dafür gilt\n\n$$\\frac{1}{f}=\\frac{1}{g}+\\frac{1}{b}$$\n\n- $g$: Abstand der Kerze von der Linse\n- $b$: Abstand des Blatts von der Linse\n- $f$: eine feste Zahl, die zur Linse gehört\n\nAlle drei Größen sind positiv. Wir wollen wissen, wo das Blatt stehen muss. Dafür soll $b$ allein auf einer Seite stehen und auf der anderen nicht mehr vorkommen.\n\n**Wie würdest du anfangen?** Schreib deinen ersten Schritt auf und warum du ihn machst. Eine halbe Idee reicht. Wenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann rechne ich es mit dir vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "797ee047-b8dd-45cf-880e-98571a56c690"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde erst die beiden Brüche auf der rechten Seite loswerden bzw. $\\frac{1}{b}$ allein stellen, also auf beiden Seiten $-\\frac{1}{g}$ rechnen: $\\frac{1}{b}=\\frac{1}{f}-\\frac{1}{g}$. So steht das $b$ nur noch auf einer Seite, und danach muss ich die Brüche rechts zusammenfassen und den Kehrwert bilden.",
+   "coach": [
+    "Das ist ein guter Weg. $\\frac{1}{b}$ steht jetzt allein, und du hast schon den Plan für den Rest: erst zusammenfassen, dann den Kehrwert bilden. Wichtig ist diese Reihenfolge, denn den Kehrwert darfst du nur von der ganzen Seite auf einmal nehmen, nicht von jedem Bruch einzeln.\n\n**Führ deinen Plan jetzt zu Ende:**\n\n1. Fasse $\\frac{1}{f}-\\frac{1}{g}$ zu einem Bruch zusammen und bilde dann den Kehrwert, sodass $b=\\dots$ dasteht.\n2. Nenne zu jedem Schritt kurz den Grund.\n3. Überlege: Wann darfst du den Kehrwert überhaupt bilden? Gibt es einen Wert von $g$, bei dem das nicht geht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zusammenfassen und Kehrwert**\n\n$$\\frac{1}{b}=\\frac{1}{f}-\\frac{1}{g}$$\n\nDer Hauptnenner ist $f\\cdot g$. Ich erweitere den ersten Bruch mit $g$ und den zweiten mit $f$, weil man nur Brüche mit gleichem Nenner subtrahieren kann:\n\n$$\\frac{1}{b}=\\frac{g}{fg}-\\frac{f}{fg}=\\frac{g-f}{fg}$$\n\nJetzt steht auf beiden Seiten genau ein Bruch. Wenn zwei Zahlen gleich sind (und nicht 0), sind auch ihre Kehrwerte gleich:\n\n$$b=\\frac{fg}{g-f}$$\n\n**2. Wann geht das?**\n\nDen Kehrwert darf ich nur bilden, wenn die Seite nicht 0 ist, weil man nicht durch 0 teilen kann. $\\frac{g-f}{fg}$ ist 0, wenn $g=f$ ist. Dann wäre $\\frac{1}{b}=0$, und so ein $b$ gibt es nicht. Also muss $g\\neq f$ sein. Wenn die Kerze genau im Abstand $f$ steht, gibt es also kein scharfes Bild.\n\nWeil $b$ positiv sein soll und $fg$ positiv ist, muss auch $g-f>0$ sein, also $g>f$.\n\n**Probe mit Zahlen:** Für $f=2$ und $g=6$ ist $b=\\frac{12}{4}=3$. Dann ist $\\frac{1}{6}+\\frac{1}{3}=\\frac{1}{2}=\\frac{1}{f}$, das stimmt.",
+   "coach": [
+    "Alles richtig. Du hast auf einen Hauptnenner erweitert, erst dann den Kehrwert der ganzen Seite gebildet und jeden Schritt begründet. Auch die Bedingungen $g\\neq f$ und $g>f$ sind gut erklärt, und deine Probe passt. Diese Aufgabe ist damit gelöst.\n\nEines möchte ich noch sehen: In der Linsenformel kam das gesuchte $b$ nur an einer Stelle vor. Oft steht die gesuchte Größe aber an zwei Stellen.\n\n**Neue Situation:** Für den bestmöglichen Wirkungsgrad $\\eta$ (sprich „eta“) einer Wärmekraftmaschine gilt\n\n$$\\eta=\\frac{T_1-T_2}{T_1}$$\n\nDabei ist $T_1$ die Temperatur der heißen Seite und $T_2$ die der kalten Seite, beide in Kelvin, also positiv. Außerdem ist $T_1>T_2$.\n\n**Löse die Formel nach $T_1$ auf.** Begründe deine Schritte und gib an, welche Bedingung du dabei brauchst und warum sie hier erfüllt ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Umformen**\n\n$$\\eta=\\frac{T_1-T_2}{T_1}$$\n\n1. Ich multipliziere mit $T_1$, damit der Bruch wegfällt. Das darf ich, weil $T_1>0$ ist, also nicht 0:\n$$\\eta\\cdot T_1=T_1-T_2$$\n\n2. $T_1$ steht jetzt an zwei Stellen. Ich bringe beide auf eine Seite, indem ich $-\\eta T_1$ und $+T_2$ rechne:\n$$T_2=T_1-\\eta T_1$$\n\n3. Ich klammere $T_1$ aus, damit es nur noch einmal vorkommt:\n$$T_2=T_1\\cdot(1-\\eta)$$\n\n4. Ich teile durch $(1-\\eta)$:\n$$T_1=\\frac{T_2}{1-\\eta}$$\n\n**Bedingung**\n\nFür den letzten Schritt muss $1-\\eta\\neq 0$ sein, also $\\eta\\neq 1$. Das ist hier erfüllt, denn man kann die Formel auch so schreiben:\n$$\\eta=\\frac{T_1}{T_1}-\\frac{T_2}{T_1}=1-\\frac{T_2}{T_1}$$\n\nWeil $T_1$ und $T_2$ positiv sind, ist $\\frac{T_2}{T_1}>0$ und damit $\\eta<1$. Wegen $T_1>T_2$ ist außerdem $\\eta>0$. Also ist $1-\\eta$ positiv, und $T_1$ kommt auch positiv heraus.\n\n**Probe:** Mit $T_1=500$ und $T_2=300$ ist $\\eta=\\frac{200}{500}=0{,}4$. Rückwärts ergibt sich $T_1=\\frac{300}{0{,}6}=500$, das stimmt.",
+   "coach": [
+    "Das war sehr sauber. Du hast $T_1$ zuerst aus dem Nenner geholt, dann beide Stellen auf eine Seite gebracht und ausgeklammert, sodass $T_1$ nur noch einmal vorkommt. Besonders stark war deine Begründung, warum $1-\\eta$ nicht null sein kann: Du hast nicht nur die Bedingung genannt, sondern auch gezeigt, dass sie hier immer erfüllt ist. Auch die Probe stimmt.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, **„Formeln mit Brüchen nach Variablen auflösen“**, und es ist gespeichert.\n\nAls Nächstes käme **„Bruchgleichungen lösen und als Schnittprobleme deuten“**: Dort löst du Gleichungen mit $x$ im Nenner und siehst, was die Lösung mit Graphen zu tun hat. **Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum Umstellen von Formeln?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a154cbd-1218-4553-835c-a754e9901bba",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bruchgleichungen lösen und als Schnittprobleme deuten\n\nBisher hast du Formeln umgestellt. Jetzt steht die Unbekannte $x$ im Nenner, und du rechnest ihren Wert aus.\n\n**Die Situation:** Ein Boot fährt in stillem Wasser $x$ Kilometer je Stunde, der Fluss strömt mit $1$ Kilometer je Stunde. Bei welchem Bootstempo dauern $6$ Kilometer gegen die Strömung genauso lang wie $9$ Kilometer mit ihr?\n\nDas führt auf diese **Bruchgleichung**:\n\n$$\\frac{6}{x-1}=\\frac{9}{x+1}$$\n\n**Probier es selbst:**\n\n1. Welche Zahlen darfst du für $x$ nicht einsetzen, und warum?\n2. Löse die Gleichung und mach eine Probe.\n3. Eine Vermutung reicht hier: Zeichnet man $y=\\frac{6}{x-1}$ und $y=\\frac{9}{x+1}$ als Graphen, was hat deine Lösung damit zu tun?\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verbotene Zahlen**\n\n$x\\neq 1$ und $x\\neq -1$, weil sonst einer der Nenner $x-1$ oder $x+1$ null wird und man nicht durch 0 teilen kann. In der Situation muss sogar $x>1$ sein, sonst kommt das Boot gegen die Strömung nicht voran.\n\n**2. Lösen**\n\n$$\\frac{6}{x-1}=\\frac{9}{x+1}$$\n\nIch multipliziere mit $(x-1)(x+1)$. Das darf ich, weil beides nicht 0 ist:\n\n$$6(x+1)=9(x-1)$$\n$$6x+6=9x-9$$\n$$15=3x$$\n$$x=5$$\n\n$5$ ist keine verbotene Zahl. Das Boot muss also $5$ km/h fahren.\n\n**Probe:** links $\\frac{6}{4}=1{,}5$, rechts $\\frac{9}{6}=1{,}5$. Das stimmt, beide Strecken dauern 1,5 Stunden.\n\n**3. Vermutung zu den Graphen**\n\nIch vermute, dass sich die beiden Graphen bei $x=5$ schneiden, und zwar im Punkt $S(5\\,|\\,1{,}5)$. Dort haben beide Terme denselben Wert, also ist die Lösung der Gleichung die $x$-Koordinate des Schnittpunkts.",
+   "coach": [
+    "Alles richtig. Du hast die verbotenen Zahlen vor dem Rechnen bestimmt, die Gleichung gelöst, die Lösung geprüft und den Zusammenhang mit dem Schnittpunkt richtig erklärt. Deine Vermutung stimmt genau: Bei $x=5$ haben beide Terme den Wert $1{,}5$, also liegt $S(5\\,|\\,1{,}5)$ auf beiden Graphen. Auch dein Hinweis, dass in der Situation $x>1$ sein muss, ist gut.\n\n**Neue Gleichung:**\n\n$$\\frac{3x}{x-4}=2+\\frac{12}{x-4}$$\n\n1. Gib die Definitionsmenge an und löse die Gleichung.\n2. Was bedeutet dein Ergebnis für die Graphen von $y=\\dfrac{3x}{x-4}$ und $y=2+\\dfrac{12}{x-4}$? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Definitionsmenge und Lösung**\n\nDer Nenner $x-4$ darf nicht 0 sein, also $D=\\mathbb{R}\\setminus\\{4\\}$.\n\nIch multipliziere mit $(x-4)$, das ist für $x\\neq 4$ nicht 0:\n\n$$3x=2(x-4)+12$$\n$$3x=2x+4$$\n$$x=4$$\n\nAber $4$ ist gerade die verbotene Zahl und gehört nicht zu $D$. Deshalb hat die Gleichung **keine Lösung**: $L=\\{\\,\\}$.\n\n**2. Bedeutung für die Graphen**\n\nDie beiden Graphen haben keinen Schnittpunkt. Ein Schnittpunkt wäre eine Stelle, an der beide Terme definiert sind und denselben Wert haben, und so eine Stelle gibt es nicht. Bei $x=4$ haben beide Graphen eine Lücke bzw. eine senkrechte Asymptote.\n\n**Kontrolle:** Den linken Term kann ich umschreiben:\n\n$$\\frac{3x}{x-4}=\\frac{3(x-4)+12}{x-4}=3+\\frac{12}{x-4}$$\n\nRechts steht $2+\\frac{12}{x-4}$. Der linke Graph liegt also überall genau um 1 höher als der rechte, deshalb können sie sich nie treffen.",
+   "coach": [
+    "Sehr gut gelöst. Du hast erkannt, dass $4$ eine **Scheinlösung** ist, also $L=\\{\\,\\}$, und daraus richtig gefolgert, dass sich die Graphen nirgends schneiden. Deine Kontrolle ist besonders elegant: Der linke Term ist $3+\\frac{12}{x-4}$ und liegt damit überall genau um $1$ über dem rechten.\n\nNach meiner Einschätzung beherrschst du auch das Lernziel **„Bruchgleichungen lösen und als Schnittprobleme deuten“**, und es ist gespeichert.\n\nAus diesem Abschnitt ist jetzt **1 Lernkarte fällig**. Die wäre als Erstes dran. Danach stehen weitere Themen zur Wahl, zum Beispiel die Prüfung „Strom an der Gabelung“, die gut an das eben Gelernte anschließt.\n\n**Ist es okay, mit der Lernkarte weiterzumachen, oder möchtest du noch eine Frage zu Bruchgleichungen klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "797ee047-b8dd-45cf-880e-98571a56c690",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4e8c0929-1702-5d06-8f23-2c4069306b59"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus diesem Abschnitt ist **1 Lernkarte fällig**. Übe sie in der Kartenansicht: Überleg dir erst selbst die Antwort, deck sie dann auf und bewerte dich.\n\nSag mir Bescheid, wenn du fertig bist, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "2098577e-dad4-5ee7-a61c-dd673c7e7304",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 55,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfung zum Abschnitt gestartet, hier ist sie.\n\nDein aktives Lernziel: Strom an der Gabelung\n\nDas funktioniert wie eine Klassenarbeit. Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen. Es sind höchstens **15 Punkte** erreichbar.\n\n---\n\n### Strom an der Gabelung\n\nEin elektrischer Strom teilt sich an einer Gabelung auf zwei Drähte auf. Wie stark ein Draht den Strom bremst, sagt eine positive Zahl. Ist sie beim ersten Draht $a$ und beim zweiten $b$, fließt durch den ersten Draht der Anteil $p$ des Stroms:\n\n$$p=\\frac{b}{a+b}$$\n\n**A.** Löse die Formel nach $b$ auf und schreib alle Zeilen auf. Wenn du beide Seiten mit einem Term malnimmst oder durch einen Term teilst, begründe, warum das erlaubt ist. Die anderen Schritte brauchst du nicht zu begründen.\n\n**B.** Den zweiten Draht darf man aussuchen, den ersten nicht. Für welche Werte von $p$ gibt es einen passenden zweiten Draht? Erkläre an deiner Formel, was bei den anderen Werten herauskommt. Negative Werte von $p$ brauchst du nicht zu betrachten.\n\n**C.** In einem Gerät stellt man $x$ an einem Regler ein. Durch den ersten Draht fließen dann $\\dfrac{18}{x+3}$ Ampere, durch den zweiten $\\dfrac{5}{x-1}$ Ampere. Ampere ist die Einheit für die Stärke des Stroms. Bei welchem $x$ fließt durch den ersten Draht doppelt so viel wie durch den zweiten? Löse das mit einer Gleichung. Welche Zahlen darf man in sie nicht einsetzen?\n\n**D.** Deine Lösung aus C kann man auch an zwei Graphen ablesen. Welche zwei Graphen sind das, und woran erkennt man dort die Lösung? Nenne den Punkt mit beiden Koordinaten.\n\n**E.** Mika löst eine andere Gleichung:\n\n$$\\begin{aligned}\\frac{x}{x-7}&=\\frac{7}{x-7}+2\\\\x&=7+2(x-7)\\\\7&=x\\end{aligned}$$\n\nDann schreibt Mika: „Probe: $7=7+2\\cdot0$, das stimmt. Also ist $7$ die Lösung.“ Beurteile die Probe und das Ergebnis.\n\n---\n\nBei Begründungen genügen Stichworte. Einen Bruch kannst du als (Zähler)/(Nenner) eintippen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4e8c0929-1702-5d06-8f23-2c4069306b59"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4e8c0929-1702-5d06-8f23-2c4069306b59"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ab17678-bba7-4e6b-9aff-5a909e24d40e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nach $b$ auflösen**\n\n$$p=\\frac{b}{a+b}$$\n\nIch multipliziere mit $(a+b)$. Das ist erlaubt, weil $a>0$ und $b>0$ sind, also $a+b>0$ und damit nicht 0.\n\n$$p\\cdot(a+b)=b$$\n$$pa+pb=b$$\n$$pa=b-pb$$\n$$pa=b\\cdot(1-p)$$\n\nIch teile durch $(1-p)$. Das ist erlaubt, weil $b<a+b$ ist und deshalb $p<1$, also $1-p\\neq 0$.\n\n$$b=\\frac{pa}{1-p}$$\n\n**B. Für welche $p$ gibt es einen zweiten Draht?**\n\nEs muss $b>0$ sein. Das geht genau für $0<p<1$, denn dann sind Zähler $pa$ und Nenner $1-p$ beide positiv.\n\n- $p=0$: Es kommt $b=0$ heraus. Das ist keine positive Zahl, also gibt es keinen passenden Draht.\n- $p=1$: Der Nenner $1-p$ ist 0, die Formel liefert nichts. Die Zeile davor wäre $a=b\\cdot 0=0$, das widerspricht $a>0$.\n- $p>1$: Der Zähler ist positiv und der Nenner negativ, also wird $b$ negativ. So einen Draht gibt es nicht.\n\n**C. Regler**\n\nVerboten sind $x=-3$ und $x=1$, weil dann ein Nenner 0 ist.\n\nDer erste Strom soll doppelt so groß sein wie der zweite:\n\n$$\\frac{18}{x+3}=2\\cdot\\frac{5}{x-1}=\\frac{10}{x-1}$$\n\nIch multipliziere mit $(x+3)(x-1)$, was für die erlaubten $x$ nicht 0 ist:\n\n$$18(x-1)=10(x+3)$$\n$$18x-18=10x+30$$\n$$8x=48$$\n$$x=6$$\n\nProbe: Erster Draht $\\frac{18}{9}=2$ Ampere, zweiter Draht $\\frac{5}{5}=1$ Ampere. $2$ ist das Doppelte von $1$, das stimmt.\n\n**D. Graphen**\n\nDie zwei Graphen sind $y=\\frac{18}{x+3}$ und $y=\\frac{10}{x-1}$ (also das Doppelte vom zweiten Strom). Die Lösung ist die $x$-Koordinate ihres Schnittpunkts. Der Punkt ist $S(6\\,|\\,2)$.\n\n**E. Mikas Rechnung**\n\nDie Probe ist falsch gemacht. Mika hat in die Gleichung nach dem Malnehmen eingesetzt und nicht in die ursprüngliche. In der ursprünglichen Gleichung wird für $x=7$ der Nenner $x-7=0$, also steht dort $\\frac{7}{0}$, und das ist nicht definiert.\n\nDas Malnehmen mit $(x-7)$ ist nur für $x\\neq 7$ erlaubt. $7$ gehört nicht zur Definitionsmenge $D=\\mathbb{R}\\setminus\\{7\\}$ und ist eine Scheinlösung. Die Gleichung hat also keine Lösung: $L=\\{\\,\\}$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Nach meiner Einschätzung hast du die Prüfung **„Strom an der Gabelung“** gemeistert, und sie ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Nach $b$ auflösen | 3 / 3 | Alle Zeilen da, $b$ sauber ausgeklammert, Malnehmen und Teilen begründet. |\n| **B** Passende Werte für $p$ | 3 / 3 | $0<p<1$, und die Fälle $p=0$, $p=1$ und $p>1$ einzeln erklärt. |\n| **C** Regler | 3 / 3 | Das Doppelte auf der richtigen Seite, $x=6$, verbotene Zahlen $-3$ und $1$, mit Probe. |\n| **D** Graphen | 3 / 3 | Beide Graphen passend zur Gleichung und $S(6\\,|\\,2)$. |\n| **E** Mikas Probe | 3 / 3 | Fehler der Probe erkannt, $7$ als Scheinlösung verworfen, $L=\\{\\,\\}$. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt damit überein. Bei D wäre auch das Paar $y=\\frac{9}{x+3}$ und $y=\\frac{5}{x-1}$ mit dem Punkt $(6\\,|\\,1)$ richtig gewesen, weil man die Gleichung vorher durch $2$ teilen kann. Die Graphen der beiden Ströme selbst, $y=\\frac{18}{x+3}$ und $y=\\frac{5}{x-1}$, schneiden sich dagegen nicht bei $x=6$. Du hast richtig den verdoppelten zweiten Strom genommen.\n\nAls Nächstes kommt **„Laplace-Experimente auswerten“**, also der Einstieg in Wahrscheinlichkeiten. **Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+      "expectedStateVersion": 57,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e8c0929-1702-5d06-8f23-2c4069306b59",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ab17678-bba7-4e6b-9aff-5a909e24d40e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ab17678-bba7-4e6b-9aff-5a909e24d40e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 11.1
+   }
+  }
+ ]
+}

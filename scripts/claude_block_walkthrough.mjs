@@ -506,7 +506,9 @@ function reportedScores(text, maxPoints) {
       const explicit = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)?-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
       // "Du hast den Faktor 6 aus 90 : 15 hergeleitet" retells a calculation, and "Du hast 3 von 4 Proben erkannt" counts samples.
       // "Du hast 492/41 = 12 Ketten berechnet" states an equation; only "11/12 = 92 %" converts a mark.
-      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && (/^\s*(?:[:·×*+]\s*\d|(?:[=≈]|\\approx)\s*\d[\d.,]*(?!\d)(?!\s*(?:\\?%|Prozent|percent)))/iu.test(after)
+      // The result can be a fraction of its own: "Du hast 10 von 30 = 1/3 berechnet", in a table row already reduced to F.
+      const rest = clause.slice(match.index + match[0].length).replace(/[()]/gu, ' ')
+      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && (/^\s*(?:[:·×*+]\s*\d|(?:[=≈]|\\approx)\s*(?:F(?!\p{L})|\d[\d.,]*(?!\d)(?!\s*(?:\\?%|Prozent|percent))))/iu.test(rest)
         || (number(match[2]) !== maxPoints && /^\s*(?!(?:Punkt|point|erreicht|erzielt|bekommen|geschafft|bestanden|nicht|passed|failed|earned|scored)[a-z]*\b)\p{L}{3,}/iu.test(after)))) continue
       // An equation in the explanation can have the same denominator as the point scale.
       if (!explicit && /[=<>≠≤≥]\s*$/u.test(before)) continue
