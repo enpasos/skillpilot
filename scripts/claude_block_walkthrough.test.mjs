@@ -1367,6 +1367,6 @@ test('a closing task of words needs a worked hand-in and stays free of its solut
 })
 
 test('a detached run and the backend command keep the settings they read, and nothing else of the environment passes', () => {
-  const settings = { PATH: '/bin', SKILLPILOT_CLAUDE_CLI: '/opt/claude', POSTGRES_HOST: '127.0.0.1', POSTGRES_PORT: '55432' }
+  const settings = { PATH: '/bin', SKILLPILOT_CLAUDE_CLI: '/opt/claude', SKILLPILOT_E2E_PORT: '18082', POSTGRES_HOST: '127.0.0.1', POSTGRES_PORT: '55432' }
   assert.deepEqual(programEnvironment({ ...settings, POSTGRES_USER: '', LD_LIBRARY_PATH: '/lib', OTHER: 'x' }), settings)
 })

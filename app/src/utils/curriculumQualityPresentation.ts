@@ -10,18 +10,19 @@ export type MaturityLevel = typeof maturityOrder[number]
 export const isMaturityLevel = (value: unknown): value is MaturityLevel =>
   maturityOrder.includes(value as MaturityLevel)
 
-// The colour identifies the level in both themes. Evidence is shown separately.
+// The colour identifies the level in both themes, in even steps from white (M0) to dark green (M9).
+// Evidence is shown separately.
 export const maturityClass: Record<MaturityLevel | 'M8' | 'M9', string> = {
-  M0: 'border-[#cbd5d0] bg-[#f1f4f2] text-[#33413a] dark:border-[#57635d] dark:bg-[#242b27] dark:text-[#e2e9e5]',
-  M1: 'border-[#a7d7b6] bg-[#e2f6e8] text-[#123d27]',
-  M2: 'border-[#89c99e] bg-[#c4edcf] text-[#123d27]',
-  M3: 'border-[#6fbd8b] bg-[#a1dfb5] text-[#103620]',
-  M4: 'border-[#51a972] bg-[#79cd97] text-[#0b301c]',
-  M5: 'border-[#338854] bg-[#50b478] text-[#082819]',
-  M6: 'border-[#16683b] bg-[#21804b] text-[#ffffff] dark:border-[#70be8e]',
-  M7: 'border-[#0f5132] bg-[#16633c] text-[#ffffff] dark:border-[#60ac7e]',
-  M8: 'border-[#083923] bg-[#0b442b] text-[#ffffff] dark:border-[#52966e]',
-  M9: 'border-[#02150c] bg-[#042818] text-[#ffffff] dark:border-[#8fd0a8]',
+  M0: 'border-[#b9cfc0] bg-[#ffffff] text-[#0a2417]',
+  M1: 'border-[#a0c9aa] bg-[#d5f7dd] text-[#0a2417]',
+  M2: 'border-[#7cbb8e] bg-[#aeeabf] text-[#0a2417]',
+  M3: 'border-[#57ab73] bg-[#87daa1] text-[#0a2417]',
+  M4: 'border-[#2e9e5c] bg-[#5ec783] text-[#0a2417]',
+  M5: 'border-[#018646] bg-[#38b169] text-[#0a2417]',
+  M6: 'border-[#045b2e] bg-[#168549] text-[#ffffff] dark:border-[#70be8e]',
+  M7: 'border-[#014622] bg-[#106e3b] text-[#ffffff] dark:border-[#60ac7e]',
+  M8: 'border-[#013116] bg-[#0c582e] text-[#ffffff] dark:border-[#52966e]',
+  M9: 'border-[#001e0b] bg-[#084222] text-[#ffffff] dark:border-[#8fd0a8]',
 }
 
 const criteria = {

@@ -218,6 +218,14 @@ such as the component-only tool offered to the model or the reverse, differs
 although its title and inputs are unchanged. `backend start` prints whether
 they are equal, and `run` fails before the first scenario when they differ.
 
+Several working copies on one computer can each run a test backend at the same
+time. Give each its own port with `SKILLPILOT_E2E_PORT`, for example
+`SKILLPILOT_E2E_PORT=18082`, and its own database with `POSTGRES_DB`, and keep
+both set for every command of that working copy, `run` and `backend stop`
+included. Without the variable the port is 18080. `backend stop` refuses to
+stop a program that this working copy did not start. The port belongs to the
+run, not to the evidence, so a record looks the same on every port.
+
 The test backend never touches the `public` schema of the local database and
 never port 8080. Its OAuth client secret and connector secrets are generated
 at every start and exist only in `tmp/claude-plugin-e2e/backend/`. `bootRun`

@@ -1836,7 +1836,7 @@ function batchArguments(args) {
 
 /** The environment of this program's own processes, a detached run and the backend command: also the settings they read. */
 export function programEnvironment(environment = process.env) {
-  const settings = ['SKILLPILOT_CLAUDE_CLI', 'POSTGRES_HOST', 'POSTGRES_PORT', 'POSTGRES_DB', 'POSTGRES_USER', 'POSTGRES_PASSWORD']
+  const settings = ['SKILLPILOT_CLAUDE_CLI', 'SKILLPILOT_E2E_PORT', 'POSTGRES_HOST', 'POSTGRES_PORT', 'POSTGRES_DB', 'POSTGRES_USER', 'POSTGRES_PASSWORD']
   return childEnvironment(environment, Object.fromEntries(settings.filter(key => environment[key]).map(key => [key, environment[key]])))
 }
 
