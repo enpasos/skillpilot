@@ -119,8 +119,8 @@
     inHeader.textContent = `${scene.map ? 'Your learning map' : 'Linear Algebra'} · Vector arithmetic refresher`
     number.style.display = ''
     number.textContent = scene.number ?? scene.caption + 1
-    text.textContent = captions[scene.caption]
-    note.textContent = lessonNote
+    text.textContent = scene.text ?? captions[scene.caption]
+    note.textContent = scene.note ?? lessonNote
     if (scene.map) showMap(scene.map, scene.ring)
     else showCards(scene.cards)
   }
