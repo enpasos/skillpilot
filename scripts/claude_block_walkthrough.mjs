@@ -504,6 +504,8 @@ function reportedScores(text, maxPoints) {
       if (!/(?:Punkt|point)/iu.test(match[0]) && /(?<!\p{L})(?:(?:Lern|Teil)?ziele?n?|Bausteine?n?|(?:Lern)?karten?|goals?|blocks?|(?:flash)?cards?)(?!\p{L})(?:\s+(?!Punkt|point)\p{L}+){0,3}\s*:?\s*$/iu.test(before) && /\(\s*$/u.test(prefix)) continue
       // "Das Ergebnis 49 von 260 ist hervorgehoben" counts trials of the task: a complete paper has at most 120 points, no exam more than 150.
       if (match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) > 150) continue
+      // "Damit hast du alle vier Aufgaben der Abschlussarbeit mit 60 von 60 Punkten geschafft" adds up the whole paper after its last task.
+      if (match[2] !== undefined && number(match[2]) > maxPoints && /(?:(?:Abschluss|Abitur)(?:arbeit|klausur|prüfung)|(?:ganze[nr]?|gesamte[nr]?)\s+(?:Arbeit|Klausur)|(?:complete|whole|entire|final)\s+paper)(?!\p{L})/iu.test(before + after)) continue
       // "Schutzpunkte (3/3)" and "Messergebnis (3/3)" name a part of the task, "Gesamtpunkte" and "Endergebnis" the whole.
       const explicit = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)?-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
       // "Du hast den Faktor 6 aus 90 : 15 hergeleitet" retells a calculation, and "Du hast 3 von 4 Proben erkannt" counts samples.
