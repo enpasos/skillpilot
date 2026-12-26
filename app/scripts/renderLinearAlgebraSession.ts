@@ -10,9 +10,10 @@ import { chromium, type Browser, type Page } from 'playwright'
 // Builds from tools/demo-video/assets/quickstart/linear-algebra-session.html the
 // recording of the README, the silent English walkthrough with its poster and
 // captions, and the chat picture of the written quickstart; and from
-// repository-preview.html beside it the preview picture of the repository, which
-// is uploaded in the settings on GitHub. Run it from app/ after
-// captureQuickstartImages.ts and name the day of the edition:
+// repository-preview.html beside it the picture of the next step in the README
+// and the preview picture of the repository, which is uploaded in the settings
+// on GitHub. Run it from app/ after captureQuickstartImages.ts and name the day
+// of the edition:
 // npx tsx scripts/renderLinearAlgebraSession.ts 2026-12-26
 // It needs ffmpeg and the typeface Lato (Debian and Ubuntu: fonts-lato). Enter
 // the printed addresses in src/config/quickstartVideo.ts. A published file
@@ -43,6 +44,9 @@ interface Scene {
   step?: Step
   number?: number
   caption?: number
+  /** Replace the wording of the caption and of the note below it. */
+  text?: string
+  note?: string
   cards?: string[]
   map?: 'before' | 'after'
   ring?: 'mastered' | 'next'
@@ -145,8 +149,12 @@ async function film(page: Page, scenes: Scene[], name: string) {
 
 const browser = await chromium.launch()
 try {
-  // The README shows the lesson as an animated picture, which plays without a click.
-  const recording = await film(await openPage(browser, 'linear-algebra-session', 1000, 625, 1.2), lesson, 'recording')
+  // The README shows the lesson as an animated picture, which plays without a click. It presents
+  // SkillPilot with any coach, so its first caption names none. The note says who took part.
+  const note = 'Excerpt from a recorded test session, set in our own layout · Claude as the coach, a simulated learner, waiting time cut'
+  const [explanation, ...rest] = lesson.map((scene) => ({ ...scene, note }))
+  const recording = await film(await openPage(browser, 'linear-algebra-session', 1000, 625, 1.2),
+    [{ ...explanation, text: 'The coach explains one small step' }, ...rest], 'recording')
   await mkdir(repositoryPath('docs/readme'), { recursive: true })
   ffmpeg(...recording.input, '-vf', 'split[a][b];[a]palettegen=max_colors=200:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle',
     '-vsync', 'vfr', '-loop', '0', repositoryPath('docs/readme/learning-session.en.gif'))
@@ -180,8 +188,11 @@ try {
   for (const target of ['docs/quickstart', 'app/public']) webp(chatPicture, repositoryPath(`${target}/quickstart-chat.en.webp`), '-lossless', '1', '-compression_level', '6')
   console.log('quickstart-chat.en.webp')
 
-  const preview = await openPage(browser, 'repository-preview', 1280, 640, 1)
-  await preview.screenshot({ path: repositoryPath('docs/readme/social-preview.png') })
+  const nextStep = join(scratch, 'next-step.png')
+  await (await openPage(browser, 'repository-preview', 1280, 1000, 2)).locator('#next-step').screenshot({ path: nextStep })
+  webp(nextStep, repositoryPath('docs/readme/next-step.en.webp'), '-lossless', '1', '-compression_level', '6')
+  console.log('docs/readme/next-step.en.webp')
+  await (await openPage(browser, 'repository-preview', 1280, 1000, 1)).locator('#preview').screenshot({ path: repositoryPath('docs/readme/social-preview.png') })
   console.log('docs/readme/social-preview.png')
 } finally {
   await browser.close()
