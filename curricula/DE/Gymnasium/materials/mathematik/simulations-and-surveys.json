@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "6bf1f69b-a98d-5bda-b7fa-e9258be3b69e",
+      "de": {
+        "title": "Viermal dasselbe hintereinander",
+        "prompt": "Noah wirft zehnmal eine Münze und schreibt K für Kopf und Z für Zahl auf: K Z K Z Z K K K K Z. Seine Freundin sagt: „Viermal hintereinander dasselbe? Das kommt bei einer fairen Münze fast nie vor.“ Wir fragen also: Wie oft kommt bei zehn Würfen irgendwo mindestens viermal hintereinander dasselbe vor?\n\na) Plane eine Simulation dazu. Was ist ein Durchgang, und wann zählt er?\n\nb) Hier sind fünf Durchgänge eines Programms. Welche zählen?\n\n| Durchgang | Würfe |\n|---:|---|\n| $1$ | Z K K Z Z K K Z K K |\n| $2$ | Z Z K K Z Z Z K Z Z |\n| $3$ | K K K Z Z K Z K Z Z |\n| $4$ | K Z Z Z Z Z K K Z Z |\n| $5$ | K K K Z Z Z Z K K K |\n\nc) Nach $50$ Durchgängen zählten $26$, nach $5\\,000$ waren es $2\\,356$. Beantworte die Frage. Was sagst du zu Noahs Freundin?\n\nd) Jetzt geht es um mindestens fünfmal hintereinander dasselbe. Ein Mitschüler schlägt vor, dafür in jedem Durchgang zwölfmal zu werfen. Was hältst du davon?",
+        "hint": "Ein Durchgang muss genau das nachspielen, was Noah gemacht hat.",
+        "solution": "a) Ein Durchgang besteht aus zehn Würfen mit einer Münze, so wie bei Noah. Er zählt, wenn irgendwo mindestens viermal hintereinander Kopf oder mindestens viermal hintereinander Zahl kommt. Davon macht man sehr viele und berechnet den Anteil der Durchgänge, die zählen.\n\nb) Es zählen Durchgang $4$ mit fünfmal Zahl hintereinander und Durchgang $5$ mit viermal Zahl hintereinander. In den anderen kommt höchstens dreimal hintereinander dasselbe vor.\n\nc) Am besten eignet sich die lange Reihe: $\\frac{2\\,356}{5\\,000}\\approx0{,}47$. So etwas passiert also ungefähr in jeder zweiten Reihe von zehn Würfen. Noahs Folge ist ganz normal. Der Anteil $\\frac{26}{50}=0{,}52$ passt dazu, schwankt bei so wenigen Durchgängen aber noch stärker.\n\nd) Das passt nicht. Gefragt ist weiter nach zehn Würfen. Ändern muss sich nur, was zählt: jetzt ein Durchgang mit mindestens fünfmal hintereinander demselben. Mit zwölf Würfen beantwortet man eine andere Frage.",
+        "evidenceCriteria": [
+          "Lege einen Durchgang aus zehn Würfen fest und sage, wann er zählt.",
+          "Erkenne die beiden Durchgänge, die zählen.",
+          "Beantworte die Frage mit dem Anteil aus den vielen Durchgängen und widersprich damit der Freundin.",
+          "Unterscheide, was ein Durchgang ist und was gezählt wird."
+        ]
+      },
+      "en": {
+        "title": "Four the same in a row",
+        "prompt": "Noah tosses a coin ten times and writes H for heads and T for tails: H T H T T H H H H T. His friend says: “Four the same in a row? With a fair coin that almost never happens.” So we ask: how often do ten tosses contain at least four the same in a row somewhere?\n\na) Plan a simulation for this. What is one run, and when does it count?\n\nb) Here are five runs from a program. Which of them count?\n\n| Run | Tosses |\n|---:|---|\n| $1$ | T H H T T H H T H H |\n| $2$ | T T H H T T T H T T |\n| $3$ | H H H T T H T H T T |\n| $4$ | H T T T T T H H T T |\n| $5$ | H H H T T T T H H H |\n\nc) After $50$ runs, $26$ had counted, and after $5\\,000$ runs it was $2\\,356$. Answer the question. What do you say to Noah’s friend?\n\nd) Now the question is about at least five the same in a row. A classmate suggests tossing the coin twelve times in each run for this. What do you think of that?",
+        "hint": "One run must act out exactly what Noah did.",
+        "solution": "a) One run consists of ten tosses of a coin, just like Noah’s. It counts if somewhere there are at least four heads in a row or at least four tails in a row. You do very many runs and work out the proportion of runs that count.\n\nb) Run $4$ counts, with five tails in a row, and run $5$ counts, with four tails in a row. In the others there are at most three the same in a row.\n\nc) The long series is the best one to use: $\\frac{2\\,356}{5\\,000}\\approx0.47$. So this happens in about every second series of ten tosses. Noah’s sequence is quite normal. The proportion $\\frac{26}{50}=0.52$ agrees with this, but with so few runs it still varies more.\n\nd) This does not fit. The question is still about ten tosses. Only what counts has to change: now a run with at least five the same in a row. With twelve tosses you answer a different question.",
+        "evidenceCriteria": [
+          "Decide on ten tosses for one run and say when it counts.",
+          "Recognise the two runs that count.",
+          "Answer the question with the proportion from the many runs and use it to disagree with the friend.",
+          "Distinguish between what one run is and what is counted."
+        ]
+      }
+    },
+    {
+      "goalId": "8965dbd2-ec7f-5f29-b10b-373f973c2446",
+      "de": {
+        "title": "Zettel in der Bücherei",
+        "prompt": "Eine Stadtbücherei hat $3\\,000$ Mitglieder. Sie will wissen, ob sie ihre Öffnungszeiten ändern soll. Jemand schlägt vor, am Dienstagvormittag Zettel an die Ausleihe zu legen. Darauf steht: „Sind Sie mit unseren guten Öffnungszeiten zufrieden?“ Zum Ankreuzen gibt es „ja“, „meistens“ und „geht so“.\n\na) Wen erreicht diese Umfrage nicht? Warum ist das gerade bei dieser Frage schlimm?\n\nb) Was stört an der Frage und an den Antworten? Schreibe eine Frage mit Antworten, mit der die Bücherei wirklich etwas anfangen kann.\n\nc) Die Bücherei will $150$ Mitglieder fragen. Wie soll sie diese auswählen? Wie viel Prozent aller Mitglieder sind das?\n\nd) Von $150$ ausgelosten Mitgliedern wünschen sich $60$, dass samstags geöffnet ist. Was darf die Bücherei daraus schließen, und was nicht?",
+        "hint": "Stell dir jemanden vor, dem die Öffnungszeiten gar nicht passen. Findet dieser Mensch einen der Zettel?",
+        "solution": "a) Am Dienstagvormittag fehlen vor allem Menschen, die dann arbeiten oder in der Schule sind. Gerade ihnen könnten die Öffnungszeiten nicht passen. Wer nicht kommen kann, füllt aber keinen Zettel aus. Das Ergebnis sieht deshalb zu gut aus.\n\nb) Das Wort „guten“ lobt die Öffnungszeiten schon in der Frage. Ein „nein“ fehlt, und „meistens“ und „geht so“ lassen sich kaum unterscheiden. Außerdem erfährt die Bücherei nicht, welche Zeiten besser wären. Besser ist zum Beispiel: „Wann könnten Sie die Bücherei besuchen? Kreuzen Sie alles an, was passt.“ Zur Auswahl stehen „werktags am Vormittag“, „werktags am Nachmittag“, „werktags am Abend“, „samstags“ und „zu keiner dieser Zeiten“. Hier dürfen mehrere Antworten passen, deshalb steht es ausdrücklich dabei.\n\nc) Sie lost $150$ Namen aus der Liste aller $3\\,000$ Mitglieder aus. Dann hat jedes Mitglied dieselbe Chance. Das sind $\\frac{150}{3\\,000}=0{,}05=5\\,\\%$ der Mitglieder.\n\nd) Von den Befragten sind es $\\frac{60}{150}=0{,}4=40\\,\\%$. Also wünschen sich das ungefähr $40\\,\\%$ aller Mitglieder, das sind ungefähr $1\\,200$. Ganz genau weiß die Bücherei es nicht, denn sie hat nur eine Stichprobe gefragt. Über Menschen, die kein Mitglied sind, sagt das Ergebnis nichts.",
+        "evidenceCriteria": [
+          "Nenne Menschen, die nicht erreicht werden, und erkläre, warum das Ergebnis dadurch zu gut ausfällt.",
+          "Benenne die Mängel und schreibe eine neutrale Frage, deren Antworten alles abdecken.",
+          "Lose aus der Liste aller Mitglieder aus und begründe das mit der gleichen Chance.",
+          "Schließe ungefähr auf alle Mitglieder und nicht auf andere Menschen."
+        ]
+      },
+      "en": {
+        "title": "Slips of paper in the library",
+        "prompt": "A town library has $3\\,000$ members. It wants to know whether to change its opening hours. Someone suggests putting slips of paper on the counter on Tuesday morning. They say: “Are you satisfied with our good opening hours?” The answers to tick are “yes”, “mostly” and “so-so”.\n\na) Whom does this survey not reach? Why is this especially bad for this question?\n\nb) What is wrong with the question and with the answers? Write a question with answers that is really of use to the library.\n\nc) The library wants to ask $150$ members. How should it select them? What percentage of all members is this?\n\nd) Of $150$ members drawn by lot, $60$ would like the library to be open on Saturdays. What may the library conclude from this, and what not?",
+        "hint": "Imagine someone for whom the opening hours do not work at all. Will this person find one of the slips?",
+        "solution": "a) On Tuesday morning, the people who are missing are mainly those who are at work or at school then. They are the very people for whom the opening hours may not work. But anyone who cannot come does not fill in a slip. So the result looks too good.\n\nb) The word “good” already praises the opening hours in the question. A “no” is missing, and “mostly” and “so-so” can hardly be told apart. Also, the library does not find out which hours would be better. This is better, for example: “When could you visit the library? Tick everything that suits you.” The choices are “weekday mornings”, “weekday afternoons”, “weekday evenings”, “Saturdays” and “at none of these times”. Here several answers may fit, so the question says so.\n\nc) It draws $150$ names by lot from the list of all $3\\,000$ members. Then every member has the same chance. This is $\\frac{150}{3\\,000}=0.05=5\\,\\%$ of the members.\n\nd) Of those asked, it is $\\frac{60}{150}=0.4=40\\,\\%$. So about $40\\,\\%$ of all members would like this, which is about $1\\,200$. The library does not know this exactly, because it has only asked a sample. The result says nothing about people who are not members.",
+        "evidenceCriteria": [
+          "Name people who are not reached and explain why this makes the result look too good.",
+          "Name the faults and write a neutral question whose answers cover everything.",
+          "Draw lots from the list of all members and justify this with the equal chance.",
+          "Conclude approximately for all members and not for other people."
+        ]
+      }
+    }
+  ]
+}

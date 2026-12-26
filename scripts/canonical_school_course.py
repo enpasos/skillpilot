@@ -305,6 +305,7 @@ class Course:
                 ('practice', 'Weitere Aufgaben', 'Additional problems'),
                 ('review', 'Unbekannte Probleme', 'Unfamiliar problems'),
                 ('abitur', 'Abituraufgaben', 'Abitur problems'),
+                ('final', 'Abschlussarbeit', 'Final paper'),
             ):
                 if (term, kind) in practice:
                     tasks, _ = ordered(practice[term, kind], self.requires, key)
