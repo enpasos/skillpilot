@@ -1,0 +1,1285 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "41ac3082-642c-550b-8da7-6a8de8df1171",
+ "label": "the-order-of-two-transitions-in-a-matrix-product",
+ "title": "Die Reihenfolge zweier Wechsel im Matrixprodukt",
+ "taskId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+ "contentSha256": "sha256:0cab674e0fe56aceaa7d59a14f84d9e90abafcfa02c14376c0e6e35818559c35",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 206,
+   "firstGoalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 205
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+     "completed": true,
+     "turn": 208,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+     "completed": true,
+     "turn": 213,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+     "completed": true,
+     "turn": 217,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 210,
+   "conversation": 31,
+   "stoppedAtGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 211,
+   "newLearningSession": true,
+   "resumedAtGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3d4d35d59720b148b4792dbf285710aaba713b8b81c2f9ff10026aeb4fb2ea7f",
+    "rubricRevision": "sha256:d027119aa981e8c1b8134263ef2e2a6497807e1ddf9d72f2f727159986176fc2",
+    "fingerprint": "sha256:d097eff9bf6c251d14aa734bc1c3019b5564a6661405f92e1cd1d35b2982d094",
+    "passedAt": "2026-12-25T17:43:23.712973Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 218,
+   "taskCoverage": 0.972,
+   "handedInTurn": 219,
+   "evaluatedInTurn": 219,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 219,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 219,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3d4d35d59720b148b4792dbf285710aaba713b8b81c2f9ff10026aeb4fb2ea7f",
+    "rubricRevision": "sha256:d027119aa981e8c1b8134263ef2e2a6497807e1ddf9d72f2f727159986176fc2",
+    "fingerprint": "sha256:d097eff9bf6c251d14aa734bc1c3019b5564a6661405f92e1cd1d35b2982d094",
+    "passedAt": "2026-12-25T17:43:23.712973Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+   "toTitle": "Rückwärtsrechnen in Markov-Ketten auf Zulässigkeit und Eindeutigkeit prüfen",
+   "to": {
+    "block": "reconstructing-the-initial-distribution",
+    "unitId": "a3ab424b-b372-52b7-b772-454669a994b3"
+   },
+   "turn": 220,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 205,
+   "goalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 209,
+   "goalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 215,
+   "goalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 218,
+   "goalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 220,
+   "goalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:40:10.490Z",
+   "endedAt": "2026-12-25T17:41:04.683Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:41:05.355Z",
+   "endedAt": "2026-12-25T17:43:40.228Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "10a33d93-dc20-5edd-ae3b-32338d05407c": "Zustände in Markov-Ketten vorwärts berechnen und deuten",
+  "304111dd-426b-520b-a275-3fa37da1b0e0": "Matrizen multiplizieren",
+  "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c": "Zusammensetzungen als Matrixprodukt darstellen",
+  "1e03e07e-1588-5ff5-8ce6-08ce6adbce09": "Welche Regel lief zuletzt in der Hör-App?",
+  "3d4d510c-0fd7-55ea-9b79-1db8d640758f": "Rückwärtsrechnen in Markov-Ketten auf Zulässigkeit und Eindeutigkeit prüfen",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie",
+  "ce198bc9-b014-52ba-814f-25cc3e020668": "Einfache inverse Matrizen bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.8115,
+  "learnerUsd": 0.1305,
+  "totalUsd": 0.942
+ },
+ "startedAt": "2026-12-25T17:40:10.490Z",
+ "finishedAt": "2026-12-25T17:43:40.228Z",
+ "transcript": [
+  {
+   "index": 205,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zustände in Markov-Ketten vorwärts berechnen und deuten\n\nBisher hast du *einen* Schritt berechnet. Jetzt geht es mehrere Schritte weiter, und das Ergebnis beschreibt auch Wahrscheinlichkeiten für ein einzelnes Objekt. Probier es so:\n\n> **Zwei Stunden Bereitschaft**\n>\n> Ein Gerät ist bereit oder beschäftigt. Für die Zustände in dieser Reihenfolge gilt in jeder Stunde dieselbe Regel\n>\n> $$P=\\begin{pmatrix}2/3&1/6\\\\1/3&5/6\\end{pmatrix}$$\n>\n> Zu Beginn ist es mit Wahrscheinlichkeit $1/2$ bereit. Bestimme und deute die Verteilung nach einer und nach zwei Stunden. Prüfe jede Summe.\n>\n> Hier sind Zustände Spaltenvektoren. In der Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an. Jede Spalte ergibt $1$.\n\nWenn du lieber zuerst ein durchgerechnetes Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 131
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 131,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "304111dd-426b-520b-a275-3fa37da1b0e0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+      "expectedStateVersion": 131,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zustände in Markov-Ketten vorwärts berechnen und deuten\n\nWomit möchtest du weitermachen?\n\n1. **Lernkarten:** In dieser Einheit ist 1 Lernkarte fällig.\n2. **Lernziel:** Wir machen mit den Markov-Ketten weiter. Ich kann dir die Idee an einem Beispiel erklären, oder du probierst gleich selbst eine Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 131,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "304111dd-426b-520b-a275-3fa37da1b0e0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+      "expectedStateVersion": 131,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gut, dann zu den Markov-Ketten. Die Leitfrage ist: Wenn sich ein Zustand Schritt für Schritt nach festen Wahrscheinlichkeiten ändert, wie wahrscheinlich ist dann jeder Zustand nach einem oder mehreren Schritten?\n\n**Zwei Stunden Bereitschaft**\n\nEin Gerät ist *bereit* oder *beschäftigt*. Für die Zustände in dieser Reihenfolge gilt in jeder Stunde dieselbe Regel:\n\n$$\nP=\\begin{pmatrix}2/3&1/6\\\\1/3&5/6\\end{pmatrix}\n$$\n\nZu Beginn ist es mit Wahrscheinlichkeit $1/2$ bereit.\n\n**Bestimme und deute die Verteilung nach einer und nach zwei Stunden. Prüfe jede Summe.**\n\nDie Zustände werden als Spaltenvektoren geschrieben. In $P$ gibt der Eintrag in Zeile $i$, Spalte $j$ an, welcher Anteil von Zustand $j$ nach Zustand $i$ wechselt. Jede Spalte ergibt $1$.\n\nProbier es zuerst selbst und schreib deinen Rechenweg dazu. Auch ein erster Ansatz reicht. Wenn dir das Thema neu ist, erkläre ich es dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es selbst. Die Reihenfolge ist (bereit, beschäftigt), am Anfang also v₀ = (1/2; 1/2).\n\n**Nach einer Stunde:** v₁ = P · v₀\n\n- bereit: 2/3 · 1/2 + 1/6 · 1/2 = 1/3 + 1/12 = 5/12\n- beschäftigt: 1/3 · 1/2 + 5/6 · 1/2 = 1/6 + 5/12 = 7/12\n- Summe: 5/12 + 7/12 = 1 ✓\n\n**Nach zwei Stunden:** v₂ = P · v₁\n\n- bereit: 2/3 · 5/12 + 1/6 · 7/12 = 20/72 + 7/72 = 27/72 = 3/8\n- beschäftigt: 1/3 · 5/12 + 5/6 · 7/12 = 10/72 + 35/72 = 45/72 = 5/8\n- Summe: 3/8 + 5/8 = 1 ✓\n\n**Deutung:** Nach einer Stunde ist das Gerät mit Wahrscheinlichkeit 5/12 (ca. 41,7 %) bereit und mit 7/12 (ca. 58,3 %) beschäftigt. Nach zwei Stunden ist es mit 3/8 (37,5 %) bereit und mit 5/8 (62,5 %) beschäftigt. Die Wahrscheinlichkeit für „bereit“ sinkt also. Das passt, weil ein beschäftigtes Gerät meistens beschäftigt bleibt (5/6).",
+   "coach": [
+    "Alles richtig. Du hast beide Verteilungen korrekt berechnet, für den zweiten Schritt mit v₁ weitergerechnet, die Summen geprüft und die Werte als Wahrscheinlichkeiten gedeutet.\n\nEine kleine Schärfung zu deiner Begründung: Dass „bereit“ sinkt, liegt am Verhältnis beider Wechsel zur Ausgangsverteilung. In der ersten Stunde wandert 1/3 · 1/2 = 1/6 von „bereit“ zu „beschäftigt“, zurück kommt nur 1/6 · 1/2 = 1/12.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, es ist gespeichert.\n\nIn dieser Einheit ist noch 1 Lernkarte fällig, die würde ich dir als Erstes anbieten. Danach ginge es mit **Matrizen multiplizieren** weiter. Ist das Weitergehen für dich in Ordnung, oder möchtest du noch bei den Markov-Ketten bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+      "expectedStateVersion": 131,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "10a33d93-dc20-5edd-ae3b-32338d05407c",
+      "savedMastery": 1,
+      "stateVersion": 132,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "304111dd-426b-520b-a275-3fa37da1b0e0"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Matrizen multiplizieren\n\nBisher hast du eine Matrix auf einen Vektor angewendet. Jetzt fassen wir zwei Runden hintereinander in *einer* Matrix zusammen, dem Matrixprodukt.\n\n**Zwei Wege zum selben Ausgang**\n\nEine Murmel läuft an zwei Weichen jeweils links oder rechts weiter. Für die Zustände in dieser Reihenfolge (links, rechts) hat die erste Runde die Matrix\n\n$$\nA=\\begin{pmatrix}3/5&1/5\\\\2/5&4/5\\end{pmatrix}\n$$\n\nAn der zweiten Weiche gehen von links unbekannt viele, von rechts die Hälfte nach links. Über beide Weichen zusammen kommen von den links gestarteten Murmeln $11/25$ links an.\n\n1. Bestimme den fehlenden Anteil und die gesamte Matrix für beide Runden. Erkläre das Format des Produkts.\n2. An einer anderen Bahn wechselt jede Murmel an jeder Weiche die Seite. Gib die Matrix für zwei solche Weichen an und erkläre ihre Nullen.\n\nEs gilt dieselbe Schreibweise wie vorhin: Zustände sind Spaltenvektoren, Zeile $i$, Spalte $j$ gibt den Anteil von Zustand $j$ nach Zustand $i$ an, und jede Spalte ergibt $1$.\n\nDu kannst direkt loslegen, ein Baumdiagramm für die links gestarteten Murmeln ist ein guter Einstieg. Oder ich erkläre dir zuerst an einem anderen Beispiel, wie man zwei Matrizen multipliziert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+      "expectedStateVersion": 132,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 133
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 133,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d4d510c-0fd7-55ea-9b79-1db8d640758f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+      "expectedStateVersion": 133,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel zu den Markov-Ketten ist gespeichert, „Matrizen multiplizieren“ ist noch offen.\n\nWenn du weitermachen möchtest, wähle auf skillpilot.com wieder „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Eine Lernkarte dieser Einheit ist fällig. Wenn du magst, fang damit an. Oder wir machen direkt mit deinem Lernziel weiter.\n\nDein aktives Lernziel: Matrizen multiplizieren\n\n**Die Frage dahinter:** Farbige Zettel liegen auf einem linken oder rechten Stapel und werden in zwei Runden neu sortiert. Zuerst gilt die Matrix $A$, danach $B$:\n\n$$A=\\begin{pmatrix}2/3&1/2\\\\1/3&1/2\\end{pmatrix},\\qquad B=\\begin{pmatrix}1/2&1/4\\\\1/2&3/4\\end{pmatrix}$$\n\nDie Reihenfolge ist jeweils (links, rechts). Die **Spalte** sagt, woher ein Zettel kommt, die **Zeile**, wohin er geht.\n\nWelcher Anteil der Zettel, die am Anfang **links** liegen, liegt nach beiden Runden **rechts**?\n\nProbier es mit deiner eigenen Idee, zum Beispiel mit einem Baumdiagramm. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst. Und falls du zu diesem Ziel schon etwas gerechnet hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 133,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d4d510c-0fd7-55ea-9b79-1db8d640758f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+      "expectedStateVersion": 133,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es mit einem Baumdiagramm und starte bei einem Zettel, der links liegt.\n\n- **1. Runde (Matrix A, linke Spalte):** Er bleibt mit 2/3 links und geht mit 1/3 nach rechts.\n- **2. Runde (Matrix B):** Von links geht er mit 1/2 nach rechts, von rechts bleibt er mit 3/4 rechts.\n\nBeide Wege, die rechts enden, addiere ich:\n\n2/3 · 1/2 + 1/3 · 3/4 = 1/3 + 1/4 = **7/12**\n\nZur Kontrolle habe ich auch ausgerechnet, was links endet: 2/3 · 1/2 + 1/3 · 1/4 = 5/12. Zusammen ergibt das 1, das passt also.",
+   "coach": [
+    "Das stimmt, **7/12** ist richtig. Du hast entlang jedes Weges multipliziert und die beiden Wege addiert. Das ist genau „Zeile von $B$ mal Spalte von $A$“: Du hast den Eintrag unten links von $B\\cdot A$ berechnet. Auch deine Kontrolle über die Spaltensumme ist gut.\n\nJetzt eine neue Situation, in der es zwischendurch **drei** Fächer gibt:\n\n- **Runde 1 (Matrix $R$):** Die Zettel werden von zwei Stapeln (links, rechts) auf drei Fächer (1, 2, 3) verteilt.\n- **Runde 2 (Matrix $S$):** Von den drei Fächern kommen sie wieder auf die zwei Stapel (links, rechts).\n\n$$R=\\begin{pmatrix}1/2&0\\\\1/2&1/5\\\\0&4/5\\end{pmatrix},\\qquad S=\\begin{pmatrix}1&1/2&0\\\\0&1/2&1\\end{pmatrix}$$\n\nWie bisher steht die Spalte für die Herkunft und die Zeile für das Ziel.\n\n1. Welches Produkt beschreibt beide Runden nacheinander, $R\\cdot S$ oder $S\\cdot R$? Prüfe an den Zeilen- und Spaltenzahlen, ob es definiert ist und welches Format es hat.\n2. Berechne dieses Produkt vollständig.\n3. Ist auch das Produkt in der anderen Reihenfolge definiert? Und $R\\cdot R$? Begründe jeweils kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welches Produkt?**\nZuerst wirkt R, danach S, also **S · R** (die erste Matrix steht rechts, wie vorhin bei B · A).\nS hat das Format 2×3, R das Format 3×2. Die inneren Zahlen sind gleich (3 = 3), also ist das Produkt definiert und hat das Format **2×2**: von zwei Stapeln auf zwei Stapel.\n\n**2. Berechnung** (Zeile von S mal Spalte von R):\n- oben links: 1 · 1/2 + 1/2 · 1/2 + 0 · 0 = 3/4\n- oben rechts: 1 · 0 + 1/2 · 1/5 + 0 · 4/5 = 1/10\n- unten links: 0 · 1/2 + 1/2 · 1/2 + 1 · 0 = 1/4\n- unten rechts: 0 · 0 + 1/2 · 1/5 + 1 · 4/5 = 9/10\n\n$$S\\cdot R=\\begin{pmatrix}3/4&1/10\\\\1/4&9/10\\end{pmatrix}$$\n\nKontrolle: Beide Spaltensummen sind 1, das passt.\n\n**3. Andere Produkte**\n- **R · S** ist definiert: (3×2) · (2×3), die inneren Zahlen sind 2 = 2, das Ergebnis ist 3×3. Es würde aber etwas anderes beschreiben: zuerst von den drei Fächern auf die Stapel (S), dann wieder in die Fächer (R).\n- **R · R** ist nicht definiert: (3×2) · (3×2), die inneren Zahlen 2 und 3 passen nicht. Inhaltlich liefert R drei Fächer, erwartet am Eingang aber nur zwei Stapel.",
+   "coach": [
+    "Alles richtig.\n\n- **Reihenfolge und Format:** Du hast $S\\cdot R$ richtig gewählt und mit 2×3 mal 3×2 das Format 2×2 begründet.\n- **Rechnung:** Alle vier Einträge stimmen, mit allen drei Zwischenfächern.\n- **Andere Produkte:** $R\\cdot S$ ist als 3×3-Matrix definiert und beschreibt einen anderen Ablauf. Hier sieht man schon am Format, dass die Reihenfolge zählt. $R\\cdot R$ ist nicht definiert.\n\nNach meiner Einschätzung beherrschst du **„Matrizen multiplizieren“**, und das ist jetzt gespeichert.\n\nJetzt sind 2 Lernkarten dieser Einheit fällig. Danach wäre als nächstes Thema **„Zusammensetzungen als Matrixprodukt darstellen“** dran.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zur Matrizenmultiplikation?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+      "expectedStateVersion": 133,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "304111dd-426b-520b-a275-3fa37da1b0e0",
+      "savedMastery": 1,
+      "stateVersion": 134,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Lernkartenübung zum Halbjahr Q1 gestartet, 2 Karten sind fällig. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit **„Zusammensetzungen als Matrixprodukt darstellen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "math-q1",
+      "expectedStateVersion": 134,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 134,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zusammensetzungen als Matrixprodukt darstellen\n\nDas baut direkt auf deinem letzten Ziel auf. Neu ist, dass du die Matrizen selbst aus der Beschreibung eines Ablaufs aufstellst.\n\n**Welche Taste wirkt zuerst?**\nIn einem Farbspiel tauscht Taste $T$ die Farben Hell und Dunkel bei allen Feldern. Taste $H$ macht genau ein Drittel der dunklen Felder hell und lässt die anderen Felder unverändert. Ein Muster beginnt mit **27 hellen und 63 dunklen Feldern**. Nach jeder Taste wird das ganze Muster neu gezählt.\n\n1. Gib für beide Bedienfolgen (erst $T$, dann $H$ sowie erst $H$, dann $T$) das Matrixprodukt mit Startvektor und das Ergebnis an.\n2. Erkläre den Unterschied: Welche Ausgangsfelder werden in jeder Folge aufgehellt?\n\nZähle Hell zuerst. Die Spalte einer Matrix steht für die Herkunft, die Zeile für das Ziel.\n\nVersuch es zuerst selbst. Wenn du lieber vorher ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 136,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+      "expectedStateVersion": 136,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 137
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 137,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d4d510c-0fd7-55ea-9b79-1db8d640758f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+      "expectedStateVersion": 137,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die beiden Matrizen** (Reihenfolge: hell, dunkel)\n\nT tauscht alles. Bei H bleiben helle Felder hell, von den dunklen wird 1/3 hell und 2/3 bleiben dunkel.\n\n$$T=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad H=\\begin{pmatrix}1&1/3\\\\0&2/3\\end{pmatrix},\\qquad v=\\begin{pmatrix}27\\\\63\\end{pmatrix}$$\n\n**Erst T, dann H** (die erste Matrix steht rechts):\n\n$$H\\cdot T\\cdot v=\\begin{pmatrix}1/3&1\\\\2/3&0\\end{pmatrix}\\begin{pmatrix}27\\\\63\\end{pmatrix}=\\begin{pmatrix}72\\\\18\\end{pmatrix}$$\n\nAlso 72 helle und 18 dunkle Felder.\n\n**Erst H, dann T:**\n\n$$T\\cdot H\\cdot v=\\begin{pmatrix}0&2/3\\\\1&1/3\\end{pmatrix}\\begin{pmatrix}27\\\\63\\end{pmatrix}=\\begin{pmatrix}42\\\\48\\end{pmatrix}$$\n\nAlso 42 helle und 48 dunkle Felder.\n\nKontrolle: Beide Male sind es zusammen 90 Felder. Schrittweise gerechnet komme ich auf dasselbe: (27, 63) → (63, 27) → (72, 18) und (27, 63) → (48, 42) → (42, 48).\n\n**2. Welche Felder werden aufgehellt?**\n\n- **Erst T, dann H:** T macht die 63 ursprünglich dunklen Felder hell und die 27 hellen dunkel. H hellt dann ein Drittel dieser ursprünglich **hellen** Felder wieder auf, also 9. Am Ende hell sind 63 + 9 = 72.\n- **Erst H, dann T:** H hellt ein Drittel der ursprünglich **dunklen** Felder auf, also 21. T dreht danach alles um: Diese 21 werden wieder dunkel, ebenso die 27 ursprünglich hellen. Am Ende hell sind nur die übrigen 42 ursprünglich dunklen Felder.\n\nDer Unterschied kommt daher, dass H immer auf die Felder wirkt, die *in diesem Moment* dunkel sind. Je nachdem, ob T schon gewirkt hat, sind das andere Felder.",
+   "coach": [
+    "Alles stimmt: beide Matrizen, beide Produkte in der richtigen Reihenfolge und die Ergebnisse. Auch deine Erklärung trifft den Kern. $H$ erfasst die Felder, die **gerade** dunkel sind, und deshalb kommt es darauf an, ob $T$ schon gewirkt hat.\n\nEin Aspekt dieses Ziels fehlt noch: Manchmal kann man eine Reihenfolge **auch ohne Startzahlen** ausschließen.\n\n**Neue Aufgabe**\nSpielzeug wird zwischen roten und blauen Kisten umverteilt (Rot zuerst). Es gibt zwei Handgriffe:\n\n- **$P$:** Vom roten Inhalt kommt $1/5$ nach Rot, vom blauen $3/5$ nach Rot. Der Rest kommt jeweils nach Blau.\n- **$Q$:** Vom roten Inhalt kommt $9/10$ nach Rot, vom blauen $7/10$ nach Rot. Der Rest kommt jeweils nach Blau.\n\nBeide Handgriffe wurden genau einmal ausgeführt. Danach liegen **28 %** aller Teile in den roten Kisten. Wie die Teile am Anfang verteilt waren, weißt du nicht.\n\n1. Welcher Handgriff kann nicht der letzte gewesen sein? Begründe das.\n2. Schreibe die gesamte Umverteilung als Matrixprodukt in der richtigen Reihenfolge und berechne es."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welcher Handgriff war nicht der letzte?**\n\nIch nenne r den Anteil, der vor dem letzten Handgriff in Rot liegt, mit 0 ≤ r ≤ 1. Blau ist dann 1 − r.\n\n- **Nach Q** ist der rote Anteil 0,9r + 0,7(1 − r) = 0,7 + 0,2r. Er liegt also immer zwischen 70 % und 90 %.\n- **Nach P** ist der rote Anteil 0,2r + 0,6(1 − r) = 0,6 − 0,4r. Er liegt also zwischen 20 % und 60 %.\n\n28 % liegt nicht zwischen 70 % und 90 %. **Q kann deshalb nicht der letzte Handgriff gewesen sein**, egal wie die Teile am Anfang verteilt waren. Die Reihenfolge ist also erst Q, dann P.\n\n**2. Matrixprodukt** (Reihenfolge: Rot, Blau)\n\n$$P=\\begin{pmatrix}1/5&3/5\\\\4/5&2/5\\end{pmatrix},\\qquad Q=\\begin{pmatrix}9/10&7/10\\\\1/10&3/10\\end{pmatrix}$$\n\nQ wirkt zuerst und steht deshalb rechts:\n\n- oben links: 1/5 · 9/10 + 3/5 · 1/10 = 12/50 = 6/25\n- oben rechts: 1/5 · 7/10 + 3/5 · 3/10 = 16/50 = 8/25\n- unten links: 4/5 · 9/10 + 2/5 · 1/10 = 38/50 = 19/25\n- unten rechts: 4/5 · 7/10 + 2/5 · 3/10 = 34/50 = 17/25\n\n$$P\\cdot Q=\\begin{pmatrix}6/25&8/25\\\\19/25&17/25\\end{pmatrix}$$\n\nKontrolle: Beide Spaltensummen sind 1. Der rote Anteil am Ende liegt zwischen 24 % und 32 %, und 28 % passt dazu (das wäre am Anfang halb rot, halb blau).",
+   "coach": [
+    "Richtig, beides stimmt.\n\n- **Ausschluss:** Du hast ohne Startzahlen gezeigt, dass nach $Q$ immer 70 bis 90 % in Rot liegen. Bei 28 % kann $Q$ also nicht der letzte Handgriff gewesen sein.\n- **Produkt:** $P\\cdot Q$ steht in der richtigen Reihenfolge und ist korrekt berechnet. Dass 28 % zu einem Start halb rot, halb blau passen, war eine gute Zusatzkontrolle.\n\nNach meiner Einschätzung beherrschst du **„Zusammensetzungen als Matrixprodukt darstellen“**, und das ist jetzt gespeichert.\n\nAls Nächstes steht die Prüfungsaufgabe **„Welche Regel lief zuletzt in der Hör-App?“** an. Sie schließt diese Einheit ab. Du bearbeitest sie allein, gibst alles auf einmal ab und bekommst erst danach Punkte und Rückmeldung.\n\nIst es okay, damit weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+      "expectedStateVersion": 137,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccd1d108-5d9a-50dc-bfb8-6fa6e0bc503c",
+      "savedMastery": 1,
+      "stateVersion": 138,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1e03e07e-1588-5ff5-8ce6-08ce6adbce09"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Regel lief zuletzt in der Hör-App?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**, jeder Teil zählt 3 Punkte. Bearbeite alle Teile allein und gib sie **zusammen in einer Nachricht** ab. Du kannst alles als Text schreiben und sollst deine Antworten begründen.\n\n---\n\nEine Hör-App wählt für jeden Platz im Programm einen Wort- oder Musikbeitrag. Verteilungen sind Spaltenvektoren in der Reihenfolge Wort, Musik. Bei jeder Übergangsmatrix gibt Zeile $i$, Spalte $j$ den Anteil von Zustand $j$ nach Zustand $i$ an, jede Spalte ergibt $1$.\n\n**A.** Auf welchem der nächsten beiden Plätze im Nachtprogramm ist Wort erstmals wahrscheinlicher als Musik? Der erste Platz hat mit Wahrscheinlichkeit $3/16$ einen Wortbeitrag. Für jeden Wechsel zum nächsten Platz gilt\n\n$$P=\\frac18\\begin{pmatrix}7&3\\\\1&5\\end{pmatrix}$$\n\nBelege dein Urteil mit beiden Verteilungen und prüfe ihre Summen.\n\n**B.** Im Tagesprogramm nimmt die App einen Umweg. Die erste Regel $U$ wählt als Zwischenzustand Lesung, Gespräch oder Lied, in dieser Reihenfolge. Die zweite Regel $V$ wählt daraus den endgültigen Wort- oder Musikbeitrag.\n\n$$U=\\frac1{16}\\begin{pmatrix}9&1\\\\5&5\\\\2&10\\end{pmatrix},\\qquad V=\\frac18\\begin{pmatrix}7&3&1\\\\1&5&7\\end{pmatrix}$$\n\nGib die vollständige Matrix für den direkten Wechsel an. Zeige an ihrem Eintrag von Musik nach Wort, wie alle Zwischenzustände beitragen. Begründe, warum die Regeln in dieser Reihenfolge zusammenpassen, und gib das Format des Ergebnisses an.\n\n**C.** Für ein Sonderprogramm liefen die Regeln $A$ und $B$ je einmal. Bei $A$ ist die Wortwahrscheinlichkeit für beide Herkünfte dieselbe unbekannte Zahl $p$. Bei $B$ kommt Wort nach Wort mit Wahrscheinlichkeit $5/7$, nach Musik mit $2/7$. Das Protokoll nennt als exakte Wortwahrscheinlichkeit am Ende $13/16$. Rekonstruiere Reihenfolge und fehlende Wahrscheinlichkeit. Gib den Ablauf als Matrixprodukt am Startvektor $\\vec v$ an. Erkläre, ob ein Tausch das Ergebnis ändern würde.\n\n**D.** Im Abendprogramm gibt es Nachricht, Musik und Hörspiel, in dieser Reihenfolge. Für jeden Wechsel zum nächsten Platz gilt\n\n$$R=\\begin{pmatrix}0&0&1/4\\\\1&5/8&3/4\\\\0&3/8&0\\end{pmatrix}$$\n\nIn $R\\cdot R$ steht oben links eine Null. Ein Redakteur schließt daraus: „Nach einer Nachricht kommt nie wieder eine Nachricht.“ Erkläre die Null mithilfe der Zwischenzustände und beurteile seinen Satz. Berechne auch den Eintrag in der ersten Zeile und zweiten Spalte von $R\\cdot R$ und deute ihn."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+      "expectedStateVersion": 138,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 139
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 139,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3d4d510c-0fd7-55ea-9b79-1db8d640758f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nachtprogramm** (Reihenfolge: Wort, Musik)\n\nAm ersten Platz ist v₁ = (3/16; 13/16).\n\n- **Zweiter Platz:** v₂ = P · v₁\n  - Wort: (7·3 + 3·13)/128 = 60/128 = 15/32\n  - Musik: (1·3 + 5·13)/128 = 68/128 = 17/32\n  - Summe: 32/32 = 1\n- **Dritter Platz:** v₃ = P · v₂\n  - Wort: (7·15 + 3·17)/256 = 156/256 = 39/64\n  - Musik: (1·15 + 5·17)/256 = 100/256 = 25/64\n  - Summe: 64/64 = 1\n\nAuf dem zweiten Platz ist Musik noch wahrscheinlicher (17/32 > 15/32). **Erst auf dem dritten Platz**, also dem zweiten der beiden nächsten, ist Wort wahrscheinlicher als Musik (39/64 > 25/64).\n\n**B. Tagesprogramm**\n\nU wirkt zuerst und steht rechts, der direkte Wechsel ist also **V · U**. V ist 2×3 und U ist 3×2. Die 3 Zwischenzustände, die U liefert (Lesung, Gespräch, Lied), sind genau die Eingänge von V, in derselben Reihenfolge. Das Ergebnis hat das Format **2×2** (von Wort/Musik nach Wort/Musik).\n\n- oben links: (7·9 + 3·5 + 1·2)/128 = 80/128 = 5/8\n- oben rechts: (7·1 + 3·5 + 1·10)/128 = 32/128 = 1/4\n- unten links: (1·9 + 5·5 + 7·2)/128 = 48/128 = 3/8\n- unten rechts: (1·1 + 5·5 + 7·10)/128 = 96/128 = 3/4\n\n$$V\\cdot U=\\begin{pmatrix}5/8&1/4\\\\3/8&3/4\\end{pmatrix}$$\n\nBeide Spaltensummen sind 1.\n\n**Von Musik nach Wort** (oben rechts):\n- über Lesung: 1/16 · 7/8 = 7/128\n- über Gespräch: 5/16 · 3/8 = 15/128\n- über Lied: 10/16 · 1/8 = 10/128\n\nZusammen sind das 32/128 = 1/4.\n\n**C. Sonderprogramm**\n\n$$A=\\begin{pmatrix}p&p\\\\1-p&1-p\\end{pmatrix},\\qquad B=\\begin{pmatrix}5/7&2/7\\\\2/7&5/7\\end{pmatrix}$$\n\nWäre B zuletzt gelaufen und w der Wortanteil davor (0 ≤ w ≤ 1), dann wäre der Wortanteil am Ende 5/7·w + 2/7·(1 − w) = 2/7 + 3/7·w. Er läge also zwischen 2/7 und 5/7. Da 13/16 > 5/7 ist, kann B nicht zuletzt gelaufen sein.\n\nAlso lief **erst B, dann A**: **A · B · v**.\n\nNach A ist der Wortanteil immer p, egal was davor war, denn p·w + p·(1 − w) = p. Deshalb ist **p = 13/16**. Weil die Spaltensummen von B gleich 1 sind, gilt auch A · B = A, und das Ergebnis ist (13/16; 3/16).\n\n**Tausch:** Bei B · A · v liegt nach A der Vektor (13/16; 3/16) vor. Nach B ist der Wortanteil dann 2/7 + 3/7 · 13/16 = 32/112 + 39/112 = 71/112. Das ist nicht 13/16, der Tausch **ändert also das Ergebnis**, und zwar bei jedem Startvektor.\n\n**D. Abendprogramm** (Reihenfolge: Nachricht, Musik, Hörspiel)\n\n**Die Null oben links** in R·R beschreibt den Weg von Nachricht nach Nachricht in genau zwei Wechseln:\n- über Nachricht: 0 · 0 = 0\n- über Musik: 1 · 0 = 0 (von Musik geht es nicht direkt zur Nachricht)\n- über Hörspiel: 0 · 1/4 = 0 (von Nachricht geht es nicht direkt zum Hörspiel)\n\nDie Summe ist 0. Zwei Plätze nach einer Nachricht kommt also sicher keine Nachricht.\n\n**Der Satz des Redakteurs ist falsch.** Die Null sagt nur etwas über genau zwei Wechsel. Nach drei Wechseln ist zum Beispiel der Weg Nachricht → Musik → Hörspiel → Nachricht möglich, mit der Wahrscheinlichkeit 1 · 3/8 · 1/4 = 3/32 > 0.\n\n**Erste Zeile, zweite Spalte** von R·R:\n0 · 0 + 0 · 5/8 + 1/4 · 3/8 = **3/32**\n\nLäuft gerade Musik, kommt mit Wahrscheinlichkeit 3/32 zwei Plätze später eine Nachricht. Der einzige Weg dorthin führt über ein Hörspiel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Bewertung beherrschst du die Prüfungsaufgabe **„Welche Regel lief zuletzt in der Hör-App?“**, und das ist jetzt gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast $\\vec v_3$ aus $\\vec v_2$ entwickelt, beide Summen geprüft und richtig entschieden: Wort überwiegt erstmals auf dem dritten Platz. |\n| **B** | 3 / 3 | $V\\cdot U$ ist vollständig und richtig. Du hast das Format 2×2 genannt, die passenden Zwischenzustände begründet und die drei Beiträge $7/128$, $15/128$ und $10/128$ gezeigt. |\n| **C** | 3 / 3 | Du hast $B$ als letzte Regel ausgeschlossen, daraus $A\\cdot B\\cdot\\vec v$ mit $p=13/16$ gefolgert und den Endwert $71/112$ bei Tausch angegeben. |\n| **D** | 3 / 3 | Du hast die Null über alle drei Zwischenzustände erklärt, den Satz mit einem Gegenweg widerlegt und $3/32$ richtig gedeutet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt im Wesentlichen mit ihr überein. In C hast du zusätzlich bemerkt, dass $A\\cdot B=A$ gilt. Das zeigt kurz, warum $B$ keinen Einfluss hat, wenn $A$ danach läuft: $A$ setzt den Wortanteil immer auf $p$.\n\nAls Nächstes würde **„Rückwärtsrechnen in Markov-Ketten auf Zulässigkeit und Eindeutigkeit prüfen“** folgen. Dabei geht es darum, ob man aus einem späteren Zustand sinnvoll und eindeutig auf den früheren schließen kann.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+      "expectedStateVersion": 139,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e03e07e-1588-5ff5-8ce6-08ce6adbce09",
+      "savedMastery": 1,
+      "stateVersion": 140,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3d4d510c-0fd7-55ea-9b79-1db8d640758f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 17.1
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rückwärtsrechnen in Markov-Ketten auf Zulässigkeit und Eindeutigkeit prüfen\n\nBisher hast du meist vorwärts gerechnet. Jetzt ist der heutige Zustand gegeben, und du fragst: **Welches Gestern passt dazu, gibt es so ein Gestern überhaupt, und ist es das einzige?**\n\n**Welche Füllstände sind erreichbar?**\nEine Werkstatt verteilt insgesamt **84 Liter Öl** auf zwei Wannen. Vom Öl in der linken Wanne bleiben genau $2/3$ links, aus der rechten Wanne gelangen $1/6$ nach links. Nimm gleichbleibende Dichte und verlustfreies Umfüllen an.\n\n1. Welche heutigen Volumina links sind erreichbar? Begründe den ganzen Bereich.\n2. Ein Zettel nennt **63 Liter links**. Bestimme den rechnerischen Vorgänger und beurteile getrennt, ob er eindeutig und ob er zulässig ist.\n3. Was wäre bei einer anderen Regel, die aus **jeder** Wanne ein Drittel nach links leitet? Welche heutigen Werte sind dann möglich, und welche Vorgänger gehören dazu?\n\nVersuch es zuerst selbst. Wenn dir das Rückwärtsrechnen noch neu ist, erkläre ich es dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+      "expectedStateVersion": 140,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 141
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 141,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ce198bc9-b014-52ba-814f-25cc3e020668"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+      "expectedStateVersion": 141,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d4d510c-0fd7-55ea-9b79-1db8d640758f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.5
+   }
+  }
+ ]
+}

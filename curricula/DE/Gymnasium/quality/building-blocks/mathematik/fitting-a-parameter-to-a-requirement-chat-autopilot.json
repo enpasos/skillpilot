@@ -1,0 +1,772 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "5805979c-dbfb-513c-895e-dd1dd796ca1b",
+ "label": "fitting-a-parameter-to-a-requirement",
+ "title": "Einen Parameter an eine Vorgabe anpassen",
+ "taskId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+ "contentSha256": "sha256:3d455c311c825cb8efe18c27c2d368f67c4fd05650f02912d38cf9e8586fcc56",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:54a24b4ea61702c5f1b18cefd756ccc8cc9e68a484aaaa311ec3e6a482ac0a48"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 22,
+  "sequence": [
+   "antiderivatives-and-their-gradients",
+   "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+   "how-differentiation-and-integration-fit-together",
+   "finding-antiderivatives-when-the-inner-function-is-linear",
+   "distinguishing-area-from-net-change",
+   "lengths-and-angles-using-the-scalar-product",
+   "directions-of-flight-and-angles-between-flight-paths",
+   "planes-and-bounded-regions-in-parametric-form",
+   "the-normal-to-a-plane-and-the-equation-of-the-plane",
+   "finding-a-plane-from-measured-points",
+   "angles-between-lines-and-planes-in-3d",
+   "from-random-outcomes-to-the-distribution-of-winnings",
+   "expected-value-and-spread-in-games-of-chance",
+   "from-trial-sequences-to-the-binomial-probability-formula",
+   "how-likely-is-a-given-range-of-successes",
+   "finding-the-required-number-of-trials",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "seeing-how-a-parameter-affects-a-family-of-curves",
+   "proving-a-statement-by-covering-all-cases",
+   "roots-and-extrema-in-terms-of-a-parameter",
+   "fitting-a-parameter-to-a-requirement",
+   "solutions-of-linear-systems-as-intersections"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 292,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-gk/autopilot/walk-autopilot-transcript-292.json",
+   "finalSha256": "sha256:f1c2b615ff7b7c65bb507d337f39b04057b6c45481f713434c99b8fb35e85901",
+   "sha256": "sha256:1143f6fe343447da21e164578b1ae4193951bb4136a1c92f07633dc6a718004e",
+   "bytes": 914953,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 169,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 268,
+   "firstGoalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+   "chosenBy": "backend",
+   "startedInTurn": 267
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+     "completed": true,
+     "turn": 269,
+     "conversation": 41,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+     "completed": true,
+     "turn": 274,
+     "conversation": 42,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 270,
+   "conversation": 41,
+   "stoppedAtGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 42,
+   "turn": 271,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b388b55c32df1c634b567a2de3da49a71a3ac73176841a1eebbb637f44d2bb0e",
+    "rubricRevision": "sha256:e9711a727419d93a0a7b263055b27b01a21a1c3011334f50bae6e1e582306dea",
+    "fingerprint": "sha256:5f817098dd52210f7836bb4307e2f2792686be93af9973b4b91f313bd69f875f",
+    "passedAt": "2026-12-25T19:38:08.442393Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 275,
+   "taskCoverage": 1,
+   "handedInTurn": 276,
+   "evaluatedInTurn": 276,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 276,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 276,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b388b55c32df1c634b567a2de3da49a71a3ac73176841a1eebbb637f44d2bb0e",
+    "rubricRevision": "sha256:e9711a727419d93a0a7b263055b27b01a21a1c3011334f50bae6e1e582306dea",
+    "fingerprint": "sha256:5f817098dd52210f7836bb4307e2f2792686be93af9973b4b91f313bd69f875f",
+    "passedAt": "2026-12-25T19:38:08.442393Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "436532fe-cee6-5a13-a4be-05522435937b",
+   "toTitle": "Lösungsmengen linearer Gleichungssysteme geometrisch deuten",
+   "to": {
+    "block": "solutions-of-linear-systems-as-intersections",
+    "unitId": "47410ef4-4558-58d7-84b7-32a2742ebbe6"
+   },
+   "turn": 276,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 267,
+   "goalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 269,
+   "goalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 274,
+   "goalId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 276,
+   "goalId": "436532fe-cee6-5a13-a4be-05522435937b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 41,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:36:27.428Z",
+   "endedAt": "2026-12-25T19:36:57.108Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 42,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:36:57.753Z",
+   "endedAt": "2026-12-25T19:38:13.038Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "91e2f564-3bc8-4924-af85-2a3fa84c1471": "Parameter von Funktionen und Funktionsscharen im Kontext untersuchen",
+  "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0": "Parameter zur Modellierung von Sachsituationen bestimmen",
+  "81447e9a-3112-582f-b0ad-cbc9eb39cc83": "Der Abstand im Schriftzug",
+  "436532fe-cee6-5a13-a4be-05522435937b": "Lösungsmengen linearer Gleichungssysteme geometrisch deuten",
+  "13bc3588-149e-549a-be4e-e0b5b340f203": "Welche Kurve der Schar ist es?"
+ },
+ "cost": {
+  "coachUsd": 0.3882,
+  "learnerUsd": 0.0857,
+  "totalUsd": 0.4739
+ },
+ "startedAt": "2026-12-25T19:36:27.428Z",
+ "finishedAt": "2026-12-25T19:38:13.038Z",
+ "transcript": [
+  {
+   "index": 267,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nullstelle x = −2**\n\nf_a(−2) = −8 − 12a + a² − 56 = a² − 12a − 64 = 0\n\na = 6 ± √(36 + 64) = 6 ± 10, also a = 16 oder a = −4.\n\na = −4 ist wegen a ≥ −3 nicht erlaubt. Die quadratische Gleichung hat keine weiteren Lösungen, also ist **a = 16**.\n\nProbe: f₁₆(−2) = −8 − 3·16·4 + 256 − 56 = −8 − 192 + 256 − 56 = 0 ✓\n\n**B. Extremstellen für a ≥ −3, a ≠ 0**\n\nf'(x) = 3x² − 6ax = 3x(x − 2a), Nullstellen bei x = 0 und x = 2a.\n\nf(0) = a² − 56\nf(2a) = 8a³ − 12a³ + a² − 56 = −4a³ + a² − 56\n\nf' ist eine nach oben geöffnete Parabel. Sie ist also außerhalb ihrer Nullstellen positiv und dazwischen negativ. Die Kurve steigt deshalb, fällt dann und steigt wieder. An der kleineren Stelle liegt ein Hochpunkt, an der größeren ein Tiefpunkt.\n\n- **a > 0:** H(0 | a² − 56), T(2a | −4a³ + a² − 56). Von H nach T sinkt die Höhe um 4a³.\n- **−3 ≤ a < 0:** Hier ist 2a < 0. H(2a | −4a³ + a² − 56), T(0 | a² − 56). Von H nach T sinkt die Höhe um −4a³ = 4|a|³.\n\n**C. Gleiche Steigung bei x = −7 und x = 7**\n\nf'(−7) = 147 + 42a und f'(7) = 147 − 42a\n\nGleichsetzen: 147 + 42a = 147 − 42a, also 84a = 0 und **a = 0**. Dieser Wert ist erlaubt.\n\nDie Kurve ist f₀(x) = x³ − 56. In der Mitte x = 0 gilt f₀'(0) = 0. Aber f₀'(x) = 3x² ist links und rechts davon positiv, es gibt also keinen Vorzeichenwechsel.\n\n**Die Behauptung ist falsch:** Bei x = 0 liegt keine Extremstelle, sondern ein Sattelpunkt. Die Höhe dort ist f₀(0) = **−56**.\n\n**D. Tiefpunkt auf der senkrechten Achse in Höhe −52**\n\nf(0) = a² − 56 = −52, also a² = 4 und a = 2 oder a = −2. Beide Werte sind erlaubt.\n\nDie Höhe allein legt a also nicht fest. Nach B gilt:\n\n- a = −2: (0 | −52) ist ein **Tiefpunkt**. Das ist die gesuchte Kurve.\n- a = 2: (0 | −52) ist ein **Hochpunkt**.\n\nGesucht ist also **a = −2**. Kontrolle: f(x) = x³ + 6x² − 52, f'(x) = 3x² + 12x, f''(0) = 12 > 0 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Welche Kurve der Schar ist es?“ ist aus meiner Sicht gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Lösungen $16$ und $-4$ hergeleitet, $-4$ wegen $a\\ge-3$ ausgeschlossen und die Probe am Ausgangsterm gemacht. |\n| **B** | 3 / 3 | Für beide Vorzeichen von $a$ Hoch- und Tiefpunkt richtig zugeordnet, mit dem Vorzeichen von $f'_a$ begründet und die Höhenänderung angegeben. |\n| **C** | 3 / 3 | Aus den gleichen Steigungen $a=0$ bestimmt, die Behauptung über den fehlenden Vorzeichenwechsel widerlegt und die Höhe $-56$ genannt. |\n| **D** | 3 / 3 | Erkannt, dass die Höhe allein $a=\\pm2$ zulässt, mit der Punktart $a=-2$ ausgewählt und $a=2$ als Hochpunkt eingeordnet. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern mit ihr überein. In D hast du zusätzlich mit $f''(0)>0$ kontrolliert. In B hast du außerdem den Betrag der Höhenänderung angegeben, $4|a|^3$. Die Musterlösung sagt dort nur, dass der rechte Punkt tiefer liegt.\n\nIst es okay, mit dem nächsten Thema weiterzumachen, oder möchtest du noch bei dieser Aufgabe bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "13bc3588-149e-549a-be4e-e0b5b340f203",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13bc3588-149e-549a-be4e-e0b5b340f203",
+      "expectedStateVersion": 112,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13bc3588-149e-549a-be4e-e0b5b340f203",
+      "savedMastery": 1,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 268,
+   "conversation": 41,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameter von Funktionen und Funktionsscharen im Kontext untersuchen\n\nDu hast schon bestimmt, wie ein Parameter aus Bedingungen im Kontext folgt. Jetzt geht es darum, was er **bedeutet** und was sich am Verlauf ändert, wenn man an ihm dreht.\n\n**Vom ersten bis zum letzten Ton**\n\nEin Ton sinkt im Modell nach $t$ Sekunden auf die Frequenz\n\n$$f_a(t) = 660 - \\frac{90t}{a}$$\n\nin Hertz, mit $a>0$ und $0 \\le t \\le a$.\n\n1. Welche Bedeutung und welche Einheit hat der Parameter $a$?\n2. Untersuche, wie sich beim Verdoppeln von $a$ die **Anfangssteigung** und die **Endfrequenz** ändern, und begründe das.\n\nSchreib einfach deine ersten Gedanken auf, auch wenn sie noch unfertig sind. Wenn du lieber erst eine Erklärung mit einem Beispiel möchtest, sag Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 269,
+   "conversation": 41,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bedeutung von $a$:**\nWeil $0 \\le t \\le a$ gilt, ist $a$ die **Dauer des Tons in Sekunden**. Der Bruch $\\frac{t}{a}$ hat dann keine Einheit, er gibt an, welcher Anteil der Tondauer schon vorbei ist. Die 90 ist also in Hz und ist der gesamte Abfall der Frequenz.\n\n**2. Verdoppeln von $a$:**\n\n*Anfangssteigung:*\n$f_a'(t) = -\\frac{90}{a}$, also auch $f_a'(0) = -\\frac{90}{a}$ (in Hz pro Sekunde).\nFür $2a$: $f_{2a}'(0) = -\\frac{90}{2a} = -\\frac{45}{a}$.\nDie Steigung ist vom Betrag her nur noch **halb so groß**, der Ton sinkt also halb so schnell.\n\n*Endfrequenz:*\n$f_a(a) = 660 - \\frac{90a}{a} = 570$ Hz\n$f_{2a}(2a) = 660 - \\frac{90 \\cdot 2a}{2a} = 570$ Hz\nDie Endfrequenz **ändert sich nicht**, weil sich $a$ rauskürzt.\n\n**Begründung im Kontext:** Der Ton fällt immer von 660 Hz um 90 Hz auf 570 Hz. Wenn er doppelt so lange dauert, verteilt sich derselbe Abfall auf die doppelte Zeit. Der Graph ist dann in $t$-Richtung mit Faktor 2 gestreckt.\n\n**Probe mit Zahlen:** Für $a=3$ ist die Steigung $-30$ Hz/s und $660 - 30\\cdot 3 = 570$. Für $a=6$ ist die Steigung $-15$ Hz/s und $660 - 15\\cdot 6 = 570$. Das passt.",
+   "coach": [
+    "Sehr gut, das ist vollständig richtig und klar begründet. ✅ Aus meiner Sicht hast du das Lernziel erreicht, es ist jetzt als gemeistert gespeichert.\n\n- **Parameter:** Du hast $a$ als Tondauer in Sekunden gedeutet und erkannt, dass $\\frac{t}{a}$ der einheitenlose Anteil der Dauer ist.\n- **Verdoppeln:** Die Anfangssteigung halbiert sich im Betrag, die Endfrequenz bleibt bei 570 Hz. Beides hast du allgemein gezeigt und im Kontext erklärt.\n- **Streckung:** Besonders schön ist deine Beobachtung, dass der Graph in $t$-Richtung um den Faktor 2 gestreckt wird. Das erklärt beide Ergebnisse auf einmal.\n\nAls Nächstes käme **„Parameter zur Modellierung von Sachsituationen bestimmen“**: Dort stellst du einen Parameter so ein, dass er eine vorgegebene Bedingung erfüllt.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Ton-Beispiel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91e2f564-3bc8-4924-af85-2a3fa84c1471",
+      "savedMastery": 1,
+      "stateVersion": 114,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 270,
+   "conversation": 41,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Erfolg beim Parameter-Lernziel ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die jetzige Lernsitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 271,
+   "conversation": 42,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameter zur Modellierung von Sachsituationen bestimmen\n\nHier geht es darum, den Parameter einer Funktionenschar so zu wählen, dass das Modell eine Vorgabe aus der Situation erfüllt. Der wichtigste Schritt ist, den Satz aus dem Sachzusammenhang in eine Gleichung oder Ungleichung zu übersetzen.\n\n**Eine Rosette öffnet sich**\n\nIn einer Animation wächst der Radius einer Rosette nach $t$ Sekunden im Modell auf $f_a(t)=at^2$ Millimeter, mit $a>0$ und $t\\ge0$. Von einem Radius von $9$ Millimetern bis zu einem Radius von $36$ Millimetern sollen vier Sekunden vergehen.\n\n1. Bestimme den Parameter mit Einheit.\n2. Prüfe, ob der Radius nach zehn Sekunden auch die geforderten mindestens $55$ Millimeter erreicht.\n\nProbier es zuerst selbst und schreib mir deinen Rechenweg. Eine erste Idee reicht auch. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 114,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "436532fe-cee6-5a13-a4be-05522435937b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 272,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Gesucht ist a, sodass zwischen Radius 9 mm und Radius 36 mm genau 4 s liegen.\n\n**1. Parameter bestimmen**\n\nZuerst berechne ich die beiden Zeitpunkte (nur positive Lösungen, weil t ≥ 0):\n\n- a·t₁² = 9, also t₁ = 3/√a\n- a·t₂² = 36, also t₂ = 6/√a\n\nZwischen beiden sollen 4 Sekunden vergehen:\n\nt₂ − t₁ = 4\n6/√a − 3/√a = 4\n3/√a = 4\n√a = 3/4\n**a = 9/16 = 0,5625 mm/s²**\n\nDie Einheit ist mm/s², weil a·t² Millimeter ergeben muss.\n\nProbe: t₁ = 4 s und t₂ = 8 s. f(4) = 9/16 · 16 = 9 und f(8) = 9/16 · 64 = 36. Der Abstand ist 4 s, das passt.\n\n**2. Radius nach 10 s**\n\nf(10) = 9/16 · 100 = 56,25 mm\n\nDa 56,25 mm ≥ 55 mm ist, wird die Forderung im Modell erfüllt.",
+   "coach": [
+    "**Alles richtig.** Du hast die Zeitspanne sauber in die Gleichung $t_2-t_1=4$ übersetzt und $a=\\frac{9}{16}\\ \\text{mm/s}^2$ mit passender Einheit bestimmt. Auch die zweite Bedingung hast du korrekt geprüft: $56{,}25\\ \\text{mm}\\ge55\\ \\text{mm}$.\n\nZum Lernziel gehören noch andere Arten von Vorgaben. In der nächsten Aufgabe geht es um eine größte Höhe und um zwei Bedingungen gleichzeitig.\n\n**Ein Wasserstrahl im Park**\n\nEin Wasserstrahl startet aus einer Düse am Boden. Seine Höhe in Metern wird durch $h_k(x)=kx-0{,}5x^2$ modelliert, mit $k>0$. Dabei ist $x$ die horizontale Entfernung von der Düse in Metern, vom Start bis zum Auftreffen auf dem Boden.\n\nDer Strahl soll **mindestens 2 m hoch** steigen und **höchstens 7 m von der Düse entfernt** auf dem Boden auftreffen.\n\nBestimme alle passenden Werte von $k$ und begründe, warum deine Grenzen jeweils nach unten oder nach oben gelten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 273,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Scheitelpunkt (größte Höhe)**\n\nh_k(x) = kx − 0,5x² ist eine nach unten geöffnete Parabel.\nh_k'(x) = k − x = 0, also x = k\nh_k(k) = k² − 0,5k² = 0,5k²\n\n**Bedingung 1: mindestens 2 m hoch**\n\n0,5k² ≥ 2\nk² ≥ 4\nWegen k > 0 folgt **k ≥ 2**.\n\n**Bedingung 2: Auftreffpunkt höchstens 7 m entfernt**\n\nkx − 0,5x² = 0\nx · (k − 0,5x) = 0\nx = 0 (Düse) oder x = 2k (Auftreffpunkt)\n\n2k ≤ 7, also **k ≤ 3,5**.\n\n**Ergebnis:** 2 ≤ k ≤ 3,5\n\n**Begründung der Richtungen:** Für k > 0 werden die größte Höhe 0,5k² und die Weite 2k beide größer, wenn k wächst. Die Höhe soll mindestens 2 m sein, deshalb darf k nicht zu klein sein (untere Grenze). Die Weite soll höchstens 7 m sein, deshalb darf k nicht zu groß sein (obere Grenze).\n\n**Probe an den Grenzen:**\n- k = 2: Höhe 0,5 · 4 = 2 m, Weite 4 m ≤ 7 m, passt.\n- k = 3,5: Höhe 0,5 · 12,25 = 6,125 m ≥ 2 m, Weite 7 m, passt.",
+   "coach": [
+    "**Vollständig richtig.** Du hast beide Grenzfälle berechnet und begründet, auf welcher Seite die jeweilige Vorgabe erfüllt ist. Die Proben an den Rändern passen auch.\n\nEine Art von Vorgabe fehlt noch, nämlich eine, bei der es darum geht, **wie schnell** sich etwas in einem bestimmten Moment ändert.\n\n**Ein Gewächshaus heizt auf**\n\nDie Temperatur in einem Gewächshaus wird während der Aufheizphase durch $f_a(t)=18+at^2$ in °C modelliert, mit $a>0$. Dabei ist $t\\ge0$ die Zeit in Minuten seit Beginn des Heizens.\n\nIn genau dem Moment, in dem die Temperatur $30\\,°\\text{C}$ erreicht, soll sie mit $4\\,°\\text{C}$ pro Minute steigen.\n\nBestimme $a$ mit Einheit und den Zeitpunkt, an dem das passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 274,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Bedingungen übersetzen**\n\nDie Temperatur erreicht 30 °C, und im selben Moment ist die Änderungsrate 4 °C pro Minute. Beides gilt also für denselben Zeitpunkt t:\n\n- f_a(t) = 30, also 18 + a·t² = 30, also a·t² = 12\n- f_a'(t) = 4, also 2a·t = 4, also a·t = 2\n\n**Gleichungssystem lösen**\n\nIch teile die erste Gleichung durch die zweite (geht, weil a·t = 2 ≠ 0):\n\n(a·t²) / (a·t) = 12 / 2, also **t = 6 min**\n\nEinsetzen in a·t = 2: **a = 1/3 °C/min²**\n\n**Probe**\n\nf(6) = 18 + 1/3 · 36 = 30 °C und f'(6) = 2 · 1/3 · 6 = 4 °C/min. Beides passt.\n\nNach 6 Minuten sind also 30 °C erreicht, und die Temperatur steigt dann mit 4 °C pro Minute.",
+   "coach": [
+    "**Richtig, und damit ist „Parameter zur Modellierung von Sachsituationen bestimmen“ gemeistert und gespeichert.**\n\nDu hast beide Bedingungen auf denselben Zeitpunkt bezogen und $t=6$ min sowie $a=\\frac13\\ °\\text{C/min}^2$ korrekt bestimmt. Über die drei Aufgaben hinweg hast du Vorgaben zu Zeitspanne, Höhe und Weite sowie Änderungsrate selbstständig in Gleichungen oder Ungleichungen übersetzt.\n\nAls Nächstes steht die Prüfungsaufgabe **„Der Abstand im Schriftzug“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab; Hilfen und Rückmeldung gibt es erst danach.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ca8ad6b-a770-5d5e-9f91-7211c54c45b0",
+      "savedMastery": 1,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 275,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Abstand im Schriftzug\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und schick mir deine Lösung einmal vollständig.\n\n---\n\n**A.** In einer Schriftanimation wächst der Abstand zwischen zwei Buchstaben nach $t$ Sekunden auf $f_a(t)=196(t/a)^2$ Millimeter, mit $a>0$ und $0\\le t\\le a$. Im Protokoll steht nur der Zeitpunkt, zu dem ein Viertel des endgültigen Abstands erreicht ist. Erkläre, was der Parameter hier bedeutet und wie sich sein Wert aus diesem Eintrag zurückgewinnen lässt. Gib seine Einheit an.\n\n**B.** Zwei Fassungen starten gleichzeitig, die zweite hat den doppelten Parameterwert der ersten. Jemand erwartet deshalb nach derselben positiven Zeit den doppelten Abstand. Beurteile die Vorhersage für einen Zeitpunkt, an dem beide Fassungen noch laufen. Welches Verhältnis besteht dagegen zwischen den Abständen, wenn jeweils derselbe positive Anteil der eigenen Dauer vergangen ist?\n\n**C.** Für eine weitere Fassung ist vorgeschrieben, wie schnell der Abstand wachsen soll. Wenn er $64$ Millimeter beträgt, soll er gerade um $7$ Millimeter pro Sekunde zunehmen. Bestimme die passende Dauer und belege, dass der zugehörige Zeitpunkt im laufenden Abschnitt liegt.\n\n**D.** Für eine andere Vorführung gibt es zwei Vorgaben. Ein Abstand von $16$ Millimetern soll spätestens nach $12$ Sekunden erreicht sein. Genau nach $25$ Sekunden soll die Animation noch laufen, und der Abstand darf dann mit höchstens $8$ Millimetern pro Sekunde zunehmen. Die Gestalterin schlägt $a=28$ vor. Entscheide mit Belegen zu beiden Vorgaben, ob der Vorschlag geeignet ist. Für welche Dauern sind beide Vorgaben erfüllt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 276,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Bedeutung von a**\n\nBei t = a ist f_a(a) = 196 · 1² = 196 mm. Also ist **a die Dauer der Animation**, das heißt die Zeit, nach der der endgültige Abstand von 196 mm erreicht ist. **Einheit: Sekunden**, denn t/a muss eine Zahl ohne Einheit sein.\n\nEin Viertel des Endabstands sind 49 mm. Ist t₁ der Zeitpunkt aus dem Protokoll, gilt:\n\n196 · (t₁/a)² = 49, also (t₁/a)² = 1/4, also t₁/a = 1/2 (positiv, da t₁ > 0 und a > 0).\n\nDamit ist **a = 2 · t₁**: Man verdoppelt den protokollierten Zeitpunkt.\n\n**B. Doppelter Parameter**\n\n*Gleiche Zeit t*, mit 0 < t ≤ a, sodass beide noch laufen (bei t = a endet die erste gerade):\n\nf_2a(t) = 196 · (t/(2a))² = 1/4 · 196 · (t/a)² = 1/4 · f_a(t)\n\nDie Vorhersage ist **falsch**. Die zweite Fassung hat nicht den doppelten, sondern nur ein Viertel des Abstands der ersten. Sie dauert doppelt so lange und ist deshalb langsamer, und die Zeit geht quadratisch ein.\n\n*Gleicher Anteil p der eigenen Dauer*, mit 0 < p ≤ 1:\n\nf_a(p·a) = 196p² und f_2a(p·2a) = 196p²\n\nDas Verhältnis ist **1 : 1**, die Abstände sind gleich.\n\n**C. Vorgabe zur Wachstumsgeschwindigkeit**\n\nAbleitung: f_a'(t) = 392t/a²\n\nAbstand 64 mm: 196 · (t/a)² = 64, also t/a = 8/14 = 4/7, also t = 4a/7\n\nDort soll die Rate 7 mm/s sein:\n\n392 · (4a/7) / a² = 7, also 224/a = 7, also **a = 32 s**\n\nZeitpunkt: t = 4 · 32/7 = 128/7 ≈ 18,3 s. Es gilt 0 < 18,3 < 32, er liegt also im laufenden Abschnitt.\n\nProbe: f'(128/7) = 392 · (128/7) / 1024 = 7 mm/s, passt.\n\n**D. Zwei Vorgaben**\n\n*Vorgabe 1 (16 mm spätestens nach 12 s):*\n\n196 · (t/a)² = 16, also t = 2a/7. Aus 2a/7 ≤ 12 folgt **a ≤ 42**.\n\n*Vorgabe 2 (nach 25 s läuft die Animation noch, Rate höchstens 8 mm/s):*\n\nSie läuft noch, wenn a > 25 ist.\nf_a'(25) = 392 · 25/a² = 9800/a² ≤ 8, also a² ≥ 1225, also **a ≥ 35** (da a > 0).\n\n*Vorschlag a = 28:*\n\n- Vorgabe 1: 16 mm sind nach 2 · 28/7 = 8 s erreicht, das ist höchstens 12 s. **Erfüllt.**\n- Vorgabe 2: Die Animation läuft nach 25 s noch (25 < 28), aber f'(25) = 9800/784 = 12,5 mm/s > 8 mm/s. **Nicht erfüllt.**\n\nDer Vorschlag ist also **nicht geeignet**.\n\n*Alle passenden Dauern:* **35 s ≤ a ≤ 42 s**\n\nDie Bedingung a > 25 ist darin automatisch erfüllt. Zu den Richtungen: Ein größeres a macht die Animation langsamer. Die 16 mm werden dann später erreicht (deshalb eine obere Grenze), und die Rate bei 25 s wird kleiner (deshalb eine untere Grenze).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Der Abstand im Schriftzug“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | $a$ als Dauer gedeutet, aus dem Viertel des *Abstands* auf die halbe *Zeit* geschlossen ($a=2t_1$), Einheit Sekunde |\n| **B** | 3 / 3 | Vorhersage am Funktionsterm widerlegt ($f_{2a}(t)=\\tfrac14 f_a(t)$) und das Verhältnis $1:1$ bei gleichem Zeitanteil bestimmt |\n| **C** | 3 / 3 | $a=32$ s aus der momentanen Änderungsrate beim Abstand 64 mm hergeleitet und $t=\\tfrac{128}{7}$ s als zulässig nachgewiesen |\n| **D** | 3 / 3 | Beide Vorgaben für $a=28$ geprüft, den Vorschlag abgelehnt und alle passenden Dauern $35\\le a\\le42$ bestimmt |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In D lohnt sich ein Blick auf eine Abkürzung: Für $a=28$ vereinfacht sich die Funktion zu $f_{28}(t)=\\tfrac{t^2}{4}$. Damit liest man $f_{28}'(25)=12{,}5$ mm/s direkt ab.\n\nAls Nächstes folgt **„Lösungsmengen linearer Gleichungssysteme geometrisch deuten“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+      "expectedStateVersion": 115,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81447e9a-3112-582f-b0ad-cbc9eb39cc83",
+      "savedMastery": 1,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "436532fe-cee6-5a13-a4be-05522435937b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "436532fe-cee6-5a13-a4be-05522435937b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 13.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,689 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b44c7664-9027-5b90-ae46-e3ab22d21db4",
+ "label": "choosing-a-family-of-functions-to-model-a-flash-of-light",
+ "title": "Eine Funktionsschar für einen Lichtblitz wählen",
+ "taskId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+ "contentSha256": "sha256:44f063bd194a32541b13ef4a01190bad5465a0ee21dd156ec14683473ec52f8d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:83f4b0c3bfb11a4ae51e31fe881d793ce5bea5e926490bd785ef85debbbabaee",
+   "sha256": "sha256:05c6b669d3b68903d1321a83e69378836be86010ceb40227fef03e2b2f91e2cf",
+   "bytes": 282027,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 71,
+   "firstGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+   "chosenBy": "backend",
+   "startedInTurn": 70
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+     "completed": true,
+     "turn": 76,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 73,
+   "conversation": 15,
+   "stoppedAtGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 74,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:95222ec1c8be06e7c22495c3fb09a1b6cc5e796f9299ffec2a7987aa27c701c6",
+    "rubricRevision": "sha256:b2e48b7ec689f9b374b8b993ff99558f4316678e48a1dc1bb5f4d987a7b6fef2",
+    "fingerprint": "sha256:e951c077df183d632e03cdf6e96d2aafc3d2d952d97a1888262b7ad8a327d185",
+    "passedAt": "2026-12-25T20:09:40.768456Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 77,
+   "taskCoverage": 1,
+   "handedInTurn": 78,
+   "evaluatedInTurn": 78,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 78,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 78,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:95222ec1c8be06e7c22495c3fb09a1b6cc5e796f9299ffec2a7987aa27c701c6",
+    "rubricRevision": "sha256:b2e48b7ec689f9b374b8b993ff99558f4316678e48a1dc1bb5f4d987a7b6fef2",
+    "fingerprint": "sha256:e951c077df183d632e03cdf6e96d2aafc3d2d952d97a1888262b7ad8a327d185",
+    "passedAt": "2026-12-25T20:09:40.768456Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+   "toTitle": "Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen",
+   "to": {
+    "block": "net-change-with-exponentially-damped-rates",
+    "unitId": "b1667ebd-39cc-5906-ad1c-ba1963fa07c9"
+   },
+   "turn": 78,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 70,
+   "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 76,
+   "goalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 78,
+   "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:07:54.214Z",
+   "endedAt": "2026-12-25T20:08:16.324Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:08:16.942Z",
+   "endedAt": "2026-12-25T20:09:46.035Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01": "Sachsituationen mit einer erweiterten Funktionsklasse modellieren",
+  "90993d15-1f8c-5398-93ac-1357ff8095c1": "Der Puls nach einem kurzen Antritt",
+  "ccfd4e60-5728-568f-adb7-0b932d8e5aac": "Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen",
+  "405091f2-7bc6-5ad6-8551-73c15252e7f7": "Zwei Flächenstücke an einer Kurve"
+ },
+ "cost": {
+  "coachUsd": 0.4037,
+  "learnerUsd": 0.0993,
+  "totalUsd": 0.503
+ },
+ "startedAt": "2026-12-25T20:07:54.214Z",
+ "finishedAt": "2026-12-25T20:09:46.035Z",
+ "transcript": [
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Grenzen und Vorschlag** (a > 0)\n\n$f_a(x)=\\dfrac{x^3(a^2-x^2)}{a}=ax^3-\\dfrac{x^5}{a}$\n\nDie Nullstellen sind $x=-a,\\;0,\\;a$, die äußersten Grenzen also $-a$ und $a$.\n\nDer Vorschlag liefert den Flächeninhalt **nicht**. Es gilt $f_a(-x)=-f_a(x)$, der Graph ist punktsymmetrisch zum Ursprung. Links liegt er unter der Achse, rechts darüber. Deshalb ist $\\int_{-a}^{a}f_a(x)\\,\\mathrm dx=0$, die beiden Stücke heben sich auf. Man muss bei $0$ teilen und die Beträge addieren.\n\n**B. Stammfunktion mit $F_a(a)=0$**\n\n$F_a(x)=\\dfrac a4x^4-\\dfrac{x^6}{6a}+C$\n\n$F_a(a)=\\dfrac{a^5}{4}-\\dfrac{a^5}{6}+C=0 \\Rightarrow C=-\\dfrac{a^5}{12}$\n\n$$F_a(x)=\\frac a4x^4-\\frac{x^6}{6a}-\\frac{a^5}{12}$$\n\nDie Konstante muss den Wert des variablen Teils am äußeren Rand $x=a$ genau ausgleichen. Das rechte Stück hat dann den Inhalt $F_a(a)-F_a(0)=\\dfrac{a^5}{12}$.\n\n**C. Bruchteil**\n\nSchnittstellen: $ax^3-\\dfrac{x^5}{a}=\\dfrac34ax^3 \\Rightarrow x^3\\left(\\dfrac a4-\\dfrac{x^2}{a}\\right)=0$. Rechts vom Ursprung sind das $x=0$ und $x=\\dfrac a2$.\n\nDazwischen ist $f_a-g_a=\\dfrac{x^3(a^2-4x^2)}{4a}>0$, also liegt $f_a$ oben.\n\n$$\\int_0^{a/2}\\left(\\frac a4x^3-\\frac{x^5}{a}\\right)\\mathrm dx=\\left[\\frac{a}{16}x^4-\\frac{x^6}{6a}\\right]_0^{a/2}=\\frac{a^5}{256}-\\frac{a^5}{384}=\\frac{a^5}{768}$$\n\nAnteil: $\\dfrac{a^5/768}{a^5/12}=\\dfrac{12}{768}=\\dfrac1{64}$\n\n$a^5$ kürzt sich weg, der Bruch gilt also für jedes $a>0$.\n\n**D. Negative Parameter**\n\nFür $a<0$ liegen die äußeren Nullstellen bei $\\pm|a|=\\pm(-a)$, die Breite ist $2|a|$.\n\nVorzeichen: Für $0<x<|a|$ ist $x^3>0$ und $a^2-x^2>0$, geteilt wird aber durch $a<0$. Der Graph liegt rechts also **unter** der Achse (links wegen der Symmetrie darüber). Der Inhalt des rechten Stücks ist daher\n\n$$-\\int_0^{-a}f_a(x)\\,\\mathrm dx=-\\frac{a^5}{12}$$\n\nDas ist positiv. Insgesamt ist $A(a)=-\\dfrac{a^5}{6}=\\dfrac{|a|^5}{6}$.\n\nDie doppelte Breite bedeutet für den zweiten Parameter $b=2a$ (auch negativ). Damit ist $A(2a)=32\\,A(a)$, und\n\n$$31\\cdot\\frac{|a|^5}{6}=\\frac{496}{3}\\;\\Rightarrow\\;|a|^5=32\\;\\Rightarrow\\;|a|=2$$\n\nDie erste Kurve hat also $a=-2$ und die **Breite 4**.\n\nProbe: Die zweite Kurve hat $b=-4$ und die Breite 8. $\\dfrac{1024}{6}-\\dfrac{32}{6}=\\dfrac{992}{6}=\\dfrac{496}{3}$ ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Die Prüfung „Zwei Flächenstücke an einer Kurve“ ist bestanden, gespeichert und damit gemeistert.** 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Grenzen $\\pm a$ bestimmt und erkannt, dass das einzelne Integral null ergibt, weil sich die Stücke wegen der Punktsymmetrie aufheben. |\n| **B** | 3 / 3 | Nach $x$ integriert, $a$ festgehalten und die Konstante $-\\frac{a^5}{12}$ mit $F_a(a)=0$ begründet. |\n| **C** | 3 / 3 | Mitwandernde Schnittstelle $\\frac a2$ gefunden, den Abstand $f_a-g_a$ integriert und allgemein auf $\\frac1{64}$ gekürzt. |\n| **D** | 3 / 3 | Vorzeichen für $a<0$ begründet, den Zuwachs richtig als $31$-faches des ursprünglichen Inhalts angesetzt und $a=-2$ mit Breite $4$ erhalten. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In D setzt sie $b=|a|$ und nutzt $f_{-b}(x)=-f_b(x)$: Die beiden Stücke tauschen nur oben und unten, ihr gemeinsamer Inhalt bleibt $\\frac{b^5}{6}$. Damit umgehst du das Rechnen mit negativen Zahlen. Deine Variante mit $-\\frac{a^5}{6}$ ist genauso richtig.\n\nAls Nächstes geht es ums **Modellieren von Sachsituationen**, also darum, eine passende Funktionsklasse zu wählen und zu begründen. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+      "expectedStateVersion": 35,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "405091f2-7bc6-5ad6-8551-73c15252e7f7",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sachsituationen mit einer erweiterten Funktionsklasse modellieren\n\nEs geht darum, für einen Vorgang eine passende Art von Funktion auszuwählen, die Wahl am Verlauf zu begründen und die Parameter im Sachzusammenhang zu deuten. Das gehört zu deiner Einheit, in der du eine Funktionsschar für einen Lichtblitz wählst.\n\n**Zum Einstieg eine Frage, noch ohne Rechnen:**\n\nEine Lampe blitzt auf. Zum Zeitpunkt $t=0$ ist ihre Helligkeit null. Sie steigt schnell bis zu einem Gipfel, klingt dann langsam ab und wird nie negativ.\n\nWelches dieser Modelle würdest du für $t \\ge 0$ wählen, mit $A, k > 0$?\n\n1. eine nach unten geöffnete Parabel\n2. $A\\,e^{-kt}$\n3. $A\\,t\\,e^{-kt}$\n\nBegründe auch kurz, was bei den beiden anderen nicht passt. Eine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag einfach „erklär es mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ccfd4e60-5728-568f-adb7-0b932d8e5aac"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Modell 3 nehmen, $f(t)=A\\,t\\,e^{-kt}$: Es startet bei $f(0)=0$, steigt wegen des Faktors $t$ erst an, fällt dann durch $e^{-kt}$ langsam gegen null und bleibt für $t\\ge 0$ nie negativ.\n\nDie Parabel passt nicht, weil sie nach dem Gipfel irgendwann negativ wird und symmetrisch abfällt. $A\\,e^{-kt}$ passt nicht, weil es bei $A$ statt bei null startet und nur fällt, also keinen Anstieg zum Gipfel hat.",
+   "coach": [
+    "Das ist richtig, und du hast alle drei Modelle am Verlauf beurteilt: Start, Anstieg, Gipfel und Abklingen.\n\nJetzt kommt der zweite Teil: das Modell an Daten anpassen und die Parameter deuten.\n\n**Das Blitzgerät löst verzögert aus**\n\nEin Blitzgerät bleibt nach dem Auslösesignal zunächst dunkel. Das Licht setzt bei $t=19$ Millisekunden ein, soll bei $t=32$ seinen einzigen Gipfel mit Helligkeit $65$ haben und danach gegen null abklingen.\n\nZur Wahl stehen:\n- eine Parabel,\n- ein Wachstum mit Obergrenze,\n- das Produkt aus verstrichener Zeit und fallender Exponentialfunktion mit positivem Vorfaktor und positiver Dämpfung.\n\n1. Wähle eine passende Modellklasse.\n2. Bestimme die Helligkeit $H(t)$ für die gesamte Zeit $t\\ge0$.\n3. Begründe, warum ein Wachstum mit Obergrenze für diese Vorhersage ausscheidet.\n4. Wie ändert sich die Wartezeit vom Aufleuchten bis zum Gipfel bei doppelter Dämpfung?\n\nSchreib auch deinen Rechenweg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sachsituationen mit einer erweiterten Funktionsklasse modellieren\n\nEs geht darum, zu einem Vorgang eine passende Funktionsklasse zu wählen, die Wahl am ganzen Verlauf zu begründen und die Parameter im Sachzusammenhang zu deuten.\n\n**Das Blitzgerät löst verzögert aus**\n\nEin Blitzgerät bleibt nach dem Auslösesignal zunächst dunkel. Das Licht setzt bei $t=19$ Millisekunden ein, soll bei $t=32$ seinen einzigen Gipfel mit Helligkeit $65$ haben und danach gegen null abklingen.\n\nZur Wahl stehen:\n- eine Parabel,\n- ein Wachstum mit Obergrenze,\n- das Produkt aus verstrichener Zeit und fallender Exponentialfunktion mit positivem Vorfaktor und positiver Dämpfung.\n\n**Deine Aufgaben:**\n1. Wähle eine passende Modellklasse.\n2. Bestimme die Helligkeit $H(t)$ für die gesamte Zeit $t\\ge0$.\n3. Begründe, warum ein Wachstum mit Obergrenze für diese Vorhersage ausscheidet.\n4. Wie ändert sich die Wartezeit vom Aufleuchten bis zum Gipfel bei doppelter Dämpfung?\n\nVersuch es gern erst selbst, auch eine erste Idee zur Modellwahl reicht für den Anfang. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ccfd4e60-5728-568f-adb7-0b932d8e5aac"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es selbst.\n\n**1. Modellklasse:** Ich nehme das Produkt aus verstrichener Zeit und fallender Exponentialfunktion. Es startet bei null, steigt auf einen einzigen Gipfel und klingt dann gegen null ab. Die Parabel passt nicht, weil sie nach dem Gipfel unter null fällt, statt sich der null zu nähern.\n\n**2. Funktion:** Die verstrichene Zeit zählt erst ab dem Aufleuchten, also u = t − 19.\n\n- Für 0 ≤ t < 19 ist H(t) = 0.\n- Für t ≥ 19 ist H(t) = a·(t−19)·e^(−k(t−19)).\n\nAbleitung: H'(t) = a·e^(−ku)·(1 − ku). Das ist null bei u = 1/k, mit Vorzeichenwechsel von + nach −, also ein Maximum.\n\nDer Gipfel liegt bei t = 32, also u = 13. Damit ist k = 1/13.\n\nFür die Höhe gilt a·13·e^(−1) = 65, also a = 5e.\n\n**H(t) = 5e·(t−19)·e^(−(t−19)/13)** für t ≥ 19, davor 0.\n\nProbe: H(32) = 5e·13·e^(−1) = 65, und H(19) = 0.\n\n**3. Wachstum mit Obergrenze:** Es steigt immer nur weiter und nähert sich von unten der Obergrenze. Damit hat es keinen Gipfel und kann danach nicht gegen null abklingen. Das geht auch mit anderen Parametern nicht, es liegt an der Funktionsklasse selbst.\n\n**4. Doppelte Dämpfung:** Die Wartezeit vom Aufleuchten bis zum Gipfel ist 1/k. Mit 2k wird daraus 1/(2k), sie halbiert sich also von 13 ms auf 6,5 ms. Der Gipfel liegt dann bei t = 25,5 ms. Wenn a gleich bleibt, ist er mit a/(2ke) auch nur noch halb so hoch, also 32,5.",
+   "coach": [
+    "**Alles richtig.** Du hast die Modellwahl mit dem ganzen Verlauf begründet, die Dunkelzeit sauber eingebaut und beide Parameter korrekt bestimmt. Gut ist auch dein Zusatz zur doppelten Dämpfung: Die Wartezeit halbiert sich unabhängig von $a$, die Gipfelhöhe nur unter der Annahme, dass $a$ gleich bleibt.\n\nOb du auch bei anderen Verläufen die passende Klasse findest, zeigen noch zwei neue Situationen.\n\n**A: Der Wärmesensor**\nEin Sensor zeigt vor Versuchsbeginn dauerhaft $20\\,°\\mathrm{C}$. Ab $t=0$ (in Minuten) steigt die Temperatur, und zwar zunächst ganz flach, also mit der Anfangssteigung null. Bei $t=6$ erreicht sie ihren einzigen Gipfel von $56\\,°\\mathrm{C}$. Danach sinkt sie langsam wieder gegen $20\\,°\\mathrm{C}$, ohne darunter zu fallen.\n\n1. Wähle eine passende Funktionsklasse und begründe sie am Verlauf.\n2. Bestimme $T(t)$ für $t\\ge0$.\n3. Was bedeuten die Parameter deines Modells im Sachzusammenhang?\n\n**B: Tippen lernen**\nJemand übt eine neue Tastenkombination. Zu Beginn ($t=0$, in Übungsstunden) gelingt kein Versuch. Die Erfolgsquote steigt dann immer langsamer und nähert sich $80\\,\\%$, ohne diesen Wert zu erreichen. Nach $5$ Stunden liegt sie bei $40\\,\\%$.\n\n1. Wähle eine passende Funktionsklasse und begründe sie.\n2. Bestimme die Funktion.\n3. Deute ihre Parameter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Der Wärmesensor**\n\n**1. Funktionsklasse:** Ich nehme T(t) = 20 + a·t²·e^(−kt) mit a > 0 und k > 0.\n- Die 20 ist der Sockel, bei dem es losgeht und zu dem es zurückkehrt.\n- Wegen t² ist die Anfangssteigung null. Mit nur t wie beim Blitzgerät wäre sie a, also nicht null.\n- Die Funktion hat für t > 0 genau einen Gipfel, klingt danach gegen 20 ab und bleibt wegen a·t²·e^(−kt) ≥ 0 nie darunter.\n\n**2. Funktion:**\nT'(t) = a·t·e^(−kt)·(2 − kt)\n\nT'(0) = 0 passt. Die zweite Nullstelle ist t = 2/k, mit Vorzeichenwechsel von + nach −, also ein Maximum.\n\n2/k = 6, also k = 1/3.\n\nT(6) = 20 + a·36·e^(−2) = 56, also a = e².\n\n**T(t) = 20 + e²·t²·e^(−t/3)** für t ≥ 0, davor T = 20.\n\nProbe: T(0) = 20 und T(6) = 20 + 36 = 56.\n\n**3. Parameter:**\n- 20 °C ist die Ausgangs- bzw. Umgebungstemperatur.\n- k = 1/3 pro Minute beschreibt die Dämpfung. Je größer k ist, desto früher kommt der Gipfel (bei 2/k).\n- a = e² ≈ 7,39 °C/min² bestimmt, wie stark die Erwärmung am Anfang anzieht. Die Gipfelhöhe über 20 °C ist 4a/(k²e²), hängt also von a und k ab.\n\n**B: Tippen lernen**\n\n**1. Funktionsklasse:** Begrenztes Wachstum, p(t) = S − b·e^(−kt). Die Quote steigt immer langsamer und nähert sich einer Grenze, ohne sie zu erreichen. Das Produkt aus t und e-Funktion passt nicht, weil es nach einem Gipfel wieder fallen würde.\n\n**2. Funktion (p in Prozent):**\nDie Grenze ist S = 80. Aus p(0) = 0 folgt b = 80.\n\np(5) = 80·(1 − e^(−5k)) = 40, also e^(−5k) = 0,5 und k = ln(2)/5 ≈ 0,1386.\n\n**p(t) = 80·(1 − e^(−ln(2)/5 · t))**\n\nProbe: p(10) = 80·(1 − 0,25) = 60. Außerdem ist p' > 0 und p'' < 0, die Kurve steigt also immer langsamer.\n\n**3. Parameter:**\n- 80 % ist die Grenze, der sich die Quote beim Üben nähert.\n- b = 80 ist der Abstand zur Grenze am Anfang.\n- k ≈ 0,139 pro Stunde gibt an, wie schnell dieser Abstand schrumpft. Er halbiert sich alle 5 Stunden. Am Anfang steigt die Quote um 80k ≈ 11,1 Prozentpunkte pro Stunde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Beide Aufgaben sind richtig gelöst, und das Lernziel ist gemeistert und gespeichert.**\n\n- **Wärmesensor:** Du hast den Sockel und den quadratischen Zeitfaktor aus dem Verlauf begründet, vor allem aus dem flachen Start. $k=\\tfrac13$ und $a=e^2$ stimmen, und du hast richtig erkannt, dass die Gipfelhöhe von beiden Parametern abhängt.\n- **Tippen lernen:** $p(t)=80\\left(1-e^{-\\frac{\\ln 2}{5}t}\\right)$ stimmt. Deine Deutung, dass sich der Abstand zur Grenze alle 5 Stunden halbiert, ist besonders anschaulich.\n\nAls Nächstes steht die Prüfungsaufgabe **„Der Puls nach einem kurzen Antritt“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab, ohne Hinweise zwischendurch.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Puls nach einem kurzen Antritt\n\n**Prüfungsaufgabe (12 Punkte)**\n\nFür einen kurzen Antritt soll der Puls in Schlägen pro Minute über der Zeit $t\\ge0$ in Sekunden modelliert werden. Nach $0$, $3$ und $12$ Sekunden wurden $64$, $101$ und $93$ Schläge pro Minute abgelesen, jeweils auf ganze Schläge pro Minute gerundet. Für die Vorhersage gilt die Annahme, dass der Puls beim Ruhewert mit waagerechter Tangente startet, zu einem einzigen Gipfel steigt und sich dann von oben wieder dem Ruhewert nähert.\n\n**A.** Für $z=t/3$ trifft die Parabel $Q(t)=64+(563z-119z^2)/12$ die drei Anzeigen genau. Beurteile ihre Eignung für die Vorhersage bis weit nach dem Antritt. Was belegen die Messwerte für die Zeiten dazwischen?\n\n**B.** Zum Ruhewert $64$ lässt sich ein Zusatz der Form $Ae^{-kt}$, $At\\,e^{-kt}$ oder $At^2e^{-kt}$ mit $A,k>0$ addieren. Wähle eine Klasse. Begründe mit dem geforderten Verlauf einschließlich des Starts, warum sie passt und warum die beiden anderen ausscheiden.\n\n**C.** Für das Modell gilt die Vorgabe, dass vom Start bis zum Gipfel genauso viel Zeit vergeht wie vom Gipfel bis zur letzten Ablesung. Beim Pulswert $91$ ist genau die Hälfte des Anstiegs vom Ruhewert bis zum Gipfel erreicht. Rekonstruiere die Parameter und prüfe die Verträglichkeit mit den beiden späteren Anzeigen. Du darfst $e\\approx2{,}718$ verwenden.\n\n**D.** Für eine zweite Kurve steigt der Ruhewert auf $73$. Der Gipfel soll bei gleicher absoluter Höhe erst nach $9$ Sekunden kommen. Wie müssen sich Dämpfung und Vorfaktor gegenüber der ersten Kurve ändern? Begründe und gib beide Änderungsfaktoren exakt an.\n\n---\n\nBearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab. Bewertet wird erst, wenn deine Lösung vollständig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Parabel**\n\nDie Anzeigen trifft sie: Q(0) = 64, Q(3) = 64 + 444/12 = 101, Q(12) = 64 + 348/12 = 93.\n\nFür eine Vorhersage bis weit nach dem Antritt ist sie trotzdem ungeeignet:\n- Sie ist nach unten geöffnet. Bei z = 563/119 ≈ 4,73, also t ≈ 14,2 s, fällt sie wieder auf 64, danach unter den Ruhewert und irgendwann sogar ins Negative. Sie nähert sich nicht von oben dem Ruhewert.\n- Sie startet nicht waagerecht, denn Q'(0) = 563/36 ≈ 15,6 Schläge pro Minute je Sekunde.\n\nFür die Zeiten dazwischen belegen die Messwerte nichts. Durch drei Punkte (noch dazu gerundete) lassen sich viele verschiedene Kurven legen. Der Parabelgipfel (bei t ≈ 7,1 s mit etwa 119,5) ist also nur eine Folge der Modellwahl und nicht gemessen.\n\n**B. Klasse**\n\nIch wähle P(t) = 64 + A·t²·e^(−kt).\n- P(0) = 64.\n- P'(t) = A·t·e^(−kt)·(2 − kt), also P'(0) = 0 (waagerechter Start).\n- Für t > 0 wechselt P' nur bei t = 2/k das Vorzeichen, von + nach −. Es gibt also genau einen Gipfel.\n- Für t → ∞ gilt P(t) → 64, und wegen A·t²·e^(−kt) > 0 für t > 0 geschieht das von oben.\n\nDie anderen scheiden für alle A, k > 0 aus:\n- A·e^(−kt): Die Kurve startet bei 64 + A statt beim Ruhewert und fällt nur. Sie hat weder einen waagerechten Start noch einen Anstieg zu einem Gipfel.\n- A·t·e^(−kt): Sie startet bei 64 und hat einen Gipfel, aber die Anfangssteigung ist A > 0 und damit nicht waagerecht.\n\n**C. Parameter**\n\nGipfelzeit: t_G − 0 = 12 − t_G, also t_G = 6 s. Aus 2/k = 6 folgt **k = 1/3** (pro Sekunde).\n\n91 ist die Hälfte des Anstiegs: 91 − 64 = 27. Der ganze Anstieg ist also 54, der Gipfel liegt bei 118.\n\nA·36·e^(−2) = 54, also **A = 1,5·e²** ≈ 11,08.\n\n**P(t) = 64 + 1,5·e²·t²·e^(−t/3)**\n\nPrüfung:\n- P(3) = 64 + 13,5·e ≈ 64 + 36,69 = 100,69, gerundet 101 ✓\n- P(12) = 64 + 216/e² ≈ 64 + 29,24 = 93,24, gerundet 93 ✓\n\nBeide Werte sind mit den gerundeten Anzeigen verträglich. Das bestätigt das Modell an diesen Stellen, beweist aber nicht den Verlauf dazwischen.\n\n**D. Zweite Kurve**\n\nIch verstehe „gleiche absolute Höhe“ so, dass der Gipfelpuls wieder 118 ist. Der Anstieg über den Ruhewert ist dann nur noch 118 − 73 = 45.\n\n- Dämpfung: 2/k₂ = 9, also k₂ = 2/9. Der Änderungsfaktor ist k₂/k = (2/9)/(1/3) = **2/3**. Ein späterer Gipfel braucht eine schwächere Dämpfung.\n- Vorfaktor: A₂·81·e^(−2) = 45, also A₂ = 5e²/9. Der Änderungsfaktor ist A₂/A = (5/9)/(3/2) = **10/27**.\n\nBegründung für den Vorfaktor: Die Gipfelhöhe über dem Ruhewert ist A·t_G²·e^(−2). Der Anstieg sinkt auf 45/54 = 5/6, und t_G² wächst um den Faktor 9/4. Also gilt (5/6)·(4/9) = 10/27.\n\nProbe: P₂(9) = 73 + (5e²/9)·81·e^(−2) = 73 + 45 = 118 ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast die Parabel am Langzeitverhalten verworfen: Sie fällt unter den Ruhewert und wird schließlich negativ. Du hast auch klar gesagt, dass drei gerundete Werte die Zwischenzeiten nicht festlegen. |\n| **B** | 3/3 | Du hast $At^2e^{-kt}$ gewählt, beide Alternativen am Start ausgeschlossen und den einzigen Gipfel sowie die Annäherung von oben begründet. |\n| **C** | 3/3 | $k=\\tfrac13$ und $A=\\tfrac32e^2$ sind richtig, und beide späteren Anzeigen passen nach Rundung. |\n| **D** | 3/3 | Beide Faktoren, $\\tfrac23$ und $\\tfrac{10}{27}$, sind exakt und begründet. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In A hast du zusätzlich gezeigt, dass die Parabel schon nicht waagerecht startet. Bei $P(12)$ steht bei dir $93{,}24$ statt etwa $93{,}23$. Das ist nur eine Rundungsabweichung und kostet nichts.\n\nEine Ergänzung zu B: Weil sich die Kurve dem Ruhewert immer weiter nähert, ist der Puls irgendwann im Rahmen der Ablesegenauigkeit nicht mehr von 64 zu unterscheiden.\n\nAls Nächstes käme das Lernziel **„Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+      "expectedStateVersion": 37,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "90993d15-1f8c-5398-93ac-1357ff8095c1",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 15.8
+   }
+  }
+ ]
+}

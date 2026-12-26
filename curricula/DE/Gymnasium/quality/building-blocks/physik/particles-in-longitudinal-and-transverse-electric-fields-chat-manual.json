@@ -1,0 +1,1104 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "6ac267d6-a342-5fa0-bdaf-b1840721a296",
+ "label": "particles-in-longitudinal-and-transverse-electric-fields",
+ "title": "Teilchen im elektrischen Längs- und Querfeld",
+ "taskId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+ "contentSha256": "sha256:ce3d0bc2d939675374a01517be39d27fb8f32db5a17031dda7a2576e77a82171",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0acb60be05cc3255227294d246099ebead18df1f0659d2265d461daa325d477b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 7,
+  "sequence": [
+   "electric-fields-and-superposition",
+   "work-and-potential-difference-between-parallel-plates",
+   "storing-energy-in-a-parallel-plate-capacitor",
+   "particles-in-longitudinal-and-transverse-electric-fields",
+   "finding-charge-from-a-capacitor-s-current-time-graph",
+   "measuring-the-magnetic-field-of-a-coil",
+   "particle-paths-in-a-magnetic-field"
+  ],
+  "leftOpen": [
+   "Lernkarten zur Ladung aus Strommessungen"
+  ],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-gk/manual/walk-manual-transcript-93.json",
+   "finalSha256": "sha256:7c3f0c27e355f70664550b5821a4025d041f24f8b07121bb2ab4392a60406b3a",
+   "sha256": "sha256:fc7d60970a2ef7fe75d2eca3d3e523c9f5789dcdd9e97d5ab20cfb55ddda8d34",
+   "bytes": 303561,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+     "completed": true,
+     "turn": 46,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+     "completed": true,
+     "turn": 51,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 48,
+   "conversation": 7,
+   "stoppedAtGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 49,
+   "newLearningSession": true,
+   "resumedAtGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:60dbd6dfed6f686fcc97b2503fd4f9f8016410102dc49aabfd2b73aa825cc2bf",
+    "rubricRevision": "sha256:f310cf6e94fcd174f1d4eeabfda8f6a59a993425f7165d0f67ca51caee574bb5",
+    "fingerprint": "sha256:f175073885ced3ff5320a4da517a24e2142ff4cb34c8519eb8e68004b2a3bf32",
+    "passedAt": "2026-12-25T17:05:06.699440Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 53,
+   "taskCoverage": 1,
+   "handedInTurn": 54,
+   "evaluatedInTurn": 54,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 54,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 54,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:60dbd6dfed6f686fcc97b2503fd4f9f8016410102dc49aabfd2b73aa825cc2bf",
+    "rubricRevision": "sha256:f310cf6e94fcd174f1d4eeabfda8f6a59a993425f7165d0f67ca51caee574bb5",
+    "fingerprint": "sha256:f175073885ced3ff5320a4da517a24e2142ff4cb34c8519eb8e68004b2a3bf32",
+    "passedAt": "2026-12-25T17:05:06.699440Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+   "toTitle": "Auf- und Entladen eines Kondensators",
+   "to": {
+    "block": "finding-charge-from-a-capacitor-s-current-time-graph",
+    "unitId": "cadd1c25-1dc6-57c4-ba48-d555b5aedb69"
+   },
+   "turn": 55,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 47,
+   "goalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 55,
+   "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:02:57.710Z",
+   "endedAt": "2026-12-25T17:03:48.038Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:03:48.582Z",
+   "endedAt": "2026-12-25T17:05:23.084Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "741774ef-15fc-4bcf-a370-e2c5cf4257d0": "Geladene Teilchen in homogenen elektrischen Feldern untersuchen",
+  "185bba34-05b8-5159-b26a-0f7fefe36c1e": "Geschwindigkeit nach einer Beschleunigungsspannung bestimmen",
+  "9f19b31f-a07a-5903-bab8-ba337d6088de": "Was verrät der Flug der Öltröpfchen?",
+  "0b4f2020-8486-5372-9cb9-6e59f698ac2d": "Auf- und Entladen eines Kondensators",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "c6355a22-24cf-5d8b-88af-ea11711460fb": "Kraft auf stromdurchflossene Leiter"
+ },
+ "cost": {
+  "coachUsd": 0.6362,
+  "learnerUsd": 0.0923,
+  "totalUsd": 0.7285
+ },
+ "startedAt": "2026-12-25T17:02:57.710Z",
+ "finishedAt": "2026-12-25T17:05:23.084Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geladene Teilchen in homogenen elektrischen Feldern untersuchen\n\nDafür hilft ein Beispiel aus einem Museum für Fernsehtechnik:\n\nIn einer luftleeren Glasröhre fliegt ein **Elektronenstrahl waagerecht nach rechts** zwischen zwei waagerechte Platten. Die **untere Platte ist positiv** geladen, die **obere negativ**. Zwischen ihnen soll das Feld homogen sein, und die Schwerkraft kannst du vernachlässigen.\n\n**Was vermutest du:**\n1. Wohin wird der Strahl abgelenkt, und warum?\n2. Welche Form hat seine Bahn zwischen den Platten? Begründe das mit der Bewegung nach rechts und der Bewegung quer dazu.\n\nEine erste Idee in deinen eigenen Worten genügt. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "741774ef-15fc-4bcf-a370-e2c5cf4257d0"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geladene Teilchen in homogenen elektrischen Feldern untersuchen\n\nStell dir eine Glasröhre im Museum für Fernsehtechnik vor, aus der die Luft herausgepumpt ist. Ein Elektronenstrahl fliegt darin **waagerecht nach rechts** zwischen zwei waagerechte Platten. Die **untere Platte ist positiv** geladen, die **obere negativ**. Auf die Elektronen soll nur die Kraft des homogenen Feldes wirken.\n\n**Was meinst du:**\n1. In welche Richtung zeigt das Feld, und in welche Richtung wirkt die Kraft auf die Elektronen?\n2. Welche Form hat die Bahn zwischen den Platten, und warum?\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das Feld zeigt von der positiven zur negativen Platte, also von unten nach oben. Elektronen sind negativ, deshalb wirkt die Kraft entgegen dem Feld, also nach unten zur positiven Platte.\n\n2. Ich vermute eine Parabel nach unten, wie beim waagerechten Wurf: waagerecht wirkt keine Kraft, also bleibt die Geschwindigkeit dort gleich, und senkrecht wird das Elektron durch die konstante Kraft gleichmäßig beschleunigt.",
+   "coach": [
+    "Beides stimmt, und gut begründet. Du hast die Kraftrichtung aus Feld und Ladungsvorzeichen abgeleitet und die Parabel daraus erklärt, dass waagerecht keine Kraft wirkt und senkrecht eine konstante.\n\nJetzt eine neue Anordnung, bei der auch die Energie dazukommt:\n\n**Wohin fliegen die beiden Elektronen?**\nIm Elektronenmikroskop einer Schule stehen zwei Platten **senkrecht**, links die **positive**, rechts die **negative**. Auf Elektronen dazwischen wirkt nur die Kraft des homogenen Feldes.\n\n- **Elektron 1** fliegt von oben senkrecht nach unten zwischen die Platten.\n- **Elektron 2** fliegt durch ein kleines Loch in der linken Platte waagerecht nach rechts hinein.\n\na) Beschreibe und erkläre beide Bahnen.\n\nb) Das zweite Elektron bringt \\(1{,}5\\cdot10^{-17}\\,\\mathrm J\\) Bewegungsenergie mit. Bis zur rechten Platte müsste seine elektrische potenzielle Energie um \\(2{,}5\\cdot10^{-17}\\,\\mathrm J\\) steigen. Welchen Teil des Plattenabstands schafft es, und was geschieht dabei und danach mit den beiden Energien?\n\nc) Begründe, wie die Änderungen der beiden Energien zusammenhängen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Die beiden Bahnen**\n\nDas Feld zeigt von links (positiv) nach rechts (negativ). Die Elektronen sind negativ, also wirkt die Kraft auf beide nach **links**, zur positiven Platte. Sie ist überall gleich groß, weil das Feld homogen ist.\n\n- **Elektron 1:** Nach unten wirkt keine Kraft, also bleibt diese Geschwindigkeit gleich. Nach links wird es gleichmäßig beschleunigt. Die Bahn ist eine **Parabel, die sich nach links krümmt**.\n- **Elektron 2:** Die Kraft wirkt genau gegen die Bewegung. Es fliegt geradlinig nach rechts, wird gleichmäßig langsamer, kommt kurz zum Stehen und wird dann nach links zurück beschleunigt. Es ist also keine Parabel, sondern eine gerade Hin- und Rückbahn.\n\n**b) Wie weit kommt Elektron 2?**\n\nWeil die Kraft konstant ist, steigt die potenzielle Energie gleichmäßig mit der Strecke (ΔE_pot = F·s).\n\ns/d = 1,5·10⁻¹⁷ J / 2,5·10⁻¹⁷ J = 0,6\n\nEs schafft also **3/5 des Plattenabstands**.\n\n- Auf dem Hinweg sinkt die Bewegungsenergie von 1,5·10⁻¹⁷ J auf 0, und die potenzielle Energie steigt um 1,5·10⁻¹⁷ J.\n- Auf dem Rückweg ist es umgekehrt. Am Loch hat es wieder 1,5·10⁻¹⁷ J Bewegungsenergie, also denselben Geschwindigkeitsbetrag wie beim Eintritt, nur nach links.\n\nProbe: Die restlichen 2/5 des Weges würden noch 1,0·10⁻¹⁷ J kosten, und genau die fehlen zu den 2,5·10⁻¹⁷ J.\n\n**c) Zusammenhang der Energien**\n\nNur die Feldkraft wirkt, und sie verrichtet Arbeit am Elektron. Was dabei an Bewegungsenergie verloren geht, kommt als potenzielle Energie dazu, und umgekehrt: ΔE_kin = −ΔE_pot. Die Summe bleibt also konstant.\n\nDas gilt auch für Elektron 1: Es wird nach links abgelenkt, also in Kraftrichtung. Seine potenzielle Energie sinkt und seine Bewegungsenergie steigt.",
+   "coach": [
+    "Stark gelöst, alles richtig. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist so gespeichert.\n\n- **Kräfte und Bahnen:** Du hast sauber unterschieden. Quer zum Feld entsteht eine Parabel, genau gegen die Kraft eine gerade Bahn mit Umkehrpunkt.\n- **Umkehrpunkt:** 3/5 des Plattenabstands stimmt, auch mit deiner Gegenprobe. Ebenso richtig ist, dass Elektron 2 am Loch wieder gleich schnell ist.\n- **Energie:** ΔE_kin = −ΔE_pot hast du richtig damit begründet, dass nur die Feldkraft Arbeit verrichtet.\n\nAls Nächstes käme **„Geschwindigkeit nach einer Beschleunigungsspannung bestimmen“**. Dort nutzt du die Energiebilanz, um auszurechnen, wie schnell ein Teilchen wird.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "185bba34-05b8-5159-b26a-0f7fefe36c1e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geschwindigkeit nach einer Beschleunigungsspannung bestimmen\n\nStell dir eine alte, luftleere Radioröhre vor. Ein glühender Draht gibt Elektronen ab, rundherum sitzt ein positiver Metallzylinder. Zwischen Draht und Zylinder liegen \\(90\\,\\mathrm V\\). Die Elektronen starten am Draht fast aus der Ruhe.\n\n**Wie schnell sind sie, wenn sie am Zylinder ankommen?**\n\nDer Haken dabei: Das Feld ist hier *nicht* homogen. Nahe am Draht ist es stark, weiter außen schwach. „Kraft mal Weg“ lässt sich also nicht so einfach rechnen.\n\nHast du eine Idee, wie du trotzdem ans Ziel kommst? Denk daran, was „1 Volt“ eigentlich bedeutet. Ein Ansatz reicht, du musst noch nicht fertig rechnen. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid.\n\nWerte, falls du gleich rechnen willst: \\(e=1{,}60\\cdot10^{-19}\\,\\mathrm C\\), \\(m_e=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}\\)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause.\n\nDas Lernziel zu den geladenen Teilchen in homogenen elektrischen Feldern ist als beherrscht gespeichert. Das neue Ziel zur Geschwindigkeit nach einer Beschleunigungsspannung ist noch offen und gerade dein aktives Lernziel.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geschwindigkeit nach einer Beschleunigungsspannung bestimmen\n\nStell dir eine alte, luftleere Radioröhre vor. In der Mitte sitzt ein glühender Draht, der Elektronen abgibt, und rundherum ein positiv geladener Metallzylinder. Zwischen beiden liegt die Spannung $U = 90\\,\\mathrm V$.\n\n**Wie schnell sind die Elektronen am Zylinder, wenn sie am Draht fast in Ruhe starten?**\n\nDer Haken dabei: Das Feld ist nah am Draht stark und weiter außen schwach. Die Kraft bleibt also nicht gleich, und „Kraft mal Weg“ lässt sich nicht einfach ausrechnen.\n\nWas ist deine erste Idee, wie man trotzdem zur Geschwindigkeit kommt? Überlege vor allem, **was dir die Angabe „90 Volt“ über die Energie verrät**. Eine Vermutung reicht. Wenn das Thema neu für dich ist, sag einfach „erklär mir das“.\n\nFalls du schon rechnen möchtest:\n- $e = 1{,}60\\cdot10^{-19}\\,\\mathrm C$\n- $m_e = 9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: 90 Volt heißt, dass jedes Coulomb Ladung beim Durchlaufen 90 Joule Energie bekommt, ein Elektron also $e \\cdot U$, egal wie sich das Feld unterwegs verteilt. Diese Energie müsste dann komplett zu Bewegungsenergie werden, also $e \\cdot U = \\tfrac12 m_e v^2$.\n\nUmgestellt: $v = \\sqrt{\\dfrac{2eU}{m_e}} = \\sqrt{\\dfrac{2 \\cdot 1{,}60\\cdot10^{-19}\\,\\mathrm C \\cdot 90\\,\\mathrm V}{9{,}11\\cdot10^{-31}\\,\\mathrm{kg}}}$\n\n$= \\sqrt{\\dfrac{2{,}88\\cdot10^{-17}\\,\\mathrm J}{9{,}11\\cdot10^{-31}\\,\\mathrm{kg}}} = \\sqrt{3{,}16\\cdot10^{13}\\,\\mathrm{m^2/s^2}} \\approx 5{,}6\\cdot10^{6}\\,\\mathrm{m/s}$\n\nKurze Prüfung: Das sind knapp 2 % der Lichtgeschwindigkeit, also darf man noch ohne Relativitätstheorie rechnen. Die Einheit passt auch, weil $\\mathrm{J/kg = m^2/s^2}$ ist.",
+   "coach": [
+    "**Das ist vollständig richtig.** Dein Ansatz trägt, weil die Spannung schon die Arbeit je Ladung über den ganzen Weg angibt. Du musst also die Kraft unterwegs gar nicht kennen. Das Ergebnis stimmt, und die Kontrolle mit der Lichtgeschwindigkeit ist sehr gut mitgedacht.\n\nJetzt eine neue Situation, in der du das allein anwendest, auch rückwärts:\n\n**Welche Spannung ist eingestellt?**\n\nIm luftleeren Elektronenmikroskop einer Schule starten Elektronen aus der Ruhe an einer feinen Metallspitze und fliegen zu einer Platte mit Loch.\n\n1. In der ersten Einstellung liegen zwischen Spitze und Platte $500\\,\\mathrm V$. Bestimme für Elektronen am Loch die Bewegungsenergie in Elektronenvolt und in Joule und die Geschwindigkeit.\n2. In der zweiten Einstellung sind die Elektronen dort $1{,}7\\cdot10^7\\,\\mathrm{m/s}$ schnell. Welche Spannung ist dann eingestellt?\n3. Eine Mitschülerin will dafür erst den Abstand messen und das ungleichmäßige Feld an der Spitze untersuchen. Ist das nötig? Begründe.\n\nRechne mit $e = 1{,}60\\cdot10^{-19}\\,\\mathrm C$ und $m_e = 9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. U = 500 V**\n\nEin Elektron trägt eine Elementarladung, deshalb ist $E_\\text{kin} = e \\cdot U = 500\\,\\mathrm{eV}$.\n\nIn Joule: $E_\\text{kin} = 1{,}60\\cdot10^{-19}\\,\\mathrm C \\cdot 500\\,\\mathrm V = 8{,}0\\cdot10^{-17}\\,\\mathrm J$\n\nAus $\\tfrac12 m_e v^2 = E_\\text{kin}$ folgt\n$v = \\sqrt{\\dfrac{2 \\cdot 8{,}0\\cdot10^{-17}\\,\\mathrm J}{9{,}11\\cdot10^{-31}\\,\\mathrm{kg}}} = \\sqrt{1{,}756\\cdot10^{14}\\,\\mathrm{m^2/s^2}} \\approx 1{,}33\\cdot10^{7}\\,\\mathrm{m/s}$\n\n**2. v = 1,7·10⁷ m/s**\n\n$e U = \\tfrac12 m_e v^2$, also $U = \\dfrac{m_e v^2}{2e}$\n\n$U = \\dfrac{9{,}11\\cdot10^{-31}\\,\\mathrm{kg} \\cdot (1{,}7\\cdot10^{7}\\,\\mathrm{m/s})^2}{2 \\cdot 1{,}60\\cdot10^{-19}\\,\\mathrm C} = \\dfrac{2{,}63\\cdot10^{-16}\\,\\mathrm J}{3{,}20\\cdot10^{-19}\\,\\mathrm C} \\approx 8{,}2\\cdot10^{2}\\,\\mathrm V$\n\nProbe: Die Geschwindigkeit ist etwas größer als in Teil 1, also muss auch die Spannung größer als 500 V sein. Das passt. Mit knapp 6 % der Lichtgeschwindigkeit kann man noch ohne Relativitätstheorie rechnen.\n\n**3. Abstand und Feld messen?**\n\nNein, das ist nicht nötig. Die Spannung gibt schon die Arbeit je Ladung von der Spitze bis zur Platte an, also $W = e \\cdot U$. Abstand und Feldform bestimmen nur, wo auf dem Weg das Elektron wie stark beschleunigt wird (und damit auch, wie lange es braucht), aber nicht, wie schnell es am Loch ist. Das gilt, weil die Elektronen aus der Ruhe starten und im Vakuum unterwegs keine Energie durch Stöße verlieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: Das Lernziel „Geschwindigkeit nach einer Beschleunigungsspannung bestimmen“ ist geschafft und gespeichert.**\n\n- **500 V:** $500\\,\\mathrm{eV} = 8{,}0\\cdot10^{-17}\\,\\mathrm J$ und $v \\approx 1{,}33\\cdot10^{7}\\,\\mathrm{m/s}$ stimmen.\n- **Rückwärts:** $U \\approx 820\\,\\mathrm V$ ist korrekt, und deine Plausibilitätsprobe passt.\n- **Abstand und Feld:** Du hast klar begründet, dass die Spannung schon die Arbeit je Ladung festlegt. Auch die Voraussetzungen (Start aus der Ruhe, Vakuum) und den Einfluss des Feldes auf die Flugzeit hast du richtig erkannt.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme die Prüfungsaufgabe „Was verrät der Flug der Öltröpfchen?“.\n\nWollen wir mit der Karte weitermachen, oder hast du erst noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "185bba34-05b8-5159-b26a-0f7fefe36c1e",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9f19b31f-a07a-5903-bab8-ba337d6088de"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**, dann geht es mit „Was verrät der Flug der Öltröpfchen?“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was verrät der Flug der Öltröpfchen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 15 Punkten**. Sie läuft wie eine Klassenarbeit: Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gibt es weder Hinweise noch Rückmeldung.\n\n---\n\n**A.** In einer luftleeren Versuchskammer werden Werkstücke mit geladenen Öltröpfchen beschichtet. Ein Tröpfchen fliegt waagerecht nach rechts in ein homogenes elektrisches Feld, das nach unten zeigt. Eine Kamera hält es in gleichen Zeitabständen fest:\n\n| Weg nach rechts in $\\mathrm{mm}$ | $0$ | $12$ | $24$ | $36$ |\n|---|---:|---:|---:|---:|\n| Höhe über der Eintrittsstelle in $\\mathrm{mm}$ | $0$ | $0{,}5$ | $2{,}0$ | $4{,}5$ |\n\nErkläre den Verlauf der Bahn, wenn auf das Tröpfchen nur die Kraft dieses Feldes wirkt. Begründe damit, welches Vorzeichen seine Ladung hat.\n\n**B.** Das Tröpfchen aus A trägt den Ladungsbetrag $1{,}0\\cdot10^{-12}\\,\\mathrm C$, die Feldstärke beträgt $4{,}0\\cdot10^4\\,\\mathrm{N/C}$. Im Protokoll steht: „Die Kraft steht quer zur Flugrichtung. Das Feld verrichtet also keine Arbeit, und Bewegungsenergie und elektrische potenzielle Energie bleiben gleich.“ Prüfe diese Behauptung für den Flug von der Eintrittsstelle bis zum letzten Bild. Bestimme dazu die Änderung jeder der beiden Energien und begründe, wie die beiden Änderungen zusammenhängen.\n\n**C.** In einer zweiten luftleeren Kammer gibt es keine Tröpfchen. Dort starten Elektronen aus der Ruhe an einer ebenen Platte und fliegen zu einem gewölbten Blech, das in der Mitte näher an der Platte liegt als am Rand. Zwischen Platte und Blech liegt überall dieselbe Spannung, und nur das Feld wirkt auf die Elektronen. Im Protokoll steht: „In der Mitte ist die Kraft größer, also treffen die Elektronen dort mit größerer Geschwindigkeit auf das Blech als am Rand.“ Prüfe diese Behauptung und begründe dein Urteil. Welche Rolle spielt dabei die größere Kraft in der Mitte?\n\n**D.** Andere Elektronen werden in der zweiten Kammer nur durch elektrische Felder beschleunigt, und zwar in zwei Abschnitten. Nach dem ersten haben sie $110\\,\\mathrm{eV}$ Bewegungsenergie, im zweiten durchlaufen sie weitere $190\\,\\mathrm V$, die sie noch schneller machen. Bestimme ihre Bewegungsenergie am Ende in Elektronenvolt und in Joule und ihre Geschwindigkeit. Rechne mit $e=1{,}60\\cdot10^{-19}\\,\\mathrm C$ und $m_e=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$.\n\n**E.** Tröpfchen einer neuen Ölsorte werden nur durch ein elektrisches Feld aus der Ruhe beschleunigt. Mit $900\\,\\mathrm V$ erreichen sie $6{,}0\\,\\mathrm{m/s}$, gebraucht werden aber $9{,}0\\,\\mathrm{m/s}$. Ladung und Masse sind bei allen diesen Tröpfchen gleich, aber unbekannt. Welche Spannung ist nötig? Erkläre, warum du Ladung und Masse dafür nicht kennen musst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9f19b31f-a07a-5903-bab8-ba337d6088de"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Verlauf der Bahn und Vorzeichen**\n\n- **Waagerecht:** In gleichen Zeiten kommen immer 12 mm dazu, die Bewegung ist also gleichförmig. Das passt dazu, dass das Feld senkrecht steht und es waagerecht keine Kraft gibt.\n- **Senkrecht:** Die Höhen 0; 0,5; 2,0; 4,5 mm sind $0{,}5\\,\\mathrm{mm}\\cdot(0;1;4;9)$. Die Höhe wächst also mit $t^2$, das Tröpfchen wird gleichmäßig beschleunigt. Grund ist die konstante Kraft $F=|q|E$ im homogenen Feld.\n- **Zusammen:** Aus beiden Bewegungen ergibt sich eine Parabel.\n- **Vorzeichen:** Das Feld zeigt nach unten, das Tröpfchen wird aber nach oben abgelenkt. Die Kraft ist dem Feld entgegengerichtet, also ist die Ladung **negativ**.\n\n**B. Behauptung zur Arbeit**\n\nDie Behauptung ist **falsch**. Die Kraft steht nur beim Eintritt quer zur Flugrichtung. Danach bewegt sich das Tröpfchen auch nach oben, also ein Stück in Kraftrichtung.\n\n- $F=|q|E = 1{,}0\\cdot10^{-12}\\,\\mathrm C\\cdot 4{,}0\\cdot10^{4}\\,\\mathrm{N/C} = 4{,}0\\cdot10^{-8}\\,\\mathrm N$\n- Weg in Kraftrichtung: $\\Delta y = 4{,}5\\cdot10^{-3}\\,\\mathrm m$\n- $W = F\\cdot\\Delta y = 1{,}8\\cdot10^{-10}\\,\\mathrm J$\n\nDamit ist $\\Delta E_\\text{kin} = +1{,}8\\cdot10^{-10}\\,\\mathrm J$ und $\\Delta E_\\text{pot} = -1{,}8\\cdot10^{-10}\\,\\mathrm J$.\n\nZusammenhang: Nur das Feld wirkt, deshalb bleibt die Summe aus beiden Energien erhalten. Was an potenzieller Energie verloren geht, kommt als Bewegungsenergie dazu. Der waagerechte Weg trägt nichts zur Arbeit bei, weil er quer zur Kraft liegt.\n\n**C. Gewölbtes Blech**\n\nDie Behauptung ist **falsch**. Aus der Ruhe gilt überall $\\tfrac12 m_e v^2 = eU$. Weil $U$ überall gleich ist, treffen die Elektronen in der Mitte und am Rand **gleich schnell** auf.\n\nDie größere Kraft in der Mitte wirkt auf einem kürzeren Weg. Die Arbeit, also Kraft mal Weg (bei veränderlicher Kraft über den Weg zusammengezählt), ist in beiden Fällen $eU$. Die größere Kraft bewirkt eine größere Beschleunigung, die Elektronen sind in der Mitte also früher am Blech, aber nicht schneller.\n\n**D. Zwei Abschnitte**\n\nIm zweiten Abschnitt gewinnt ein Elektron $190\\,\\mathrm{eV}$ dazu:\n\n$E_\\text{kin} = 110\\,\\mathrm{eV}+190\\,\\mathrm{eV} = 300\\,\\mathrm{eV}$\n\n$E_\\text{kin} = 300\\cdot1{,}60\\cdot10^{-19}\\,\\mathrm J = 4{,}8\\cdot10^{-17}\\,\\mathrm J$\n\n$v=\\sqrt{\\dfrac{2\\cdot4{,}8\\cdot10^{-17}\\,\\mathrm J}{9{,}11\\cdot10^{-31}\\,\\mathrm{kg}}} = \\sqrt{1{,}054\\cdot10^{14}\\,\\mathrm{m^2/s^2}} \\approx 1{,}03\\cdot10^{7}\\,\\mathrm{m/s}$\n\n**E. Neue Ölsorte**\n\nAus $|q|U=\\tfrac12 mv^2$ folgt $U=\\dfrac{m}{2|q|}v^2$. Da $m$ und $q$ bei allen Tröpfchen gleich sind, ist $U$ proportional zu $v^2$. Beim Verhältnis kürzen sie sich heraus:\n\n$\\dfrac{U_2}{U_1}=\\left(\\dfrac{v_2}{v_1}\\right)^2 = \\left(\\dfrac{9{,}0}{6{,}0}\\right)^2 = 2{,}25$\n\n$U_2 = 2{,}25\\cdot 900\\,\\mathrm V \\approx 2{,}0\\cdot10^{3}\\,\\mathrm V$ (genau gerechnet 2025 V)\n\nMan muss Ladung und Masse also nicht kennen, weil die erste Messung das Verhältnis $\\dfrac{m}{2|q|}$ schon festlegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten. Nach meiner Bewertung hast du „Was verrät der Flug der Öltröpfchen?“ geschafft, und das ist gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Bahn und Vorzeichen | 3/3 | Gleichförmig waagerecht, weil dort keine Kraft wirkt. Kraft nach oben und damit gegen das Feld, also negative Ladung. |\n| **B** Arbeit und Energien | 3/3 | Behauptung widerlegt, beide Änderungen mit $\\pm1{,}8\\cdot10^{-10}\\,\\mathrm J$ bestimmt und über die Energieerhaltung verknüpft. |\n| **C** Gewölbtes Blech | 3/3 | Gleiche Spannung bedeutet gleiche Energie je Elektron. Die größere Kraft wirkt auf einem kürzeren Weg. |\n| **D** Zwei Abschnitte | 3/3 | Erst die Energien addiert, dann in Joule umgerechnet und daraus $v$ berechnet. |\n| **E** Nötige Spannung | 3/3 | $U \\propto v^2$, also $2025\\,\\mathrm V$, und klar erklärt, warum sich Ladung und Masse herauskürzen. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr. In A hast du die Parabel über das Muster $0:1:4:9$ begründet, die Musterlösung nutzt die wachsenden Höhenschritte $0{,}5;\\ 1{,}5;\\ 2{,}5\\,\\mathrm{mm}$. Beides ist gleichwertig.\n\nAls Nächstes käme **„Auf- und Entladen eines Kondensators“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+      "expectedStateVersion": 43,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f19b31f-a07a-5903-bab8-ba337d6088de",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 13.6
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Auf- und Entladen eines Kondensators\n\nManche Klingelknöpfe leuchten noch kurz weiter, wenn der Strom schon weg ist, weil ein Kondensator Energie gespeichert hat. Wir schauen uns an, wie er sich füllt.\n\nEin **leerer** Kondensator wird über einen Widerstand $R = 1{,}2\\,\\mathrm{k\\Omega}$ an einer Quelle mit $U_0 = 8{,}4\\,\\mathrm V$ aufgeladen. Alles liegt in Reihe.\n\n**Was denkst du: Wie groß ist der Strom direkt beim Einschalten, bleibt er so, und warum?**\n\nEin Tipp für den Einstieg: Überlege, wie sich die Quellenspannung zu jedem Zeitpunkt auf Widerstand und Kondensator verteilt. Eine erste Vermutung reicht, und wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c6355a22-24cf-5d8b-88af-ea11711460fb"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,1010 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "efb18bcb-0dc7-50e0-85ca-cc2d4a2ffc45",
+ "label": "concavity-and-points-of-inflection",
+ "title": "Krümmung und Wendepunkte",
+ "taskId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+ "contentSha256": "sha256:1a26e436b0806d7921e57526516f5c60554cf57ac23212a886075d7ee73d75da",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 46,
+   "firstGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 45
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+     "completed": true,
+     "turn": 48,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+     "completed": true,
+     "turn": 53,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 50,
+   "conversation": 9,
+   "stoppedAtGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 51,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5127b0a6a6222c7043a132f6d784dea8a24b34140a5afdf57a1fa0f2500a48f2",
+    "rubricRevision": "sha256:9ea5db60971e7c2a695b15eff41c012971a7bf4cce54a73adee335591648e2c6",
+    "fingerprint": "sha256:b6c7ac3edd18e8a446e696a178748e002727e7331f63126ad6f40a2306e86118",
+    "passedAt": "2026-12-25T16:03:09.689059Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 54,
+   "taskCoverage": 1,
+   "handedInTurn": 55,
+   "evaluatedInTurn": 55,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 55,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 55,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5127b0a6a6222c7043a132f6d784dea8a24b34140a5afdf57a1fa0f2500a48f2",
+    "rubricRevision": "sha256:9ea5db60971e7c2a695b15eff41c012971a7bf4cce54a73adee335591648e2c6",
+    "fingerprint": "sha256:b6c7ac3edd18e8a446e696a178748e002727e7331f63126ad6f40a2306e86118",
+    "passedAt": "2026-12-25T16:03:09.689059Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+   "toTitle": "Argumente und Aussagen beurteilen",
+   "to": {
+    "block": "necessary-and-sufficient-conditions-for-features-of-curves",
+    "unitId": "b6f5040b-7641-5e2b-b436-c58d422b9d76"
+   },
+   "turn": 56,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 45,
+   "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 56,
+   "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:01:13.117Z",
+   "endedAt": "2026-12-25T16:01:59.250Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:02:00.017Z",
+   "endedAt": "2026-12-25T16:03:27.345Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ad66009f-55fb-563f-ace0-dbfeae7c76c3": "Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben",
+  "b3604df4-15a8-41c8-a8b0-50dadd698bd3": "Krümmung und Wendestellen mit der zweiten Ableitung untersuchen",
+  "17d5efb6-9565-5162-9510-87a0872f13b4": "Wann erreicht der Teig die Messmarke?",
+  "499b8a0d-a5da-5cf7-8557-89e16152b752": "Argumente und Aussagen beurteilen",
+  "d5feba00-4336-4f26-8dba-0537a797eddb": "Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.6715,
+  "learnerUsd": 0.0742,
+  "totalUsd": 0.7457
+ },
+ "startedAt": "2026-12-25T16:01:13.117Z",
+ "finishedAt": "2026-12-25T16:03:27.345Z",
+ "transcript": [
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben\n\nBisher hast du $f''$ genutzt, um an einer waagerechten Tangente zwischen Hoch- und Tiefpunkt zu unterscheiden. Jetzt geht es darum, was $f''$ **überall** über die Form eines Graphen verrät, auch dort, wo er steigt oder fällt.\n\n**Deine erste Idee:** Stell dir vor, du gehst auf einem Graphen von links nach rechts. Es geht die ganze Zeit bergauf, aber der Weg wird immer flacher.\n\nIst der Graph dort links- oder rechtsgekrümmt? Und was bedeutet das für das Vorzeichen von $f'$ und von $f''$?\n\nBegründe kurz. Wenn dir die Begriffe neu sind, sag es, dann erkläre ich sie dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b3604df4-15a8-41c8-a8b0-50dadd698bd3"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben\n\nDie Leitfrage dabei: **Ein Graph steigt, aber wird er dabei steiler oder flacher?** Das verrät dir nicht die Steigung selbst, sondern wie sie sich ändert.\n\nZum Einstieg eine erste Idee von dir, sie muss noch nicht perfekt sein:\n\n> Ein Graph steigt auf einem Abschnitt, wird dabei aber von links nach rechts immer flacher.\n> 1. Welches Vorzeichen hat dort f′, und welches f″?\n> 2. Ist der Graph dort links- oder rechtsgekrümmt?\n\nSchreib kurz dazu, warum du das so siehst. Wenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann gehe ich es mit dir an einem Beispiel durch. Und falls du zu diesem Ziel schon Aufgaben gelöst hast, nenne mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b3604df4-15a8-41c8-a8b0-50dadd698bd3"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, f′ ist positiv, weil der Graph steigt, und f″ ist negativ, weil die Steigung immer kleiner wird, also f′ fällt. Dann müsste der Graph rechtsgekrümmt sein, wie eine Rechtskurve, wenn man ihn von links nach rechts abfährt.",
+   "coach": [
+    "Genau, alles richtig, und deine Begründung trifft den Kern: f′ ist positiv, weil der Graph steigt. f″ ist dort negativ, weil f′ fällt, also ist der Graph rechtsgekrümmt. Du hast sauber getrennt zwischen „steigt er?“ und „wie ändert sich die Steigung?“. (Ganz streng kann f″ an einzelnen Stellen auch null sein, obwohl f′ fällt. „Negativ“ ist aber der typische Fall.)\n\nJetzt geht es um die **Wendestellen**. Versuch das selbstständig:\n\n> **Zwei Nullstellen, wie viele Wendestellen?**\n> Eine Funktion erfüllt f″(x) = x²(x − 2).\n> 1. Bestimme die Krümmungsrichtung für −1 < x < 3.\n> 2. Entscheide, an welchen Stellen sich die Krümmungsrichtung ändert, und begründe das."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Krümmung für −1 < x < 3**\n\nIn f″(x) = x²(x − 2) ist x² nie negativ, also entscheidet außer bei x = 0 nur der Faktor (x − 2) über das Vorzeichen.\n\n- Für −1 < x < 2 (außer x = 0) ist f″ < 0, der Graph ist also rechtsgekrümmt.\n- Für 2 < x < 3 ist f″ > 0, der Graph ist also linksgekrümmt.\n\nBei x = 0 ist zwar f″(0) = 0, aber links und rechts davon ist f″ negativ. f′ fällt also durchgehend, und der Graph bleibt auf dem ganzen Stück von −1 bis 2 rechtsgekrümmt.\n\n**2. Wechsel der Krümmungsrichtung**\n\nNur bei **x = 2** ändert sich die Krümmung, von rechts nach links, weil f″ dort das Vorzeichen von − nach + wechselt. Also ist dort eine Wendestelle.\n\nBei x = 0 ist keine Wendestelle: f″ ist zwar null, wechselt aber das Vorzeichen nicht, weil x² eine doppelte Nullstelle liefert.\n\nKurze Probe: f″(−1) = −3, f″(1) = −1, f″(3) = 9. Das passt.",
+   "coach": [
+    "Das ist vollständig richtig. \n\n- **Krümmung:** Du hast das Vorzeichen auf allen Teilintervallen sauber begründet und x² als nie negativen Faktor genutzt.\n- **Wendestelle:** Bei x = 2 hast du mit dem Vorzeichenwechsel von − nach + argumentiert.\n- **Die Falle bei x = 0:** Du hast erkannt, dass f″ = 0 allein nicht reicht, weil sich das Vorzeichen dort nicht ändert.\n\nDamit ist das Lernziel „Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben“ aus meiner Sicht erreicht und gespeichert. 🎉\n\nAls Nächstes würde „Krümmung und Wendestellen mit der zweiten Ableitung untersuchen“ passen. **Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b3604df4-15a8-41c8-a8b0-50dadd698bd3"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Krümmung und Wendestellen mit der zweiten Ableitung untersuchen\n\nDie Grundlagen hast du gerade gezeigt. Neu ist jetzt vor allem, was ein Wendepunkt **in einer Sachsituation** bedeutet und wie die Tangente dort liegen kann. Probier es direkt aus:\n\n> **Wann heizt der Ofen am schnellsten auf?**\n> In den ersten sechs Minuten beträgt die Temperatur in einem Ofen T(t) = −t³ + 9t² + 2t + 15 (in Grad Celsius, t in Minuten).\n>\n> 1. Bestimme den Wendepunkt und deute beide Koordinaten.\n> 2. Begründe, wann die Temperatur am schnellsten steigt. Wie schnell steigt sie dann?\n> 3. Ist es zu diesem Zeitpunkt auch am heißesten?\n> 4. Vergleiche mit der Kurve y = x³ am Ursprung: Wie unterscheidet sich die Tangente dort?\n\nSchreib deine Rechnung und kurze Begründungen auf. Wenn du irgendwo hängst oder lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "499b8a0d-a5da-5cf7-8557-89e16152b752"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein letztes Lernziel ist gespeichert, die Ofenaufgabe ist noch offen und wurde nicht bewertet.\n\nWenn du weitermachst und diese Sitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“. Schöne Weihnachten und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Krümmung und Wendestellen mit der zweiten Ableitung untersuchen**\n\nDie erste Ableitung sagt dir, wie steil ein Graph ist. Die zweite Ableitung sagt dir, **wie sich diese Steilheit verändert**.\n\nStell dir eine Vase vor, die mit Wasser gefüllt wird. Für $-2 \\le t \\le 2$ ($t$ in Minuten, $t=0$ ist eine Markierung mitten im Versuch) ist die Füllhöhe in Zentimetern:\n\n$$h(t)=18+5t-\\frac{t^3}{3}$$\n\nDaraus folgt:\n\n$$h'(t)=5-t^2 \\qquad h''(t)=-2t$$\n\n**Deine erste Idee:** Was passiert mit der Steiggeschwindigkeit des Wassers vor $t=0$ und was danach? Und was ist deshalb bei $t=0$ besonders? Begründe es mit dem Vorzeichen von $h''$.\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist oder du schon einen Teil davon bearbeitet hast, sag es mir. Dann erkläre ich es dir zuerst oder wir machen dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "499b8a0d-a5da-5cf7-8557-89e16152b752"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vor $t=0$ ist $h''(t)=-2t$ positiv, also wird die Steiggeschwindigkeit $h'$ größer und das Wasser steigt immer schneller. Nach $t=0$ ist $h''$ negativ, also steigt es wieder langsamer. Bei $t=0$ wechselt $h''$ das Vorzeichen von plus nach minus, dort ist die Steiggeschwindigkeit mit $h'(0)=5$ cm/min am größten und der Graph hat eine Wendestelle (von links- zu rechtsgekrümmt).",
+   "coach": [
+    "Das ist richtig und sauber begründet. Du hast das Vorzeichen von $h''$ mit der Steiggeschwindigkeit und der Krümmung verbunden und die Wendestelle über den Vorzeichenwechsel begründet.\n\nJetzt machst du alles selbst an einem neuen Beispiel:\n\nIn einem Becken befindet sich Wasser. Für $0 \\le t \\le 4$ ($t$ in Minuten) beschreibt\n\n$$V(t)=t^3-6t^2+12t+5$$\n\ndie Wassermenge in Litern.\n\n1. Bestimme den Wendepunkt mit **beiden** Koordinaten und begründe, dass es wirklich einer ist.\n2. Was bedeuten die beiden Koordinaten im Sachzusammenhang?\n3. Wie verläuft die Tangente am Wendepunkt? Wie nennt man einen solchen Punkt?\n4. Beschreibe, wie sich die Zuflussgeschwindigkeit vor, an und nach dieser Stelle verhält."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wendepunkt**\n\n$V'(t)=3t^2-12t+12=3(t-2)^2$\n$V''(t)=6t-12$\n\n$V''(t)=0 \\Rightarrow t=2$. Für $t<2$ ist $V''<0$ (z. B. $V''(1)=-6$), für $t>2$ ist $V''>0$ (z. B. $V''(3)=6$). Weil $V''$ das Vorzeichen wechselt, ist es wirklich eine Wendestelle, von rechts- zu linksgekrümmt.\n\n$V(2)=8-24+24+5=13$, also $W(2\\mid 13)$.\n\n**2. Bedeutung**\n\nNach 2 Minuten sind 13 Liter im Becken. Zu diesem Zeitpunkt ist die Zuflussgeschwindigkeit am kleinsten.\n\n**3. Tangente**\n\n$V'(2)=0$, die Tangente ist also waagerecht: $y=13$. Ein Wendepunkt mit waagerechter Tangente heißt Sattelpunkt.\n\n**4. Zuflussgeschwindigkeit $V'(t)=3(t-2)^2$**\n\n- Vor $t=2$ fließt Wasser zu, aber immer langsamer (von $V'(0)=12$ l/min abnehmend).\n- Bei $t=2$ ist sie für einen Augenblick $0$ l/min.\n- Danach nimmt sie wieder zu (bis $V'(4)=12$ l/min).\n\nDa $V'(t)\\ge 0$ ist, fließt nie Wasser ab. Der Sattelpunkt ist deshalb auch kein Hoch- oder Tiefpunkt.",
+   "coach": [
+    "**Alles richtig.** Du hast selbst abgeleitet, den Wendepunkt $W(2\\mid 13)$ über den Vorzeichenwechsel von $V''$ begründet und beide Koordinaten gedeutet. Auch den Sattelpunkt hast du erkannt und richtig erklärt, warum er kein Extrempunkt ist.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Krümmung und Wendestellen mit der zweiten Ableitung untersuchen“**, und es ist so gespeichert.\n\nAls Nächstes ist die Prüfungsaufgabe **„Wann erreicht der Teig die Messmarke?“** vorgeschlagen. Sie schließt die aktuelle Einheit ab, und du bearbeitest sie ohne Hilfen wie eine kleine Klausur.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b3604df4-15a8-41c8-a8b0-50dadd698bd3",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "17d5efb6-9565-5162-9510-87a0872f13b4"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wann erreicht der Teig die Messmarke?**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab. Rückmeldung bekommst du erst nach der vollständigen Abgabe.\n\n---\n\n**A.** In einer durchsichtigen Form geht Teig auf. Im Modell ist $h(t)=c+12t+6t^2-t^3$ seine Höhe in Millimetern. Die Zeit $t$ in Stunden läuft von $0$ bis $4$. An der Form ist bei $52$ Millimetern ein Strich. Genau auf dieser Höhe hat der Höhengraph seinen Wendepunkt. Welche Anfangshöhe $c$ gehört dazu? Begründe, warum du den richtigen Augenblick für die Rückrechnung gewählt hast, und gib beide Koordinaten des Wendepunkts an. Was bedeutet dieser Augenblick für das Aufgehen des Teigs?\n\n**B.** Im Backbuch steht: „Beim Erreichen des Strichs ist der Teig am höchsten. Danach geht er wieder zusammen, weil die Höhenkurve nach rechts gekrümmt ist.“ Für den nächsten Versuch ist eine gleich breite, niedrigere Form vorgesehen. Über demselben Strich bleiben dort bis zum Rand $35$ Millimeter. Prüfe die Beschreibung für die gesamte restliche Zeit und entscheide, ob dieser Platz für den modellierten Anstieg reicht. Wie viel Platz wäre über dem Strich nötig?\n\n**C.** Für einen Vergleich zieht eine Anzeige von jeder Höhe $kt$ Millimeter ab. Die neue Kurve zeigt also $h(t)-kt$. Betrachte den Zeitpunkt, zu dem der Teig in A den Strich erreicht. Wie musst du die Zahl $k$ wählen, damit die neue Kurve zu diesem Zeitpunkt einen Sattelpunkt hat? Begründe, dass der neue Punkt beide Merkmale eines Sattelpunkts hat, und gib seine Höhe auf der Anzeige an.\n\n**D.** Für einen zweiten Teig fehlt die Höhenkurve. Vom Verlauf der Steigrate ist bekannt, dass ihre Änderungsrate in der Umgebung von Stunde $5$ genau $3(t-5)^2$ beträgt. Für das Backbuch soll dort wieder ein Wechsel von immer steilerem zu immer flacherem Anstieg markiert werden. Entscheide, ob die Angabe diese Markierung trägt. Beschreibe die Krümmung auf beiden Seiten. Welche zusätzliche Angabe zur Tangente bräuchtest du, um zu entscheiden, ob die Höhe in Stunde $5$ gerade steigt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "499b8a0d-a5da-5cf7-8557-89e16152b752"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anfangshöhe und Wendepunkt**\n\n$h'(t)=12+12t-3t^2$\n$h''(t)=12-6t$\n$h''(t)=0 \\Rightarrow t=2$\n\nFür $t<2$ ist $h''>0$, für $t>2$ ist $h''<0$. Wegen dieses Vorzeichenwechsels liegt bei $t=2$ wirklich die Wendestelle. Da der Strich laut Aufgabe genau am Wendepunkt liegt, muss ich mit $t=2$ zurückrechnen:\n\n$h(2)=c+24+24-8=c+40=52 \\Rightarrow c=12$\n\nDie Anfangshöhe ist 12 mm und der Wendepunkt $W(2\\mid 52)$.\nBedeutung: Nach 2 Stunden ist der Teig 52 mm hoch und geht in diesem Augenblick am schnellsten auf, mit $h'(2)=24$ mm/h.\n\n**B. Prüfung der Beschreibung ($2\\le t\\le 4$)**\n\nDie Aussage ist falsch. Die Rechtskrümmung ($h''<0$) bedeutet nur, dass die Steigrate $h'$ abnimmt, nicht, dass die Höhe abnimmt.\n\n$h'$ fällt von $h'(2)=24$ auf $h'(4)=12+48-48=12$. Also ist $h'(t)\\ge 12>0$ auf dem ganzen Abschnitt. Der Teig steigt bis $t=4$ weiter, nur immer langsamer, und geht nicht zusammen. Am Strich ist er also nicht am höchsten.\n\nDie größte Höhe ist deshalb am Ende: $h(4)=12+48+96-64=92$ mm.\n\nÜber dem Strich braucht man $92-52=40$ mm. Die 35 mm reichen nicht, es fehlen 5 mm.\n\n**C. Sattelpunkt**\n\n$g(t)=h(t)-kt$\n$g'(t)=h'(t)-k$\n\nWaagerechte Tangente bei $t=2$: $g'(2)=24-k=0 \\Rightarrow k=24$\n\n1. Waagerechte Tangente: $g'(2)=0$.\n2. Wendestelle: $g''(t)=h''(t)=12-6t$ wechselt bei $t=2$ das Vorzeichen von plus nach minus.\n\nAlso ist es ein Sattelpunkt. Höhe auf der Anzeige: $g(2)=52-24\\cdot 2=4$ mm, also $S(2\\mid 4)$.\nProbe: $g'(t)=-3(t-2)^2\\le 0$, die Anzeige fällt davor und danach, es ist also kein Extrempunkt.\n\n**D. Zweiter Teig**\n\nDie Änderungsrate der Steigrate ist $h''(t)=3(t-5)^2$. Bei $t=5$ ist sie null, aber links und rechts davon positiv. Es gibt also keinen Vorzeichenwechsel und damit keine Wendestelle. Die Markierung wird von der Angabe **nicht** getragen.\n\nDer Graph ist auf beiden Seiten linksgekrümmt, die Steigrate nimmt davor und danach zu. Es gibt keinen Wechsel von steiler zu flacher.\n\nUm zu entscheiden, ob die Höhe in Stunde 5 steigt, bräuchte ich die Steigung der Tangente dort, also $h'(5)$:\n- $h'(5)>0$: Die Höhe steigt.\n- $h'(5)<0$: Die Höhe fällt.\n- $h'(5)=0$: Sie steigt in diesem Augenblick nicht. Weil $h'$ dort zunimmt, wechselt $h'$ von minus nach plus, es wäre also ein Tiefpunkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nNach meiner Einschätzung beherrschst du die Prüfungsaufgabe **„Wann erreicht der Teig die Messmarke?“**, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Anfangshöhe | 3 / 3 | Wendestelle über den Vorzeichenwechsel von $h''$ belegt, $c=12$ mm und $W(2\\mid 52)$ bestimmt und als schnellstes Aufgehen gedeutet. |\n| **B** Backbuch | 3 / 3 | Rechtskrümmung klar vom Schrumpfen unterschieden. Mit $h'(t)\\ge 12>0$ begründet, dass 40 mm nötig sind und 35 mm nicht reichen. |\n| **C** Sattelpunkt | 3 / 3 | $k=24$ aus der waagerechten Tangente hergeleitet, den Krümmungswechsel belegt und die Anzeigehöhe 4 mm berechnet. |\n| **D** Zweiter Teig | 3 / 3 | Die Markierung verworfen, weil $h''$ das Vorzeichen nicht wechselt, beidseits Linkskrümmung beschrieben und die fehlende Angabe $h'(5)$ benannt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. In zwei Punkten gehst du darüber hinaus:\n- In C zeigt deine Probe mit $g'(t)=-3(t-2)^2\\le 0$ zusätzlich, dass dort kein Extrempunkt liegt.\n- In D ist deine Fallunterscheidung richtig. Bei $h'(5)=0$ läge ein Tiefpunkt vor, weil $h'$ dort von minus nach plus wechselt.\n\nAls Nächstes ist **„Argumente und Aussagen beurteilen“** vorgeschlagen. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+      "expectedStateVersion": 43,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17d5efb6-9565-5162-9510-87a0872f13b4",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "499b8a0d-a5da-5cf7-8557-89e16152b752"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Argumente und Aussagen beurteilen**\n\nHier prüfst du, ob eine Begründung wirklich trägt. Drei Schritte helfen:\n\n1. **Jeden Schluss einzeln lesen:** Folgt dieser Satz aus dem vorherigen?\n2. **Gegenbeispiel suchen:** Es muss die Voraussetzung erfüllen und trotzdem die Behauptung verletzen.\n3. **Stellung beziehen:** Was ist falsch, und was bleibt gültig?\n\nEin Beispiel: „$f'(a)=0$, also liegt bei $a$ ein Extrempunkt.“ Dein Sattelpunkt von vorhin widerlegt das, denn die Tangente war waagerecht, aber es lag kein Extrempunkt vor.\n\n**Deine Aufgabe**\n\nMira schreibt über einen Polynomgraphen:\n\n> „Bei $x=-3$ beträgt die Steigung $80$, bei $x=3$ ebenfalls $80$. Die beiden Tangenten haben also dieselbe Richtung. Zwischen ihnen ist der Graph deshalb eine Gerade.“\n\nPrüfe die Schlusskette. Widerlege den ersten unzulässigen Schluss durch einen passenden Term und halte fest, was von Miras Aussage gilt.\n\nWenn du erst eine Erklärung oder einen Tipp möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d5feba00-4336-4f26-8dba-0537a797eddb"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,1299 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "12c5b33d-404f-55a2-afee-526e8907cafd",
+ "label": "energy-and-where-particles-are-detected-in-a-potential-well",
+ "title": "Energie und Nachweisorte im Potenzialtopf",
+ "taskId": "4a9773fe-e64b-524b-a475-461354350eaa",
+ "contentSha256": "sha256:63c203a7d712bd26dad779b45e8688cc72144c3009ad815c6272d2d2457500c4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:e7b0f6050e6a595e49c69add1d4bb83891c62d4dc61e073faf8808e58822e1ae",
+   "sha256": "sha256:53bf29a1bd404ee44ae2ad308551587140621b68df205b08db5500bdd86e29d2",
+   "bytes": 385822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 76,
+   "firstGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 75
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+     "completed": true,
+     "turn": 78,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+     "completed": true,
+     "turn": 83,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+     "completed": true,
+     "turn": 87,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 81,
+   "conversation": 15,
+   "stoppedAtGoalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 82,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4a9773fe-e64b-524b-a475-461354350eaa",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f66d597f82fc84219b6be55461de9274c16aad96bf79f02a434867f7caabe0f6",
+    "rubricRevision": "sha256:99d4bf9a0bb2fd1cec5502fd81acc990ac7739ecd196bb152110b0ed79f38eb6",
+    "fingerprint": "sha256:f1371d02a149da814ac7fa0874301d70ab3af1f995cf24a9a77892202a159882",
+    "passedAt": "2026-12-25T19:24:19.328569Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 88,
+   "taskCoverage": 1,
+   "handedInTurn": 89,
+   "evaluatedInTurn": 89,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 89,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 89,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f66d597f82fc84219b6be55461de9274c16aad96bf79f02a434867f7caabe0f6",
+    "rubricRevision": "sha256:99d4bf9a0bb2fd1cec5502fd81acc990ac7739ecd196bb152110b0ed79f38eb6",
+    "fingerprint": "sha256:f1371d02a149da814ac7fa0874301d70ab3af1f995cf24a9a77892202a159882",
+    "passedAt": "2026-12-25T19:24:19.328569Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+   "toTitle": "Energien wasserstoffähnlicher Ein-Elektronensysteme",
+   "to": {
+    "block": "energy-levels-of-hydrogen-like-ions",
+    "unitId": "4e894602-b517-5096-9877-4c6117cef7a6"
+   },
+   "turn": 90,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 75,
+   "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 80,
+   "goalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 85,
+   "goalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 88,
+   "goalId": "4a9773fe-e64b-524b-a475-461354350eaa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 90,
+   "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:21:25.756Z",
+   "endedAt": "2026-12-25T19:22:26.606Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:22:27.369Z",
+   "endedAt": "2026-12-25T19:24:37.494Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d05a146f-7fcd-56ae-b9b9-b54203328579": "Diskrete Energien im unendlichen Potenzialtopf berechnen",
+  "f2538793-8b0a-5c3b-b216-5d329a4e87bd": "Intervallwahrscheinlichkeiten im unendlichen Potenzialtopf berechnen",
+  "ef6d5067-96b0-5388-87dd-5ac4e6a3e313": "Grenzen des Potentialtopf-Modells",
+  "4a9773fe-e64b-524b-a475-461354350eaa": "Wo liegen die Treffer im Nanodraht?",
+  "bacae732-2016-5a83-bc61-d0f94ed5a0e4": "Energien wasserstoffähnlicher Ein-Elektronensysteme",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "badb0ef3-233d-560e-bc2a-9df99f09fe7d": "Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten"
+ },
+ "cost": {
+  "coachUsd": 0.8363,
+  "learnerUsd": 0.1023,
+  "totalUsd": 0.9386
+ },
+ "startedAt": "2026-12-25T19:21:25.756Z",
+ "finishedAt": "2026-12-25T19:24:37.494Z",
+ "transcript": [
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Diskrete Energien im unendlichen Potenzialtopf berechnen\n\n**Die Frage dahinter:** Ein Elektron ist in einem kurzen Stück Nanodraht eingesperrt. Warum kann es dort nur ganz bestimmte Energien haben?\n\n**Das Modell:** Das Elektron bewegt sich nur entlang einer Linie der Länge $L$. Innen ist die potenzielle Energie null, die Wände sind unendlich hoch. An den Wänden muss die Wellenfunktion deshalb verschwinden.\n\nDu kennst schon stehende Wellen und die de-Broglie-Beziehung. **Versuch damit selbst, die erlaubten Energien herzuleiten:**\n\n1. Welche Wellenlängen $\\lambda_n$ passen in den Topf?\n2. Welche Energien $E_n$ folgen daraus?\n3. Was passiert mit der Energie, wenn man den Topf halb so breit macht?\n\nEine erste Idee oder ein Teil davon reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f2538793-8b0a-5c3b-b216-5d329a4e87bd"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Diskrete Energien im unendlichen Potenzialtopf berechnen\n\nStell dir ein kurzes Stück Nanodraht vor, in dem ein Elektron längs des Drahts eingesperrt ist. Warum kann es dort nicht jede beliebige Energie haben, sondern nur ganz bestimmte?\n\nIm Modell sitzt das Elektron zwischen zwei undurchdringlichen Wänden im Abstand $L$. Innen ist die potenzielle Energie null, und an den Wänden verschwindet die Wellenfunktion, ähnlich wie bei einer an beiden Enden eingespannten Saite.\n\n**Deine erste Idee:** Welche Wellenlängen $\\lambda$ passen dann zwischen die Wände, und was folgt daraus mit de Broglie ($p = h/\\lambda$) für die Energie des Elektrons?\n\nEine Vermutung oder eine beschriebene Skizze reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann knüpfe ich daran an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f2538793-8b0a-5c3b-b216-5d329a4e87bd"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Wie bei der eingespannten Saite passen nur stehende Wellen mit Knoten an beiden Wänden, also L = n·λ/2 und damit λ = 2L/n mit n = 1, 2, 3, …\n\nDann ist p = h/λ = n·h/(2L), und weil innen E_pot = 0 ist, folgt E = p²/(2m) = n²h²/(8mL²). Die Energie kann also nur bestimmte Werte annehmen, die mit n² wachsen.",
+   "coach": [
+    "Das stimmt, und die Herleitung ist vollständig: von den Knoten an den Wänden über λ = 2L/n und den Impuls bis zu $E_n = \\dfrac{n^2h^2}{8m_eL^2}$.\n\nJetzt wende es auf einen konkreten Fall an:\n\n**Welche Energie gehört zur Wellenlänge?**\nIm idealen unendlichen Topf ist die potenzielle Energie innen null. Zwischen den Wänden im Abstand $2{,}34\\,\\mathrm{nm}$ bildet sich eine stehende Welle mit der Wellenlänge $1{,}56\\,\\mathrm{nm}$ aus.\n\n1. Welches Niveau ist besetzt, und welche Energie in eV hat es?\n2. Die Breite wird nun halbiert, die Quantenzahl bleibt gleich. Wie ändert sich die Energie? Begründe das physikalisch, also nicht nur durch Einsetzen in die Formel.\n\nVerwende $h=6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $m_e=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$ und $1\\,\\mathrm{eV}=1{,}60\\cdot10^{-19}\\,\\mathrm{J}$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** In den Topf passen n halbe Wellenlängen: L = n·λ/2, also\nn = 2L/λ = 2 · 2,34 nm / 1,56 nm = 3. Besetzt ist also das dritte Niveau.\n\nDie Energie ist rein kinetisch, weil innen E_pot = 0 ist:\np = h/λ = 6,63·10⁻³⁴ Js / 1,56·10⁻⁹ m = 4,25·10⁻²⁵ kg·m/s\nE = p²/(2m_e) = (4,25·10⁻²⁵)² / (2 · 9,11·10⁻³¹) J ≈ 9,91·10⁻²⁰ J ≈ **0,620 eV**\n\n**2.** Bei gleichem n müssen weiterhin drei halbe Wellenlängen zwischen die Wände passen. Ist der Topf nur halb so breit, muss die Welle also gestaucht werden, und λ halbiert sich auf 0,78 nm. Nach de Broglie verdoppelt sich damit der Impuls, und wegen E = p²/(2m) **vervierfacht sich die Energie** auf etwa 2,48 eV.\n\nAnschaulich: Je enger das Elektron eingesperrt ist, desto stärker ist die Wellenfunktion gekrümmt und desto größer ist seine kinetische Energie.",
+   "coach": [
+    "Beides ist richtig: **n = 3** mit **E ≈ 0,620 eV**, und bei halber Breite die vierfache Energie von etwa 2,48 eV. Besonders gut ist, dass du die Vervierfachung über die Kette Breite → Wellenlänge → Impuls → Energie begründet hast.\n\n**„Diskrete Energien im unendlichen Potenzialtopf berechnen“ ist damit gemeistert und gespeichert.**\n\nAus dieser Einheit ist noch **1 Karteikarte fällig**. Danach ginge es mit „Intervallwahrscheinlichkeiten im unendlichen Potenzialtopf berechnen“ weiter.\n\nIst es okay, wenn wir mit der Karteikarte weitermachen, oder hast du erst noch Fragen zu den Energieniveaus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f2538793-8b0a-5c3b-b216-5d329a4e87bd"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karteikarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib **„weiter“**, dann geht es mit den Intervallwahrscheinlichkeiten im Potenzialtopf weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "12c5b33d-404f-55a2-afee-526e8907cafd",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 50,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Intervallwahrscheinlichkeiten im unendlichen Potenzialtopf berechnen\n\nBisher ging es darum, *welche* Energien das Elektron haben kann. Jetzt geht es darum, *wo* man es findet. Stell dir viele Elektronen vor, alle im selben Topf der Breite $L$ und alle im Grundzustand\n\n$$\\psi_1(x)=\\sqrt{\\tfrac{2}{L}}\\,\\sin\\!\\left(\\frac{\\pi x}{L}\\right).$$\n\nBei jedem wird einmal der Ort gemessen.\n\n**Deine erste Idee:** Landet im mittleren Drittel, also zwischen $L/3$ und $2L/3$, genau ein Drittel der Treffer, mehr oder weniger? Begründe das kurz und beschreibe, wie du den genauen Anteil berechnen würdest.\n\nDu musst noch nichts ausrechnen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f2538793-8b0a-5c3b-b216-5d329a4e87bd"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ef6d5067-96b0-5388-87dd-5ac4e6a3e313"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Ziel zu den diskreten Energien ist als gemeistert gespeichert. Die Intervallwahrscheinlichkeiten sind noch offen.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis dann und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Intervallwahrscheinlichkeiten im unendlichen Potenzialtopf berechnen\n\nDie Leitfrage dabei: Viele Elektronen werden mit derselben Energie im selben Topf vorbereitet. Wo häufen sich die Treffer? Die Wahrscheinlichkeit für einen Bereich ist die Fläche unter der Dichte $|\\psi_n(x)|^2$ über diesem Bereich.\n\n**Aufgabe: Ein Fenster beginnt an einem Knoten**\n\nEin Elektron befindet sich im unendlich hohen Potenzialtopf der Breite $L$ (von $x=0$ bis $x=L$) im Zustand $n=3$:\n\n$$\\psi_3(x)=\\sqrt{\\frac{2}{L}}\\,\\sin\\!\\left(\\frac{3\\pi x}{L}\\right)$$\n\nDas Nachweisfenster reicht von $L/3$ bis $5L/12$.\n\n1. Welchen Anteil aller Treffer erwartest du dort?\n2. Begründe anhand des Dichteverlaufs, ob dieser Anteil über oder unter dem Längenanteil des Fensters liegt.\n\n**Hilfsmittel:** Für $k=n\\pi/L$ ist $S(x)=\\dfrac{x}{2}-\\dfrac{\\sin(2kx)}{4k}$ eine Stammfunktion von $\\sin^2(kx)$. Rechne im Bogenmaß (RAD).\n\nSchick mir deinen Rechenweg und deine Begründung, gern auch erst als Ansatz. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst? Frühere Gespräche kann ich nicht sehen. Und wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ef6d5067-96b0-5388-87dd-5ac4e6a3e313"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Anteil im Fenster**\n\nP = ∫ |ψ₃|² dx von L/3 bis 5L/12 = (2/L)·[S(5L/12) − S(L/3)] mit k = 3π/L, also 2kx = 6πx/L.\n\n- Oben: 2kx = 5π/2, sin = 1, also S = 5L/24 − L/(12π)\n- Unten: 2kx = 2π, sin = 0, also S = L/6 = 4L/24\n\nP = (2/L)·(L/24 − L/(12π)) = 1/12 − 1/(6π) ≈ 0,0833 − 0,0531 = **0,0303**, also etwa 3,0 % der Treffer.\n\n**2. Vergleich mit dem Längenanteil**\n\nDas Fenster ist L/12 lang, der Längenanteil ist also 8,3 %. Der Trefferanteil liegt deutlich **darunter**.\n\nBegründung: Bei x = L/3 liegt ein Knoten, dort ist die Dichte null. Im Fenster läuft 3πx/L von π bis 5π/4, sin² steigt also nur von 0 auf 1/2. Die Dichte (2/L)·sin² ist damit im ganzen Fenster höchstens 1/L. Das ist genau der Mittelwert über den ganzen Topf (Gesamtfläche 1 auf der Länge L). Weil die Dichte im Fenster überall höchstens so groß wie der Mittelwert ist und fast überall kleiner, muss die Fläche kleiner als 1/12 sein.\n\nKurzer Check: 3 % ist positiv und kleiner als 8,3 %, das passt zur Begründung.",
+   "coach": [
+    "Das ist richtig, und zwar Rechnung wie Begründung. **Das Lernziel zur Intervallwahrscheinlichkeit ist damit gemeistert und gespeichert.**\n\n- **Rechnung:** Grenzen, Stammfunktion und Normierungsfaktor stimmen. $P=\\dfrac{1}{12}-\\dfrac{1}{6\\pi}\\approx 3{,}0\\,\\%$ ist korrekt.\n- **Begründung:** Dein Argument ist sauber. Im Fenster ist $\\sin^2\\le\\frac12$, die Dichte bleibt also höchstens beim Topfmittelwert $1/L$. Damit muss die Fläche kleiner als der Längenanteil $1/12$ sein, ganz ohne die Rechnung.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach wäre **„Grenzen des Potentialtopf-Modells“** an der Reihe.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ef6d5067-96b0-5388-87dd-5ac4e6a3e313"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Lernkarten-Ansicht. Sag mir danach „weiter“, dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "12c5b33d-404f-55a2-afee-526e8907cafd",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 53,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grenzen des Potentialtopf-Modells\n\nDie Leitfrage: **Kann man mit einem Kasten vorhersagen, welche Energien ein Wasserstoffatom aufnimmt?** Du kennst jetzt den unendlich hohen Potenzialtopf. Nun prüfen wir, wie weit er als Atommodell trägt.\n\nZum Vergleich:\n\n- **Kasten:** $E_n = n^2 E_1$, gemessen vom Topfboden\n- **Wasserstoff:** $E_n = -\\dfrac{13{,}6\\,\\mathrm{eV}}{n^2}$, gemessen von der Ionisationsgrenze\n\n**Deine erste Einschätzung:**\n\n1. Wie unterscheidet sich das Potenzial, in dem das Elektron im Kasten sitzt, vom Coulomb-Potenzial des Atomkerns?\n2. Was bedeutet das für die Abstände benachbarter Energieniveaus, wenn $n$ größer wird? Wo versagt der Kasten also als Atommodell?\n\nAntworte in deinen eigenen Worten, eine Vermutung reicht für den Anfang. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ef6d5067-96b0-5388-87dd-5ac4e6a3e313"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bacae732-2016-5a83-bc61-d0f94ed5a0e4"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Im Kasten ist das Potenzial innen konstant mit unendlich hohen, festen Wänden, das Coulomb-Potenzial geht dagegen wie $-1/r$ und wird nach außen immer flacher und breiter. Deshalb vermute ich, dass die Abstände im Kasten mit $n$ wachsen $((2n+1)E_1)$, während sie beim Wasserstoff immer kleiner werden und sich bei 0 eV häufen, sodass der Kasten die Linienabstände und auch die Ionisation nicht richtig vorhersagen kann.",
+   "coach": [
+    "Das passt. Du hast beide Potenziale richtig gegenübergestellt und daraus die gegenläufigen Niveauabstände abgeleitet.\n\nZum Warum noch ein Gedanke: Im Kasten hat jeder Zustand gleich viel Platz. Im Coulomb-Potenzial reichen höhere Zustände weiter nach außen, und dieser zusätzliche Platz bremst den Energieanstieg. Deshalb rücken die Niveaus zusammen.\n\nDie Ionisation hast du schon angesprochen. Die schauen wir uns noch genauer an:\n\n**Reicht die Grundenergie als Maß für die Bindung?**\n\nFür einen unendlich hohen Kasten mit potenzieller Energie null im Inneren ist die Grundenergie $8{,}62\\,\\mathrm{eV}$. Eine Lernende deutet diesen Wert als die Energie, die man zuführen muss, um das Elektron freizusetzen.\n\n1. Prüfe ihre Deutung und begründe dein Urteil.\n2. Erkläre, was du bei einem gebundenen Atomzustand stattdessen vergleichen würdest, um die Bindung zu messen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Die Deutung ist falsch.** Die 8,62 eV sind vom Topfboden aus gemessen und geben an, wie weit der Grundzustand *über dem Boden* liegt. Bei $V=0$ im Inneren ist das reine kinetische Energie, die vom Einsperren kommt. Zum Freisetzen müsste das Elektron aber über den Rand kommen, und die Wände sind unendlich hoch. Führt man 8,62 eV zu, ist es immer noch im Kasten. Weil $E_2 = 4E_1 = 34{,}48\\,\\mathrm{eV}$ ist, reicht das nicht einmal für die erste Anregung, dafür bräuchte man $3E_1 = 25{,}86\\,\\mathrm{eV}$. Die Ionisierungsenergie wäre hier unendlich groß.\n\n2. **Stattdessen vergleiche ich** die Energie des gebundenen Zustands mit der Schwelle, ab der das Elektron frei ist, also weit weg vom Kern und in Ruhe:\n\n$$E_\\text{Ion} = E_\\text{Schwelle} - E_n$$\n\nBeim Wasserstoff im Grundzustand ist das $0 - (-13{,}6\\,\\mathrm{eV}) = 13{,}6\\,\\mathrm{eV}$, bei $n=2$ nur noch $3{,}4\\,\\mathrm{eV}$. Bei einem Kasten mit endlich hohen Wänden wäre es entsprechend die Wandhöhe minus die Zustandsenergie, $V_0 - E_n$. Entscheidend ist also der Abstand nach oben zur Schwelle, nicht der Abstand zum Boden.",
+   "coach": [
+    "Beides ist richtig. **Das Lernziel „Grenzen des Potentialtopf-Modells“ ist damit gemeistert und gespeichert.**\n\n- **Urteil zur Deutung:** Die $8{,}62\\,\\mathrm{eV}$ zählen vom Topfboden aus. Bei unendlich hohen Wänden gibt es keine endliche Ionisierungsenergie.\n- **Zusatzargument:** Dass $8{,}62\\,\\mathrm{eV}$ nicht einmal für die erste Anregung reichen ($3E_1 = 25{,}86\\,\\mathrm{eV}$), hast du richtig ergänzt.\n- **Atom:** Die Bindung misst man als Abstand vom Zustand zur Schwelle. Das hast du auch treffend auf den endlich hohen Kasten übertragen.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wo liegen die Treffer im Nanodraht?“**. Sie schließt diese Einheit ab. Du bearbeitest sie allein, ohne Hilfen, und gibst einmal vollständig ab.\n\nMöchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4a9773fe-e64b-524b-a475-461354350eaa"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo liegen die Treffer im Nanodraht?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und schick mir deine vollständige Lösung auf einmal.\n\n---\n\n**A.** Ein Abschnitt eines Nanodrahts wird längs des Drahts als eindimensionaler Topf mit unendlich hohen Wänden und potenzieller Energie null im Inneren beschrieben. Bei der Emission eines Photons der Energie $2{,}83\\,\\mathrm{eV}$ wechselt das Elektron von einem Zustand mit vier inneren Knoten in einen mit einem inneren Knoten. Welche Breite $L$ hat der Abschnitt in Nanometern? Begründe die Rekonstruktion. Es gelten $h=6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $m_e=9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$ und $1\\,\\mathrm{eV}=1{,}60\\cdot10^{-19}\\,\\mathrm J$.\n\n**B.** Ein zweiter Draht hat vier Drittel der Breite des ersten. Für ein Elektron in einem einzelnen Zustand dieses Drahts ist zunächst nur bekannt, dass seine Energie zwischen $2{,}50\\,\\mathrm{eV}$ und $3{,}10\\,\\mathrm{eV}$ liegt. Welche erlaubte Energie in Elektronenvolt folgt daraus im selben Modell? Zeige, warum der Bereich die Energie eindeutig festlegt.\n\n**C.** Bei einer neuen Reihe im ersten Draht wird vor jedem Ortsnachweis die vierfache Grundenergie eingestellt. Gezählt wird ein Treffer, wenn er höchstens $L/8$ von einer der beiden Wände entfernt liegt. Bestimme die erwartete Trefferwahrscheinlichkeit als Fläche unter der Dichte und gib sie auch in Prozent an. Für den Zustand $n$ gilt $\\psi_n(x)=\\sqrt{2/L}\\,\\sin(n\\pi x/L)$. Zu $\\sin^2(kx)$ gehört die Stammfunktion $S(x)=x/2-\\sin(2kx)/(4k)$.\n\n**D.** Für Wasserstoff schlägt jemand vor, die Breite und den Energienullpunkt eines festen Kastens so zu wählen, dass sein viertes und fünftes Niveau genau mit denen des Atoms übereinstimmen. Seine Behauptung lautet: „Dann trifft der Kasten auch das sechste Niveau.“ Beurteile, wo das vorhergesagte sechste Niveau im Vergleich zum atomaren liegt. Begründe aus den beiden Potenzialverläufen und benenne eine Aussage, für die der Kasten brauchbar bleibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4a9773fe-e64b-524b-a475-461354350eaa",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a9773fe-e64b-524b-a475-461354350eaa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bacae732-2016-5a83-bc61-d0f94ed5a0e4"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a9773fe-e64b-524b-a475-461354350eaa",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Breite des ersten Drahts**\n\nIm Topf hat der Zustand n genau n − 1 innere Knoten, weil ψₙ eine stehende Welle mit n halben Wellenlängen ist. Vier Knoten bedeuten also n = 5, ein Knoten n = 2.\n\nMit Eₙ = n²E₁ und E₁ = h²/(8mₑL²) ist das Photon die Energiedifferenz:\n\nΔE = (25 − 4)·E₁ = 21E₁ = 2,83 eV\n\nE₁ = 0,13476 eV = 2,156·10⁻²⁰ J\n\nL = h/√(8mₑE₁) = 6,63·10⁻³⁴ / √(8 · 9,11·10⁻³¹ · 2,156·10⁻²⁰) m ≈ 1,67·10⁻⁹ m\n\n**L ≈ 1,67 nm**\n\n**B. Energie im zweiten Draht**\n\nE₁ ∝ 1/L², also E₁' = (3/4)²·E₁ = 9/16 · 0,13476 eV = 0,07580 eV.\n\nErlaubt sind nur n²E₁' mit ganzzahligem n. Aus 2,50 eV ≤ n²E₁' ≤ 3,10 eV folgt 32,98 ≤ n² ≤ 40,89. Die einzige Quadratzahl darin ist 36, also n = 6.\n\n**E = 36·E₁' ≈ 2,73 eV**\n\nKontrolle der Nachbarn: n = 5 gibt 1,90 eV und n = 7 gibt 3,71 eV, beide liegen außerhalb. Damit ist die Energie eindeutig.\n\n**C. Treffer nahe den Wänden**\n\nVierfache Grundenergie heißt n² = 4, also n = 2 und k = 2π/L. Die Fenster sind [0; L/8] und [7L/8; L].\n\nLinkes Fenster: Bei x = L/8 ist 2kx = π/2 und sin = 1. Also S(L/8) = L/16 − L/(8π) und S(0) = 0.\n\nP_links = (2/L)·S(L/8) = 1/8 − 1/(4π)\n\nDie Dichte ist symmetrisch zur Mitte, das rechte Fenster liefert also denselben Wert:\n\n**P = 1/4 − 1/(2π) ≈ 0,0908 = 9,1 %**\n\nKontrolle: Das ist weniger als der Längenanteil von 25 %. Das passt, weil die Dichte an den Wänden null ist.\n\n**D. Kasten als Wasserstoffmodell**\n\nKasten mit verschobenem Nullpunkt: Eₙ = E₀ + n²ε.\n\nAtom: E₄ = −0,850 eV, E₅ = −0,544 eV.\n\nAnpassen: 9ε = 0,306 eV, also ε = 0,0340 eV und E₀ = −0,850 eV − 16ε = −1,394 eV.\n\nVorhersage: E₆ = E₀ + 36ε ≈ −0,170 eV. Das Atom hat E₆ = −13,6 eV/36 ≈ −0,378 eV.\n\n**Die Behauptung ist falsch.** Das sechste Niveau des Kastens liegt etwa 0,21 eV zu hoch, sogar näher an null als an E₆ des Atoms. Der Abstand E₆ − E₅ ist im Kasten 11ε = 0,374 eV, im Atom nur 0,166 eV.\n\nBegründung: Der Kasten hat eine feste Breite mit senkrechten, unendlich hohen Wänden. Höhere Zustände müssen ihre zusätzlichen Knoten im gleichen Raum unterbringen, deshalb wachsen die Abstände. Das Coulomb-Potenzial −1/r wird dagegen nach oben immer breiter. Höhere Zustände reichen weiter nach außen und haben mehr Platz, deshalb rücken die Niveaus zusammen und häufen sich unter 0 eV. Zwei angepasste Niveaus ändern an diesem Verlauf nichts.\n\nBrauchbar bleibt der Kasten für die qualitative Aussage, dass das Einsperren eines Elektrons nur diskrete Energien zulässt und dass höhere Zustände mehr Knoten haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfungsaufgabe „Wo liegen die Treffer im Nanodraht?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Die Knoten richtig in $n=5$ und $n=2$ übersetzt, das Photon als Differenz $21E_1$ angesetzt, $L\\approx1{,}67\\,\\mathrm{nm}$. |\n| **B** | 3 / 3 | Die Breite mit $1/L^2$ berücksichtigt, $E_6\\approx2{,}73\\,\\mathrm{eV}$, die Eindeutigkeit über Grenzen für $n^2$ und die Nachbarniveaus belegt. |\n| **C** | 3 / 3 | Beide Randfenster über $\\lvert\\psi_2\\rvert^2$ integriert, $P=\\frac14-\\frac1{2\\pi}\\approx9{,}1\\,\\%$. |\n| **D** | 3 / 3 | Richtig erkannt, dass der Kasten das sechste Niveau zu hoch setzt, aus beiden Potenzialverläufen begründet und eine brauchbare Aussage genannt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In D argumentiert die Musterlösung rein qualitativ: Vom gemeinsamen fünften Niveau aus macht der Kasten einen größeren Schritt, das Atom einen kleineren. Du hast das zusätzlich beziffert ($-0{,}170\\,\\mathrm{eV}$ statt $-0{,}378\\,\\mathrm{eV}$), was die Aussage gut untermauert.\n\nAls nächstes Thema ist **„Energien wasserstoffähnlicher Ein-Elektronensysteme“** vorgesehen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4a9773fe-e64b-524b-a475-461354350eaa",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a9773fe-e64b-524b-a475-461354350eaa",
+      "expectedStateVersion": 57,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a9773fe-e64b-524b-a475-461354350eaa",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bacae732-2016-5a83-bc61-d0f94ed5a0e4"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 15.5
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energien wasserstoffähnlicher Ein-Elektronensysteme\n\nIm Sternenlicht können auch Atome leuchten, denen alle Elektronen bis auf eines fehlen. Solche Ionen heißen **wasserstoffähnlich**. Im Coulomb-Modell mit ruhendem Kern gilt, gemessen von der Ionisationsgrenze:\n\n$$E_n \\approx -13{,}6\\,\\mathrm{eV}\\cdot\\frac{Z^2}{n^2}$$\n\nDabei ist $Z$ die Kernladungszahl und $n$ die Hauptquantenzahl.\n\n**Aufgabe: Wie weit liegt die Ionisationsgrenze entfernt?**\n\nEin Sauerstoffkern ($Z=8$) bindet genau ein Elektron. Aus dem Niveau $n=5$ nimmt es ein Photon mit $21{,}216\\,\\mathrm{eV}$ auf.\n\n1. Bleibt das Elektron gebunden? Woran erkennst du das?\n2. Welches Niveau erreicht es?\n3. Deute physikalisch: Warum hängt die Bindungsenergie so von $Z$ und von $n$ ab?\n\nVersuch es in deinen eigenen Worten. Wenn du zu Teil 3 oder zum Ganzen erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "badb0ef3-233d-560e-bc2a-9df99f09fe7d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.6
+   }
+  }
+ ]
+}

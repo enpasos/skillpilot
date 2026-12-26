@@ -1,0 +1,1299 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b6f5040b-7641-5e2b-b436-c58d422b9d76",
+ "label": "necessary-and-sufficient-conditions-for-features-of-curves",
+ "title": "Notwendige und hinreichende Bedingungen an Kurven",
+ "taskId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+ "contentSha256": "sha256:80f76d56b35837f15a50b44deb0bf1ba7ee07cf31f6ba367c77bc0d7fa3067c5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 57,
+   "firstGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 56
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+     "completed": true,
+     "turn": 58,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+     "completed": true,
+     "turn": 64,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+     "completed": true,
+     "turn": 68,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 60,
+   "conversation": 11,
+   "stoppedAtGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 61,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:238f8c81b125f0fd72da36aa69bbcd694712fbc6325b62d8a4b631a11dc72573",
+    "rubricRevision": "sha256:dece9f18a2ff62685c505beb6f19852810d1be95c8b735f5e1c05626db0cecc7",
+    "fingerprint": "sha256:c0b19a4fca982ec9655122304bb938703f82e95fdd16d859f9e30a5403bb8e20",
+    "passedAt": "2026-12-25T16:06:38.790970Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 70,
+   "taskCoverage": 1,
+   "handedInTurn": 71,
+   "evaluatedInTurn": 71,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 71,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 71,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:238f8c81b125f0fd72da36aa69bbcd694712fbc6325b62d8a4b631a11dc72573",
+    "rubricRevision": "sha256:dece9f18a2ff62685c505beb6f19852810d1be95c8b735f5e1c05626db0cecc7",
+    "fingerprint": "sha256:c0b19a4fca982ec9655122304bb938703f82e95fdd16d859f9e30a5403bb8e20",
+    "passedAt": "2026-12-25T16:06:38.790970Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+   "toTitle": "Polynomgleichungen in Funktionsuntersuchungen lösen",
+   "to": {
+    "block": "investigating-the-shape-of-a-polynomial-graph",
+    "unitId": "6f0b93e9-4872-5e56-844e-8d6fe48e217f"
+   },
+   "turn": 72,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 56,
+   "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 70,
+   "goalId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 72,
+   "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:03:28.044Z",
+   "endedAt": "2026-12-25T16:04:12.366Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:04:13.865Z",
+   "endedAt": "2026-12-25T16:06:57.817Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "499b8a0d-a5da-5cf7-8557-89e16152b752": "Argumente und Aussagen beurteilen",
+  "3b64b90b-ed89-5aeb-9838-bf05ccef9d77": "Logische Schlussfolgerungen entwickeln",
+  "d5feba00-4336-4f26-8dba-0537a797eddb": "Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden",
+  "064ed451-05ec-53ff-86b0-c0c4ae715074": "Welche Entwürfe passen zur Karte?",
+  "e9c401b1-144d-525f-a148-a1113b2e82a8": "Polynomgleichungen in Funktionsuntersuchungen lösen",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln",
+  "d78946f9-1f5f-462c-a99c-fe01054042dd": "Ganzrationale Funktionen mit Differentialrechnung analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.9444,
+  "learnerUsd": 0.1228,
+  "totalUsd": 1.0672
+ },
+ "startedAt": "2026-12-25T16:03:28.044Z",
+ "finishedAt": "2026-12-25T16:06:57.817Z",
+ "transcript": [
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Argumente und Aussagen beurteilen**\n\nHier prüfst du, ob eine Begründung wirklich trägt. Drei Schritte helfen:\n\n1. **Jeden Schluss einzeln lesen:** Folgt dieser Satz aus dem vorherigen?\n2. **Gegenbeispiel suchen:** Es muss die Voraussetzung erfüllen und trotzdem die Behauptung verletzen.\n3. **Stellung beziehen:** Was ist falsch, und was bleibt gültig?\n\nEin Beispiel: „$f'(a)=0$, also liegt bei $a$ ein Extrempunkt.“ Dein Sattelpunkt von vorhin widerlegt das, denn die Tangente war waagerecht, aber es lag kein Extrempunkt vor.\n\n**Deine Aufgabe**\n\nMira schreibt über einen Polynomgraphen:\n\n> „Bei $x=-3$ beträgt die Steigung $80$, bei $x=3$ ebenfalls $80$. Die beiden Tangenten haben also dieselbe Richtung. Zwischen ihnen ist der Graph deshalb eine Gerade.“\n\nPrüfe die Schlusskette. Widerlege den ersten unzulässigen Schluss durch einen passenden Term und halte fest, was von Miras Aussage gilt.\n\nWenn du erst eine Erklärung oder einen Tipp möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d5feba00-4336-4f26-8dba-0537a797eddb"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Argumente und Aussagen beurteilen\n\nEine Begründung kann überzeugend klingen und trotzdem an einer Stelle zu viel behaupten. Diese Stelle findest du hier.\n\n**Was belegen zwei Steigungen?**\n\nMira schreibt über einen Polynomgraphen:\n\n> „Bei $x=-3$ beträgt die Steigung $80$, bei $x=3$ ebenfalls $80$. Die beiden Tangenten haben also dieselbe Richtung. Zwischen ihnen ist der Graph deshalb eine Gerade.“\n\nPrüfe die Schlusskette. Widerlege den ersten unzulässigen Schluss durch einen passenden Term und halte fest, was von Miras Aussage gilt.\n\nZeig dabei an deinem Gegenbeispiel die beiden Steigungen von $80$ und auch, dass der Graph dazwischen von einer Geraden abweicht.\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unfertig ist. Wenn du lieber erst an einem Beispiel sehen möchtest, wie man ein Gegenbeispiel baut, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d5feba00-4336-4f26-8dba-0537a797eddb"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Der erste Schritt stimmt noch, denn bei gleicher Steigung haben die Tangenten dieselbe Richtung. Falsch ist erst das „deshalb eine Gerade“, weil man nur an zwei Stellen etwas über die Steigung weiß.\n\n**Gegenbeispiel:** f(x) = x³ + 53x\n\n**Steigungen:** f'(x) = 3x² + 53\n- f'(-3) = 27 + 53 = 80\n- f'(3) = 27 + 53 = 80\n\n**Keine Gerade dazwischen:**\n- f(-3) = -27 - 159 = -186 und f(3) = 186\n- Die Gerade durch diese beiden Punkte ist y = 62x.\n- Bei x = 1 ist f(1) = 54, die Gerade hat dort aber 62. Der Graph weicht also ab.\n\nKurze Kontrolle: f'(0) = 53 ≠ 80, die Steigung ist dazwischen also nicht konstant.\n\n**Was von Miras Aussage gilt:** Die Tangenten bei x = -3 und x = 3 haben dieselbe Steigung und sind parallel. Es ist aber nicht dieselbe Gerade: Sie lauten y = 80x + 54 und y = 80x - 54. Über den Verlauf dazwischen sagen die zwei Steigungen allein nichts Sicheres.",
+   "coach": [
+    "**Sehr stark gelöst, alle Rechnungen stimmen.**\n\n- **Fehler gefunden:** Du hast den ersten unzulässigen Übergang genau benannt: Zwei einzelne Steigungen sagen nicht, was dazwischen passiert.\n- **Gegenbeispiel:** $f(x)=x^3+53x$ hat an beiden Stellen die Steigung $80$. Wegen $f(1)=54\\neq 62$ ist der Graph dazwischen trotzdem keine Gerade.\n- **Stellung bezogen:** Du hast sauber getrennt, was gilt (parallele Tangenten) und was nicht folgt. Dass es zwei verschiedene Tangenten sind, ging sogar über die Aufgabe hinaus.\n\nDas Lernziel **„Argumente und Aussagen beurteilen“** ist aus meiner Sicht erreicht und gespeichert.\n\nAls Nächstes wäre **„Logische Schlussfolgerungen entwickeln“** dran: Dort prüfst du nicht mehr fremde Argumente, sondern baust selbst eine Schlusskette auf. Wollen wir damit weitermachen, oder hast du noch Fragen zu Miras Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "499b8a0d-a5da-5cf7-8557-89e16152b752",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3b64b90b-ed89-5aeb-9838-bf05ccef9d77"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Logische Schlussfolgerungen entwickeln\n\nJetzt bist du mit dem Argumentieren dran: Jeder Schritt deiner Kette soll von einer Eigenschaft oder Regel getragen werden.\n\n**Wann gibt es einen Hochpunkt?**\n\nEine Kurve hat für alle reellen $x$ die Steigung $m(x)=d-x^2$. Die Zahl $d$ ist fest, ihr Wert ist unbekannt.\n\nBaue eine Schlusskette auf:\n- Für welche Werte von $d$ hat die Kurve einen Hochpunkt?\n- Wo liegt dessen Stelle?\n- Warum umfasst deine Antwort alle Fälle?\n\nBenenne am Ende dein Beweismuster.\n\nSchreib gern zuerst deine Grundidee auf. Wenn du vorher an einem anderen Beispiel sehen möchtest, wie so eine Schlusskette aufgebaut ist, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d5feba00-4336-4f26-8dba-0537a797eddb"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Argumente und Aussagen beurteilen“ ist gespeichert. Die Hochpunkt-Aufgabe ist noch offen, du kannst beim nächsten Mal dort einsteigen.\n\nFalls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“. Bis bald und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Logische Schlussfolgerungen entwickeln\n\nEs geht darum, selbst eine Schlusskette zu bauen: Bei jedem Schritt fragst du dich, **welche Eigenschaft oder Regel ihn trägt**.\n\n**Ein kurzes Beispiel:** Steigt \\(u(x)=2x^3+9x\\) überall?\n\n1. Die Ableitung ist \\(u'(x)=6x^2+9\\).\n2. Ein Quadrat ist nie negativ, also ist \\(u'(x)\\ge 9>0\\).\n3. Eine Funktion mit überall positiver Ableitung steigt streng monoton. Also steigt \\(u\\) überall.\n\nDas ist ein **direkter Schluss**. Andere Beweismuster sind die **Fallunterscheidung** und die **Widerlegung durch ein Gegenbeispiel**.\n\n**Jetzt du: Wann gibt es einen Hochpunkt?**\n\nEine Kurve hat für alle reellen \\(x\\) die Steigung \\(m(x)=d-x^2\\). Die Zahl \\(d\\) ist fest, ihr Wert ist unbekannt.\n\nBaue eine Schlusskette auf:\n- Für welche Werte von \\(d\\) hat die Kurve einen Hochpunkt, und wo liegt dessen Stelle?\n- Begründe, warum deine Antwort alle Fälle umfasst.\n- Benenne dein Beweismuster.\n\nDu kannst auch erst eine Idee oder einen Anfang schreiben. Wenn du lieber vorher eine Erklärung möchtest, etwa zum Zusammenhang zwischen Steigung und Hochpunkt, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d5feba00-4336-4f26-8dba-0537a797eddb"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Beweismuster:** Fallunterscheidung nach dem Vorzeichen von d.\n\nEin Hochpunkt liegt dort, wo die Steigung m(x) = 0 ist **und** von plus nach minus wechselt. Die Kurve steigt dann erst und fällt danach. Nullstellen der Steigung: d − x² = 0, also x² = d.\n\n**Fall 1: d < 0.** Wegen x² ≥ 0 ist m(x) = d − x² ≤ d < 0. Die Steigung wird nie null und die Kurve fällt überall. Es gibt **keinen Hochpunkt**.\n\n**Fall 2: d = 0.** m(x) = −x². Bei x = 0 ist die Steigung null, links und rechts davon aber negativ. Es gibt keinen Vorzeichenwechsel, also **keinen Hochpunkt**, sondern einen Sattelpunkt.\n\n**Fall 3: d > 0.** Die Nullstellen sind x = −√d und x = √d. Es ist m(x) = (√d − x)(√d + x).\n- Zwischen −√d und √d sind beide Faktoren positiv, also m > 0.\n- Rechts von √d ist der erste Faktor negativ und der zweite positiv, also m < 0.\n- Links von −√d ist m ebenfalls < 0.\n\nBei x = √d wechselt die Steigung von plus nach minus, dort ist der **Hochpunkt**. Bei −√d wechselt sie von minus nach plus, das ist ein Tiefpunkt.\n\n**Ergebnis:** Genau für d > 0 gibt es einen Hochpunkt, und zwar an der Stelle x = √d.\n\n**Warum alle Fälle erfasst sind:** Jede reelle Zahl d ist entweder kleiner, gleich oder größer als null.\n\n**Probe** mit d = 4: m(1) = 3 > 0 und m(3) = −5 < 0, also Hochpunkt bei x = 2. Das passt.",
+   "coach": [
+    "**Diese Aufgabe hast du vollständig und richtig gelöst.**\n\n- Deine Schlusskette ist begründet: Du verlangst nicht nur \\(m(x)=0\\), sondern auch den Vorzeichenwechsel von plus nach minus.\n- Besonders gut ist der Fall \\(d=0\\). Die Steigung ist dort zwar null, es entsteht aber trotzdem kein Hochpunkt.\n- Deine drei Fälle decken alle reellen Zahlen ab, und du hast das Beweismuster richtig benannt.\n\nDeine Probe mit \\(d=4\\) ist eine gute Kontrolle. Der allgemeine Beweis steckt aber schon in deiner Argumentation davor.\n\nFür das ganze Lernziel fehlt noch ein Beweismuster: eine **allgemeine Behauptung mit einem Gegenbeispiel widerlegen**. Dazu habe ich eine kurze Aufgabe für dich. Wollen wir damit weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Aufgabe: Stimmt diese Behauptung?**\n\n> „Sind \\(f\\) und \\(g\\) für alle reellen \\(x\\) differenzierbar und gilt überall \\(f'(x) > g'(x)\\), dann gilt auch überall \\(f(x) > g(x)\\).“\n\nWiderlege die Behauptung. Begründe vollständig, warum dein Argument dafür ausreicht, und benenne dein Beweismuster."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Beweismuster:** Widerlegung durch ein Gegenbeispiel.\n\nIch wähle f(x) = x und g(x) = 0. Beide sind für alle reellen x differenzierbar.\n\n**Voraussetzung prüfen:** f′(x) = 1 und g′(x) = 0. Also gilt überall f′(x) > g′(x), denn 1 > 0.\n\n**Folgerung prüfen:** Bei x = −1 ist f(−1) = −1 und g(−1) = 0. Damit ist f(−1) < g(−1), also gilt f(x) > g(x) **nicht** überall.\n\n**Warum das reicht:** Die Behauptung soll für *alle* solchen Funktionenpaare gelten. Ein einziges Paar, das die Voraussetzung erfüllt, die Folgerung aber nicht, zeigt deshalb, dass sie falsch ist. Dafür genügt auch eine einzige Stelle x, an der f(x) > g(x) nicht stimmt.\n\n**Kurze Überlegung dazu:** Die Ableitungen vergleichen nur, wie schnell f und g wachsen, nicht wie hoch die Graphen liegen. Hier wächst f − g = x zwar immer, ist aber für x < 0 trotzdem negativ.",
+   "coach": [
+    "**Richtig, dein Gegenbeispiel widerlegt die Behauptung vollständig.**\n\n- Du hast gezeigt, dass \\(f(x)=x\\) und \\(g(x)=0\\) die Voraussetzung überall erfüllen.\n- Mit \\(x=-1\\) hast du eine konkrete Stelle angegeben, an der die Folgerung scheitert.\n- Deine Überlegung dazu trifft den Kern: Die Ableitungen sagen etwas darüber, wie sich die Differenz \\(f-g\\) ändert, aber nichts über ihren Wert.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Logische Schlussfolgerungen entwickeln“**, und es ist so gespeichert. Du hast eine vollständige Fallunterscheidung aufgebaut, deine Schritte begründet und eine Behauptung sauber mit einem Gegenbeispiel widerlegt.\n\nAls Nächstes schlage ich **„Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden“** vor. Das passt gut zu deinem Fall \\(d=0\\). Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b64b90b-ed89-5aeb-9838-bf05ccef9d77",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d5feba00-4336-4f26-8dba-0537a797eddb"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden\n\nIn deiner Hochpunkt-Aufgabe hattest du bei \\(d=0\\) eine Stelle mit Steigung null, aber ohne Hochpunkt. Genau darum geht es jetzt:\n\n- **Notwendig:** Ohne diese Bedingung geht es nicht. Sie garantiert aber noch nichts.\n- **Hinreichend:** Ist sie erfüllt, steht das Ergebnis sicher fest. Es kann aber auch Fälle geben, in denen sie nicht erfüllt ist und das Ergebnis trotzdem eintritt.\n\n**Deine erste Aufgabe**\n\nGegeben ist \\(g(x)=x^4-4x^3\\).\n\n1. Finde alle Stellen, die als Extrem- oder Wendestellen infrage kommen. Sag dazu, welche Bedingung du dafür nutzt und ob sie notwendig oder hinreichend ist.\n2. Entscheide für jede dieser Stellen, was dort vorliegt, und begründe das mit einem passenden Kriterium.\n3. Erkläre in eigenen Worten, was \\(g'''(x_0)\\neq 0\\) an einer Nullstelle von \\(g''\\) über den Verlauf von \\(g''\\) und damit über den Graphen von \\(g\\) aussagt.\n\nSchreib ruhig erst deine Idee auf. Wenn du vorher eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e9c401b1-144d-525f-a148-a1113b2e82a8"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kandidaten**\n\nAbleitungen:\n- g′(x) = 4x³ − 12x² = 4x²(x − 3)\n- g″(x) = 12x² − 24x = 12x(x − 2)\n- g‴(x) = 24x − 24\n\n**Extremstellen:** g′(x₀) = 0 ist **notwendig**. Das gibt x = 0 und x = 3.\n**Wendestellen:** g″(x₀) = 0 ist **notwendig**. Das gibt x = 0 und x = 2.\n\n**2. Entscheidung**\n\n**x = 3:** g′(3) = 0 und g″(3) = 36 > 0. Das ist **hinreichend** für einen **Tiefpunkt**, mit g(3) = −27.\n\n**x = 0:** g″(0) = 0, also entscheidet das Kriterium mit der zweiten Ableitung nichts. Deshalb prüfe ich den Vorzeichenwechsel von g′: g′(−1) = −16 und g′(1) = −8. Die Steigung bleibt negativ, also gibt es **kein Extremum**.\nAußerdem ist g‴(0) = −24 ≠ 0. Zusammen mit g″(0) = 0 ist das hinreichend für eine **Wendestelle**. Weil dort auch g′(0) = 0 ist, ist es ein **Sattelpunkt** (0 | 0).\n\n**x = 2:** g″(2) = 0 und g‴(2) = 24 ≠ 0, also **Wendestelle** mit g(2) = −16.\n\n**3. Bedeutung von g‴(x₀) ≠ 0**\n\ng‴ ist die Steigung von g″. Ist g″(x₀) = 0 und g‴(x₀) ≠ 0, dann läuft g″ dort nicht nur an die null heran, sondern echt durch sie hindurch. g″ wechselt also das Vorzeichen: bei g‴ > 0 von minus nach plus, bei g‴ < 0 von plus nach minus. Für den Graphen von g heißt das, dass sich die Krümmung ändert (rechts/links), und genau das ist eine Wendestelle.\n\nDie Bedingung ist aber nur hinreichend und nicht notwendig. Bei h(x) = x⁵ ist h″(x) = 20x³ und h‴(0) = 0. Trotzdem wechselt h″ bei 0 das Vorzeichen, es gibt dort also eine Wendestelle.\n\n**Kurze Probe:** g″(−1) = 36 > 0, g″(1) = −12 < 0 und g″(3) = 36 > 0. Die Vorzeichenwechsel bei 0 und 2 passen.",
+   "coach": [
+    "**Diese Aufgabe hast du vollständig und richtig gelöst.**\n\n- Du trennst sauber zwischen der notwendigen Bedingung, die nur Kandidaten liefert, und den hinreichenden Kriterien, die entscheiden.\n- Bei \\(x=0\\) hast du richtig erkannt, dass \\(g''(0)=0\\) über ein Extremum nichts entscheidet. Mit dem Vorzeichen von \\(g'\\) hast du den Fall geklärt. Die Stelle zeigt auch, dass \\(g'(x_0)=0\\) allein für ein Extremum nicht reicht.\n- Deine Erklärung zu \\(g'''\\) als Steigung von \\(g''\\) ist genau richtig.\n\nFür das ganze Lernziel fehlt noch etwas zu den **Grenzen der Bedingungen bei Wendestellen**: ein Gegenbeispiel dazu, was \\(g''(x_0)=0\\) allein nicht leistet. Außerdem hätte ich zur Rolle von \\(g'''\\) gern ein eigenes Beispiel von dir, weil \\(x^5\\) ein Standardbeispiel zu diesem Thema ist.\n\nWollen wir mit einer kurzen Aufgabe dazu weitermachen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Aufgabe: Zwei eigene Beispiele an der Stelle \\(x_0=2\\)**\n\nGib jeweils eine ganzrationale Funktion an, für die auch \\(f'(2)\\neq 0\\) gilt.\n\n1. Die Funktion \\(f\\) soll zeigen, dass \\(f''(2)=0\\) **allein nicht genügt**, um auf eine Wendestelle zu schließen.\n2. Die Funktion \\(k\\) (auch mit \\(k'(2)\\neq 0\\)) soll zeigen, dass \\(k'''(2)\\neq 0\\) für eine Wendestelle **nicht notwendig** ist.\n\nBegründe bei beiden, warum dein Beispiel genau das zeigt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:** f(x) = (x − 2)⁴ + x\n\n- f′(x) = 4(x − 2)³ + 1, also f′(2) = 1 ≠ 0\n- f″(x) = 12(x − 2)², also f″(2) = 0\n\n**Begründung:** Ein Quadrat ist nie negativ, also ist f″(x) > 0 links *und* rechts von 2. f″ berührt die null nur und wechselt das Vorzeichen nicht. Der Graph ist auf beiden Seiten linksgekrümmt, also liegt bei x = 2 **keine Wendestelle**, obwohl f″(2) = 0 ist. Damit ist f″(2) = 0 allein nicht hinreichend.\n\n**Teil 2:** k(x) = (x − 2)⁷ − 4x\n\n- k′(x) = 7(x − 2)⁶ − 4, also k′(2) = −4 ≠ 0\n- k″(x) = 42(x − 2)⁵, also k″(2) = 0\n- k‴(x) = 210(x − 2)⁴, also k‴(2) = 0\n\n**Begründung:** (x − 2)⁵ hat einen ungeraden Exponenten. Deshalb ist k″ für x < 2 negativ und für x > 2 positiv. Die Krümmung wechselt von rechts nach links, also liegt bei x = 2 eine **Wendestelle**, obwohl k‴(2) = 0 ist. Damit ist k‴(2) ≠ 0 nicht notwendig.\n\n**Kurze Probe:** f″(1) = 12 und f″(3) = 12, also kein Wechsel. k″(1) = −42 und k″(3) = 42, also ein Wechsel.",
+   "coach": [
+    "**Beide Beispiele sind richtig und genau begründet.**\n\n- Bei \\(f(x)=(x-2)^4+x\\) ist \\(f''(2)=0\\), aber \\(f''\\) wechselt das Vorzeichen nicht. Also reicht \\(f''(2)=0\\) allein nicht.\n- Bei \\(k(x)=(x-2)^7-4x\\) liegt eine Wendestelle vor, obwohl \\(k'''(2)=0\\) ist. Also ist \\(k'''(2)\\neq 0\\) nicht notwendig.\n- Mit den linearen Zusatztermen hast du außerdem die Bedingung \\(f'(2)\\neq 0\\) bzw. \\(k'(2)\\neq 0\\) erfüllt.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Notwendige und hinreichende Bedingungen für Extrem- und Wendestellen unterscheiden“**, und es ist so gespeichert.\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach wäre die Prüfungsaufgabe **„Welche Entwürfe passen zur Karte?“** an der Reihe. Wollen wir mit den Lernkarten weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d5feba00-4336-4f26-8dba-0537a797eddb",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "064ed451-05ec-53ff-86b0-c0c4ae715074"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fälligen Lernkarten sind gestartet, bearbeite sie bitte direkt in der Kartenansicht. Decke dort jeweils die Antwort selbst auf und bewerte dich.\n\nWenn du fertig bist, schreib mir einfach „weiter“. Danach schauen wir uns die Prüfungsaufgabe **„Welche Entwürfe passen zur Karte?“** an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-e2",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 50,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Entwürfe passen zur Karte?\n\nDas ist eine **Prüfungsaufgabe** mit höchstens **12 Punkten**. Sie funktioniert wie eine Klassenarbeit: Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n**A.** Für ein Spiel werden Kurvenkarten entworfen. Auf einer Karte soll der Graph von \\(F(x)=x^5+bx^3+ax^2+7x+11\\) bei \\(x=0\\) eine Wendestelle haben. Die Zahlen \\(a\\) und \\(b\\) sind frei wählbar. Welche Einstellung von \\(a\\) lässt sich schon aus der Forderung ableiten? Formuliere den tragenden Schluss als Wenn-dann-Satz. Wie hoch liegt der verlangte Punkt?\n\n**B.** Mit deiner Einstellung aus A: Welche Werte von \\(b\\) erlauben tatsächlich die verlangte Karte? Entwickle eine eigene Schlusskette, die alle reellen Werte erfasst. Benenne dein Beweismuster und begründe auch jeden Sonderfall.\n\n**C.** Auf einer anderen Karte steht \\(G(x)=x^4-8x^3+24x^2-26x+13\\). Im Entwurf steht: „Erstens: Der Graph der zweiten Ableitung trifft bei \\(x=2\\) die waagerechte Achse. Zweitens: Er geht dort also auf die andere Seite der Achse über. Drittens: Unsere Karte braucht dort eine Wendemarke.“ Welcher Schluss ist als Erster unzulässig? Nutze die Karte selbst als Gegenbeispiel und sage, was vom Entwurf bestehen bleibt.\n\n**D.** Die zweite Karte soll bei \\(x=2\\) einen strengen Tiefpunkt bekommen. Nur der Koeffizient des linearen Terms darf geändert werden. Bestimme alle passenden Einstellungen. Beweise in beiden Richtungen, dass deine Wahl die Vorgabe genau trifft. Nenne die Koordinaten des Tiefpunkts."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "064ed451-05ec-53ff-86b0-c0c4ae715074"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e9c401b1-144d-525f-a148-a1113b2e82a8"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nF′(x) = 5x⁴ + 3bx² + 2ax + 7, F″(x) = 20x³ + 6bx + 2a\n\n**Schluss:** Wenn F bei x = 0 eine Wendestelle hat, dann ist F″(0) = 0. Das ist eine **notwendige** Bedingung.\n\nF″(0) = 2a = 0, also **a = 0**.\n\nDer verlangte Punkt liegt bei F(0) = 11, also **(0 | 11)**. Die Höhe hängt nicht von a und b ab.\n\n**B.**\nMit a = 0 ist F″(x) = 20x³ + 6bx = 2x(10x² + 3b). F″(0) = 0 reicht allein nicht, deshalb prüfe ich den Vorzeichenwechsel von F″ bei 0.\n\n**Beweismuster:** Fallunterscheidung nach dem Vorzeichen von b.\n\n- **b > 0:** 10x² + 3b > 0 für alle x. F″ hat also das Vorzeichen von x und wechselt von minus nach plus. Es ist eine Wendestelle.\n- **b = 0:** F″(x) = 20x³. Der Exponent ist ungerade, also Wechsel von minus nach plus. Es ist eine Wendestelle. Hier ist F‴(0) = 0, das Kriterium mit der dritten Ableitung würde also nicht helfen.\n- **b < 0:** Für x² < −3b/10, also nahe bei 0, ist 10x² + 3b < 0. Dort hat F″ das umgekehrte Vorzeichen von x und wechselt von plus nach minus. Es ist eine Wendestelle. (Die weiteren Nullstellen ±√(−3b/10) liegen nicht bei 0 und stören nicht.)\n\nDie drei Fälle b > 0, b = 0 und b < 0 decken alle reellen Zahlen ab. **Ergebnis: Jeder reelle Wert von b erlaubt die Karte.**\n\n**C.**\nG′(x) = 4x³ − 24x² + 48x − 26\nG″(x) = 12x² − 48x + 48 = 12(x − 2)²\n\n- **Erstens** stimmt: G″(2) = 0.\n- **Zweitens** ist der erste unzulässige Schluss. Aus einer Nullstelle folgt kein Vorzeichenwechsel. Hier ist G″(x) ≥ 0, zum Beispiel G″(1) = 12 und G″(3) = 12. Der Graph von G″ berührt die Achse nur.\n- **Drittens** ist damit nicht begründet und sogar falsch: G ist auf beiden Seiten linksgekrümmt, bei x = 2 gibt es keine Wendestelle.\n\nBestehen bleibt nur die erste Aussage. x = 2 war ein Kandidat, denn G″(2) = 0 ist notwendig, aber nicht hinreichend.\n\n**D.**\nNeue Karte: H(x) = x⁴ − 8x³ + 24x² + cx + 13\nH′(x) = 4x³ − 24x² + 48x + c\n\n**Richtung 1 (notwendig):** Wenn H bei x = 2 einen strengen Tiefpunkt hat, dann ist H′(2) = 0.\nH′(2) = 32 − 96 + 96 + c = 32 + c = 0, also c = −32. Kein anderer Wert kommt infrage.\n\n**Richtung 2 (hinreichend):** Wenn c = −32 ist, dann ist\nH′(x) = 4(x³ − 6x² + 12x − 8) = 4(x − 2)³.\nFür x < 2 ist H′ < 0, für x > 2 ist H′ > 0. H fällt also erst und steigt dann, deshalb liegt bei x = 2 ein strenger Tiefpunkt.\n\nAlso passt **genau c = −32** (statt −26).\n\nH(2) = 16 − 64 + 96 − 64 + 13 = −3, der **Tiefpunkt ist (2 | −3)**.\n\nProbe: H(x) = (x − 2)⁴ − 3, und das ist für alle x ≠ 2 größer als −3. Das passt. (H″(2) = 0, deshalb hätte das Kriterium mit der zweiten Ableitung hier nicht entschieden.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (Bestehensgrenze: 10). Nach meiner Einschätzung beherrschst du **„Welche Entwürfe passen zur Karte?“**, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Du hast \\(a=0\\) aus der notwendigen Bedingung hergeleitet, den Schluss in der richtigen Richtung formuliert („Wendestelle \\(\\Rightarrow F''(0)=0\\)“) und die Höhe 11 angegeben. |\n| **B** | 3 / 3 | Jedes reelle \\(b\\) ist zulässig. Du hast alle drei Fälle begründet, auch \\(b=0\\) mit \\(F'''(0)=0\\), und das Beweismuster benannt. |\n| **C** | 3 / 3 | Du hast den unzulässigen Schritt vom Treffen zum Überqueren der Achse gefunden, ihn mit \\(G''(x)=12(x-2)^2\\) widerlegt und gesagt, was bestehen bleibt. |\n| **D** | 3 / 3 | Du hast \\(c=-32\\) als notwendig hergeleitet, umgekehrt als hinreichend bewiesen und den Tiefpunkt \\((2\\mid-3)\\) angegeben. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Die Musterlösung nutzt für \\(b\\neq 0\\) die dritte Ableitung, \\(F'''(0)=6b\\neq0\\). Damit sind zwei deiner drei Fälle auf einmal erledigt. Deine Vorzeichenbetrachtung ist genauso gültig.\n- **D:** Die Musterlösung argumentiert mit \\(G''\\ge 0\\) aus Teil C. Deine Faktorisierung \\(H'(x)=4(x-2)^3\\) ist sehr direkt, und deine Form \\(H(x)=(x-2)^4-3\\) zeigt den strengen Tiefpunkt auf einen Blick.\n\nAls Nächstes schlage ich **„Polynomgleichungen in Funktionsuntersuchungen lösen“** vor. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "064ed451-05ec-53ff-86b0-c0c4ae715074",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e9c401b1-144d-525f-a148-a1113b2e82a8"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Polynomgleichungen in Funktionsuntersuchungen lösen\n\nZuerst klärst du, **welche Gleichung zu deiner Frage passt**:\n\n| Frage an die Kurve | Gleichung |\n|---|---|\n| Wo trifft sie die \\(x\\)-Achse? | \\(f(x)=0\\) |\n| Wo kann eine Extremstelle liegen? | \\(f'(x)=0\\) |\n| Wo kann eine Wendestelle liegen? | \\(f''(x)=0\\) |\n\nDanach wählst du das Lösungsverfahren nach der Form des Terms, etwa Ausklammern, Lösungsformel, Wurzelziehen oder Substitution. Beim Ausklammern statt Teilen geht keine Lösung verloren.\n\n**Aufgabe: Wie groß muss die Reserve sein?**\n\nEine Station entnimmt einem Tank Wasser und füllt ihn wieder auf. Nach \\(t\\) Minuten hat sich sein Inhalt um\n\n\\[D(t)=t^3-3t^2-9t\\]\n\nLiter gegenüber dem Start geändert. Wie viel Wasser braucht der Tank zu Beginn, damit in den ersten vier Minuten immer mindestens acht Liter übrig sind? Begründe deine Wahl auch für die Zeit zwischen den vollen Minuten.\n\nDu kannst auch erst deine Idee skizzieren. Wenn du vorher ein Beispiel zu einem der Verfahren möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d78946f9-1f5f-462c-a99c-fe01054042dd"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9c401b1-144d-525f-a148-a1113b2e82a8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.8
+   }
+  }
+ ]
+}

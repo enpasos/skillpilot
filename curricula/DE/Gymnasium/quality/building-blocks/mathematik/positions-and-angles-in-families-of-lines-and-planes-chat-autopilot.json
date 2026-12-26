@@ -1,0 +1,884 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "2cda8750-2157-5ea6-a10a-aeb98933272f",
+ "label": "positions-and-angles-in-families-of-lines-and-planes",
+ "title": "Lage und Winkel von Geraden- und Ebenenscharen",
+ "taskId": "a9787ceb-864e-52b0-bcb2-099462225653",
+ "contentSha256": "sha256:5f97454d62f17bc900fccacea9ad7e8d31a83188dc61e10de350073155645e00",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 187,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/autopilot/walk-autopilot-transcript-187.json",
+   "finalSha256": "sha256:b1bba947d12cf212cde2a8e7a764ec1cd49e9df8c50f533fdc1f0e9eedd75334",
+   "sha256": "sha256:2d0c7ceef30d2b24345a680f3e08950de7fee6b8754d69b379816b53d1794da1",
+   "bytes": 582757,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+   "chosenBy": "backend",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+     "completed": true,
+     "turn": 41,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+     "completed": true,
+     "turn": 45,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+     "completed": true,
+     "turn": 48,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 42,
+   "conversation": 7,
+   "stoppedAtGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 43,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a9787ceb-864e-52b0-bcb2-099462225653",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7e9e62949432a6de6b5e07ff9751ddba6eb8133f65f4d5a2446c1adf20a8fafc",
+    "rubricRevision": "sha256:6abd37ffca5398f12f8e7e028d6f43e522c680042e36072a898a54156b08d420",
+    "fingerprint": "sha256:71817514222d68cd3d8a06787b3dd216a6427ea68ed902bdab0dc8c828470d72",
+    "passedAt": "2026-12-25T21:01:57.313715Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7e9e62949432a6de6b5e07ff9751ddba6eb8133f65f4d5a2446c1adf20a8fafc",
+    "rubricRevision": "sha256:6abd37ffca5398f12f8e7e028d6f43e522c680042e36072a898a54156b08d420",
+    "fingerprint": "sha256:71817514222d68cd3d8a06787b3dd216a6427ea68ed902bdab0dc8c828470d72",
+    "passedAt": "2026-12-25T21:01:57.313715Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+   "toTitle": "Sachprobleme mit Geraden und Ebenen modellieren",
+   "to": {
+    "block": "from-a-line-of-intersection-to-a-cross-section",
+    "unitId": "1a2f287d-480d-5788-8827-da0fc8b5bff4"
+   },
+   "turn": 50,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:59:23.951Z",
+   "endedAt": "2026-12-25T21:00:01.310Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:00:01.938Z",
+   "endedAt": "2026-12-25T21:02:02.882Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "edaf0bb4-e12e-5a6c-b484-91124ba209f3": "Geradenscharen untersuchen (LK)",
+  "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc": "Ebenenscharen in Koordinatengleichung untersuchen (LK)",
+  "5f90df42-8a71-534d-b995-b8f7dcaf1661": "Parameterabhängige Winkel und Lagebeziehungen untersuchen",
+  "a9787ceb-864e-52b0-bcb2-099462225653": "Sichtlinien und Zielebenen beim Regattakurs",
+  "bd3576b8-f4e5-542a-a8a2-74524d9cee21": "Sachprobleme mit Geraden und Ebenen modellieren",
+  "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588": "Abstände beim Leitungsbau im Schiff"
+ },
+ "cost": {
+  "coachUsd": 0.5608,
+  "learnerUsd": 0.1252,
+  "totalUsd": 0.686
+ },
+ "startedAt": "2026-12-25T20:59:23.951Z",
+ "finishedAt": "2026-12-25T21:02:02.882Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Abstandsformel**\n\nDie Wand E steht senkrecht zu AB, also ist n = AB = (4|1|8) ein Normalenvektor. Mit A: 4·11 + 7 + 8·10 = 131, also **E: 4x + y + 8z = 131**.\n\nWegen |n| = √(16 + 1 + 64) = 9 ist\n\n**d(X) = (4x + y + 8z − 131) / 9**\n\n*Maßstab:* Geht man von einem Wandpunkt s Dezimeter entlang n/9 (Länge 1), ändert sich 4x + y + 8z um s · (n·n)/9 = 9s. Deshalb liefert das Teilen durch 9 genau s in Dezimetern. Eine Verschiebung parallel zur Wand ändert den Wert nicht.\n\n*Vorzeichen:* Für B ist d = (212 − 131)/9 = 9 > 0. Die B-Seite ist also positiv, und |AB| = 9 passt dazu.\n\n*P(14|6|8):* d = (56 + 6 + 64 − 131)/9 = **−5/9**. P liegt 5/9 dm von der Wand entfernt, auf der B gegenüberliegenden Seite.\n\n**B. Leitungsachse**\n\nRichtungsvektor CD = (3|−4|−1), und n·CD = 12 − 4 − 8 = 0. Die Achse ist also parallel zu E.\n\nAllgemeiner Punkt (14+3t | 15−4t | 8−t):\n4(14+3t) + (15−4t) + 8(8−t) = 135 + 0·t = 135.\n\nJeder Achsenpunkt hat also d = (135 − 131)/9 = **4/9 dm**. Wegen 4/9 = 8/18 < 9/18 = 1/2 **reicht der Abstand nicht**. Die Vorgabe wird um **1/18 dm** unterschritten.\n\n**C. Neue Ebene**\n\nÜberall derselbe Abstand zu E geht nur bei einer parallelen Ebene 4x + y + 8z = c. Es muss |c − 131|/9 = 7/3 gelten, also |c − 131| = 21. Die Möglichkeiten sind:\n\n- **4x + y + 8z = 152** (B-Seite)\n- **4x + y + 8z = 110** (Gegenseite)\n\nFür T: 48 + 10 + 72 = 130, also d(T) = −1/9. T liegt auf der Gegenseite, und wegen 110 < 130 < 131 strikt zwischen E und der Ebene mit c = 110. Bei c = 152 liegt T nicht dazwischen.\n\n**Eingebaut werden kann 4x + y + 8z = 110.** Jeder Punkt dieser Ebene liefert in der Formel d = (110 − 131)/9 = −7/3, hat also überall den Abstand 7/3 dm zu E.\n\n**D. Wand H**\n\nW liegt auf H (48 + 6 + 70 = 124). In die Formel eingesetzt: d(W) = (48 + 6 + 80 − 131)/9 = 3/9 = 1/3. Die Zahl misst also nur den Abstand **des einen Punktes W** zur Wand E.\n\nDer Normalenvektor (4|1|7) von H ist kein Vielfaches von (4|1|8). Die Ebenen sind daher nicht parallel und schneiden sich in einer Geraden. **Der Abstand der Wände im Modell ist 0.**\n\nKontrolle: Der Punkt (18|3|7) erfüllt beide Gleichungen: 72 + 3 + 56 = 131 und 72 + 3 + 49 = 124.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** 🎉 Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Abstandsformel | 3 / 3 | Normierte Formel mit Vorzeichen aus dem Lot hergeleitet, Maßstab begründet und −5/9 nach Seite und Abstand gedeutet |\n| **B** Leitungsachse | 3 / 3 | Für die ganze Achse 4/9 dm nachgewiesen und die Unterschreitung von 1/18 dm angegeben |\n| **C** Neue Ebene | 3 / 3 | Beide Ebenen hergeleitet, mit T begründet 110 gewählt und den überall gleichen Abstand gezeigt |\n| **D** Wand H | 3 / 3 | 1/3 dm als Abstand nur des Punktes W erkannt und den Wandabstand 0 mit dem Schnitt begründet |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. In D nennt sie als gemeinsamen Punkt S(16|11|7), du hast (18|3|7) gewählt. Beide liegen auf der Schnittgeraden, also ist beides richtig. Der Nachweis, dass die Normalenvektoren keine Vielfachen sind, hätte allein schon genügt.\n\nAls Nächstes kommt das Thema **„Geradenscharen untersuchen (LK)“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geradenscharen untersuchen (LK)\n\n**Worum geht es?** Bei einer Geradenschar stecken zwei Parameter in der Gleichung, mit verschiedenen Aufgaben:\n\n- **a** wählt aus, *welche* Gerade der Schar du betrachtest.\n- **t** läuft dann *auf* dieser einen Geraden entlang.\n\nEntscheidend ist, wo a steht:\n\n- **Im Richtungsvektor:** Beim Regattakurs ist $\\vec x=\\begin{pmatrix}4\\\\3\\\\7\\end{pmatrix}+t\\begin{pmatrix}2\\\\1\\\\a\\end{pmatrix}$. Alle Geraden gehen durch denselben Punkt, aber a ändert, wie steil sie steigen oder fallen.\n- **Im Stützpunkt:** Die Richtung bleibt gleich, a verschiebt die Gerade. Überlege dabei, ob die verschobenen Geraden wirklich verschieden sind.\n\n**Jetzt du: In welcher Höhe schneiden sich die Geraden?**\n\nGegeben sind die Geradenschar\n\n$$g_a:\\ \\vec x=\\begin{pmatrix}6\\\\1\\\\a\\end{pmatrix}+t\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix}$$\n\nund die feste Gerade\n\n$$h:\\ \\vec x=\\begin{pmatrix}4\\\\9\\\\11\\end{pmatrix}+s\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}$$\n\n1. Für welchen Wert von a schneiden sich $g_a$ und h? Prüfe den Schnittpunkt.\n2. Wie liegen die Geraden bei allen anderen Werten von a zueinander? Begründe.\n3. Beschreibe in ein bis zwei Sätzen geometrisch, wie die Geraden $g_a$ zueinander liegen und was a bewirkt.\n\nSchreib mir deinen Rechenweg. Wenn du unsicher bist, frag gern nach, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schnittpunkt**\n\nGleichsetzen ergibt drei Gleichungen:\n- I: 6 + t = 4 + 2s\n- II: 1 + 2t = 9\n- III: a − t = 11 + s\n\nAus II folgt t = 4. In I eingesetzt: 10 = 4 + 2s, also s = 3. In III: a − 4 = 14, also **a = 18**.\n\nProbe: g₁₈ mit t = 4 ergibt (6+4 | 1+8 | 18−4) = (10 | 9 | 14). h mit s = 3 ergibt (4+6 | 9 | 11+3) = (10 | 9 | 14). Das passt. Der Schnittpunkt ist **S(10 | 9 | 14)**, er liegt also in der Höhe 14.\n\n**2. Alle anderen a**\n\nDie Richtungsvektoren (1, 2, −1) und (2, 0, 1) sind keine Vielfachen voneinander, wegen der 0 und der 2 an der zweiten Stelle. Die Geraden sind also nie parallel oder identisch. I und II legen t = 4 und s = 3 fest, und III geht dann nur für a = 18 auf. Für a ≠ 18 gibt es keinen Schnittpunkt, **g_a und h sind also windschief**.\n\n**3. Geometrisch**\n\nAlle g_a haben denselben Richtungsvektor, sind also parallel, und a verschiebt die Gerade nur nach oben oder unten (in z-Richtung). Sie sind für verschiedene a auch wirklich verschieden, weil (0, 0, 1) kein Vielfaches von (1, 2, −1) ist. Zusammen bilden sie eine senkrechte Ebene, nämlich 2x − y = 11 (Probe: 2(6+t) − (1+2t) = 11). h durchstößt diese Ebene genau einmal, und zwar in S. Deshalb trifft nur eine Gerade der Schar h.",
+   "coach": [
+    "**Sehr gut gelöst.** Nach meiner Einschätzung beherrschst du dieses Lernziel, **Geradenscharen untersuchen**, und es ist gespeichert.\n\n- **Schnittbedingung:** a = 18 und S(10 | 9 | 14) stimmen, und du hast die Probe auf beiden Geraden gemacht.\n- **Übrige Fälle:** Deine Begründung für „windschief“ ist vollständig: nicht parallel und für a ≠ 18 kein Schnittpunkt.\n- **Deutung:** Besonders stark ist die Ebene 2x − y = 11, die alle Geraden der Schar bilden. Weil h sie genau einmal durchstößt, sieht man sofort, warum nur eine Gerade der Schar getroffen wird.\n\nAls Nächstes kämen die **Ebenenscharen in Koordinatengleichung**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Geradenscharen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die Geradenscharen sind als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nSchöne Weihnachten und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ebenenscharen in Koordinatengleichung untersuchen (LK)\n\nBei einer Ebenenschar steht zu jedem Wert des Parameters eine eigene Ebene. Man kann also fragen, für welche Werte eine Ebene eine bestimmte Bedingung erfüllt, und was das geometrisch bedeutet. Probier es an diesem Beispiel aus:\n\n**Eine Ebene durch zwei Marken**\n\nBei einer Sonnenuhr liegen die möglichen Stellungen einer Fläche in den Ebenen\n\n$$E_a:\\ 2y+z-18+a(x-y+2)=0$$\n\n1. Welche Ebenen der Schar enthalten $P(5 \\mid 7 \\mid 4)$?\n2. Welche davon enthalten auch $Q(9 \\mid 5 \\mid 2)$?\n3. Deute den Unterschied geometrisch.\n\nSchreib deinen Rechenweg mit kurzer Begründung auf, auch eine erste Idee reicht für den Anfang. Wenn du lieber zuerst eine Erklärung mit einem anderen Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5f90df42-8a71-534d-b995-b8f7dcaf1661"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich setze P(5 | 7 | 4) in die Gleichung ein:\n2·7 + 4 − 18 + a·(5 − 7 + 2) = 0 + a·0 = 0\nDas stimmt für jedes a, also enthalten **alle Ebenen der Schar** den Punkt P.\n\n**2.** Weil P in jeder Ebene liegt, muss ich nur noch Q(9 | 5 | 2) einsetzen:\n2·5 + 2 − 18 + a·(9 − 5 + 2) = −6 + 6a = 0, also **a = 1**.\nE₁: x + y + z − 16 = 0\nProbe: P: 5 + 7 + 4 = 16 ✓, Q: 9 + 5 + 2 = 16 ✓\n\n**3.** P liegt auf allen Ebenen, weil er beide Teile einzeln erfüllt: 2y + z − 18 = 0 und x − y + 2 = 0. Diese beiden Gleichungen beschreiben zwei Ebenen, die sich in einer Geraden schneiden, und alle Ebenen der Schar gehen durch diese Gerade (wie Seiten eines Buches um den Buchrücken). P liegt auf dieser Geraden.\nQ liegt nicht darauf, denn 9 − 5 + 2 = 6 ≠ 0. Deshalb legt Q zusammen mit der Geraden genau eine Ebene fest, nämlich E₁.",
+   "coach": [
+    "Alles richtig, und gut begründet. Du hast gezeigt, dass $P$ beide Teile der Gleichung einzeln erfüllt, und damit erklärt, warum der Parameter bei ihm keine Rolle spielt.\n\nEine kleine Ergänzung zu deinem Buchrücken-Bild: Die „Seite“ $x-y+2=0$ gehört selbst nicht zur Schar, denn für kein $a$ verschwindet der Teil $2y+z-18$ aus der Gleichung.\n\nBisher ging es darum, welche Ebenen bestimmte Punkte enthalten. Jetzt geht es um die **Lage** der Ebenen:\n\n$$F_a:\\ x+a\\,y+(2-a)\\,z=4$$\n\n1. Für welches $a$ steht $F_a$ senkrecht auf $G:\\ 2x-y+z=3$?\n2. Für welches $a$ ist $F_a$ parallel zu $H:\\ 2x+y+3z=10$? Sind die beiden Ebenen dann identisch oder verschieden?\n3. Vergleiche $F_a$ geometrisch mit der Schar $K_a:\\ x+y-z=a$. Wie verändert sich jeweils die Ebene, wenn man $a$ verstellt?\n\nBegründe deine Schritte wieder kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Senkrecht zu G**\nDie Normalenvektoren sind n_F = (1 | a | 2−a) und n_G = (2 | −1 | 1). Die Ebenen stehen senkrecht aufeinander, wenn das Skalarprodukt null ist:\n2 − a + 2 − a = 4 − 2a = 0, also **a = 2**.\nProbe: F₂: x + 2y = 4, und (1 | 2 | 0)·(2 | −1 | 1) = 2 − 2 + 0 = 0 ✓\n\n**2. Parallel zu H**\nn_F muss ein Vielfaches von n_H = (2 | 1 | 3) sein: (1 | a | 2−a) = k·(2 | 1 | 3).\nAus der ersten Zeile folgt k = ½, aus der zweiten a = ½. Die dritte passt auch, denn 2 − ½ = 3/2 = 3k ✓\nF_½: x + ½y + 3/2 z = 4, mit 2 multipliziert: 2x + y + 3z = 8.\nDie linke Seite ist wie bei H, die rechte aber 8 statt 10. Die Ebenen sind also **parallel und verschieden**.\n\n**3. Vergleich F_a und K_a**\nF_a lässt sich umschreiben zu x + 2z − 4 + a·(y − z) = 0. Alle Ebenen enthalten also die Gerade mit x + 2z = 4 und y = z, das ist g: x = (4 | 0 | 0) + t·(−2 | 1 | 1).\nProbe: n_F · (−2 | 1 | 1) = −2 + a + 2 − a = 0 ✓, und (4 | 0 | 0) erfüllt F_a für jedes a ✓\nWenn man a verstellt, ändert sich der Normalenvektor, und die Ebene **dreht sich** um diese Gerade. Die Ebene y − z = 0 wird dabei nie erreicht, wie vorhin beim Buchrücken.\n\nBei K_a: x + y − z = a bleibt der Normalenvektor (1 | 1 | −1) immer gleich, nur die rechte Seite ändert sich. Die Ebene wird also **parallel verschoben**. Verschiedene Werte von a ergeben Ebenen ohne gemeinsame Punkte.",
+   "coach": [
+    "Alle drei Teile sind richtig:\n\n1. **Senkrecht:** $a=2$ folgt sauber aus $n_F\\cdot n_G=0$.\n2. **Parallel:** Mit $a=\\tfrac12$ hast du alle drei Komponenten geprüft und über die rechten Seiten ($8$ statt $10$) gezeigt, dass die Ebenen verschieden sind.\n3. **Vergleich:** Du hast den Unterschied klar erkannt: $F_a$ **dreht sich** um die Gerade $g$, während $K_a$ **parallel verschoben** wird.\n\nDamit hast du das Lernziel **„Ebenenscharen in Koordinatengleichung untersuchen (LK)“** erreicht, und es ist gespeichert. 🎉\n\nAls Nächstes folgt **„Parameterabhängige Winkel und Lagebeziehungen untersuchen“**. Dabei bestimmst du Parameterwerte, für die Geraden und Ebenen zum Beispiel einen vorgegebenen Winkel bilden.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Ebenenscharen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parameterabhängige Winkel und Lagebeziehungen untersuchen\n\nNeu ist hier, dass du nicht mehr nur prüfst, ob Ebenen senkrecht oder parallel sind. Du bestimmst auch Parameterwerte, bei denen ein **bestimmter Winkel** entsteht. Dein Wissen über Normalenvektoren und Schnittwinkel hilft dir dabei.\n\n**Winkel zwischen zwei Dachebenen**\n\nDie Ebenen einer verstellbaren Dachgaube haben die Gleichungen\n\n$$E_a:\\ a\\,x+6\\,z=21 \\qquad\\text{und}\\qquad H:\\ z=8$$\n\n1. Bestimme alle reellen Werte von $a$, bei denen der kleinere Winkel zwischen den Ebenen $60^\\circ$ beträgt.\n2. Prüfe deine Ergebnisse.\n3. Erkläre, wie die zugehörigen Ebenen im Raum liegen.\n\nProbier es einfach aus. Wenn du vorher lieber eine Erklärung mit einem anderen Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Werte von a**\nDie Normalenvektoren sind n_E = (a | 0 | 6) und n_H = (0 | 0 | 1). Für den kleineren Winkel nehme ich den Betrag des Skalarprodukts:\ncos 60° = |n_E · n_H| / (|n_E| · |n_H|) = 6 / √(a² + 36) = ½\nAlso √(a² + 36) = 12, damit a² = 108 und **a = ±6√3 ≈ ±10,39**.\n\n**2. Probe**\n|n_E| = √(108 + 36) = 12, also cos φ = 6/12 = ½ und φ = 60° ✓\nDas gilt für beide Vorzeichen, weil a nur quadratisch vorkommt.\n\n**3. Lage im Raum**\nH ist eine waagerechte Ebene in der Höhe z = 8.\nAlle Ebenen E_a enthalten die Gerade mit x = 0 und z = 3,5, die parallel zur y-Achse verläuft. E_a dreht sich also um diese Gerade.\nNach z aufgelöst:\n- a = 6√3: z = 3,5 − √3·x, die Ebene fällt in x-Richtung mit 60°.\n- a = −6√3: z = 3,5 + √3·x, die Ebene steigt in x-Richtung mit 60°.\n\nDie beiden Ebenen liegen spiegelbildlich zur y-z-Ebene. Sie schneiden H jeweils in einer Geraden parallel zur y-Achse: Aus a·x + 48 = 21 folgt x = −27/a, also x = ∓3√3/2 ≈ ∓2,60.",
+   "coach": [
+    "Alles richtig. Du hast mit dem Betrag den kleineren Winkel erfasst und beide Vorzeichen gefunden. Auch die Deutung mit der gemeinsamen Drehgeraden und den spiegelbildlichen Lagen stimmt.\n\nJetzt fehlt noch der Fall **Gerade und Ebene**:\n\n**Laser vor einer Wand**\n\nEin Laser im Ursprung sendet einen **Strahl** in Richtung $\\vec u_a=\\begin{pmatrix}a\\\\1\\\\1\\end{pmatrix}$ aus. Die Wand liegt in der Ebene\n\n$$E:\\ x+y-z=6$$\n\n1. Für welche $a$ hat die Gerade, auf der der Strahl verläuft, mit der Ebene einen Winkel $\\alpha$ mit $\\sin\\alpha=\\tfrac13$?\n2. Bei welchen dieser Einstellungen trifft der Laser die Wand wirklich, und in welchem Punkt?\n3. Für welches $a$ verläuft die Gerade parallel zur Ebene? Liegt sie dann in ihr? Und kann der Strahl jemals senkrecht auf die Wand treffen?\n\nBegründe deine Antworten kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Winkel mit sin α = ⅓**\nDer Richtungsvektor ist u = (a | 1 | 1), der Normalenvektor n = (1 | 1 | −1). Beim Winkel zwischen Gerade und Ebene nimmt man den Sinus:\nu · n = a + 1 − 1 = a\nsin α = |a| / (√(a² + 2) · √3) = ⅓\nQuadrieren: 9a² = 3(a² + 2), also 6a² = 6 und damit **a = ±1**.\nProbe: 1 / (√3 · √3) = ⅓ ✓\n\n**2. Trifft der Strahl die Wand?**\nDer Strahl ist x = t · (a | 1 | 1) mit t ≥ 0. Eingesetzt in E:\nt·a + t − t = 6, also t = 6/a.\n- a = 1: t = 6 > 0, der Laser **trifft die Wand in S(6 | 6 | 6)**. Probe: 6 + 6 − 6 = 6 ✓\n- a = −1: t = −6 < 0. Nur die Gerade schneidet die Ebene, in (6 | −6 | −6), aber hinter dem Laser. Der Strahl **trifft nicht**.\n\n**3. Parallel und senkrecht**\nParallel heißt u · n = 0, also **a = 0**. Der Ursprung liegt nicht in E, denn 0 ≠ 6. Die Gerade ist also echt parallel und liegt nicht in der Ebene.\n\nFür senkrecht müsste u ein Vielfaches von n sein: (a | 1 | 1) = k · (1 | 1 | −1). Aus der zweiten Zeile folgt k = 1, aus der dritten k = −1. Das ist ein Widerspruch, deshalb kann der Strahl **nie senkrecht** auf die Wand treffen.",
+   "coach": [
+    "Alles richtig, auch die entscheidende Stelle: Du hast bei $a=-1$ zwischen **Gerade** und **Strahl** unterschieden. Der Winkel stimmt zwar, aber der Laser trifft die Wand nicht. Auch bei $a=0$ hast du geprüft, ob die Gerade in der Ebene liegt, und die Unmöglichkeit des senkrechten Auftreffens begründet.\n\nDamit hast du das Lernziel **„Parameterabhängige Winkel und Lagebeziehungen untersuchen“** erreicht, und es ist gespeichert. 🎉\n\nAls Nächstes steht die Prüfung **„Sichtlinien und Zielebenen beim Regattakurs“** an (maximal 12 Punkte). Sie läuft wie eine Klassenarbeit: Du siehst alle Teilaufgaben auf einmal, arbeitest ohne Hilfen und gibst einmal alles zusammen ab. Danach besprechen wir die Bewertung.\n\nMöchtest du jetzt damit beginnen, oder hast du vorher noch Fragen zum letzten Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f90df42-8a71-534d-b995-b8f7dcaf1661",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sichtlinien und Zielebenen beim Regattakurs\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab.\n\n---\n\nFür einen Regattakurs sind eine Sichtlinie und eine senkrechte Zielebene verstellbar. Gekoppelt verwenden sie dieselbe reelle Einstellung $a\\ge0$. Alle Geraden und Ebenen sind im Modell unbegrenzt, alle Längen in Metern. $x$ zeigt nach vorn, $y$ nach rechts und $z$ nach oben.\n\n**A.** Die Sichtlinie ist\n\n$$g_a:\\ \\vec x=\\begin{pmatrix}9\\\\12\\\\4\\end{pmatrix}+t\\begin{pmatrix}3\\\\a\\\\0\\end{pmatrix}.$$\n\nFür welche Einstellung trifft sie die Gerade durch die beiden Marken $U(12\\mid 25\\mid 7)$ und $V(13\\mid 24\\mid 6)$? Bestimme den Schnittpunkt und erkläre die Lage der Geraden für die übrigen Einstellungen.\n\n**B.** Die Zielebenen sind $E_a:\\ a(x-13)+3(y-17)=0$. Jemand behauptet: „Alle Stellungen haben nur den Punkt $H(13\\mid 17\\mid 8)$ gemeinsam.“ Prüfe, ob diese Aussage die Drehung richtig beschreibt. Bestimme dazu genau, was alle Ebenen gemeinsam haben, und begründe, dass dabei kein gemeinsamer Punkt fehlt. Deute dein Ergebnis für die Drehung.\n\n**C.** Eine feste senkrechte Ebene enthält die Marken $K(11\\mid 25\\mid 2)$ und $L(14\\mid 19\\mid 8)$. Für welche Einstellungen hat die Zielebene $E_a$ dieselbe Orientierung wie diese feste Ebene? Entscheide, ob sie dann mit der festen Ebene zusammenfällt.\n\n**D.** Bei gekoppelter Einstellung soll der kleinere Winkel zwischen Sichtlinie und Zielebene den Sinus $\\tfrac{24}{25}$ haben. Bestimme sämtliche zulässigen Einstellungen, prüfe sie am ursprünglichen Winkel und erkläre, ob die Winkelmessung die Stellung eindeutig festlegt.\n\n---\n\nSchreib deine Lösung mit Rechenweg und Begründungen hier in den Chat, als Text oder als gut lesbares Foto."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sichtlinie und Markengerade**\n\nDie Gerade durch U und V ist x = (12 | 25 | 7) + s·(1 | −1 | −1). Gleichsetzen mit g_a:\n\n- z: 4 = 7 − s, also s = 3\n- x: 9 + 3t = 15, also t = 2\n- y: 12 + 2a = 22, also **a = 5**\n\na = 5 ist zulässig (a ≥ 0). Der Schnittpunkt ist **S(15 | 22 | 4)**.\nProbe: (9 | 12 | 4) + 2·(3 | 5 | 0) = (15 | 22 | 4) ✓\n\nFür a ≠ 5: Die Richtungen (3 | a | 0) und (1 | −1 | −1) sind nie parallel, weil die z-Komponenten 0 und −1 sind (k müsste 0 sein, dann wäre auch die x-Komponente 0 statt 3). Einen Schnittpunkt gibt es nur für a = 5. Also sind die Geraden für alle anderen a ≥ 0 **windschief**.\n\n**B. Gemeinsame Punkte der Zielebenen**\n\nEin gemeinsamer Punkt muss insbesondere in E₀ und E₁ liegen:\n\n- E₀: 3(y − 17) = 0, also y = 17\n- E₁: (x − 13) + 3(y − 17) = 0, mit y = 17 also x = 13\n\nWeitere gemeinsame Punkte kann es deshalb nicht geben. Umgekehrt erfüllt jeder Punkt (13 | 17 | z) die Gleichung für jedes a: a·0 + 3·0 = 0.\n\nGemeinsam ist also die ganze **Gerade h: x = (13 | 17 | 0) + r·(0 | 0 | 1)**. Die Behauptung ist **falsch**: H liegt zwar auf h, ist aber nicht der einzige gemeinsame Punkt.\n\nDeutung: Die Ebene dreht sich nicht um einen Punkt, sondern wie eine Tür um eine senkrechte Achse. Für a = 0 ist sie die Ebene y = 17. Mit wachsendem a dreht sie sich in Richtung der Ebene x = 13, erreicht diese aber nie.\n\n**C. Vergleich mit der festen Ebene**\n\nDie feste Ebene ist senkrecht und hat daher die Spannvektoren KL = (3 | −6 | 6) und (0 | 0 | 1). Ein Normalenvektor, der auf beiden senkrecht steht, ist (2 | 1 | 0). Mit K folgt F: 2x + y = 47.\nProbe mit L: 28 + 19 = 47 ✓\n\nGleiche Orientierung heißt (a | 3 | 0) = k·(2 | 1 | 0). Daraus folgt k = 3 und **a = 6**.\n\nE₆: 6(x − 13) + 3(y − 17) = 0, also 2x + y = 43.\nDa 43 ≠ 47 ist, **fallen die Ebenen nicht zusammen**, sie sind echt parallel.\n\n**D. Winkel zwischen Sichtlinie und Zielebene**\n\nRichtung u = (3 | a | 0), Normale n = (a | 3 | 0). Für den Winkel zwischen Gerade und Ebene gilt:\n\nsin α = |u · n| / (|u|·|n|) = 6a / (a² + 9)\n\n(Der Betrag kann wegfallen, weil a ≥ 0 ist.)\n\n6a / (a² + 9) = 24/25\n150a = 24a² + 216\n4a² − 25a + 36 = 0\na = (25 ± 7) / 8, also **a = 4 oder a = 9/4**\n\nBeide sind zulässig. Probe am ursprünglichen Winkel:\n\n- a = 4: u = (3 | 4 | 0), n = (4 | 3 | 0), sin α = 24/(5·5) = 24/25 ✓\n- a = 9/4: u = (3 | 9/4 | 0), n = (9/4 | 3 | 0), u · n = 27/2, |u|·|n| = 225/16, sin α = 216/225 = 24/25 ✓\n\nIn beiden Fällen ist α ≈ 73,74°.\n\nDie Winkelmessung legt die Stellung **nicht eindeutig** fest. Die zwei Werte liefern verschiedene Sichtlinien und verschiedene Zielebenen mit demselben Winkel. Sie liegen auf beiden Seiten von a = 3, wo u = n ist und die Sichtlinie senkrecht auf der Ebene steht. Um die Stellung festzulegen, bräuchte man eine zusätzliche Information, zum Beispiel ob a kleiner oder größer als 3 ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten** 🎉 (Bestehensgrenze: 10). Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Sichtlinie und Marken | 3 / 3 | Du hast in allen drei Koordinaten gerechnet, $a=5$ und $S(15\\mid22\\mid4)$ bestimmt und begründet, warum die Geraden sonst windschief sind. |\n| **B** Gemeinsame Punkte | 3 / 3 | Du hast die ganze Achse hergeleitet, in beide Richtungen begründet und als Drehachse gedeutet. |\n| **C** Gleiche Orientierung | 3 / 3 | Du hast $a=6$ sauber hergeleitet und über $43\\neq47$ gezeigt, dass die Ebenen echt parallel sind. |\n| **D** Winkel | 3 / 3 | Du hast beide Werte $a=4$ und $a=\\tfrac94$ gefunden, am Winkel geprüft und die Mehrdeutigkeit erklärt. |\n\n**Vergleich mit der Musterlösung:** Deine Lösung stimmt in allen Ergebnissen damit überein. In C gibt es zwei Wege:\n- Du hast zuerst die Gleichung der festen Ebene, $2x+y=47$, aufgestellt und dann die Normalen verglichen.\n- Die Musterlösung verlangt direkt, dass $\\overrightarrow{KL}$ senkrecht auf dem Normalenvektor $(a\\mid3\\mid0)$ steht: $3a-18=0$.\n\nDer zweite Weg ist etwas kürzer, deiner liefert dafür die Ebenengleichung für den Lagevergleich gleich mit.\n\nAls Nächstes folgt **„Sachprobleme mit Geraden und Ebenen modellieren“**, zum Beispiel mit Sichtlinien, Schattenwürfen und Bewegungen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 16
+   }
+  }
+ ]
+}

@@ -1,0 +1,1058 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "8453e54e-8b8b-5bcd-a62e-1062ce725027",
+ "label": "finding-an-inverse-function-on-part-of-a-graph",
+ "title": "Umkehrfunktionen auf einem Teil des Graphen",
+ "taskId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+ "contentSha256": "sha256:2192f21da28957bfddd9d8554672c8ab060cc93e93cfa0cd45eb5f81f8fde9ea",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 20,
+   "firstGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+     "completed": true,
+     "turn": 22,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+     "completed": true,
+     "turn": 27,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 3,
+   "stoppedAtGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2064d4e84963d0a83fa4698ac8007494501abec079c3c459cbc622ad9247918a",
+    "rubricRevision": "sha256:edbece8d5931ff7a7d40b94071cfd7f87e6ec0bb450e5773e631f11347f61f4c",
+    "fingerprint": "sha256:915d0a70c951e7e965d79c2cb24d00e95da2fe78221fef836f18df10141af829",
+    "passedAt": "2026-12-25T17:00:12.558824Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2064d4e84963d0a83fa4698ac8007494501abec079c3c459cbc622ad9247918a",
+    "rubricRevision": "sha256:edbece8d5931ff7a7d40b94071cfd7f87e6ec0bb450e5773e631f11347f61f4c",
+    "fingerprint": "sha256:915d0a70c951e7e965d79c2cb24d00e95da2fe78221fef836f18df10141af829",
+    "passedAt": "2026-12-25T17:00:12.558824Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+   "toTitle": "Ableitungen von $e^x$ und $a^x$ verwenden",
+   "to": {
+    "block": "the-inner-derivative-when-differentiating-exponentials",
+    "unitId": "3827bb10-a789-53cd-9b6c-9721c0f15435"
+   },
+   "turn": 30,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:58:02.652Z",
+   "endedAt": "2026-12-25T16:58:48.089Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:58:48.710Z",
+   "endedAt": "2026-12-25T17:00:30.495Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c15fe32d-1c83-4127-b1a4-9125af3d8f5d": "Umkehrbarkeit untersuchen und Umkehrfunktionen bestimmen",
+  "dbc13bb0-963b-49a8-a441-2183f4b64c8e": "Zusammenhang von Funktionsgraph und Umkehrgraph erläutern",
+  "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1": "Wo liegt die Messlinie auf dem Blech?",
+  "c3c057a3-caf9-44a5-ae60-639e3119e94a": "Ableitungen von $e^x$ und $a^x$ verwenden",
+  "858113c5-e53b-57bb-b01f-ba95c3ddcb6f": "Ableitungen elementarer Funktionen berechnen"
+ },
+ "cost": {
+  "coachUsd": 0.6952,
+  "learnerUsd": 0.0984,
+  "totalUsd": 0.7936
+ },
+ "startedAt": "2026-12-25T16:58:02.652Z",
+ "finishedAt": "2026-12-25T17:00:30.495Z",
+ "transcript": [
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe gerade das nächste Lernziel geladen, hier ist es.\n\nDein aktives Lernziel: Umkehrbarkeit untersuchen und Umkehrfunktionen bestimmen\n\nDie Leitfrage ist, ob man aus dem Ergebnis einer Funktion eindeutig auf die Eingabe zurückschließen kann.\n\n**Eine Skala rückwärts lesen**\n\nEine Skala ordnet einer Einstellung $x$ zwischen $6$ und $70$ die Anzeige $f(x)=53-2\\sqrt{x-6}$ zu.\n\n1. Kannst du die Einstellung aus der Anzeige eindeutig zurückgewinnen? Begründe.\n2. Bestimme die Rückrechnung samt Definitions- und Wertemenge.\n3. Welche Einstellungen gehören zu Anzeigen von $43$ bis $47$ einschließlich?\n\nGib exakte Ergebnisse an. Wenn du erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Umkehrbarkeit untersuchen und Umkehrfunktionen bestimmen\n\n**Warum verrät dir die Höhe eines Balls nicht immer seine Flugzeit?**\n\nEin Ball wird geworfen. In einem vereinfachten Modell gilt für die ersten vier Sekunden\n\n$$h(t)=21-5(t-2)^2,\\qquad 0\\le t\\le 4$$\n\nDabei ist $t$ die Zeit in Sekunden seit dem Abwurf und $h(t)$ die Höhe in Metern.\n\nNach **1 Sekunde** und nach **3 Sekunden** ist der Ball jeweils **16 m** hoch. Die Angabe „16 m“ sagt dir also nicht, welcher Zeitpunkt gemeint ist.\n\n**Deine erste Idee:** Wie könntest du den Zeitbereich einschränken, damit zu jeder Höhe genau ein Zeitpunkt gehört? Und warum klappt das dann?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Ich würde nur die Zeit von 0 bis 2 Sekunden nehmen, also bis zum höchsten Punkt. Da steigt der Ball nur, deshalb kommt jede Höhe zwischen 1 m und 21 m genau einmal vor.",
+   "coach": [
+    "**Genau richtig.** Auf $[0,2]$ steigt $h$ streng von 1 m auf 21 m. Deshalb kann keine Höhe doppelt vorkommen, und jede Höhe von 1 m bis 21 m gehört zu genau einem Zeitpunkt. Der fallende Abschnitt $[2,4]$ würde genauso funktionieren.\n\nJetzt kommt der nächste Schritt: nicht nur begründen, *dass* man umkehren kann, sondern auch die **Umkehrfunktion berechnen**. Probier das an einem neuen Beispiel selbst.\n\n**Eine Skala rückwärts lesen**\n\nEine Skala ordnet einer Einstellung $x$ zwischen $6$ und $70$ die Anzeige\n\n$$f(x)=53-2\\sqrt{x-6}$$\n\nzu.\n\n1. Kannst du die Einstellung aus der Anzeige eindeutig zurückgewinnen? Begründe.\n2. Bestimme die Rückrechnung, also die Umkehrfunktion, samt Definitions- und Wertemenge.\n3. Welche Einstellungen gehören zu Anzeigen von $43$ bis $47$ einschließlich?\n\nGib exakte Ergebnisse an und schreib deinen Rechenweg dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Eindeutigkeit**\n\nJa. Wenn $x$ größer wird, wird $\\sqrt{x-6}$ größer. Weil davor $-2$ steht, wird $f(x)$ dann kleiner. $f$ ist also auf $[6,70]$ streng monoton fallend, und jede Anzeige kommt nur einmal vor.\n\n**2. Umkehrfunktion**\n\n$y = 53-2\\sqrt{x-6}$\n\n$2\\sqrt{x-6} = 53-y$\n\n$\\sqrt{x-6} = \\dfrac{53-y}{2}$ (die rechte Seite ist für $y\\le 53$ nicht negativ, also darf ich quadrieren)\n\n$x = 6+\\dfrac{(53-y)^2}{4}$\n\nMit $f(6)=53$ und $f(70)=53-2\\cdot 8=37$ ergibt sich:\n\n$$f^{-1}(y)=6+\\frac{(53-y)^2}{4},\\qquad D=[37,53],\\quad W=[6,70]$$\n\n**3. Anzeigen von 43 bis 47**\n\n$f^{-1}(43)=6+\\frac{100}{4}=31$\n\n$f^{-1}(47)=6+\\frac{36}{4}=15$\n\nDa $f$ fällt, dreht sich die Reihenfolge um: Die Einstellungen sind $15\\le x\\le 31$.\n\nProbe: $f(15)=53-2\\cdot 3=47$ und $f(31)=53-2\\cdot 5=43$. Das passt.",
+   "coach": [
+    "**Alles richtig, stark gelöst.**\n\n- **Eindeutigkeit:** Du hast sauber über das streng monotone Fallen argumentiert.\n- **Umkehrfunktion:** Term, Definitionsmenge $[37,53]$ und Wertemenge $[6,70]$ stimmen. Gut, dass du vor dem Quadrieren auf das Vorzeichen geachtet hast.\n- **Intervall:** $15\\le x\\le 31$ stimmt. Du hast beachtet, dass sich beim Fallen die Reihenfolge umdreht, und mit der Probe abgesichert.\n\nDas Lernziel **„Umkehrbarkeit untersuchen und Umkehrfunktionen bestimmen“** ist damit gemeistert und gespeichert.\n\nAls Nächstes passt **„Zusammenhang von Funktionsgraph und Umkehrgraph erläutern“**: Dort geht es darum, warum der Graph der Umkehrfunktion durch Spiegeln an der Geraden $y=x$ entsteht. Damit schließt du die aktuelle Einheit weiter ab.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Umkehrfunktion?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c15fe32d-1c83-4127-b1a4-9125af3d8f5d",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dbc13bb0-963b-49a8-a441-2183f4b64c8e"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zusammenhang von Funktionsgraph und Umkehrgraph erläutern\n\nBeim Umkehren hast du rückwärts gerechnet: von der Anzeige zur Einstellung. Jetzt geht es darum, **was dabei mit dem Graphen passiert**.\n\nNimm die Funktion\n\n$$f(x)=\\sqrt{x-7}+3,\\qquad 7\\le x\\le 16$$\n\nIhr Graph ist eine gekrümmte, steigende Kurve von $(7\\mid 3)$ bis $(16\\mid 6)$. Unterwegs liegt zum Beispiel der Punkt $P(11\\mid 5)$. Beide Achsen haben den gleichen Maßstab.\n\n**Deine erste Idee:**\n\n1. Welcher Punkt auf dem Graphen der Umkehrfunktion gehört zu $P$, und warum?\n2. Wie liegen $P$ und dieser neue Punkt zur Geraden $y=x$? Versuche zu begründen, warum das so ist.\n\nEine Vermutung reicht, auch wenn die Begründung noch nicht vollständig ist. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zusammenhang von Funktionsgraph und Umkehrgraph erläutern\n\nDas gehört zum Abschnitt „Umkehrfunktionen auf einem Teil des Graphen“. Du untersuchst, wie aus dem Graphen einer Funktion der Graph ihrer Umkehrfunktion entsteht und **warum** das so ist.\n\n**Zum Einstieg:** Nimm $f(x)=\\sqrt{x-7}+3$ für $7\\le x\\le 16$. Beide Achsen sind gleich geteilt. Der Punkt $(11\\mid 5)$ liegt auf dem Graphen.\n\n1. Welcher Punkt gehört dann zum Graphen der Umkehrfunktion, und warum?\n2. Hast du eine Idee, wie diese beiden Punkte zur Geraden $y=x$ liegen?\n\nEine erste Vermutung reicht. Wenn dir das neu ist, erkläre ich es dir gern zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Zum Umkehrgraphen gehört $(5\\mid 11)$: Wegen $f(11)=\\sqrt{4}+3=5$ gilt umgekehrt $f^{-1}(5)=11$, Eingabe und Ausgabe tauschen also die Plätze.\n2. Ich vermute, die beiden Punkte liegen spiegelbildlich zu $y=x$. Ihr Mittelpunkt $(8\\mid 8)$ liegt auf der Geraden, und die Verbindungsstrecke hat die Steigung $\\frac{11-5}{5-11}=-1$, steht also senkrecht auf ihr.",
+   "coach": [
+    "Beides stimmt. Du hast Eingabe und Ausgabe richtig getauscht. Deine Begründung zur Spiegelung enthält auch beide nötigen Teile: Der Mittelpunkt liegt auf $y=x$, und die Verbindungsstrecke steht senkrecht darauf.\n\nGezeigt hast du das bisher an **einem** Punktepaar. Jetzt geht es um ein ganzes Kurvenstück:\n\n**Ein fehlendes Stück des Umkehrgraphen**\n\nBeide Achsen sind gleich geteilt. Ein streng fallendes, gekrümmtes Graphenstück verläuft von $(8\\mid 23)$ über $(11\\mid 17)$ bis $(15\\mid 13)$.\n\n1. Beschreibe das zugehörige Stück des Umkehrgraphen von links nach rechts.\n2. Begründe, warum **jeder** Punkt des Kurvenstücks und sein Bild an $y=x$ gespiegelt liegen, nicht nur die drei genannten.\n3. Gib den Mittelpunkt zwischen $(11\\mid 17)$ und seinem Bildpunkt an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich tausche bei allen Punkten die Koordinaten. Von links nach rechts verläuft das Stück des Umkehrgraphen von $(13\\mid 15)$ über $(17\\mid 11)$ nach $(23\\mid 8)$. Es ist wieder streng fallend und gekrümmt. Die Steigungen zwischen den Punkten sind erst $-1$, dann $-0{,}5$, es wird also nach rechts flacher (Linkskurve, wie beim Original mit $-2$ und $-1$).\n\n2. Ich nehme einen beliebigen Punkt $(a\\mid b)$ des Kurvenstücks, also $b=f(a)$. Weil $f$ streng fällt, gehört zu jedem $y$-Wert nur ein $x$-Wert. Deshalb gibt es $f^{-1}$ mit $f^{-1}(b)=a$, und der Bildpunkt ist $(b\\mid a)$.\n - Der Mittelpunkt ist $\\left(\\frac{a+b}{2}\\,\\middle|\\,\\frac{a+b}{2}\\right)$ und liegt damit auf $y=x$.\n - Für $a\\neq b$ hat die Verbindungsstrecke die Steigung $\\frac{a-b}{b-a}=-1$. Wegen $(-1)\\cdot 1=-1$ steht sie senkrecht auf $y=x$.\n - Für $a=b$ liegt der Punkt selbst auf $y=x$ und ist sein eigenes Spiegelbild.\n\n Da ich für $a$ und $b$ keine bestimmten Zahlen benutzt habe, gilt das für jeden Punkt. Dass beide Achsen gleich geteilt sind, braucht man dafür, damit es auch in der Zeichnung wie eine Spiegelung aussieht.\n\n3. Der Mittelpunkt von $(11\\mid 17)$ und $(17\\mid 11)$ ist $\\left(\\frac{11+17}{2}\\,\\middle|\\,\\frac{17+11}{2}\\right)=(14\\mid 14)$. Er liegt auf $y=x$.",
+   "coach": [
+    "Sehr gut, alles stimmt. **Das Lernziel „Zusammenhang von Funktionsgraph und Umkehrgraph erläutern“ ist damit erreicht und gespeichert.**\n\n- **Verlauf:** Reihenfolge, Punkte und das streng fallende Verhalten sind richtig.\n- **Begründung:** Du hast allgemein mit $(a\\mid b)$ argumentiert, Mittelpunkt und Senkrechte gezeigt und auch den Sonderfall $a=b$ bedacht.\n- **Mittelpunkt:** $(14\\mid 14)$ ist richtig.\n\nEine kleine Feinheit: Aus drei Punkten allein folgt noch nicht, dass das ganze Stück eine Linkskurve ist. Die Steigungen zwischen den Punkten passen dazu, legen die Krümmung aber nicht überall fest. Für das Lernziel spielt das keine Rolle.\n\nAls Nächstes ist die Prüfungsaufgabe **„Wo liegt die Messlinie auf dem Blech?“** vorgeschlagen. Darin bestimmst du aus einer gemessenen Breite die möglichen Stellen auf einer Blechscheibe. Du bearbeitest sie ohne Hilfen und gibst sie einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum Umkehrgraphen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dbc13bb0-963b-49a8-a441-2183f4b64c8e",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo liegt die Messlinie auf dem Blech?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\nEin Messgerät fährt auf einer runden Blechscheibe vom linken Rand aus waagerecht nach rechts und misst die Breite senkrecht zur Fahrtrichtung. Im idealisierten Modell gilt für Fahrstrecke $x$ und Breite $w(x)$, beide in Millimetern,\n\n$$w(x)=2\\sqrt{625-(x-25)^2}\\qquad\\text{für } 0\\le x\\le 40.$$\n\n**A.** Im Protokoll steht nur die Breite $48\\,\\mathrm{mm}$. Wo kann das Gerät gewesen sein? Gib hier und in den folgenden Teilen exakte Ergebnisse an. Zeige, dass du alle Stellen gefunden hast. Welche zusätzliche Beobachtung könnte die Stelle eindeutig festlegen? Begründe das und zeige an einem möglichen Ergebnis, wie du entscheiden würdest.\n\n**B.** Für jede der beiden Fahrphasen soll das Gerät aus jeder zulässigen Breite die Fahrstrecke anzeigen. Entwickle beide Rückrechnungen mit ihren Eingabe- und Ausgabebereichen. Beurteile den Vorschlag, dafür einfach den Kehrwert der Breitenfunktion zu verwenden.\n\n**C.** Ein Plan zeigt die Breite über der Fahrstrecke für die Fahrphase, in der die Breite abnimmt. Auf beiden Achsen steht ein Kästchen für $5\\,\\mathrm{mm}$. Beschreibe den Umkehrgraphen mit seinen Achsen, seinen Endpunkten und dem Punkt zur Messung aus A. Jemand will ihn gewinnen, indem er den Plan an der Geraden $y=x$ faltet. Begründe mit einem beliebigen Kurvenpunkt $(a\\mid b)$, ob das gelingt. Zeige dabei auch, warum das Vertauschen der Koordinaten eine Spiegelung an dieser Geraden ist.\n\n**D.** Von einem zweiten Durchlauf ist nur eine einzige Messung erhalten. Die Breite lag dabei zwischen $30$ und $40$ Millimetern einschließlich. Jemand markiert dafür ein einziges durchgehendes Stück der Fahrstrecke. Prüfe das anhand aller passenden Stellen. Erkläre, was am rechten Ende des Fahrwegs geschieht.\n\n---\n\nDu kannst deine Lösung hier eintippen oder gut lesbare Fotos davon schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wo kann das Gerät bei $w=48$ gewesen sein?**\n\n$$2\\sqrt{625-(x-25)^2}=48 \\;\\Rightarrow\\; 625-(x-25)^2=576 \\;\\Rightarrow\\; (x-25)^2=49 \\;\\Rightarrow\\; x=18 \\text{ oder } x=32$$\n\nBeide Werte liegen in $[0;40]$. Weitere Stellen gibt es nicht, weil $(x-25)^2=49$ genau diese zwei Lösungen hat. Probe: $2\\sqrt{625-49}=48$.\n\nEindeutig wird die Stelle, wenn man weiß, ob die Breite beim Weiterfahren zunimmt oder abnimmt. Für $x<25$ wird $(x-25)^2$ kleiner, die Breite also größer. Für $x>25$ ist es umgekehrt. Bei $18\\,\\mathrm{mm}$ nimmt sie daher zu, bei $32\\,\\mathrm{mm}$ ab.\n\nBeispiel: Ich fahre $1\\,\\mathrm{mm}$ weiter und messe weniger als $48\\,\\mathrm{mm}$ (etwa $2\\sqrt{561}\\approx 47{,}4$). Dann war das Gerät bei $x=32\\,\\mathrm{mm}$.\n\n**B. Rückrechnungen**\n\nIch löse nach $x$ auf (mit $w\\ge 0$):\n$$(x-25)^2=625-\\tfrac{w^2}{4}$$\n\n- **Zunehmende Phase** ($0\\le x\\le 25$, also $x-25\\le 0$): $x=25-\\sqrt{625-\\frac{w^2}{4}}$. Eingabe $w\\in[0;50]$, Ausgabe $x\\in[0;25]$.\n- **Abnehmende Phase** ($25\\le x\\le 40$): $x=25+\\sqrt{625-\\frac{w^2}{4}}$. Eingabe $w\\in[40;50]$, Ausgabe $x\\in[25;40]$.\n\nIn jeder Phase ist $w$ streng monoton, mit $w(0)=0$, $w(25)=50$ und $w(40)=40$. Deshalb gehört zu jeder dieser Breiten genau eine Stelle. $x=25$ ($w=50$) ist die gemeinsame Umschaltstelle. Probe mit $w=48$: $25\\mp 7$ ergibt $18$ und $32$.\n\n**Kehrwert:** Der Vorschlag ist falsch. $\\frac{1}{w(x)}$ ist nicht die Umkehrfunktion. Er nimmt weiterhin die Strecke als Eingabe und nicht die Breite. Auch $\\frac1{48}$ ist weder $18$ noch $32$, und die Einheit wäre $\\frac{1}{\\mathrm{mm}}$ statt $\\mathrm{mm}$.\n\n**C. Umkehrgraph der abnehmenden Phase**\n\nWaagerecht steht die Breite $w$ in mm (von $40$ bis $50$), senkrecht die Fahrstrecke $x$ in mm (von $25$ bis $40$). Das Stück fällt streng von $(40\\mid 40)$ über den Messpunkt $(48\\mid 32)$ bis $(50\\mid 25)$. Es ist nach rechts gekrümmt und wird zum rechten Ende hin immer steiler, dort senkrecht. In Kästchen sind die drei Punkte $(8\\mid 8)$, $(9{,}6\\mid 6{,}4)$ und $(10\\mid 5)$.\n\n**Falten:** Sei $(a\\mid b)$ ein Kurvenpunkt, also $b=w(a)$. Auf dem Umkehrgraphen gehört dazu $(b\\mid a)$.\n- Der Mittelpunkt $\\left(\\frac{a+b}{2}\\mid\\frac{a+b}{2}\\right)$ liegt auf $y=x$.\n- Für $a\\ne b$ hat die Verbindungsstrecke die Steigung $\\frac{a-b}{b-a}=-1$. Sie steht also senkrecht auf $y=x$.\n- Damit ist $(b\\mid a)$ das Spiegelbild von $(a\\mid b)$. Für $a=b$, hier der Punkt $(40\\mid 40)$, liegt der Punkt auf der Faltlinie und bleibt fest.\n\nDas Falten gelingt also, weil beide Achsen gleich geteilt sind. Zu beachten ist: Man muss das Bild durchpausen, und die Achsenbeschriftungen tauschen mit, sodass waagerecht danach die Breite steht.\n\n**D. Breite zwischen $30$ und $40\\,\\mathrm{mm}$**\n\n$$30\\le w\\le 40 \\iff 225\\le 625-(x-25)^2\\le 400 \\iff 225\\le (x-25)^2\\le 400 \\iff 15\\le |x-25|\\le 20$$\n\nDas ergibt $5\\le x\\le 10$ oder $40\\le x\\le 45$. Mit $0\\le x\\le 40$ bleibt\n$$x\\in[5;10]\\cup\\{40\\}.$$\n\nEin einziges durchgehendes Stück ist also **falsch**. Es gibt das Intervall $[5;10]$ und zusätzlich die einzelne Stelle $x=40$. Dazwischen ist die Breite größer als $40\\,\\mathrm{mm}$.\n\nAm rechten Ende sinkt die Breite gerade auf $40\\,\\mathrm{mm}$, und dort endet der Fahrweg. Deshalb passt nur der Endpunkt. Die weiteren Stellen bis $45$, an denen die Formel Breiten bis $30$ liefern würde, werden nicht mehr angefahren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. **Die Prüfung „Wo liegt die Messlinie auf dem Blech?“ ist damit nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Stellen zur Breite 48 mm | 3 / 3 | Du hast beide Stellen $x=18$ und $x=32$ hergeleitet und die Vollständigkeit begründet. Die Änderungsrichtung unterscheidet sie, und du hast ein konkretes Messergebnis zugeordnet. |\n| **B** Rückrechnungen | 3 / 3 | Beide Umkehrungen haben die richtigen Bereiche, rechts wegen $w(40)=40$ nur $[40;50]$. Den Kehrwert hast du mit Einheit und Gegenbeispiel widerlegt. |\n| **C** Umkehrgraph und Falten | 3 / 3 | Achsen, Endpunkte und Messpunkt stimmen. Die Spiegelung hast du allgemein mit $(a\\mid b)$ begründet, samt Sonderfall $a=b$. |\n| **D** Breite von 30 bis 40 mm | 3 / 3 | Du hast $[5;10]\\cup\\{40\\}$ richtig bestimmt und den einzelnen Endpunkt erklärt. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Besonders nützlich ist der Blick auf D: Die Gleichung allein liefert rechts das Stück $[40;45]$. Erst der tatsächliche Fahrweg schneidet es auf den einen Punkt $x=40$ zusammen. Den Definitionsbereich nach dem Rechnen zu prüfen, lohnt sich also immer.\n\nAls Nächstes ist **„Ableitungen von $e^x$ und $a^x$ verwenden“** vorgeschlagen.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+      "expectedStateVersion": 27,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be5e8452-b7a3-5da7-a1e5-3d1ef173d8a1",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c3c057a3-caf9-44a5-ae60-639e3119e94a"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 21.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen von $e^x$ und $a^x$ verwenden\n\nHier geht es darum, die beiden Ableitungen in Aufgaben anzuwenden und die Ergebnisse richtig zu deuten: Was sagt eine Steigung zu einem Zeitpunkt aus, und was nicht?\n\n**Gleiche Höhe, gleiche Steigung?**\n\nZwei Anzeigen starten bei $16$. Nach $t$ Sekunden zeigen sie\n$$P(t)=16\\cdot 2^t \\qquad\\text{und}\\qquad Q(t)=16e^t.$$\n\nZur Erinnerung: $\\ln(a)$ ist der Exponent, für den $e^{\\ln(a)}=a$ gilt. Für $a>0$ gilt $(a^t)'=\\ln(a)\\cdot a^t$.\n\n1. Vergleiche die Steigungen beim Start.\n2. Eine Person behauptet, die Steigung von $P$ sei zu diesem Zeitpunkt $16$, weil der Wert in einer Sekunde um $16$ wächst. Wie prüfst du das?\n\nVersuch es einfach mit deinen ersten Überlegungen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "858113c5-e53b-57bb-b01f-ba95c3ddcb6f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3c057a3-caf9-44a5-ae60-639e3119e94a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

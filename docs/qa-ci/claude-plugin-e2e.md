@@ -352,6 +352,10 @@ Every evidence file states that layer and
   `stallTurns` turns of the walk (`leaveText`). The evidence names these
   tasks under `leftOpen`. A task that says itself that the performance stays
   open and asks for planning, prediction or evaluation is worked on in full.
+  In grades 5 to 10 of Mathematics and Physics the learner also draws,
+  constructs and measures with paper, set square and compasses and describes
+  the drawing by its points, lengths and angles (`personaAddition` of the
+  level).
   An experiment that the task allows at home, with food, household goods,
   felt-tip pens or the phone as a light meter, is done there and reported with
   its readings, also when it is part of an exam. The same holds in every
@@ -547,6 +551,20 @@ learner model. Helper models can also appear in the usage totals.
 `maxBudgetUsdPerConversation` in `scripts/config/claude-block-walkthrough.json`
 cap the cost. The pilot runs of 19 December 2026 on the first two blocks took
 192 to 350 seconds and an estimated 1.51 to 2.75 USD each.
+
+Most of the cost is the history that both models read again in every turn. The
+tool therefore asks for prompt cache entries of five minutes, whose writing
+costs less than that of the one-hour entries Claude Code asks for otherwise.
+In both walks of the Mathematics half-year E1 no turn followed the last one
+after more than 30 seconds. The learner model gets the history as separate
+texts, one per message, so that each call reads the earlier ones from the
+cache. On 72 recorded situations of these walks this halved the cost of the
+learner's messages (25 December 2026). Each choice between answering and
+"weiter" was the same as before. An independent blind reading found the 46
+longer answers no worse than those of the earlier form. Each recorded turn
+names the tokens of the learner's message (`learnerTokens`) and those of the
+coach's conversation so far (`coachTokensSoFar`): `fresh`, `read` from the
+cache, `written` to it, and `output`.
 
 The evidence goes to `curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/`
 as `<label>-chat-manual.json`, `<label>-chat-autopilot.json`,

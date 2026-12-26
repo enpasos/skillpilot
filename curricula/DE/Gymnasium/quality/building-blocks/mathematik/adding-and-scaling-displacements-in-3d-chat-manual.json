@@ -1,0 +1,1497 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "92551433-9e0d-5d6a-be4f-207a3f8d3e7f",
+ "label": "adding-and-scaling-displacements-in-3d",
+ "title": "Verschiebungen im Raum addieren und vervielfachen",
+ "taskId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+ "contentSha256": "sha256:5841c0a4680e46fc5c519a186d08fcdfadec3987324eed18638412607bffe231",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 194,
+   "firstGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 193
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+     "completed": true,
+     "turn": 195,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+     "completed": true,
+     "turn": 197,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+     "completed": true,
+     "turn": 202,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+     "completed": true,
+     "turn": 205,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+     "completed": true,
+     "turn": 208,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 199,
+   "conversation": 29,
+   "stoppedAtGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 200,
+   "newLearningSession": true,
+   "resumedAtGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6b26f67cd9b28239b187dae2ba7d52774f2ab892ef1c95e3018ed3b8ad34ad82",
+    "rubricRevision": "sha256:1f9ff13ff991c90f9b2f7c28bcb8c9e103c20c05f1484ee216cb8c15d0bb85bc",
+    "fingerprint": "sha256:1b6e6018e5fba17882cfb565e1c734fea1aefb556acff78876e19c1f15b2f14d",
+    "passedAt": "2026-12-25T16:37:23.850578Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 209,
+   "taskCoverage": 0.967,
+   "handedInTurn": 210,
+   "evaluatedInTurn": 210,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 210,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 210,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6b26f67cd9b28239b187dae2ba7d52774f2ab892ef1c95e3018ed3b8ad34ad82",
+    "rubricRevision": "sha256:1f9ff13ff991c90f9b2f7c28bcb8c9e103c20c05f1484ee216cb8c15d0bb85bc",
+    "fingerprint": "sha256:1b6e6018e5fba17882cfb565e1c734fea1aefb556acff78876e19c1f15b2f14d",
+    "passedAt": "2026-12-25T16:37:23.850578Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+   "toTitle": "Betrag eines Vektors im Raum bestimmen",
+   "to": {
+    "block": "distance-between-two-points-in-3d",
+    "unitId": "059a8c71-355d-5406-a08d-9c099be2fd82"
+   },
+   "turn": 211,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 193,
+   "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 196,
+   "goalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 198,
+   "goalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 203,
+   "goalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 206,
+   "goalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 209,
+   "goalId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 211,
+   "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:33:45.883Z",
+   "endedAt": "2026-12-25T16:34:55.907Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:34:56.620Z",
+   "endedAt": "2026-12-25T16:37:43.207Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8": "Vektoren als Orts-, Richtungs- und Verschiebungsvektoren im Raum beschreiben",
+  "c63bbffd-8d1c-5fe2-a428-db194e6fe592": "Vektoren komponentenweise addieren und subtrahieren",
+  "571793bd-34f1-539e-969c-dfcc2dfa96b3": "Vektoren mit Skalaren multiplizieren und geometrisch deuten",
+  "72dfc164-455d-4b63-85f0-96e803c9a1d5": "Linearkombinationen von Vektoren bilden und deuten",
+  "bea0e5a0-4833-5337-b6f1-7251b8cf8089": "Mittelpunkte von Raumstrecken aus Koordinaten bestimmen",
+  "d874d481-58ae-5b57-a356-8ae2fc170679": "Unterwasserfunde im Messraster",
+  "fb7a4fa0-03b5-53b4-bd86-608480b748a1": "Betrag eines Vektors im Raum bestimmen",
+  "d1352ce0-9502-5039-9af6-318fe385b6fd": "Kollinearität von Vektoren prüfen"
+ },
+ "cost": {
+  "coachUsd": 1.0572,
+  "learnerUsd": 0.1462,
+  "totalUsd": 1.2034
+ },
+ "startedAt": "2026-12-25T16:33:45.883Z",
+ "finishedAt": "2026-12-25T16:37:43.207Z",
+ "transcript": [
+  {
+   "index": 193,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Vektoren als Orts-, Richtungs- und Verschiebungsvektoren im Raum beschreiben**\n\nDieselbe Zahlenspalte kann Verschiedenes bedeuten:\n\n- **Ortsvektor:** Er gibt an, wo ein Punkt liegt.\n- **Verschiebungsvektor:** Er gibt an, wie man von einem Punkt zu einem anderen kommt.\n- **Richtungsvektor:** Er gibt nur an, in welche Richtung es geht.\n\nDie Komponenten stehen dabei von oben nach unten für $x$, $y$ und $z$.\n\n**Deine Aufgabe: Ein Pfeil auf dem Etikett**\n\nAuf einem Etikett steht $\\begin{pmatrix}4\\\\-2\\\\6\\end{pmatrix}$. Eine Marke liegt bei $K(4\\mid-2\\mid6)$. Von $P(1\\mid7\\mid3)$ aus soll genau die Verschiebung auf dem Etikett ausgeführt werden.\n\nErkläre die drei Rollen der Spalte:\n\n1. Wo beginnt der Ortsvektor von $K$?\n2. Wo endet die Verschiebung von $P$ aus?\n3. Welche kleinere Spalte beschreibt dieselbe Richtung?\n\nBegründe kurz in eigenen Worten, auch was die einzelnen Komponenten geometrisch bedeuten. Wenn du vorher ein Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 123
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c63bbffd-8d1c-5fe2-a428-db194e6fe592"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vektoren als Orts-, Richtungs- und Verschiebungsvektoren im Raum beschreiben\n\nEs gehört zum Abschnitt „Verschiebungen im Raum addieren und vervielfachen“. Dieselbe Zahlenspalte kann nämlich ganz Verschiedenes bedeuten, je nachdem, wie du sie liest:\n\n| Rolle | Was die Spalte sagt | Anfang |\n|---|---|---|\n| **Ortsvektor** | wo ein Punkt liegt | immer im Ursprung $O$ |\n| **Verschiebungsvektor** | wie weit du in $x$-, $y$- und $z$-Richtung gehst | frei wählbar |\n| **Richtungsvektor** | wohin es geht | frei wählbar, auch die Länge spielt für die Richtung keine Rolle |\n\n**Kurzes Beispiel:** $\\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix}$ als Verschiebung ab $A(2\\mid4\\mid1)$ bedeutet: 3 in positive $x$-Richtung, 1 in negative $y$-Richtung, 2 nach oben. Du landest bei $(5\\mid3\\mid3)$.\n\n**Jetzt du: Ein Pfeil auf dem Etikett**\n\nAuf einem Etikett steht $\\begin{pmatrix}4\\\\-2\\\\6\\end{pmatrix}$. Eine Marke liegt bei $K(4\\mid-2\\mid6)$. Von $P(1\\mid7\\mid3)$ aus soll genau die Verschiebung auf dem Etikett ausgeführt werden.\n\nErkläre die drei Rollen der Spalte:\n1. Wo beginnt der Ortsvektor von $K$, und wo endet er?\n2. Wo endet die Verschiebung von $P$ aus?\n3. Welche kleinere Spalte beschreibt dieselbe Richtung, und warum?\n\nSchreib einfach in deinen Worten, wie du denkst. Wenn dir etwas unklar ist, frag zuerst, dann erkläre ich es an einem weiteren Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c63bbffd-8d1c-5fe2-a428-db194e6fe592"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Ortsvektor von $K$ beginnt im Ursprung $O(0\\mid0\\mid0)$ und endet in $K(4\\mid-2\\mid6)$. Er sagt also, wo $K$ liegt.\n\n2. Von $P(1\\mid7\\mid3)$ aus addiere ich die Verschiebung koordinatenweise:\n$(1+4 \\mid 7+(-2) \\mid 3+6) = (5\\mid5\\mid9)$.\nDie Verschiebung endet in $Q(5\\mid5\\mid9)$. Probe: $Q-P = (4, -2, 6)$, das passt.\n\n3. Dieselbe Richtung beschreibt zum Beispiel $\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$, weil $\\begin{pmatrix}4\\\\-2\\\\6\\end{pmatrix} = 2\\cdot\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$ ist. Der Pfeil ist nur halb so lang, zeigt aber in dieselbe Richtung, weil der Faktor positiv ist. Als Verschiebung wäre das aber nicht dasselbe: Von $P$ aus käme ich damit nur bis $(3\\mid6\\mid6)$, also bis zur Mitte der Strecke $PQ$.",
+   "coach": [
+    "Alles richtig, und gut begründet:\n\n- **Ortsvektor:** Er hat seinen festen Anfang in $O$ und sein Ende in $K$.\n- **Verschiebung:** $Q(5\\mid5\\mid9)$ stimmt, und mit $Q-P$ hast du es selbst geprüft.\n- **Richtung:** Der positive Faktor ist der entscheidende Punkt. Stark ist auch deine Ergänzung, dass die halbe Spalte als Verschiebung nur bis zur Mitte von $PQ$ führt. Damit trennst du Richtung und Verschiebung sauber.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Vektoren komponentenweise addieren und subtrahieren“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu den drei Rollen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+      "savedMastery": 1,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c63bbffd-8d1c-5fe2-a428-db194e6fe592"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vektoren komponentenweise addieren und subtrahieren\n\nGerade hast du **eine** Verschiebung ausgeführt. Jetzt geht es darum, wie man zwei nacheinander ausgeführte Verschiebungen durch einen einzigen Pfeil beschreibt.\n\n**Die Idee an einem Beispiel in der Ebene** mit $\\vec u=\\begin{pmatrix}4\\\\-3\\end{pmatrix}$ und $\\vec v=\\begin{pmatrix}-2\\\\5\\end{pmatrix}$:\n\n- **Addieren:** Du setzt $\\vec v$ an die Spitze von $\\vec u$. Gerechnet wird Zeile für Zeile: $\\vec u+\\vec v=\\begin{pmatrix}2\\\\2\\end{pmatrix}$.\n- **Subtrahieren:** Du hängst den **Gegenvektor** $-\\vec v=\\begin{pmatrix}2\\\\-5\\end{pmatrix}$ an, gehst also $\\vec v$ rückwärts: $\\vec u-\\vec v=\\vec u+(-\\vec v)=\\begin{pmatrix}6\\\\-8\\end{pmatrix}$.\n\nIm Raum kommt einfach eine dritte Zeile dazu.\n\n**Jetzt du: Ein Schritt zu viel**\n\nNach der Verschiebung $\\vec u=\\begin{pmatrix}6\\\\-2\\\\3\\end{pmatrix}$ führst du versehentlich auch $\\vec v=\\begin{pmatrix}-1\\\\4\\\\2\\end{pmatrix}$ aus.\n\n1. Welche einzelne Verschiebung hast du insgesamt gemacht? Erkläre, wie sie aus den beiden Schritten entsteht.\n2. Welcher einzelne Befehl hätte vom Ende des ersten Schritts aus stattdessen zur Gesamtverschiebung $\\vec u-\\vec v$ geführt? Wie lautet diese Gesamtverschiebung, und was hat der Befehl mit $\\vec v$ zu tun?\n3. Beschreibe beide Gesamtverschiebungen in der Draufsicht, also nur mit den ersten beiden Achsen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 125
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 125,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "571793bd-34f1-539e-969c-dfcc2dfa96b3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Insgesamt gemacht:** Ich führe erst $\\vec u$ aus und setze dann $\\vec v$ an die Spitze von $\\vec u$. Zusammen ist das ein einziger Pfeil vom Anfang von $\\vec u$ bis zum Ende von $\\vec v$. Gerechnet wird Zeile für Zeile:\n\n$$\\vec u+\\vec v=\\begin{pmatrix}6+(-1)\\\\-2+4\\\\3+2\\end{pmatrix}=\\begin{pmatrix}5\\\\2\\\\5\\end{pmatrix}$$\n\n**2. Befehl für $\\vec u-\\vec v$:** Vom Ende von $\\vec u$ aus hätte ich den Gegenvektor von $\\vec v$ ausführen müssen, also $\\vec v$ rückwärts:\n\n$$-\\vec v=\\begin{pmatrix}1\\\\-4\\\\-2\\end{pmatrix}$$\n\nEr ist genauso lang wie $\\vec v$, zeigt aber in die entgegengesetzte Richtung.\n\n$$\\vec u-\\vec v=\\vec u+(-\\vec v)=\\begin{pmatrix}6+1\\\\-2-4\\\\3-2\\end{pmatrix}=\\begin{pmatrix}7\\\\-6\\\\1\\end{pmatrix}$$\n\nProbe: $(\\vec u-\\vec v)+\\vec v=(6,-2,3)=\\vec u$, das passt.\n\n**3. Draufsicht** (nur $x$ und $y$, die Höhe sieht man nicht):\n\n- $\\vec u+\\vec v$: $\\begin{pmatrix}5\\\\2\\end{pmatrix}$, also 5 in positive $x$-Richtung und 2 in positive $y$-Richtung.\n- $\\vec u-\\vec v$: $\\begin{pmatrix}7\\\\-6\\end{pmatrix}$, also 7 in positive $x$-Richtung und 6 in negative $y$-Richtung.",
+   "coach": [
+    "Alles richtig:\n\n- **Addition:** $\\begin{pmatrix}5\\\\2\\\\5\\end{pmatrix}$ stimmt, und du hast sie als Verkettung erklärt: $\\vec v$ an die Spitze von $\\vec u$, der Summenpfeil führt vom Anfang zum Ende.\n- **Subtraktion:** Du hast sie als Addition des Gegenvektors gedeutet und bekommst $\\begin{pmatrix}7\\\\-6\\\\1\\end{pmatrix}$. Deine Probe bestätigt das.\n- **Draufsicht:** In der Ebene zählen nur die ersten beiden Komponenten, das hast du für beide Pfeile richtig gelesen.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Vektoren mit Skalaren multiplizieren und geometrisch deuten“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Addieren und Subtrahieren bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+      "expectedStateVersion": 125,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c63bbffd-8d1c-5fe2-a428-db194e6fe592",
+      "savedMastery": 1,
+      "stateVersion": 126,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "571793bd-34f1-539e-969c-dfcc2dfa96b3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vektoren mit Skalaren multiplizieren und geometrisch deuten\n\nBisher hast du Pfeile aneinandergehängt. Jetzt streckst oder stauchst du **einen** Pfeil mit einer Zahl, dem **Skalar** $k$.\n\n**Die Idee:** Der Faktor wirkt auf jede Komponente, also auf jeden Achsenschritt. Zum Beispiel in der Ebene:\n\n$$2\\cdot\\begin{pmatrix}3\\\\1\\end{pmatrix}=\\begin{pmatrix}6\\\\2\\end{pmatrix}$$\n\nDas ist dasselbe, wie den Schritt zweimal hintereinander zu gehen: gleiche Richtung, doppelte Länge. Was bei anderen Faktoren passiert, findest du selbst heraus.\n\n**Jetzt du: Ein verkürzter Rückweg**\n\nEin Schritt ist durch $\\vec u=\\begin{pmatrix}9\\\\-6\\\\3\\end{pmatrix}$ gegeben. Du sollst von $P(8\\mid2\\mid5)$ aus **ein Drittel des Schritts in Gegenrichtung** gehen.\n\n1. Mit welchem Faktor rechnest du, und wo kommst du an?\n2. Was bewirkt derselbe Faktor in der Draufsicht, also in den ersten beiden Komponenten? Beschreibe Richtung und Länge.\n3. Was geschieht bei Faktor null?\n4. Verallgemeinere: Wie hängen Länge und Richtung von $k\\vec u$ von $k$ ab? Begründe das mit den Achsenschritten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+      "expectedStateVersion": 126,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 127
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fb7a4fa0-03b5-53b4-bd86-608480b748a1"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis dahin, und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vektoren mit Skalaren multiplizieren und geometrisch deuten\n\nDu bist gerade beim Thema „Geradlinige Bewegung im Raum“. Dafür ist das sehr nützlich: Wenn du weißt, was eine Zahl vor einem Vektor bewirkt, kannst du zum Beispiel ausrechnen, wo man nach drei Vierteln eines geraden Weges ist.\n\n**Probier erst einmal deine eigene Idee aus.** Nimm den Verschiebungsvektor\n\n$$\\vec u=\\begin{pmatrix}4\\\\-2\\end{pmatrix}$$\n\nalso 4 Einheiten nach rechts und 2 nach unten.\n\n1. Was könnte $3\\cdot\\vec u$ sein?\n2. Was passiert dabei mit Länge und Richtung des Pfeils, und warum?\n\nEine Vermutung reicht völlig. Wenn dir das noch neu ist, sag einfach Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 127,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fb7a4fa0-03b5-53b4-bd86-608480b748a1"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: $3\\cdot\\vec u=\\begin{pmatrix}12\\\\-6\\end{pmatrix}$, also jede Komponente mal 3. Der Pfeil wird dreimal so lang und zeigt in dieselbe Richtung, weil man eigentlich dreimal hintereinander die gleiche Verschiebung macht ($\\vec u+\\vec u+\\vec u$).",
+   "coach": [
+    "Deine Vermutung stimmt, und die Begründung ist gut: Dreimal hintereinander dieselbe Verschiebung ergibt jede Komponente dreifach, die dreifache Länge und dieselbe Richtung.\n\nMit $\\vec u+\\vec u+\\vec u$ lassen sich aber nicht alle Faktoren so direkt erklären. Probier das im Raum aus:\n\n**Ein verkürzter Rückweg**\n\nEin Schritt ist durch $\\vec u=\\begin{pmatrix}9\\\\-6\\\\3\\end{pmatrix}$ gegeben. Du sollst von $P(8\\mid2\\mid5)$ ein Drittel des Schritts in Gegenrichtung gehen.\n\n1. Bestimme den Faktor und den Endpunkt.\n2. Was bewirkt derselbe Faktor in der Draufsicht? Beschreibe Richtung und Länge.\n3. Was geschieht bei Faktor null?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Faktor und Endpunkt**\n\n\"Ein Drittel in Gegenrichtung\" heißt Faktor $-\\tfrac13$.\n\n$$-\\tfrac13\\cdot\\begin{pmatrix}9\\\\-6\\\\3\\end{pmatrix}=\\begin{pmatrix}-3\\\\2\\\\-1\\end{pmatrix}$$\n\nEndpunkt: $Q(8-3 \\mid 2+2 \\mid 5-1) = Q(5\\mid4\\mid4)$\n\nProbe: $\\vec{PQ}=(-3\\mid2\\mid-1)$, und mal $-3$ ergibt das wieder $\\vec u$.\n\n**2. Draufsicht**\n\nVon oben sieht man nur x und y. Aus $\\begin{pmatrix}9\\\\-6\\end{pmatrix}$ wird $\\begin{pmatrix}-3\\\\2\\end{pmatrix}$. Der Pfeil zeigt in die entgegengesetzte Richtung und ist nur noch ein Drittel so lang: vorher $\\sqrt{81+36}=\\sqrt{117}$, nachher $\\sqrt{9+4}=\\sqrt{13}$, und $\\sqrt{117}=3\\sqrt{13}$.\n\n**3. Faktor null**\n\n$0\\cdot\\vec u=\\begin{pmatrix}0\\\\0\\\\0\\end{pmatrix}$. Man bewegt sich gar nicht und bleibt in $P(8\\mid2\\mid5)$. Der Nullvektor hat die Länge 0 und keine bestimmte Richtung.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Vektoren mit Skalaren multiplizieren und geometrisch deuten“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Faktor und Endpunkt:** Du hast $-\\tfrac13$ auf alle drei Komponenten angewendet und den Schritt bei $P$ angesetzt. So kommst du richtig auf $Q(5\\mid4\\mid4)$.\n- **Richtung und Länge:** Mit $\\sqrt{117}=3\\sqrt{13}$ hast du sauber gezeigt, dass der Pfeil in der Draufsicht ein Drittel so lang ist.\n- **Faktor null:** Du hast Nullvektor, Stillstand in $P$ und die fehlende Richtung richtig beschrieben.\n\nZusammengefasst: $k\\cdot\\vec u$ ist $|k|$-mal so lang wie $\\vec u$. Für $k>0$ bleibt die Richtung gleich, für $k<0$ kehrt sie sich um (bei $\\vec u\\neq\\vec 0$).\n\nAls Nächstes käme **„Linearkombinationen von Vektoren bilden und deuten“**, also das Zusammensetzen eines Vektors aus Vielfachen anderer Vektoren. Wollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+      "expectedStateVersion": 127,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "571793bd-34f1-539e-969c-dfcc2dfa96b3",
+      "savedMastery": 1,
+      "stateVersion": 128,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "72dfc164-455d-4b63-85f0-96e803c9a1d5"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Linearkombinationen von Vektoren bilden und deuten\n\nBisher hast du *einen* Vektor mit einer Zahl vervielfacht. Jetzt kombinierst du *zwei* Schrittarten:\n\n$$s\\cdot\\vec u+t\\cdot\\vec v$$\n\nSo ein Ausdruck heißt **Linearkombination**, die Zahlen $s$ und $t$ heißen **Koeffizienten**. Sie dürfen auch Brüche oder negativ sein.\n\n**Probier es erst einmal selbst:**\n\n$$\\vec u=\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix},\\quad\\vec v=\\begin{pmatrix}0\\\\-3\\\\2\\end{pmatrix},\\quad\\vec w=\\begin{pmatrix}6\\\\3\\\\1\\end{pmatrix}$$\n\nKannst du $\\vec w$ aus $\\vec u$ und $\\vec v$ zusammensetzen? Wenn ja, mit welchen $s$ und $t$, und was bedeuten diese Zahlen als Weg?\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+      "expectedStateVersion": 128,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 129
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 129,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bea0e5a0-4833-5337-b6f1-7251b8cf8089"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich glaube, das geht. Ich setze $s\\cdot\\vec u+t\\cdot\\vec v=\\vec w$ an und vergleiche jede Komponente:\n\n$$s\\cdot\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}+t\\cdot\\begin{pmatrix}0\\\\-3\\\\2\\end{pmatrix}=\\begin{pmatrix}6\\\\3\\\\1\\end{pmatrix}$$\n\n- x: $2s=6$, also $s=3$\n- y: $-3t=3$, also $t=-1$\n- z (Kontrolle): $s+2t=3-2=1$ ✓\n\nAlso ist $\\vec w=3\\vec u-\\vec v$.\n\n**Als Weg:** Man geht dreimal den Schritt $\\vec u$ und danach einmal den Schritt $\\vec v$ rückwärts, also $(0\\mid3\\mid-2)$. Die Rechnung dazu ist $(6\\mid0\\mid3)+(0\\mid3\\mid-2)=(6\\mid3\\mid1)$. Die Reihenfolge müsste dabei egal sein, man kommt am selben Punkt an.",
+   "coach": [
+    "Deine Lösung ist vollständig richtig: sauber angesetzt, $s=3$ und $t=-1$ bestimmt und in der dritten Zeile kontrolliert. Auch die Deutung als Weg stimmt, und die Reihenfolge ist tatsächlich egal.\n\nHier stand in den ersten beiden Zeilen jeweils nur ein Koeffizient, deshalb konntest du $s$ und $t$ direkt ablesen. Jetzt wird es etwas anspruchsvoller:\n\n$$\\vec u=\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix},\\quad\\vec v=\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix},\\quad\\vec w=\\begin{pmatrix}1\\\\5\\\\h\\end{pmatrix}$$\n\n1. Für welches $h$ lässt sich $\\vec w$ als Linearkombination von $\\vec u$ und $\\vec v$ schreiben? Bestimme auch die Koeffizienten.\n2. Beschreibe für dieses $h$ den Weg in Schritten.\n3. Was gilt für $h=2$? Begründe und erkläre, was das geometrisch für die Schritte bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. h bestimmen**\n\nAnsatz: $s\\cdot\\vec u+t\\cdot\\vec v=\\vec w$\n\n- x: $2s+t=1$\n- y: $s-t=5$\n- z: $s+2t=h$\n\nIch addiere die x- und die y-Gleichung: $3s=6$, also $s=2$. Dann ist $t=2-5=-3$.\n\nIn z eingesetzt: $h=2+2\\cdot(-3)=-4$\n\nAlso ist $\\vec w=2\\vec u-3\\vec v$ mit $h=-4$.\n\nProbe: $(4\\mid2\\mid2)-(3\\mid-3\\mid6)=(1\\mid5\\mid-4)$ ✓\n\n**2. Weg in Schritten**\n\nMan geht zweimal den Schritt $\\vec u$, das führt um $(4\\mid2\\mid2)$ weiter. Danach geht man dreimal den Schritt $\\vec v$ rückwärts, also um $(-3\\mid3\\mid-6)$. Insgesamt ist das $(1\\mid5\\mid-4)$.\n\n**3. h = 2**\n\nDie x- und y-Gleichung enthalten kein h, deshalb muss weiterhin $s=2$ und $t=-3$ gelten. Die z-Gleichung ergibt dann $-4=2$, und das ist ein Widerspruch. Es gibt also keine passenden $s$ und $t$, und $\\vec w$ ist keine Linearkombination von $\\vec u$ und $\\vec v$.\n\nGeometrisch heißt das: Mit beliebig vielen (auch gebrochenen oder rückwärts gegangenen) Schritten $\\vec u$ und $\\vec v$ bleibt man vom Start aus immer in einer Ebene, weil die beiden nicht parallel sind. Der Zielpunkt zu $(1\\mid5\\mid2)$ liegt nicht darin, sondern 6 Einheiten in z-Richtung über dem Punkt $(1\\mid5\\mid-4)$ der Ebene. Man bräuchte also noch eine dritte Schrittart, die aus der Ebene herausführt.",
+   "coach": [
+    "Alle drei Teile sind richtig. **Das Lernziel „Linearkombinationen von Vektoren bilden und deuten“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Gleichungssystem:** Du hast $s=2$, $t=-3$ und $h=-4$ sauber bestimmt und mit der Probe bestätigt.\n- **Weg:** Zweimal $\\vec u$ vorwärts und dreimal $\\vec v$ rückwärts führt genau zum Ziel.\n- **$h=2$:** Der Widerspruch $-4=2$ zeigt, dass es keine passenden Koeffizienten gibt.\n- **Geometrie:** Besonders stark ist deine Deutung: Zwei nicht parallele Vektoren spannen vom Start aus eine Ebene auf, und der Zielpunkt liegt 6 Einheiten in z-Richtung darüber. Diese Idee brauchst du später wieder, wenn es um Ebenen im Raum geht.\n\nAls Nächstes käme **„Mittelpunkte von Raumstrecken aus Koordinaten bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Linearkombinationen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+      "expectedStateVersion": 129,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72dfc164-455d-4b63-85f0-96e803c9a1d5",
+      "savedMastery": 1,
+      "stateVersion": 130,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bea0e5a0-4833-5337-b6f1-7251b8cf8089"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittelpunkte von Raumstrecken aus Koordinaten bestimmen\n\nDie Idee aus der ersten Aufgabe mit den „halben Schritten“ hilft dir hier weiter: Gesucht ist der Punkt, der genau auf halbem Weg zwischen zwei Punkten im Raum liegt.\n\n**Probier es erst einmal selbst:** Gegeben sind $A(2\\mid-1\\mid6)$ und $B(8\\mid3\\mid0)$.\n\n1. Wo liegt der Mittelpunkt $M$ der Strecke $\\overline{AB}$? Beschreibe, wie du darauf kommst.\n2. Wie kannst du mit Vektoren nachprüfen, dass $M$ wirklich in der Mitte liegt?\n\nWenn du zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+      "expectedStateVersion": 130,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 131
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 131,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fb7a4fa0-03b5-53b4-bd86-608480b748a1"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+      "expectedStateVersion": 131,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittelpunkt**\n\nIch gehe von A aus den halben Weg in Richtung B:\n\n$$\\vec{AB}=\\begin{pmatrix}8-2\\\\3-(-1)\\\\0-6\\end{pmatrix}=\\begin{pmatrix}6\\\\4\\\\-6\\end{pmatrix},\\qquad \\tfrac12\\vec{AB}=\\begin{pmatrix}3\\\\2\\\\-3\\end{pmatrix}$$\n\n$M(2+3\\mid -1+2\\mid 6-3)=M(5\\mid1\\mid3)$\n\nDas passt auch zum Durchschnitt der Koordinaten: $\\left(\\tfrac{2+8}{2}\\mid\\tfrac{-1+3}{2}\\mid\\tfrac{6+0}{2}\\right)=(5\\mid1\\mid3)$.\n\n**2. Probe mit Vektoren**\n\n$$\\vec{AM}=\\begin{pmatrix}3\\\\2\\\\-3\\end{pmatrix},\\qquad \\vec{MB}=\\begin{pmatrix}8-5\\\\3-1\\\\0-3\\end{pmatrix}=\\begin{pmatrix}3\\\\2\\\\-3\\end{pmatrix}$$\n\nBeide Vektoren sind gleich. Von A nach M ist es also derselbe Schritt wie von M nach B: gleiche Länge und gleiche Richtung. Deshalb liegt M auf der Strecke und genau in der Mitte. Nur gleiche Abstände zu A und B würden nicht reichen, weil das auch für Punkte neben der Strecke gelten kann.",
+   "coach": [
+    "Richtig: $M(5\\mid1\\mid3)$, sauber über den halben Schritt berechnet und mit $\\vec{AM}=\\vec{MB}$ geprüft. Auch dein Hinweis, dass gleiche Abstände allein nicht reichen, ist sehr gut.\n\nDen Durchschnitt hast du bisher mit den Koordinaten gebildet. Es fehlt noch, was er mit den **Ortsvektoren** zu tun hat. Dafür eine neue Aufgabe:\n\n**Der fehlende Randpunkt**\n\n$M(4\\mid-2\\mid8)$ liegt genau in der Mitte zwischen $P(7\\mid4\\mid2)$ und einem verlorenen Randpunkt $Q$.\n\n1. Rekonstruiere $Q$.\n2. Prüfe dein Ergebnis mit zwei gerichteten Pfeilen und mit dem Mittelwert der Ortsvektoren.\n3. Erkläre kurz, warum $\\tfrac12(\\vec p+\\vec q)$ zum Mittelpunkt führt. Du kannst dafür bei $P$ starten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Q rekonstruieren**\n\nVon P nach M ist es der halbe Weg, also gehe ich von M aus denselben Schritt noch einmal weiter.\n\n$$\\vec{PM}=\\begin{pmatrix}4-7\\\\-2-4\\\\8-2\\end{pmatrix}=\\begin{pmatrix}-3\\\\-6\\\\6\\end{pmatrix}$$\n\n$Q(4-3 \\mid -2-6 \\mid 8+6)=Q(1\\mid-8\\mid14)$\n\n**2. Prüfen**\n\nZwei Pfeile:\n$$\\vec{MQ}=\\begin{pmatrix}1-4\\\\-8-(-2)\\\\14-8\\end{pmatrix}=\\begin{pmatrix}-3\\\\-6\\\\6\\end{pmatrix}=\\vec{PM}\\ ✓$$\n\nMittelwert der Ortsvektoren:\n$$\\tfrac12(\\vec p+\\vec q)=\\tfrac12\\left(\\begin{pmatrix}7\\\\4\\\\2\\end{pmatrix}+\\begin{pmatrix}1\\\\-8\\\\14\\end{pmatrix}\\right)=\\tfrac12\\begin{pmatrix}8\\\\-4\\\\16\\end{pmatrix}=\\begin{pmatrix}4\\\\-2\\\\8\\end{pmatrix}=\\vec m\\ ✓$$\n\n**3. Warum das zum Mittelpunkt führt**\n\nIch gehe vom Ursprung zuerst zu P und dann den halben Weg von P nach Q:\n\n$$\\vec m=\\vec p+\\tfrac12(\\vec q-\\vec p)=\\vec p-\\tfrac12\\vec p+\\tfrac12\\vec q=\\tfrac12\\vec p+\\tfrac12\\vec q=\\tfrac12(\\vec p+\\vec q)$$\n\nDas ist eine Linearkombination von $\\vec p$ und $\\vec q$, bei der beide Koeffizienten $\\tfrac12$ sind.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Mittelpunkte von Raumstrecken aus Koordinaten bestimmen“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Randpunkt:** Du hast den Schritt $\\vec{PM}$ bei $M$ noch einmal angehängt und so $Q(1\\mid-8\\mid14)$ gefunden.\n- **Prüfung:** Sowohl $\\vec{PM}=\\vec{MQ}$ als auch der Mittelwert der Ortsvektoren bestätigen das.\n- **Begründung:** Deine Herleitung von $\\vec m=\\tfrac12(\\vec p+\\vec q)$ ist vollständig, und die Einordnung als Linearkombination passt sehr gut.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als Nächstes die Prüfungsaufgabe **„Unterwasserfunde im Messraster“** an der Reihe.\n\nMöchtest du zuerst die Lernkarte wiederholen? Du kannst auch direkt zur Prüfungsaufgabe gehen oder noch Fragen zu den Mittelpunkten stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+      "expectedStateVersion": 131,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bea0e5a0-4833-5337-b6f1-7251b8cf8089",
+      "savedMastery": 1,
+      "stateVersion": 132,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d874d481-58ae-5b57-a356-8ae2fc170679"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 209,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unterwasserfunde im Messraster\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten** (3 je Teil). Bearbeite sie allein und gib alle Teile zusammen in einer Nachricht ab. Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\nUnter Wasser markiert ein Team Funde durch Punkte. Im festen Messraster wachsen $x$ nach Osten, $y$ nach Norden und $z$ nach oben. Alle drei Achsen zählen Meter. Die Draufsicht zeigt die ersten beiden Koordinaten.\n\n**A.** Am Fund $F(14\\mid9\\mid6)$ beginnt ein Weg zu einer Marke $K$. Der erste Schritt $\\begin{pmatrix}5\\\\-3\\\\2\\end{pmatrix}$ endet an einer Zwischenmarke. Für den zweiten Schritt ist im Heft nur der Pfeil von $K$ zurück zur Zwischenmarke notiert. In der Draufsicht ist er $\\begin{pmatrix}2\\\\4\\end{pmatrix}$, dabei geht es drei Meter hinab. Mit welchem einzigen Fahrbefehl kommt man direkt von $F$ nach $K$? Gib auch den Ortsvektor von $K$ an. Erkläre, mit welchem Vorzeichen der notierte Pfeil eingeht. Wie sieht der direkte Fahrbefehl in der Draufsicht aus?\n\n**B.** Auf einer anderen geraden Reihe vom Anfang $A(18\\mid10\\mid16)$ zum Ende $B(6\\mid22\\mid8)$ fehlt ein Schild. Im Heft steht „Vom Schild aus bleibt ein Viertel der Reihe bis zum Ende“. Bestimme den Ort des Schilds. Auf dem Schild ist als Richtung zum Ende der doppelte Pfeil von $A$ nach $B$ abgebildet. Was passiert, wenn jemand diesen Pfeil vom Schild aus als Fahrbefehl ausführt? Mit welchem Faktor müsste man ihn multiplizieren, um vom Ende zum Schild zurückzukehren? Welcher Faktor gehört zum Stehenbleiben?\n\n**C.** Für eine Nachmessung gibt es nur die Schritte $\\vec u=\\begin{pmatrix}4\\\\-1\\\\2\\end{pmatrix}$ und $\\vec v=\\begin{pmatrix}0\\\\3\\\\-2\\end{pmatrix}$ und ihre beliebigen Vielfachen. Vom Fund $T(7\\mid16\\mid9)$ aus soll das Team in der Draufsicht bei $(15\\mid11)$ ankommen. Die Fundliste nennt dafür Höhe $17$. Kann das stimmen? Rekonstruiere den Weg und gib bei Bedarf eine berichtigte Höhe an. Was bedeutet das Vorzeichen jeder Schrittzahl? Gib auch die Gesamtverschiebung als Spalte an.\n\n**D.** Zwei gerade Fundreihen haben denselben Anfang $U(13\\mid7\\mid4)$. Von der alten Reihe ist nur die Mitte $M(10\\mid12\\mid8)$ erhalten. Das Ende der neuen Reihe liegt gegenüber dem alten Ende um $\\begin{pmatrix}4\\\\-6\\\\2\\end{pmatrix}$ versetzt. Rekonstruiere das alte Ende und die neue Mitte. Begründe durch gerichtete Teilschritte, dass die neue Marke die Reihe halbiert. Erkläre anhand der beiden Endpunkte, welcher Anteil des Endversatzes bei der Mitte ankommt. Gib ihre Änderung in $y$-Richtung an.\n\n---\n\nBegründe deine Antworten. Du kannst alles als Text abgeben. Eine Vektorspalte darfst du als Zeile mit Semikolons schreiben, zum Beispiel $(3;-1;2)$."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+      "expectedStateVersion": 132,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 133
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 133,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fb7a4fa0-03b5-53b4-bd86-608480b748a1"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 210,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Direkter Fahrbefehl**\n\nDie Zwischenmarke ist $Z = F+(5;-3;2) = (19\\mid6\\mid8)$.\n\nNotiert ist der Pfeil von $K$ zurück nach $Z$: $\\vec{KZ}=(2;4;-3)$, wobei \"drei Meter hinab\" $z=-3$ bedeutet. Ich fahre aber von $Z$ nach $K$, also in Gegenrichtung. Der Pfeil geht deshalb mit dem Faktor $-1$ ein: $\\vec{ZK}=(-2;-4;3)$.\n\n$$\\vec{FK}=(5;-3;2)+(-2;-4;3)=(3;-7;5)$$\n\nDer Ortsvektor von $K$ ist $\\vec k=(14;9;6)+(3;-7;5)=(17;2;11)$.\n\nIn der Draufsicht ist der Fahrbefehl $(3;-7)$, also 3 m nach Osten und 7 m nach Süden. Die 5 m nach oben sieht man dort nicht.\n\nProbe: $Z-K=(2;4;-3)$ ✓\n\n**B. Das Schild**\n\n$\\vec{AB}=(-12;12;-8)$. Wenn vom Schild $S$ bis zum Ende noch ein Viertel bleibt, liegt $S$ bei drei Vierteln ab $A$:\n\n$$\\vec s=\\vec a+\\tfrac34\\vec{AB}=(18;10;16)+(-9;9;-6)=(9;19;10),\\quad S(9\\mid19\\mid10)$$\n\nProbe: $S+\\tfrac14\\vec{AB}=(6\\mid22\\mid8)=B$ ✓\n\nDer Pfeil auf dem Schild ist $\\vec p=2\\vec{AB}=(-24;24;-16)$. Führt man ihn von $S$ aus, landet man bei $(-15\\mid43\\mid-6)$. Die Richtung stimmt, aber man fährt weit über das Ende hinaus: Bis $B$ fehlt nur $\\tfrac14\\vec{AB}$, gefahren werden $2\\vec{AB}$, also $\\tfrac74$ Reihenlängen zu viel.\n\nZurück vom Ende zum Schild: $\\vec{BS}=-\\tfrac14\\vec{AB}=-\\tfrac18\\vec p$. Der Faktor ist also $-\\tfrac18$. Probe: $-\\tfrac18\\vec p=(3;-3;2)=S-B$ ✓\n\nZum Stehenbleiben gehört der Faktor $0$, denn $0\\cdot\\vec p$ ist der Nullvektor.\n\n**C. Nachmessung**\n\nIn der Draufsicht braucht man von $(7\\mid16)$ nach $(15\\mid11)$ die Verschiebung $(8;-5)$. Ansatz $s\\vec u+t\\vec v$:\n\n- x: $4s=8$, also $s=2$\n- y: $-s+3t=-5$, also $3t=-3$ und $t=-1$\n- z: $2s-2t=4+2=6$\n\nDie Höhe ist damit $9+6=15$. Die Höhe 17 **kann nicht stimmen**, weil $s$ und $t$ schon durch die Draufsicht eindeutig festliegen. Berichtigt ist sie 15 m, das Ziel also $(15\\mid11\\mid15)$.\n\nWeg: zweimal $\\vec u$ vorwärts (positives Vorzeichen: in Pfeilrichtung), dann einmal $\\vec v$ rückwärts (negatives Vorzeichen: gegen die Pfeilrichtung).\n\nGesamtverschiebung: $2\\vec u-\\vec v=(8;-5;6)$ ✓\n\n**D. Zwei Fundreihen**\n\nAltes Ende $E$: $\\vec{UM}=(-3;5;4)$. Diesen Schritt gehe ich von $M$ aus noch einmal: $E(7\\mid17\\mid12)$.\n\nNeues Ende: $E'=E+(4;-6;2)=(11\\mid11\\mid14)$\n\nNeue Mitte: $\\vec{UE'}=(-2;4;10)$, die Hälfte ist $(-1;2;5)$, also $M'(12\\mid9\\mid9)$.\n\nBegründung der Halbierung: $\\vec{UM'}=(-1;2;5)$ und $\\vec{M'E'}=(-1;2;5)$. Beide Teilschritte sind gleich lang, gleich gerichtet und ergeben zusammen $\\vec{UE'}$. Also liegt $M'$ auf der Reihe genau in der Mitte.\n\nAnteil des Endversatzes: Mit $\\vec d=(4;-6;2)$ gilt\n\n$$\\vec m\\,'=\\tfrac12(\\vec u+\\vec e+\\vec d)=\\tfrac12(\\vec u+\\vec e)+\\tfrac12\\vec d=\\vec m+\\tfrac12\\vec d$$\n\n(hier ist $\\vec u$ der Ortsvektor von $U$). Der Anfang bleibt fest und nur das Ende wird verschoben, deshalb kommt bei der Mitte die **Hälfte** an: $(2;-3;1)$. Probe: $M+(2;-3;1)=(12\\mid9\\mid9)$ ✓\n\nDie Änderung in $y$-Richtung ist $-3$, die Mitte liegt also 3 m weiter südlich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfungsaufgabe „Unterwasserfunde im Messraster“ ist damit nach meiner Einschätzung erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Den notierten Pfeil mit $-1$ umgekehrt und vom Start $F$ aus $K(17\\mid2\\mid11)$ rekonstruiert. Der Fahrbefehl in der Draufsicht, $(3;-7)$, ist auch da. |\n| **B** | 3 / 3 | Schild bei $(9\\mid19\\mid10)$ über den Anteil von $\\vec{AB}$ bestimmt, das Überschießen erklärt und die Faktoren $-\\tfrac18$ und $0$ richtig angegeben. |\n| **C** | 3 / 3 | $s=2$, $t=-1$ aus der Draufsicht festgelegt und damit die Höhe 17 widerlegt. Berichtigte Höhe 15 und Gesamtverschiebung $(8;-5;6)$ stimmen. |\n| **D** | 3 / 3 | Altes Ende $(7\\mid17\\mid12)$, neue Mitte $(12\\mid9\\mid9)$, Halbierung mit gleichen Teilschritten belegt und den halben Versatz mit $-3$ in $y$-Richtung erklärt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen alle überein. In B rechnet sie vom Ende aus, $\\vec b-\\tfrac14\\vec{AB}$, du vom Anfang aus mit $\\tfrac34$. Beides ist gleichwertig. In D war deine Gleichung $\\vec m\\,'=\\vec m+\\tfrac12\\vec d$ eine besonders knappe und klare Begründung.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach käme als Nächstes **„Betrag eines Vektors im Raum bestimmen“**.\n\nMöchtest du zuerst die Lernkarte wiederholen? Du kannst auch direkt weitermachen oder noch Fragen zur Prüfungsaufgabe stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+      "expectedStateVersion": 133,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d874d481-58ae-5b57-a356-8ae2fc170679",
+      "savedMastery": 1,
+      "stateVersion": 134,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fb7a4fa0-03b5-53b4-bd86-608480b748a1"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 16.9
+   }
+  },
+  {
+   "index": 211,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Betrag eines Vektors im Raum bestimmen\n\nDie Länge eines Pfeils in der Ebene kannst du schon berechnen. Jetzt kommt die dritte Richtung dazu. Damit weißt du dann, wie lang eine gerade Strecke quer durch den Raum ist.\n\n**Probier es erst einmal selbst.** In einem Koordinatensystem mit zueinander senkrechten Achsen und gleichen Einheiten (Meter) ist die Verschiebung\n\n$$\\vec v=\\begin{pmatrix}2\\\\-3\\\\6\\end{pmatrix}$$\n\ngegeben.\n\n1. Wie lang ist die gerade Strecke, die diese Verschiebung zurücklegt?\n2. Warum stimmt deine Rechnung? Versuch es mit rechtwinkligen Dreiecken zu begründen.\n\nWenn du zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+      "expectedStateVersion": 134,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 135
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 135,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1352ce0-9502-5039-9af6-318fe385b6fd"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+      "expectedStateVersion": 135,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.7
+   }
+  }
+ ]
+}

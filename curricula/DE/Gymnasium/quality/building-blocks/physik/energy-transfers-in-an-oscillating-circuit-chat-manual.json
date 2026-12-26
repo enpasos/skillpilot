@@ -1,0 +1,860 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "27a858f8-2a0a-52f2-a937-cfdb27720397",
+ "label": "energy-transfers-in-an-oscillating-circuit",
+ "title": "Der Energiewechsel im Schwingkreis",
+ "taskId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+ "contentSha256": "sha256:834de48a7ffecc5307923d13f5e8debed6804d6e91a20fe6f487c946c90f1d17",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:362d873780a5a68bd90a8e464ade1288ffab63b82535e5de0a2e9123bd5f0d20"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 21,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 10,
+  "sequence": [
+   "induction-in-a-moving-loop-of-wire",
+   "induced-emf-and-lenz-s-law",
+   "the-period-of-a-mass-on-a-spring",
+   "elastic-potential-energy-and-the-motion-of-a-trolley-on-a-spring",
+   "energy-transfers-in-an-oscillating-circuit",
+   "how-a-wave-travels",
+   "wavefronts-at-boundaries-and-openings",
+   "destructive-interference-and-standing-waves",
+   "the-electromagnetic-spectrum",
+   "linear-polarisation-of-light"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 126,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q2-gk/manual/walk-manual-transcript-126.json",
+   "finalSha256": "sha256:61d0470decbfe272d4105a6b031c842877cf1efa947aef2b7733ed1c2231b966",
+   "sha256": "sha256:d0a2e1caa9d3df4a28a8e729b12d034069894c122c5c6d846a385260fc6333bd",
+   "bytes": 400349,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 113,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+     "completed": true,
+     "turn": 59,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 9,
+   "stoppedAtGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e0817ecb2a5585be2692fdfb97dd6b6b8be1b94a49ff5c063e6e5652901fa9cf",
+    "rubricRevision": "sha256:d8f56d78ea6559353aa4c362cfc494c6a511491d0d00d3f3512a488bcd08fdba",
+    "fingerprint": "sha256:0b5d1b90e819b9b802e8eece9b62b59befaac04b1ca2b00a3812048afdcde62a",
+    "passedAt": "2026-12-25T17:56:52.229384Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e0817ecb2a5585be2692fdfb97dd6b6b8be1b94a49ff5c063e6e5652901fa9cf",
+    "rubricRevision": "sha256:d8f56d78ea6559353aa4c362cfc494c6a511491d0d00d3f3512a488bcd08fdba",
+    "fingerprint": "sha256:0b5d1b90e819b9b802e8eece9b62b59befaac04b1ca2b00a3812048afdcde62a",
+    "passedAt": "2026-12-25T17:56:52.229384Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bf559969-a05c-58b5-82c5-3d719d96555d",
+   "toTitle": "Erzeugung und Ausbreitung harmonischer mechanischer Wellen erklären",
+   "to": {
+    "block": "how-a-wave-travels",
+    "unitId": "37caaeba-8cec-536e-9b67-d4c415f32683"
+   },
+   "turn": 62,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 60,
+   "goalId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "bf559969-a05c-58b5-82c5-3d719d96555d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:55:16.831Z",
+   "endedAt": "2026-12-25T17:55:39.201Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:55:40.308Z",
+   "endedAt": "2026-12-25T17:57:08.539Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ac4ba260-6086-5fcc-bea2-c06f1425a1cc": "Elektromagnetischen Schwingkreis analysieren",
+  "d30b6991-ff05-5325-95d7-a9167bdebdf7": "Was passiert zwischen den Messspitzen?",
+  "bf559969-a05c-58b5-82c5-3d719d96555d": "Erzeugung und Ausbreitung harmonischer mechanischer Wellen erklären",
+  "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8": "Harmonische Wellen über ihre Kenngrößen beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.4449,
+  "learnerUsd": 0.0636,
+  "totalUsd": 0.5085
+ },
+ "startedAt": "2026-12-25T17:55:16.831Z",
+ "finishedAt": "2026-12-25T17:57:08.539Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektromagnetischen Schwingkreis analysieren\n\nDen Federwagen hast du gerade abgeschlossen. Jetzt kommt ein System, das ganz ohne bewegte Masse schwingt.\n\n**Ein geladener Kondensator wird nur mit einer Spule verbunden, ohne Batterie und ohne Verluste.** Zu Beginn ist die obere Platte positiv geladen.\n\nWas passiert deiner Vermutung nach? Überlege vor allem, was geschieht, wenn der Kondensator gerade vollständig entladen ist: Hört dann alles auf, oder geht es weiter? Und wo steckt in diesem Moment die Energie?\n\nEine grobe Idee reicht. Wenn dir der Schwingkreis neu ist, erkläre ich ihn dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf559969-a05c-58b5-82c5-3d719d96555d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektromagnetischen Schwingkreis analysieren\n\nEs geht um den **Energiewechsel im Schwingkreis**: Wie kann in einer Schaltung ohne Batterie etwas hin- und herschwingen?\n\n**Die Ausgangssituation:** Ein Kondensator ist geladen, seine obere Platte positiv, die untere negativ. Jetzt werden die beiden Platten nur über eine Spule verbunden. Verluste gibt es keine, und in diesem ersten Moment fließt noch kein Strom.\n\n**Was, vermutest du, passiert danach, und wo steckt dabei jeweils die Energie?**\n\nEine erste Idee reicht, sie muss nicht stimmen. Du kannst zum Beispiel an einen Federwagen denken, den du auslenkst und dann loslässt. Wenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann gehen wir es zusammen Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf559969-a05c-58b5-82c5-3d719d96555d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Kondensator entlädt sich über die Spule und es fließt Strom, wobei die Energie aus dem elektrischen Feld ins Magnetfeld der Spule wandert. Weil die Spule den Strom nicht sofort stoppen lässt, lädt er den Kondensator dann andersherum wieder auf, und das geht immer hin und her, wie beim Federwagen zwischen Spann- und Bewegungsenergie.",
+   "coach": [
+    "Deine Vermutung stimmt, auch der Vergleich mit dem Federwagen. Du hast den Energiewechsel und die Rolle der Spule selbst erkannt.\n\nZum „nicht sofort stoppen lassen“ noch die Begründung: Wird der Strom schwächer, nimmt das Magnetfeld der Spule ab. Dadurch wird eine Spannung induziert, die nach der Lenz’schen Regel dieser Abnahme entgegenwirkt. Der Strom fließt deshalb in gleicher Richtung weiter und lädt den Kondensator umgekehrt auf.\n\nJetzt wendest du das auf Messwerte an:\n\n**Eine Zeile im Messbuch**\n\nEine Spule verbindet in einem verlustfreien Kreis die obere mit der unteren Kondensatorplatte. Die Spannung zählt oben gegen unten, der technische Strom von oben durch die Spule nach unten positiv. Das Messbuch nennt aufeinanderfolgende negative Stromspitzen bei $13\\,\\mathrm{ms}$ und $29\\,\\mathrm{ms}$, beide bei $-32\\,\\mathrm{mA}$. Der größte Spannungsbetrag beträgt $2{,}7\\,\\mathrm V$.\n\n1. Bestimme Periodendauer, Frequenz und beide Amplituden.\n2. Bei einem anderen Eintrag sind Spannung und Strom beide positiv. Wird der Kondensator in diesem Augenblick geladen oder entladen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weiterlernen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektromagnetischen Schwingkreis analysieren\n\nDu kennst den Federwagen, der hin und her schwingt. Jetzt geht es darum, wie so etwas **ganz ohne bewegliche Teile** in einer Schaltung funktioniert.\n\n**Der Aufbau:** Ein Kondensator wird aufgeladen, oben positiv, unten negativ. Dann verbindest du seine beiden Platten nur über eine Spule. Es gibt keine Batterie, und Verluste vernachlässigen wir.\n\n**Deine erste Idee:** Was passiert deiner Meinung nach, nachdem du die Spule angeschlossen hast? Ist mit dem Entladen des Kondensators alles vorbei, oder passiert danach noch etwas? Begründe kurz mit dem, was du über Induktion und die Lenz’sche Regel weißt.\n\nEine Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir die Schwingung Schritt für Schritt durch. Falls du schon früher an diesem Ziel gearbeitet hast, schreib mir kurz, was du dabei bereits selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bf559969-a05c-58b5-82c5-3d719d96555d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Mit dem Entladen ist es nicht vorbei. Wenn der Kondensator leer ist, fließt gerade der größte Strom durch die Spule, und nach der Lenz’schen Regel wirkt die Induktion seiner Abnahme entgegen. Der Strom fließt also weiter und lädt den Kondensator umgekehrt auf (unten positiv), dann geht das Ganze rückwärts, also eine Schwingung wie beim Federwagen.",
+   "coach": [
+    "**Das stimmt, und du hast es gut begründet.** Beim leeren Kondensator ist der Strom am größten, die Spule wirkt seiner Abnahme entgegen, und so lädt er den Kondensator umgekehrt auf. Danach läuft alles in Gegenrichtung, ganz ohne Batterie.\n\nJetzt wenden wir das auf Messwerte an.\n\n**Eine Zeile im Messbuch**\n\nEine Spule verbindet in einem verlustfreien Kreis die obere mit der unteren Kondensatorplatte. Die Spannung zählt oben gegen unten, der technische Strom von oben durch die Spule nach unten positiv. Das Messbuch nennt aufeinanderfolgende negative Stromspitzen bei $13\\,\\mathrm{ms}$ und $29\\,\\mathrm{ms}$, beide bei $-32\\,\\mathrm{mA}$. Der größte Spannungsbetrag beträgt $2{,}7\\,\\mathrm V$.\n\n- **a)** Bestimme Periodendauer, Frequenz und beide Amplituden.\n- **b)** Bei einem anderen Eintrag sind Spannung und Strom beide positiv. Wird der Kondensator in diesem Augenblick geladen oder entladen? Begründe.\n- **c)** Beschreibe, wo die Energie während einer vollen Periode jeweils steckt und wie oft sie dabei vom Kondensator zur Spule wandert.\n\nRechne und begründe selbst. Du kannst alles in einer Nachricht schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Aufeinanderfolgende *negative* Spitzen liegen genau eine Periode auseinander:\n\n- T = 29 ms − 13 ms = 16 ms\n- f = 1/T = 1/0,016 s = 62,5 Hz\n- Amplituden: Î = 32 mA, Û = 2,7 V\n\nProbe: 62,5 · 0,016 = 1 ✓\n\n**b)** Der Kondensator wird **entladen**. u > 0 heißt, die obere Platte ist positiv. i > 0 heißt, der Strom fließt von oben durch die Spule nach unten. Es wird also positive Ladung von der positiven oberen Platte weg zur unteren transportiert. Damit nimmt der Ladungsbetrag auf den Platten ab, und die Spannung sinkt.\n\n**c)** Die Energie pendelt zwischen dem elektrischen Feld des Kondensators (bei |u| maximal, i = 0) und dem Magnetfeld der Spule (bei |i| maximal, u = 0). Ohne Verluste bleibt die Summe konstant.\n\nFür die Periode von 13 ms bis 29 ms:\n\n| Zeit | u | i | Energie steckt in |\n|---|---|---|---|\n| 13 ms | 0 | −32 mA | Spule |\n| 17 ms | +2,7 V | 0 | Kondensator |\n| 21 ms | 0 | +32 mA | Spule |\n| 25 ms | −2,7 V | 0 | Kondensator |\n| 29 ms | 0 | −32 mA | Spule |\n\nDie Energie wandert **zweimal pro Periode** vom Kondensator zur Spule (17 → 21 ms und 25 → 29 ms) und auch zweimal wieder zurück. Das liegt daran, dass die Energie nicht vom Vorzeichen von u oder i abhängt. Sie schwingt deshalb mit doppelter Frequenz, also 125 Hz.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung beherrschst du das Lernziel „Elektromagnetischen Schwingkreis analysieren“, und es ist jetzt gespeichert.\n\n- **Kenngrößen:** T = 16 ms, f = 62,5 Hz, Î = 32 mA und Û = 2,7 V stimmen.\n- **Laderichtung:** Du hast sauber aus Polung und Stromrichtung auf das Entladen geschlossen.\n- **Energie:** Deine Tabelle passt samt den Vorzeichen. Du hast auch selbst erkannt, dass die Energie mit doppelter Frequenz (125 Hz) zwischen Kondensator und Spule pendelt.\n\nAls Nächstes ist die Prüfungsaufgabe **„Was passiert zwischen den Messspitzen?“** vorgeschlagen, mit der die Einheit zum Schwingkreis abschließt. Du bearbeitest sie allein und ohne Hilfen, wie eine Klausur, und gibst alles auf einmal ab.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Schwingkreis bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d30b6991-ff05-5325-95d7-a9167bdebdf7"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was passiert zwischen den Messspitzen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teilergebnisse.\n\n---\n\nAuf dem Laborbrett liegen eine Spule und ein geladener Kondensator, von der Batterie vollständig getrennt. Für alle Versuche gilt das verlustfreie Modell.\n\n**A.** Von vorn siehst du oben und unten je eine Buchse für die entsprechende Platte, rechts daneben je eine Buchse für jedes Spulenende. Wie verbindest du die Buchsen, damit der Kondensator über die Spule schwingen kann? Verfolge für eine anfangs positive obere Platte den technischen Strom beim Einsetzen der Entladung und sage, ob Ladung den Plattenspalt durchqueren muss.\n\n**B.** Eine vollständige Aufzeichnung läuft von links nach rechts. Bei $16{,}8\\,\\mathrm{ms}$ erreicht die Spannung ihren kleinsten Wert, bei $23{,}2\\,\\mathrm{ms}$ den unmittelbar nächsten größten Wert. Beide Signale schwingen symmetrisch um null. Vom kleinsten bis zum größten Wert überspannt die Spannung $9{,}6\\,\\mathrm V$, der Strom $74\\,\\mathrm{mA}$. Erstelle die Kurzangabe für diesen Kreis aus Periodendauer, Frequenz und beiden Amplituden. Begründe, welchen Zeitabstand du verwendest.\n\n**C.** Eine einzelne Messzeile aus demselben Lauf enthält $+2{,}88\\,\\mathrm V$ oben gegen unten und genau $-29{,}6\\,\\mathrm{mA}$. Positiv zählt der technische Strom von der oberen Platte durch die Spule zur unteren. Zwischen welchen beiden aufeinanderfolgenden Zuständen mit maximalem Spannungs- oder Strombetrag liegt diese Zeile? Begründe die Phase aus beiden Vorzeichen und gib für beide Grenzzustände an, welche Größe null ist.\n\n**D.** In einem zweiten Lauf ist die untere Platte anfangs positiv, der Strom null. Beim ersten Nulldurchgang der Spannung behauptet jemand, die Energie sei verbraucht und der Kreis könne die obere Platte nicht positiv laden. Prüfe das bis zum nächsten Stromnullpunkt. Erkläre dabei, was nach dem Nulldurchgang der Spannung weiter positive Ladung auf die obere Platte treibt. Welcher Bruchteil der Periode vergeht vom größten Spannungsbetrag bis zum darauf folgenden größten Strombetrag?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bf559969-a05c-58b5-82c5-3d719d96555d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Verbindung**\n\nIch verbinde mit zwei Kabeln die obere Kondensatorbuchse mit der oberen Spulenbuchse und die untere Kondensatorbuchse mit der unteren Spulenbuchse. Oben und unten dürfen nicht direkt verbunden werden, sonst wäre der Kondensator kurzgeschlossen.\n\nIst die obere Platte anfangs positiv, fließt der technische Strom von ihr durch das obere Kabel, in der Spule von oben nach unten und durch das untere Kabel zur unteren Platte.\n\nDurch den Plattenspalt muss keine Ladung. Sie wird nur außen herum von einer Platte zur anderen transportiert, im Spalt ändert sich das elektrische Feld.\n\n**B. Kurzangabe**\n\nDer kleinste Wert und der unmittelbar nächste größte Wert liegen eine **halbe** Periode auseinander.\n\n- T/2 = 23,2 ms − 16,8 ms = 6,4 ms, also **T = 12,8 ms**\n- **f** = 1/0,0128 s = **78,125 Hz ≈ 78,1 Hz**\n\nVon kleinsten bis zum größten Wert ist es wegen der Symmetrie um null die doppelte Amplitude:\n\n- **Û** = 9,6 V / 2 = **4,8 V**\n- **Î** = 74 mA / 2 = **37 mA**\n\n**C. Phase der Messzeile**\n\nu = +2,88 V heißt, die obere Platte ist positiv. i = −29,6 mA heißt, der Strom fließt von der unteren Platte durch die Spule zur oberen. Positive Ladung kommt also auf die schon positive obere Platte: Der Kondensator wird **geladen**, |u| steigt und |i| sinkt.\n\nDie Zeile liegt daher zwischen\n\n1. maximalem negativem Strom (i = −37 mA, **u = 0**) und\n2. danach maximaler positiver Spannung (u = +4,8 V, **i = 0**).\n\nProbe: (2,88/4,8)² + (29,6/37)² = 0,6² + 0,8² = 0,36 + 0,64 = 1 ✓ (passt zur Energieerhaltung).\n\n**D. Prüfung der Behauptung**\n\nDie Behauptung ist **falsch**.\n\n- Start: Die untere Platte ist positiv, also u = −Û und i = 0. Die ganze Energie steckt im elektrischen Feld.\n- Entladung: Positive Ladung fließt von unten durch die Spule nach oben (i negativ), und der Strombetrag wächst.\n- Erster Nulldurchgang: u = 0 und |i| ist maximal. Die Energie ist nicht verbraucht, sondern vollständig im Magnetfeld der Spule. Verluste gibt es im Modell nicht.\n- Danach: Der Strom und damit das Magnetfeld beginnen abzunehmen. Diese Änderung induziert in der Spule eine Spannung, die nach der Lenz’schen Regel der Abnahme entgegenwirkt. Sie treibt den Strom in gleicher Richtung weiter und damit positive Ladung auf die obere Platte.\n- Nächster Stromnullpunkt: i = 0 und u = +Û. Die obere Platte ist positiv geladen, und die Energie steckt wieder ganz im Kondensator.\n\nVom größten Spannungsbetrag bis zum darauf folgenden größten Strombetrag vergeht **ein Viertel der Periode (T/4)**. Bei diesem Kreis wären das 3,2 ms.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du „Was passiert zwischen den Messspitzen?“, und das ist jetzt gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Aufbau und Strom | 3 / 3 | Geschlossener Kreis über die Spule, richtige Stromrichtung, keine Ladung durch den Spalt |\n| **B** Kenngrößen | 3 / 3 | Halbe Periode erkannt und begründet; T = 12,8 ms, f ≈ 78,1 Hz, Û = 4,8 V, Î = 37 mA |\n| **C** Phase der Messzeile | 3 / 3 | Laden aus beiden Vorzeichen begründet, beide Grenzzustände mit ihrem Nullwert genannt |\n| **D** Umladen | 3 / 3 | Energie im Magnetfeld statt „verbraucht“, induzierte Spannung als Antrieb, T/4 |\n\n**Vergleich mit der Musterlösung:** Deine Lösungen stimmen in allen Teilen damit überein. Bei A wäre es auch richtig, die beiden Spulenenden zu vertauschen. Deine Energieprobe in C (0,6² + 0,8² = 1) war nicht verlangt. Sie ist eine gute Kontrolle, dass die beiden Messwerte zueinander passen.\n\nAls Nächstes ist **„Erzeugung und Ausbreitung harmonischer mechanischer Wellen erklären“** vorgeschlagen. Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d30b6991-ff05-5325-95d7-a9167bdebdf7",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bf559969-a05c-58b5-82c5-3d719d96555d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erzeugung und Ausbreitung harmonischer mechanischer Wellen erklären\n\nBisher hat ein einzelnes System geschwungen. Jetzt koppeln wir viele Schwinger aneinander und schauen, wie eine Bewegung auf Reisen geht.\n\n**Stell dir vor:** Du spannst ein langes Seil und bewegst ein Ende gleichmäßig sinusförmig auf und ab. Weit hinten ist ein roter Faden ins Seil geknotet.\n\n**Deine erste Idee:**\n1. Warum beginnt sich der rote Faden erst *später* zu bewegen als deine Hand, und wie bewegt er sich dann?\n2. Was wandert das Seil entlang, und was bleibt an Ort und Stelle?\n\nEine Vermutung in eigenen Worten genügt. Wenn du lieber erst eine Erklärung möchtest, sag einfach „Erklär es mir“. Falls du an diesem Ziel schon früher gearbeitet hast, schreib mir kurz, was du dabei bereits selbst gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bf559969-a05c-58b5-82c5-3d719d96555d",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf559969-a05c-58b5-82c5-3d719d96555d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bf559969-a05c-58b5-82c5-3d719d96555d",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf559969-a05c-58b5-82c5-3d719d96555d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.5
+   }
+  }
+ ]
+}

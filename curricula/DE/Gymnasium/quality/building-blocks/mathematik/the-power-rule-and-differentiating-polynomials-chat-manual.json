@@ -1,0 +1,1295 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "57ab3363-b1d4-58f8-a672-cd3283f698ef",
+ "label": "the-power-rule-and-differentiating-polynomials",
+ "title": "Potenzregel und Ableitung von Polynomen",
+ "taskId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+ "contentSha256": "sha256:b2dacb953d02a80d5596d8c78adc3004d95039186251e42f5ee7ef42215f6cff",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+     "completed": true,
+     "turn": 15,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+     "completed": true,
+     "turn": 19,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0cc41dbd9660782eb99103342e7f1605e442c645b026acc1b31de5b578026d4",
+    "rubricRevision": "sha256:7560369fa5e1ba0f455d8a2ba642c72b8dc1aee5631d5c575bcdd101e9e46ba9",
+    "fingerprint": "sha256:625eb18f3eac1bf9dac34473b6211d811f1f6245a89f46a4364d9b695d04543f",
+    "passedAt": "2026-12-25T15:56:19.153238Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 22,
+   "taskCoverage": 1,
+   "handedInTurn": 23,
+   "evaluatedInTurn": 23,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 23,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 23,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0cc41dbd9660782eb99103342e7f1605e442c645b026acc1b31de5b578026d4",
+    "rubricRevision": "sha256:7560369fa5e1ba0f455d8a2ba642c72b8dc1aee5631d5c575bcdd101e9e46ba9",
+    "fingerprint": "sha256:625eb18f3eac1bf9dac34473b6211d811f1f6245a89f46a4364d9b695d04543f",
+    "passedAt": "2026-12-25T15:56:19.153238Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+   "toTitle": "Monotonie und Extremstellen mit der ersten Ableitung untersuchen",
+   "to": {
+    "block": "monotonicity-and-extrema-using-the-first-derivative",
+    "unitId": "4bcb1f4e-e99a-51b5-a349-bb1b0210ef2e"
+   },
+   "turn": 24,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T15:53:29.690Z",
+   "endedAt": "2026-12-25T15:54:50.285Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T15:54:51.093Z",
+   "endedAt": "2026-12-25T15:56:37.108Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e9445479-c188-5c09-842d-faa5e8678099": "Potenzregel für ganzzahlige Exponenten exemplarisch begründen",
+  "dde9ae98-d97d-598b-92f4-f1616f4d75c8": "Faktor- und Summenregel beweisen und anwenden",
+  "623cd47f-6f9e-58a7-911c-69e4a8609a27": "Ganzrationale Funktionen ableiten",
+  "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c": "Grundlegende Ableitungsregeln auf elementare Funktionsterme anwenden",
+  "7982e06c-3f47-54ea-83eb-c537002c4ce5": "Die Schablone für eine Keramikkante",
+  "350fc8b1-ead0-4239-b28a-217cbd3bd1c3": "Monotonie und Extremstellen mit der ersten Ableitung untersuchen",
+  "2850e8f6-2330-50d3-a577-d519540d9924": "Monotonie und Extrema mit der ersten Ableitung untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.904,
+  "learnerUsd": 0.1183,
+  "totalUsd": 1.0223
+ },
+ "startedAt": "2026-12-25T15:53:29.690Z",
+ "finishedAt": "2026-12-25T15:56:37.108Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Potenzregel für ganzzahlige Exponenten exemplarisch begründen\n\nBisher hast du Ableitungen am Graphen gelesen. Jetzt geht es darum, sie zu **berechnen** und zu begründen, warum dabei der Exponent nach vorn rückt. Dein Werkzeug ist der Differenzenquotient mit anschließendem Grenzwert.\n\n**Warum rückt die Drei nach vorn?**\n\nEin Würfel hat die Kantenlänge x > 0. Jede Kante wächst um h. Vergleiche die Änderung des Volumens je Änderung der Kantenlänge mit der eines Quadrats der Seitenlänge x und seiner Fläche.\n\n1. Bilde beide Differenzenquotienten und erkläre, warum du kürzen darfst.\n2. Was folgt für die Ableitungen von x³ und x²? Begründe das durch Annäherung von beiden Seiten.\n3. Formuliere die vermutete Potenzregel und nenne die Grenze deiner Begründung.\n\nProbier es zuerst mit deiner eigenen Idee. Wenn du lieber eine Erklärung an einem Beispiel möchtest oder irgendwo hängst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Potenzregel für ganzzahlige Exponenten exemplarisch begründen\n\nDu kannst Grenzwerte des Differenzenquotienten schon bestimmen. Jetzt nutzt du das, um zu sehen, woher die Potenzregel kommt. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits selbst gelöst? Dann passe ich die Aufgabe an.\n\nSonst starte hiermit:\n\n**Warum rückt die Drei nach vorn?**\n\nEin Würfel hat die Kantenlänge $x>0$. Jede Kante wächst um $h$.\n\n1. Vergleiche die Änderung des Volumens je Änderung der Kantenlänge mit der entsprechenden Änderung der Fläche bei einem Quadrat der Seitenlänge $x$.\n2. Was folgt für die Ableitungen von $x^3$ und $x^2$?\n3. Formuliere die vermutete Potenzregel und sag, wo die Grenze deiner Begründung liegt.\n\nSchreib ruhig auch eine erste Idee oder einen halben Ansatz, zum Beispiel wie der Differenzenquotient für den Würfel aussieht. Wenn dir das noch neu ist, erkläre ich es dir erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier mein Versuch:\n\n**1. Vergleich**\n\nWürfel: ((x+h)³ − x³)/h = (3x²h + 3xh² + h³)/h = **3x² + 3xh + h²** (für h ≠ 0)\n\nQuadrat: ((x+h)² − x²)/h = (2xh + h²)/h = **2x + h**\n\nAnschaulich kommen beim Würfel drei Platten der Größe x·x·h dazu, dazu noch drei dünne Stäbe (x·h·h) und ein kleiner Würfel (h³). Beim Quadrat sind es zwei Streifen x·h und ein kleines Quadrat h².\n\n**2. Ableitungen**\n\nFür h → 0 fallen alle Terme weg, in denen noch ein h steht. Also gilt (x³)' = 3x² und (x²)' = 2x.\n\nKurze Probe bei x = 1 und h = 0,01: (1,030301 − 1)/0,01 = 3,0301, das liegt nah bei 3.\n\n**3. Vermutung**\n\n(xⁿ)' = n·xⁿ⁻¹\n\nDie Zahl vorne kommt daher, dass es n „Seiten“ gibt, an denen etwas in erster Ordnung dazuwächst, und jede hat die Größe xⁿ⁻¹.\n\nGrenze meiner Begründung: Ich habe das nur für n = 2 und n = 3 gezeigt, und das Bild mit den Kanten geht nur für x > 0 und h > 0. Die Rechnung selbst klappt aber auch für negative x und h. Für größere n ist es bisher nur eine Vermutung, und für negative Exponenten wie x⁻¹ sagt das Würfelbild gar nichts. Wie würde man das dort begründen?",
+   "coach": [
+    "Das ist sehr gut. Beide Differenzenquotienten stimmen, du hast das Kürzen mit h ≠ 0 abgesichert, und die Platten erklären anschaulich, woher die 3 kommt. Auch die Grenze ziehst du richtig: Zwei Beispiele sind noch kein Beweis für alle n. Weil deine Rechnung auch für h < 0 gilt, erfasst dein Grenzwert die Annäherung von beiden Seiten.\n\n**Zu deiner Frage nach negativen Exponenten:** Statt eines wachsenden Würfels hilft hier ein gemeinsamer Nenner. Nimm x⁻¹ = 1/x mit x ≠ 0 und x + h ≠ 0:\n\n1/(x+h) − 1/x = (x − (x+h)) / (x(x+h)) = −h / (x(x+h))\n\nTeilst du durch h ≠ 0, bleibt **−1 / (x(x+h))**. Für h → 0 wird daraus **−1/x² = −1·x⁻²**.\n\nDas passt zu deiner Vermutung: Der alte Exponent −1 kommt nach vorn, und der neue ist −1 − 1 = −2. Das Minus bedeutet, dass 1/x fällt, wenn x wächst.\n\n**Jetzt du:**\n\n1. Begründe mit dem Differenzenquotienten die Ableitung von **f(x) = x⁻²**.\n2. Vergleiche dein Ergebnis mit dem, was die Potenzregel vorhersagt.\n3. Was ist mit **n = 0**? Und für welche x darfst du die Regel bei negativen Exponenten überhaupt verwenden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ableitung von f(x) = x⁻²** (für x ≠ 0, x+h ≠ 0, h ≠ 0)\n\n1/(x+h)² − 1/x² = (x² − (x+h)²) / (x²(x+h)²) = (−2xh − h²) / (x²(x+h)²)\n\nDurch h geteilt: **−(2x+h) / (x²(x+h)²)**\n\nFür h → 0 wird daraus −2x/x⁴ = **−2/x³ = −2x⁻³**.\n\nProbe bei x = 1, h = 0,01: (1/1,0201 − 1)/0,01 ≈ −1,970, das liegt nah bei −2.\n\n**2. Vergleich mit der Potenzregel**\n\nDie Regel sagt n·xⁿ⁻¹ mit n = −2, also −2·x⁻³. Das stimmt überein.\n\n**3. n = 0 und erlaubte x**\n\nFür x ≠ 0 ist x⁰ = 1, also konstant. Der Differenzenquotient ist (1 − 1)/h = 0, und die Regel liefert 0·x⁻¹ = 0. Das passt. Bei x = 0 ist der Term 0·x⁻¹ nicht definiert. Wenn man f(x) = 1 überall festlegt, ist die Ableitung dort trotzdem 0, das folgt dann aber nicht aus der Formel.\n\nBei negativen Exponenten darf man die Regel nur für **x ≠ 0** verwenden, weil schon die Funktion bei 0 nicht definiert ist.\n\nAuch hier habe ich nur einzelne Fälle (n = −1, −2, 0) gezeigt und noch nicht alle ganzen Zahlen.",
+   "coach": [
+    "Das ist alles richtig. Damit ist **„Potenzregel für ganzzahlige Exponenten exemplarisch begründen“** nach meiner Einschätzung erreicht und gespeichert.\n\n- **x⁻²:** Du hast den gemeinsamen Nenner gebildet, h sauber gekürzt und den Grenzwert −2x⁻³ selbst bestimmt. Der Vergleich mit der Regel stimmt.\n- **n = 0:** Besonders gut ist, dass du den Sonderfall x = 0 trennst: Die Funktion f(x) = 1 hat dort die Ableitung 0, der Ausdruck 0·x⁻¹ ist dort aber nicht definiert.\n- **Einordnung:** Du unterscheidest klar zwischen den geprüften Fällen und der allgemeinen Regel.\n\nAls kleiner Ausblick: Für alle natürlichen n lässt sich die Regel allgemein beweisen, indem man (x+h)ⁿ ausmultipliziert. Nur der Term n·xⁿ⁻¹·h enthält h genau einmal, und nur er bleibt nach dem Teilen und dem Grenzübergang übrig. Das sind deine „n Platten“.\n\nAls Nächstes passt **„Faktor- und Summenregel beweisen und anwenden“**. Damit kannst du dann ganze Polynome ableiten. Wollen wir dorthin weitergehen, oder hast du noch Fragen zur Potenzregel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9445479-c188-5c09-842d-faa5e8678099",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dde9ae98-d97d-598b-92f4-f1616f4d75c8"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Faktor- und Summenregel beweisen und anwenden\n\nDie Potenzregel liefert dir die Ableitung einzelner Potenzen. Jetzt geht es darum, warum du Terme mit mehreren Bausteinen Stück für Stück ableiten darfst.\n\n**Lässt sich eine Steigung aufteilen?**\n\nEine Maschine schneidet aus einer rechteckigen Platte eine Fläche aus. Für die Breite x > 2 beschreibt **A(x) = 3x² − 5x** die Restfläche. Nutze zwei verschiedene Breiten x und x + h.\n\n1. Zeige, warum die Ableitung der Restfläche aus den einzelnen Beiträgen entsteht. Woher kommen die Vorzeichen in der Differenz?\n2. Erkläre mit den Brüchen, warum die Faktoren dabei stehen bleiben.\n3. Bilde den Grenzwert. Was ändert sich im Argument, wenn du 3 und −5 durch andere feste Zahlen ersetzt?\n\nTipp zum Start: Fasse in A(x+h) − A(x) die zusammengehörigen Werte zusammen, statt gleich alles auszumultiplizieren. Wenn du lieber erst ein erklärtes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aufteilen der Differenz** (x > 2, x + h > 2, h ≠ 0)\n\nA(x+h) − A(x) = [3(x+h)² − 5(x+h)] − [3x² − 5x]\n\nDie zweite Klammer wird als Ganzes abgezogen, deshalb drehen sich darin beide Vorzeichen um: aus 3x² wird −3x², aus −5x wird +5x. Zusammengehöriges gruppiert:\n\n= 3·((x+h)² − x²) − 5·((x+h) − x)\n\n**2. Warum die Faktoren stehen bleiben**\n\n(A(x+h) − A(x))/h = **3 · ((x+h)² − x²)/h − 5 · ((x+h) − x)/h**\n\n3 und −5 stehen bei beiden Werten, bei x und bei x+h. Deshalb kann man sie ausklammern. Den Bruch darf man dann aufteilen, weil (a·u + b·v)/h = a·u/h + b·v/h gilt.\n\n**3. Grenzwert**\n\n= 3·(2x+h) − 5·1\n\nFür h → 0 wird daraus **A'(x) = 6x − 5**.\n\nProbe bei x = 3, h = 0,01: (12,1303 − 12)/0,01 = 13,03, und 6·3 − 5 = 13. Passt.\n\n**Andere Zahlen:** Mit festen Zahlen a und b statt 3 und −5 bleibt jeder Schritt gleich, und es kommt a·2x + b heraus.\n\n**Allgemein:** Für f(x) = a·u(x) + b·v(x), wobei u und v bei x differenzierbar sind, gilt\n\n(f(x+h) − f(x))/h = a · (u(x+h) − u(x))/h + b · (v(x+h) − v(x))/h\n\nFür h → 0 haben beide Brüche einen Grenzwert, nämlich u'(x) und v'(x). Nach den Grenzwertsätzen darf man dann einzeln rechnen: **f'(x) = a·u'(x) + b·v'(x)**. Mit b = 0 ist das die Faktorregel und mit a = b = 1 die Summenregel. Wichtig ist, dass a und b nicht von x abhängen, sonst könnte man sie nicht so ausklammern.",
+   "coach": [
+    "Sehr sauber bewiesen. **„Faktor- und Summenregel beweisen und anwenden“** ist nach meiner Einschätzung erreicht und gespeichert.\n\n- **Vorzeichen:** Du hast richtig erklärt, dass die ganze Klammer mit den alten Werten abgezogen wird und sich deshalb beide Vorzeichen umdrehen.\n- **Faktoren:** Sie lassen sich ausklammern, weil sie bei x und bei x+h gleich sind.\n- **Allgemeiner Beweis:** Das ist der stärkste Teil. Du setzt nur voraus, dass u und v bei x differenzierbar sind, wendest die Grenzwertsätze an und liest beide Regeln als Spezialfälle ab.\n- **Anwendung:** A'(x) = 6x − 5 stimmt, und deine Probe bestätigt das.\n\nAls Nächstes passt **„Ganzrationale Funktionen ableiten“**. Dort setzt du Potenz-, Faktor- und Summenregel zusammen ein. Wollen wir weitermachen, oder hast du noch Fragen zu den Beweisen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dde9ae98-d97d-598b-92f4-f1616f4d75c8",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "623cd47f-6f9e-58a7-911c-69e4a8609a27"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionen ableiten\n\nJetzt setzt du Potenz-, Faktor- und Summenregel zusammen ein, um ganze Polynome abzuleiten.\n\n**Wie schnell steigt die Last zwischen zwei Signalen?**\n\nEin kleiner Kran hebt eine Last. Die Höhe in Zentimetern ist in den ersten fünf Sekunden\n\n**s(t) = 20 + t³ − 6t² + 15t** (t in Sekunden).\n\nNach einer Sekunde und nach drei Sekunden gibt der Kran ein Signal.\n\n1. Wie schnell steigt die Last genau in diesen beiden Augenblicken?\n2. Wie schnell steigt sie zwischen den Signalen im Mittel?\n3. Erkläre, warum die Werte nicht übereinstimmen.\n\nSchreib beim Ableiten kurz auf, was mit jedem Summanden passiert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest und diese Sitzung abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ganzrationale Funktionen ableiten\n\nHier geht es darum, Funktionen mit Potenz-, Faktor- und Summenregel abzuleiten. Die Ableitung sagt dir dann, wie schnell sich etwas in einem bestimmten Augenblick ändert.\n\n**Wie schnell steigt die Last zwischen zwei Signalen?**\n\nEin kleiner Kran hebt eine Last. Die Höhe in Zentimetern ist in den ersten fünf Sekunden\n\n$$s(t)=20+t^3-6t^2+15t,$$\n\nwobei $t$ die Zeit in Sekunden ist. Nach einer Sekunde und nach drei Sekunden gibt der Kran ein Signal.\n\n1. Wie schnell steigt die Last genau in diesen beiden Augenblicken?\n2. Wie schnell steigt sie zwischen den Signalen im Mittel?\n3. Erkläre, warum die Werte nicht übereinstimmen.\n\nSchreib deinen Rechenweg mit auf. Wenn dir das Ableiten noch neu ist oder du unsicher bist, sag es einfach, dann erkläre ich es dir zuerst an einem Beispiel. Falls du zu diesem Ziel schon Aufgaben gelöst hast, nenn mir kurz welche, denn frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Momentane Geschwindigkeit**\n\nIch leite gliedweise ab, die 20 fällt weg:\ns'(t) = 3t² − 12t + 15\n\ns'(1) = 3 − 12 + 15 = 6\ns'(3) = 27 − 36 + 15 = 6\n\nNach 1 s und nach 3 s steigt die Last also jeweils mit **6 cm/s**.\n\n**2. Mittlere Geschwindigkeit**\n\ns(1) = 20 + 1 − 6 + 15 = 30\ns(3) = 20 + 27 − 54 + 45 = 38\n\n(38 − 30) / (3 − 1) = 8 / 2 = **4 cm/s**\n\n**3. Warum das nicht übereinstimmt**\n\nDie Ableitung gilt nur für genau einen Augenblick, der Mittelwert fasst das ganze Intervall zusammen. Dazwischen wird die Last langsamer, zum Beispiel ist s'(2) = 12 − 24 + 15 = 3 cm/s. Deshalb liegt der Durchschnitt unter den 6 cm/s an den beiden Signalen.\n\nKurze Probe: s'(t) = 3(t − 2)² + 3. Das ist bei t = 1 und t = 3 jeweils 6 und dazwischen kleiner, das passt. Die Last sinkt dabei nie, weil s'(t) immer mindestens 3 ist.",
+   "coach": [
+    "Alles richtig. Du hast **Ganzrationale Funktionen ableiten** gemeistert, und das ist gespeichert.\n\n- **Ableitung:** $s'(t)=3t^2-12t+15$ stimmt. Die Konstante fällt weg, und Faktoren und Vorzeichen sind korrekt übernommen.\n- **Werte:** An beiden Signalen sind es 6 cm/s, im Mittel dazwischen 4 cm/s.\n- **Erklärung:** Du hast die momentane und die mittlere Änderungsrate sauber unterschieden und mit $s'(2)=3$ belegt, dass die Last dazwischen langsamer steigt.\n- **Probe:** Mit $s'(t)=3(t-2)^2+3$ zeigst du sogar, dass zwischen den Signalen überall weniger als 6 cm/s erreicht werden und die Last nie sinkt. Das geht über die Aufgabe hinaus.\n\nAls Nächstes schlage ich **Grundlegende Ableitungsregeln auf elementare Funktionsterme anwenden** vor. Dabei geht es auch darum, die einzelnen Ableitungsschritte in der Fachsprache nachvollziehbar darzustellen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Kranaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grundlegende Ableitungsregeln auf elementare Funktionsterme anwenden\n\nDu kennst die Regeln schon von der Kranaufgabe. Neu ist, dass auch ein Term mit der Variable im Nenner vorkommt. Außerdem kommt es darauf an, jeden Schritt mit den richtigen Fachbegriffen zu beschreiben.\n\n**Was wird aus der Startzahl?**\n\nZu Beginn sind 18 Tropfen einer Flüssigkeit in einem Gefäß. Für die ersten zwei Minuten beschreibt\n\n$$V(t)=18+5t+3t^2$$\n\ndie Menge in Tropfen, mit $t$ in Minuten. Danach wird der Zufluss gedrosselt, und für die Menge gilt\n\n$$W(t)=52-\\frac{24}{t}.$$\n\nDie Zeit $t$ zählt dabei weiter ab dem Beginn.\n\n1. Leite zuerst beide Terme ab und erkläre, was bei jedem Summanden passiert. Nenne dabei die passenden Regeln.\n2. Wie schnell nimmt die Menge eine Minute nach dem Beginn zu, und wie schnell vier Minuten nach dem Beginn?\n3. Was würde sich an den Raten ändern, wenn zu Beginn 25 Tropfen im Gefäß wären und der Zufluss gleich bliebe?\n\nWenn du beim Bruch hängst, frag ruhig, dann zeige ich dir das an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "350fc8b1-ead0-4239-b28a-217cbd3bd1c3"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ableiten**\n\n**V(t) = 18 + 5t + 3t²**\n\nNach der Summenregel leite ich jeden Summanden einzeln ab:\n- 18: Konstantenregel, die Ableitung ist 0.\n- 5t: Faktorregel und Potenzregel, 5 · 1 = 5.\n- 3t²: Faktorregel und Potenzregel, 3 · 2t = 6t.\n\n**V'(t) = 5 + 6t**\n\n**W(t) = 52 − 24/t**\n\nDen Bruch schreibe ich als Potenz: W(t) = 52 − 24 · t⁻¹. Auch hier gilt die Summenregel (bzw. Differenzregel).\n- 52: Konstantenregel, die Ableitung ist 0.\n- −24 · t⁻¹: Der Faktor −24 bleibt stehen (Faktorregel). Nach der Potenzregel wird aus t⁻¹ dann (−1) · t⁻². Zusammen ergibt das +24 · t⁻².\n\n**W'(t) = 24/t²** (für t ≠ 0)\n\n**2. Raten**\n\nBei t = 1 gilt noch V, weil das in den ersten zwei Minuten liegt:\nV'(1) = 5 + 6 = **11 Tropfen pro Minute**\n\nBei t = 4 gilt W:\nW'(4) = 24/16 = **1,5 Tropfen pro Minute**\n\nBeide Werte sind positiv, die Menge nimmt also zu, später aber viel langsamer. Das passt zur Drosselung.\n\n**3. Start mit 25 Tropfen**\n\nAn den Raten ändert sich nichts: 11 und 1,5 Tropfen pro Minute. Es sind 7 Tropfen mehr, also V(t) = 25 + 5t + 3t². Damit der Zufluss gleich bleibt und kein Sprung entsteht, wird auch W um 7 nach oben verschoben: W(t) = 59 − 24/t. Die Konstante fällt beim Ableiten weg. Der Graph liegt nur höher, seine Steigung ist überall dieselbe.\n\nProbe am Übergang: V(2) = 18 + 10 + 12 = 40 und W(2) = 52 − 12 = 40. Die beiden Terme schließen also ohne Sprung aneinander an.",
+   "coach": [
+    "Alles richtig. Auch **Grundlegende Ableitungsregeln auf elementare Funktionsterme anwenden** hast du gemeistert, und das ist gespeichert.\n\n- **Regeln:** Du hast jedem Summanden die passende Regel zugeordnet und $-\\frac{24}{t}$ sicher als $-24t^{-1}$ umgeschrieben. Die beiden Minuszeichen ergeben korrekt $+\\frac{24}{t^2}$.\n- **Raten:** 11 Tropfen pro Minute nach einer Minute und 1,5 nach vier Minuten stimmen. Du hast auch jeweils den richtigen Term gewählt.\n- **Startmenge:** Die Konstante ändert die Raten nicht. Dass du auch $W$ auf $59-\\frac{24}{t}$ anhebst und den Übergang prüfst, war sehr sorgfältig.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **Die Schablone für eine Keramikkante** vor. Dabei passt du ein Polynom an eine geforderte Steigung an, begründest die Ableitung einer Potenz mit negativem Exponenten und prüfst eine Aussage. Du arbeitest wie in einer Klausur ohne Hilfe und gibst alle Teile zusammen ab.\n\nMöchtest du die Prüfungsaufgabe jetzt angehen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7982e06c-3f47-54ea-83eb-c537002c4ce5"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Schablone für eine Keramikkante\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und schick sie zusammen in einer Abgabe. Bewertet und besprochen wird erst danach.\n\n---\n\n**A · Die Schablone**\n\nFür eine Keramikkante gibt die Werkstatt das Höhenprofil\n\n$$H(x)=x^3+a x^2-4x+10$$\n\nvor. Der Abstand $x$ vom linken Rand zählt in Zentimetern und reicht von $0$ bis $4$. Die Höhe zählt in Millimetern. Die Zahl $a$ ist einstellbar. Zwei Zentimeter vom linken Rand soll die Tangente waagerecht sein.\n\n- Welche Einstellung benötigt die Werkstatt? Zeige, wie du sie findest.\n- Gib für diese Einstellung die Höhe und die Steigung drei Zentimeter vom Rand an.\n- Leite den vereinfachten Steigungsterm für das Profil nachvollziehbar her und nenne die Einheit der Steigung.\n\n**B · Die Glasur**\n\nEine feste Menge Glasur wird gleichmäßig auf einem Quadrat verteilt. Bei einer Seitenlänge von $b$ Zentimetern ist die Schicht\n\n$$D(b)=\\dfrac{54}{b^2}$$\n\nZehntelmillimeter dick. Die Seitenlänge liegt zwischen $2$ und $6$ Zentimetern.\n\n- Wie rasch ändert sich die Schichtdicke bei drei Zentimetern, wenn man das Quadrat größer wählt?\n- Begründe den Steigungsterm, den du dafür benutzt, für eine beliebige Seitenlänge aus den Werten von $D$ selbst. Die Regel allein als Begründung reicht hier nicht.\n- Was ist damit über andere ganzzahlige Exponenten gezeigt?\n\n**C · Die Kopie**\n\nFür eine zweite Kante ist $F(x)$ ein beliebiges glattes Höhenprofil in denselben Einheiten wie in A. Die Kopie erhält das Profil $G(x)=3F(x)-2x$. Ein Kollege schreibt ins Heft: „Die Kopie ist überall genau dreimal so steil wie das Original. Das $-2x$ verschiebt sie nur in der Höhe.“\n\n- Prüfe den Eintrag.\n- Begründe aus der Änderung zwischen zwei Stellen, welche Steigung die Kopie wirklich hat.\n- Welche Rolle spielt es, dass die beiden Faktoren fest sind?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "350fc8b1-ead0-4239-b28a-217cbd3bd1c3"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Schablone**\n\n**Einstellung a:** „Waagerechte Tangente bei x = 2“ heißt H′(2) = 0.\nH′(x) = 3x² + 2ax − 4\nH′(2) = 12 + 4a − 4 = 8 + 4a = 0, also **a = −2**.\n\n**Herleitung des Steigungsterms:** H(x) = x³ − 2x² − 4x + 10. Nach der Summenregel leite ich jeden Summanden einzeln ab:\n- x³ wird zu 3x² (Potenzregel).\n- −2x² wird zu −4x (Faktor- und Potenzregel).\n- −4x wird zu −4 (Faktor- und Potenzregel).\n- 10 wird zu 0 (Konstantenregel).\n\n**H′(x) = 3x² − 4x − 4**, Einheit: **Millimeter pro Zentimeter** (Höhenänderung je cm Abstand).\n\n**Bei x = 3:**\nH(3) = 27 − 18 − 12 + 10 = **7 mm**\nH′(3) = 27 − 12 − 4 = **11 mm/cm**\n\nProbe: H′(2) = 12 − 8 − 4 = 0, passt.\n\n**B · Die Glasur**\n\n**Änderungsrate:** D(b) = 54 · b⁻², also D′(b) = −108 · b⁻³ = −108/b³.\nD′(3) = −108/27 = **−4 Zehntelmillimeter pro cm** (also −0,4 mm pro cm). Die Schicht wird bei größerem Quadrat dünner.\n\n**Begründung aus den Werten von D:** Für h ≠ 0 und b + h > 0:\n\n(D(b+h) − D(b)) / h\n= (54/(b+h)² − 54/b²) / h\n= 54 · (b² − (b+h)²) / (h · b² · (b+h)²)\n= 54 · (−2bh − h²) / (h · b² · (b+h)²)\n= −54 · (2b + h) / (b² · (b+h)²)\n\nFür h → 0 geht das gegen −54 · 2b / b⁴ = **−108/b³**. Das gilt für jedes b > 0, also auch überall zwischen 2 und 6 (am Rand nur von der Innenseite).\n\n**Andere ganzzahlige Exponenten:** Darüber ist damit nichts bewiesen. Gezeigt ist nur der Fall Exponent −2 (mit dem Faktor 54). Er passt zur Potenzregel, aber ein Beispiel-Exponent beweist sie nicht für alle. Dafür bräuchte man eine allgemeine Rechnung mit n.\n\n**C · Die Kopie**\n\n**Prüfung:** Der Eintrag ist falsch. −2x ist keine Verschiebung in der Höhe, weil der abgezogene Betrag von x abhängt. Es verändert also die Steigung.\n\n**Aus der Änderung zwischen zwei Stellen x und x + h:**\nG(x+h) − G(x) = 3F(x+h) − 2(x+h) − 3F(x) + 2x = 3 · (F(x+h) − F(x)) − 2h\n\nGeteilt durch h:\n(G(x+h) − G(x)) / h = 3 · (F(x+h) − F(x)) / h − 2\n\nFür h → 0 folgt **G′(x) = 3F′(x) − 2** (in mm/cm). Die Kopie ist also überall um 2 mm/cm weniger steil als das Dreifache des Originals.\n\nGegenbeispiel: Ist F(x) = 5 (flach), dann ist G(x) = 15 − 2x. Die Steigung ist −2 und nicht 3 · 0 = 0.\n\n**Feste Faktoren:** Weil 3 und −2 nicht von x abhängen, kann ich die 3 aus der Änderung ausklammern, und die Änderung von −2x ist genau −2h. Wäre der Faktor vor F selbst von x abhängig, zum Beispiel x · F(x), dann würde sich auch der Faktor zwischen den Stellen ändern. Man dürfte ihn nicht einfach stehen lassen: Die Ableitung wäre F(x) + x · F′(x) und nicht nur x · F′(x).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfungsaufgabe **Die Schablone für eine Keramikkante** ist gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A: Steigungsterm | 3 / 3 | Alle Summanden richtig abgeleitet, $H'(x)=3x^2-4x-4$, Einheit mm/cm |\n| A: Einstellung $a$ | 3 / 3 | Aus $H'(2)=0$ folgt $a=-2$, dazu $H(3)=7$ mm und $H'(3)=11$ mm/cm |\n| B: Glasur | 3 / 3 | Differenzenquotient gekürzt, Grenzwert $-\\frac{108}{b^3}$, Abnahme um 4 Zehntelmillimeter pro cm, nur für den Exponenten $-2$ begründet |\n| C: Kopie | 3 / 3 | Eintrag widerlegt, $G'(x)=3F'(x)-2$ aus der Änderung begründet, Rolle der festen Faktoren erklärt |\n\n**Zum Vergleich mit der Musterlösung:** Deine Rechenwege stimmen im Kern mit ihr überein.\n- In B ist der entscheidende Schritt, dass sich $h$ vollständig herauskürzt, bevor du $h \\to 0$ gehen lässt. Das hast du sauber gemacht. Richtig ist auch, dass ein einzelner Exponent nichts über die anderen beweist.\n- In C trennt man am besten so: Ein fester Summand wie $-2$ verschiebt den Graphen nur in der Höhe, $-2x$ ändert dagegen auch seine Steigung. Dein Gegenbeispiel mit $F(x)=5$ zeigt das sehr klar.\n\nAls Nächstes schlage ich **Monotonie und Extremstellen mit der ersten Ableitung untersuchen** vor. Dabei nutzt du das Vorzeichen der Ableitung, um zu erkennen, wo ein Graph steigt oder fällt und wo seine Hoch- und Tiefpunkte liegen.\n\nWollen wir damit weitermachen, oder möchtest du noch Fragen zur Prüfungsaufgabe klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7982e06c-3f47-54ea-83eb-c537002c4ce5",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "350fc8b1-ead0-4239-b28a-217cbd3bd1c3"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Monotonie und Extremstellen mit der ersten Ableitung untersuchen\n\nBisher hast du Ableitungen berechnet. Jetzt liest du an ihrem Vorzeichen ab, wo eine Größe wächst, wo sie schrumpft und wo sie am größten ist.\n\n**Wann enthält das Becken am meisten Wasser?**\n\nIn ein Becken fließt Wasser hinein und aus ihm heraus. In den ersten 14 Minuten beträgt der Nettozufluss\n\n$$r(t)=6t-0{,}5t^2$$\n\nLiter pro Minute, mit $t$ in Minuten.\n\n1. Wann steigt die Wassermenge am schnellsten?\n2. Wann ist sie am größten?\n3. Was ändert sich, wenn die Messung nach zehn Minuten endet?\n\nBegründe deine Antworten. Wenn du erst eine Erklärung mit einem anderen Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2850e8f6-2330-50d3-a577-d519540d9924"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350fc8b1-ead0-4239-b28a-217cbd3bd1c3",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,1149 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "59f270af-af62-542e-91ce-c52dcd119869",
+ "label": "comparing-and-modifying-matrices-of-the-same-dimensions",
+ "title": "Gleich aufgebaute Matrizen vergleichen und verändern",
+ "taskId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+ "contentSha256": "sha256:ae8007bdd4784b089d21c24b2899270e6ba76127a4367145824bc646719da81e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 177,
+   "firstGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 176
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+     "completed": true,
+     "turn": 178,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+     "completed": true,
+     "turn": 182,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+     "completed": true,
+     "turn": 184,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 180,
+   "conversation": 27,
+   "stoppedAtGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 181,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ecfc6cc4a6e1bdde57a9595cd809a1bb5fb90a473454a7e60b0000ee6a1a8483",
+    "rubricRevision": "sha256:d56caff1e53951aa626eeead65d2bc8d189a454a2838e5e694e7621b40bc9707",
+    "fingerprint": "sha256:2dfd5cb9391325682857e8f14764b64b589fa1137abbbc08ab42d505a620d870",
+    "passedAt": "2026-12-25T17:35:45.586013Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 185,
+   "taskCoverage": 0.983,
+   "handedInTurn": 186,
+   "evaluatedInTurn": 186,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 186,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 186,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ecfc6cc4a6e1bdde57a9595cd809a1bb5fb90a473454a7e60b0000ee6a1a8483",
+    "rubricRevision": "sha256:d56caff1e53951aa626eeead65d2bc8d189a454a2838e5e694e7621b40bc9707",
+    "fingerprint": "sha256:2dfd5cb9391325682857e8f14764b64b589fa1137abbbc08ab42d505a620d870",
+    "passedAt": "2026-12-25T17:35:45.586013Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+   "toTitle": "Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben",
+   "to": {
+    "block": "from-transition-proportions-to-a-new-distribution",
+    "unitId": "a5f78be8-1082-57ae-81dc-75b6b89032d4"
+   },
+   "turn": 187,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 176,
+   "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 179,
+   "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 183,
+   "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 185,
+   "goalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 187,
+   "goalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:33:37.395Z",
+   "endedAt": "2026-12-25T17:34:21.394Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:34:21.965Z",
+   "endedAt": "2026-12-25T17:36:02.628Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b5062446-332f-4a67-aaf7-3bfa3e5aded9": "Matrixeinträge über Zeilen und Spalten lesen und deuten",
+  "4fb40e58-58c1-5964-b58e-3347a8022b97": "Skalare Multiplikation von Matrizen durchführen",
+  "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8": "Matrizen addieren und subtrahieren",
+  "f2fd0dc1-7e7c-56ad-aadc-856a61c01756": "Wie viele Werkstattplätze stehen im Plan?",
+  "5e893892-393e-5df0-b705-fb3b3458122f": "Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben",
+  "71d1fd4d-8471-5f25-94a0-4c531a74783c": "Ereignisse als Mengen verknüpfen",
+  "6f09c97e-779b-500b-8092-3fb9696aa5bb": "Matrix-Vektor-Produkte berechnen"
+ },
+ "cost": {
+  "coachUsd": 0.6649,
+  "learnerUsd": 0.0666,
+  "totalUsd": 0.7315
+ },
+ "startedAt": "2026-12-25T17:33:37.395Z",
+ "finishedAt": "2026-12-25T17:36:02.628Z",
+ "transcript": [
+  {
+   "index": 176,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Matrixeinträge über Zeilen und Spalten lesen und deuten\n\nEine **Matrix** ist eine Tabelle, bei der nur die Zahlen in runden Klammern stehen bleiben. Ein Beispiel aus einem Verleih:\n\n| Ort | Helme | Westen | Körbe |\n|---|---:|---:|---:|\n| Ufer | 16 | 27 | 43 |\n| Wiese | 19 | 33 | 41 |\n\n$$A=\\begin{pmatrix}16&27&43\\\\19&33&41\\end{pmatrix}$$\n\n- **Format** $2\\times3$: zuerst die Zeilen (waagerecht), dann die Spalten (senkrecht).\n- **Eintrag** $a_{ij}$: Zeile $i$, Spalte $j$. So ist $a_{21}=19$, also die auf der Wiese ausgegebenen Helme.\n- Die Beschriftungen gehören nicht zu den Einträgen, du brauchst sie aber für die Deutung.\n\nProbier es jetzt selbst:\n\n**Ein Fund im Leihregister**\n\nEin Spieleverleih fasst seine ausleihbaren Spiele in der Matrix $S$ zusammen. Die Tabelle zeigt den Bestand.\n\n| Filiale | Kartenspiele | Brettspiele | Figurenspiele |\n|---|---:|---:|---:|\n| Markt | 47 | 29 | 13 |\n| Park | 31 | 23 | 37 |\n\nGib das Format an. Eine Notiz liest $s_{12}$ als Zahl der Kartenspiele im Park. Berichtige die Notiz: Beschreibe für **beide** gemeinten Felder Position, Zahl und Bedeutung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 111
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "71d1fd4d-8471-5f25-94a0-4c531a74783c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Matrixeinträge über Zeilen und Spalten lesen und deuten**\n\nStell dir vor, ein Verleih zählt, was er an einem Tag ausgegeben hat:\n\n| Ort | Helme | Westen | Körbe |\n| --- | ---: | ---: | ---: |\n| Ufer | 16 | 27 | 43 |\n| Wiese | 19 | 33 | 41 |\n\nSchreibst du nur die Zahlen in derselben Anordnung in Klammern, erhältst du eine **Matrix**:\n\n$$A=\\begin{pmatrix}16&27&43\\\\19&33&41\\end{pmatrix}$$\n\n- **Format:** $A$ ist eine $2\\times 3$-Matrix. Zuerst kommt die Anzahl der Zeilen (waagerecht), dann die der Spalten (senkrecht).\n- **Position:** $a_{ij}$ ist der Eintrag in Zeile $i$ und Spalte $j$, beide ab 1 gezählt.\n- **Bedeutung:** $a_{21}=19$ steht in der 2. Zeile und 1. Spalte. Auf der Wiese wurden also 19 Helme ausgegeben.\n\nDie Beschriftungen gehören nicht zur Matrix, du brauchst sie aber, um die Zahlen zu deuten.\n\n**Probier es selbst:**\n1. Was steht bei $a_{23}$, und was bedeutet diese Zahl im Verleih?\n2. Mit welchem $a_{ij}$ bezeichnest du die ausgegebenen Westen am Ufer? Beschreibe die Position auch in Worten.\n\nWenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "71d1fd4d-8471-5f25-94a0-4c531a74783c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** $a_{23}$ steht in der 2. Zeile und 3. Spalte. Die 2. Zeile ist die Wiese, die 3. Spalte sind die Körbe. Also ist $a_{23}=41$: Auf der Wiese wurden 41 Körbe ausgegeben.\n\n**2.** Das Ufer ist die 1. Zeile, die Westen sind die 2. Spalte. Also $a_{12}=27$: Am Ufer wurden 27 Westen ausgegeben.\n\nKurz geprüft: Ich habe jeweils zuerst die Zeile und dann die Spalte genommen, und das passt zur Tabelle.",
+   "coach": [
+    "Beides stimmt: $a_{23}=41$ sind die 41 Körbe auf der Wiese, und $a_{12}=27$ sind die 27 Westen am Ufer. Du hast in beide Richtungen gearbeitet, vom Index zur Bedeutung und vom Sachverhalt zum Index, und dabei jeweils zuerst die Zeile und dann die Spalte genommen.\n\nDamit ist dieses Lernziel nach meiner Einschätzung erreicht und gespeichert. 🎉\n\nAls Nächstes ist **Skalare Multiplikation von Matrizen durchführen** vorgeschlagen, also eine ganze Matrix mit einer Zahl malnehmen. Wollen wir damit weitermachen, oder hast du noch Fragen zum Lesen von Matrizen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b5062446-332f-4a67-aaf7-3bfa3e5aded9",
+      "savedMastery": 1,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4fb40e58-58c1-5964-b58e-3347a8022b97"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Skalare Multiplikation von Matrizen durchführen**\n\nEine Weberei schneidet Fäden zu. In $A$ stehen die Längen in cm, mit den Mustern in den Zeilen und den Garnfarben in den Spalten. Alle Fäden sollen **5 % länger** werden, also gilt für jede Länge der Faktor $1{,}05$:\n\n$$1{,}05\\cdot\\begin{pmatrix}40&60\\\\80&20\\end{pmatrix}=\\begin{pmatrix}42&63\\\\84&21\\end{pmatrix}$$\n\n- Eine einzelne Zahl als Faktor vor einer Matrix heißt **Skalar**.\n- Du multiplizierst **jeden Eintrag** mit ihm. Format und Bedeutung von Zeilen und Spalten bleiben gleich.\n- Rückwärts kommst du zu den alten Werten, indem du jeden Eintrag durch den Faktor teilst. Das geht nur, wenn er nicht null ist.\n\n**Jetzt du: Das Rezept verkleinern**\n\nFür einen Ansatz Seife stehen die Massen zweier Zutaten in Gramm in den Spalten, die beiden Sorten in den Zeilen der Matrix $R$:\n\n$$R=\\begin{pmatrix}72&48\\\\96&56\\end{pmatrix}$$\n\nFür eine Probe brauchst du je Sorte **drei Achtel** des Ansatzes.\n\n1. Gib die Probenmatrix an.\n2. Erkläre an einer Zutat der zweiten Sorte, wie du deine Umrechnung rückwärts prüfen kannst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 113
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Pause. \n\nDein Lernziel zum Lesen von Matrixeinträgen ist gespeichert. Die skalare Multiplikation ist noch offen, und die Seifenaufgabe kannst du beim nächsten Mal angehen.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Skalare Multiplikation von Matrizen durchführen\n\nEine Weberei schneidet je nach Muster und Garn verschieden lange Fäden zu. Die Matrix $A$ enthält die Längen in Zentimetern. Die Zeilen stehen für zwei Muster, die Spalten für weißes und blaues Garn:\n\n$$\nA=\\begin{pmatrix}40&60\\\\80&20\\end{pmatrix}\n$$\n\nJetzt soll **jeder Faden um fünf Prozent länger** werden.\n\n**Wie würdest du den ganzen Auftrag auf einmal berechnen?** Schreib deine Idee und die neue Matrix auf, gern auch nur als ersten Versuch.\n\nWenn das Thema neu für dich ist, sag einfach „Erklär mir das“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Wenn jeder Faden um 5 % länger werden soll, rechne ich jede Länge mal 1,05. Das kann ich für die ganze Matrix auf einmal machen, also die Zahl vor die Matrix schreiben und jeden Eintrag damit multiplizieren:\n\n$$\n1{,}05\\cdot A=\\begin{pmatrix}1{,}05\\cdot 40 & 1{,}05\\cdot 60\\\\ 1{,}05\\cdot 80 & 1{,}05\\cdot 20\\end{pmatrix}=\\begin{pmatrix}42&63\\\\84&21\\end{pmatrix}\n$$\n\nKurze Probe: 5 % von 40 sind 2, also 42. 5 % von 60 sind 3, also 63. 5 % von 80 sind 4, also 84. 5 % von 20 sind 1, also 21. Das passt, alle Längen sind in cm.",
+   "coach": [
+    "Richtig, die neue Matrix stimmt:\n\n$$\n1{,}05\\cdot A=\\begin{pmatrix}42&63\\\\84&21\\end{pmatrix}\n$$\n\nDu hast die Verlängerung um 5 % in den Faktor 1,05 übersetzt und **jeden** Eintrag damit multipliziert. Mit deiner Probe hast du außerdem alle vier Werte über den Zuschlag bestätigt.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist **als erreicht gespeichert**.\n\nAls Nächstes käme **„Matrizen addieren und subtrahieren“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur skalaren Multiplikation?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4fb40e58-58c1-5964-b58e-3347a8022b97",
+      "savedMastery": 1,
+      "stateVersion": 114,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Matrizen addieren und subtrahieren\n\nHier brauchst du zwei Matrizen, die du Feld für Feld zusammenbringst. Probier es direkt an einem Beispiel aus:\n\n**Beim Zählen die Plätze getauscht**\n\nEin Chor zählt die anwesenden Stimmen. Am Montag stehen die Zahlen in $M$, am Freitag in $F$. Beide Matrizen haben die Spalten Sopran und Alt. Die Zeilen von $M$ stehen für Frühgruppe und Spätgruppe, bei $F$ ist es umgekehrt.\n\n$$\nM=\\begin{pmatrix}13&19\\\\17&21\\end{pmatrix},\\qquad F=\\begin{pmatrix}22&18\\\\15&16\\end{pmatrix}\n$$\n\n1. Gib für jede Gruppe und Stimme die Änderung seit Montag und die Summe der beiden Anwesenheitszahlen an.\n2. Was sagt ein negativer Eintrag der Änderung hier aus?\n3. In der nächsten Woche singt eine dritte Gruppe mit und bekommt eine eigene Zeile. Prüfe an Zeilenzahl und Spaltenzahl, ob du die Matrix der nächsten Woche zu $M$ addieren kannst.\n4. Bis zum Sommerkonzert sollen die Zahlen in drei gleichen Schritten von $M$ auf\n$$\nZ=\\begin{pmatrix}19&16\\\\17&27\\end{pmatrix}\n$$\nkommen. Stelle eine Matrixgleichung für die Änderung $X$ bei einem Schritt auf und löse sie.\n\nSchreib deine Rechnungen mit kurzer Begründung auf. Wenn du zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 115
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5e893892-393e-5df0-b705-fb3b3458122f"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zuerst muss ich bei $F$ die Zeilen tauschen, damit wie bei $M$ oben die Frühgruppe und unten die Spätgruppe steht. Sonst würde ich verschiedene Gruppen verrechnen.\n\n$$F'=\\begin{pmatrix}15&16\\\\22&18\\end{pmatrix}$$\n\nÄnderung seit Montag (Freitag minus Montag):\n\n$$F'-M=\\begin{pmatrix}15-13&16-19\\\\22-17&18-21\\end{pmatrix}=\\begin{pmatrix}2&-3\\\\5&-3\\end{pmatrix}$$\n\nSumme:\n\n$$M+F'=\\begin{pmatrix}28&35\\\\39&39\\end{pmatrix}$$\n\nIn beiden stehen die Zeilen für Früh- und Spätgruppe und die Spalten für Sopran und Alt.\n\n**2.** Ein negativer Eintrag bedeutet, dass am Freitag weniger da waren als am Montag. Zum Beispiel waren in der Frühgruppe beim Alt 3 Personen weniger anwesend.\n\n**3.** Mit der dritten Gruppe hat die neue Matrix 3 Zeilen und 2 Spalten, $M$ hat aber 2 Zeilen und 2 Spalten. Die Spaltenzahl passt, die Zeilenzahl nicht, also kann ich sie nicht addieren. Für die dritte Gruppe gibt es in $M$ keinen Partner-Eintrag.\n\n**4.** Ich nehme an, dass $Z$ die Zeilen wie $M$ angeordnet hat. Dreimal derselbe Schritt führt von $M$ zu $Z$:\n\n$$M+3X=Z \\;\\Rightarrow\\; X=\\tfrac13\\,(Z-M)$$\n\n$$Z-M=\\begin{pmatrix}6&-3\\\\0&6\\end{pmatrix},\\qquad X=\\begin{pmatrix}2&-1\\\\0&2\\end{pmatrix}$$\n\nProbe: $M+3X=\\begin{pmatrix}13+6&19-3\\\\17+0&21+6\\end{pmatrix}=\\begin{pmatrix}19&16\\\\17&27\\end{pmatrix}=Z$, das passt.",
+   "coach": [
+    "Alles richtig:\n\n- **Zuordnung:** Du hast vor dem Rechnen die Zeilen von $F$ getauscht, damit gleiche Gruppen aufeinandertreffen.\n- **Änderung und Summe:** Alle Einträge stimmen.\n- **Negativer Eintrag:** Am Freitag waren dort weniger Stimmen anwesend als am Montag.\n- **Format:** Eine $3\\times 2$-Matrix lässt sich nicht zu einer $2\\times 2$-Matrix addieren.\n- **Matrixgleichung:** $M+3X=Z$ hast du korrekt gelöst und mit der Probe bestätigt. Deine Annahme zur Zeilenordnung von $Z$ passt, denn $Z$ gibt das Ziel für $M$ an.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist **als erreicht gespeichert**.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wie viele Werkstattplätze stehen im Plan?“**. Die bearbeitest du allein und gibst sie einmal vollständig ab, die Bewertung kommt danach. Möchtest du damit weitermachen, oder hast du noch Fragen zum Addieren und Subtrahieren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ebdc8cc-3393-5eb3-aadb-107e4f6d12b8",
+      "savedMastery": 1,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f2fd0dc1-7e7c-56ad-aadc-856a61c01756"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 7
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viele Werkstattplätze stehen im Plan?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Du kannst alles als Text schreiben. Jeder Teil zählt 3 Punkte.\n\n---\n\nEine offene Werkstatt veröffentlicht die Zahl der buchbaren Plätze je Kurs und Zeitfenster für einen Tag nach altem Plan und für einen Tag nach endgültigem Plan.\n\n**A.** Im alten Plan heißen die Einträge $a_{ij}$, im endgültigen $b_{ij}$. Welches Angebot beschreibt $b_{21}$? Nenne in beiden Plänen Zeile, Spalte und Platzzahl für genau dieses Angebot.\n\n**Alter Plan**\n\n| Kurs | morgens | abends |\n| --- | ---: | ---: |\n| Holz | $26$ | $34$ |\n| Ton | $38$ | $22$ |\n| Metall | $28$ | $46$ |\n\n**Endgültiger Plan**\n\n| Kurs | abends | morgens |\n| --- | ---: | ---: |\n| Metall | $54$ | $24$ |\n| Holz | $38$ | $34$ |\n| Ton | $28$ | $32$ |\n\n**B.** Für den Aushang wird die Änderung seit dem alten Plan für jedes Feld gebraucht. Prüfe zuerst an Zeilenzahl und Spaltenzahl, ob sich die beiden Pläne als Matrizen subtrahieren lassen. Gib dann die vollständige Änderungsmatrix in der Anordnung des alten Plans an und begründe die Vorzeichen. Welcher Kurs gewinnt morgens Plätze?\n\n**C.** Vom alten zum endgültigen Plan gab es zwei Überarbeitungen. Für jeden Kurs und jedes Zeitfenster war die zweite Änderung genauso groß wie die erste und hatte dasselbe Vorzeichen. Stelle dafür eine Matrixgleichung mit der unbekannten Änderung $X$ für eine Überarbeitung auf. Löse sie und deute einen negativen Eintrag von $X$.\n\n**D.** Für einen Tag nach altem und einen Tag nach endgültigem Plan soll eine gemeinsame Platztabelle erscheinen. Erstelle die gemeinsame Matrix in der Reihenfolge des alten Plans. Ein Textentwurf behauptet: „Für Holz stehen an diesen beiden Tagen zusammen $20\\,\\%$ mehr Plätze bereit als an zwei Tagen nach altem Plan.“ Entscheide mit einer Rechnung, ob der Text so erscheinen kann, und nenne die tatsächliche prozentuale Änderung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 117
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e893892-393e-5df0-b705-fb3b3458122f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** $b_{21}$ steht im endgültigen Plan in Zeile 2, Spalte 1. Das ist **Holz abends** mit **38 Plätzen**.\nIm alten Plan steht dasselbe Angebot in Zeile 1, Spalte 2, also $a_{12}=34$ Plätze.\n\n**B.** Beide Pläne haben 3 Zeilen und 2 Spalten, das Format passt also. Die Reihenfolge ist aber verschieden, deshalb ordne ich den endgültigen Plan erst wie den alten an (Zeilen Holz, Ton, Metall; Spalten morgens, abends):\n\n$$A=\\begin{pmatrix}26&34\\\\38&22\\\\28&46\\end{pmatrix},\\quad B'=\\begin{pmatrix}34&38\\\\32&28\\\\24&54\\end{pmatrix}$$\n\nÄnderung (neu minus alt):\n\n$$B'-A=\\begin{pmatrix}8&4\\\\-6&6\\\\-4&8\\end{pmatrix}$$\n\nEin positives Vorzeichen heißt, dass im endgültigen Plan mehr Plätze stehen als im alten. Ein negatives heißt, dass es weniger sind (Ton morgens $-6$, Metall morgens $-4$).\n**Morgens gewinnt nur Holz Plätze** (+8).\n\n**C.** Zwei gleiche Änderungen führen vom alten zum endgültigen Plan:\n\n$$A+2X=B' \\;\\Rightarrow\\; X=\\tfrac12(B'-A)=\\begin{pmatrix}4&2\\\\-3&3\\\\-2&4\\end{pmatrix}$$\n\nDeutung: $x_{21}=-3$ bedeutet, dass bei Ton morgens in jeder der beiden Überarbeitungen 3 Plätze gestrichen wurden.\nProbe: $38+2\\cdot(-3)=32$, das passt.\n\n**D.** Gemeinsame Matrix für einen alten und einen endgültigen Tag (Zeilen Holz, Ton, Metall; Spalten morgens, abends):\n\n$$A+B'=\\begin{pmatrix}60&72\\\\70&50\\\\52&100\\end{pmatrix}$$\n\nHolz an diesen beiden Tagen: $60+72=132$ Plätze.\nHolz an zwei Tagen nach altem Plan: $2\\cdot(26+34)=120$ Plätze.\n\n$$\\frac{132-120}{120}=\\frac{12}{120}=0{,}10$$\n\nDer Text **kann so nicht erscheinen**. Tatsächlich sind es **10 % mehr**, nicht 20 %. Die 20 % ergeben sich nur, wenn man den endgültigen Tag allein mit einem alten Tag vergleicht (72 statt 60). In den zwei Tagen ist aber ein Tag nach altem Plan enthalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist diese Prüfung geschafft und **als erreicht gespeichert**.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | ---: | --- |\n| **A** | 3/3 | $b_{21}=38$ als Holz abends gedeutet, dasselbe Angebot im alten Plan bei $a_{12}=34$ gefunden. |\n| **B** | 3/3 | Format geprüft, Zeilen und Spalten umgeordnet, alle Änderungen richtig berechnet, Vorzeichen erklärt und Holz als einzigen Gewinner am Morgen genannt. |\n| **C** | 3/3 | $A+2X=B'$ aufgestellt, für alle Einträge gelöst und $x_{21}=-3$ je Überarbeitung gedeutet. |\n| **D** | 3/3 | Vollständige Summenmatrix, richtiger Vergleich über zwei Tage (132 gegen 120) und klares Urteil: 10 % statt 20 %. |\n\n**Zur Lösung:** Dein Weg entspricht der Musterlösung. Die Falle in D war die Bezugsgröße: Die 20 % gelten nur für den neuen Tag gegenüber einem alten Tag. Auf beide Tage zusammen halbiert sich der Zuwachs, weil ein Tag nach altem Plan nichts hinzubringt. Genau das hast du erkannt und begründet.\n\nAls Nächstes käme **„Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+      "expectedStateVersion": 117,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2fd0dc1-7e7c-56ad-aadc-856a61c01756",
+      "savedMastery": 1,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5e893892-393e-5df0-b705-fb3b3458122f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben\n\nIn einem Übergangsgraphen zeigst du mit Knoten und Pfeilen, wie sich eine Gruppe von einem Zeitpunkt zum nächsten verteilt. Probier es direkt aus:\n\n**Die fehlenden Schleifen**\n\nAuf einer Jugendfreizeit wechseln Lesende zwischen Terrasse und Garten. Von $42$ auf der Terrasse gehen $14$ in den Garten, von $55$ im Garten gehen $11$ auf die Terrasse. Alle anderen bleiben.\n\n1. Beschreibe den Übergangsgraphen einer Pause als vollständige Pfeilliste.\n2. Erkläre, wofür die Knoten stehen.\n3. Erkläre an einem Pfeil, auf wen sich sein Anteil bezieht.\n\nDu kannst die Pfeile als Text schreiben, zum Beispiel in der Form „Start → Ziel: Anteil“. Wenn du zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 119
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6f09c97e-779b-500b-8092-3fb9696aa5bb"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e893892-393e-5df0-b705-fb3b3458122f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  }
+ ]
+}

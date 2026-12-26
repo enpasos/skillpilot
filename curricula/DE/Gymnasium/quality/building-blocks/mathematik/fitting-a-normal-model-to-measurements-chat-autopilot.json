@@ -1,0 +1,696 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "35cf4b5a-666f-5b18-a86e-f839303a635a",
+ "label": "fitting-a-normal-model-to-measurements",
+ "title": "Ein Normalmodell aus Messdaten gewinnen",
+ "taskId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+ "contentSha256": "sha256:7ba722d99a2e103a5e145b94d30b97ab747162aa1dc1f135c548206751aa7ae7",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 187,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/autopilot/walk-autopilot-transcript-187.json",
+   "finalSha256": "sha256:b1bba947d12cf212cde2a8e7a764ec1cd49e9df8c50f533fdc1f0e9eedd75334",
+   "sha256": "sha256:2d0c7ceef30d2b24345a680f3e08950de7fee6b8754d69b379816b53d1794da1",
+   "bytes": 582757,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 121,
+   "firstGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+   "chosenBy": "backend",
+   "startedInTurn": 120
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5dbf149c-d335-552c-a918-768a12e09201",
+     "completed": true,
+     "turn": 126,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 123,
+   "conversation": 21,
+   "stoppedAtGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 124,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0c15dd1ae74a8853e27c9196b0a58590b145768f8c6464a939d3d9fce0a17027",
+    "rubricRevision": "sha256:cbdee8bd437b91267745bd99704019b1d31e033adf63f6481a82be03938399f2",
+    "fingerprint": "sha256:514a40d9be4375e6b4c8aeb2bcb656fd44021110f1f60c9502af2ca30cc42991",
+    "passedAt": "2026-12-25T21:19:51.808048Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 127,
+   "taskCoverage": 1,
+   "handedInTurn": 128,
+   "evaluatedInTurn": 128,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 128,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 128,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0c15dd1ae74a8853e27c9196b0a58590b145768f8c6464a939d3d9fce0a17027",
+    "rubricRevision": "sha256:cbdee8bd437b91267745bd99704019b1d31e033adf63f6481a82be03938399f2",
+    "fingerprint": "sha256:514a40d9be4375e6b4c8aeb2bcb656fd44021110f1f60c9502af2ca30cc42991",
+    "passedAt": "2026-12-25T21:19:51.808048Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+   "toTitle": "Null- und Alternativhypothesen formulieren",
+   "to": {
+    "block": "setting-the-decision-rule-for-a-hypothesis-test",
+    "unitId": "3260f6dc-3e80-529e-8826-4331d0de1212"
+   },
+   "turn": 128,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 120,
+   "goalId": "5dbf149c-d335-552c-a918-768a12e09201",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 126,
+   "goalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 128,
+   "goalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:17:58.782Z",
+   "endedAt": "2026-12-25T21:18:28.740Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:18:29.420Z",
+   "endedAt": "2026-12-25T21:19:58.452Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5dbf149c-d335-552c-a918-768a12e09201": "Normalverteilung zur Modellierung von Messdaten verwenden (LK)",
+  "2dd5d11c-7b14-55b7-867d-8418bf42de4b": "Zwei Serien Schrauben für dieselbe Lehre",
+  "f14e1643-ad8d-5235-a832-97987fa18489": "Null- und Alternativhypothesen formulieren",
+  "6678033f-28f1-514a-8e44-d78dc426b809": "Nachwägungen am Paketschalter"
+ },
+ "cost": {
+  "coachUsd": 0.4407,
+  "learnerUsd": 0.1054,
+  "totalUsd": 0.5461
+ },
+ "startedAt": "2026-12-25T21:17:58.782Z",
+ "finishedAt": "2026-12-25T21:19:58.452Z",
+ "transcript": [
+  {
+   "index": 120,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\nModell: Jede Sendung wird nachgewogen oder nicht, unabhängig und mit festem p. Also ist X binomialverteilt mit n = 192 und p = 0,25.\nμ = 192 · 0,25 = 48 und σ = √(192 · 0,25 · 0,75) = √36 = 6 > 3, die Näherung ist also erlaubt.\n\nDie Balken 46 bis 50 reichen von 45,5 bis 50,5. Die Kollegin beginnt erst in der Mitte von Balken 46 und hört in der Mitte von Balken 50 auf. Ihr fehlen an beiden Rändern halbe Balken, sie hat nur die Breite 4 statt 5.\n\n- Besser: z = ±2,5/6 = ±0,4167, also P ≈ 0,6615 − 0,3385 = **0,3230**\n- Kollegin: z = ±2/6 = ±0,3333, also 0,6306 − 0,3694 = 0,2612\n\nIhr Wert ist **zu klein**, um etwa 6,2 Prozentpunkte.\n\n**B**\n\nBei k Wagen gibt es 4k Plätze. Der Platz reicht nicht, wenn X ≥ 4k + 1 ist, die Grenze ist also 4k + 0,5.\n\n- k = 14 (56 Plätze): z = (56,5 − 48)/6 = 1,4167, P ≈ 1 − 0,9217 = 0,0783 ≤ 0,085. Das Ziel ist erreicht.\n- k = 13 (52 Plätze): z = (52,5 − 48)/6 = 0,75, P ≈ 1 − 0,7734 = 0,2266 > 0,085. Das Ziel ist verfehlt.\n\nDie Wahrscheinlichkeit sinkt mit wachsendem k, also braucht man **mindestens 14 Wagen**.\n\n**C**\n\n\"Weniger als eine Standardabweichung\" heißt |X − 48| < 6, also 43 ≤ X ≤ 53. Die Werte 42 und 54 gehören nicht dazu.\n\nDie Balken reichen von 42,5 bis 53,5. Das ist die Breite 11, während die 1σ-Regel die Fläche von 42 bis 54 nimmt (Breite 12). An jedem Rand fehlt gegenüber der Regel ein halber Balken, der Anteil liegt also **unter 68,3 %**.\n\nz = ±5,5/6 = ±0,9167, also P ≈ 0,8203 − 0,1797 = **0,6406**, etwa 64,1 %.\n\n**D**\n\nμ = 192/384 = 0,5 und σ = √(0,5 · 383/384) ≈ 0,706. Das ist viel kleiner als 3, die Laplace-Bedingung ist nicht erfüllt.\n\n- Exakt: P(X = 0) = (383/384)^192 ≈ 0,6061\n- Glocke nur für den Balken 0 (−0,5 bis 0,5): z von −1,4161 bis 0, also 0,5 − 0,0784 = 0,4216. Die Abweichung ist etwa 18,4 Prozentpunkte.\n- Glocke mit allem bis 0,5: Φ(0) = 0,5. Die Abweichung ist etwa 10,6 Prozentpunkte.\n\nIn beiden Fällen ist der Fehler größer als 5 Prozentpunkte, die **Näherung taugt hier nicht**.\n\nEinordnung: Die Streuung ist so klein, dass sich fast alles auf die wenigen Werte 0, 1 und 2 verteilt. Das Histogramm ist schief, weil es links bei 0 abgeschnitten ist, die Glocke dagegen ist symmetrisch. Sie legt sogar etwa 7,8 % auf den Bereich unter −0,5, der gar nicht vorkommen kann. Das Team sollte deshalb den exakten Wert von etwa **60,6 %** nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Nachwägungen am Paketschalter“ ist damit gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Balkengruppe | 3 / 3 | Grenzen $45{,}5$ und $50{,}5$, Ergebnis $0{,}3230$, und die Kollegin unterschätzt den Wert. |\n| **B** Wagen | 3 / 3 | Grenze $4k+0{,}5$ und richtige Randfläche. 14 Wagen genügen ($0{,}0783$), 13 nicht ($0{,}2266$). |\n| **C** Typische Schicht | 3 / 3 | Bei „weniger als“ gehören nur 43 bis 53 dazu. Deshalb liegt der Anteil ($0{,}6406$) unter dem Regelwert. |\n| **D** Seltene Treffer | 3 / 3 | Abweichung weit über 5 Prozentpunkte, begründet mit der kleinen Streuung $\\sigma\\approx0{,}706$. |\n\n**Zum Vergleich mit der Musterlösung:**\n- Deine Wege stimmen mit ihr überein.\n- Zu B nennt sie noch die exakten Binomialwerte: etwa $0{,}0801$ bei 14 Wagen und $0{,}2248$ bei 13. Die Näherung führt hier also zur selben Entscheidung.\n- Schön ist der Kontrast zwischen **C** und deinem Beispiel mit den Trainingsläufen: Mit „$\\le$“ lag der Anteil **über** $68{,}3\\,\\%$, mit „weniger als“ liegt er **darunter**. Entscheidend ist, welche Säulen wirklich dazugehören.\n\nAls Nächstes käme **„Normalverteilung zur Modellierung von Messdaten verwenden“**. Dabei gewinnst du $\\mu$ und $\\sigma$ aus Messwerten und prüfst, ob die Glocke als Modell taugt.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6678033f-28f1-514a-8e44-d78dc426b809",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Normalverteilung zur Modellierung von Messdaten verwenden (LK)**\n\nBisher ging es darum, Wahrscheinlichkeiten bei einer gegebenen Normalverteilung zu bestimmen. Jetzt gewinnst du das Modell selbst aus Messdaten und prüfst, ob man ihm trauen kann.\n\n**Die Situation:** In einem Schraubenwerk wird die Länge vieler Schrauben gemessen. Schrauben über einer bestimmten Grenzlänge sind Ausschuss, und das Werk will wissen, wie groß dieser Anteil ist.\n\n**Deine erste Idee:**\n1. Welche Kenngrößen brauchst du aus den Messwerten, und wie kommst du damit zum Ausschussanteil?\n2. Angenommen, das Histogramm sieht schön glockenförmig aus: Reicht dir das, um dem berechneten Anteil zu trauen? Warum (nicht)?\n\nStichworte genügen, und Vermutungen sind völlig in Ordnung. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du hier schon mittendrin warst, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f14e1643-ad8d-5235-a832-97987fa18489"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5dbf149c-d335-552c-a918-768a12e09201",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich brauche aus den Messwerten den Mittelwert x̄ als Schätzung für μ und die Standardabweichung s als Schätzung für σ. Dann nehme ich an, dass die Länge X normalverteilt ist, und berechne den Ausschussanteil als P(X > G) = 1 − Φ((G − x̄)/s), wobei G die Grenzlänge ist.\n\n2. Ich vermute, das reicht nicht ganz. Ein Histogramm kann grob glockenförmig aussehen und trotzdem an den Rändern abweichen, und genau dort liegt ja der Ausschuss. Außerdem hängt das Aussehen von der Klassenbreite ab, aber wie man das besser prüft, weiß ich noch nicht genau.",
+   "coach": [
+    "**Das passt sehr gut.**\n\n- **Zu 1:** Dein Weg stimmt. Bei der Standardabweichung teilen wir in diesem Lernziel durch den Umfang n (nicht durch n − 1). Bei großen Stichproben macht das kaum einen Unterschied.\n- **Zu 2:** Du hast den entscheidenden Punkt erkannt: Die Form in der Mitte sagt wenig über die Ränder.\n\n**Was dir noch fehlt, ist die Prüfung:** Vergleiche den Anteil, den das Modell jenseits der Grenze vorhersagt, mit dem Anteil, der dort tatsächlich gemessen wurde, möglichst auch in weiteren Serien. So prüfst du das Modell genau dort, wo du es brauchst.\n\n**Jetzt du:** Bei 500 Bolzen wurde jeweils die Abweichung d der Länge von 80 mm notiert:\n\n$$\\sum d = 15\\ \\text{mm}, \\qquad \\sum d^2 = 1{,}25\\ \\text{mm}^2$$\n\nAchtung: Die Quadratsumme bezieht sich auf **80 mm**, nicht auf den Mittelwert.\n\nBrauchbar sind Bolzen mit einer Länge von **79,95 mm bis 80,09 mm**. Das Histogramm hat einen Gipfel und wirkt grob glockenförmig. Tatsächlich waren **40 Bolzen zu kurz** und **34 zu lang**.\n\na) Bestimme Mittelwert und Standardabweichung der Länge.\nb) Welche Anteile an zu kurzen, zu langen und brauchbaren Bolzen sagt das Normalmodell voraus?\nc) Wie gut eignet sich das Modell hier? Begründe.\n\n| z | 1,5 | 2,0 |\n|---|---|---|\n| Φ(z) | 0,9332 | 0,9772 |\n\nSchreib deinen Rechenweg kurz mit auf. Wenn du bei a) hängst, frag gern nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Falls du dann in einem neuen Chat bist, nimm die Bolzenaufgabe oder deinen Lösungsstand am besten mit.\n\nSchöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Normalverteilung zur Modellierung von Messdaten verwenden (LK)\n\nDie Leitfrage dabei: **Wann darf man Messdaten mit der Glockenkurve beschreiben, und wie weit kann man ihren Vorhersagen trauen?** Du gewinnst aus den Daten Mittelwert und Standardabweichung, berechnest damit Anteile und prüfst, ob das Modell zu den Beobachtungen passt.\n\nProbier es direkt an dieser Aufgabe:\n\n**Zeitlimit auf der Laufbahn**\n\nFür $256$ auf Hundertstelsekunden gemessene Trainingszeiten beträgt das Mittel $193$ Sekunden, die Summe der quadrierten Abweichungen davon $4096$ Quadratsekunden. Das Histogramm zeigt eine annähernd symmetrische Glocke. Im selben Datensatz liegen $27$ Zeiten über $199$ Sekunden, keine innerhalb eines Messschritts der Grenze. Schätze den Anteil über dem Limit mit einem Normalmodell und beurteile seine Eignung für dieses Limit. Verwende den Umfang als Teiler.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $1{,}4000$ | $0{,}9192$ |\n| $1{,}4500$ | $0{,}9265$ |\n| $1{,}5000$ | $0{,}9332$ |\n| $1{,}5500$ | $0{,}9394$ |\n\nSchreib deinen Rechenweg und dein Urteil mit Begründung auf. Wenn du lieber erst eine Erklärung mit Beispiel möchtest oder irgendwo hängst, sag einfach Bescheid. Falls du zu diesem Ziel früher schon etwas gelöst hast: Was war das?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f14e1643-ad8d-5235-a832-97987fa18489"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5dbf149c-d335-552c-a918-768a12e09201",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Parameter** (Teiler $n = 256$):\n$\\bar x = 193\\,\\text{s}$, $s = \\sqrt{4096/256} = \\sqrt{16} = 4\\,\\text{s}$\n\n**Modell:** $X \\sim N(193;\\,4^2)$\n\n$z = \\dfrac{199-193}{4} = 1{,}5$\n\n$P(X>199) = 1-\\Phi(1{,}5) = 1 - 0{,}9332 = 0{,}0668 \\approx 6{,}7\\,\\%$\n\nEine Stetigkeitskorrektur brauche ich hier praktisch nicht: Der Messschritt ist mit $0{,}01$ s sehr klein gegenüber $s = 4$ s, und direkt an der Grenze liegt kein Wert.\n\n**Vergleich mit den Daten:**\n- Beobachtet: $27/256 \\approx 10{,}5\\,\\%$\n- Vom Modell erwartet: $256 \\cdot 0{,}0668 \\approx 17{,}1$ Zeiten\n\nDas sind rund $10$ Zeiten bzw. $3{,}8$ Prozentpunkte Unterschied. Es liegen also etwa $58\\,\\%$ mehr Zeiten über dem Limit als vorhergesagt.\n\nZur Einordnung, ob das noch Zufall sein könnte (mit der Binomialverteilung, als wären die Zeiten unabhängig):\n$\\sigma = \\sqrt{256 \\cdot 0{,}0668 \\cdot 0{,}9332} \\approx 4{,}0$\nDie Abweichung ist $(27-17{,}1)/4{,}0 \\approx 2{,}5$ Standardabweichungen, liegt also außerhalb des $2\\sigma$-Bereichs.\n\n**Urteil:** Für das Limit $199$ s ist das Normalmodell nicht gut geeignet, weil es den Anteil darüber deutlich unterschätzt. Das symmetrische Histogramm mit Glockenform reicht als Nachweis nicht, denn gerade in den Randbereichen kann es trotzdem Abweichungen geben. Für dieses Limit würde ich eher mit dem beobachteten Anteil von etwa $10{,}5\\,\\%$ arbeiten.\n\nKurze Kontrolle: $199$ s liegt $1{,}5\\,s$ über dem Mittel, da ist ein Anteil von knapp $7\\,\\%$ im Modell plausibel.\n\nAn eine frühere Lösung zu diesem Ziel kann ich mich nicht erinnern.",
+   "coach": [
+    "**Das ist vollständig richtig.** Parameter, Randwahrscheinlichkeit und Urteil stimmen. Du hast das Modell an genau dem Anteil gemessen, auf den es beim Limit ankommt, und mit den etwa $2{,}5\\sigma$ zusätzlich gezeigt, dass die Abweichung kaum bloßer Zufall ist. Eine kleine Ergänzung: Auch der beobachtete Anteil von $10{,}5\\,\\%$ stammt nur aus einer Messreihe und sollte sich in weiteren Serien bestätigen.\n\nFür den Abschluss des Ziels fehlen noch die Streuung aus Abweichungen von einem Bezugswert und die Rückwärtsrichtung. Beides steckt in dieser Aufgabe:\n\n**Abfüllanlage**\n\nEin Protokoll notiert für $400$ Packungen die Abweichungen $d$ der Füllmasse vom Bezugswert $500\\,\\text{g}$. Es gilt $\\sum d = 1200\\,\\text{g}$ und $\\sum d^2 = 10\\,000\\,\\text{g}^2$. Die Quadratsumme bezieht sich also auf $500\\,\\text{g}$, nicht auf den Mittelwert. Die Füllmassen dürfen hier als annähernd normalverteilt angenommen werden.\n\n1. Bestimme Mittelwert und Standardabweichung der Füllmasse (Teiler $n$).\n2. Welcher Anteil der Packungen liegt laut Modell zwischen $497\\,\\text{g}$ und $509\\,\\text{g}$?\n3. Der Mittelwert bleibt gleich. Höchstens $5\\,\\%$ der Packungen sollen weniger als $497\\,\\text{g}$ enthalten. Wie groß darf $\\sigma$ höchstens sein?\n4. Die Anlage lässt sich nur auf $\\sigma = 3{,}0\\,\\text{g}$, $3{,}5\\,\\text{g}$ oder $4{,}0\\,\\text{g}$ einstellen. Welches ist die größte zulässige Einstellung? Begründe durch Prüfen der Werte.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $1{,}5000$ | $0{,}9332$ |\n| $1{,}6450$ | $0{,}9500$ |\n| $1{,}7143$ | $0{,}9568$ |\n| $2{,}0000$ | $0{,}9772$ |"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittelwert und Standardabweichung**\n\n$\\bar d = \\dfrac{1200}{400} = 3\\,\\text{g}$, also $\\mu = 500 + 3 = 503\\,\\text{g}$.\n\n$\\sum d^2$ bezieht sich auf $500\\,\\text{g}$, deshalb muss ich das Quadrat der Verschiebung abziehen:\n\n$\\sigma^2 = \\dfrac{10\\,000}{400} - 3^2 = 25 - 9 = 16\\,\\text{g}^2$, also $\\sigma = 4\\,\\text{g}$.\n\n**2. Anteil zwischen 497 g und 509 g**\n\n$z_1 = \\dfrac{497-503}{4} = -1{,}5$ und $z_2 = \\dfrac{509-503}{4} = 1{,}5$\n\n$P(497 \\le X \\le 509) = \\Phi(1{,}5) - \\Phi(-1{,}5) = 2 \\cdot 0{,}9332 - 1 = 0{,}8664 \\approx 86{,}6\\,\\%$\n\n**3. Größtes zulässiges σ**\n\nEs soll $P(X<497) \\le 0{,}05$ gelten:\n\n$\\Phi\\!\\left(\\dfrac{-6}{\\sigma}\\right) \\le 0{,}05 \\;\\Leftrightarrow\\; \\dfrac{6}{\\sigma} \\ge 1{,}645 \\;\\Leftrightarrow\\; \\sigma \\le \\dfrac{6}{1{,}645} \\approx 3{,}647\\,\\text{g}$\n\nAlso darf $\\sigma$ höchstens etwa $3{,}64\\,\\text{g}$ sein (abgerundet, damit die Bedingung sicher erfüllt ist).\n\n**4. Einstellung**\n\n| $\\sigma$ | $z = 6/\\sigma$ | $P(X<497) = 1-\\Phi(z)$ | zulässig? |\n|---:|---:|---:|:--|\n| $3{,}0$ | $2{,}0000$ | $0{,}0228$ | ja |\n| $3{,}5$ | $1{,}7143$ | $0{,}0432$ | ja |\n| $4{,}0$ | $1{,}5000$ | $0{,}0668$ | nein |\n\nDie größte zulässige Einstellung ist **$\\sigma = 3{,}5\\,\\text{g}$**. Das passt zur Grenze aus Teil 3, denn $3{,}5 < 3{,}647 < 4{,}0$. Mit der jetzigen Streuung von $4\\,\\text{g}$ wären etwa $6{,}7\\,\\%$ der Packungen unter $497\\,\\text{g}$, also zu viele.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Damit ist das Ziel „Normalverteilung zur Modellierung von Messdaten verwenden“ erreicht und gespeichert.**\n\n- Du hast die Quadratsumme zum Bezugswert korrekt um $\\bar d^2$ korrigiert.\n- Bei der Rückwärtsaufgabe hast du sauber **ab**gerundet. Mit $3{,}65\\,\\text{g}$ wäre die $5\\,\\%$-Bedingung schon knapp verletzt.\n- Bei den Einstellungen hast du alle drei Werte geprüft und das Ergebnis mit Teil 3 abgeglichen.\n\nAls Nächstes käme die Prüfungsaufgabe **„Zwei Serien Schrauben für dieselbe Lehre“** mit 12 Punkten. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst einmal vollständig ab, Rückmeldung gibt es erst danach.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum gerade abgeschlossenen Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5dbf149c-d335-552c-a918-768a12e09201",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5dbf149c-d335-552c-a918-768a12e09201",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Serien Schrauben für dieselbe Lehre\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile A bis D selbstständig und gib sie einmal zusammen ab.\n\n---\n\nMit einer Lehre, also einem Messgerät für Längen, prüft das Werk Schraubenlängen auf $0{,}001\\,\\mathrm{mm}$ genau. Kein Messwert liegt innerhalb eines Messschritts der verwendeten Ausschussgrenzen.\n\n**A.** Welches Normalmodell für die tatsächlichen Längen ergibt sich aus dem ersten Protokoll? Darin stehen für $400$ Schrauben nur Abweichungen von der Bezugslänge $37\\,\\mathrm{mm}$. Ihre Summe mit Vorzeichen ist $12\\,\\mathrm{mm}$. Die Summe der quadrierten Abweichungen von der **Bezugslänge** beträgt $2{,}92\\,\\mathrm{mm}^2$. Das Histogramm zeigt einen Gipfel und fällt zu beiden Seiten ähnlich ab. Zeige die Rechnung. Verwende den Umfang als Teiler und begründe, weshalb die Form einen Versuch mit diesem Modell erlaubt.\n\n**B.** Die Lehre sondert Schrauben unter $36{,}93$ oder über $37{,}17$ Millimeter aus. Für den Ausschuss sind Plätze für $15\\,\\%$ der Serie vorgesehen. Reicht das nach der Modellprognose für den erwarteten Anteil? Begründe und gib an, ob das eine Zusage für jede Serie ist.\n\n| $z$ | $\\Phi(z)$ |\n|---:|---:|\n| $-1{,}7500$ | $0{,}0401$ |\n| $-1{,}2500$ | $0{,}1056$ |\n| $-0{,}7500$ | $0{,}2266$ |\n| $0{,}7500$ | $0{,}7734$ |\n| $1{,}2500$ | $0{,}8944$ |\n| $1{,}7500$ | $0{,}9599$ |\n\n**C.** Für einen neuen Auftrag darf höchstens jede fünfundzwanzigste Schraube länger als die neue Obergrenze sein. Diese liegt $0{,}108$ Millimeter über der festen Modellmitte. Die Streuung lässt sich in Tausendstelmillimetern einstellen. Leite den größten zulässigen Einstellwert im Normalmodell her und prüfe die benachbarte größere Einstellung.\n\n| $z$ | $\\Phi(z)$ | $z$ | $\\Phi(z)$ | $z$ | $\\Phi(z)$ |\n|---:|---:|---:|---:|---:|---:|\n| $1{,}70$ | $0{,}9554$ | $1{,}76$ | $0{,}9608$ | $2{,}02$ | $0{,}9783$ |\n| $1{,}71$ | $0{,}9564$ | $1{,}77$ | $0{,}9616$ | $2{,}03$ | $0{,}9788$ |\n| $1{,}72$ | $0{,}9573$ | $1{,}78$ | $0{,}9625$ | $2{,}04$ | $0{,}9793$ |\n| $1{,}73$ | $0{,}9582$ | $1{,}79$ | $0{,}9633$ | $2{,}05$ | $0{,}9798$ |\n| $1{,}74$ | $0{,}9591$ | $1{,}80$ | $0{,}9641$ | $2{,}06$ | $0{,}9803$ |\n| $1{,}75$ | $0{,}9599$ | $1{,}81$ | $0{,}9649$ | $2{,}07$ | $0{,}9808$ |\n\n**D.** Bei den ursprünglichen Grenzen prüft das Werk nun **nur zu lange** Schrauben. Zwei neue Serien mit je $1600$ Messungen haben dieselbe Mitte und Streuung wie die erste. Im einfachen Sigma-Band liegen jeweils $1090$ Schrauben. Über der Obergrenze liegen in Serie Nord $65$, in Serie Süd $158$. Die Werkstatt behauptet, die Glocke helfe für beide Serien gleich gut bei der Planung der Plätze für zu lange Schrauben. Beurteile das anhand der Anteile und sage, wie weit das Urteil für kommende Serien trägt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Modell aus dem ersten Protokoll**\n\n$\\bar d = \\dfrac{12}{400} = 0{,}03\\,\\text{mm}$, also $\\mu = 37 + 0{,}03 = 37{,}03\\,\\text{mm}$.\n\nDie Quadratsumme bezieht sich auf die Bezugslänge, deshalb ziehe ich $\\bar d^2$ ab:\n\n$\\sigma^2 = \\dfrac{2{,}92}{400} - 0{,}03^2 = 0{,}0073 - 0{,}0009 = 0{,}0064\\,\\text{mm}^2$, also $\\sigma = 0{,}08\\,\\text{mm}$.\n\n**Modell:** $X \\sim N(37{,}03;\\,0{,}08^2)$\n\nDas Histogramm hat einen Gipfel und fällt nach beiden Seiten ähnlich ab, das passt zur Form der Glockenkurve. Außerdem ist der Messschritt von $0{,}001$ mm sehr klein gegenüber $\\sigma$, ein stetiges Modell ist also sinnvoll. Das erlaubt einen Versuch, beweist aber nicht, dass das Modell vor allem an den Rändern passt.\n\n**B. Ausschussplätze**\n\n$z_1 = \\dfrac{36{,}93-37{,}03}{0{,}08} = -1{,}25$ und $z_2 = \\dfrac{37{,}17-37{,}03}{0{,}08} = 1{,}75$\n\n$P(\\text{Ausschuss}) = \\Phi(-1{,}25) + (1-\\Phi(1{,}75)) = 0{,}1056 + 0{,}0401 = 0{,}1457 \\approx 14{,}6\\,\\%$\n\nDas liegt unter $15\\,\\%$, für den **erwarteten** Anteil reichen die Plätze also. Bei $400$ Schrauben sind das etwa $58$ erwartete Ausschussteile bei $60$ Plätzen.\n\nEine Zusage für jede Serie ist das nicht. Die Anzahl schwankt, bei unabhängigen Schrauben mit $\\sqrt{400\\cdot 0{,}1457\\cdot 0{,}8543}\\approx 7$. Mehr als $60$ Ausschussteile sind daher gut möglich.\n\n**C. Größte Einstellung**\n\nVerlangt ist $P(X>\\mu+0{,}108) \\le \\tfrac{1}{25} = 0{,}04$, also $\\Phi\\!\\left(\\dfrac{0{,}108}{\\sigma}\\right) \\ge 0{,}96$.\n\nAus der Tabelle: $\\Phi(1{,}75)=0{,}9599$ und $\\Phi(1{,}76)=0{,}9608$. Durch Interpolieren ergibt sich $z \\approx 1{,}751$.\n\n$\\sigma \\le \\dfrac{0{,}108}{1{,}751} \\approx 0{,}0617\\,\\text{mm}$\n\nDer größte Einstellwert in Tausendsteln ist damit $\\sigma = 0{,}061\\,\\text{mm}$.\n\n- $\\sigma=0{,}061$: $z\\approx 1{,}770$, $\\Phi \\approx 0{,}9617$, Anteil darüber $\\approx 3{,}8\\,\\%$, zulässig.\n- $\\sigma=0{,}062$: $z\\approx 1{,}742$, $\\Phi \\approx 0{,}9592$, Anteil darüber $\\approx 4{,}1\\,\\%$, nicht zulässig.\n\n**D. Nord und Süd (nur zu lange Schrauben)**\n\nModellanteil über $37{,}17$ mm: $1-\\Phi(1{,}75) = 4{,}01\\,\\%$, bei $1600$ Schrauben also etwa $64$.\n\n| | Anteil im $1\\sigma$-Band | Anteil über der Grenze |\n|---|---|---|\n| Modell | ca. $68{,}3\\,\\%$ | $4{,}0\\,\\%$ |\n| Nord | $1090/1600 = 68{,}1\\,\\%$ | $65/1600 = 4{,}1\\,\\%$ |\n| Süd | $68{,}1\\,\\%$ | $158/1600 = 9{,}9\\,\\%$ |\n\nDie Behauptung der Werkstatt stimmt nicht. Bei Nord passt die Prognose sehr gut. Bei Süd liegen fast $2{,}5$-mal so viele Schrauben über der Grenze wie vorhergesagt, und die geplanten Plätze würden bei Weitem nicht reichen. Die Abweichung von $94$ Stück ist mit Zufall kaum erklärbar, denn die übliche Schwankung wäre $\\sqrt{1600\\cdot0{,}0401\\cdot0{,}9599}\\approx 7{,}8$, das sind rund $12$ Standardabweichungen.\n\nDie gleiche Belegung des $1\\sigma$-Bands zeigt also nicht, dass auch der rechte Rand passt.\n\n**Für kommende Serien:** Das Urteil gilt zunächst nur für diese beiden Serien. Die Übereinstimmung bei Nord garantiert nichts für spätere Serien. Vor einer weiteren Planung sollte man die Ursache bei Süd klären (z. B. ein schiefer rechter Rand oder eine Änderung in der Fertigung) und den Anteil über der Grenze in neuen Serien nachprüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung ist damit geschafft und gespeichert (nötig waren 10 Punkte).\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Modell | 3 / 3 | $\\mu = 37{,}03$ mm und $\\sigma = 0{,}08$ mm, richtig um $\\bar d^2$ korrigiert. Den Modellversuch hast du mit der Histogrammform begründet. |\n| **B** Ausschussplätze | 3 / 3 | Beide Ränder erfasst, zusammen $14{,}57\\,\\% < 15\\,\\%$. Erwarteten Anteil und Zusage für jede Serie hast du klar getrennt. |\n| **C** Einstellung | 3 / 3 | Größter Wert $0{,}061$ mm hergeleitet und abgerundet; $0{,}062$ mm als unzulässig nachgewiesen. |\n| **D** Nord und Süd | 3 / 3 | Die Randanteile ($4{,}1\\,\\%$ und $9{,}9\\,\\%$) mit den $4{,}0\\,\\%$ des Modells verglichen und die Aussage über künftige Serien angemessen begrenzt. |\n\n**Zur Musterlösung:** Du kommst überall auf dieselben Ergebnisse. Bei C genügt dort die Einschachtelung $1{,}75 < z < 1{,}76$, deine Interpolation ist also nicht nötig, aber richtig. Bei D erwähnt die Musterlösung zusätzlich, dass die Messauflösung den Unterschied nicht erklärt, weil kein Wert direkt an der Grenze liegt. Das wäre ein gutes Zusatzargument gewesen, kostet aber keinen Punkt. Deine Abschätzung mit den Standardabweichungen geht über das Verlangte hinaus.\n\nAls Nächstes käme **„Null- und Alternativhypothesen formulieren“**, der Einstieg in die Signifikanztests. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2dd5d11c-7b14-55b7-867d-8418bf42de4b",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f14e1643-ad8d-5235-a832-97987fa18489",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 17.2
+   }
+  }
+ ]
+}

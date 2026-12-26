@@ -1,0 +1,1166 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "56e94fcf-5a2e-56f4-a953-c704bddfbd45",
+ "label": "confidence-intervals-for-an-unknown-proportion",
+ "title": "Konfidenzintervalle für einen unbekannten Anteil",
+ "taskId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+ "contentSha256": "sha256:cf0bd9db2c199151001f32cf2253d2806c65a1299ed70b8c1cc24be00bf45b1c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:c71f12c832126a189c09965f66ab163e8dd96818731217bdc8a48d0ed19e7cc3",
+   "sha256": "sha256:c5e7c1b727682772a8fdeeaf33f88e1f9601884def2f7bc4151670922f890a91",
+   "bytes": 716802,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 191,
+   "firstGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 190
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+     "completed": true,
+     "turn": 193,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+     "completed": true,
+     "turn": 199,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+     "completed": true,
+     "turn": 201,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 195,
+   "conversation": 29,
+   "stoppedAtGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 196,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:73137688c3e1c8a5f0a85161c89f7e2e791d9cf5d6a72c9a2a5f04d118015c0f",
+    "rubricRevision": "sha256:d84f18e47a31c346c6f1808dcaa9306db47ed25d4b827583691b3c37ed642f46",
+    "fingerprint": "sha256:16a085ce6fa1dc0bd1dc89d2b14512a061fe1fb6eff82f6e646455aa216164d0",
+    "passedAt": "2026-12-25T21:36:52.276680Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 202,
+   "taskCoverage": 1,
+   "handedInTurn": 203,
+   "evaluatedInTurn": 203,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 203,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 203,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:73137688c3e1c8a5f0a85161c89f7e2e791d9cf5d6a72c9a2a5f04d118015c0f",
+    "rubricRevision": "sha256:d84f18e47a31c346c6f1808dcaa9306db47ed25d4b827583691b3c37ed642f46",
+    "fingerprint": "sha256:16a085ce6fa1dc0bd1dc89d2b14512a061fe1fb6eff82f6e646455aa216164d0",
+    "passedAt": "2026-12-25T21:36:52.276680Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+   "toTitle": "Konfidenzdiagramme deuten (LK)",
+   "to": {
+    "block": "choosing-a-sample-size",
+    "unitId": "4081f1c6-d5ec-56bb-b698-7a08c2918ee9"
+   },
+   "turn": 204,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 190,
+   "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 194,
+   "goalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 200,
+   "goalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 202,
+   "goalId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 204,
+   "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:33:43.298Z",
+   "endedAt": "2026-12-25T21:34:46.492Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:34:47.136Z",
+   "endedAt": "2026-12-25T21:37:12.256Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5f328147-619c-568d-9a0d-e1787ca0c01b": "Konfidenzintervalle für Wahrscheinlichkeiten berechnen",
+  "aa14d9e4-5790-5d94-a245-2ff9a70bf633": "Konfidenzniveau interpretieren",
+  "5c9ac68c-3928-518c-bbe0-e044667035a6": "Konfidenzintervalle im Kontext interpretieren",
+  "343d332a-6b6b-570f-908f-6d7b24f58268": "Lesen am Abend",
+  "77d607e0-0244-55ca-ba0f-214baa94b8de": "Konfidenzdiagramme deuten (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.7288,
+  "learnerUsd": 0.1241,
+  "totalUsd": 0.8529
+ },
+ "startedAt": "2026-12-25T21:33:43.298Z",
+ "finishedAt": "2026-12-25T21:37:12.256Z",
+ "transcript": [
+  {
+   "index": 190,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konfidenzintervalle für Wahrscheinlichkeiten berechnen\n\nBisher war $p$ bekannt und du hast vorhergesagt, wo der Anteil einer Stichprobe landet. Jetzt ist es umgekehrt: Du hast den Anteil $h_n$ gemessen und $p$ ist unbekannt.\n\n**Die Kernidee:** Ins Konfidenzintervall kommen alle Werte von $p$, in deren Prognoseintervall das gemessene $h_n$ liegt, also alle $p$ mit\n\n$$|h_n - p| \\le c\\,\\sqrt{\\frac{p(1-p)}{n}}$$\n\nProbier das direkt aus:\n\n**Welcher Bereich passt zu den Antworten?** In einer unabhängigen Zufallsstichprobe lesen $24$ von $96$ Befragten täglich. Berechne durch Umkehren der Prognose das Konfidenzintervall zum Niveau von ungefähr $95{,}45\\,\\%$. Begründe, ob die passenden Werte zwischen den beiden Grenzen oder außerhalb liegen.\n\n*Rechenhilfe:* $\\sqrt{0{,}0076} \\approx 0{,}0872$\n\nWenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 116
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konfidenzintervalle für Wahrscheinlichkeiten berechnen\n\nBisher hast du vielleicht von einer bekannten Wahrscheinlichkeit $p$ auf die Stichprobe geschlossen. Jetzt drehst du die Richtung um: Du kennst nur den gemessenen Anteil $h_n$ und fragst, **welche Werte von $p$ zu dieser Messung passen**.\n\n**Welcher Bereich passt zu den Antworten?**\n\nIn einer unabhängigen Zufallsstichprobe lesen $24$ von $96$ Befragten täglich. Berechne durch Umkehren der Prognose das Konfidenzintervall zum Niveau von ungefähr $95{,}45\\,\\%$. Begründe, ob die passenden Werte zwischen den beiden Grenzen oder außerhalb liegen.\n\nRechenhilfe: $\\sqrt{0{,}0076}\\approx0{,}0872$\n\nProbier es einfach, auch ein erster Ansatz reicht. Ist das Thema neu für dich, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere es direkt.\n\n**Ansatz:** n = 96, h = 24/96 = 0,25. Zu 95,45 % gehört k = 2. Ein p passt zur Messung, wenn h in seinem Prognoseintervall liegt:\n\n|0,25 − p| ≤ 2 · √(p(1−p)/96)\n\n**Umformen:** Beide Seiten sind nicht negativ, also darf ich quadrieren:\n\n(0,25 − p)² ≤ 4 · p(1−p)/96 = p(1−p)/24\n\nMal 24:\n1,5 − 12p + 24p² ≤ p − p²\n25p² − 13p + 1,5 ≤ 0\n\n**Grenzen** (Gleichung = 0):\np = (13 ± √(169 − 150))/50 = (13 ± √19)/50 = 0,26 ± √0,0076 ≈ 0,26 ± 0,0872\n\np₁ ≈ 0,1728 und p₂ ≈ 0,3472\n\n**Konfidenzintervall:** ungefähr [0,173; 0,347], also etwa 17,3 % bis 34,7 %.\n\n**Warum dazwischen:** Der Term 25p² − 13p + 1,5 ist eine nach oben geöffnete Parabel. Sie ist nur zwischen den beiden Nullstellen kleiner oder gleich 0, also passen genau diese p-Werte.\n\n**Probe:** Bei p = 0,25 ergibt sich 1,5625 − 3,25 + 1,5 = −0,1875 ≤ 0, passt. Bei p = 0,5 ergibt sich 6,25 − 6,5 + 1,5 = 1,25 > 0, passt nicht.\n\nMir ist aufgefallen, dass die Mitte bei 0,26 liegt und nicht genau bei h = 0,25.",
+   "coach": [
+    "**Alles richtig.** Faktor, Abstandsbedingung, Umformung und Grenzen stimmen, und deine Begründung mit der nach oben geöffneten Parabel trägt. Die Probe mit zwei Werten ist eine gute Kontrolle.\n\n**Zu deiner Beobachtung:** Die Mitte liegt wirklich bei $0{,}26$. Das liegt daran, dass die Streuung $\\sqrt{p(1-p)/n}$ selbst von $p$ abhängt und bis $p=0{,}5$ größer wird. Werte oberhalb von $0{,}25$ haben also breitere Prognoseintervalle und \"erreichen\" die Messung auch noch aus etwas größerer Entfernung. Deshalb ist das Intervall in Richtung $0{,}5$ verschoben.\n\n**Nächste Aufgabe: der kürzere Weg**\n\n**a)** In einer unabhängigen Zufallsstichprobe antworten $80$ von $400$ Befragten mit Ja. Bestimme das Konfidenzintervall zum Niveau von ungefähr $95\\,\\%$, diesmal mit der **symmetrischen Näherung**. Begründe auch, ob du sie hier verwenden darfst.\n\n**b)** Ein anderer Bericht nennt für das Niveau von ungefähr $95\\,\\%$ das ungerundete Intervall $[0{,}5608;\\,0{,}6392]$, ebenfalls mit der symmetrischen Näherung berechnet. Wie groß war der Trefferanteil, und wie viele Personen wurden befragt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** n = 400, h = 80/400 = 0,2. Zu ungefähr 95 % gehört k = 1,96.\n\n**Darf ich nähern?** Die Stichprobe ist zufällig und unabhängig, und n·h·(1−h) = 400 · 0,2 · 0,8 = 64 > 9. Die Laplace-Bedingung ist also erfüllt (mit h als Schätzwert für p). n ist außerdem groß und h liegt nicht nahe bei 0 oder 1.\n\n**Rechnung:**\n√(h(1−h)/n) = √(0,16/400) = √0,0004 = 0,02\nHalbe Breite: 1,96 · 0,02 = 0,0392\n\n**Konfidenzintervall:** [0,2 − 0,0392; 0,2 + 0,0392] = **[0,1608; 0,2392]**\n\n**b)** Bei der symmetrischen Näherung liegt h genau in der Mitte:\n\nh = (0,5608 + 0,6392)/2 = **0,6**\n\nHalbe Breite: (0,6392 − 0,5608)/2 = 0,0392\n\n1,96 · √(0,6 · 0,4/n) = 0,0392\n√(0,24/n) = 0,02\n0,24/n = 0,0004\n**n = 600**\n\n**Probe:** √(0,24/600) = √0,0004 = 0,02, und 0,6 ± 1,96 · 0,02 ergibt wieder [0,5608; 0,6392]. Es waren also 360 Treffer bei 600 Befragten, und n·h·(1−h) = 144 > 9 passt auch.",
+   "coach": [
+    "**Beide Teile stimmen vollständig. Nach meiner Einschätzung beherrschst du „Konfidenzintervalle für Wahrscheinlichkeiten berechnen“, und das ist jetzt gespeichert.**\n\n- **Beide Wege sitzen:** Du hast das Intervall über die Abstandsbedingung und über die symmetrische Näherung berechnet, jeweils mit dem passenden Faktor ($2$ bzw. $1{,}96$).\n- **Voraussetzung geprüft:** $n\\cdot h(1-h)=64>9$ ist in Ordnung. Als zweite gängige Faustregel kannst du auch mindestens zehn Treffer und zehn Nieten prüfen, hier $80$ und $320$.\n- **Rückwärts gerechnet:** Aus Mitte und halber Breite hast du $h=0{,}6$ und $n=600$ sauber bestimmt.\n\nAls Nächstes käme **„Konfidenzniveau interpretieren“**: Was bedeuten die $95\\,\\%$ eigentlich, und was bedeuten sie nicht?\n\nWollen wir damit weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "savedMastery": 1,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "aa14d9e4-5790-5d94-a245-2ff9a70bf633"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konfidenzniveau interpretieren\n\nDu kannst jetzt Intervalle berechnen. Nun geht es darum, was das Niveau, etwa $95\\,\\%$, eigentlich aussagt. Dabei führt die naheliegende Deutung leicht in die Irre.\n\n**Ein Intervall für jede Gruppe**\n\nIn einem Modell ist der Anteil der Mitglieder mit Gästekarte bekannt. Von $240$ unabhängigen Zufallsgruppen berechnet jede ein Intervall zum Niveau $95\\,\\%$. Nur $224$ der Intervalle enthalten den bekannten Anteil.\n\n1. Widerspricht das dem Niveau? Begründe.\n2. Beschreibe, wie ein höheres Niveau die Intervalle aus denselben Daten verändert.\n\nSchreib ruhig deine erste Überlegung auf. Wenn du lieber zuerst eine Erklärung mit einem Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 118
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "77d607e0-0244-55ca-ba0f-214baa94b8de"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Heute hast du **„Konfidenzintervalle für Wahrscheinlichkeiten berechnen“** abgeschlossen, und das ist gespeichert.\n\n**„Konfidenzniveau interpretieren“** bleibt offen. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“.\n\nBis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konfidenzniveau interpretieren\n\nEs geht darum, was die „95 %“ bei einem Konfidenzintervall eigentlich aussagen und was nicht.\n\n**Ein Beispiel:** Ein Verein befragt eine Zufallsstichprobe seiner Mitglieder, ob sie ein neues Angebot befürworten. Aus den Antworten ergibt sich zum Konfidenzniveau 95 % das Intervall [0,48; 0,60] für den wahren Anteil p. Daraufhin sagt jemand:\n\n> „Mit 95 % Wahrscheinlichkeit liegt p zwischen 0,48 und 0,60.“\n\n**Was hältst du von dieser Aussage, und worauf beziehen sich die 95 % deiner Meinung nach?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "77d607e0-0244-55ca-ba0f-214baa94b8de"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Aussage stimmt so nicht ganz, weil p ein fester, nur unbekannter Wert ist und deshalb entweder im Intervall [0,48; 0,60] liegt oder nicht. Die 95 % beziehen sich, glaube ich, auf das Verfahren: Wenn man viele Stichproben zieht und jedes Mal so ein Intervall berechnet, enthalten ungefähr 95 % dieser Intervalle das wahre p.",
+   "coach": [
+    "Das ist schon sehr gut, und du hast den Kern getroffen:\n\n- **p ist fest.** Auch die Grenzen 0,48 und 0,60 stehen nach der Befragung fest. Das Intervall enthält p also oder eben nicht, auch wenn wir nicht wissen, welcher Fall vorliegt.\n- **Die 95 % beschreiben das Verfahren.** Bei vielen unabhängigen Stichproben enthalten ungefähr 95 % der so berechneten Intervalle das wahre p.\n\nJetzt wende das auf eine neue Situation an:\n\n**Ein Intervall für jede Gruppe**\n\nIn einem Modell ist der Anteil der Mitglieder mit Gästekarte bekannt. Von 240 unabhängigen Zufallsgruppen berechnet jede ein Intervall zum Niveau 95 %. Nur 224 der Intervalle enthalten den bekannten Anteil.\n\n1. Widerspricht das dem Niveau? Begründe.\n2. Wie verändern sich die Intervalle, wenn man aus denselben Daten ein höheres Niveau verwendet, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Widerspruch?**\nErwartet werden 0,95 · 240 = 228 Intervalle, die den Anteil enthalten. Beobachtet wurden 224, also 224/240 ≈ 93,3 %.\n\nDas widerspricht dem Niveau nicht. 95 % ist eine Wahrscheinlichkeit für das Verfahren und keine feste Quote, die in jeder Serie genau erfüllt sein muss. Die Anzahl X der „Treffer-Intervalle“ ist zufällig. Wenn jedes Intervall mit p = 0,95 trifft und die Gruppen unabhängig sind, ist X binomialverteilt mit n = 240:\n\n- μ = 240 · 0,95 = 228\n- σ = √(240 · 0,95 · 0,05) = √11,4 ≈ 3,38\n\nDie Abweichung ist 228 − 224 = 4, also etwa 1,2σ. Das liegt innerhalb von μ ± 1,96σ ≈ [221,4; 234,6] und ist damit eine normale Zufallsschwankung.\n\n**2. Höheres Niveau**\nDie Intervalle werden breiter. Die Daten und damit h und n bleiben gleich, aber der Faktor z wird größer, zum Beispiel 2,58 bei 99 % statt 1,96 bei 95 %. Damit das Verfahren öfter den wahren Anteil erfasst, muss jedes Intervall mehr Werte abdecken. Man gewinnt also an Sicherheit und verliert an Genauigkeit.",
+   "coach": [
+    "Beides ist richtig und sauber begründet. Du hast die erwartete von der beobachteten Überdeckung getrennt und mit σ gezeigt, dass 224 statt 228 eine normale Schwankung ist. Auch die Abwägung stimmt: Ein höheres Niveau bringt mehr Sicherheit, aber ein ungenaueres Intervall.\n\nEin Aspekt fehlt noch. Zwei Vereine führen Zufallsumfragen durch, und beide werten zum Niveau 95 % aus. Beide messen denselben Anteil h = 0,54:\n\n- Verein A erhält das Intervall [0,44; 0,64].\n- Verein B erhält das Intervall [0,49; 0,59].\n\n**Wie ist dieser Unterschied zu erklären, und was lässt sich über die beiden Stichprobenumfänge sagen, möglichst auch quantitativ? Ist das Intervall von B deshalb „sicherer“, also eher ein Treffer als das von A?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Erklärung des Unterschieds:** Beide haben dasselbe h = 0,54 und dasselbe Niveau (z = 1,96). Die Breite kann sich dann nur durch den Stichprobenumfang n unterscheiden. B hat das schmalere Intervall, also mehr Mitglieder befragt.\n\n**Quantitativ:** Ich nehme an, dass die Intervalle mit der Näherung h ± 1,96 · √(h(1−h)/n) berechnet wurden.\n\n- Halbe Breite von A: 0,10\n- Halbe Breite von B: 0,05\n\nDie halbe Breite ist proportional zu 1/√n. Halb so breit heißt also, dass n viermal so groß ist: n_B ≈ 4 · n_A.\n\nNach n umgestellt ist n = 1,96² · h(1−h) / e², mit h(1−h) = 0,54 · 0,46 = 0,2484:\n\n- n_A ≈ 3,8416 · 0,2484 / 0,01 ≈ 95\n- n_B ≈ 3,8416 · 0,2484 / 0,0025 ≈ 382\n\nProbe: 1,96 · √(0,2484/95) ≈ 0,100 und 1,96 · √(0,2484/382) ≈ 0,050. Das passt. Weil die Grenzen gerundet sind, sind das nur ungefähre Werte.\n\n**Ist B „sicherer“?** Nein. Beide Intervalle wurden mit 95 % berechnet, also mit einem Verfahren, das gleich oft trifft (näherungsweise). B ist **genauer**, aber nicht sicherer. Ob ein einzelnes Intervall den wahren Anteil enthält, weiß man bei keinem von beiden. Der größere Stichprobenumfang macht das Intervall schmaler und erhöht nicht die Trefferquote.",
+   "coach": [
+    "Stark gelöst: **„Konfidenzniveau interpretieren“ beherrschst du aus meiner Sicht, und der Erfolg ist gespeichert.**\n\n- Die viermal so große Stichprobe bei halber Breite stimmt, ebenso die Werte von etwa 95 und 382. In der Praxis würde man sie als grobe Größenordnung lesen, weil die Grenzen gerundet sind.\n- Ganz wichtig ist deine Unterscheidung: **B ist genauer, aber nicht sicherer.** Die Breite hängt hier von n ab, die Trefferquote des Verfahrens vom Niveau.\n\nAls Nächstes schlage ich **„Konfidenzintervalle im Kontext interpretieren“** vor. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum Konfidenzniveau?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aa14d9e4-5790-5d94-a245-2ff9a70bf633",
+      "savedMastery": 1,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5c9ac68c-3928-518c-bbe0-e044667035a6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konfidenzintervalle im Kontext interpretieren\n\nJetzt geht es darum, was ein fertiges Intervall über eine konkrete Frage aussagt und für wen.\n\n**Für wen gilt der Schätzbereich?**\n\nEin Verein befragt nur zufällig ausgewählte Mitglieder seiner Jugendgruppe. Alle antworten. Für den Anteil, der längere Öffnungszeiten wünscht, erhält er das Intervall [0,54; 0,66].\n\n1. Beurteile die Aussage „Mehr als die Hälfte wünscht längere Öffnungszeiten“ einmal für die Jugendgruppe und einmal für alle Mitglieder.\n2. Ein Vorstandsmitglied sagt: „Damit ist bewiesen, dass genau 60 % der Jugendlichen längere Zeiten wollen.“ Ein anderes sagt: „54 % bis 66 % der Jugendlichen wünschen sich die Verlängerung mehr oder weniger stark.“ Was ist an diesen Deutungen falsch, und wie wäre es richtig?\n3. Jemand schlägt vor: „Befragen wir einfach viermal so viele aus der Jugendgruppe, dann können wir für den ganzen Verein sprechen.“ Was meinst du dazu?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 120
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "77d607e0-0244-55ca-ba0f-214baa94b8de"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. „Mehr als die Hälfte wünscht längere Öffnungszeiten“**\n\n- **Jugendgruppe:** Die Aussage wird durch die Daten gestützt. Das ganze Intervall [0,54; 0,66] liegt über 0,5, also sind alle mit den Daten verträglichen Anteile größer als die Hälfte. Bewiesen ist es aber nicht, weil das Verfahren auch mal danebenliegen kann.\n- **Alle Mitglieder:** Dafür lässt sich nichts folgern. Befragt wurden nur Jugendliche, also ist es keine Zufallsstichprobe aller Mitglieder. Erwachsene könnten ganz anders denken, z. B. weil sie zu anderen Zeiten kommen.\n\n**2. Die beiden Deutungen**\n\n- **„Genau 60 % ist bewiesen“:** 0,6 ist die Mitte des Intervalls und damit der Anteil h in der Stichprobe. Der Anteil p in der ganzen Jugendgruppe ist unbekannt und kann davon abweichen.\n- **„54 % bis 66 % wünschen es sich mehr oder weniger stark“:** Das Intervall sagt nichts darüber, wie stark sich jemand etwas wünscht. Es gibt auch nicht an, dass 54 % sicher dafür sind und weitere 12 % nur ein bisschen. Die Spanne beschreibt die Unsicherheit über *einen* Anteil.\n- **Richtig:** „Der Anteil der Jugendlichen, die längere Öffnungszeiten wünschen, liegt nach dieser Schätzung plausibel zwischen 54 % und 66 %. Das Intervall stammt aus einem Verfahren, das bei vielen Stichproben im gewählten Niveau (z. B. 95 %) den wahren Anteil erfasst.“\n\n**3. Viermal so viele Jugendliche befragen**\n\nDas hilft nicht, um für den ganzen Verein zu sprechen. Das Intervall würde etwa halb so breit (bei gleichem h ungefähr [0,57; 0,63]), die Schätzung also genauer, aber immer noch nur für die Jugendgruppe. Für den ganzen Verein braucht man eine Zufallsstichprobe aus allen Mitgliedern.",
+   "coach": [
+    "Alle drei Punkte stimmen: **„Konfidenzintervalle im Kontext interpretieren“ beherrschst du aus meiner Sicht, und der Erfolg ist gespeichert.**\n\n- Du hast klar getrennt: Für die Jugendgruppe stützen die Daten die Aussage (ohne Beweis), für den ganzen Verein folgt daraus nichts.\n- Du hast auch gesehen, dass mehr Befragte aus derselben Gruppe die Genauigkeit erhöhen, aber nicht die Reichweite.\n- Eine kleine Feinheit: Dass h genau in der Mitte liegt, gilt für die Näherung h ± z · √(h(1−h)/n). Löst man die Abstandsbedingung nach p auf, liegt die Mitte nur ungefähr bei h.\n\nAls Nächstes schlage ich **„Lesen am Abend“** vor. Das ist eine **Prüfungsaufgabe**: Du rekonstruierst Umfragedaten und prüfst, was veröffentlichte Intervalle aussagen. Du bearbeitest sie allein, ohne Hinweise, und gibst einmal alles zusammen ab.\n\nIst es okay, damit weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c9ac68c-3928-518c-bbe0-e044667035a6",
+      "savedMastery": 1,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "343d332a-6b6b-570f-908f-6d7b24f58268"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lesen am Abend\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nEin Verein fragt nach dem Lesen am Vorabend. Er zieht unabhängig mit Zurücklegen, jeder Name auf der jeweiligen Liste hat die gleiche Chance und alle antworten mit Ja oder Nein. Zum Niveau $95\\,\\%$ gehört der Faktor $1{,}96$, zum Niveau $98{,}76\\,\\%$ der Faktor $2{,}50$.\n\n**A.** Ein Bericht nennt die Ränder seines symmetrischen Intervalls uneinheitlich: den einen als Nein-Anteil $0{,}12864$, den anderen als Ja-Anteil $0{,}80864$. Er verwendete das Niveau $95\\,\\%$ und den beobachteten Anteil unter der Wurzel. Rekonstruiere den Umfang der Befragung aus diesen ungerundeten Grenzen. Wie groß war der beobachtete Anteil für **Ja**?\n\n**B.** In einer anderen Befragung antworten $77$ von $275$ Personen mit Ja. Zwei Vermutungen zum wahren Ja-Anteil lauten $0{,}213$ und $0{,}347$. Bestimme zum Niveau $98{,}76\\,\\%$ den ganzen Bereich der Trefferwahrscheinlichkeiten, deren Prognoseintervall den beobachteten Anteil enthält. Entscheide damit, welche Vermutung passt.\n\n**C.** In einem Probelauf mit bekanntem Ja-Anteil archiviert die Redaktion nur die Intervalle, die diesen Anteil enthalten. „Das Archiv zeigt, dass der wahre Anteil mit $95\\,\\%$ Wahrscheinlichkeit im fertigen Intervall einer echten Umfrage liegt.“ Prüfe diese Deutung und erkläre dabei, was das Niveau $95\\,\\%$ aussagt. Welche Berichte müsste die Redaktion für eine Prüfung des Niveaus zählen und warum? Wie kann eine echte Umfrage ein höheres Niveau bekommen, ohne dass ihr Intervall breiter wird?\n\n**D.** Für einen weiteren Bericht wurden nur Namen aus dem Lesekreis gezogen. Ihm gehört ein Fünftel der Vereinsmitglieder an. Das Intervall für Ja reicht gerundet von $0{,}67$ bis $0{,}73$. „Der Bereich erfasst fast alle Befragten und zeigt deshalb, dass im ganzen Verein eine Mehrheit gestern Abend gelesen hat.“ Was schätzt der Bereich tatsächlich? Prüfe den Schluss auf eine Vereinsmehrheit. Nimm für den Kreis den Anteil $0{,}70$ an: Wie groß müsste der Ja-Anteil außerhalb des Kreises sein, damit im ganzen Verein mehr als die Hälfte gelesen hat?\n\n---\n\nSchick deine Lösung mit Rechenweg und Begründungen, getippt oder als gut lesbares Foto."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 122
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "77d607e0-0244-55ca-ba0f-214baa94b8de"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A. Umfang und Ja-Anteil**\n\nZuerst rechne ich beide Ränder auf Ja um. Ein Nein-Anteil von 0,12864 entspricht einem Ja-Anteil von 1 − 0,12864 = 0,87136. Das Ja-Intervall ist also [0,80864; 0,87136].\n\n- Mitte: h = (0,80864 + 0,87136)/2 = **0,84**\n- Halbe Breite: e = (0,87136 − 0,80864)/2 = 0,03136\n\nAus 1,96 · √(h(1−h)/n) = 0,03136 folgt √(0,1344/n) = 0,016, also n = 0,1344/0,000256 = **525**.\n\nProbe: 0,84 · 525 = 441 ist eine ganze Zahl.\n\n**B. Verträgliche Trefferwahrscheinlichkeiten**\n\nh = 77/275 = 0,28. Gesucht sind alle p mit |0,28 − p| ≤ 2,5 · √(p(1−p)/275).\n\n- Quadrieren: (0,28 − p)² ≤ p(1−p)/44, da 6,25/275 = 1/44\n- Umformen: 45p² − 25,64p + 3,4496 ≤ 0\n- Nullstellen: p = (25,64 ± 6,04)/90, also p₁ ≈ 0,2178 und p₂ = 0,352\n\nDer Bereich ist also etwa **[0,218; 0,352]**.\n\n**0,347 passt** zu den Daten, **0,213 nicht**. Passen heißt aber nicht, dass 0,347 bewiesen ist.\n\nDie Näherung mit h unter der Wurzel ergäbe etwa [0,212; 0,348] und würde fälschlich auch 0,213 einschließen. Deshalb habe ich die Bedingung nach p aufgelöst. Die Normalnäherung ist vertretbar, weil n·p·(1−p) an den Rändern deutlich über 9 liegt.\n\n**C. Das Archiv**\n\nDie Deutung ist falsch. Im Archiv liegen nur Treffer, weil die anderen Intervalle aussortiert wurden. Dort enthalten also 100 % den Anteil, ganz gleich, wie gut das Verfahren ist. Über das Niveau zeigt das nichts.\n\nDie 95 % sagen: Zieht man viele Stichproben und berechnet jedes Mal ein Intervall, dann enthalten auf lange Sicht etwa 95 % dieser Intervalle den wahren Anteil (näherungsweise). Bei einem fertigen Intervall einer echten Umfrage ist p fest und liegt drin oder nicht.\n\nFür eine Prüfung muss die Redaktion **alle** Berichte aus den Probeläufen zählen, Treffer und Fehlschläge, und den Anteil der Treffer bilden. Ohne die Fehlschläge fehlt die richtige Gesamtzahl. Kleine Abweichungen von 95 % sind dabei durch Zufall normal.\n\nEin höheres Niveau ohne breiteres Intervall erreicht man mit **mehr Befragten**. z wird größer, also muss auch √n mindestens im gleichen Verhältnis wachsen. Von 95 % auf 98,76 % braucht man bei gleichem h etwa (2,50/1,96)² ≈ 1,63-mal so viele, also rund 63 % mehr.\n\n**D. Lesekreis**\n\nDer Bereich [0,67; 0,73] schätzt den **Anteil der Ja-Antworten im Lesekreis**, denn nur dort wurde gezogen.\n\n„Erfasst fast alle Befragten“ ist falsch. Das Intervall enthält keine Personen, sondern mögliche Werte für einen Anteil. Auch der Schluss auf den ganzen Verein ist nicht zulässig, weil die übrigen vier Fünftel keine Chance hatten, gezogen zu werden. Außerdem lesen Mitglieder eines Lesekreises vermutlich häufiger als andere.\n\nMit q als Ja-Anteil außerhalb des Kreises gilt:\n\n0,2 · 0,70 + 0,8 · q > 0,5\n0,8 · q > 0,36\n**q > 0,45**\n\nAußerhalb des Kreises müssten also mehr als 45 % gelesen haben. Darüber sagen die Daten nichts. Bei q = 0,30 wären es im ganzen Verein zum Beispiel nur 0,14 + 0,24 = 38 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (Bestehensgrenze: 10). Der Erfolg ist gespeichert, und aus meiner Sicht hast du „Lesen am Abend“ gemeistert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Ränder auf Ja umgerechnet, n = 525 und h = 0,84 richtig |\n| **B** | 3 / 3 | Ganzen Bereich [0,218; 0,352] durch Auflösen nach p bestimmt und beide Vermutungen richtig eingeordnet |\n| **C** | 3 / 3 | Deutung zurückgewiesen, Niveau über alle Stichproben erklärt und mehr Befragte als Ausgleich genannt |\n| **D** | 3 / 3 | Schätzbereich auf den Lesekreis beschränkt, Mehrheitsschluss widerlegt, q > 0,45 berechnet |\n\n**Zum Vergleich mit der Musterlösung:**\n\n- **A:** Dort wird mit dem Nein-Anteil 0,16 gerechnet, du hast mit dem Ja-Anteil 0,84 gerechnet. Beides ist gleichwertig, weil h(1−h) gleich bleibt.\n- **B:** Die exakten Grenzen sind 49/225 und 44/125. Die beiden Vermutungen liegen gleich weit von 0,28 entfernt, trotzdem passt nur 0,347. Der Bereich liegt also nicht symmetrisch um h. Dein Vergleich mit der Näherung zeigt gut, warum das hier entscheidend ist.\n- **D:** Deine Vermutung, dass Lesekreismitglieder häufiger lesen, ist plausibel, aber durch die Daten nicht belegt. Dein Argument braucht sie auch nicht, denn die fehlende Auswahlchance genügt.\n\nAls Nächstes steht **„Konfidenzdiagramme deuten“** an. Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+      "expectedStateVersion": 122,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "343d332a-6b6b-570f-908f-6d7b24f58268",
+      "savedMastery": 1,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "77d607e0-0244-55ca-ba0f-214baa94b8de"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konfidenzdiagramme deuten (LK)\n\nEin Konfidenzdiagramm zeigt viele Intervalle in einem Bild:\n\n- **Waagerecht** steht die mögliche Trefferwahrscheinlichkeit p, **senkrecht** ein möglicher beobachteter Anteil h.\n- Ein Punkt (p, h) gehört zum Bereich, wenn |h − p| ≤ c · √(p(1−p)/n).\n- Die beiden Randkurven bilden zusammen eine **schräg liegende Ellipse** um die Gerade h = p.\n\n**Aufgabe: Eine Höhe, zwei Senkrechte**\n\nFür n = 144 und c = 1,96 gilt in einem solchen Diagramm:\n\n| senkrechter Schnitt bei | unterer Rand h | oberer Rand h |\n|---|---|---|\n| p = 0,24 | 0,1702 | 0,3098 |\n| p = 0,50 | 0,4183 | 0,5817 |\n\nVon 144 unabhängig ausgewählten Fahrgästen haben 44 eine Monatskarte.\n\n1. Welcher der beiden Anteile p ist mit der Zählung verträglich? Erkläre, wie du im Diagramm liest.\n2. Reichen die Angaben, um beide Grenzen des Konfidenzintervalls zu bestimmen? Wie würdest du sie im Diagramm finden?\n3. Eine zweite Zählung hat n = 324 und verwendet c = 2,5. Ist ihre Ellipse enger oder weiter als die erste? Was bedeutet das für die Aussagekraft bei gleichem beobachtetem Anteil?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 124
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 124,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+      "expectedStateVersion": 124,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77d607e0-0244-55ca-ba0f-214baa94b8de",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.6
+   }
+  }
+ ]
+}

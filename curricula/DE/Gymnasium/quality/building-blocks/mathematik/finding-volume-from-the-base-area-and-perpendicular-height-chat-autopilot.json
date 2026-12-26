@@ -1,0 +1,1067 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "6fe35179-c06b-5ea8-ad78-d329c299849e",
+ "label": "finding-volume-from-the-base-area-and-perpendicular-height",
+ "title": "Volumen aus einer Grundfläche und dem Lot bestimmen",
+ "taskId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+ "contentSha256": "sha256:ac14548fc6545e87c41cec884fa431b7fd9e41955b385f96efdfccad3f82725f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 42,
+   "firstGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+   "chosenBy": "backend",
+   "startedInTurn": 41
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+     "completed": true,
+     "turn": 45,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+     "completed": true,
+     "turn": 48,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+     "completed": true,
+     "turn": 53,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+     "completed": true,
+     "turn": 56,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 49,
+   "conversation": 7,
+   "stoppedAtGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 50,
+   "newLearningSession": true,
+   "resumedAtGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:419a38aa5b626621795cee0fd0928a85dd115a02059b74f5909946f4cfd53bdb",
+    "rubricRevision": "sha256:b5889d41ede08dbdabf1bb8f54cf6d82742c7218519d0fbeab35125860d69b14",
+    "fingerprint": "sha256:f69b94a59d3fb0a2440408d8fc42e60c720b375ca5909a0792d22128ef6690a7",
+    "passedAt": "2026-12-25T20:27:23.733384Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 57,
+   "taskCoverage": 1,
+   "handedInTurn": 58,
+   "evaluatedInTurn": 58,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 58,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 58,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:419a38aa5b626621795cee0fd0928a85dd115a02059b74f5909946f4cfd53bdb",
+    "rubricRevision": "sha256:b5889d41ede08dbdabf1bb8f54cf6d82742c7218519d0fbeab35125860d69b14",
+    "fingerprint": "sha256:f69b94a59d3fb0a2440408d8fc42e60c720b375ca5909a0792d22128ef6690a7",
+    "passedAt": "2026-12-25T20:27:23.733384Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+   "toTitle": "Pyramidenvolumen und Volumenänderung bei Streckung untersuchen",
+   "to": {
+    "outside": true
+   },
+   "turn": 58,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 41,
+   "goalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 53,
+   "goalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:23:36.374Z",
+   "endedAt": "2026-12-25T20:25:29.308Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:25:29.834Z",
+   "endedAt": "2026-12-25T20:27:28.704Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d8e56cfc-a58d-5529-ab9f-e5187e31dd34": "Flächeninhalte in räumlichen Sachzusammenhängen berechnen",
+  "1e77bb2f-0cd6-5961-b0fb-230317c73fce": "Volumen von Prismen aus Grundfläche und Höhe bestimmen",
+  "288633c1-f61c-5b48-af7e-a80357f96cad": "Volumen von Pyramiden aus Grundfläche und Höhe bestimmen",
+  "e8237315-654e-5150-97de-49c4cb49b3d1": "Volumen von Kegeln aus Radius und Höhe bestimmen",
+  "85966197-40f6-59ed-9ce1-41b023fbc186": "Wie viel Raum schließt das Papiermodell ein?",
+  "1878f680-095c-511d-aaed-e98393f7fde9": "Pyramidenvolumen und Volumenänderung bei Streckung untersuchen",
+  "e3ea17c8-c0f4-545d-9893-5eb34aded719": "Die Lampe am Klappspiegel"
+ },
+ "cost": {
+  "coachUsd": 0.6255,
+  "learnerUsd": 0.185,
+  "totalUsd": 0.8105
+ },
+ "startedAt": "2026-12-25T20:23:36.374Z",
+ "finishedAt": "2026-12-25T20:27:28.704Z",
+ "transcript": [
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kürzester Faden**\n\nAm kürzesten ist der Weg entlang des Lots, die Marke ist also der Lotfußpunkt F.\n\nLot: x = (21 | 7 | 23) + t · (2 | −3 | 6)\n\nIn E: 2(21+2t) − 3(7−3t) + 6(23+6t) = 61\n159 + 49t = 61, also t = −2\n\n**Marke F(17 | 13 | 11)**\n\nAbstand zur Lampe: |t| · |n| = 2 · √(4+9+36) = 2 · 7 = **14 cm**\n\nDer Faden geht hin und zurück, also braucht man 28 cm. **27 cm reichen nicht** (es fehlt 1 cm).\n\nProbe: 34 − 39 + 66 = 61 ✓\n\n**B. Messung in negativer z-Richtung**\n\nPunkt: (21 | 7 | 23 − s)\n\n2·21 − 3·7 + 6(23 − s) = 61\n159 − 6s = 61, also s = 49/3\n\nMan misst **49/3 cm ≈ 16,33 cm**, also mehr als die 14 cm. Der getroffene Punkt ist G(21 | 7 | 20/3).\n\nBegründung: Sei Q ein beliebiger Punkt in E, der nicht F ist. PF steht senkrecht auf E und damit auch auf FQ, die in E liegt. Das Dreieck PFQ hat also bei F einen rechten Winkel. Nach Pythagoras gilt PQ² = PF² + FQ² > PF². PQ ist als Hypotenuse immer länger als PF.\n\n**C. Lampe bei L(24 | 9 | 23)**\n\nLot: x = (24 | 9 | 23) + t · (2 | −3 | 6)\n48 − 27 + 138 + 49t = 61, also 159 + 49t = 61 und t = −2\n\nLotfußpunkt F_L(20 | 15 | 11), Bildpunkt (t = −4): **P'(16 | 21 | −1)**\n\nNachweis:\n- LP' = (−8 | 12 | −24) = −4 · (2 | −3 | 6). Die Strecke ist also senkrecht zu E.\n- Mittelpunkt von LP': (20 | 15 | 11). In E: 40 − 45 + 66 = 61 ✓. Die Mitte liegt in der Ebene.\n\nDamit ist P' das Spiegelbild von L.\n\nWanderung des Lotfußpunkts: F_L − F = (3 | 2 | 0), Länge **√13 cm ≈ 3,61 cm**. Das ist dieselbe Verschiebung wie bei der Lampe, weil sie parallel zu E ist: (3 | 2 | 0) · (2 | −3 | 6) = 0.\n\n**D. Zweite Spiegelstellung**\n\nPR = R − P = (10 | −6 | 2) = 2 · (5 | −3 | 1), also n₂ = (5 | −3 | 1)\n\nDie Ebene steht senkrecht zu PR und geht durch die Mitte M(26 | 4 | 24):\n5·26 − 3·4 + 24 = 142\n\n**E₂: 5x − 3y + z = 142**\n\nMarke H(32 | 7 | 3):\n- in E: 64 − 21 + 18 = 61 ✓\n- in E₂: 160 − 21 + 3 = 142 ✓\n\n**H liegt in beiden Spiegelebenen.** Die Normalenvektoren sind keine Vielfachen voneinander, die Ebenen schneiden sich also in einer Geraden durch H. Um diese Gerade kann sich der Spiegel von der einen in die andere Stellung drehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden** (nötig waren 10). „Die Lampe am Klappspiegel“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kürzester Faden | 3/3 | Marke als Lotfußpunkt $F(17\\mid13\\mid11)$, Abstand 14 cm, und du hast an Hin- und Rückweg gedacht: 28 cm > 27 cm. |\n| **B** Achsenweg | 3/3 | $\\tfrac{49}{3}$ cm berechnet und mit Pythagoras für *jeden* Punkt $Q\\neq F$ in $E$ begründet, nicht nur durch den Vergleich zweier Zahlen. |\n| **C** Versetzte Lampe | 3/3 | $P'(16\\mid21\\mid-1)$, senkrechte Richtung **und** Mittelpunkt in $E$ nachgewiesen, Wanderung $\\sqrt{13}$ cm. |\n| **D** Zweite Stellung | 3/3 | $5x-3y+z=142$ als senkrecht halbierende Ebene hergeleitet, $H$ in beiden Ebenen geprüft. |\n\n**Im Vergleich zur Musterlösung** stimmen alle Ergebnisse überein. Zwei Dinge hast du zusätzlich gezeigt:\n- **C:** Der Lotfußpunkt wandert genauso wie die Lampe, weil die Verschiebung $(3\\mid2\\mid0)$ parallel zu $E$ ist.\n- **D:** Die beiden Ebenen sind nicht parallel und schneiden sich in einer Geraden durch $H$, also einer möglichen Drehachse.\n\nZu **B** noch ein Gedanke aus der Musterlösung: Der Achsenweg ist länger, weil er *schräg* zum Lot verläuft und deshalb bei einem anderen Punkt als $F$ auf den Spiegel trifft.\n\nAls Nächstes käme **„Flächeninhalte in räumlichen Sachzusammenhängen berechnen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Flächeninhalte in räumlichen Sachzusammenhängen berechnen\n\nEs geht darum, wie viel Material eine schräg im Raum liegende Fläche braucht, etwa eine Zeltwand. Die Grundidee:\n\n- **Parallelogramm:** Fläche = Grundseite · Höhe\n- **Dreieck:** die Hälfte davon\n- **Höhe:** der Abstand **senkrecht** zur Grundseite. Das ist meist weder die zweite Seite noch die Höhe über dem Boden.\n\n**Deine Aufgabe: Stoff für ein schräges Parallelogramm**\n\nEin ebenes Stück Zeltstoff ist ein Parallelogramm. Von der Ecke $A(9\\mid 4\\mid 13)$ führen Seiten nach $B(13\\mid 8\\mid 15)$ und $D(10\\mid 8\\mid 12)$. Die Koordinaten sind in Dezimetern angegeben.\n\nWie viele Quadratdezimeter Stoff brauchst du ohne Nahtzugabe? Begründe, wie du die Höhe wählst.\n\nProbier es einfach, auch ein erster Ansatz reicht. Wenn dir das Lot auf eine Gerade noch neu ist oder du an diesem Ziel schon gearbeitet hast, sag es mir. Dann erkläre ich es dir zuerst an einem Beispiel oder knüpfe an deinen Stand an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e8237315-654e-5150-97de-49c4cb49b3d1"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme AB als Grundseite. Die Höhe ist dann der Abstand von D zur Geraden AB, also das Lot von D auf diese Gerade, weil die Höhe senkrecht zur Grundseite stehen muss.\n\n1. AB = B − A = (4 | 4 | 2), also |AB| = √36 = 6\n2. Lotfußpunkt F = A + t·AB mit (D − F)·AB = 0. AD = (1 | 4 | −1), also AD·AB = 4 + 16 − 2 = 18 und AB·AB = 36. Damit ist t = 0,5 und F(11 | 6 | 14).\n3. FD = D − F = (−1 | 2 | −2), also h = √9 = 3\n4. Fläche = 6 · 3 = 18\n\n**Man braucht 18 dm² Stoff.**\n\nProbe: FD·AB = −4 + 8 − 4 = 0, die Höhe steht also wirklich senkrecht. Außerdem ist h = 3 kürzer als die Seite |AD| = √18 ≈ 4,24, das passt.",
+   "coach": [
+    "**Alles richtig, 18 dm² stimmt.** Du hast die Grundseite gewählt, die Höhe über das Lot hergeleitet und begründet, warum sie senkrecht stehen muss. Auch die Probe mit dem Skalarprodukt und der Vergleich mit |AD| sind gut.\n\nZum Abschluss des Ziels fehlt noch, dass du eine Fläche selbst sinnvoll zerlegst und das Ergebnis für eine Entscheidung nutzt.\n\n**Neue Aufgabe: Sonnensegel**\n\nEin ebenes, viereckiges Sonnensegel hat der Reihe nach die Ecken $A(2\\mid 1\\mid 8)$, $B(7\\mid 3\\mid 12)$, $C(10\\mid 9\\mid 12)$ und $D(2\\mid 7\\mid 5)$, alle Angaben in Metern.\n\nIm Lager liegen noch 60 m² Stoff. Für Säume und Verschnitt werden 15 % auf die Segelfläche aufgeschlagen.\n\n**Reicht der Stoff?** Zerlege das Viereck geeignet und begründe deinen Weg. Von der Rollenbreite und der Form des Reststücks darfst du absehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zerlegung:** Ich teile das Viereck entlang der Diagonale AC in die Dreiecke ABC und ACD. So haben beide dieselbe Grundseite, und ich brauche nur zwei Lote auf eine Gerade.\n\n**Eben und richtig zerlegt?**\nAB = (5 | 2 | 4), AC = (8 | 8 | 4), AD = (0 | 6 | −3)\nAB × AC = (−24 | 12 | 24), und das Skalarprodukt mit AD ist 0 + 72 − 72 = 0. Die vier Punkte liegen also in einer Ebene.\n\n**Grundseite:** |AC| = √144 = 12\n\n**Höhe von B auf AC:**\nt = (AB·AC)/(AC·AC) = 72/144 = 0,5, also F₁(6 | 5 | 10)\nF₁B = (1 | −2 | 2), h₁ = 3\nFläche ABC = ½ · 12 · 3 = 18 m²\n\n**Höhe von D auf AC:**\nt = (AD·AC)/144 = 36/144 = 0,25, also F₂(4 | 3 | 9)\nF₂D = (−2 | 4 | −4), h₂ = 6\nFläche ACD = ½ · 12 · 6 = 36 m²\n\n**Kontrolle:** F₁B und F₂D stehen beide senkrecht auf AC (Skalarprodukt jeweils 0). Außerdem ist F₂D = −2 · F₁B, also liegen B und D auf verschiedenen Seiten der Diagonale. Die Dreiecke überlappen daher nicht und man darf die Flächen addieren.\n\n**Segelfläche:** 18 + 36 = 54 m²\n**Mit 15 % Aufschlag:** 54 · 1,15 = 62,1 m²\n\n**Entscheidung:** Der Stoff reicht **nicht**, denn 62,1 m² > 60 m². Es fehlen 2,1 m². Die reine Segelfläche würde zwar passen, aber mit Säumen und Verschnitt nicht mehr.",
+   "coach": [
+    "**Richtig und sehr sauber: Der Stoff reicht nicht, es fehlen 2,1 m².** Du hast geschickt zerlegt, weil beide Dreiecke die Grundseite AC teilen. Du hast auch geprüft, dass sich die Teile nicht überlappen, und das Ergebnis klar für die Entscheidung genutzt.\n\nNoch offen ist, ob du erkennst, wann man sich das Lotrechnen sparen kann, und wie es mit Lotfußpunkten außerhalb einer Seite aussieht. Dafür eine letzte, kürzere Aufgabe (alle Angaben in Metern).\n\n**Löse in beiden Teilen keine Gleichung für den Lotfußpunkt**, sondern nutze Eigenschaften der Figur und begründe sie.\n\n**a) Dreieckiges Fenster:** $P(3\\mid 1\\mid 7)$, $Q(7\\mid 5\\mid 9)$, $R(3\\mid 7\\mid 4)$\n\nWie groß ist die Glasfläche?\n\n**b) Viereckige Dachfläche:** $A(1\\mid 2\\mid 9)$, $B(5\\mid 6\\mid 11)$, $C(-1\\mid 6\\mid 5)$, $D(-3\\mid 4\\mid 4)$, Umlaufreihenfolge A, B, C, D\n\n1. Was für ein Viereck ist das, und wie groß ist die Fläche?\n2. Wo liegt der Fußpunkt des Lots von D auf die Gerade AB: auf der Seite AB oder außerhalb? Darfst du diesen Abstand trotzdem als Höhe verwenden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Dreieckiges Fenster**\n\nPQ = (4 | 4 | 2), also |PQ| = 6\nPR = (0 | 6 | −3), also |PR| = √45\nQR = (−4 | 2 | −5), also |QR| = √45\n\nDas Dreieck ist **gleichschenklig** (|PR| = |QR|). Deshalb trifft die Höhe von R die Grundseite PQ genau in der Mitte: M(5 | 3 | 8).\n\nMR = (−2 | 4 | −4), also h = 6\nKontrolle: MR · PQ = −8 + 16 − 8 = 0\n\n**Glasfläche:** ½ · 6 · 6 = **18 m²**\n\n**b) Dachfläche**\n\n**1. Art und Fläche**\n\nAB = (4 | 4 | 2) und DC = (2 | 2 | 1), also AB = 2 · DC. Die beiden Seiten sind parallel und gleich gerichtet, aber verschieden lang. Das Viereck ist also ein **Trapez** (und damit auch eben), mit |AB| = 6 und |DC| = 3.\n\nFür die Höhe schaue ich auf die Diagonale: AC = (−2 | 4 | −4), und AC · AB = −8 + 16 − 8 = 0. AC steht also senkrecht auf AB, und wegen der Parallelität auch auf DC. Damit ist AC selbst die Höhe: h = |AC| = 6.\n\n**Fläche:** ½ · (6 + 3) · 6 = **27 m²**\nKontrolle über die Zerlegung entlang AC: ½ · 6 · 6 + ½ · 3 · 6 = 18 + 9 = 27\n\n**2. Lotfußpunkt von D**\n\nDer Fußpunkt des Lots von C auf die Gerade AB ist A. D liegt von C aus um DC = ½ · AB \"zurück\", also ist sein Fußpunkt genauso weit vor A:\n\nF = A − DC = (−1 | 0 | 8) = A − ½ · AB\n\nF liegt damit **außerhalb der Seite AB**, auf ihrer Verlängerung über A hinaus.\n\nDen Abstand darf man trotzdem als Höhe verwenden. Die Höhe ist der Abstand zwischen den beiden parallelen Geraden AB und DC, und der ist überall gleich. Sie muss nur senkrecht auf der Geraden stehen, nicht auf der Seite selbst enden. Hier ist FD = (−2 | 4 | −4) = AC, also wieder 6 m.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, und ich habe das Ziel „Flächeninhalte in räumlichen Sachzusammenhängen berechnen“ als beherrscht gespeichert.**\n\n- **Fenster (18 m²):** Du hast die Gleichschenkligkeit erkannt und so die Höhe über die Mitte von PQ bekommen.\n- **Trapez (27 m²):** Die Parallelität hast du sauber nachgewiesen. Dass AC selbst schon die Höhe ist, war der entscheidende Kniff, und die Zerlegung bestätigt das Ergebnis.\n- **Lotfußpunkt außerhalb:** Deine Begründung trifft es. Die Höhe ist der Abstand der parallelen Geraden, der Fußpunkt muss nicht auf der Seite selbst liegen.\n\nAls Nächstes käme „Volumen von Prismen aus Grundfläche und Höhe bestimmen“. Dort brauchst du deine Flächen als Grundfläche.\n\nWollen wir weitermachen, oder hast du noch Fragen zu den Flächen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Prismen aus Grundfläche und Höhe bestimmen\n\nDie Formel $V = G \\cdot h$ kennst du vielleicht schon. Spannend ist, **warum** sie auch gilt, wenn das Prisma schief steht.\n\n**Deine Aufgabe: Zwei Ebenen eines Papiermodells**\n\nGrundfläche und Deckfläche eines schiefen Papierprismas liegen in den Ebenen\n$$x - 2y + 2z = 23 \\quad\\text{und}\\quad x - 2y + 2z = 62.$$\nDie Grundfläche misst $26\\,\\mathrm{cm}^2$, die Koordinaten sind in Zentimetern angegeben.\n\n1. Bestimme das Volumen.\n2. Erkläre, warum es keine Rolle spielt, wie weit der Deckel seitlich verschoben ist. Stell dir dazu das Prisma in dünne Schichten parallel zur Grundfläche zerschnitten vor.\n\nVersuch es gern direkt. Wenn du die Erklärung mit den Schichten lieber erst an einem Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumen**\n\nBeide Ebenen haben den Normalenvektor n = (1 | −2 | 2), sie sind also parallel. Es ist |n| = √(1 + 4 + 4) = 3.\n\nDie Höhe ist der senkrechte Abstand der Ebenen:\nh = |62 − 23| / 3 = 39 / 3 = **13 cm**\n\n**V = G · h = 26 · 13 = 338 cm³**\n\nProbe: P(23 | 0 | 0) liegt in der unteren Ebene. Gehe ich von dort senkrecht nach oben, also Q = P + t · n, dann gilt 23 + 9t = 62, also t = 13/3. Die Strecke ist 13/3 · 3 = 13 cm lang. Das passt.\n\n**2. Warum die seitliche Verschiebung egal ist**\n\nIch zerschneide das Prisma parallel zur Grundfläche in sehr dünne Schichten. Jeder Querschnitt ist eine Kopie der Grundfläche, nur verschoben, und hat deshalb immer 26 cm².\n\nSchiebe ich die Schichten wie einen schiefen Kartenstapel wieder gerade übereinander, ändert sich weder die Fläche noch die Dicke einer Schicht und auch nicht die Anzahl. Das Volumen bleibt also gleich, und aus dem schiefen Prisma wird ein gerades mit derselben Grundfläche und derselben Höhe. Das ist der Satz von Cavalieri.\n\nDie Treppenform aus endlich dicken Schichten ist nur eine Näherung, die aber immer genauer wird, je dünner die Schichten sind.\n\nWichtig ist, dass h senkrecht zu den Ebenen gemessen wird und nicht entlang der schrägen Seitenkante. Die Kante wird bei stärkerer Verschiebung länger, die Höhe bleibt 13 cm.",
+   "coach": [
+    "**Beides stimmt: V = 338 cm³.** Die Höhe als Ebenenabstand passt, und deine Schichtenerklärung trägt: Jeder Querschnitt hat dieselbe Fläche, also zählt nur die senkrechte Höhe.\n\nBisher war die Grundfläche vorgegeben. Jetzt liest du sie selbst ab, einmal aus Koordinaten und einmal aus einer Skizze.\n\n**a) Schiefes Dreiecksprisma** (Koordinaten in cm)\n\nDie Grundfläche ist das Dreieck $A(10\\mid 1\\mid 1)$, $B(14\\mid 5\\mid 3)$, $C(8\\mid 5\\mid -3)$. Die Deckelecke über $A$ ist $D(6\\mid 9\\mid 11)$.\n\nBestimme das Volumen.\n\n**b) Wassertrog**\n\nEin gerader Trog hat überall den gleichen trapezförmigen Querschnitt und ist 1,5 m lang:\n\n```\n    |<------- 40 cm ------->|\n    _________________________\n    \\           :           /\n     \\          : 30 cm    /\n      \\         :         /\n       \\________:________/\n        |<--- 20 cm --->|\n```\n\nWie viele Liter fasst er randvoll? Sag auch, was hier die Grundfläche und was die Höhe des Prismas ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Schiefes Dreiecksprisma**\n\n**Grundfläche:**\nAB = (4 | 4 | 2), AC = (−2 | 4 | −4)\nAB · AC = −8 + 16 − 8 = 0, also ist das Dreieck bei A rechtwinklig. Beide Katheten sind 6 cm lang.\nG = ½ · 6 · 6 = 18 cm²\n\n**Höhe:** Das ist der Abstand von D zur Ebene ABC, nicht die Länge der Kante AD.\nAB × AC = (−24 | 12 | 24), gekürzt n = (−2 | 1 | 2) mit |n| = 3\nAD = (−4 | 8 | 10)\nh = |AD · n| / |n| = (8 + 8 + 20) / 3 = 12 cm\n\n**Volumen:** V = 18 · 12 = **216 cm³**\n\nKontrolle: |AD| = √180 ≈ 13,4 cm ist länger als h = 12 cm. Das passt zu einem schiefen Prisma.\n\n**b) Wassertrog**\n\nDie **Grundfläche** des Prismas ist der trapezförmige Querschnitt, auch wenn er beim Trog nicht unten liegt, sondern an der Stirnseite. Die **Höhe** des Prismas ist die Troglänge von 1,5 m = 150 cm, weil sie senkrecht auf dem Querschnitt steht. Die 30 cm sind nur die Höhe des Trapezes.\n\nG = ½ · (40 + 20) · 30 = 900 cm²\nV = 900 · 150 = 135 000 cm³ = **135 Liter**\n\nÜberschlag: Im Mittel ist der Trog 30 cm breit, also 3 dm · 3 dm · 15 dm = 135 dm³. Das passt.",
+   "coach": [
+    "**Alles richtig: 216 cm³ und 135 Liter.** Das Ziel „Volumen von Prismen aus Grundfläche und Höhe bestimmen“ habe ich als beherrscht gespeichert.\n\n- **Dreiecksprisma:** Du hast den rechten Winkel erkannt und die Höhe als Abstand zur Grundebene bestimmt, nicht als Kantenlänge. Das ist die typische Falle.\n- **Trog:** Du hast die Grundfläche richtig an der Stirnseite gefunden, die Trapezhöhe von der Prismenhöhe getrennt und die Einheiten sauber umgerechnet.\n\nAls Nächstes käme „Volumen von Pyramiden aus Grundfläche und Höhe bestimmen“. Dort geht es vor allem darum, woher der Faktor ⅓ kommt.\n\nWollen wir weitermachen, oder hast du noch Fragen zu den Prismen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e77bb2f-0cd6-5961-b0fb-230317c73fce",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute gut gearbeitet: Die Ziele zu den Flächeninhalten im Raum und zum Prismenvolumen sind beide gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Pyramiden aus Grundfläche und Höhe bestimmen\n\nEs geht darum, wie viel Raum eine Pyramide einschließt, auch wenn sie schief im Raum liegt und du nur die Koordinaten ihrer Ecken kennst. Die Formel dafür ist $V=\\frac{G\\cdot h}{3}$. Spannend ist daran, woher das $\\frac{1}{3}$ kommt.\n\n**Zum Einstieg ein Gedankenexperiment:** Stell dir einen Würfel vor und wähle eine seiner Ecken als Spitze. Drei der sechs Quadratflächen berühren diese Ecke nicht. Jede dieser drei Flächen bildet zusammen mit der gewählten Ecke eine Pyramide.\n\n**Was vermutest du: Wie hängen diese drei Pyramiden mit dem ganzen Würfel zusammen, und was folgt daraus für das Volumen jeder einzelnen?**\n\nEine erste Idee reicht völlig. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast. Dann knüpfen wir dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e8237315-654e-5150-97de-49c4cb49b3d1"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung ist, dass die drei Pyramiden den Würfel genau ausfüllen, ohne sich zu überlappen, und alle gleich groß sind (man kann sie durch Drehen um die Raumdiagonale ineinander überführen). Dann hätte jede ein Drittel des Würfelvolumens, also $V=\\frac{a^3}{3}$, und das passt zu $\\frac{G\\cdot h}{3}$ mit $G=a^2$ und $h=a$.",
+   "coach": [
+    "Deine Vermutung stimmt. Die drei Pyramiden füllen den Würfel ohne Überlappung, und eine Drehung um 120° um die Raumdiagonale durch die gewählte Ecke führt sie ineinander über. Also hat jede das Volumen $\\frac{a^3}{3}$. Der Würfel ist dabei das Prisma mit derselben Grundfläche $a^2$ und derselben Höhe $a$.\n\nDer Würfel ist natürlich ein Spezialfall. Dasselbe Verhältnis von 1 : 3 zum Prisma mit gleicher Grundfläche und gleicher senkrechter Höhe gilt aber für **jede** Pyramide, und das darfst du ab jetzt benutzen.\n\n**Jetzt eine schiefe Pyramide** (Koordinaten in cm):\n\nDie Grundfläche ist das Dreieck $A(1\\mid 2\\mid 3)$, $B(5\\mid -2\\mid 5)$, $C(7\\mid 5\\mid -3)$. Die Spitze ist $S(7\\mid 8\\mid 12)$.\n\n1. Bestimme das Volumen der Pyramide.\n2. Gib an, welches Volumen das zugehörige Prisma hat, und beschreibe, welche Grundfläche und welche Höhe es mit der Pyramide gemeinsam hat.\n\nSchreib deinen Rechenweg mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumen der Pyramide**\n\nSpannvektoren der Grundfläche:\n$\\vec{AB}=(4\\mid -4\\mid 2)$, $\\vec{AC}=(6\\mid 3\\mid -6)$\n\nKreuzprodukt:\n$\\vec n=\\vec{AB}\\times\\vec{AC}=(18\\mid 36\\mid 36)=18\\cdot(1\\mid 2\\mid 2)$\n\nGrundfläche (Dreieck):\n$G=\\frac12|\\vec n|=\\frac12\\cdot 18\\cdot 3=27\\ \\text{cm}^2$\n\nDie Höhe ist der Abstand von $S$ zur Grundebene. Mit $\\vec{AS}=(6\\mid 6\\mid 9)$ und dem Einheitsnormalenvektor $\\frac13(1\\mid 2\\mid 2)$:\n$h=\\frac{|6\\cdot1+6\\cdot2+9\\cdot2|}{3}=\\frac{36}{3}=12\\ \\text{cm}$\n\nVolumen:\n$V=\\frac{G\\cdot h}{3}=\\frac{27\\cdot 12}{3}=108\\ \\text{cm}^3$\n\nProbe: $(1\\mid2\\mid2)$ steht senkrecht auf beiden Spannvektoren, denn $4-8+4=0$ und $6+6-12=0$. Außerdem ist $\\frac16|\\vec n\\cdot\\vec{AS}|=\\frac16(108+216+324)=108$. Das passt.\n\n**2. Zugehöriges Prisma**\n\nDas Prisma hat $V=G\\cdot h=27\\cdot 12=324\\ \\text{cm}^3$, also das Dreifache der Pyramide.\n\nGemeinsam mit der Pyramide hat es die Grundfläche, nämlich das Dreieck $ABC$ mit $27\\ \\text{cm}^2$, und die senkrechte Höhe von $12\\ \\text{cm}$, also den Abstand der Deckfläche zur Ebene durch $A$, $B$, $C$. Die Höhe ist nicht die Länge einer schrägen Kante wie $AS$. Das Prisma kann gerade oder schief sein, das Volumen bleibt gleich.",
+   "coach": [
+    "Das ist alles richtig, und sauber abgesichert: Grundfläche, Lothöhe, Volumen und der Vergleich mit dem Prisma stimmen. Gut ist auch, dass du die Höhe klar von der schrägen Kante $AS$ unterschieden hast.\n\nEs fehlt noch die umgekehrte Richtung, also vom Volumen zurück zur Lage der Spitze:\n\n**Die Spitze eines Papierdachs versetzen**\n\nEin pyramidenförmiges Papierdach soll $234\\ \\text{cm}^3$ einschließen. Seine Grundfläche von $39\\ \\text{cm}^2$ liegt in der Ebene $x+2y+2z=64$. Die Spitze soll auf dem Lot durch $F(14\\mid 13\\mid 12)$ liegen, und zwar auf der Seite mit kleinerem $y$. Alle Koordinaten sind in Zentimetern.\n\n**Bestimme die Spitze und erkläre, welche Rolle das entsprechende Prisma in deiner Rechnung spielt.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Höhe über das Prisma:**\nDas Prisma mit derselben Grundfläche und Höhe hat das dreifache Volumen der Pyramide:\n$V_{\\text{Prisma}}=3\\cdot 234=702\\ \\text{cm}^3$\n\nBeim Prisma gilt $V=G\\cdot h$, also:\n$h=\\frac{702}{39}=18\\ \\text{cm}$\n\nDas Prisma ist damit der Zwischenschritt: Es macht aus der Pyramidenformel die einfache Gleichung $G\\cdot h=702$. Die Höhe ist dabei senkrecht zur Grundebene gemessen.\n\n**Lage der Spitze:**\n$F$ liegt in der Ebene, denn $14+26+24=64$. Das Lot hat die Richtung des Normalenvektors $(1\\mid2\\mid2)$ mit der Länge $3$. Der Einheitsvektor ist also $\\frac13(1\\mid2\\mid2)$.\n\n$\\vec{OS}=\\vec{OF}\\pm 18\\cdot\\frac13\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}=\\begin{pmatrix}14\\\\13\\\\12\\end{pmatrix}\\pm\\begin{pmatrix}6\\\\12\\\\12\\end{pmatrix}$\n\nDas ergibt $(20\\mid25\\mid24)$ oder $(8\\mid1\\mid0)$. Auf der Seite mit kleinerem $y$ liegt\n$$S(8\\mid 1\\mid 0)$$\n\n**Probe:** Der Abstand von $S$ zur Ebene ist $\\frac{|8+2+0-64|}{3}=\\frac{54}{3}=18$. Damit ist $V=\\frac{39\\cdot 18}{3}=234\\ \\text{cm}^3$. Das passt.",
+   "coach": [
+    "Alles richtig. Du hast die Höhe mit $h=18\\ \\text{cm}$ über das Prisma hergeleitet, von den beiden möglichen Punkten den mit kleinerem $y$ gewählt, $S(8\\mid 1\\mid 0)$, und die Probe bestätigt es.\n\n**Meiner Einschätzung nach beherrschst du das Lernziel zum Pyramidenvolumen, und das ist jetzt gespeichert.** Du hast das $\\frac13$ am Würfel und im Vergleich mit dem Prisma gedeutet, das Volumen einer schiefen Pyramide aus Koordinaten bestimmt und vom Volumen zurück auf die Spitze geschlossen.\n\nAls Nächstes käme **„Volumen von Kegeln aus Radius und Höhe bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Pyramide?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "288633c1-f61c-5b48-af7e-a80357f96cad",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Kegeln aus Radius und Höhe bestimmen\n\nJetzt wird aus der eckigen Grundfläche ein Kreis. Damit kannst du zum Beispiel ausrechnen, wie viel Raum eine kegelförmige Zeltspitze einschließt, selbst wenn sie schief steht und nur Koordinaten gegeben sind.\n\nDie Formel ist $V=\\frac{\\pi r^2 h}{3}$. Beim Kegel kannst du aber nicht einfach einen Würfel zerlegen wie vorhin.\n\n**Deine Idee ist gefragt: Wie könntest du mit dem, was du jetzt über Pyramiden weißt, begründen, dass ein Kegel genau ein Drittel des Zylinders mit gleichem Radius und gleicher Höhe fasst?**\n\nEine grobe Vorstellung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Ich lege in den Grundkreis ein regelmäßiges Vieleck und verbinde seine Ecken mit der Spitze. Dann entsteht eine Pyramide mit $V=\\frac{G_n\\cdot h}{3}$, also genau ein Drittel des Prismas über demselben Vieleck. Lässt man die Eckenzahl $n$ immer größer werden, nähert sich $G_n$ der Kreisfläche $\\pi r^2$. Aus den Pyramiden wird der Kegel und aus den Prismen der Zylinder, und das Verhältnis 1 : 3 bleibt dabei erhalten, also $V=\\frac{\\pi r^2 h}{3}$.",
+   "coach": [
+    "Deine Begründung trägt. Für jedes $n$ gilt das Verhältnis 1 : 3 zwischen Pyramide und Prisma. Weil sich beide Volumina mit wachsendem $n$ dem Kegel und dem Zylinder nähern, bleibt es auch im Grenzfall erhalten.\n\nJetzt wende das auf Koordinaten an:\n\n**Eine schiefe Zeltspitze**\n\nEin kegelförmiges Zelt hat seinen Grundkreis in der Ebene $5y+12z=120$. Der Mittelpunkt ist $M(14\\mid 12\\mid 5)$, ein Randpunkt ist $R(25\\mid 12\\mid 5)$ und die Spitze ist $S(17\\mid 17\\mid 17)$. Alle Koordinaten sind in Dezimetern.\n\n**Prüfe, ob die Achse senkrecht zur Grundfläche steht, und berechne den Rauminhalt durch den Vergleich mit einem Zylinder.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Steht die Achse senkrecht zur Grundfläche?**\n\nDie Achse hat die Richtung $\\vec{MS}=(3\\mid 5\\mid 12)$. Die Ebene $5y+12z=120$ hat den Normalenvektor $\\vec n=(0\\mid 5\\mid 12)$.\n\n$\\vec{MS}$ ist kein Vielfaches von $\\vec n$, denn die erste Koordinate von $\\vec n$ ist 0, die von $\\vec{MS}$ aber 3. Die Achse steht also **nicht** senkrecht auf der Grundfläche, es ist ein schiefer Kegel.\n\nZur Kontrolle: Der Vektor $(1\\mid0\\mid0)$ liegt in der Ebene, und $\\vec{MS}\\cdot(1\\mid0\\mid0)=3\\neq0$.\n\n**2. Radius und Höhe**\n\n$M$ und $R$ liegen in der Ebene, denn $60+60=120$.\n\n$r=|\\vec{MR}|=|(11\\mid0\\mid0)|=11\\ \\text{dm}$\n\nDie Höhe ist der senkrechte Abstand von $S$ zur Ebene, nicht die Achsenlänge $|\\vec{MS}|=\\sqrt{178}\\approx 13{,}34\\ \\text{dm}$:\n\n$h=\\frac{|5\\cdot17+12\\cdot17-120|}{13}=\\frac{169}{13}=13\\ \\text{dm}$\n\n**3. Vergleich mit dem Zylinder**\n\nDer Zylinder mit demselben Grundkreis und derselben Höhe (gerade oder schief, nach Cavalieri ist das gleich) hat\n\n$V_Z=\\pi\\cdot 11^2\\cdot 13=1573\\pi\\ \\text{dm}^3$\n\nDer Kegel fasst ein Drittel davon:\n\n$V=\\frac{1573\\pi}{3}\\ \\text{dm}^3\\approx 1647\\ \\text{dm}^3$\n\nDas sind etwa 1647 Liter.\n\n**Probe:** Überschlagen ist $\\frac13\\cdot 3\\cdot 120\\cdot 13=1560$. Das liegt etwas unter 1647, was passt, weil ich $\\pi$ und $121$ abgerundet habe.",
+   "coach": [
+    "Alles richtig. Du hast erkannt, dass der Kegel schief ist, und deshalb mit der Lothöhe $13\\ \\text{dm}$ statt der Achsenlänge $\\sqrt{178}\\ \\text{dm}$ gerechnet. Auch $r=11\\ \\text{dm}$, $V_Z=1573\\pi\\ \\text{dm}^3$ und $V=\\frac{1573\\pi}{3}\\ \\text{dm}^3\\approx 1647\\ \\text{dm}^3$ stimmen.\n\n**Meiner Einschätzung nach beherrschst du das Lernziel zum Kegelvolumen, und das ist jetzt gespeichert.** Deine Vieleck-Begründung für das $\\frac13$ und die Anwendung auf den schiefen Kegel haben das gezeigt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Wie viel Raum schließt das Papiermodell ein?“** mit 12 Punkten. Sie läuft wie eine Klausur: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal komplett ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zum Kegel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e8237315-654e-5150-97de-49c4cb49b3d1",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Raum schließt das Papiermodell ein?\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nFür einen Pavillon aus Papier werden Grundfläche und Innenraum ohne Materialstärke modelliert. Die ebene Grundfläche hat der Reihe nach die Ecken $A(19\\mid 23\\mid 17)$, $B(33\\mid 23\\mid 17)$, $C(44\\mid 35\\mid 26)$ und $D(22\\mid 35\\mid 26)$, alle Koordinaten in Zentimetern.\n\n**A.** Welchen Flächeninhalt hat die Grundfläche? Begründe deine Rechnung.\n\n**B.** Beim Prisma führt eine Seitenkante von $A$ nach $J(31\\mid 11\\mid 33)$. Im Entwurf wird die Grundfläche mit der Länge dieser Kante multipliziert. Ermittle das Innenvolumen und begründe an der Form des Prismas, ob diese Rechnung stimmt.\n\n**C.** Eine Pyramide über derselben Grundfläche soll $3150\\ \\text{cm}^3$ einschließen. Ihre Spitze liegt auf dem Strahl von $M(29\\mid 31\\mid 23)$ in Richtung $\\begin{pmatrix}2\\\\-3\\\\4\\end{pmatrix}$. Bestimme die Lage der Spitze. Erkläre anhand eines passenden Prismas, welche senkrechte Höhe du dazu brauchst.\n\n**D.** Ein separater Zylinder steht zwischen denselben parallelen Ebenen wie das Prisma aus B. Sein Grundkreis hat den Mittelpunkt $M$ und den Randpunkt $R(36\\mid 31\\mid 23)$. Aus ihm wird ein Kegel mit diesem Grundkreis ausgespart, dessen Spitze seitlich vom Deckelmittelpunkt auf dem Deckel liegt. Wie groß ist die Aussparung, und welcher Anteil des Zylindervolumens bleibt übrig? Begründe, weshalb die seitliche Lage der Spitze zu deinem Ergebnis passt.\n\n---\n\nBearbeite alle Teile selbstständig und gib deine Lösung **einmal vollständig** ab, mit Rechenwegen und Begründungen. Bis dahin prüfe oder bespreche ich nichts davon."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Grundfläche**\n\n$\\vec{AB}=(14\\mid0\\mid0)$ und $\\vec{DC}=(22\\mid0\\mid0)$ sind parallel, also ist $ABCD$ ein Trapez mit den parallelen Seiten $14$ cm und $22$ cm.\n\n$\\vec{AD}=(3\\mid12\\mid9)$. Die Trapezhöhe ist der Anteil von $\\vec{AD}$ senkrecht zu $\\vec{AB}$, also zur $x$-Richtung: $|(0\\mid12\\mid9)|=15$ cm.\n\n$G=\\frac{14+22}{2}\\cdot15=270\\ \\text{cm}^2$\n\n**B. Prisma**\n\nDie Grundebene wird von $(1\\mid0\\mid0)$ und $(0\\mid4\\mid3)$ aufgespannt. Ein Normalenvektor ist $(0\\mid-3\\mid4)$ mit der Länge 5, die Ebene ist $-3y+4z=-1$. Alle vier Ecken erfüllen das.\n\n$\\vec{AJ}=(12\\mid-12\\mid16)$ ist kein Vielfaches von $(0\\mid-3\\mid4)$, weil die $x$-Koordinate nicht 0 ist. Die Kante steht also schräg, das Prisma ist schief.\n\nSenkrechte Höhe: $h=\\frac{|\\vec{AJ}\\cdot(0\\mid-3\\mid4)|}{5}=\\frac{36+64}{5}=20$ cm\n\n$V=G\\cdot h=270\\cdot20=5400\\ \\text{cm}^3$\n\nDie Rechnung im Entwurf stimmt nicht. Die Kantenlänge ist $\\sqrt{544}\\approx23{,}32$ cm und damit länger als die Höhe. Der Entwurf käme auf etwa $6297\\ \\text{cm}^3$, also zu viel. Nach Cavalieri zählt nur der senkrechte Abstand von Grund- und Deckfläche.\n\n**C. Pyramidenspitze**\n\nDas Prisma mit derselben Grundfläche und Höhe fasst das Dreifache, also $3\\cdot3150=9450\\ \\text{cm}^3$. Daraus folgt $h=\\frac{9450}{270}=35$ cm. Das ist eine andere Höhe als beim Prisma aus B.\n\n$M$ liegt in der Grundebene: $-93+92=-1$.\n\nSpitze: $S=M+t\\,(2\\mid-3\\mid4)$ mit $t\\ge0$. Der Abstand zur Ebene ist\n$\\frac{t\\cdot(9+16)}{5}=5t$\n\n$5t=35$ ergibt $t=7$, also $S(43\\mid10\\mid51)$.\n\nProbe: $\\frac{|-30+204+1|}{5}=35$ und $\\frac13\\cdot270\\cdot35=3150$.\n\n**D. Zylinder mit Aussparung**\n\n$R$ liegt in der Grundebene ($-93+92=-1$), und $r=|\\vec{MR}|=|(7\\mid0\\mid0)|=7$ cm.\n\nDer Zylinder liegt zwischen denselben parallelen Ebenen wie das Prisma, also ist $h=20$ cm.\n\n$V_Z=\\pi\\cdot7^2\\cdot20=980\\pi\\ \\text{cm}^3$\n\nAussparung (Kegel): $V_K=\\frac13 V_Z=\\frac{980\\pi}{3}\\approx1026\\ \\text{cm}^3$\n\nRest: $V_Z-V_K=\\frac{1960\\pi}{3}\\approx2053\\ \\text{cm}^3$, das sind $\\frac23$ des Zylindervolumens.\n\nZur seitlichen Spitze: Jeder Punkt des Deckels hat den senkrechten Abstand 20 cm zur Grundebene. Der Kegelquerschnitt in der Höhe $z$ ist immer ein Kreis mit dem Radius $7\\cdot(1-\\frac{z}{20})$. Eine seitliche Spitze verschiebt diese Kreise nur, ändert aber ihre Fläche nicht. Nach Cavalieri hat der schiefe Kegel deshalb dasselbe Volumen wie der gerade. Da die Spitze auf dem Deckel liegt, bleibt der Kegel auch ganz im Zylinder und kann vollständig ausgespart werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Bestehensgrenze lag bei 10 Punkten. Die Prüfung ist jetzt als gemeistert gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Grundfläche | 3/3 | Du hast das Trapez über die parallelen Seiten begründet, den senkrechten Abstand von 15 cm bestimmt und $G=270\\ \\text{cm}^2$ erhalten. |\n| **B** Prismenvolumen | 3/3 | Du hast mit der Lothöhe 20 cm gerechnet, $V=5400\\ \\text{cm}^3$ erhalten und klar begründet, warum die schräge Kante den Entwurf zu groß macht. |\n| **C** Pyramidenspitze | 3/3 | Du bist über das Prisma zu $h=35$ cm gekommen und hast richtig beachtet, dass ein Schritt auf dem Strahl 5 cm Höhe bringt: $S(43\\mid10\\mid51)$. |\n| **D** Aussparung | 3/3 | $\\frac{980\\pi}{3}\\ \\text{cm}^3$ und der Rest von $\\frac23$ stimmen, und die seitliche Spitze hast du mit Cavalieri sauber begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Die Ergebnisse stimmen überein. In C zerlegt die Musterlösung den Richtungsvektor in $(2\\mid0\\mid0)+(0\\mid-3\\mid4)$, also in einen Anteil parallel zur Grundfläche und einen senkrechten. So sieht man die 5 cm Höhe pro Schritt ohne Abstandsformel. Dein Weg über den Abstand ist genauso richtig.\n\nAls Nächstes käme eine weitere Prüfungsaufgabe: **„Pyramidenvolumen und Volumenänderung bei Streckung untersuchen“** (maximal 20 Punkte).\n\nWollen wir damit weitermachen, oder möchtest du vorher noch Fragen zu dieser Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+      "expectedStateVersion": 26,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "85966197-40f6-59ed-9ce1-41b023fbc186",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1878f680-095c-511d-aaed-e98393f7fde9",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 16.1
+   }
+  }
+ ]
+}

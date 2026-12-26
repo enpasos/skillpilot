@@ -1,0 +1,899 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ad727290-db1b-5197-b781-24dbd67bb526",
+ "label": "electric-potential-and-equipotential-lines",
+ "title": "Elektrisches Potenzial und Äquipotenziallinien",
+ "taskId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+ "contentSha256": "sha256:13ae24713e4cc4a03c4a9d6f39831aaa58e62752c235fa547cd9b90071a29782",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 128,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/manual/walk-manual-transcript-128.json",
+   "finalSha256": "sha256:114bd144d5772314d52d5efb351d973a7d86e1940b407b56f59bb7cf3356b4b5",
+   "sha256": "sha256:55961c3f1ea00e5c0c212a0ed0911f724a35a81a005efff81157c80af517a32b",
+   "bytes": 439849,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 29,
+   "firstGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 28
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+     "completed": true,
+     "turn": 35,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 31,
+   "conversation": 5,
+   "stoppedAtGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 32,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bb911accb1f89bdb914a3c7843caed1de45454c8f6b0fbb30e5d26d62082daad",
+    "rubricRevision": "sha256:dda8aa111b73e5188e0daa19d996579e0f92abe2fec878cd5c3f4eed5b1a2e63",
+    "fingerprint": "sha256:860bbc6984a8b04ef656b26c5c7d34026ec0bc35653d592d85c45f18cd713753",
+    "passedAt": "2026-12-25T17:22:27.629956Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 36,
+   "taskCoverage": 1,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bb911accb1f89bdb914a3c7843caed1de45454c8f6b0fbb30e5d26d62082daad",
+    "rubricRevision": "sha256:dda8aa111b73e5188e0daa19d996579e0f92abe2fec878cd5c3f4eed5b1a2e63",
+    "fingerprint": "sha256:860bbc6984a8b04ef656b26c5c7d34026ec0bc35653d592d85c45f18cd713753",
+    "passedAt": "2026-12-25T17:22:27.629956Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+   "toTitle": "Influenz bei Leitern untersuchen",
+   "to": {
+    "block": "conductors-and-insulators-between-charged-plates",
+    "unitId": "89309a12-3379-5107-8036-38aad59dccd0"
+   },
+   "turn": 38,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 28,
+   "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 38,
+   "goalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:20:12.201Z",
+   "endedAt": "2026-12-25T17:20:47.414Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:20:48.036Z",
+   "endedAt": "2026-12-25T17:22:44.239Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2622bef1-bdbc-504e-b468-b600b2ca3ed8": "Elektrisches Potenzial berechnen",
+  "9122cc19-d19d-5672-ac44-1326180c00d0": "Was lässt sich aus dem Kontaktgitter zurückgewinnen?",
+  "9fb1dd85-11b7-4a5a-b124-27fea8d1788e": "Influenz bei Leitern untersuchen",
+  "73b309ed-1aab-5778-8494-d9b65f5a352b": "Polarisation und Dielektrika deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6339,
+  "learnerUsd": 0.1059,
+  "totalUsd": 0.7398
+ },
+ "startedAt": "2026-12-25T17:20:12.201Z",
+ "finishedAt": "2026-12-25T17:22:44.239Z",
+ "transcript": [
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrisches Potenzial berechnen\n\nDas **Potenzial** $\\varphi$ ist die potenzielle Energie je Ladung an einem Ort, bezogen auf einen selbst gewählten Nullpunkt. Eine **Spannung** ist die Differenz zweier Potenziale.\n\n**Zum Einstieg:** In einem homogenen elektrischen Feld liegen drei Punkte auf einer West-Ost-Geraden, jeweils $0{,}05\\,\\mathrm m$ voneinander entfernt. Von West nach Ost haben A und B die Potenziale $\\varphi_A=26\\,\\mathrm V$ und $\\varphi_B=18\\,\\mathrm V$. Der dritte Punkt C folgt östlich von B. Das Feld verläuft parallel zu dieser Geraden.\n\n1. Welches Potenzial erwartest du bei C, und wie groß ist die Spannung $U_{CA}=\\varphi_C-\\varphi_A$?\n2. Wie ändern sich die drei Potenziale und diese Spannung, wenn du stattdessen B als Nullpunkt wählst?\n3. In welche Richtung zeigt das Feld, und wie stark ist es?\n4. Wo liegen in der Zeichenebene alle Punkte, die dasselbe Potenzial wie B haben?\n\nSchreib deine erste Idee mit kurzer Begründung auf, auch wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2622bef1-bdbc-504e-b468-b600b2ca3ed8"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9fb1dd85-11b7-4a5a-b124-27fea8d1788e"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrisches Potenzial berechnen\n\nFalls du daran schon gearbeitet hast: Frühere Unterhaltungen sehe ich nicht. **Was davon hast du schon selbst gelöst?** Falls noch nichts, leg einfach mit der Aufgabe los.\n\n**Zwei Kontakte auf demselben Ring**\n\nEine einzelne Punktladung besitzt mit null im Unendlichen das Potenzial $\\varphi=K/r$. Kontakt P liegt $0{,}14\\,\\mathrm m$ genau westlich der Ladung und zeigt $-11\\,\\mathrm V$. Kontakt S liegt $0{,}22\\,\\mathrm m$ nördlich der Ladung.\n\n1. Wo kannst du im ebenen Schnitt einen dritten Kontakt setzen, damit beim Weg von P dorthin keine Feldarbeit anfällt? Bestimme **alle** solchen Orte und begründe mit dem Potenzial und der Feldarbeit.\n2. Bestimme die Spannung von P nach S (Ende minus Anfang).\n3. Bestimme die Feldrichtung bei S und erkläre, was sie mit dem Potenzialabfall zu tun hat.\n\nSchreib deinen Rechenweg oder auch nur deine erste Idee. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9fb1dd85-11b7-4a5a-b124-27fea8d1788e"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Orte ohne Feldarbeit**\n\nDie Feldarbeit ist W = q·(φ_P − φ_Ziel). Sie ist null, wenn φ_Ziel = φ_P = −11 V ist. Wegen φ = K/r muss dann r = 0,14 m sein.\n\nAlso gehen **alle Punkte auf dem Kreis mit Radius 0,14 m um die Ladung** (in der Schnittebene). Der Weg dorthin ist egal, er muss nicht auf dem Kreis verlaufen, weil nur Anfangs- und Endpotential zählen.\n\n**2. Spannung von P nach S**\n\nK = φ_P · r_P = −11 V · 0,14 m = −1,54 Vm\n\nφ_S = K/r_S = −1,54 Vm / 0,22 m = −7,0 V\n\nU = φ_S − φ_P = −7,0 V − (−11 V) = **+4,0 V**\n\nKontrolle: S ist weiter weg, also liegt das Potential näher bei null. Das passt.\n\n**3. Feldrichtung bei S**\n\nK ist negativ, also ist die Ladung negativ. Das Feld zeigt zu ihr hin, bei S also **nach Süden**.\n\nDas passt zum Potential: Geht man von S nach Süden, wird r kleiner und φ = K/r negativer. Das Feld zeigt also in die Richtung, in der das Potential abfällt, und zwar am stärksten (senkrecht zum Kreis durch S). Entlang des Kreises ändert sich φ nicht.",
+   "coach": [
+    "**Diese Aufgabe hast du vollständig und richtig gelöst.** 👍\n\n- **Ortslinie:** Du hast den ganzen Kreis gefunden und richtig begründet, dass nur Anfangs- und Endpotential zählen.\n- **Spannung:** $+4{,}0\\,\\mathrm V$ stimmt, in der richtigen Reihenfolge (Ende minus Anfang), und deine Plausibilitätskontrolle passt.\n- **Feldrichtung:** „Nach Süden“ ist richtig. Du hast sie sauber mit der negativen Ladung, dem Potenzialabfall und dem senkrechten Stand zur Äquipotenziallinie verknüpft.\n\nFür das ganze Lernziel fehlt noch etwas:\n\n- im **homogenen Feld** Äquipotenziallinien konstruieren und auswerten\n- die **Feldstärke** aus Potenzialunterschieden bestimmen, auch aus zwei Komponenten\n- mit einem **anderen Potenzialnullpunkt** umgehen\n\nDas lässt sich gut in einer Aufgabe verbinden. **Machen wir damit weiter?** Du kannst auch vorher Fragen stellen oder dir etwas davon erklären lassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Du hast die Aufgabe mit den zwei Kontakten richtig gelöst. Das Lernziel „Elektrisches Potenzial berechnen“ ist aber noch offen, deshalb habe ich es nicht als gemeistert gespeichert.\n\nWenn du weitermachst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. In einer neuen Unterhaltung sehe ich unsere heutige nicht, schreib mir dann also kurz:\n\n> Punktladung schon gelöst (Äquipotenzialkreis, Spannung, Feldrichtung). Offen: homogenes Feld, Feldstärke, anderer Nullpunkt.\n\nBis zum nächsten Mal, und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrisches Potenzial berechnen\n\nDas Potenzial φ gibt die potenzielle Energie je Ladung an, bezogen auf einen gewählten Nullpunkt. Spannungen sind Differenzen davon. So kannst du sagen, wo beim Verschieben einer Ladung Feldarbeit anfällt und wo nicht.\n\n**Zwei Kontakte auf demselben Ring**\n\nEine einzelne Punktladung besitzt mit null im Unendlichen das Potenzial $\\varphi=K/r$. Kontakt P liegt $0{,}14\\,\\mathrm m$ genau westlich der Ladung und zeigt $-11\\,\\mathrm V$. Kontakt S liegt $0{,}22\\,\\mathrm m$ nördlich der Ladung.\n\n1. Wo kannst du im ebenen Schnitt einen dritten Kontakt setzen, damit beim Weg von P dorthin keine Feldarbeit anfällt? Bestimme alle solchen Orte und begründe.\n2. Wie groß ist die Spannung von P nach S?\n3. Welche Richtung hat das Feld bei S, und warum?\n\nVersuch es einfach mit deiner ersten Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9fb1dd85-11b7-4a5a-b124-27fea8d1788e"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ohne Feldarbeit kommt man zu allen Punkten auf dem Kreis mit 0,14 m Radius um die Ladung, weil dort überall -11 V sind, und wegen φ ∼ 1/r ist φ_S = -11 V · 0,14/0,22 = -7,0 V, also U_PS = φ_P - φ_S = -4,0 V. Das Feld bei S zeigt nach Süden zur Ladung, weil sie wegen des negativen Potenzials negativ ist und Feldlinien zu negativen Ladungen hinlaufen.",
+   "coach": [
+    "Das ist alles richtig, auch φ_S = −7,0 V.\n\n- **Ortslinie:** Auf dem Kreis mit r = 0,14 m ist φ überall −11 V, also Δφ = 0 und damit W = q·Δφ = 0. Weil sich K/r mit jedem anderen Abstand ändert, gibt es in der Ebene auch keine weiteren solchen Orte.\n- **Spannung:** U_PS = φ_P − φ_S = −4,0 V passt zu deiner Definition. Die Einführung zu diesem Lernziel rechnet „von P nach S“ dagegen als Ende minus Anfang, also φ_S − φ_P = +4,0 V. Schreib deshalb immer dazu, was du von was abziehst.\n- **Feldrichtung:** Nach Süden, zur negativen Ladung hin. Das passt auch zum Potenzial, denn das Feld zeigt zum niedrigeren Wert.\n\nAls Nächstes kommt ein **homogenes Feld** in einer Gitterebene. Osten liegt rechts, Norden oben. Benachbarte Punkte sind waagerecht und senkrecht jeweils 0,05 m voneinander entfernt.\n\n| | West | Ost |\n|---|---|---|\n| Nord | 12 V | 6 V |\n| Süd | 20 V | 14 V |\n\n1. Konstruiere die 12-V-Äquipotenziallinie im Quadrat. Skizziere sie, am besten als Foto, und erkläre, wie du ihre Lage gefunden hast.\n2. Bestimme die Ost- und die Nordkomponente des Feldes und den Betrag der Feldstärke.\n3. Zeichne den Feldpfeil an einem Punkt deiner Linie ein, mit 40 V/m je Kästchen. Wie liegt er zur Linie, und warum muss das so sein?\n4. Ein zweites Messgerät hat einen anderen Nullpunkt und zeigt am Südwestpunkt 5 V. Was zeigt es am Nordostpunkt? Was ändert sich dadurch an der Spannung zwischen den beiden Punkten und am Feld?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. 12-V-Linie** (ein Foto habe ich nicht, ich beschreibe die Skizze)\n\nKoordinaten in cm: SW (0|0), SO (5|0), NW (0|5), NO (5|5).\n\n- Der NW-Punkt hat schon 12 V, dort beginnt die Linie.\n- Im homogenen Feld ändert sich φ entlang jeder Kante gleichmäßig. An der Ostkante geht es von 6 V (Nord) auf 14 V (Süd). 12 V liegt bei (12 − 6)/(14 − 6) = 3/4 des Wegs von Nord nach Süd, also bei (5|1,25).\n- Die Süd- und die Westkante liefern keinen weiteren Punkt (Süd: 14 bis 20 V, West: 12 V nur in der Ecke).\n\nDie Linie ist also die Gerade von (0|5) nach (5|1,25). Sie fällt nach Osten ab.\n\n**2. Feld** (Komponenten positiv nach Osten bzw. Norden)\n\n- E_Ost = −Δφ/Δx = −(6 V − 12 V)/0,05 m = +120 V/m\n- E_Nord = −Δφ/Δy = −(12 V − 20 V)/0,05 m = +160 V/m\n- |E| = √(120² + 160²) V/m = 200 V/m\n\n**3. Feldpfeil**\n\nIch setze ihn in die Mitte der Linie bei (2,5|3,125): 3 Kästchen nach Osten und 4 nach Norden, also 5 Kästchen lang. Er steht senkrecht auf der Linie und zeigt zu den kleineren Potenzialen.\n\nProbe: Linienrichtung (5|−3,75), und 5 · 120 − 3,75 · 160 = 600 − 600 = 0.\n\nBegründung: Entlang der Linie ist Δφ = 0, also wird keine Feldarbeit verrichtet. Deshalb darf das Feld keine Komponente längs der Linie haben.\n\n**4. Anderer Nullpunkt**\n\nAm SW-Punkt werden 5 V statt 20 V angezeigt, alle Werte sind also um 15 V kleiner. Am NO-Punkt zeigt das Gerät 6 V − 15 V = −9 V.\n\nDie Spannung bleibt gleich: φ_SW − φ_NO = 5 V − (−9 V) = 14 V, wie vorher 20 V − 6 V. Auch das Feld ändert sich nicht, weil es nur von Potenzialdifferenzen abhängt.",
+   "coach": [
+    "Alle vier Teile stimmen. Die 12-V-Linie hast du sauber konstruiert, auch ohne Foto, und deine Probe zeigt, dass das Feld senkrecht auf ihr steht.\n\nOffen ist noch, wie du aus Äquipotentiallinien die Feldstärke abliest, wenn das Feld **nicht** homogen ist.\n\n**Kreise um eine Punktladung**\n\nUm eine einzelne Punktladung gilt wieder φ = K/r mit null im Unendlichen. Im Abstand 0,10 m misst du +12 V.\n\n1. Welche Radien haben die Äquipotentialkreise für 8 V und 4 V? Beschreibe das Bild der drei Kreise (12 V, 8 V, 4 V).\n2. Bestimme die mittlere Feldstärke zwischen dem 12-V- und dem 8-V-Kreis und zwischen dem 8-V- und dem 4-V-Kreis. In welche Richtung zeigt das Feld?\n3. Jemand behauptet: „Wo das Potenzial höher ist, ist auch das Feld stärker.“ Stimmt das immer? Begründe mit einem Beispiel oder Gegenbeispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 10
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Radien**\n\nAus 12 V bei 0,10 m folgt K = φ · r = 12 V · 0,10 m = 1,2 Vm. Damit ist r = K/φ:\n\n- 8 V: r = 1,2 Vm / 8 V = 0,15 m\n- 4 V: r = 1,2 Vm / 4 V = 0,30 m\n\nDas Bild sind drei konzentrische Kreise um die Ladung mit 10 cm, 15 cm und 30 cm Radius. Obwohl der Potenzialschritt jedes Mal 4 V ist, wird der Abstand nach außen größer (erst 5 cm, dann 15 cm).\n\n**2. Mittlere Feldstärke** (Betrag |Δφ|/Δr)\n\n- zwischen 12 V und 8 V: 4 V / 0,05 m = 80 V/m\n- zwischen 8 V und 4 V: 4 V / 0,15 m ≈ 27 V/m\n\nDas Feld zeigt radial nach außen, also zum niedrigeren Potenzial. Die Ladung ist demnach positiv. Dicht beieinander liegende Linien bedeuten ein starkes Feld.\n\nKurze Probe mit E = φ/r: Bei 0,10 m sind es 120 V/m und bei 0,15 m etwa 53 V/m. Der Mittelwert 80 V/m liegt dazwischen, das passt.\n\n**3. Die Behauptung stimmt nicht immer**\n\nGegenbeispiel ist eine negative Punktladung mit null im Unendlichen. Nah an der Ladung ist das Potenzial sehr niedrig (stark negativ), weit weg ist es höher (fast 0). Das Feld ist aber nah an der Ladung am stärksten. Hier gehört also zum höheren Potenzial das schwächere Feld.\n\nDie Feldstärke hängt nämlich nicht davon ab, wie groß φ ist, sondern davon, wie schnell sich φ mit dem Ort ändert. Den Wert von φ kann man durch einen anderen Nullpunkt sogar beliebig verschieben, ohne dass sich das Feld ändert.",
+   "coach": [
+    "Auch hier stimmt alles: die Radien, die mittleren Feldstärken, die Richtung und dein Gegenbeispiel. Besonders gut ist deine Begründung, dass es auf die räumliche Änderung von φ ankommt und nicht auf seinen Wert.\n\n**„Elektrisches Potenzial berechnen“ ist damit nach meiner Einschätzung gemeistert und gespeichert.** Du hast Potenziale und Spannungen bestimmt, den Nullpunkt gewechselt, Äquipotentiallinien konstruiert und daraus Feld und Feldstärke abgeleitet.\n\nAls Nächstes ist die Abschlussaufgabe dieser Einheit vorgeschlagen: **„Was lässt sich aus dem Kontaktgitter zurückgewinnen?“** Das ist eine Prüfungsaufgabe, die du allein bearbeitest und einmal vollständig abgibst. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9122cc19-d19d-5672-ac44-1326180c00d0"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was lässt sich aus dem Kontaktgitter zurückgewinnen?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer vollständigen Abgabe ab.\n\nEin quadratisches Kontaktgitter erfasst ein homogenes elektrostatisches Feld in der Gitterebene mit Osten rechts und Norden oben. Horizontal und vertikal benachbarte Kontakte liegen $8\\,\\mathrm{cm}$ auseinander, die Tabelle enthält ideale Anzeigen in Volt auf demselben Bezug.\n\n**A.** Im Protokoll gilt als Nullpunkt die Mitte zwischen dem Südwestkontakt und seinem östlichen Nachbarn. Welches Potenzial gehört bei diesem Bezug in die Nordostecke mit der fehlenden Anzeige? Begründe die Ergänzung.\n\n| | West | Mitte | Ost |\n|---|---|---|---|\n| Nord | $37$ | $29$ | ? |\n| Mitte | $41$ | $33$ | $25$ |\n| Süd | $45$ | $37$ | $29$ |\n\n**B.** Im Gitter soll eine positive Ladung vom Süd- zum Nordrand geführt werden, ohne dass das Feld auf irgendeinem Teilstück Arbeit leistet. Am Start zeigt das ursprüngliche Gerät $35\\,\\mathrm V$. Konstruiere den Verlauf, etwa durch die beiden Randpunkte mit Abstand vom Westrand und die Verbindung dazwischen. Begründe, warum der Weg die Bedingung erfüllt.\n\n**C.** Außerhalb des Gitters liegt ein weiterer Kontakt H. Ein zweites Gerät zeigt am gemeinsamen Kontakt in der Mitte des Nordrands $-13\\,\\mathrm V$ und an H $+2\\,\\mathrm V$. Bestimme die Spannung von der Nordwestecke nach H als Ende minus Anfang. Prüfe den Vorschlag, dafür direkt die Anzeige in der Nordwestecke von der Anzeige an H abzuziehen. Begründe dein Urteil.\n\n**D.** In einer zweiten Anordnung umgeben kreisförmige Äquipotenziallinien eine einzelne Punktladung. Zwei dieser Linien mit den Anzeigen $84\\,\\mathrm V$ und $88\\,\\mathrm V$ liegen radial gemessen $0{,}10\\,\\mathrm m$ auseinander. Eine Notiz hält das Feld in diesem Zwischenraum wegen der hohen Anzeigen im Mittel für stärker als im Gitter. Prüfe den Vergleich für den radialen Weg zwischen den Kreisen. Rekonstruiere dazu den Feldpfeil in der Gittermitte mit Richtung und Betrag. Beschreibe ihn für eine Zeichnung, in der ein Kästchen für $25\\,\\mathrm{V/m}$ steht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9fb1dd85-11b7-4a5a-b124-27fea8d1788e"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abschlussaufgabe: Kontaktgitter**\n\nKoordinaten: x nach Osten ab dem Westrand, y nach Norden ab dem Südrand. Das Gitter ist 16 cm × 16 cm groß.\n\n**A. Fehlende Ecke**\n\nIm homogenen Feld ändert sich φ bei gleichen Schritten in gleicher Richtung immer um denselben Betrag:\n- pro 8 cm nach Osten um −8 V,\n- pro 8 cm nach Norden um −4 V.\n\nAuf dem ursprünglichen Bezug steht in der Nordostecke also 29 V − 8 V = 21 V. Probe über die Ostspalte: 29 V, 25 V, 21 V passt.\n\nDer neue Nullpunkt liegt in der Mitte zwischen 45 V und 37 V. Weil φ sich linear ändert, sind das dort 41 V. Im Protokoll gilt also φ_neu = φ_alt − 41 V, und damit **φ_NO = 21 V − 41 V = −20 V**.\n\n**B. Weg ohne Feldarbeit**\n\nOhne Arbeit auf jedem Teilstück heißt W = q·Δφ = 0 überall. Der Weg muss daher auf der 35-V-Äquipotenziallinie verlaufen.\n\nEs gilt φ = 45 V − (1 V/cm)·x − (0,5 V/cm)·y.\n- Südrand (y = 0): 45 − x = 35, also x = 10 cm.\n- Nordrand (y = 16 cm): 37 − x = 35, also x = 2 cm.\n\n**Der Weg ist die gerade Strecke vom Südrand, 10 cm vom Westrand, zum Nordrand, 2 cm vom Westrand.** Probe in der Mitte (y = 8 cm): x = 6 cm, und 45 − 6 − 4 = 35 V. Weil φ linear ist, hat die ganze Strecke 35 V, also leistet das Feld auf keinem Teilstück Arbeit.\n\n**C. Spannung von der Nordwestecke nach H**\n\nDer gemeinsame Kontakt (Mitte Nordrand) zeigt 29 V beim ersten und −13 V beim zweiten Gerät. Das zweite Gerät zeigt also immer 42 V weniger.\n\nDie Nordwestecke hat auf dem zweiten Gerät 37 V − 42 V = −5 V. Damit ist **U = φ_H − φ_NW = 2 V − (−5 V) = +7 V**.\n\nDer Vorschlag 2 V − 37 V = −35 V ist **falsch**. Er zieht Anzeigen mit verschiedenen Nullpunkten voneinander ab, sodass der Versatz von 42 V im Ergebnis bleibt. Gegenprobe auf dem ersten Bezug: H hat 2 + 42 = 44 V, und 44 V − 37 V = 7 V.\n\n**D. Vergleich der Feldstärken**\n\nGitterfeld in der Mitte:\n- E_Ost = −(25 V − 33 V)/0,08 m = 100 V/m\n- E_Nord = −(29 V − 33 V)/0,08 m = 50 V/m\n- |E| = √(100² + 50²) V/m ≈ 112 V/m\n\nFür die Zeichnung: Der Pfeil beginnt am Mittelkontakt und geht **4 Kästchen nach Osten und 2 nach Norden**. Er ist etwa 4,5 Kästchen lang und etwa 27° von Ost nach Nord geneigt. Er steht senkrecht auf dem Weg aus B: (−8)·100 + 16·50 = 0.\n\nZwischen den Kreisen ist die mittlere Feldstärke auf dem radialen Weg |Δφ|/Δr = 4 V / 0,10 m = 40 V/m.\n\n**Die Notiz ist falsch.** Das Feld im Gitter ist mit etwa 112 V/m rund 2,8-mal so stark wie das mittlere Feld zwischen den Kreisen. Die Höhe der Anzeigen (84 V und 88 V) hängt vom Nullpunkt ab und sagt nichts über die Feldstärke. Entscheidend ist, wie stark sich φ pro Strecke ändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Was lässt sich aus dem Kontaktgitter zurückgewinnen?“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Fehlende Ecke** | 3 / 3 | Du hast aus den gleichmäßigen Schritten 21 V erschlossen und auf den Protokoll-Nullpunkt (41 V) umgerechnet: −20 V. |\n| **B. Arbeitsfreier Weg** | 3 / 3 | Die Randpunkte liegen richtig bei 10 cm und 2 cm vom Westrand. Du hast begründet, dass die ganze Strecke auf 35 V liegt. |\n| **C. Spannung nach H** | 3 / 3 | Du hast +7 V bestimmt und das direkte Subtrahieren wegen der verschiedenen Nullpunkte zurückgewiesen. |\n| **D. Feldvergleich** | 3 / 3 | Du hast den Pfeil (4 Kästchen Ost, 2 Nord, etwa 112 V/m) und das Mittel von 40 V/m bestimmt und die Notiz widerlegt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In C rechnet sie die beiden Änderungen über den gemeinsamen Kontakt zusammen (−8 V + 15 V), während du alles auf das zweite Gerät umgerechnet hast. Beides ist gleichwertig. Zu D ergänzt sie, dass das Radialfeld zwischen den Kreisen nicht überall gleich stark ist. Die 40 V/m sind also nur ein Mittelwert, und so hast du sie auch bezeichnet.\n\nAls Nächstes ist **„Influenz bei Leitern untersuchen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9fb1dd85-11b7-4a5a-b124-27fea8d1788e"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 15.2
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Influenz bei Leitern untersuchen\n\nJetzt geht es darum, was ein elektrisches Feld mit einem **ungeladenen** Stück Metall macht. Stell dir diesen Versuch vor:\n\n- Links steht eine positiv, rechts eine negativ geladene Platte.\n- Dazwischen befinden sich zwei ungeladene Metallplättchen auf isolierenden Haltern. Sie stehen in Feldrichtung hintereinander und berühren sich, aber keine der Platten.\n- Du ziehst sie noch im Feld auseinander und nimmst sie erst dann heraus.\n\n**Was ist deine erste Idee?** Sind die Plättchen danach geladen, und wenn ja, wie? Was passiert dabei im Metall? Und wie könntest du deine Vermutung experimentell prüfen?\n\nWenn dir das noch neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "73b309ed-1aab-5778-8494-d9b65f5a352b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.7
+   }
+  }
+ ]
+}

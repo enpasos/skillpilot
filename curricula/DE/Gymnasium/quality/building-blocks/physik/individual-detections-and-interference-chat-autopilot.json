@@ -1,0 +1,1293 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "af2550c9-69be-54e0-8b7c-beabcdc65dd1",
+ "label": "individual-detections-and-interference",
+ "title": "Einzelne Treffer und Interferenz",
+ "taskId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+ "contentSha256": "sha256:d8dadb7c13229063693fb1b4825bc247809f12eaf289ef3fd7712a8794890d1e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 106,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/autopilot/walk-autopilot-transcript-106.json",
+   "finalSha256": "sha256:cd3518a103904e3014166d67b6757fe930199f3364c5ad2733eb0db7cf89bbf6",
+   "sha256": "sha256:8b8241d22ec4b45fd890c09a99d8f9f0645200eaa9ba60af5929d75f776e2bf8",
+   "bytes": 350976,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 31,
+   "firstGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+   "chosenBy": "backend",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+     "completed": true,
+     "turn": 33,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c5413852-abae-566b-b435-f9939209ca63",
+     "completed": true,
+     "turn": 36,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+     "completed": true,
+     "turn": 40,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+     "completed": true,
+     "turn": 42,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+     "completed": true,
+     "turn": 45,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 7,
+   "stoppedAtGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:ed073fcd0a54636b1fca4239e9414240839579b30003ba581d0bb9672b03aee7",
+    "rubricRevision": "sha256:72be41eaf4bcc5d1cc98230a452fe7371d6332aa008b39eea8d71511a8addd84",
+    "fingerprint": "sha256:231f65030458e5c38cf9a08974c95647ed8f2ac77596a454adfa2f2dcb431f8a",
+    "passedAt": "2026-12-25T18:49:08.669757Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 47,
+   "taskCoverage": 1,
+   "handedInTurn": 48,
+   "evaluatedInTurn": 48,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 48,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 48,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:ed073fcd0a54636b1fca4239e9414240839579b30003ba581d0bb9672b03aee7",
+    "rubricRevision": "sha256:72be41eaf4bcc5d1cc98230a452fe7371d6332aa008b39eea8d71511a8addd84",
+    "fingerprint": "sha256:231f65030458e5c38cf9a08974c95647ed8f2ac77596a454adfa2f2dcb431f8a",
+    "passedAt": "2026-12-25T18:49:08.669757Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+   "toTitle": "Zeitentwicklung von Quantenzuständen einordnen",
+   "to": {
+    "block": "what-a-quantum-state-predicts",
+    "unitId": "7e91568f-783a-5ca4-8324-4a56066e2e9b"
+   },
+   "turn": 48,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 33,
+   "goalId": "c5413852-abae-566b-b435-f9939209ca63",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 36,
+   "goalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 47,
+   "goalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 12
+  },
+  {
+   "turn": 48,
+   "goalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:45:23.190Z",
+   "endedAt": "2026-12-25T18:46:31.186Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:46:31.865Z",
+   "endedAt": "2026-12-25T18:49:14.369Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4245c54f-d609-41bc-9eff-e9ceeff4902f": "Klassische Wellen, klassische Teilchen und Quantenobjekte am Doppelspalt vergleichen",
+  "c5413852-abae-566b-b435-f9939209ca63": "Einzelphotonen-Interferenz",
+  "5c57dbc7-d258-4aad-a84c-e773f3c493ae": "Wahrscheinlichkeitsaussagen statt klassischem Determinismus erläutern",
+  "1a1c09f0-96b7-4c33-a623-0e8101537876": "Interferenz einzelner Quantenobjekte mit Wahrscheinlichkeitsaussagen beschreiben",
+  "6031bed0-9baa-4f45-b2a5-57ffb00d39cc": "Komplementarität durch Interferenzfähigkeit und Welcher-Weg-Information erläutern",
+  "2db42db2-d255-5e60-8b32-92a370c2c843": "Welcher Aufbau hat diese Spuren hinterlassen?",
+  "d5bff282-741f-4cc5-9622-b77584fdcc5a": "Zeitentwicklung von Quantenzuständen einordnen",
+  "156aa64e-ba25-5dce-b5b0-5bf773fc79ad": "Welche Spannung gehört zum Elektronenbild?",
+  "defe44d2-c3d3-456b-a786-fad2cef13fe8": "Die Bedeutung von Modellen an Photon und Elektron reflektieren",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.8187,
+  "learnerUsd": 0.1665,
+  "totalUsd": 0.9852
+ },
+ "startedAt": "2026-12-25T18:45:23.190Z",
+ "finishedAt": "2026-12-25T18:49:14.369Z",
+ "transcript": [
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einzelnachweis und Wellenverhalten**\n\n- **Einzelner Nachweis:** Bei jedem Treffer spricht nur eine Stelle an. Das Elektron wird als Ganzes an einem Ort registriert.\n- **Wellenverhalten:** Nach vielen Durchgängen wechseln sich dichte und kaum besetzte Streifen ab, und ihr Abstand hängt vom Impuls ab. Ohne Gitter gibt es das nicht.\n\n**Entstehung der Streifen:** Dem Elektron wird eine Welle mit $\\lambda = h/p$ zugeordnet. Die Beiträge aus den verschiedenen Gitteröffnungen überlagern sich am Schirm.\n- Bei einem Gangunterschied $d\\sin\\theta = n\\lambda$ verstärken sie sich, dort sind Treffer wahrscheinlich.\n- Liegen sie gegenphasig, löschen sie sich aus, dort gibt es kaum Treffer.\n\nGrößerer Impuls bedeutet kleineres $\\lambda$ und damit engere Streifen. Da immer nur ein Elektron unterwegs ist, kommt das Muster nicht durch Wechselwirkung zwischen Elektronen zustande.\n\n**Weg:** Den Weg kann man nicht ablesen. Der Treffer zeigt nur den Ankunftsort. Das Muster entsteht gerade dadurch, dass die Beiträge mehrerer Öffnungen zusammenwirken. Man kann dem Elektron deshalb keine bestimmte Öffnung zuschreiben.\n\n**B. Spannung und Impuls**\n\nWirklicher Abstand: $12{,}16\\,\\mathrm{mm}/4 = 3{,}04\\,\\mathrm{mm}$.\n\nVom 1. bis zum 5. Streifen sind es 4 Streifenabstände, also $\\Delta x = 0{,}760\\,\\mathrm{mm}$.\n\nFür kleine Winkel gilt $\\Delta x = \\lambda L/d$:\n$$\\lambda = \\frac{\\Delta x\\, d}{L} = \\frac{0{,}760\\cdot10^{-3}\\cdot 44\\cdot10^{-9}}{0{,}44}\\,\\mathrm m = 7{,}60\\cdot10^{-11}\\,\\mathrm m$$\n\n$$p = \\frac{h}{\\lambda} = 8{,}72\\cdot10^{-24}\\,\\mathrm{kg\\,m/s}$$\n\nAus $eU = p^2/(2m_e)$ folgt:\n$$U = \\frac{p^2}{2m_e e} = \\frac{(8{,}72\\cdot10^{-24})^2}{2\\cdot 9{,}11\\cdot10^{-31}\\cdot1{,}60\\cdot10^{-19}}\\,\\mathrm V \\approx 261\\,\\mathrm V$$\n\nKontrolle: $v = p/m_e \\approx 9{,}6\\cdot10^6\\,\\mathrm{m/s}$, das sind etwa 3 % von $c$. Man darf also nichtrelativistisch rechnen.\n\n**C. Maximum erster Ordnung?**\n\n$$\\lambda = \\frac{6{,}63\\cdot10^{-34}}{2{,}55\\cdot10^{-24}}\\,\\mathrm m = 0{,}260\\,\\mathrm{nm}$$\n\nFür $n=1$ müsste $\\sin\\theta = \\lambda/d = 0{,}260/0{,}220 = 1{,}18$ sein. Das ist größer als 1 und damit unmöglich.\n\n**Urteil:** Der Text darf kein Maximum erster Ordnung versprechen. Der Gangunterschied benachbarter Reihen kann höchstens $d = 0{,}220\\,\\mathrm{nm}$ sein, also weniger als eine Wellenlänge. Es bleibt nur die nullte Ordnung (senkrecht zurück).\n\n**D. Doppelte Spannung**\n\nEs gilt $p = \\sqrt{2m_e eU}$, also $\\lambda = h/\\sqrt{2m_e eU} \\sim 1/\\sqrt U$.\n\nBei doppelter Spannung ist $\\lambda'/\\lambda = 1/\\sqrt2 \\approx 0{,}707$. Die Aussage im Entwurf ist also falsch: Die Wellenlänge sinkt nur auf etwa 71 %. Zum Halbieren bräuchte man die vierfache Spannung.\n\nDer erste Streifen liegt bei $x_1 = \\lambda L/d$, und $d$ bleibt gleich:\n$$\\frac{x_1'}{x_1} = \\frac{\\lambda'}{\\lambda}\\cdot\\frac{L'}{L} = \\frac14 \\quad\\Rightarrow\\quad \\frac{L'}{L} = \\frac{\\sqrt2}{4} \\approx 0{,}354$$\n\nDer Schirmabstand wurde also auf etwa 35 % verkleinert, das heißt um den Faktor $2\\sqrt2 \\approx 2{,}83$. Bei $L = 0{,}44\\,\\mathrm m$ wären das etwa $0{,}16\\,\\mathrm m$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist die Prüfung nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** | 3 / 3 | Du hast Einzelnachweis und Wellenverhalten klar getrennt, die Streifen durch richtungsabhängige Überlagerung erklärt und begründet, warum man keinen Weg ablesen kann. |\n| **B** | 3 / 3 | Du hast die Vergrößerung zurückgerechnet und richtig vier Streifenabstände gezählt. $p \\approx 8{,}72\\cdot10^{-24}\\,\\mathrm{kg\\,m/s}$ und $U \\approx 261\\,\\mathrm V$ stimmen. |\n| **C** | 3 / 3 | Du hast das Maximum erster Ordnung zu Recht ausgeschlossen, da $\\sin\\theta \\approx 1{,}18 > 1$ wäre. |\n| **D** | 3 / 3 | Du hast den Fehler im Entwurf erkannt: Es bleiben $1/\\sqrt2$ der Wellenlänge, und der Schirmabstand schrumpft auf $\\sqrt2/4$. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Lösungswege stimmen mit ihr überein. Zwei Punkte daraus sind es wert, sie sich zu merken:\n- **Zu A:** Die Öffnungen bleiben an ihrem Ort, und trotzdem verschieben sich die Streifen, wenn sich der Impuls ändert. Das zeigt, dass das Muster nicht einfach ein Abbild des Gitters ist.\n- **Zu C:** Dass Wellenlänge und Reihenabstand ähnlich groß sind, reicht allein nicht für ein Maximum. Entscheidend ist, ob der nötige Gangunterschied überhaupt möglich ist.\n\nDeine zusätzliche Kontrolle, dass $v$ nur etwa 3 % der Lichtgeschwindigkeit beträgt, war ebenfalls sinnvoll.\n\nAls Nächstes käme der Vergleich von **klassischen Wellen, klassischen Teilchen und Quantenobjekten am Doppelspalt**.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "156aa64e-ba25-5dce-b5b0-5bf773fc79ad",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Klassische Wellen, klassische Teilchen und Quantenobjekte am Doppelspalt vergleichen\n\nStell dir ein Laborpraktikum vor: Hinter zwei schmalen Spalten steht ein Schirm. Wir schicken nacheinander drei Dinge darauf:\n\n1. eine **klassische Lichtwelle**,\n2. **gerichtete klassische Kügelchen**,\n3. **einzelne Elektronen**, mit so großem Abstand, dass nie zwei gleichzeitig unterwegs sind.\n\nUnsere Leitfrage: **Du schaust auf eine Stelle, die bei zwei offenen Spalten dunkel ist bzw. kaum Treffer bekommt. Was passiert dort, wenn du einen Spalt schließt?**\n\nBeginne mit der Welle und den Kügelchen: Was erwartest du jeweils, und warum? Eine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c5413852-abae-566b-b435-f9939209ca63"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei der Welle erwarte ich an einer dunklen Stelle, dass es nach dem Schließen eines Spalts dort heller wird, weil sich vorher Berg und Tal der beiden Teilwellen ausgelöscht haben und nun nur noch eine Welle ankommt. Bei den Kügelchen kann es durch das Schließen nur weniger oder gleich viele Treffer geben, weil sich die Treffer aus beiden Spalten einfach addieren und nichts auslöschen kann.",
+   "coach": [
+    "Beides stimmt, und gut begründet. Bei der Welle überlagern sich zwei Teilwellen, die sich auch auslöschen können. Bei den Kügelchen addieren sich nur Trefferzahlen, und die können nicht negativ sein.\n\nJetzt zu den **einzelnen Elektronen**. Es ist immer nur eines zwischen Quelle und Schirm unterwegs.\n\n1. Was siehst du auf dem Schirm, wenn **ein** Elektron ankommt?\n2. Was siehst du bei zwei offenen Spalten nach **sehr vielen** Elektronen, und was passiert an einer trefferarmen Stelle, wenn du einen Spalt schließt?\n3. Worin gleichen die Elektronen der Welle, worin den Kügelchen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Bei **einem** Elektron sehe ich einen einzelnen Punkt an einer bestimmten Stelle, keinen verschmierten schwachen Streifen. Wo er landet, kann ich vorher nicht sagen.\n\n2. Nach **sehr vielen** Elektronen bilden die Punkte zusammen ein Streifenmuster wie beim Interferenzbild: Stellen mit vielen Treffern und Stellen mit fast keinen. Schließe ich einen Spalt, bekommt eine trefferarme Stelle wieder **mehr** Treffer, obwohl insgesamt weniger Elektronen durchkommen (bei gleicher Sendedauer etwa halb so viele).\n\n3. **Wie die Kügelchen:** Jedes Elektron kommt als Ganzes an einem Ort an, man kann die Treffer zählen.\n**Wie die Welle:** Die Verteilung der Treffer zeigt Interferenz, und eine zweite Öffnung kann an manchen Stellen die Treffer verringern.\n\nDa immer nur ein Elektron unterwegs ist, kann das Muster nicht davon kommen, dass sich Elektronen gegenseitig stören. Ich würde sagen, die Welle beschreibt hier, mit welcher Wahrscheinlichkeit ein einzelnes Elektron wo auftrifft. Stimmt das so? Oder kann man sagen, durch welchen Spalt das einzelne Elektron gegangen ist?",
+   "coach": [
+    "**Sehr gut, dieses Lernziel hast du aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.** Du hast die drei Fälle sauber unterschieden: Die Elektronen kommen einzeln und örtlich begrenzt an, erst viele Treffer zeigen das Interferenzmuster, und das Schließen eines Spalts kann an manchen Stellen die Trefferzahl erhöhen. Auch dein Argument, dass sich die Elektronen nicht gegenseitig stören können, trägt.\n\n**Zur Wahrscheinlichkeit:** Ja, das stimmt. Genauer beschreibt die Quantentheorie jedes einzelne Elektron durch eine Wellenfunktion. Die Teilbeiträge beider Spalte überlagern sich, und das **Betragsquadrat** der Summe gibt an, wie wahrscheinlich ein Treffer an einer Stelle ist. Diese Welle ist also keine Schwingung eines Materials, und das Elektron ist auch nicht als „verschmierter Stoff“ auf dem Schirm verteilt.\n\n**Zum Spalt:** Im Versuch mit Interferenzmuster kann man das nicht sagen. „Es ging durch den linken oder den rechten, wir wissen nur nicht durch welchen“ passt nicht zum Befund. Dann müssten sich die beiden Verteilungen einfach addieren wie bei deinen Kügelchen, und keine Stelle könnte durch das Schließen eines Spalts mehr Treffer bekommen.\n\nMan kann zwar am Spalt messen, welchen Weg das Elektron nimmt. Dann findet man es jeweils an einem der beiden, aber **die Interferenzstreifen verschwinden**. Das ist dann ein anderer Versuch.\n\nAls Nächstes käme **Einzelphotonen-Interferenz**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei deinen Fragen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5413852-abae-566b-b435-f9939209ca63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5413852-abae-566b-b435-f9939209ca63",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einzelphotonen-Interferenz\n\nJetzt schicken wir **einzelne Photonen** durch den Doppelspalt und zählen mit. Quelle und Aufbau bleiben unverändert, beide Spalte sind offen. Der Schirm ist von links nach rechts in fünf Felder geteilt. Die zweite Zeile enthält die Treffer der ersten mit.\n\n| Treffer insgesamt | A | B | C | D | E |\n|---|---:|---:|---:|---:|---:|\n| 20 | 3 | 4 | 5 | 3 | 5 |\n| 2000 | 540 | 120 | 700 | 100 | 540 |\n\n1. Berechne für **B und C** die relativen Häufigkeiten in beiden Zeilen.\n2. Nach 20 Treffern ist kaum ein Muster zu erkennen, nach 2000 schon. Hat die Interferenz erst später eingesetzt? Begründe.\n3. Was kannst du über das **nächste einzelne Photon** sagen: Wo wird es landen, und welche Angabe ist für Feld B möglich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c5413852-abae-566b-b435-f9939209ca63",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5413852-abae-566b-b435-f9939209ca63",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Relative Häufigkeiten** (Treffer im Feld geteilt durch Gesamtzahl)\n\n| Treffer insgesamt | B | C |\n|---|---|---|\n| 20 | 4/20 = 0,20 = 20 % | 5/20 = 0,25 = 25 % |\n| 2000 | 120/2000 = 0,06 = 6 % | 700/2000 = 0,35 = 35 % |\n\nKontrolle: Die Zeilen ergeben in der Summe 20 bzw. 2000, das passt.\n\n**2.** Nein, die Interferenz hat nicht erst später eingesetzt. Aufbau und Quelle sind unverändert, also gilt für jedes Photon vom ersten an dieselbe Wahrscheinlichkeitsverteilung. Bei nur 20 Treffern sind die zufälligen Schwankungen aber so groß, dass man das Muster nicht erkennt: Ein Treffer mehr oder weniger ändert die relative Häufigkeit gleich um 5 Prozentpunkte. Erst bei vielen Treffern liegen die relativen Häufigkeiten nahe bei den Wahrscheinlichkeiten.\n\n**3.** Wo das nächste Photon landet, kann man nicht vorhersagen. Man kann nur eine Wahrscheinlichkeit angeben. Für Feld B sind das ungefähr 6 %, geschätzt aus den 2000 Treffern, weil das die bessere Schätzung ist als die 20 % aus den ersten 20. Es ist aber kein exakter Wert. Dass vorher schon viele oder wenige Photonen in B gelandet sind, ändert daran nichts, B ist also nicht irgendwann \"wieder dran\".",
+   "coach": [
+    "Alles richtig. Du hast Häufigkeit und Wahrscheinlichkeit sauber getrennt: Die 6 % sind eine Schätzung aus dem langen Protokoll, und die Chance ist für das erste Photon dieselbe wie für jedes spätere. Auch dass B nicht irgendwann „wieder dran“ ist, stimmt.\n\nEin Aspekt fehlt noch, nämlich die Frage nach dem **Weg** der Photonen. Wende ihn auf neue Zahlen an.\n\nZusätzlich wird je einmal nur mit einem offenen Spalt gemessen, bei gleicher Quelle und gleicher Messdauer:\n\n| Offene Spalte | Treffer in Feld B |\n|---|---:|\n| nur links | 190 |\n| nur rechts | 210 |\n| beide | 120 |\n\nEine Mitschülerin sagt: *„Jedes Photon geht entweder durch den linken oder durch den rechten Spalt. Wir wissen nur nicht, durch welchen.“*\n\nWelche Trefferzahl in B müsste man nach ihrer Vorstellung bei zwei offenen Spalten ungefähr erwarten? Was folgt aus dem Messwert, und was kann man dann über ein einzelnes Photon sagen, das in B nachgewiesen wurde?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5413852-abae-566b-b435-f9939209ca63",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Erwartung nach ihrer Vorstellung:** Wenn jedes Photon entweder links oder rechts durchgeht und der jeweils andere Spalt dabei keine Rolle spielt, müssten sich die Treffer aus den beiden Einzelmessungen einfach addieren:\n\n190 + 210 = **400 Treffer** in B (ungefähr, mit zufälligen Schwankungen)\n\n**Messwert:** Es sind nur **120**. Das sind 280 weniger als erwartet und sogar weniger als bei jedem einzelnen offenen Spalt (190 bzw. 210). Als zufällige Schwankung lässt sich das nicht erklären, denn bei etwa 400 Treffern läge die nur bei ungefähr √400 = 20.\n\n**Folgerung:** Ihre Vorstellung passt nicht zum Befund. In B löschen sich die Beiträge beider Spalte teilweise aus (destruktive Interferenz). Dazu müssen beide Möglichkeiten zusammen in die Wahrscheinlichkeit eingehen: erst addieren, dann das Betragsquadrat bilden.\n\n**Über ein einzelnes Photon, das in B nachgewiesen wurde,** kann man nicht sagen, dass es durch den linken oder durch den rechten Spalt gegangen ist. Das ist nicht bloß unsere Unkenntnis, sondern in diesem Versuch ist kein Weg festgelegt. Man kann auch nicht sagen, dass es sich geteilt hat, denn nachgewiesen wird immer ein ganzes Photon an einer Stelle. Würde man den Weg messen, gäbe es keine Interferenz mehr, und in B wären dann wieder ungefähr 400 Treffer zu erwarten.",
+   "coach": [
+    "**Stark, auch dieses Lernziel hast du aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.**\n\n- **Aufbau des Musters:** Die einzelnen Treffer sind zufällig, die relativen Häufigkeiten nähern sich mit wachsender Anzahl den Wahrscheinlichkeiten.\n- **Kein klassischer Weg:** 120 statt etwa 400 Treffern widerlegt die Vorstellung deiner Mitschülerin. Dein Vergleich mit der Schwankung von rund 20 zeigt, dass das kein Zufall sein kann.\n- **Ein einzelnes Photon:** Es wird als Ganzes an einem Ort nachgewiesen, ohne dass man ihm einen Spalt zuordnen oder es als „geteilt“ beschreiben kann.\n\nAls Nächstes käme **Wahrscheinlichkeitsaussagen statt klassischem Determinismus erläutern**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5413852-abae-566b-b435-f9939209ca63",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5413852-abae-566b-b435-f9939209ca63",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Du hast heute zwei Lernziele abgeschlossen, und beide sind gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**.\n\nSchöne Weihnachtstage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wahrscheinlichkeitsaussagen statt klassischem Determinismus erläutern\n\nDen Vergleich von klassischen Wellen, klassischen Teilchen und Quantenobjekten am Doppelspalt hast du schon nachgewiesen. Daran knüpfen wir an.\n\n**Die Frage:** Zwei gleich vorbereitete Elektronen kommen nacheinander am Doppelspalt an. Das erste trifft die Mitte, das zweite ein Feld am Rand. Heißt das nur, dass wir ihre Bahnen zu ungenau kennen?\n\n**Zum Prüfen** nehmen wir diese Vorstellung: Jedes Elektron fliegt durch genau *einen* Spalt, und sein weiterer Weg hängt nicht davon ab, ob der andere Spalt offen ist.\n\nFür ein bestimmtes Feld auf dem Schirm misst man bei gleicher Quelle im Mittel (jeweils auf einen Treffer pro Minute genau):\n\n| geöffnet | Treffer pro Minute im Feld |\n|---|---|\n| nur links | 13 |\n| nur rechts | 17 |\n| beide Spalte | 9 |\n\n**Deine Aufgabe:** Was müsste nach der Bahnvorstellung bei zwei offenen Spalten herauskommen, und was schließt du aus der Messung?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "defe44d2-c3d3-456b-a786-fad2cef13fe8"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nach der Bahnvorstellung müssten sich die Treffer einfach addieren, also 13 + 17 = 30 pro Minute, gemessen werden aber nur 9, sogar weniger als bei jedem einzelnen Spalt. Deshalb kann die Vorstellung so nicht stimmen: Es liegt nicht nur daran, dass wir die Bahn zu ungenau kennen, sondern das Öffnen des zweiten Spalts ändert die Wahrscheinlichkeit, dass ein Elektron in diesem Feld landet (Interferenz).",
+   "coach": [
+    "Richtig, und gut begründet. Unveränderte Einzelwege müssten sich zu 30 Treffern pro Minute addieren. Gemessen werden 9, und dieser Unterschied ist viel größer als die Messgenauigkeit. Eine genauere Kenntnis solcher Bahnen würde daran nichts ändern.\n\nEine Präzisierung: Widerlegt ist damit genau die geprüfte Vorstellung, dass jedes Elektron durch einen Spalt fliegt, *unbeeinflusst* vom anderen.\n\nJetzt geht es noch genauer darum, was das Quantenmodell stattdessen aussagt.\n\n**Ein neuer Fall:** Für ein anderes Feld misst man bei gleicher Quelle im Mittel, jeweils auf einen Treffer pro Minute genau:\n\n| geöffnet | Treffer pro Minute im Feld |\n|---|---|\n| nur links | 24 |\n| nur rechts | 19 |\n| beide Spalte | 58 |\n\nEin Blog schreibt: *„Der Trefferort verrät, durch welchen Spalt das Elektron auf einer unveränderten klassischen Bahn gekommen ist.“*\n\n**Deine Aufgabe:**\n1. Prüfe die Behauptung an diesen Zahlen.\n2. Erkläre, was das Quantenmodell für dieses Feld vorhersagt. Was sagt es über das *nächste einzelne* Elektron, und was über *sehr viele* gleich vorbereitete Elektronen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Prüfung der Behauptung:** Nach der Bahnvorstellung müsste bei zwei offenen Spalten 24 + 19 = 43 Treffer pro Minute herauskommen. Gemessen werden 58, also 15 mehr. Mit ±1 pro Messwert liegt die Summe zwischen 41 und 45 und die Messung zwischen 57 und 59, das passt nicht zusammen. Unveränderte klassische Bahnen durch je einen Spalt können es also nicht sein. Deshalb kann der Trefferort auch nicht verraten, durch welchen Spalt das Elektron auf so einer Bahn gekommen ist.\n\n2. **Quantenmodell:** Beide Spalte zusammen bestimmen eine Wahrscheinlichkeit für jeden Ort auf dem Schirm. Für dieses Feld verstärken sich die Beiträge (konstruktive Interferenz), beim letzten Feld haben sie sich abgeschwächt.\n- **Nächstes einzelnes Elektron:** Man kann nicht sicher sagen, wo es landet, auch nicht bei gleicher Vorbereitung. Es gibt nur eine Wahrscheinlichkeit dafür, dass es in diesem Feld ankommt.\n- **Sehr viele Elektronen:** Die relative Häufigkeit nähert sich dieser Wahrscheinlichkeit an. Bei gleicher Quelle kommen also im Mittel etwa 58 Treffer pro Minute in dem Feld an, und insgesamt entsteht das Interferenzmuster. In einer einzelnen Minute kann die Zahl auch etwas abweichen.",
+   "coach": [
+    "Sehr gut, beides stimmt.\n\n- **Prüfung:** Du hast die erwarteten 43 Treffer mit den gemessenen 58 verglichen und auch die Messgenauigkeit der Summe richtig berücksichtigt (41 bis 45 gegenüber 57 bis 59). Damit ist die Behauptung des Blogs für dieses Feld nicht haltbar.\n- **Quantenmodell:** Du hast sauber getrennt. Für das einzelne Elektron gibt es nur eine Wahrscheinlichkeit, bei sehr vielen zeigt sie sich in den relativen Häufigkeiten und im Muster.\n\nDamit ist das Lernziel **„Wahrscheinlichkeitsaussagen statt klassischem Determinismus erläutern“ aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\nAls Nächstes käme **„Interferenz einzelner Quantenobjekte mit Wahrscheinlichkeitsaussagen beschreiben“**: wie aus vielen einzelnen Treffern ein Interferenzmuster entsteht.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Interferenz einzelner Quantenobjekte mit Wahrscheinlichkeitsaussagen beschreiben\n\nDu weißt schon: Beim einzelnen Elektron lässt sich nur eine Wahrscheinlichkeit angeben. Jetzt schauen wir, wie diese bei Interferenz aussieht und wie daraus ein Muster wird.\n\n**Die Regel dazu:** Sind beide Spalte offen und die beiden Möglichkeiten nicht unterscheidbar, addiert man die Einzelchancen nicht einfach. Tragen beide Spalte in einem Feld gleich viel bei, dann gilt:\n\n- **Vollständige Verstärkung** (helles Feld): Die Chance ist das Vierfache eines einzelnen Beitrags.\n- **Vollständige Auslöschung** (dunkles Feld): Die Chance ist null.\n\n**Deine Aufgabe:** Die Elektronen werden einzeln losgeschickt, sodass immer nur eines unterwegs ist. In zwei kleinen Feldern A (ideal hell) und B (ideal dunkel) liefert jeder Spalt allein eine Chance von 3 % je ausgesandtem Elektron.\n\n1. Wie groß sind die Chancen für A und für B, wenn beide Spalte offen sind?\n2. Was erwartest du auf dem Schirm nach 10 Elektronen und was nach 100 000? Gib für die 100 000 auch die ungefähren Trefferzahlen in A und B an.\n3. Wie kann ein Muster entstehen, obwohl die Elektronen sich unterwegs nie begegnen?\n\nWenn dir die Regel noch unklar ist, frag gern nach, dann erkläre ich sie an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Chancen bei zwei offenen Spalten:**\n- A (hell): 4 · 3 % = **12 %**\n- B (dunkel): **0 %**\n\nZum Vergleich: Einfaches Addieren ergäbe in beiden Feldern 3 % + 3 % = 6 %.\n\n2. **Schirm:**\n- **10 Elektronen:** Man sieht 10 einzelne Punkte, die zufällig verteilt wirken, ein Streifenmuster erkennt man noch nicht. In A erwarte ich im Mittel 10 · 0,12 = 1,2 Treffer, es können aber auch 0 oder 3 sein. In B kommt keiner an.\n- **100 000 Elektronen:** Man erkennt deutlich helle und dunkle Streifen. In A sind es etwa 100 000 · 0,12 = **12 000 Treffer** (mit kleinen Schwankungen), in B im Idealfall **0**.\n\n3. **Muster ohne Begegnung:** Die Elektronen müssen sich dafür nicht absprechen. Für jedes einzelne gilt dieselbe Wahrscheinlichkeitsverteilung, weil alle gleich vorbereitet sind und beide Spalte offen sind. Die Interferenz steckt also schon in der Verteilung für *ein* Elektron. Jeder Treffer ist zufällig und unabhängig von den anderen, aber bei sehr vielen füllen sich die wahrscheinlichen Stellen stark und die unwahrscheinlichen kaum oder gar nicht. So wird das Muster nach und nach sichtbar.",
+   "coach": [
+    "Alles richtig.\n\n- **Chancen:** A hat 12 %, B hat 0 %, statt jeweils 6 % beim bloßen Addieren.\n- **Aufbau des Musters:** Du hast die wenigen, zufällig wirkenden Punkte von den deutlichen Streifen bei sehr vielen Elektronen unterschieden. Auch die Trefferzahlen passen.\n- **Begründung:** Die Interferenz steckt schon in der Verteilung für *ein* Elektron. Die Elektronen müssen sich dafür nicht begegnen. Das ist der entscheidende Punkt.\n\nEine Ergänzung: A und B haben zusammen 12 % + 0 % = 12 %, genauso viel wie beim Addieren (6 % + 6 %). Interferenz erzeugt also keine zusätzlichen Treffer, sondern **verteilt sie um**.\n\nDas Lernziel **„Interferenz einzelner Quantenobjekte mit Wahrscheinlichkeitsaussagen beschreiben“** ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\nAls Nächstes käme **Komplementarität**: Was passiert mit den Streifen, wenn man herausfinden *kann*, welchen Weg das Elektron genommen hat?\n\nWollen wir weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a1c09f0-96b7-4c33-a623-0e8101537876",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Komplementarität durch Interferenzfähigkeit und Welcher-Weg-Information erläutern\n\n**Das neue Element:** An den Spalten sitzt jetzt eine *Wegmarkierung*. Sie hinterlässt beim linken Spalt eine andere Spur als beim rechten, etwa als Eintrag in einem Speicher. Die Elektronen werden dabei nicht grob weggestoßen. Sonst bleibt der Aufbau gleich.\n\nNimm wieder die Felder A und B von eben: Jeder Spalt allein liefert 3 % je Feld, und ohne Markierung hat A 12 % und B 0 %.\n\n**Deine Vermutung:**\n1. Die Markierung verrät den Weg **vollständig zuverlässig**. Welche Chancen haben dann A und B, und was passiert mit den Streifen? Warum?\n2. Niemand liest den Speicher jemals aus. Ändert das etwas?\n3. Die Markierung arbeitet nur **teilweise zuverlässig**. Was erwartest du dann für A und B?\n\nEine begründete Vermutung reicht für den Anfang. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vollständig zuverlässige Markierung:**\nJetzt sind die beiden Möglichkeiten unterscheidbar, weil der Weg im Prinzip feststellbar ist. Dann darf man wieder einfach addieren:\n- A: 3 % + 3 % = **6 %**\n- B: 3 % + 3 % = **6 %**\n\nDie Interferenzstreifen verschwinden, denn helle und dunkle Stellen haben jetzt dieselbe Chance. Kontrolle: Die Summe ist weiterhin 12 %, die Treffer werden also nur wieder anders verteilt.\n\n**2. Niemand liest den Speicher aus:**\nIch vermute, das ändert nichts, A und B bleiben bei je 6 %. Entscheidend ist, dass die Information über den Weg vorhanden ist, nicht ob ein Mensch sie anschaut. Die Spur ist links anders als rechts, damit sind die Wege schon unterscheidbar.\n\n**3. Teilweise zuverlässige Markierung:**\nDann erwarte ich etwas dazwischen: Die Streifen sind noch da, aber blasser.\n- A: zwischen 6 % und 12 %\n- B: zwischen 0 % und 6 %\n- zusammen weiterhin 12 %\n\nZum Beispiel könnten es 9 % und 3 % sein. Je zuverlässiger die Markierung den Weg verrät, desto näher liegen beide Werte bei 6 %. Wie man die genauen Zahlen aus der Zuverlässigkeit ausrechnet, weiß ich aber noch nicht.",
+   "coach": [
+    "Deine Vermutungen treffen alle drei zu.\n\n- **Vollständig markiert:** A und B haben je 6 %, die Streifen verschwinden in diesen Feldern, und die Summe bleibt 12 %.\n- **Ungelesen:** Es kommt darauf an, ob sich die Wege durch die Spur unterscheiden, nicht darauf, ob jemand hinschaut.\n- **Teilweise markiert:** Die Werte liegen dazwischen, und die Streifen werden blasser. Dieses Wechselspiel heißt **Komplementarität**.\n\nWie man die Zahlen aus der Zuverlässigkeit ausrechnet, musst du für dieses Ziel nicht wissen.\n\n**Jetzt umgekehrt, von den Messwerten zur Markierung:**\n\nAddiert man die Einzelbeiträge, erhält man für zwei Felder C und D je 54 Treffer pro Minute. Gemessen wird bei zwei offenen Spalten:\n\n| | Feld C | Feld D |\n|---|---|---|\n| ohne Markierung | 21 | 87 |\n| mit Markierung | 38 | 70 |\n\nEs wurde nur die Markierung zugeschaltet, die Unsicherheit liegt unter einem Treffer pro Minute.\n\n**Was verraten diese Raten darüber, wie gut sich die beiden Wege unterscheiden lassen? Begründe mit den Zahlen.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zum Vergleich: Bei vollständig unterscheidbaren Wegen müsste einfaches Addieren herauskommen, also in C und D je **54** pro Minute.\n\n**Abweichung vom Addieren:**\n- ohne Markierung: C: 21 − 54 = **−33**, D: 87 − 54 = **+33**\n- mit Markierung: C: 38 − 54 = **−16**, D: 70 − 54 = **+16**\n\n**Schluss:** Die Markierung macht die Wege **teilweise** unterscheidbar.\n- Sie bewirkt etwas, denn die Raten rücken von 21 und 87 auf 38 und 70 an 54 heran. Der Unterschied ist viel größer als die Unsicherheit von einem Treffer.\n- Vollständig unterscheidbar sind die Wege aber nicht, sonst wären es 54 und 54. Es bleibt noch Interferenz: C ist dunkler und D heller als beim Addieren.\n- Die Interferenz ist nur noch etwa halb so stark wie vorher (16/33 ≈ 0,5).\n\n**Kontrolle:** 21 + 87 = 108, 38 + 70 = 108 und 54 + 54 = 108. Die Treffer werden also nur umverteilt.\n\nMir ist noch aufgefallen, dass C auch ohne Markierung nicht ganz dunkel ist (21 statt 0). Die Interferenz war also schon vorher nicht ideal, vielleicht weil die Spalte nicht gleich viel beitragen oder der Aufbau nicht perfekt ist. Deshalb vergleiche ich mit den Werten ohne Markierung und nicht mit 0 und 108.",
+   "coach": [
+    "Ausgezeichnet begründet.\n\n- **Einordnung:** Die Werte rücken an 54 heran, erreichen 54 aber nicht. Die Wege sind also **teilweise** unterscheidbar.\n- **Zahlen:** Die Abweichung sinkt von 33 auf 16, die Interferenz ist damit etwa halb so stark. Die Änderung ist viel größer als die Unsicherheit.\n- **Mitgedacht:** C war schon ohne Markierung nicht ganz dunkel. Deshalb ist der Vergleich vorher/nachher genau richtig.\n\nDas Lernziel **„Komplementarität durch Interferenzfähigkeit und Welcher-Weg-Information erläutern“** ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\nJetzt ist **eine Lernkarte** aus diesem Abschnitt fällig. Die würde ich zuerst wiederholen, danach suchen wir das nächste Thema aus.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2db42db2-d255-5e60-8b32-92a370c2c843"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **eine Lernkarte** aus diesem Abschnitt fällig. Übe sie in der Kartenansicht und schreib mir danach „fertig“, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, es ist eine Prüfungsaufgabe. Hier ist sie vollständig.\n\nDein aktives Lernziel: Welcher Aufbau hat diese Spuren hinterlassen?\n\nMaximal **15 Punkte**. Bearbeite alle Teile selbstständig und gib sie **in einer Nachricht gemeinsam** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nFür einen Museumsfilm liegen fünf Protokolle vom Doppelspalt vor. Eine Rate bezeichnet den Mittelwert je Minute bei unveränderter Quelle.\n\n**A.** In einem Protokoll stehen einzelne örtliche Treffer und dazwischen Zeiten ohne Treffer. Ein schmales Feld zählt bei beiden offenen Spalten im Mittel 11 Treffer, nach Schließen des rechten 32 je Minute, mit einer Unsicherheit unter einem Treffer je Minute. Welche der drei Beschreibungen passt zur gesamten Aufnahme: klassische Lichtwelle, unabhängige gerichtete Kügelchen oder einzeln gesendete Quantenobjekte? Begründe den Vergleich an beiden Beobachtungen. Auch wenn die Quelle so langsam arbeitet, dass nie zwei Objekte zugleich unterwegs sind, bleiben die Streifen sichtbar. Prüfe damit die Idee, Zusammenstöße erzeugten die Streifen.\n\n**B.** Bei unverändertem Aufbau zählt ein Streifen in einer kurzen Reihe 21 von 72 Einzelphotonen, in einer getrennten langen Reihe 351 von 936. Für den Film sollst du eine Vorhersage für diesen Streifen beim nächsten Photon und bei zehntausend weiteren Photonen formulieren. Begründe deine Zahlen und erkläre, was die kurze Reihe über den Beginn der Interferenz aussagt.\n\n**C.** Für ein anderes Feld sind zwei Raten erhalten: links allein 47, beide Spalte offen 26 je Minute, jeweils auf einen Treffer genau. Der Eintrag für rechts allein fehlt. Ein Kommentar behauptet, jede klassische Bahn bleibe beim Öffnen des anderen Spalts unverändert, man kenne bloß den Weg nicht. Welchen Eintrag würde dieser Kommentar erzwingen? Beurteile damit seinen Erklärungswert und sage, welche Aussage über den Nachweis das Quantenmodell an die Stelle der Bahn setzt.\n\n**D.** In einem weiteren Versuch kommen die Elektronen einzeln. Für drei kleine Felder liefert die Summe der beiden Einzelspaltraten der Reihe nach 51, 65 und 74 je Minute. Bei beiden offenen Spalten ist die Gesamtrate der drei Felder so groß wie diese drei Summen zusammen. Das Gerät fasst Felder zusammen: Im ersten und zweiten zusammen sind es 130, im zweiten und dritten zusammen 107 je Minute. Rekonstruiere, wo sich für ein einzelnes Elektron die Chance erhöht und wo sie sinkt. Warum würde eine einzige gemeinsame Zählung aller drei Felder die Änderung übersehen?\n\n**E.** Zwei Aufnahmen mit je zwei offenen Spalten unterscheiden sich nur darin, ob das Gerät am Spalt unterscheidbare Wegspuren speichert. Gelesen hat den Speicher niemand. Die Summe der Einzelspaltraten ist in drei Feldern 42, 68 und 90. Aufnahme U liefert 63, 36 und 101, Aufnahme V dagegen 43, 67 und 90, jeweils je Minute. Abweichungen bis zu zwei Treffern je Minute sind nicht auflösbar. Bei welcher Aufnahme hat das Gerät gespeichert? Begründe mit den Raten beider Aufnahmen. Im Filmtext steht: „Erst wenn jemand den Speicher liest, verschwinden die Streifen.“ Prüfe diesen Satz an deinem Ergebnis."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2db42db2-d255-5e60-8b32-92a370c2c843"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2db42db2-d255-5e60-8b32-92a370c2c843"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d5bff282-741f-4cc5-9622-b77584fdcc5a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welche Beschreibung passt?**\n\nEs passen die **einzeln gesendeten Quantenobjekte**.\n- **Einzelne örtliche Treffer mit Pausen:** Eine klassische Lichtwelle würde ihre Energie kontinuierlich über den Schirm verteilen und keine einzelnen Punkte liefern. Kügelchen und Quantenobjekte könnten das.\n- **11 Treffer bei beiden Spalten, 32 nur links:** Bei unabhängigen Kügelchen kann der zweite Spalt nur Treffer hinzufügen, mit beiden offen müssten es also mindestens 32 sein. Gemessen sind 21 weniger, weit mehr als die Unsicherheit. Eine Welle könnte diese Auslöschung zeigen, aber nicht die einzelnen Treffer.\n\n**Zusammenstöße:** Wenn nie zwei Objekte zugleich unterwegs sind, können sie nicht zusammenstoßen. Die Streifen bleiben trotzdem, also erzeugen Zusammenstöße sie nicht. Die Interferenz steckt in der Wahrscheinlichkeitsverteilung jedes einzelnen Objekts.\n\n**B. Vorhersage für den Streifen**\n\n- Kurze Reihe: 21/72 ≈ 29 %\n- Lange Reihe: 351/936 = 37,5 %\n- Zusammen (gleicher Aufbau, also darf ich alles nutzen): 372/1008 ≈ **37 %**\n\n**Nächstes Photon:** Es landet mit etwa 37 % Wahrscheinlichkeit in diesem Streifen. Ob es das wirklich tut, lässt sich nicht vorhersagen.\n\n**10 000 weitere Photonen:** etwa **3700** im Streifen. Die übliche Schwankung ist √(10 000 · 0,37 · 0,63) ≈ 48, also grob 3600 bis 3800.\n\n**Kurze Reihe:** Der kleinere Anteil heißt nicht, dass die Interferenz erst später einsetzt. Bei 72 Photonen erwartet man etwa 27 Treffer mit einer Schwankung von rund 4, die 21 sind damit noch gut als Zufall erklärbar. Die Wahrscheinlichkeitsverteilung mit Interferenz gilt schon für das erste Photon, man erkennt sie nur an wenigen Treffern schlecht.\n\n**C. Der fehlende Eintrag**\n\nBei unveränderten Bahnen gilt: beide = links + rechts.\nAlso rechts = 26 − 47 = **−21 pro Minute** (mit Unsicherheiten zwischen −23 und −19).\n\nEine negative Trefferrate gibt es nicht. Der Kommentar kann die Messung also nicht erklären, und bloße Unkenntnis des Weges rettet ihn nicht.\n\nDas Quantenmodell gibt statt einer Bahn eine **Wahrscheinlichkeit für den Nachweis an einem Ort** an. Sie wird bei zwei offenen, nicht unterscheidbaren Spalten von beiden Möglichkeiten gemeinsam bestimmt und zeigt sich bei vielen Objekten als relative Häufigkeit.\n\n**D. Die drei Felder (x, y, z)**\n\nGesamt: x + y + z = 51 + 65 + 74 = 190\n- z = 190 − 130 = **60**\n- x = 190 − 107 = **83**\n- y = 130 − 83 = **47**\n\nProbe: 47 + 60 = 107 ✓\n\n| Feld | Summe der Einzelspalte | beide offen | Änderung |\n|---|---|---|---|\n| 1 | 51 | 83 | +32 |\n| 2 | 65 | 47 | −18 |\n| 3 | 74 | 60 | −14 |\n\nFür ein einzelnes Elektron **steigt** die Chance also im ersten Feld und **sinkt** im zweiten und dritten.\n\nEine gemeinsame Zählung würde das übersehen, weil sich die Änderungen aufheben (+32 − 18 − 14 = 0). Man sähe 190, genau wie beim Addieren.\n\n**E. Welche Aufnahme hat gespeichert?**\n\nAbweichungen von den Summen 42, 68, 90:\n- U (63, 36, 101): **+21, −32, +11**, deutlich mehr als 2, also Interferenz.\n- V (43, 67, 90): **+1, −1, 0**, nicht von den Summen unterscheidbar, also keine Interferenz.\n\n**In Aufnahme V hat das Gerät gespeichert.** Dort sind die Wege unterscheidbar. Kontrolle: Alle drei Zeilen ergeben zusammen 200.\n\n**Filmtext:** Der Satz ist falsch. In V sind die Streifen verschwunden, obwohl niemand den Speicher gelesen hat. Es kommt darauf an, ob die Weginformation durch die Spur vorhanden ist, nicht darauf, ob jemand sie liest.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 15 von 15 Punkten.** Aus meiner Sicht ist die Prüfung **„Welcher Aufbau hat diese Spuren hinterlassen?“** gemeistert, das ist gespeichert. Die Bestehensgrenze lag bei 12,5 Punkten.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Beschreibungen vergleichen | 3/3 | Die einzelnen Treffer sprechen gegen die klassische Welle, der Abfall von 32 auf 11 gegen unabhängige Kügelchen. Stöße hast du über den zeitlichen Abstand ausgeschlossen. |\n| **B** Vorhersage | 3/3 | Gute Schätzung mit Schwankung, das nächste Photon bleibt offen, und die kurze Reihe hast du als Zufallsabweichung eingeordnet. |\n| **C** Fehlender Eintrag | 3/3 | Rechts müsste es −21 pro Minute sein, was unmöglich ist. An die Stelle der Bahn tritt die Nachweischance. |\n| **D** Umverteilung | 3/3 | 83, 47 und 60 richtig rekonstruiert. Gewinne und Verluste heben sich in der Gesamtzählung auf. |\n| **E** Wegspuren | 3/3 | V hat gespeichert, U zeigt Interferenz, und das Lesen ist nicht nötig. |\n\n**Zum Vergleich mit der Musterlösung:** Bei B rechnet sie vor allem mit der langen Reihe (37,5 %, rund 3750 Treffer). Deine Zusammenfassung beider Reihen (rund 3700) ist ausdrücklich genauso zulässig. In den übrigen Teilen stimmt dein Weg in der Sache mit ihr überein.\n\nAls Nächstes käme **„Zeitentwicklung von Quantenzuständen einordnen“**: was im Quantenmodell festgelegt ist und was zufällig bleibt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+      "expectedStateVersion": 30,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2db42db2-d255-5e60-8b32-92a370c2c843",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 18
+   }
+  }
+ ]
+}

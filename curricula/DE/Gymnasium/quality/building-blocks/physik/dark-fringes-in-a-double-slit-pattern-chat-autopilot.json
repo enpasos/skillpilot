@@ -1,0 +1,838 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "bb304d37-0ea0-5da3-b67f-f27a7b954bbf",
+ "label": "dark-fringes-in-a-double-slit-pattern",
+ "title": "Dunkle Streifen am Doppelspalt",
+ "taskId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+ "contentSha256": "sha256:a93eb948fd41d5cf597775577ac9a620eb482e13afc49da62db29dd881ba9bac",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 112,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/autopilot/walk-autopilot-transcript-112.json",
+   "finalSha256": "sha256:f509dfc44050949aa5b4a9786c02b6346033a51481ca50ce4ad66259e298b0c9",
+   "sha256": "sha256:c2385a8e58ecdfda125e7001479a645a6584dffd8fc77526e9f05897170c3622",
+   "bytes": 352569,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:131552ad1aadf003b3a86328edb6af7c5bc8d972ac31443c45700ba3e7028bb6",
+    "rubricRevision": "sha256:91785040f3451710a0fc47175d2e1b7d5a95e5f889567242e8729a92513a356e",
+    "fingerprint": "sha256:e7a716ca64405344933dd2505baa856c5bc3c2088f6deadb88a3514785d7c6d7",
+    "passedAt": "2026-12-25T19:07:40.745845Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:131552ad1aadf003b3a86328edb6af7c5bc8d972ac31443c45700ba3e7028bb6",
+    "rubricRevision": "sha256:91785040f3451710a0fc47175d2e1b7d5a95e5f889567242e8729a92513a356e",
+    "fingerprint": "sha256:e7a716ca64405344933dd2505baa856c5bc3c2088f6deadb88a3514785d7c6d7",
+    "passedAt": "2026-12-25T19:07:40.745845Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+   "toTitle": "Beugung am Einzelspalt berechnen",
+   "to": {
+    "block": "single-slit-diffraction",
+    "unitId": "4062d925-e73c-519d-a190-bfa689686a85"
+   },
+   "turn": 11,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 9,
+   "goalId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:05:10.561Z",
+   "endedAt": "2026-12-25T19:06:15.264Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:06:16.021Z",
+   "endedAt": "2026-12-25T19:07:46.514Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c64820e1-c0ee-4342-9225-f981650f0c52": "Interferenzminima am Doppelspalt begründen und lokalisieren",
+  "0dcbdf1e-3538-5235-8271-537d0e764cc6": "Welche Markierungen passen zum Doppelspalt?",
+  "f6a3a602-1e45-5018-b0ff-3d49933cf634": "Beugung am Einzelspalt berechnen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.509,
+  "learnerUsd": 0.089,
+  "totalUsd": 0.598
+ },
+ "startedAt": "2026-12-25T19:05:10.561Z",
+ "finishedAt": "2026-12-25T19:07:46.514Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind gerade **5 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist. Dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f6a3a602-1e45-5018-b0ff-3d49933cf634"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist noch **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht und schreib dann „weiter“. Danach steigen wir in die Interferenzminima am Doppelspalt ein."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f6a3a602-1e45-5018-b0ff-3d49933cf634"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Interferenzminima am Doppelspalt begründen und lokalisieren\n\nZwei Spalte lassen Licht durch, und trotzdem gibt es auf dem Schirm Stellen, die ganz dunkel bleiben. Am Ende kannst du begründen, warum das so ist, und berechnen, wo diese Stellen liegen.\n\n**Deine erste Idee:** Zwei sehr schmale Spalte werden mit kohärentem Licht der Wellenlänge λ beleuchtet, beide Beiträge sind gleich stark. Was muss für die Wege von den beiden Spalten zu einem Schirmpunkt gelten, damit es dort dunkel ist? Und warum?\n\nEine Vermutung in deinen eigenen Worten reicht. Wenn dir das noch neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f6a3a602-1e45-5018-b0ff-3d49933cf634"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Gangunterschied der beiden Wege muss ein ungerades Vielfaches der halben Wellenlänge sein, also λ/2, 3λ/2, 5λ/2 und so weiter. Dann trifft ein Wellenberg auf ein Wellental, und weil beide gleich stark sind, löschen sie sich komplett aus.",
+   "coach": [
+    "Richtig, und gut begründet: Bei einem Gangunterschied von λ/2, 3λ/2, 5λ/2 … trifft Berg auf Tal, und weil beide Beiträge gleich stark sind, bleibt nichts übrig.\n\nJetzt wende das an, um die Stellen zu **finden**.\n\n**Eine Marke für zwei Lichtfarben**\n\nZwei sehr schmale Spalte haben den Abstand d = 1,872 µm. Kohärentes Licht fällt senkrecht ein, beide Beiträge sind gleich stark. Der ebene Schirm steht im Fernfeld im Abstand L = 64 cm.\n\n- **a)** Für λ = 468 nm markierst du den **zweiten** dunklen Streifen rechts der Mitte. Unter welchem Winkel erscheint er, und wo sitzt die Marke auf dem Schirm?\n- **b)** Jetzt wechselst du auf Licht mit λ = 702 nm. Ist es an der Marke hell oder dunkel? Begründe.\n- **c)** Zurück zu 468 nm: Bestimme Winkel und Schirmposition des **äußersten** dunklen Streifens rechts. Dürfte man dort mit der Kleinwinkelnäherung y ≈ L·sin θ rechnen? Begründe mit Zahlen.\n\nSchreib deinen Rechenweg kurz dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der zweite dunkle Streifen hat den Gangunterschied 3λ/2 (der erste hat λ/2).\n\n- d·sin θ = 1,5 · 468 nm = 702 nm\n- sin θ = 702 nm / 1872 nm = 0,375, also **θ ≈ 22,0°**\n- y = L·tan θ = 64 cm · 0,4045 ≈ **25,9 cm** rechts der Mitte\n\n**b)** An der Marke bleibt der Winkel gleich, also auch der Gangunterschied d·sin θ = 702 nm. Für das neue Licht ist das genau 1·λ. Berg trifft auf Berg, deshalb ist es dort **hell** (erstes Maximum).\n\n**c)** Es muss sin θ = (m + ½)·λ/d < 1 gelten, mit λ/d = 468/1872 = 0,25.\n\n- (m + ½) < 4, also ist der größte Wert 3,5 (vierter dunkler Streifen)\n- sin θ = 0,875, also **θ ≈ 61,0°**\n- y = 64 cm · tan 61,0° = 64 cm · 1,807 ≈ **115,7 cm**\n\nMit der Näherung käme y ≈ 64 cm · 0,875 = 56,0 cm heraus. Das sind fast 60 cm bzw. etwa 52 % zu wenig, also darf man sie hier **nicht** benutzen. Bei so großen Winkeln sind sin θ und tan θ sehr verschieden (0,875 gegen 1,807).\n\nKurze Probe: Beim nächsten Wert 4,5 wäre sin θ = 1,125 > 1, den Streifen gibt es also nicht.",
+   "coach": [
+    "Alles richtig, auch die Probe, dass es keinen weiteren Streifen mehr gibt. Du hast Minimum und Maximum sauber unterschieden und die Näherung mit Zahlen widerlegt.\n\nZwei Dinge fehlen noch: der **Rückweg** vom Schirm zum Spaltabstand und der Fall **ungleich starker** Beiträge.\n\n**Unbekannter Doppelspalt**\n\nEin anderer Doppelspalt wird mit λ = 600 nm beleuchtet, der ebene Schirm steht bei L = 80 cm. Auf der **linken** Seite liegen zwei **benachbarte** dunkle Streifen bei y = −25,16 cm und y = −46,19 cm. Welche Nummer sie haben, weißt du nicht.\n\n- **a)** Bestimme den Spaltabstand d, ohne die Nummern vorher zu kennen.\n- **b)** Finde danach heraus, der wievielte dunkle Streifen (von der Mitte aus) jeder der beiden ist.\n- **c)** Nun wird ein Spalt abgedunkelt, sodass seine Amplitude nur noch **ein Drittel** der anderen beträgt. Was passiert an den bisher dunklen Stellen? Wie groß ist dort die Intensität im Vergleich zu einem Maximum? (Die Intensität ist proportional zum Quadrat der resultierenden Amplitude.)"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal. Starte dann einfach auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Interferenzminima am Doppelspalt begründen und lokalisieren\n\nDie Ausgangsfrage ist: **Wie kann Licht plus Licht Dunkelheit ergeben?**\n\nStell dir zwei sehr schmale Spalte vor, beleuchtet mit kohärentem Licht der Wellenlänge λ. Von beiden läuft gleich starkes Licht zu demselben Punkt auf einem weit entfernten Schirm, aber der eine Weg ist etwas länger als der andere.\n\n**Wie groß muss dieser Wegunterschied sein, damit der Punkt dunkel bleibt, und warum?**\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unsicher ist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du hier schon Aufgaben gelöst hast, sag mir kurz welche, dann knüpfen wir dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f6a3a602-1e45-5018-b0ff-3d49933cf634"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der Wegunterschied muss eine halbe Wellenlänge sein (oder 3λ/2, 5λ/2 usw.), also Δs = (2k+1)·λ/2. Dann trifft ein Wellenberg der einen Welle immer auf ein Wellental der anderen, und weil beide gleich stark sind, löschen sie sich aus.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Bei Δs = (2k+1)·λ/2 mit k = 0, 1, 2, … trifft Berg auf Tal. Weil beide Beiträge gleich stark sind, bleibt nichts übrig. Du hast beide nötigen Punkte genannt: die Gegenphase *und* die gleiche Stärke.\n\nJetzt wendest du das auf einen echten Schirm an:\n\n**Eine Marke für zwei Lichtfarben**\n\nZwei sehr schmale Spalte im Laserlabor sind d = 1,872 µm voneinander entfernt. Kohärentes Licht fällt senkrecht ein, beide Beiträge sind gleich stark. Auf einem ebenen Schirm im Fernfeld bei L = 64 cm markierst du für λ = 468 nm den **zweiten dunklen Streifen rechts** von der Mitte.\n\n1. Unter welchem Winkel liegt dieser Streifen, und wo auf dem Schirm sitzt die Marke?\n2. Wird es an der Marke mit Licht der Wellenlänge 702 nm hell oder dunkel?\n\nBegründe beides. Ein exakter Term genügt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Gegeben:** d = 1,872 µm = 1872 nm, L = 64 cm, λ = 468 nm\n\n**1. Winkel und Ort der Marke**\n\nDie dunklen Streifen liegen bei Δs = (2k+1)·λ/2. Der erste dunkle Streifen gehört zu k = 0, der zweite also zu k = 1:\n\nΔs = 3λ/2 = 3 · 468 nm / 2 = 702 nm\n\nIm Fernfeld laufen die beiden Strahlen fast parallel, deshalb gilt Δs = d·sin α:\n\nsin α = 702 nm / 1872 nm = 3/8 = 0,375\nα ≈ 22,0°\n\nAuf dem ebenen Schirm ist x = L·tan α. Mit tan α = 3/√(8² − 3²) = 3/√55 folgt:\n\nx = 64 cm · 3/√55 ≈ 25,9 cm rechts von der Mitte\n\nDie Kleinwinkelnäherung (x ≈ L·sin α = 24 cm) wäre hier schon fast 2 cm daneben, deshalb habe ich den Tangens genommen.\n\n**2. 702 nm an derselben Marke**\n\nDie Marke liegt unter demselben Winkel, also ist der Wegunterschied dort wieder d·sin α = 702 nm. Für das neue Licht ist das genau **eine ganze** Wellenlänge (Δs = 1·λ'). Berg trifft auf Berg, die Wellen verstärken sich, also ist es an der Marke **hell**. Dort liegt das erste helle Maximum neben der Mitte für 702 nm.\n\nOb ein Punkt dunkel ist, hängt also nicht nur vom Ort ab, sondern davon, wie viele Wellenlängen in den Wegunterschied passen.",
+   "coach": [
+    "**Alles richtig.** Winkel, Ort und der Farbwechsel stimmen, und du hast selbst erkannt, dass die Kleinwinkelnäherung hier nicht mehr taugt. Auch dein Schlusssatz trifft den Kern: Entscheidend ist, wie viele Wellenlängen in den Wegunterschied passen.\n\nZum Abschluss fehlt noch der Rückweg vom Schirm zum Spalt, mit zwei Erweiterungen.\n\n**Der unbekannte Doppelspalt**\n\nEin Doppelspalt mit sehr schmalen Spalten und unbekanntem Mittenabstand d wird senkrecht mit kohärentem Licht der Wellenlänge 600 nm beleuchtet. Der ebene Schirm steht im Fernfeld bei L = 1,20 m. Rechts von der Mitte findest du **zwei benachbarte dunkle Streifen** bei 46,3 cm und 90,0 cm. Welche Nummer sie haben, weißt du nicht.\n\n1. Bestimme d.\n2. Wie viele dunkle Streifen kann es auf beiden Seiten zusammen höchstens geben, wenn der Schirm beliebig breit wäre? Begründe.\n3. Nun wird ein Spalt abgeschwächt, sodass seine Amplitude nur noch ein Drittel der anderen beträgt. Was passiert an den bisher dunklen Stellen? Wie groß ist die Intensität dort im Verhältnis zu der in den hellen Maxima? Die Intensität ist proportional zum Quadrat der resultierenden Amplitude."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Spaltabstand**\n\nZuerst rechne ich die Sinuswerte aus, ohne Kleinwinkelnäherung: sin α = x/√(x² + L²)\n\n- sin α₁ = 46,3 / √(46,3² + 120²) = 46,3 / 128,62 ≈ 0,360\n- sin α₂ = 90,0 / √(90² + 120²) = 90 / 150 = 0,600\n\nBei benachbarten dunklen Streifen unterscheidet sich der Wegunterschied d·sin α um genau eine Wellenlänge. Die Nummern brauche ich dafür nicht:\n\nd·(sin α₂ − sin α₁) = λ\nd = 600 nm / 0,240 = 2500 nm = **2,50 µm**\n\nProbe: d·sin α₁ = 900 nm = 1,5 λ und d·sin α₂ = 1500 nm = 2,5 λ. Beides sind halbzahlige Vielfache, also wirklich Minima (k = 1 und k = 2).\n\n**2. Höchstzahl der dunklen Streifen**\n\nEs muss (k + ½)·λ = d·sin α gelten, mit sin α < 1:\n\nk + ½ < d/λ = 2500/600 ≈ 4,17\n\nAlso ist k = 0, 1, 2, 3 möglich. Für k = 4 wäre sin α = 4,5/4,17 > 1, das geht nicht. Das sind 4 Streifen pro Seite, zusammen **höchstens 8**.\n\n**3. Ein Spalt abgeschwächt (A und A/3)**\n\nDie Wege ändern sich nicht, also bleiben die Minima und Maxima an denselben Orten. An den bisher dunklen Stellen sind die Wellen weiter gegenphasig, aber nicht mehr gleich stark. Sie löschen sich deshalb nur teilweise aus:\n\n- Minimum: A − A/3 = 2A/3\n- Maximum: A + A/3 = 4A/3\n\nI_min / I_max = (2/3 : 4/3)² = (1/2)² = **1/4**\n\nDie bisher dunklen Stellen sind also nicht mehr ganz dunkel, sondern haben ein Viertel der Intensität der hellen Maxima. Der Kontrast wird schwächer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Aus meiner Sicht beherrschst du das Lernziel „Interferenzminima am Doppelspalt begründen und lokalisieren“, und es ist als gemeistert gespeichert.**\n\n- **Spaltabstand:** Du hast die fehlende Nummerierung sauber umgangen, weil sich benachbarte Minima um genau eine Wellenlänge unterscheiden. Deine Probe mit 1,5 λ und 2,5 λ sichert das Ergebnis ab.\n- **Höchstzahl:** Die Grenze sin α < 1 und das Verdoppeln für beide Seiten ergeben richtig 8 Streifen.\n- **Abgeschwächter Spalt:** Die Orte bleiben gleich, die Auslöschung ist nur noch teilweise, und das Verhältnis 1/4 stimmt.\n\nAls Nächstes steht die Prüfungsaufgabe **„Welche Markierungen passen zum Doppelspalt?“** an. Du bearbeitest sie allein und gibst sie einmal vollständig ab, erst danach gibt es Rückmeldung.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum Doppelspalt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c64820e1-c0ee-4342-9225-f981650f0c52",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Markierungen passen zum Doppelspalt?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n**A.** Im Laserlabor fällt kohärentes Licht mit \\(\\lambda=567\\,\\mathrm{nm}\\) senkrecht auf zwei sehr schmale Spalte. Ihre Beiträge sind gleich stark, der ebene Schirm steht senkrecht zur Mittelachse im Fernfeld. Rechts der hellen Mitte sind zwei dunkle Streifen bei \\(y=19{,}40\\,\\mathrm{cm}\\) und \\(y=76{,}85\\,\\mathrm{cm}\\) markiert (auf \\(0{,}01\\,\\mathrm{cm}\\) gerundet, \\(L=84\\,\\mathrm{cm}\\)). Rekonstruiere den Spaltmittenabstand, wenn zwischen den Marken genau zwei weitere dunkle Streifen liegen. Welche Ordnung hat der innere der beiden markierten Streifen? Exakte Rechenausdrücke genügen in allen Teilen.\n\n**B.** Für eine zweite Anordnung gelten dieselben idealen Bedingungen, aber \\(d/\\lambda=11/4\\) und \\(L=77\\,\\mathrm{cm}\\). Der ebene Schirm ist beliebig ausgedehnt. Liegt rechts ganz außen ein heller oder ein dunkler Streifen? Bestimme seinen Winkel und seinen Schirmort. Gib seine Ordnung an und begründe, warum weiter außen keiner folgt.\n\n**C.** Für den Aufbau aus B will jemand den Abstand zwischen dem vorletzten und dem letzten dunklen Streifen rechts auf \\(8\\,\\mathrm{cm}\\) genau vorhersagen. Die Rechnung lautet: „Von einem Streifen zum nächsten wächst \\(y\\) immer um \\(L\\lambda/d\\).“ Prüfe die Vorhersage an diesem äußeren Abstand und erkläre, warum sich die Abstände zum Rand hin ändern.\n\n**D.** Die Amplituden der Einzelbeiträge seien im untersuchten Bereich konstant. Ein Filter schwächt nur die Amplitude des einen Spalts auf \\(3/7\\) der anderen ab, ohne seine Phase zu ändern. Mit eingesetztem Filter vergleicht ein Detektor die Intensität an einem bisherigen Minimum mit der an einem benachbarten Maximum. Er löst aus, wenn das Verhältnis zwischen \\(12\\,\\%\\) und \\(17\\,\\%\\) liegt. Prüfe, ob er auslöst, und erkläre, ob das Minimum beim Einsetzen des Filters wandert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Spaltabstand und Ordnung**\n\nOhne Kleinwinkelnäherung gilt sin α = y/√(y² + L²):\n\n- sin α₁ = 19,40/√(19,40² + 84²) = 19,40/86,21 ≈ 0,2250\n- sin α₂ = 76,85/√(76,85² + 84²) = 76,85/113,85 ≈ 0,6750\n\nZwischen den Marken liegen zwei weitere dunkle Streifen, also sind es **drei** Schritte zu je einer Wellenlänge:\n\nd·(sin α₂ − sin α₁) = 3λ\nd = 3 · 567 nm / 0,450 = **3780 nm = 3,78 µm**\n\nOrdnung des inneren Streifens: d·sin α₁/λ = 3780 · 0,225/567 = 1,5 = k + ½, also **k = 1** (der zweite dunkle Streifen).\nProbe außen: 3780 · 0,675/567 = 4,5, also k = 4. Dazwischen liegen k = 2 und 3, das passt.\n\n**B. Äußerster Streifen**\n\nWegen sin α < 1 muss Δs/λ < d/λ = 2,75 sein.\n\n- Helle Streifen: Δs/λ = 0, 1, 2\n- Dunkle Streifen: Δs/λ = 0,5; 1,5; 2,5\n\nDer größte mögliche Wert ist 2,5, ganz außen liegt also ein **dunkler** Streifen. Er hat die Ordnung **k = 2** (der dritte dunkle Streifen).\n\n- sin α = 2,5/2,75 = 10/11, also α ≈ **65,4°**\n- y = L·tan α = 77 cm · 10/√21 ≈ **168,0 cm** rechts der Mitte\n\nWeiter außen folgt nichts: Der nächste helle Streifen bräuchte sin α = 3/2,75 > 1, der nächste dunkle sin α = 3,5/2,75 > 1.\n\n**C. Prüfung der Vorhersage**\n\nVorletzter dunkler Streifen (k = 1): sin α = 1,5/2,75 = 6/11\n\ny = 77 cm · 6/√85 ≈ 50,1 cm\n\nTatsächlicher Abstand: 168,0 cm − 50,1 cm ≈ **117,9 cm**\nVorhersage: L·λ/d = 77 cm · 4/11 = **28 cm**\n\nDie Abweichung ist rund 90 cm, also weit mehr als 8 cm. **Die Vorhersage ist falsch.**\n\nGrund: Von Minimum zu Minimum wächst **sin α** immer um denselben Betrag λ/d = 4/11. Auf dem ebenen Schirm ist aber y = L·tan α = L·sin α/√(1 − sin²α). Nur bei kleinen Winkeln ist tan α ≈ sin α, und dann gilt der feste Abstand Lλ/d. Zum Rand hin wächst tan α immer stärker als sin α, weil die Strahlen immer schräger auf den Schirm treffen. Deshalb werden die Abstände nach außen größer.\n\n**D. Filter**\n\nDie Amplituden sind A und 3A/7.\n\n- Minimum (gegenphasig): A − 3A/7 = 4A/7\n- Maximum (gleichphasig): A + 3A/7 = 10A/7\n\nI_min/I_max = (4/10)² = 0,16 = **16 %**\n\nDas liegt zwischen 12 % und 17 %, also **löst der Detektor aus**.\n\nDas Minimum **wandert nicht**: Seine Lage hängt nur davon ab, wo die beiden Wellen gegenphasig ankommen, also von d, λ und dem Winkel. Der Filter ändert nur die Amplitude, nicht die Phase. Die Stelle ist danach nur nicht mehr völlig dunkel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**Aus meiner Sicht hast du „Welche Markierungen passen zum Doppelspalt?“ gemeistert, und das ist so gespeichert.**\n\n| Teil | Gezeigt | Punkte |\n|---|---|---|\n| **A** | d = 3,78 µm aus drei Ordnungsschritten mit den exakten Sinuswerten; innerer Streifen k = 1 | 3 / 3 |\n| **B** | Äußerster Streifen dunkel (k = 2), α ≈ 65,4°, y ≈ 168,0 cm, mit Begründung, warum keiner folgt | 3 / 3 |\n| **C** | 117,9 cm statt 28 cm, Vorhersage widerlegt und über sin α und tan α erklärt | 3 / 3 |\n| **D** | 16 %, der Detektor löst aus; das Minimum bleibt, weil sich die Phase nicht ändert | 3 / 3 |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt in allen vier Teilen mit ihr überein. Stark war deine Probe in A mit dem äußeren Streifen (k = 4). Sie bestätigt, dass zwischen den Marken tatsächlich genau k = 2 und k = 3 liegen.\n\nAls Nächstes käme **„Beugung am Einzelspalt berechnen“**. Dabei geht es darum, was passiert, wenn schon ein einziger Spalt dunkle Streifen erzeugt.\n\n**Ist es in Ordnung, wenn wir damit weitermachen, oder möchtest du vorher noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0dcbdf1e-3538-5235-8271-537d0e764cc6",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 14.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,762 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b298cdd4-ae36-5117-9609-81fd868cb949",
+ "label": "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+ "title": "Vom Lot auf eine Ebene zum Spiegelbild",
+ "taskId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+ "contentSha256": "sha256:e5bf3bcef83e1a6b294128e6a2cd6636e61264870052c1c44965718f87be821f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 135,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/autopilot/walk-autopilot-transcript-135.json",
+   "finalSha256": "sha256:7432c3811427e31c62eb2c466c9999e69317936b11e3d396d873ba5c9eff6979",
+   "sha256": "sha256:b94bd9cfa9fba07ce2e0bbdcbb15aec10021103d9290047d8393b7408f3ce3bc",
+   "bytes": 429950,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+   "chosenBy": "backend",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+     "completed": true,
+     "turn": 34,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+     "completed": true,
+     "turn": 39,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 35,
+   "conversation": 5,
+   "stoppedAtGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 36,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a7fd6d395d2a9d5c4f82c39491309ea70de50b51bea0ce74b9fcde247022b368",
+    "rubricRevision": "sha256:cca088830a52994d6f2a938b4c113ae22e6f6134132e9362bf855e3b2b7a3fbd",
+    "fingerprint": "sha256:d305a22211d6dc2931ef008c82f75629c1095bc46b12c3648792b13a51114e42",
+    "passedAt": "2026-12-25T20:23:29.085493Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 1,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a7fd6d395d2a9d5c4f82c39491309ea70de50b51bea0ce74b9fcde247022b368",
+    "rubricRevision": "sha256:cca088830a52994d6f2a938b4c113ae22e6f6134132e9362bf855e3b2b7a3fbd",
+    "fingerprint": "sha256:d305a22211d6dc2931ef008c82f75629c1095bc46b12c3648792b13a51114e42",
+    "passedAt": "2026-12-25T20:23:29.085493Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+   "toTitle": "Flächeninhalte in räumlichen Sachzusammenhängen berechnen",
+   "to": {
+    "block": "finding-volume-from-the-base-area-and-perpendicular-height",
+    "unitId": "6fe35179-c06b-5ea8-ad78-d329c299849e"
+   },
+   "turn": 41,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:21:50.031Z",
+   "endedAt": "2026-12-25T20:22:19.879Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:22:20.440Z",
+   "endedAt": "2026-12-25T20:23:35.864Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "79c4cd21-af64-5925-968e-9bc1f74cd0ad": "Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung anwenden",
+  "8cb5c712-9c58-5910-8c63-8c3736369b80": "Punkte an Ebenen spiegeln",
+  "e3ea17c8-c0f4-545d-9893-5eb34aded719": "Die Lampe am Klappspiegel",
+  "d8e56cfc-a58d-5529-ab9f-e5187e31dd34": "Flächeninhalte in räumlichen Sachzusammenhängen berechnen",
+  "2a21ac3a-069c-50e4-ac22-9d03fa3d577a": "Eine Verpackung für Kugelseifen"
+ },
+ "cost": {
+  "coachUsd": 0.3919,
+  "learnerUsd": 0.0936,
+  "totalUsd": 0.4855
+ },
+ "startedAt": "2026-12-25T20:21:50.031Z",
+ "finishedAt": "2026-12-25T20:23:35.864Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Radius und Randmarke**\n\n- Die Höhe ist die Länge von MN = N − M = (0 | 10 | 24), also h = √(100 + 576) = 26 cm.\n- Aus π · r² · 26 = 4394π folgt r² = 169, also **r = 13 cm**.\n- Die Marke Q hat dieselbe x-Koordinate wie N. Der Vektor NQ muss also die Form (0 | a | b) haben, senkrecht zur Achse stehen und 13 lang sein.\n- Senkrecht: 10a + 24b = 0. Passend ist NQ = (0 | −12 | 5), weil so b > 0 ist und die Marke höher liegt.\n- **Q(24 | 15 | 50)**\n\nBegründung: NQ · MN = 0 − 120 + 120 = 0, also liegt Q in der Deckelebene. Außerdem ist |NQ| = √(144 + 25) = 13 = r. Damit liegt Q auf dem Deckelkreis, und wegen 50 > 45 liegt Q höher als N.\n\n**B. Seifenschicht**\n\n- UW = (6 | 8 | 0) und |UW| = 10 cm. Die Punkte liegen gegenüber, also ist das der Durchmesser und r = 5 cm.\n- Die Schicht hat 26 · V₀, die fertige Kugel also V₀ + 26 · V₀ = 27 · V₀.\n- Bei Kugeln wächst das Volumen mit der dritten Potenz des Radius. Aus 27 = 3³ folgt R = 3 · 5 = 15 cm.\n- **Schichtdicke: 15 − 5 = 10 cm**\n- **Volumen: 4/3 · π · 15³ = 4500π ≈ 14137,17 cm³**\n\nProbe: V₀ = 500π/3 und 27 · V₀ = 4500π ✓\n\n**C. Zwei Kugeln in der Dose**\n\nPassen sie hinein?\n- Quer zur Achse: 4 ≤ 13 und 9 ≤ 13.\n- Längs der Achse: 8 + 18 = 26 cm ≤ 26 cm. Das passt genau. Die Kugeln berühren Boden, Deckel und sich gegenseitig, ohne sich zu überschneiden.\n\nFreier Raum:\n- Kugeln: 4/3 · π · (4³ + 9³) = 4/3 · π · 793 = 3172π/3\n- Frei: 4394π − 3172π/3 = **10010π/3 ≈ 10482,45 cm³**\n- Gefordert: 3400π = 10200π/3 ≈ 10681,42 cm³\n\n**Die Bestellung ist so nicht ausführbar.** Die Kugeln passen zwar hinein, aber es fehlen 190π/3 ≈ 198,97 cm³ freier Raum.\n\n**D. Holzständer**\n\nZur Außenfläche gehören die Unterseite, beide Mäntel, der freie Ring oben auf dem unteren Zylinder und die oberste Kreisfläche. Die verklebte Kreisfläche zählt nicht, weder unten noch oben.\n\n| Fläche | ursprünglich | verdoppelt |\n|---|---|---|\n| Unterseite | 144π | 576π |\n| Mantel unten | 2π · 12 · 14 = 336π | 2π · 24 · 28 = 1344π |\n| Ring | 144π − 25π = 119π | 576π − 100π = 476π |\n| Mantel oben | 2π · 5 · 11 = 110π | 2π · 10 · 22 = 440π |\n| Deckfläche | 25π | 100π |\n| **Summe** | **734π ≈ 2305,93 cm²** | **2936π ≈ 9223,72 cm²** |\n\n- **Mantelflächen ursprünglich zusammen: 336π + 110π = 446π ≈ 1401,15 cm²**\n- 2936π : 734π = 4. **Die Behauptung ist falsch**, die zu lackierende Fläche vervierfacht sich. In jeder Fläche werden zwei Längen miteinander multipliziert, beide verdoppeln sich, also entsteht der Faktor 2² = 4.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (nötig waren 10). Die Aufgabe ist nach meiner Bewertung gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | r = 13 cm aus dem Volumen und Q(24 \\| 15 \\| 50). Du hast die Länge 13 und die Senkrechte zur Achse belegt und erklärt, warum die Marke höher liegt. |\n| **B** | 3 / 3 | Das Volumenverhältnis 27 gilt für die ganze Kugel, daraus folgt der Längenfaktor 3. Schicht 10 cm, Volumen 4500π cm³. |\n| **C** | 3 / 3 | Du hast Hineinpassen und Restvolumen getrennt geprüft: frei 10010π/3 cm³, es fehlen 190π/3 cm³. |\n| **D** | 3 / 3 | Klebefläche weggelassen, 734π → 2936π cm², Mäntel 446π cm². Die Behauptung hast du richtig widerlegt. |\n\n**Vergleich mit der Musterlösung**\n\nAlle Ergebnisse stimmen überein. Zwei Stellen lassen sich noch kürzer lösen:\n\n- **A:** Statt einen passenden Vektor zu suchen, kannst du MN = (0 | 10 | 24) halbieren zu (0 | 5 | 12). Dann vertauschst du die letzten beiden Einträge und änderst ein Vorzeichen: (0 | −12 | 5).\n- **D:** Die waagerechten Flächen ergeben zusammen 2 · 144π = 288π, weil Ring und obere Kreisfläche genau eine große Kreisfläche bilden. Diesen Trick hattest du beim Podest schon als Probe benutzt.\n\nAls Nächstes käme das **Lotfußpunktverfahren**, also wie weit ein Punkt von einer Ebene entfernt ist. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a21ac3a-069c-50e4-ac22-9d03fa3d577a",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 15.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lotfußpunktverfahren zur Punkt-Ebene-Abstandsbestimmung anwenden\n\nDahinter steckt eine anschauliche Frage: Wie weit ist ein Punkt von einem schräg im Raum liegenden Spiegel entfernt, wenn du den kürzesten Weg dorthin nimmst?\n\n**Aufgabe: Abstand zum schrägen Spiegel**\n\nEine Lampe sitzt bei $P(6\\mid 8\\mid 8)$ vor dem Spiegel in der Ebene $E: 3x-4y=11$. Alle Längen sind in Zentimetern angegeben.\n\n1. Wo endet der kürzeste Weg von der Lampe zum Spiegel, und wie lang ist er?\n2. Begründe, warum eine Strecke von $P$ zum Spiegel parallel zur $x$-Achse hier länger ist.\n\nSchreib deinen Rechenweg und deine Begründung mit auf. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst? Von früheren Gesprächen sehe ich nichts.\n\nWenn dir das Verfahren noch neu ist oder du unsicher bist, sag einfach Bescheid. Dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8cb5c712-9c58-5910-8c63-8c3736369b80"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das direkt probiert:\n\n**1. Lotfußpunkt und Abstand**\n\nDer kürzeste Weg steht senkrecht auf dem Spiegel, also nehme ich den Normalenvektor $\\vec n=(3\\mid -4\\mid 0)$ als Richtung.\n\nLotgerade: $\\vec x = (6\\mid 8\\mid 8) + t\\cdot(3\\mid -4\\mid 0)$\n\nIn $E$ einsetzen:\n$3(6+3t) - 4(8-4t) = 11$\n$-14 + 25t = 11$\n$t = 1$\n\nDer Lotfußpunkt ist $F(9\\mid 4\\mid 8)$.\n\nLänge: $|\\overrightarrow{PF}| = |(3\\mid -4\\mid 0)| = \\sqrt{9+16} = 5$ cm\n\nProbe: $3\\cdot 9 - 4\\cdot 4 = 11$, also liegt $F$ auf $E$.\n\n**2. Weg parallel zur x-Achse**\n\nDabei ändert sich nur $x$, der Endpunkt ist also $Q(x\\mid 8\\mid 8)$.\n$3x - 32 = 11$, also $x = \\frac{43}{3}$\n$|PQ| = \\frac{43}{3} - 6 = \\frac{25}{3} \\approx 8{,}33$ cm, also länger als 5 cm.\n\nBegründung: $PF$ steht senkrecht auf der Ebene und damit auch auf $FQ$, weil $F$ und $Q$ beide in $E$ liegen. Das Dreieck $PFQ$ hat also bei $F$ einen rechten Winkel. $PQ$ ist die Hypotenuse und deshalb länger als die Kathete $PF$. Weil $Q \\neq F$ ist, ist sie wirklich länger und nicht gleich lang.",
+   "coach": [
+    "Alles richtig. **Du hast das Lernziel zum Lotfußpunktverfahren gemeistert, und es ist gespeichert.**\n\n- **Lotfußpunkt und Abstand:** Du hast den Normalenvektor als Richtung gewählt und $t=1$, $F(9\\mid 4\\mid 8)$ und 5 cm korrekt berechnet. Die Probe in $E$ passt auch.\n- **Vergleich:** $Q\\left(\\frac{43}{3}\\,\\middle|\\,8\\,\\middle|\\,8\\right)$ und $\\frac{25}{3}$ cm stimmen.\n- **Begründung:** Du hast den rechten Winkel bei $F$ damit begründet, dass $FQ$ in der Ebene liegt, und $Q\\neq F$ beachtet. Dein Argument gilt deshalb nicht nur für die $x$-Richtung, sondern für jeden anderen Punkt $Q$ der Ebene. Damit ist gezeigt, dass das Lot wirklich der kürzeste Weg ist.\n\nAls Nächstes käme **„Punkte an Ebenen spiegeln“**, was direkt auf deinem Lotfußpunkt aufbaut. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "79c4cd21-af64-5925-968e-9bc1f74cd0ad",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Dein Erfolg beim Lotfußpunktverfahren ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Punkte an Ebenen spiegeln\n\nDu bist im Abschnitt „Vom Lot auf eine Ebene zum Spiegelbild“. Die Werkzeuge dafür hast du schon: Ebenen in Normalenform, Geraden in Parameterform und Gleichungen lösen.\n\n**Die Frage:** Eine kleine Lampe hängt bei $P(7\\mid 16\\mid 9)$. Die Ebene\n$$E:\\; x+2y-2z=3$$\nwirkt wie ein Spiegel. **Wo erscheint das Bild $P'$ der Lampe?**\n\nDabei gilt: $P'$ liegt auf dem Lot zur Ebene durch $P$, auf der anderen Seite und genauso weit von ihr entfernt.\n\n**Wie würdest du vorgehen?** Eine erste Idee in eigenen Worten reicht, du musst noch nicht rechnen. Wenn dir das Thema neu ist oder du schon einmal daran gearbeitet hast, sag es mir. Dann erkläre ich es dir an einem Beispiel oder wir knüpfen dort an, wo du warst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d8e56cfc-a58d-5529-ab9f-e5187e31dd34"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde eine Gerade durch P aufstellen, die senkrecht zu E ist (also mit dem Normalenvektor als Richtung), und ihren Schnittpunkt F mit der Ebene berechnen. Dann gehe ich von F noch einmal genauso weit in dieselbe Richtung wie von P nach F und lande bei P'.",
+   "coach": [
+    "Ja, genau so geht es: Lot aufstellen, mit E schneiden, dann von F aus dieselbe Strecke noch einmal gehen. Dass du den Normalenvektor als Richtung nimmst, ist der entscheidende Schritt.\n\n**Jetzt rechne es für die Lampe durch:** $P(7\\mid 16\\mid 9)$ und $E:\\; x+2y-2z=3$.\n\n1. Bestimme den Lotfußpunkt $F$ und den Bildpunkt $P'$.\n2. Prüfe dein Ergebnis und begründe rechnerisch und in einem Satz geometrisch, warum\n   - $P$ und $P'$ auf derselben Senkrechten zu $E$ liegen und\n   - $F$ genau in der Mitte zwischen ihnen liegt.\n\nSchreib deinen Rechenweg mit auf. Ein Foto ist auch in Ordnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lotfußpunkt und Bildpunkt**\n\nLotgerade durch P mit dem Normalenvektor n = (1 | 2 | −2) als Richtung:\ng: x = (7 | 16 | 9) + t · (1 | 2 | −2)\n\nIn E einsetzen:\n(7+t) + 2(16+2t) − 2(9−2t) = 3\n7 + t + 32 + 4t − 18 + 4t = 3\n21 + 9t = 3, also t = −2\n\nt = −2 in g einsetzen: **F(5 | 12 | 13)**\n\nVon P nach F war es t = −2, also liegt P' bei t = −4: **P'(3 | 8 | 17)**\n\n**2. Prüfung**\n\nF liegt in E: 5 + 24 − 26 = 3 ✓\n\n*Selbe Senkrechte:* PP' = P' − P = (−4 | −8 | 8) = −4 · (1 | 2 | −2).\nDer Verbindungsvektor ist ein Vielfaches des Normalenvektors, also steht die Strecke PP' senkrecht auf E, und P und P' liegen auf demselben Lot.\n\n*F in der Mitte:* ((7+3)/2 | (16+8)/2 | (9+17)/2) = (5 | 12 | 13) = F ✓\nAußerdem ist PF = (−2 | −4 | 4) = FP', beide haben die Länge √36 = 6. Also ist F von P und P' gleich weit entfernt, und von F aus geht es genauso weit auf die andere Seite der Ebene weiter.\n\nDas Bild der Lampe erscheint also bei P'(3 | 8 | 17).",
+   "coach": [
+    "Alles richtig: $F(5\\mid 12\\mid 13)$ und $P'(3\\mid 8\\mid 17)$. Auch deine Begründung trägt. $\\overrightarrow{PP'}=-4\\vec n$ zeigt, dass beide Punkte auf demselben Lot liegen. $F$ liegt in $E$ und ist der Mittelpunkt, also sind beide gleich weit von der Ebene entfernt, auf verschiedenen Seiten.\n\nEine Sache fehlt noch, nämlich die **umgekehrte Richtung**. Diesmal kennst du Punkt und Bild, und der Spiegel ist gesucht:\n\n$$P(2\\mid -1\\mid 5) \\quad\\text{und}\\quad P'(8\\mid 3\\mid 1)$$\n\n1. Bestimme eine Gleichung der Ebene $E$, an der $P$ auf $P'$ gespiegelt wird.\n2. Begründe kurz, warum es genau diese Ebene sein muss und zum Beispiel keine zu ihr parallele."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ebene bestimmen**\n\nDie Ebene muss senkrecht zur Strecke PP' stehen und durch ihre Mitte gehen.\n\nVerbindungsvektor: PP' = P' − P = (6 | 4 | −4) = 2 · (3 | 2 | −2), also nehme ich n = (3 | 2 | −2).\n\nMittelpunkt: M = ((2+8)/2 | (−1+3)/2 | (5+1)/2) = (5 | 1 | 3)\n\nAnsatz: 3x + 2y − 2z = d\nM einsetzen: 15 + 2 − 6 = 11\n\n**E: 3x + 2y − 2z = 11**\n\nProbe: Mit P kommt links 6 − 2 − 10 = −6 heraus, das ist 17 weniger als 11. Mit P' kommt 24 + 6 − 2 = 28 heraus, das ist 17 mehr als 11. Beide Punkte sind also gleich weit von E entfernt und liegen auf verschiedenen Seiten ✓\n\n**2. Warum genau diese Ebene?**\n\nBeim Spiegeln liegt P' auf dem Lot von P zur Ebene. Deshalb muss PP' ein Normalenvektor sein, und damit ist die Richtung der Ebene festgelegt. Außerdem muss der Lotfußpunkt genau in der Mitte zwischen P und P' liegen, also muss E durch M gehen. Eine parallele Ebene hätte zwar denselben Normalenvektor, würde die Strecke PP' aber an einer anderen Stelle schneiden (oder gar nicht zwischen den Punkten). Dann wären die Abstände von P und P' zur Ebene verschieden, und das Bild von P wäre nicht P'.",
+   "coach": [
+    "Richtig: $E:\\;3x+2y-2z=11$. Du hast die Richtung der Ebene über $\\overrightarrow{PP'}$ festgelegt und ihre Lage über den Mittelpunkt. Damit ist auch begründet, warum eine parallele Ebene nicht passt. Deine Probe mit den Werten $11\\mp17$ ist eine schöne, eigenständige Kontrolle.\n\n**„Punkte an Ebenen spiegeln“ hast du gemeistert, und das ist gespeichert.** Du hast in beide Richtungen sauber gerechnet und begründet: vom Punkt zum Bild und vom Punktepaar zum Spiegel.\n\nAls Nächstes steht die Prüfungsaufgabe **„Die Lampe am Klappspiegel“** an (12 Punkte). Du bearbeitest sie allein und gibst einmal komplett ab, Hinweise gibt es erst nach der Bewertung.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zum Spiegeln?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8cb5c712-9c58-5910-8c63-8c3736369b80",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lampe am Klappspiegel\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab, getippt oder als gut lesbares Foto. Bewertet wird erst danach.\n\n---\n\nEine Lichtinstallation hat im Modell einen unbegrenzten ebenen Spiegel und eine punktförmige Lampe. Die erste Spiegelstellung ist $E:\\;2x-3y+6z=61$, die Lampe sitzt bei $P(21\\mid 7\\mid 23)$, alle Koordinaten in Zentimetern.\n\n**A.** Ein Faden führt von der Lampe zu einer Marke in $E$ und auf demselben Weg zurück. Wo muss die Marke liegen, damit der Faden möglichst kurz ist? Ermittle den Abstand zur Lampe und entscheide, ob $27\\,\\mathrm{cm}$ Faden reichen.\n\n**B.** Für die Montage schlägt jemand vor, von der Lampe nur in Richtung der negativen $z$-Achse zu gehen. Berechne, welche Länge man so misst. Begründe geometrisch, warum jeder andere Punkt in $E$ weiter von der Lampe entfernt ist als die Marke aus A.\n\n**C.** Die Lampe wird nach $L(24\\mid 9\\mid 23)$ versetzt, der Spiegel bleibt in $E$. Bestimme den neuen Bildpunkt $P'$ und weise rechnerisch nach, dass $P'$ das Spiegelbild von $L$ an $E$ ist. Wie weit ist der Lotfußpunkt bei dieser Verschiebung gewandert?\n\n**D.** Für eine zweite Stellung soll die Lampe am ursprünglichen Ort $P$ das Bild $R(31\\mid 1\\mid 25)$ haben. Leite eine Gleichung dieser Spiegelebene her. Der Spiegel soll sich um eine Achse drehen, die durch die Marke $H(32\\mid 7\\mid 3)$ läuft. Prüfe, ob die Marke in beiden Spiegelebenen liegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kürzester Faden**\n\nAm kürzesten ist der Weg entlang des Lots, die Marke ist also der Lotfußpunkt F.\n\nLot: x = (21 | 7 | 23) + t · (2 | −3 | 6)\n\nIn E: 2(21+2t) − 3(7−3t) + 6(23+6t) = 61\n159 + 49t = 61, also t = −2\n\n**Marke F(17 | 13 | 11)**\n\nAbstand zur Lampe: |t| · |n| = 2 · √(4+9+36) = 2 · 7 = **14 cm**\n\nDer Faden geht hin und zurück, also braucht man 28 cm. **27 cm reichen nicht** (es fehlt 1 cm).\n\nProbe: 34 − 39 + 66 = 61 ✓\n\n**B. Messung in negativer z-Richtung**\n\nPunkt: (21 | 7 | 23 − s)\n\n2·21 − 3·7 + 6(23 − s) = 61\n159 − 6s = 61, also s = 49/3\n\nMan misst **49/3 cm ≈ 16,33 cm**, also mehr als die 14 cm. Der getroffene Punkt ist G(21 | 7 | 20/3).\n\nBegründung: Sei Q ein beliebiger Punkt in E, der nicht F ist. PF steht senkrecht auf E und damit auch auf FQ, die in E liegt. Das Dreieck PFQ hat also bei F einen rechten Winkel. Nach Pythagoras gilt PQ² = PF² + FQ² > PF². PQ ist als Hypotenuse immer länger als PF.\n\n**C. Lampe bei L(24 | 9 | 23)**\n\nLot: x = (24 | 9 | 23) + t · (2 | −3 | 6)\n48 − 27 + 138 + 49t = 61, also 159 + 49t = 61 und t = −2\n\nLotfußpunkt F_L(20 | 15 | 11), Bildpunkt (t = −4): **P'(16 | 21 | −1)**\n\nNachweis:\n- LP' = (−8 | 12 | −24) = −4 · (2 | −3 | 6). Die Strecke ist also senkrecht zu E.\n- Mittelpunkt von LP': (20 | 15 | 11). In E: 40 − 45 + 66 = 61 ✓. Die Mitte liegt in der Ebene.\n\nDamit ist P' das Spiegelbild von L.\n\nWanderung des Lotfußpunkts: F_L − F = (3 | 2 | 0), Länge **√13 cm ≈ 3,61 cm**. Das ist dieselbe Verschiebung wie bei der Lampe, weil sie parallel zu E ist: (3 | 2 | 0) · (2 | −3 | 6) = 0.\n\n**D. Zweite Spiegelstellung**\n\nPR = R − P = (10 | −6 | 2) = 2 · (5 | −3 | 1), also n₂ = (5 | −3 | 1)\n\nDie Ebene steht senkrecht zu PR und geht durch die Mitte M(26 | 4 | 24):\n5·26 − 3·4 + 24 = 142\n\n**E₂: 5x − 3y + z = 142**\n\nMarke H(32 | 7 | 3):\n- in E: 64 − 21 + 18 = 61 ✓\n- in E₂: 160 − 21 + 3 = 142 ✓\n\n**H liegt in beiden Spiegelebenen.** Die Normalenvektoren sind keine Vielfachen voneinander, die Ebenen schneiden sich also in einer Geraden durch H. Um diese Gerade kann sich der Spiegel von der einen in die andere Stellung drehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden** (nötig waren 10). „Die Lampe am Klappspiegel“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kürzester Faden | 3/3 | Marke als Lotfußpunkt $F(17\\mid13\\mid11)$, Abstand 14 cm, und du hast an Hin- und Rückweg gedacht: 28 cm > 27 cm. |\n| **B** Achsenweg | 3/3 | $\\tfrac{49}{3}$ cm berechnet und mit Pythagoras für *jeden* Punkt $Q\\neq F$ in $E$ begründet, nicht nur durch den Vergleich zweier Zahlen. |\n| **C** Versetzte Lampe | 3/3 | $P'(16\\mid21\\mid-1)$, senkrechte Richtung **und** Mittelpunkt in $E$ nachgewiesen, Wanderung $\\sqrt{13}$ cm. |\n| **D** Zweite Stellung | 3/3 | $5x-3y+z=142$ als senkrecht halbierende Ebene hergeleitet, $H$ in beiden Ebenen geprüft. |\n\n**Im Vergleich zur Musterlösung** stimmen alle Ergebnisse überein. Zwei Dinge hast du zusätzlich gezeigt:\n- **C:** Der Lotfußpunkt wandert genauso wie die Lampe, weil die Verschiebung $(3\\mid2\\mid0)$ parallel zu $E$ ist.\n- **D:** Die beiden Ebenen sind nicht parallel und schneiden sich in einer Geraden durch $H$, also einer möglichen Drehachse.\n\nZu **B** noch ein Gedanke aus der Musterlösung: Der Achsenweg ist länger, weil er *schräg* zum Lot verläuft und deshalb bei einem anderen Punkt als $F$ auf den Spiegel trifft.\n\nAls Nächstes käme **„Flächeninhalte in räumlichen Sachzusammenhängen berechnen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e3ea17c8-c0f4-545d-9893-5eb34aded719",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8e56cfc-a58d-5529-ab9f-e5187e31dd34",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 12.9
+   }
+  }
+ ]
+}

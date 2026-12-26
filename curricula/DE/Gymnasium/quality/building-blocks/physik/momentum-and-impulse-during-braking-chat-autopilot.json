@@ -1,0 +1,1427 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "322e61ce-a7b7-50a8-926a-4905481d9350",
+ "label": "momentum-and-impulse-during-braking",
+ "title": "Impuls und Kraftstoß beim Bremsen",
+ "taskId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+ "contentSha256": "sha256:614e997d84c29d97736fe2d247662a3e70738372a2436e703f73903679f90a65",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 179,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/autopilot/walk-autopilot-transcript-179.json",
+   "finalSha256": "sha256:8cf16531a806a5ea284dc49368f5cd9090b7420fd240d93e3ab2f744b3e5608a",
+   "sha256": "sha256:605bb978ae9c3d087bbc02b488c400487f6b0a91d85d5e84ac61dd7f194fb4e5",
+   "bytes": 558787,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 57,
+   "firstGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+   "chosenBy": "backend",
+   "startedInTurn": 56
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "53afbda1-5776-502b-8867-471975d7b766",
+     "completed": true,
+     "turn": 59,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+     "completed": true,
+     "turn": 63,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+     "completed": true,
+     "turn": 68,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1232febe-868a-4dac-b4c2-e35789434601",
+     "completed": true,
+     "turn": 72,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 9,
+   "stoppedAtGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:50a789a09cccb4833cce882d86752bfa5f67b3d2291c379eea355116f7b7e7ab",
+    "rubricRevision": "sha256:d88f000fa5e04e6302b9d35394158dcb536ba0c48576fbdae5c298e79d4cd964",
+    "fingerprint": "sha256:6fc389a83cf55a2cdfc5df0d5d8b512dd19e3c33f707248b708201368c03df5c",
+    "passedAt": "2026-12-25T16:05:53.719620Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 74,
+   "taskCoverage": 1,
+   "handedInTurn": 75,
+   "evaluatedInTurn": 75,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 75,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 75,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:50a789a09cccb4833cce882d86752bfa5f67b3d2291c379eea355116f7b7e7ab",
+    "rubricRevision": "sha256:d88f000fa5e04e6302b9d35394158dcb536ba0c48576fbdae5c298e79d4cd964",
+    "fingerprint": "sha256:6fc389a83cf55a2cdfc5df0d5d8b512dd19e3c33f707248b708201368c03df5c",
+    "passedAt": "2026-12-25T16:05:53.719620Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+   "toTitle": "Impulserhaltung",
+   "to": {
+    "block": "conservation-of-momentum-in-recoil",
+    "unitId": "96362a0d-d357-5727-9b3b-15a76c3aa8b1"
+   },
+   "turn": 75,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 56,
+   "goalId": "53afbda1-5776-502b-8867-471975d7b766",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "1232febe-868a-4dac-b4c2-e35789434601",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 75,
+   "goalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:02:21.712Z",
+   "endedAt": "2026-12-25T16:03:33.343Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:03:33.925Z",
+   "endedAt": "2026-12-25T16:05:59.543Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "53afbda1-5776-502b-8867-471975d7b766": "Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen",
+  "ecbaa101-cb10-5da3-9368-ae40ff587d74": "Mittlere resultierende Kraft aus der Impulsänderung bestimmen",
+  "e790de73-f8e5-4027-bc05-9f12a0e8c9cb": "Kraftstoß",
+  "1232febe-868a-4dac-b4c2-e35789434601": "Unfallphysik: Kraftstoß und Knautschzone",
+  "a7f6d8df-342f-5399-ba6e-7149b0bdd19d": "Was verraten die Aufzeichnungen am Puffer?",
+  "839ecc8f-3a60-418b-bc92-64bfeef33824": "Impulserhaltung",
+  "006bb12a-1aee-5488-9f4d-c9d44b0dca25": "Wie viel Ballast braucht die Messkapsel?",
+  "92d8f398-0c9f-523c-88d7-44165b6b4768": "Massenanziehung qualitativ beschreiben",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.9862,
+  "learnerUsd": 0.1351,
+  "totalUsd": 1.1213
+ },
+ "startedAt": "2026-12-25T16:02:21.712Z",
+ "finishedAt": "2026-12-25T16:05:59.543Z",
+ "transcript": [
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorzeichen:** Nach unten ist positiv. F_G = m·g zeigt nach unten (+), der Widerstand F_W beim Sinken nach oben (−).\n\n**A. Ballastmasse**\n\nGleichförmiges Sinken heißt a = 0, also ist die resultierende Kraft null und F_G = F_W(6,5 m/s) = 3,92 N.\n\n- m_ges = 3,92 N / 9,81 m/s² = 0,3996 kg\n- m_Ballast = 399,6 g − 270 g = 129,6 g ≈ **130 g**\n\nProbe: 0,400 kg · 9,81 m/s² = 3,924 N ≈ 3,92 N.\n\nDie Kalibrierung gilt auch beladen, weil der Ballast innen sitzt und Form, Fläche und Ausrichtung gleich bleiben. In derselben ruhenden Luft hängt der Widerstand dann nur vom Tempo ab. Der Ballast ändert nur die Gewichtskraft.\n\n**B. Freigabe bei 7,0 m/s abwärts**\n\nBeide Pfeile beginnen am Punkt, der die Kapsel darstellt. Maßstab: 1 cm entspricht 1 N.\n\n- Gewichtskraft F_G = 3,92 N: senkrecht nach unten, etwa 3,9 cm lang\n- Widerstand F_W = 4,55 N: senkrecht nach oben, etwa 4,6 cm lang (4,55 cm)\n\nF_res = 3,92 N − 4,55 N = −0,63 N, zeigt also nach oben.\na = −0,63 N / 0,400 kg ≈ −1,6 m/s²\n\nDie Kapsel bewegt sich weiter **nach unten**, wird aber langsamer. Dadurch sinkt der Widerstand, und der Betrag der Beschleunigung nimmt ab. Das Tempo nähert sich 6,5 m/s. Die Richtung der Bewegung kehrt sich nicht um.\n\n**C. Freigabe bei 6,0 m/s abwärts**\n\nF_res = 3,92 N − 3,34 N = **+0,58 N**, also nach unten (a ≈ +1,5 m/s²).\n\n- „Die Beschleunigung wird kleiner“: **richtig**. Mit wachsendem Tempo wächst F_W, sodass die Differenz F_G − F_W kleiner wird.\n- „Also auch das Tempo“: **falsch**. Die Beschleunigung zeigt noch in Bewegungsrichtung, das Tempo nimmt also zu, nur immer langsamer, bis nahe 6,5 m/s. Eine kleiner werdende Beschleunigung ist keine negative Beschleunigung.\n\nZur Luft: Bei höherem Tempo trifft die Kapsel pro Sekunde auf mehr Luft und muss diese außerdem stärker zur Seite schieben. Sie übt also eine größere Kraft auf die Luft aus, und die Luft bremst die Kapsel entsprechend stärker.\n\n**D. Höhenlogger**\n\nKräftegleichgewicht heißt nicht Stillstand, sondern gleichbleibende Geschwindigkeit. Die Kapsel sinkt also weiter mit 6,5 m/s.\n\ns = v·Δt = 6,5 m/s · 0,5 s = 3,25 m\n\nDer Eintrag muss lauten: In der nächsten halben Sekunde nimmt die Höhe um **3,25 m ab** (Höhenänderung −3,25 m, in der Zählung „nach unten positiv“ +3,25 m).\n\nZwei gleiche gerundete Anzeigen belegen **kein** exaktes Gleichgewicht. Die Anzeige 6,5 m/s steht für alles von etwa 6,45 bis 6,55 m/s. Das Tempo könnte zum Beispiel von 6,46 auf 6,54 m/s gestiegen sein, dann wäre a nicht null. Außerdem sagen zwei Messzeitpunkte nichts darüber, was dazwischen passiert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Wie viel Ballast braucht die Messkapsel?“ ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Ballast | 3/3 | Du hast aus a = 0 zuerst die Gesamtmasse und daraus 130 g Ballast bestimmt. Die Übertragbarkeit der Kalibrierung ist richtig begründet. |\n| **B** Freigabe bei 7,0 m/s | 3/3 | Beide Pfeile sind vollständig beschrieben. Du hast erkannt, dass die Kapsel trotz Kraftüberschuss nach oben weiter sinkt und nur langsamer wird. |\n| **C** Freigabe bei 6,0 m/s | 3/3 | Du hast beide Teilaussagen getrennt geprüft, rund 0,58 N nach unten berechnet und den wachsenden Widerstand mit der Luft erklärt. |\n| **D** Höhenlogger | 3/3 | Du hast 3,25 m Höhenabnahme berechnet und die Grenze der gerundeten Anzeigen klar benannt. |\n\n**Im Vergleich mit der Musterlösung** stimmen alle Ergebnisse überein. Du gehst an zwei Stellen sogar darüber hinaus: Du gibst die Beschleunigungen an und zeigst in D mit einem Zahlenbeispiel, wie sich hinter zwei gleichen Anzeigen eine Tempoänderung verstecken kann.\n\nAls nächstes Thema steht **„Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“** an.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "006bb12a-1aee-5488-9f4d-c9d44b0dca25",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen\n\n**Die Idee:** Zwei Wagen rollen auf derselben Schiene aufeinander zu. Um sie gemeinsam zu beschreiben, betrachtest du beide **zum selben Zeitpunkt** und legst **eine positive Richtung** fest, die für beide gilt.\n\n- **Einzelimpuls:** $p = m \\cdot v$, Einheit $\\mathrm{kg\\,m/s}$. Das Vorzeichen kommt von der Geschwindigkeit und zeigt die Richtung an.\n- **Gesamtimpuls:** $P = p_1 + p_2$, mit Vorzeichen addiert.\n\n**Kurzes Beispiel** (rechts positiv): Ein Wagen mit $2\\,\\mathrm{kg}$ fährt mit $3\\,\\mathrm{m/s}$ nach rechts, also $p_1 = +6\\,\\mathrm{kg\\,m/s}$. Ein Wagen mit $8\\,\\mathrm{kg}$ fährt mit $1\\,\\mathrm{m/s}$ nach links, also $p_2 = -8\\,\\mathrm{kg\\,m/s}$. Zusammen ist $P = -2\\,\\mathrm{kg\\,m/s}$. Der Gesamtimpuls weist also nach links.\n\n**Jetzt du:**\nVom Wegrand aus siehst du zwei Hunde auf der Mittellinie eines geraden Wegs aufeinander zulaufen. Zum selben Zeitpunkt läuft der Hund von $14\\,\\mathrm{kg}$ mit $0{,}45\\,\\mathrm{m/s}$ nach Westen, der von $21\\,\\mathrm{kg}$ mit $0{,}35\\,\\mathrm{m/s}$ nach Osten.\n\nWähle eine positive Richtung. Bestimme beide Einzelimpulse und den Gesamtimpuls. In welche Richtung weist er?\n\nSchreib deinen Rechenweg dazu. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "92d8f398-0c9f-523c-88d7-44165b6b4768"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "53afbda1-5776-502b-8867-471975d7b766",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich wähle Osten als positive Richtung, beide Werte gelten zum selben Zeitpunkt.\n\n- Hund 1 (14 kg, nach Westen): p₁ = 14 kg · (−0,45 m/s) = −6,3 kg·m/s\n- Hund 2 (21 kg, nach Osten): p₂ = 21 kg · (+0,35 m/s) = +7,35 kg·m/s\n- Gesamt: P = p₁ + p₂ = −6,3 + 7,35 = +1,05 kg·m/s\n\nDer Gesamtimpuls weist also nach Osten. Zur Probe: Der Betrag von p₂ ist größer als der von p₁, deshalb passt das positive Vorzeichen, obwohl der leichtere Hund schneller ist.",
+   "coach": [
+    "**Alles richtig.** Du hast eine gemeinsame Richtung und denselben Zeitpunkt festgelegt, mit Vorzeichen addiert und das Ergebnis gedeutet. Auch deine Probe stimmt: Entscheidend ist das Produkt aus Masse und Geschwindigkeit, nicht die Geschwindigkeit allein.\n\nZwei Fälle fehlen noch: ein ruhender Körper und der Weg rückwärts vom Gesamtimpuls zur Geschwindigkeit. Rechts ist jeweils positiv, alle Werte gelten zum selben Zeitpunkt.\n\n**a)** Auf einer geraden Schiene steht ein Wagen von $3{,}0\\,\\mathrm{kg}$ still. Ein zweiter Wagen von $2{,}0\\,\\mathrm{kg}$ rollt mit $1{,}5\\,\\mathrm{m/s}$ nach links auf ihn zu. Bestimme beide Einzelimpulse und den Gesamtimpuls.\n\n**b)** Auf einer anderen Schiene rollt Wagen A ($0{,}80\\,\\mathrm{kg}$) mit $0{,}50\\,\\mathrm{m/s}$ nach links. Wagen B hat $1{,}6\\,\\mathrm{kg}$. Der Gesamtimpuls beider Wagen ist $+1{,}2\\,\\mathrm{kg\\,m/s}$. Wie schnell ist Wagen B, und in welche Richtung fährt er?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Rechts ist positiv.\n- Stehender Wagen: p₁ = 3,0 kg · 0 m/s = 0 kg·m/s\n- Rollender Wagen: p₂ = 2,0 kg · (−1,5 m/s) = −3,0 kg·m/s\n- Gesamt: P = 0 + (−3,0) = −3,0 kg·m/s, also nach links\n\nDer stehende Wagen hat zwar die größere Masse, trägt aber nichts zum Impuls bei, weil er ruht.\n\n**b)**\n- Wagen A: p_A = 0,80 kg · (−0,50 m/s) = −0,40 kg·m/s\n- Aus P = p_A + p_B folgt p_B = P − p_A = 1,2 − (−0,40) = +1,6 kg·m/s\n- v_B = p_B / m_B = (1,6 kg·m/s) / (1,6 kg) = +1,0 m/s\n\nWagen B fährt also mit 1,0 m/s nach rechts.\n\nProbe: −0,40 + 1,6 · 1,0 = +1,2 kg·m/s, das passt.",
+   "coach": [
+    "**Stark, beides stimmt. Das Lernziel „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du hast den ruhenden Wagen richtig mit null Impuls eingerechnet. Die größere Masse allein bewirkt keinen Impuls.\n- **b)** Du hast sauber rückwärts gerechnet, vom Gesamtimpuls über $p_B$ zu $v_B$, das Vorzeichen als Richtung gedeutet und mit einer Probe abgesichert.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es weiter mit „Mittlere resultierende Kraft aus der Impulsänderung bestimmen“.\n\nIst es für dich in Ordnung, mit der Karte weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "53afbda1-5776-502b-8867-471975d7b766",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "53afbda1-5776-502b-8867-471975d7b766",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit der mittleren Kraft aus der Impulsänderung los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 39,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mittlere resultierende Kraft aus der Impulsänderung bestimmen\n\n**Die Idee:** Ändert sich der Impuls eines Körpers, dann hat eine resultierende äußere Kraft auf ihn gewirkt. Ihr Mittelwert im Zeitintervall ist\n\n$$\\overline F = \\frac{\\Delta p}{\\Delta t} = \\frac{p_2 - p_1}{t_2 - t_1}$$\n\nDabei gilt immer **Ende minus Anfang**. Die Einheit ist $1\\,\\mathrm{kg\\,m/s^2} = 1\\,\\mathrm N$. Voraussetzung sind eine feste Masse und ein Inertialsystem, hier näherungsweise die ruhende Umgebung.\n\n**Beispiel:** Ein Ball trifft auf eine Wand, zur Wand hin zählt positiv. Sein Impuls ändert sich in $0{,}025\\,\\mathrm s$ von $+1{,}8$ auf $-1{,}2\\,\\mathrm{kg\\,m/s}$:\n\n$$\\overline F = \\frac{-1{,}2 - 1{,}8}{0{,}025}\\,\\mathrm N = -120\\,\\mathrm N$$\n\nDie mittlere Kraft zeigt also von der Wand weg.\n\n**Jetzt du:**\nVom Beckenrand aus beobachtest du einen senkrecht geworfenen Tauchring konstanter Masse, noch in der Luft. Oben zählt positiv. Bei $0{,}18\\,\\mathrm s$ beträgt sein Impuls $+0{,}38\\,\\mathrm{kg\\,m/s}$, bei $0{,}58\\,\\mathrm s$ beträgt er $-0{,}42\\,\\mathrm{kg\\,m/s}$.\n\nBestimme die mittlere resultierende äußere Kraft auf den Ring und deute ihr Vorzeichen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e790de73-f8e5-4027-bc05-9f12a0e8c9cb"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Oben ist positiv, die Masse ist konstant und der Ring ist noch in der Luft.\n\n- Δp = p₂ − p₁ = −0,42 − (+0,38) = −0,80 kg·m/s\n- Δt = 0,58 s − 0,18 s = 0,40 s\n- F = Δp / Δt = −0,80 kg·m/s / 0,40 s = −2,0 N\n\nDie mittlere resultierende Kraft beträgt 2,0 N und zeigt wegen des Minuszeichens nach unten. Das passt, weil auf den geworfenen Ring vor allem die Gewichtskraft nach unten wirkt, dazu etwas Luftwiderstand. Der Impuls nimmt deshalb erst beim Steigen ab und wird dann beim Fallen negativ.\n\nProbe: +0,38 + (−2,0 N · 0,40 s) = 0,38 − 0,80 = −0,42 kg·m/s, das stimmt.",
+   "coach": [
+    "**Richtig:** $\\overline F = -2{,}0\\,\\mathrm N$, also im Mittel $2{,}0\\,\\mathrm N$ nach unten. Du hast Ende minus Anfang gerechnet, das Vorzeichen auf deine Achse bezogen und mit einer Probe geprüft.\n\nEine kleine Präzisierung: Der Impuls nimmt nicht nur beim Steigen ab, sondern **während der ganzen Zeit**. Beim Steigen wird er kleiner bis null, beim Fallen wird er weiter kleiner, also immer stärker negativ.\n\nEs fehlt noch der zweite Weg über die Geschwindigkeiten, $\\Delta p = m\\,(v_2 - v_1)$:\n\nAuf dem Hallenboden rollt ein Ball von $0{,}15\\,\\mathrm{kg}$ geradlinig nach links und wird von einem Schläger zurückgespielt. Rechts zählt positiv. Bei $2{,}10\\,\\mathrm s$ hat er $3{,}0\\,\\mathrm{m/s}$ nach links, bei $2{,}14\\,\\mathrm s$ hat er $1{,}0\\,\\mathrm{m/s}$ nach rechts.\n\nBestimme mit diesem Weg die mittlere resultierende äußere Kraft auf den Ball und deute ihr Vorzeichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Rechts ist positiv, die Masse ist konstant.\n\n- v₁ = −3,0 m/s, v₂ = +1,0 m/s\n- Δp = m · (v₂ − v₁) = 0,15 kg · (1,0 − (−3,0)) m/s = 0,15 kg · 4,0 m/s = +0,60 kg·m/s\n- Δt = 2,14 s − 2,10 s = 0,04 s\n- F = Δp / Δt = 0,60 kg·m/s / 0,04 s = +15 N\n\nDie mittlere resultierende Kraft auf den Ball beträgt 15 N und zeigt wegen des Pluszeichens nach rechts, also entgegen seiner anfänglichen Bewegung. Das passt, weil der Schläger den Ball erst abbremsen und dann nach rechts beschleunigen muss.\n\nProbe: p₁ = 0,15 · (−3,0) = −0,45 kg·m/s und p₂ = 0,15 · 1,0 = +0,15 kg·m/s. Dann ist −0,45 + 15 · 0,04 = −0,45 + 0,60 = +0,15 kg·m/s, das stimmt.",
+   "coach": [
+    "**Sehr gut, alles richtig: $\\overline F = +15\\,\\mathrm N$.** Das Lernziel „Mittlere resultierende Kraft aus der Impulsänderung bestimmen“ ist damit gemeistert und gespeichert.\n\n- Du hast die Vorzeichen der Geschwindigkeiten sauber gesetzt. $v_2 - v_1$ ergibt $4{,}0\\,\\mathrm{m/s}$, nicht $2{,}0\\,\\mathrm{m/s}$, und gerade bei einer Richtungsumkehr passiert dieser Fehler leicht.\n- Du hast die Richtung richtig gedeutet: Die mittlere Kraft zeigt nach rechts, gegen die anfängliche Bewegung.\n- Deine Probe über $p_1$ und $p_2$ zeigt, dass beide Wege zusammenpassen.\n\nWieder ist **1 Lernkarte** fällig. Danach kommt das Thema „Kraftstoß“.\n\nIst es für dich in Ordnung, weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecbaa101-cb10-5da3-9368-ae40ff587d74",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt höchstens 24 Stunden. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte fällig**. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "839ecc8f-3a60-418b-bc92-64bfeef33824"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 41
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kraftstoß\n\nIn dieser Einheit geht es um Impuls und Kraftstoß beim Bremsen. Heute ist die Frage: **Wie verändert eine Kraft den Impuls, wenn sie eine Zeit lang wirkt?**\n\n**Die Grundidee:** Entscheidend ist nicht nur, wie stark die resultierende äußere Kraft ist, sondern auch, wie lange sie wirkt. Diese angesammelte Wirkung heißt **Kraftstoß** \\(J\\). Bei konstanter Kraft gilt:\n\n$$J = F\\cdot\\Delta t = \\Delta p$$\n\n**Beispiel:** Ein Wagen fährt nach rechts, und rechts zählt positiv. Eine konstante Kraft von \\(+4\\,\\mathrm N\\) schiebt ihn \\(0{,}5\\,\\mathrm s\\) lang an. Dann ist \\(J = +2\\,\\mathrm{N\\,s}\\). Sein Impuls wächst also um \\(2\\,\\mathrm{kg\\,m/s}\\).\n\nIm Kraft-Zeit-Diagramm (Zeit waagerecht, Kraft senkrecht) ist das die Rechteckfläche zwischen der Linie bei \\(4\\,\\mathrm N\\) und der Zeitachse, von \\(0\\) bis \\(0{,}5\\,\\mathrm s\\).\n\n**Jetzt du, erst einmal als Idee:** Derselbe Wagen wird gebremst. Die Kraft wirkt nach links und wächst in \\(0{,}4\\,\\mathrm s\\) gleichmäßig von \\(0\\,\\mathrm N\\) auf \\(6\\,\\mathrm N\\) im Betrag. Im Diagramm ist das eine gerade Linie von \\((0\\,\\mathrm s \\mid 0\\,\\mathrm N)\\) nach \\((0{,}4\\,\\mathrm s \\mid -6\\,\\mathrm N)\\).\n\nWie groß ist der Kraftstoß, welches Vorzeichen hat er, und was bedeutet das für den Impuls? Begründe kurz, wie du darauf kommst.\n\nWenn du lieber zuerst erklärt haben möchtest, warum die Fläche auch bei veränderlicher Kraft passt, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "839ecc8f-3a60-418b-bc92-64bfeef33824"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Der Kraftstoß ist die Dreiecksfläche, also J = -½ · 0,4 s · 6 N = -1,2 N·s (im Mittel wirken ja nur 3 N, und 3 N · 0,4 s passt auch). Das Minus heißt, die Kraft wirkt nach links, und der Impuls des Wagens nach rechts nimmt um 1,2 kg·m/s ab.",
+   "coach": [
+    "**Das stimmt:** \\(J = -1{,}2\\,\\mathrm{N\\,s}\\). Du hast Fläche und Vorzeichen richtig gedeutet und mit der Impulsänderung verknüpft. Auch dein zweiter Weg passt: Weil die Kraft gleichmäßig anwächst, ist ihr Mittelwert \\(3\\,\\mathrm N\\).\n\n**Nächste Aufgabe, diesmal mit zwei Abschnitten:**\n\nFür einen Rollkörper zählt rechts positiv. Im Diagramm steht die Zeit waagerecht und die resultierende äußere Kraft senkrecht.\n\n- Zuerst wirken \\(+1{,}6\\,\\mathrm N\\) für \\(0{,}75\\,\\mathrm s\\).\n- Dann springt die Kraft auf \\(-1{,}0\\,\\mathrm N\\) und sinkt in weiteren \\(0{,}50\\,\\mathrm s\\) geradlinig auf \\(-3{,}0\\,\\mathrm N\\).\n\n1. Bestimme den Kraftstoß für jeden Abschnitt und begründe dein Vorgehen.\n2. Was bedeutet das Gesamtergebnis für den Impuls des Rollkörpers?\n3. Erkläre in eigenen Worten, was der Kraftstoß beschreibt und warum man ihn auch bei veränderlicher Kraft als Fläche bestimmen darf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kraftstoß je Abschnitt** (Fläche zwischen Kraftlinie und Zeitachse, mit Vorzeichen)\n\n- Abschnitt 1: Die Kraft ist konstant, die Fläche also ein Rechteck: J₁ = +1,6 N · 0,75 s = **+1,2 N·s**\n- Abschnitt 2: Die Kraft ändert sich geradlinig von −1,0 N auf −3,0 N, die Fläche ist also ein Trapez unter der Achse. Der Mittelwert ist −2,0 N, also J₂ = −2,0 N · 0,50 s = **−1,0 N·s**\n  - Kontrolle: Rechteck 1,0 N · 0,5 s = 0,5 N·s plus Dreieck ½ · 2,0 N · 0,5 s = 0,5 N·s, zusammen 1,0 N·s. Passt.\n\n**2. Gesamtergebnis**\n\nJ = J₁ + J₂ = +1,2 N·s − 1,0 N·s = **+0,2 N·s**, also Δp = +0,2 kg·m/s.\n\nAm Ende ist der Impuls um 0,2 kg·m/s größer (nach rechts gerechnet) als am Anfang. Zwischendurch ist er erst um 1,2 gestiegen und dann um 1,0 wieder gesunken. In welche Richtung der Körper am Ende rollt, kann man daraus nicht sagen, weil der Anfangsimpuls nicht gegeben ist.\n\n**3. In eigenen Worten**\n\nDer Kraftstoß beschreibt, wie viel eine Kraft über eine Zeitspanne insgesamt am Impuls ändert. Bei veränderlicher Kraft kann man die Zeit in viele ganz kurze Stücke zerlegen, in denen die Kraft fast konstant ist. Jedes Stück liefert F · Δt, also einen schmalen Rechteckstreifen. Addiert man alle Streifen und macht sie immer schmaler, erhält man genau die Fläche unter der Kurve. Flächen unter der Zeitachse zählen negativ, weil die Kraft dort nach links wirkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: „Kraftstoß“ ist gemeistert und gespeichert.**\n\n- **Abschnitte:** \\(+1{,}2\\,\\mathrm{N\\,s}\\) und \\(-1{,}0\\,\\mathrm{N\\,s}\\) stimmen. Deine Kontrolle über Rechteck und Dreieck ist ein guter zweiter Weg.\n- **Deutung:** \\(\\Delta p = +0{,}2\\,\\mathrm{kg\\,m/s}\\). Dass man daraus ohne den Anfangsimpuls nicht auf die Bewegungsrichtung schließen kann, hast du sehr sauber erkannt.\n- **Erklärung:** Die schmalen Streifen, die zusammen die Fläche ergeben, begründen genau, warum das auch bei veränderlicher Kraft funktioniert.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach folgt **„Unfallphysik: Kraftstoß und Knautschzone“**.\n\nIst es okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zum Kraftstoß bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1232febe-868a-4dac-b4c2-e35789434601",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1232febe-868a-4dac-b4c2-e35789434601",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte fällig**. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit der Knautschzone los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 43
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "1232febe-868a-4dac-b4c2-e35789434601",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1232febe-868a-4dac-b4c2-e35789434601",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Unfallphysik: Kraftstoß und Knautschzone\n\nJetzt wird aus dem Kraftstoß eine Sicherheitsfrage: **Warum baut man Autos so, dass sich die Front beim Aufprall zusammenfaltet?**\n\n**Die Situation:** Dasselbe Auto fährt zweimal mit demselben Tempo gegen ein festes Hindernis und kommt jeweils ohne Rückprall zum Stehen.\n\n- **Versuch A:** Die Front ist steif, das Auto steht sehr schnell.\n- **Versuch B:** Die Front hat eine Knautschzone und verformt sich, der Stopp dauert länger.\n\nDu hast mit \\(J = F\\cdot\\Delta t = \\Delta p\\) schon alles, was du dafür brauchst. Bei veränderlicher Kraft steht \\(F\\) hier für die **mittlere** resultierende Kraft.\n\n**Deine Idee:** Vergleiche A und B. Was passiert mit der Impulsänderung, was mit der mittleren Kraft, und warum?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1232febe-868a-4dac-b4c2-e35789434601",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "839ecc8f-3a60-418b-bc92-64bfeef33824"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1232febe-868a-4dac-b4c2-e35789434601",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1232febe-868a-4dac-b4c2-e35789434601",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Die Impulsänderung ist in A und B gleich, weil das Auto beide Male mit demselben Impuls ankommt und am Ende steht (Δp = 0 − m·v). Bei B dauert der Stopp länger, also muss wegen F = Δp/Δt die mittlere Kraft kleiner sein, bei doppelter Bremszeit zum Beispiel nur halb so groß. Im Kraft-Zeit-Diagramm wäre das die gleiche Fläche, nur flacher und breiter.",
+   "coach": [
+    "**Das ist richtig und gut begründet.** Die Impulsänderung liegt durch Masse und Geschwindigkeiten vorher und nachher fest. Die längere Stoßdauer verteilt sie auf mehr Zeit, deshalb ist der Betrag der mittleren Kraft kleiner. Auch dein Diagrammbild mit „flacher und breiter“ trifft es. Kleine Ergänzung zur Schreibweise: In \\(F = \\Delta p/\\Delta t\\) ist \\(F\\) die mittlere resultierende Kraft.\n\n**Zum Abschluss noch eine Anwendung mit Zahlen:**\n\nDasselbe Testauto kommt mit zwei verschiedenen Frontmodulen aus demselben Tempo ohne Rückprall zum Stillstand. Vorwärts zählt positiv.\n\n- **Modul 1:** Im Mittel wirkt eine resultierende Kraft von \\(-54\\,\\mathrm{kN}\\) über \\(0{,}090\\,\\mathrm s\\).\n- **Modul 2:** Der Stopp dauert \\(0{,}135\\,\\mathrm s\\).\n\n1. Wie groß ist die mittlere Kraft auf das Auto bei Modul 2? Begründe deinen Weg.\n2. Kannst du daraus schließen, dass auch die **größte** auftretende Kraft bei Modul 2 kleiner ist als bei Modul 1? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1232febe-868a-4dac-b4c2-e35789434601",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittlere Kraft bei Modul 2**\n\nTempo und Auto sind gleich, und beide Male steht es am Ende ohne Rückprall. Deshalb ist die Impulsänderung und damit der Kraftstoß bei beiden Modulen gleich.\n\n- Modul 1: J = F · Δt = −54 kN · 0,090 s = −4,86 kN·s\n- Modul 2: F = J / Δt = −4,86 kN·s / 0,135 s = **−36 kN**\n\nKontrolle: Die Zeit ist 1,5-mal so lang, also muss der Betrag der Kraft durch 1,5 geteilt werden: 54 kN / 1,5 = 36 kN. Das Minus heißt, die Kraft wirkt gegen die Fahrtrichtung.\n\n**2. Ist auch die größte Kraft kleiner?**\n\nNein, das kann man daraus nicht schließen. Der Mittelwert legt nur die Fläche bei gegebener Dauer fest, aber nicht die Form der Kurve.\n\nBeispiel: Modul 1 könnte konstant mit 54 kN bremsen, dann ist die größte Kraft auch 54 kN. Bei Modul 2 könnte die Kraft dreieckförmig von null auf eine Spitze und wieder auf null gehen. Dann ist die Spitze doppelt so groß wie der Mittelwert, also 72 kN. Die Fläche stimmt trotzdem: ½ · 72 kN · 0,135 s = 4,86 kN·s. Modul 2 hätte dann die kleinere mittlere Kraft, aber die größere Spitzenkraft.\n\nUm die Spitzenkräfte zu vergleichen, bräuchte man die gemessenen Kraft-Zeit-Verläufe von beiden Modulen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut: Auch „Unfallphysik: Kraftstoß und Knautschzone“ ist gemeistert und gespeichert.**\n\n- **Mittelwert:** \\(-36\\,\\mathrm{kN}\\) stimmt. Du hast die gleiche Impulsänderung sauber begründet und mit dem Faktor 1,5 kontrolliert.\n- **Spitzenkraft:** Dein Gegenbeispiel ist stark. Mit dem Dreiecksverlauf zeigst du, dass die Spitze bei Modul 2 sogar größer sein kann (\\(72\\,\\mathrm{kN}\\) gegenüber \\(54\\,\\mathrm{kN}\\)), obwohl der Mittelwert kleiner ist.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach kannst du wählen, zum Beispiel:\n\n- **Impulserhaltung**, das nächste Thema rund um den Impuls\n- **Was verraten die Aufzeichnungen am Puffer?**, eine Prüfungsaufgabe, die du ohne Hilfe bearbeitest\n\nIst es okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Knautschzone bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1232febe-868a-4dac-b4c2-e35789434601",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1232febe-868a-4dac-b4c2-e35789434601",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a7f6d8df-342f-5399-ba6e-7149b0bdd19d"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte fällig**. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann wählst du, ob es mit der Impulserhaltung oder mit der Prüfungsaufgabe weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 45
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, und dein nächstes Ziel habe ich gerade gestartet. Der AutoPilot hat dafür die Prüfungsaufgabe ausgewählt, deshalb entfällt die angekündigte Wahl. Wenn du lieber zuerst die Impulserhaltung lernen möchtest, sag es einfach.\n\nDein aktives Lernziel: Was verraten die Aufzeichnungen am Puffer?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen einmal ab. Vorher gibt es keine Hinweise und keine Zwischenkontrolle.\n\n---\n\nIn einer Lagerhalle fahren zwei Transportwagen auf derselben geraden Spur. Wagen B befindet sich westlich von A. Betrachte sie vom Hallenboden aus. Osten ist positiv. Wagen A hat \\(40\\,\\mathrm{kg}\\) Masse, B hat \\(75\\,\\mathrm{kg}\\). Nur A trifft am östlichen Ende seiner Spur auf einen Puffer. Alle Angaben sind Modellwerte. Antworte in Textform.\n\n**A.** Vor dem Kontakt zeigt die gemeinsame Anzeige für beide Wagen einen Gesamtimpuls von null. A fährt mit \\(+1{,}50\\,\\mathrm{m/s}\\). Rekonstruiere aus der Anzeige die Geschwindigkeit von B und belege dein Ergebnis mit beiden Einzelimpulsen.\n\n**B.** Für A stehen im Kontaktprotokoll beim ersten Berühren \\(+60\\,\\mathrm{kg\\,m/s}\\) zur Zeit \\(1{,}36\\,\\mathrm s\\) und beim Ablösen \\(-12\\,\\mathrm{kg\\,m/s}\\) zur Zeit \\(1{,}84\\,\\mathrm s\\). Ein Vermerk lautet: „Der Impulsbetrag ist nur um \\(48\\,\\mathrm{kg\\,m/s}\\) gesunken.“ Erkläre, ob das als Impulsänderung für die Kraftberechnung taugt. Bestimme die mittlere resultierende Kraft auf A und deute ihr Vorzeichen.\n\n**C.** Ist die folgende Kraftkurve mit dem protokollierten Rückprall vereinbar? Waagerecht steht die Zeit seit der Berührung, senkrecht die resultierende Kraft auf A. Sie geht in \\(0{,}12\\,\\mathrm s\\) geradlinig von null auf \\(-200\\,\\mathrm N\\), bleibt \\(0{,}24\\,\\mathrm s\\) dort und steigt in \\(0{,}12\\,\\mathrm s\\) geradlinig auf null. Begründe dein Urteil anhand des Endimpulses.\n\n**D.** Ein neuer verformbarer Puffer lässt A aus derselben Anfahrt mit demselben Rückpralltempo zurückrollen. Der Kontakt dauert jetzt \\(0{,}72\\,\\mathrm s\\). Die Werkstatt verspricht einen kleineren Kraftstoß und einen Spitzenbetrag von höchstens \\(130\\,\\mathrm N\\). Welche Aussage über die Kraft kannst du tatsächlich zusichern? Belege deine Antwort mit einem berechneten Kraftwert. Prüfe beide Versprechen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a7f6d8df-342f-5399-ba6e-7149b0bdd19d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a7f6d8df-342f-5399-ba6e-7149b0bdd19d"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "839ecc8f-3a60-418b-bc92-64bfeef33824"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Geschwindigkeit von B**\n\nDer Gesamtimpuls ist null: p_A + p_B = 0.\n\n- p_A = 40 kg · 1,50 m/s = +60 kg·m/s\n- Also p_B = −60 kg·m/s\n- v_B = −60 kg·m/s / 75 kg = **−0,80 m/s**\n\nB fährt also mit 0,80 m/s nach Westen, von A weg. Probe: +60 + 75 · (−0,80) = 60 − 60 = 0.\n\n**B. Impulsänderung und mittlere Kraft**\n\nDer Vermerk taugt nicht für die Kraftberechnung. Er vergleicht nur die Beträge (60 − 12 = 48) und übersieht, dass sich die Richtung umkehrt. Der Impuls hat ein Vorzeichen:\n\n- Δp = p_nachher − p_vorher = −12 − (+60) = **−72 kg·m/s**\n\nAnschaulich muss A erst um 60 kg·m/s bis zum Stillstand gebremst und dann noch um 12 kg·m/s in die Gegenrichtung beschleunigt werden.\n\n- Δt = 1,84 s − 1,36 s = 0,48 s\n- F_mittel = Δp / Δt = −72 / 0,48 s = **−150 N**\n\nDas Minus heißt, dass die mittlere resultierende Kraft auf A nach Westen zeigt, also gegen die Anfahrtsrichtung und vom Puffer weg.\n\n**C. Passt die Kraftkurve?**\n\nDer Kraftstoß ist die Fläche unter der Achse, hier in drei Teilen:\n\n- Anstieg des Betrags (Dreieck): −½ · 0,12 s · 200 N = −12 N·s\n- Konstanter Teil (Rechteck): −200 N · 0,24 s = −48 N·s\n- Rückgang (Dreieck): −12 N·s\n- Summe: J = **−72 N·s**\n\nEndimpuls: p_E = +60 − 72 = **−12 kg·m/s**. Das stimmt mit dem Protokoll überein (v = −0,30 m/s nach Westen). Auch die Gesamtdauer passt: 0,12 + 0,24 + 0,12 = 0,48 s.\n\nDie Kurve ist also mit dem Rückprall vereinbar. Das beweist aber nicht, dass die Kraft wirklich so verlaufen ist, denn auch andere Formen können dieselbe Fläche haben.\n\n**D. Neuer Puffer**\n\n*Versprechen 1 (kleinerer Kraftstoß):* Das ist falsch. Anfahrt und Rückpralltempo sind gleich, also geht der Impuls wieder von +60 auf −12 kg·m/s. Damit ist J = −72 N·s wie vorher. Nur die Zeit ist länger.\n\nZusichern kann ich die mittlere Kraft:\n\n- F_mittel = −72 N·s / 0,72 s = **−100 N**\n\nIhr Betrag sinkt also von 150 N auf 100 N. Außerdem muss der Spitzenbetrag mindestens 100 N sein, weil die Kraft nicht durchgehend unter ihrem Mittelwert liegen kann.\n\n*Versprechen 2 (Spitze höchstens 130 N):* Das lässt sich aus den Angaben nicht zusichern, aber auch nicht ausschließen, weil die Form der Kurve unbekannt ist.\n\n- Möglich wäre ein Trapez mit 0,12 s Anstieg, 0,48 s konstant und 0,12 s Rückgang. Die Fläche ist F_max · 0,60 s = 72 N·s, also F_max = 120 N. Das hält die Grenze ein.\n- Ebenso möglich wäre ein Dreieck: ½ · F_max · 0,72 s = 72 N·s, also F_max = 200 N. Das verletzt die Grenze.\n\nUm das Versprechen zu prüfen, müsste man den Kraftverlauf am neuen Puffer messen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nDie Prüfungsaufgabe **„Was verraten die Aufzeichnungen am Puffer?“** ist damit gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | \\(v_B=-0{,}80\\,\\mathrm{m/s}\\) mit beiden Einzelimpulsen belegt und die Richtung gedeutet |\n| **B** | 3 / 3 | Richtungsumkehr erkannt: \\(\\Delta p=-72\\,\\mathrm{kg\\,m/s}\\), \\(\\overline F=-150\\,\\mathrm N\\), Vorzeichen räumlich erklärt |\n| **C** | 3 / 3 | Fläche vollständig mit Vorzeichen berechnet und mit dem Endimpuls \\(-12\\,\\mathrm{kg\\,m/s}\\) verglichen |\n| **D** | 3 / 3 | Beide Versprechen geprüft und den neuen Mittelwert \\(-100\\,\\mathrm N\\) angegeben |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen damit überein. In D zeigt die Musterlösung mit der Dreieckskurve (Spitze \\(200\\,\\mathrm N\\)), dass die Obergrenze verletzt sein kann. Du hast zusätzlich einen Verlauf mit \\(120\\,\\mathrm N\\) angegeben und damit auch belegt, dass sie eingehalten werden kann. Auch dein Hinweis in C, dass eine passende Fläche noch nicht den tatsächlichen Verlauf beweist, ist richtig.\n\nAls Nächstes folgt **Impulserhaltung**: Warum rollt ein Wagen zurück, wenn er eine Kugel nach vorn ausstößt?\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfungsaufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a7f6d8df-342f-5399-ba6e-7149b0bdd19d",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "839ecc8f-3a60-418b-bc92-64bfeef33824",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 12.6
+   }
+  }
+ ]
+}

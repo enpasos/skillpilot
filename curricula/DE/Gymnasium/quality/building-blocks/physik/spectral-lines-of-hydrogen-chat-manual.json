@@ -1,0 +1,1112 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "a004c664-8c3c-52e6-b7c8-f9050e04f8cf",
+ "label": "spectral-lines-of-hydrogen",
+ "title": "Spektrallinien des Wasserstoffs",
+ "taskId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+ "contentSha256": "sha256:039c2fda259ee40410ef357f63f2fe9c0b8b26d7700dc211b2edf6d7aa3e0254",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:221758bef1f06b68a115fda6e1c660808142fbb81a74625e7ce12cbce33d6c7e",
+   "sha256": "sha256:db38a89d7e4bb5427898b23e62e0328ff4f777b32d72a94e51478f420732b6d4",
+   "bytes": 409939,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 93,
+   "firstGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 92
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+     "completed": true,
+     "turn": 96,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+     "completed": true,
+     "turn": 102,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 98,
+   "conversation": 15,
+   "stoppedAtGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 99,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:590152ded0d68992378951c54e613bcd3362650b41d6aa3a340d84cf062a5cb6",
+    "rubricRevision": "sha256:eb272946446bd2677fa9cb8607b271179c01e11fa61a26de5ca2a766d3a0f6de",
+    "fingerprint": "sha256:d48c2191c05e34b791584d5cbc711ea87778a9eb1cc55ff0925817c6f49a6e25",
+    "passedAt": "2026-12-25T19:01:48.108943Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 104,
+   "taskCoverage": 1,
+   "handedInTurn": 105,
+   "evaluatedInTurn": 105,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 105,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 105,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:590152ded0d68992378951c54e613bcd3362650b41d6aa3a340d84cf062a5cb6",
+    "rubricRevision": "sha256:eb272946446bd2677fa9cb8607b271179c01e11fa61a26de5ca2a766d3a0f6de",
+    "fingerprint": "sha256:d48c2191c05e34b791584d5cbc711ea87778a9eb1cc55ff0925817c6f49a6e25",
+    "passedAt": "2026-12-25T19:01:48.108943Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+   "toTitle": "Absorptionsspektren und Fluoreszenz deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 106,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 92,
+   "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 104,
+   "goalId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:59:18.227Z",
+   "endedAt": "2026-12-25T19:00:16.930Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:00:17.573Z",
+   "endedAt": "2026-12-25T19:02:05.059Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "904670af-8e4c-543e-bc9b-e6248d87a10d": "Emission, Absorption und Linienspektren",
+  "d7244ce4-5409-58d1-a1b4-bfae35f391e1": "Energieniveaus des Wasserstoffatoms",
+  "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8": "Welche Wasserstofflinien gehören zusammen?",
+  "d0eb16e9-9a52-5237-baca-ad5a14a4c59b": "Absorptionsspektren und Fluoreszenz deuten",
+  "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c": "Momentane Änderungsrate qualitativ verstehen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8": "Orbitale des Wasserstoffatoms als Nachweiswahrscheinlichkeiten interpretieren"
+ },
+ "cost": {
+  "coachUsd": 0.6213,
+  "learnerUsd": 0.0904,
+  "totalUsd": 0.7117
+ },
+ "startedAt": "2026-12-25T18:59:18.227Z",
+ "finishedAt": "2026-12-25T19:02:05.059Z",
+ "transcript": [
+  {
+   "index": 92,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Emission, Absorption und Linienspektren\n\n**Die Frage dahinter:** Warum zeigt leuchtendes Gas nur einzelne farbige Linien statt eines durchgehenden Regenbogens?\n\n**Die Idee in Kürze**\n- Ein gebundenes Atom kann nur bestimmte Energien haben. Im Energieniveauschema ist jedes erlaubte Niveau ein waagerechter Strich, nach oben nimmt die Energie zu.\n- **Absorption:** Das Atom nimmt ein Photon auf. Der Pfeil zeigt vom besetzten unteren Niveau nach oben.\n- **Emission:** Das Atom gibt ein Photon ab. Der Pfeil zeigt vom besetzten oberen Niveau nach unten.\n- Das Photon trägt genau den Energieabstand: ΔE = h·f.\n\n**Deine Aufgabe**\n\nEin Modellatom hat genau drei gebundene Niveaus bei 0 eV, 1,28 eV und 3,73 eV relativ zum tiefsten Niveau. **Das mittlere ist besetzt.**\n\n1. Stelle alle von dort möglichen Übergänge mit einem Photon als Pfeile im Energieniveauschema dar. Eine Beschreibung genügt.\n2. Welche Photonenenergie gehört zu welchem Pfeil?\n\nWenn dir etwas unklar ist, frag einfach, dann erkläre ich es zuerst an einem Beispiel. Danach schauen wir uns an, was das mit den Linien im Spektrum zu tun hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d7244ce4-5409-58d1-a1b4-bfae35f391e1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Emission, Absorption und Linienspektren\n\nZerlegt man das Licht eines leuchtenden Gases in seine Farben, sieht man keinen durchgehenden Regenbogen, sondern nur einzelne helle Linien auf dunklem Grund. Heute geht es darum, wie diese Linien mit den Energieniveaus der Atome zusammenhängen.\n\n**Was meinst du: Warum sendet so ein Gas nur ganz bestimmte Farben aus?**\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du hier schon Aufgaben gelöst hast, sag mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d7244ce4-5409-58d1-a1b4-bfae35f391e1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Elektronen im Atom nur bestimmte Energien haben können. Wenn ein Elektron von einem höheren auf ein niedrigeres Niveau springt, gibt es genau die Differenz als Licht ab, und weil es nur bestimmte Differenzen gibt, sieht man auch nur bestimmte Farben.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Ein Glied kann man noch ergänzen: Die Differenz wird als **ein Photon** abgegeben, und für dessen Energie gilt $\\Delta E = hf$. Ein bestimmter Energieabstand legt also eine bestimmte Frequenz $f$ und damit eine Linie fest.\n\nJetzt bist du dran, an einem neuen Fall:\n\n**Zwei Linien im Laborheft**\n\nEin Modellatom hat genau drei gebundene Niveaus bei $0$, $1{,}28$ und $3{,}73\\,\\mathrm{eV}$ relativ zum tiefsten Niveau. Das mittlere ist besetzt. Stelle alle von dort möglichen Übergänge mit einem Photon als Pfeile im Energieniveauschema dar. Eine Beschreibung genügt. Welche Photonenenergie gehört zu welchem Pfeil?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vom mittleren Niveau (1,28 eV) aus gibt es zwei Pfeile:\n\n1. **Pfeil nach unten, 1,28 eV → 0 eV:** Das ist Emission, das Atom gibt ein Photon ab.\nΔE = 1,28 eV − 0 eV = **1,28 eV**\n\n2. **Pfeil nach oben, 1,28 eV → 3,73 eV:** Das ist Absorption, das Atom nimmt ein Photon auf.\nΔE = 3,73 eV − 1,28 eV = **2,45 eV**\n\nDer Übergang von 3,73 eV nach 0 eV (3,73 eV) zählt nicht, weil er nicht beim besetzten mittleren Niveau startet.\n\nKurze Kontrolle: 1,28 eV + 2,45 eV = 3,73 eV, das passt. Für die Absorption muss das Photon ziemlich genau 2,45 eV haben, sonst wird es von diesem Übergang nicht aufgenommen.",
+   "coach": [
+    "Alles richtig: beide Übergänge, ihre Richtungen und die Energien. Gut ist auch, dass du begründet hast, warum der Übergang von 3,73 eV nach 0 eV hier nicht möglich ist.\n\nOffen ist noch, was man davon im Spektrum sieht. Dazu ein neuer Fall mit demselben Modellatom:\n\nWeißes Licht geht durch ein **kühles Gas** aus diesen Atomen. Alle Atome sind zu Beginn im tiefsten Niveau (0 eV). Hinter dem Gas wird das Licht in seine Farben bzw. Photonenenergien zerlegt.\n\n1. Was sieht man im Spektrum, und bei welchen Photonenenergien passiert etwas?\n2. Die angeregten Atome geben ihre Energie ja wieder als Licht ab. Warum fällt an diesen Stellen trotzdem etwas auf?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was sieht man im Spektrum?**\n\nAlle Atome sind bei 0 eV, also können sie nur von dort aus absorbieren:\n\n- 0 → 1,28 eV: Photonen mit **1,28 eV** werden aufgenommen.\n- 0 → 3,73 eV: Photonen mit **3,73 eV** werden aufgenommen.\n\nMan sieht also ein durchgehendes Spektrum mit **zwei dunklen Linien** bei 1,28 eV und 3,73 eV. Bei 2,45 eV fehlt nichts, weil dafür schon Atome bei 1,28 eV sein müssten.\n\nZur Kontrolle habe ich mit λ = hc/E ≈ 1240 eV·nm / E umgerechnet: 1,28 eV sind etwa 969 nm (Infrarot), 3,73 eV etwa 332 nm (Ultraviolett). Mit dem Auge würde man die beiden Linien also gar nicht sehen, dafür braucht man einen Detektor.\n\n**2. Warum fällt trotzdem etwas auf?**\n\nDie absorbierten Photonen kommen alle aus einer Richtung, nämlich aus dem Lichtstrahl. Die angeregten Atome senden das Licht aber in **alle möglichen Richtungen** wieder aus. Nur ein kleiner Teil geht zufällig geradeaus weiter, deshalb bleibt an diesen Stellen hinter dem Gas weniger Licht übrig. Die Linien sind also dunkler als die Umgebung, aber nicht unbedingt ganz schwarz.\n\nAußerdem kann ein Atom von 3,73 eV auch in zwei Schritten zurückfallen: erst auf 1,28 eV (Photon mit 2,45 eV), dann auf 0 eV (1,28 eV). Dann kommt nicht einmal dieselbe Farbe wieder heraus. Von der Seite müsste man deshalb auch Licht mit 2,45 eV sehen können.",
+   "coach": [
+    "Das war sehr gut. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\nDas hast du gezeigt:\n- Emission und Absorption mit richtiger Pfeilrichtung und Photonenenergie beschrieben.\n- Erkannt, dass im Gas aus Atomen im tiefsten Niveau nur 1,28 eV und 3,73 eV absorbiert werden, nicht aber 2,45 eV.\n- Die dunklen Linien damit erklärt, dass die Atome das Licht in alle Richtungen wieder abgeben.\n\nStark waren auch die Umrechnung in Wellenlängen und der Rückfall in zwei Schritten: Von der Seite kann tatsächlich Licht mit 2,45 eV erscheinen, das geradeaus gar nicht absorbiert wurde.\n\nAls Nächstes passt **Energieniveaus des Wasserstoffatoms**: Dort berechnest du die Niveaus mit einer einfachen Formel, statt sie vorgegeben zu bekommen.\n\n**Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu den Spektrallinien?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d7244ce4-5409-58d1-a1b4-bfae35f391e1"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energieniveaus des Wasserstoffatoms\n\nBeim Wasserstoffatom lassen sich die Niveaus berechnen. Für die Niveaunummer $n = 1, 2, 3, \\ldots$ gilt:\n\n$$E_n = -\\frac{13{,}6\\,\\mathrm{eV}}{n^2}$$\n\nDer Nullpunkt liegt dort, wo das Elektron gerade vollständig vom Kern gelöst ist und beide ruhen. Gebundene Niveaus liegen darunter, deshalb sind sie negativ. Für $n=2$ ergibt sich zum Beispiel $E_2 = -13{,}6\\,\\mathrm{eV}/4 = -3{,}40\\,\\mathrm{eV}$.\n\nProbier es an diesem Fall:\n\n**Wie viel Energie fehlt bis zur Trennung?**\n\nEin gebundenes Wasserstoffatom braucht noch $0{,}544\\,\\mathrm{eV}$, um das Elektron vollständig zu lösen. Bestimme Niveauenergie und Niveaunummer. Wie ändert sich die fehlende Energie, wenn sich die Niveaunummer verdoppelt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Heute hast du **Emission, Absorption und Linienspektren** abgeschlossen, und das ist gespeichert.\n\nDie Aufgabe zum Wasserstoffatom ist noch offen. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energieniveaus des Wasserstoffatoms\n\nIm Abschnitt „Spektrallinien des Wasserstoffs“ geht es um die Frage: **Warum sendet Wasserstoff nur ganz bestimmte Farben aus?** Die Photonenenergie kennst du schon, darauf bauen wir auf.\n\nDas Elektron im Wasserstoffatom kann nur bestimmte Energien haben:\n\n**Eₙ = −13,6 eV / n²**  mit n = 1, 2, 3, …\n\nNull bedeutet dabei: Das Elektron ist gerade vollständig vom Kern gelöst und ruht. Alle gebundenen Zustände liegen darunter.\n\n**Deine erste Idee:** Ein Elektron wechselt von n = 3 nach n = 2. Was passiert dabei mit der Energie des Atoms, und warum entsteht Licht mit genau einer bestimmten Farbe? Rechne gern schon mit der Formel.\n\nWenn dir das noch neu ist, sag einfach „Erklär es mir“, dann gehen wir ein Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei n = 3 → n = 2 geht das Atom in einen tieferen Zustand über, verliert also Energie. Die wird als ein Photon abgegeben, und weil es nur feste Energiestufen gibt, ist der Unterschied immer gleich groß, also auch die Frequenz und damit die Farbe.\n\nRechnung:\n- E₃ = −13,6 eV / 9 ≈ −1,51 eV\n- E₂ = −13,6 eV / 4 = −3,40 eV\n- ΔE = E₃ − E₂ = −1,51 eV − (−3,40 eV) = 1,89 eV\n\nDas Photon hat also E = 1,89 eV. Für die Wellenlänge nehme ich λ = h·c/E mit h·c ≈ 1240 eV·nm: λ = 1240 / 1,89 ≈ 656 nm. Das ist rotes Licht und liegt im sichtbaren Bereich, passt also.",
+   "coach": [
+    "Sehr gut, das stimmt vollständig. Du hast nicht nur gerechnet, sondern auch den Kern erklärt: Feste Niveaus ergeben feste Energieunterschiede, und damit haben die Photonen eine feste Frequenz und Farbe. Auch deine 656 nm passen.\n\nJetzt die Gegenrichtung:\n\n**Ein Wasserstoffatom befindet sich im Niveau n = 2.**\n\n1. Es nimmt ein Photon mit **2,86 eV** auf. In welchem Niveau ist es danach?\n2. Anschließend gibt es ein Photon mit **0,97 eV** ab. Auf welchem Niveau landet es?\n3. Wie viel Energie bräuchte es von dort aus mindestens, um das Elektron ganz vom Kern zu lösen?\n\nSchreib kurz deinen Rechenweg dazu. Die Werte sind gerundet, deine Ergebnisse müssen also nur im Rahmen der Rundung passen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aufnahme von 2,86 eV:**\nE = E₂ + 2,86 eV = −3,40 eV + 2,86 eV = −0,54 eV\nn² = 13,6 / 0,54 ≈ 25,2, also n = 5.\nProbe: E₅ = −13,6 / 25 = −0,544 eV ✓\n\n**2. Abgabe von 0,97 eV:**\nE = −0,544 eV − 0,97 eV ≈ −1,51 eV\nn² = 13,6 / 1,51 ≈ 9,0, also landet es auf n = 3.\n\n**3. Vom Niveau n = 3 ganz lösen:**\nDas Elektron muss von −1,51 eV mindestens auf 0 eV kommen. Dafür braucht es **1,51 eV**. Bei mehr Energie wäre es auch frei, und der Rest wäre Bewegungsenergie des Elektrons.",
+   "coach": [
+    "Alle drei Ergebnisse stimmen. Gut ist auch deine Probe bei n = 5 und der Hinweis, dass überschüssige Energie beim Ablösen zu Bewegungsenergie des Elektrons wird.\n\nEine Sache fehlt noch: **vom Ende einer Abgabe auf den Anfang zurückschließen**.\n\n**Ein Wasserstoffatom gibt nacheinander zwei Photonen ab: zuerst eines mit 0,47 eV, dann eines mit 2,55 eV. Danach ist es im Niveau n = 2.**\n\nIn welchem Niveau war es zwischen den beiden Abgaben, und in welchem ganz am Anfang?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 4
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne rückwärts: Vor jeder Abgabe hatte das Atom um die Photonenenergie **mehr** Energie, also addiere ich.\n\n**Ende:** E₂ = −13,6 eV / 4 = −3,40 eV\n\n**Zwischen den Abgaben** (vor dem 2,55-eV-Photon):\nE = −3,40 eV + 2,55 eV = −0,85 eV\nn² = 13,6 / 0,85 = 16, also **n = 4**\n\n**Ganz am Anfang** (vor dem 0,47-eV-Photon):\nE = −0,85 eV + 0,47 eV = −0,38 eV\nn² = 13,6 / 0,38 ≈ 35,8, also **n = 6**\n\n**Probe:** E₆ = −13,6 / 36 ≈ −0,378 eV. E₆ → E₄ ergibt 0,85 − 0,378 ≈ 0,47 eV ✓, und E₄ → E₂ ergibt 3,40 − 0,85 = 2,55 eV ✓\n\nDas Atom ging also von n = 6 über n = 4 nach n = 2.",
+   "coach": [
+    "Alles richtig: Du hast zweimal rückwärts gerechnet und so n = 6 → n = 4 → n = 2 rekonstruiert, mit passender Probe. **Das Lernziel „Energieniveaus des Wasserstoffatoms“ hast du damit gemeistert, und es ist gespeichert.** Du hast Niveaus berechnet, sie mit Aufnahme und Abgabe von Photonen verknüpft und die Wellenlänge bestimmt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt die Prüfungsaufgabe **„Welche Wasserstofflinien gehören zusammen?“**.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zu den Energieniveaus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist in der Kartenansicht geöffnet. Beantworte sie dort und bewerte dich selbst. Schreib danach **„weiter“**, dann geht es mit „Welche Wasserstofflinien gehören zusammen?“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 71,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Wasserstofflinien gehören zusammen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\nOffen gesagt: Teil A ähnelt stark der letzten Übungsaufgabe, die ich dir gestellt habe. Er zeigt deshalb weniger, was du unabhängig davon kannst. Das war beim Stellen der Übung nicht günstig. Bearbeite ihn bitte trotzdem vollständig.\n\n---\n\nIm Planetarium werden Laboraufnahmen von atomarem Wasserstoff beschriftet. Für scharfe Linien und einzelne Photonen gilt das ideale Modell **Eₙ = −13,6 eV / n²** mit dem Nullniveau bei vollständig getrenntem Elektron und Kern.\n\n**A.** Ein Atom gibt nacheinander zwei Photonen ab und endet bei n = 2. Das zuerst gemessene Photon trägt 0,472 eV, das zweite 2,550 eV, beide auf 0,001 eV genau. Aus welchem Niveau kam das Atom vor der ersten Abgabe? Rekonstruiere es aus den Messungen und gib auch die Energie unmittelbar nach der ersten Abgabe an.\n\n**B.** In einer anderen Aufnahme kommt ein Atom bei n = 5 an. Vorher hat es von n = 3 aus ein Photon aufgenommen. Danach gibt es ein Photon ab und erreicht n = 4. Stelle diese Geschichte als Energieniveauschema mit beiden Pfeilen dar. Eine Beschreibung mit geordneten Niveaus und Pfeilenden genügt. Welches Photon hat die höhere Frequenz? Begründe am Schema.\n\n**C.** Ein Photon mit 2,74 eV trifft auf Wasserstoff im zweiten Niveau. Für die Beschriftung heißt es, das Atom könne damit in irgendein höheres gebundenes Niveau gelangen und den kleinen Energieüberschuss behalten. Prüfe für dieses Photon, ob überhaupt ein gebundenes Endniveau passt. Begründe und gib die vom Photon verlangte Endenergie an.\n\n**D.** Bei zwei Wasserstoffatomen beobachtet man direkte Emission aus dem siebten Niveau, einmal bis zum Grundzustand und einmal bis zum zweiten Niveau. Ein Sprecher will beide Linien auch als Absorptionslinien von Wasserstoff im Grundzustand beschriften. Welche Beschriftung ist zulässig? Begründe für beide Linien anhand der möglichen Energieabstände und erkläre, weshalb hier einzelne Linien entstehen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Ich rechne vom Ende rückwärts. Vor jeder Abgabe hatte das Atom um die Photonenenergie mehr Energie.\n\n- Ende: E₂ = −13,6 eV / 4 = −3,400 eV\n- Direkt nach der ersten Abgabe: −3,400 eV + 2,550 eV = **−0,850 eV**. Wegen 13,6 / 0,850 = 16 ist das n = 4.\n- Vor der ersten Abgabe: −0,850 eV + 0,472 eV = −0,378 eV. Wegen 13,6 / 0,378 ≈ 36 ist das **n = 6**.\n- Probe: E₆ − E₄ = −0,3778 eV + 0,850 eV = 0,472 eV ✓. Die Nachbarn passen nicht: 5 → 4 gäbe 0,306 eV, 7 → 4 gäbe 0,572 eV.\n\n**B.** Niveauschema (oben ist höhere Energie, nicht maßstäblich):\n\n- n = 5: E = −0,544 eV\n- n = 4: E = −0,850 eV\n- n = 3: E = −1,511 eV\n\nPfeil 1 (Aufnahme) geht nach oben, von n = 3 bis n = 5: ΔE = 1,511 − 0,544 = 0,967 eV.\nPfeil 2 (Abgabe) geht nach unten, von n = 5 bis n = 4: ΔE = 0,850 − 0,544 = 0,306 eV.\n\n**Das aufgenommene Photon hat die höhere Frequenz.** Sein Pfeil ist länger, weil er von n = 5 bis unter n = 4 hinunterreicht und den kürzeren Pfeil ganz enthält. Wegen E = h·f gehört zum größeren Energieabstand die höhere Frequenz.\n\n**C.** Das Photon verlangt die Endenergie E = −3,40 eV + 2,74 eV = **−0,66 eV**.\n\n- n² = 13,6 / 0,66 ≈ 20,6, also n ≈ 4,5. Das ist keine ganze Zahl.\n- Bis n = 4 bräuchte man 2,55 eV, bis n = 5 bräuchte man 2,86 eV. 2,74 eV liegt dazwischen.\n\n**Es passt kein gebundenes Endniveau.** Die Beschriftung ist falsch: Ein Photon wird ganz oder gar nicht aufgenommen, und das Atom kann keinen „Überschuss“ behalten, weil es zwischen den Niveaus keine Zustände gibt. Ablösen kann das Photon das Elektron auch nicht, dafür wären mindestens 3,40 eV nötig. Im Modell wird es also nicht absorbiert.\n\n**D.** E₇ = −13,6 / 49 = −0,278 eV\n\n- 7 → 1: ΔE = 13,60 − 0,278 = 13,32 eV (λ = 1240 / 13,32 ≈ 93 nm, UV)\n- 7 → 2: ΔE = 3,40 − 0,278 = 3,12 eV (λ ≈ 397 nm, violetter Rand des Sichtbaren)\n\n**Nur die Linie 7 → 1 darf auch als Absorptionslinie des Grundzustands beschriftet werden.** Ein Photon mit 13,32 eV hebt das Atom genau von n = 1 nach n = 7.\n\nDie Linie 7 → 2 darf nicht so beschriftet werden. Vom Grundzustand aus ergäbe sich −13,60 + 3,12 = −10,48 eV. Dort liegt kein Niveau, denn schon bis n = 2 (−3,40 eV) braucht man 10,2 eV. Absorbiert werden könnte diese Linie nur von Atomen, die schon in n = 2 sind.\n\nEinzelne scharfe Linien entstehen, weil das Atom nur diskrete Energien haben kann. Jeder Übergang hat damit einen festen Energieabstand, und der geht in genau ein Photon mit f = ΔE / h.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (zum Bestehen waren 10 nötig). Die Prüfungsaufgabe **„Welche Wasserstofflinien gehören zusammen?“** ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3/3 | Du hast beide Photonenenergien zurückaddiert, kommst auf n = 6 und nennst −0,850 eV nach der ersten Abgabe. Der Ausschluss der Nachbarniveaus war eine gute Zusatzprüfung. |\n| **B** | 3/3 | Niveaus richtig geordnet, Aufnahme nach oben, Abgabe nach unten. Den Frequenzvergleich hast du mit den Energieabständen begründet. |\n| **C** | 3/3 | Du gehst von n = 2 aus, erhältst −0,66 eV und zeigst, dass n² ≈ 20,6 zu keinem Niveau passt. Auch die Ionisation hast du richtig ausgeschlossen. |\n| **D** | 3/3 | Nur 7 → 1 ist als Absorptionslinie des Grundzustands zulässig. Du hast beide Linien begründet und die scharfen Linien erklärt. |\n\nDeine Lösung deckt sich in allen Teilen mit der Musterlösung. Die Wellenlängen in D und die Zahlenwerte der Pfeile in B waren gar nicht verlangt. Wie vorab gesagt, ist Teil A wegen der ähnlichen Übung ein schwächerer Nachweis für selbstständiges Können. B bis D waren neu gestellt.\n\nAls Nächstes wäre die Klausuraufgabe **„Absorptionsspektren und Fluoreszenz deuten“** dran. Möchtest du damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+      "expectedStateVersion": 73,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1cc14cd9-0977-5c51-8fc0-ffe0ebbafbc8",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Absorptionsspektren und Fluoreszenz deuten\n\nDiese Prüfungsaufgabe hat **maximal 30 Punkte**. Bearbeite alle vier Aufgaben selbstständig und gib sie **zusammen in einer Abgabe** ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n**Kontext:**\nEin Lecksuchsystem nutzt einen fluoreszierenden Marker. Aus Absorptions- und Emissionsdaten soll beurteilt werden, ob der Stoff mit einer violetten LED zuverlässig nachweisbar ist.\n\n**Material 1 (Absorptionslinien):**\n- starke Absorption bei λ_A = 407 nm\n- schwächere Absorption bei λ_B = 620 nm\n\n**Material 2 (vereinfachtes Energieniveauschema):**\n- Grundzustand E₀ = −5,40 eV\n- erster angeregter Zustand E₁ = −3,40 eV\n- zweiter angeregter Zustand E₂ = −2,35 eV\n\n**Material 3 (Fluoreszenz):**\n- nach Anregung mit der violetten LED wird eine Emission bei 620 nm beobachtet\n- die LED arbeitet bei 405 nm\n- für die Sichtprüfung gilt ein klarer Abstand zwischen Anregungs- und Emissionswellenlänge als günstig\n\n**Aufgaben:**\n1. Berechnen Sie die Photonenergien der Wellenlängen aus Material 1 in eV und ordnen Sie sie passenden Übergängen aus Material 2 zu. (8 BE)\n2. Erläutern Sie mithilfe von Material 2 den Begriff **Energiestufenmodell** für Absorption und Emission. (7 BE)\n3. Nach der Anregung in den Zustand E₂ erfolgt zunächst ein strahlungsloser Übergang nach E₁. Berechnen Sie die zugehörige Fluoreszenzwellenlänge für den Übergang E₁ → E₀ und vergleichen Sie mit Material 3. (9 BE)\n4. Beurteilen Sie mit Material 3, ob der Marker für die Sichtprüfung mit der violetten LED geeignet ist. (6 BE)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

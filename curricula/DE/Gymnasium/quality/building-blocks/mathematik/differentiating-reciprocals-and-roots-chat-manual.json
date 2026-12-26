@@ -1,0 +1,920 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "4415f0a1-353e-52e6-987d-c6f0254b729c",
+ "label": "differentiating-reciprocals-and-roots",
+ "title": "Kehrwerte und Wurzeln ableiten",
+ "taskId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+ "contentSha256": "sha256:9f07457d88ff5eb0a2e730926ca7a2d3c56bc320fe7686bcb42dbf1ab09a8a19",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 84,
+   "firstGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 83
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+     "completed": true,
+     "turn": 90,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 86,
+   "conversation": 15,
+   "stoppedAtGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 87,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:2bc53d58dfdeb58007e665e3194b5ffa470c76a36c87812d874db138d1602246",
+    "rubricRevision": "sha256:e69a86ae681658b7c20cde4d082672815c3560528c7e2358873fabea95e2fec3",
+    "fingerprint": "sha256:c43be0bc98bff6c463207979789c283b1e6a5ca5b913aaadb4f2e6b4b4921662",
+    "passedAt": "2026-12-25T16:11:32.225109Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 91,
+   "taskCoverage": 1,
+   "handedInTurn": 92,
+   "evaluatedInTurn": 92,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 92,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 92,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:2bc53d58dfdeb58007e665e3194b5ffa470c76a36c87812d874db138d1602246",
+    "rubricRevision": "sha256:e69a86ae681658b7c20cde4d082672815c3560528c7e2358873fabea95e2fec3",
+    "fingerprint": "sha256:c43be0bc98bff6c463207979789c283b1e6a5ca5b913aaadb4f2e6b4b4921662",
+    "passedAt": "2026-12-25T16:11:32.225109Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+   "toTitle": "Ableitungen von Sinus- und Kosinusfunktionen herleiten",
+   "to": {
+    "block": "the-derivatives-of-sine-and-cosine",
+    "unitId": "4ab786bc-323f-5e70-a9fa-18bf46d239e5"
+   },
+   "turn": 93,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 83,
+   "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 93,
+   "goalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:09:43.773Z",
+   "endedAt": "2026-12-25T16:10:14.652Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:10:15.520Z",
+   "endedAt": "2026-12-25T16:11:49.745Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6517427b-cf4e-5ebf-9a76-e1035617687c": "Einfache gebrochen rationale und Wurzelfunktionen ableiten",
+  "5967fbc7-94e7-5c6d-a3b4-0e18119a6221": "Die fehlenden Angaben im Kurvenheft",
+  "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32": "Ableitungen von Sinus- und Kosinusfunktionen herleiten",
+  "f9fdb733-5838-4983-888a-05624eabbe17": "Ableitungen von Sinus- und Kosinusfunktionen in einfachen Fällen nutzen"
+ },
+ "cost": {
+  "coachUsd": 0.6222,
+  "learnerUsd": 0.0831,
+  "totalUsd": 0.7053
+ },
+ "startedAt": "2026-12-25T16:09:43.773Z",
+ "finishedAt": "2026-12-25T16:11:49.745Z",
+ "transcript": [
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache gebrochen rationale und Wurzelfunktionen ableiten\n\nDie Potenzregel kennst du für $x^n$ mit natürlichem $n$. Jetzt geht es darum, was passiert, wenn die Potenz **im Nenner** oder **unter der Wurzel** steht, und vor allem, **warum** die Ableitung dann so aussieht.\n\n**Aufgabe: Zwei Kurven an derselben Stelle**\n\nVergleiche $u(x)=\\dfrac{5}{x^4}$ und $v(x)=6\\sqrt{x}$ an der Stelle $x=4$.\n\n1. Bestimme beide Ableitungsfunktionen samt Geltungsbereich und die Steigungen dort.\n2. Begründe jeweils einen Umformungsschritt, der die Ableitung erklärt.\n3. Welche der beiden Kurven erreicht die senkrechte Achse, und hat sie dort eine endliche Steigung?\n4. Der Graph von $z(x)=\\dfrac{5}{(x-2)^4}-1$ entsteht durch Schieben aus dem Graphen von $u$. Beschreibe die Verschiebung. An welcher Stelle hat der Graph von $z$ die Steigung $u'(4)$? Begründe auch das.\n\nVersuch es gern direkt. Wenn dir die Begründungen über den Differenzenquotienten noch neu sind, erkläre ich sie dir vorher an $\\dfrac1x$."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Einfache gebrochen rationale und Wurzelfunktionen ableiten**\n\nDu kennst schon die Regel $(x^n)' = n\\,x^{n-1}$. Heute geht es darum, was passiert, wenn die Potenz im Nenner steht oder eine Wurzel auftaucht, und **warum** die Ableitung dann so aussieht.\n\nWir starten mit $f(x)=\\dfrac{1}{x}$ für $x\\neq 0$:\n\n1. Wie könntest du $\\dfrac1x$ als Potenz von $x$ schreiben, und welche Ableitung vermutest du damit?\n2. Passt das Vorzeichen deiner Vermutung dazu, wie der Graph verläuft? Steigt oder fällt er?\n\nEine Vermutung reicht völlig. Danach schauen wir uns an, wie man sie mit dem Differenzenquotienten begründet. Wenn dir das noch neu ist, sag einfach „Erklär es mir“, dann rechne ich dir das Beispiel vor. Und falls du an diesem Thema schon gearbeitet hast: Was hast du bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute $\\frac1x = x^{-1}$, also $f'(x) = -x^{-2} = -\\frac{1}{x^2}$, und das Vorzeichen passt, weil der Graph auf beiden Ästen fällt und $-\\frac{1}{x^2}$ für alle $x\\neq 0$ negativ ist. Erklär mir bitte, wie man das mit dem Differenzenquotienten begründet.",
+   "coach": [
+    "Deine Vermutung stimmt, und du hast richtig „auf beiden Ästen“ gesagt: Über die Lücke bei $0$ hinweg fällt die Funktion nämlich nicht, denn $f(-1)=-1 < f(1)=1$.\n\nDie Potenzregel kennst du bisher aber nur für natürliche Exponenten. Dass sie auch für $-1$ gilt, zeigt der Differenzenquotient. Er gibt die Sekantensteigung zwischen den Stellen $x$ und $x+h$ an (mit $h\\neq0$ und $x+h\\neq0$):\n\n$$\\frac{f(x+h)-f(x)}{h}=\\frac{\\frac{1}{x+h}-\\frac1x}{h}$$\n\nDirekt $h=0$ einzusetzen geht nicht, weil man dann durch null teilen würde. Wir müssen also erst das $h$ wegbekommen.\n\n**1. Die Brüche im Zähler auf den Hauptnenner $x(x+h)$ bringen:**\n\n$$\\frac{1}{x+h}-\\frac1x=\\frac{x-(x+h)}{x(x+h)}=\\frac{-h}{x(x+h)}$$\n\n**2. Durch $h$ teilen und kürzen:**\n\n$$\\frac{-h}{h\\cdot x(x+h)}=-\\frac{1}{x(x+h)}$$\n\n**3. Den Grenzwert $h\\to0$ bilden:** $x+h$ strebt gegen $x$, der Nenner also gegen $x^2$:\n\n$$f'(x)=\\lim_{h\\to0}\\left(-\\frac{1}{x(x+h)}\\right)=-\\frac{1}{x^2}$$\n\nDas Minuszeichen entsteht in Schritt 1: Für $h>0$ und $x>0$ ist der neue Kehrwert $\\frac1{x+h}$ kleiner als der alte, die Differenz also negativ.\n\n**Jetzt du:** Leite $g(x)=\\dfrac{1}{x^2}$ mit dem Differenzenquotienten ab. Schreib deine Schritte auf, sag kurz, warum du jeweils so umformst, und gib an, für welche $x$ das Ergebnis gilt. Vergleiche es am Ende mit der Potenzregel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel ist noch nicht als gemeistert gespeichert, du kannst also später daran weitermachen. Starte dafür am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nSchöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache gebrochen rationale und Wurzelfunktionen ableiten\n\nFür \\(x^n\\) mit natürlichem \\(n\\) kennst du die Ableitung schon: \\(n x^{n-1}\\). Jetzt geht es darum, was passiert, wenn die Potenz im Nenner steht oder eine Wurzel dasteht, und **warum** die Ableitung dann so aussieht.\n\nFangen wir mit dem einfachsten Fall an:\n\n$$f(x)=\\frac{1}{x},\\qquad x\\neq 0$$\n\n**Was vermutest du für \\(f'(x)\\), und wie könntest du das begründen?** Du kannst zum Beispiel mit dem Differenzenquotienten beginnen:\n\n$$\\frac{f(x+h)-f(x)}{h}$$\n\nEine erste Idee oder ein halber Rechenweg reicht völlig. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Schon bearbeitete Teile dieses Ziels kannst du mir auch kurz nennen, dann knüpfen wir dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung ist f'(x) = -1/x², denn 1/x = x^(-1), und wenn die Potenzregel auch hier gilt, kommt -1·x^(-2) heraus. Zur Begründung mit dem Differenzenquotienten:\n\n(f(x+h) - f(x))/h = (1/(x+h) - 1/x)/h\n\nAuf den Hauptnenner gebracht steht im Zähler (x - (x+h))/(x(x+h)) = -h/(x(x+h)). Durch h geteilt (h ≠ 0):\n\n= -1/(x(x+h))\n\nFür h → 0 geht das gegen -1/x², also f'(x) = -1/x² für x ≠ 0.\n\nKurze Probe: 1/x fällt auf beiden Ästen, und die Ableitung ist immer negativ. Das passt.",
+   "coach": [
+    "Das ist richtig und sauber begründet. Du hast den Hauptnenner gebildet, \\(h\\neq 0\\) beim Kürzen beachtet und erst danach den Grenzwert gezogen. Die Potenzregel war deine Vermutung, der Differenzenquotient hat sie für \\(n=1\\) belegt. Auch deine Probe passt, wobei „fällt“ für jeden Ast einzeln gilt und nicht über die Lücke bei null hinweg.\n\nJetzt der allgemeine Fall:\n\n$$r(x)=\\frac{1}{x^n},\\qquad n \\text{ positiv und ganzzahlig},\\quad x\\neq 0$$\n\n**Bestimme \\(r'(x)\\) und begründe es für beliebiges \\(n\\) mit dem Differenzenquotienten.** Die Ableitung von \\(x^n\\) darfst du als bekannt verwenden. Sag auch kurz, an welcher Stelle deiner Rechnung du sie benutzt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne wie bei n = 1, mit x ≠ 0, h ≠ 0 und h so klein, dass auch x+h ≠ 0 ist.\n\n(r(x+h) - r(x))/h = (1/(x+h)^n - 1/x^n)/h\n\nHauptnenner x^n·(x+h)^n:\n\n= (x^n - (x+h)^n) / (h · x^n · (x+h)^n)\n\nDann ziehe ich ein Minus heraus und sortiere um:\n\n= - [((x+h)^n - x^n)/h] · 1/(x^n · (x+h)^n)\n\nJetzt h → 0:\n- Die eckige Klammer ist genau der Differenzenquotient von x^n. **Hier benutze ich die bekannte Ableitung:** Er geht gegen n·x^(n-1).\n- (x+h)^n geht gegen x^n, also geht der Nenner gegen x^(2n), und das ist nicht null.\n\nDamit ist\n\nr'(x) = -n·x^(n-1)/x^(2n) = -n/x^(n+1)\n\nProbe: Für n = 1 kommt -1/x² heraus, wie vorhin. Als Potenz geschrieben ist es (x^(-n))' = -n·x^(-n-1), die Potenzregel gilt also auch für negative ganze Exponenten.",
+   "coach": [
+    "Vollständig richtig. Du hast auch an \\(x+h\\neq 0\\) gedacht, die Stelle mit der bekannten Ableitung klar benannt und begründet, warum der Grenzwert des Nenners nicht null ist. Damit sitzt der Fall \\(1/x^n\\).\n\nJetzt fehlt noch die Wurzel:\n\n$$w(x)=\\sqrt{x},\\qquad x>0$$\n\n**Leite \\(w'(x)\\) mit dem Differenzenquotienten her und begründe die entscheidenden Umformungsschritte.** Sag auch, wo du \\(x>0\\) brauchst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich rechne mit x > 0, h ≠ 0 und h so klein, dass auch x+h > 0 ist, damit √(x+h) definiert ist.\n\n(w(x+h) - w(x))/h = (√(x+h) - √x)/h\n\nDirekt h → 0 geht nicht, weil dann 0/0 entsteht. Deshalb erweitere ich mit (√(x+h) + √x). Das darf ich, weil diese Summe wegen x > 0 positiv ist, also nicht null. Im Zähler wirkt dann die dritte binomische Formel, und die Wurzeln verschwinden:\n\n= ((x+h) - x) / (h·(√(x+h) + √x))\n= h / (h·(√(x+h) + √x))\n\nWegen h ≠ 0 darf ich kürzen:\n\n= 1/(√(x+h) + √x)\n\nFür h → 0 geht √(x+h) gegen √x, weil die Wurzelfunktion stetig ist. Der Nenner geht also gegen 2√x, und das ist wegen x > 0 nicht null. Damit ist\n\n**w'(x) = 1/(2√x)**\n\n**Wo ich x > 0 brauche:** beim Grenzwert, denn für x = 0 bliebe 1/√h (nur h > 0 möglich), und das wächst unbeschränkt. Bei x = 0 ist √x also zwar definiert, aber nicht differenzierbar. Für x < 0 gibt es die Wurzel gar nicht.\n\nProbe: Als Potenz ist √x = x^(1/2), und die Potenzregel würde (1/2)·x^(-1/2) = 1/(2√x) liefern. Das passt. Die Regel scheint also auch für diesen Bruch als Exponenten zu gelten.",
+   "coach": [
+    "Auch die Wurzel ist vollständig richtig hergeleitet: Du hast begründet, warum du erweitern und kürzen darfst, und erklärt, warum es bei \\(x=0\\) keine endliche Ableitung gibt. Deine Vermutung zur Potenzregel stimmt für \\(x^{1/2}\\) und \\(x>0\\), und belegt hast du sie hier durch deine eigene Rechnung.\n\n**Das Lernziel „Einfache gebrochen rationale und Wurzelfunktionen ableiten“ ist damit gemeistert und gespeichert.** Du hast beide Ableitungen selbstständig mit dem Differenzenquotienten begründet, den Kehrwert auch für beliebiges \\(n\\).\n\nAls Nächstes käme die Prüfungsaufgabe **„Die fehlenden Angaben im Kurvenheft“**, die diese Einheit abschließt. Du bearbeitest sie allein, ohne Hilfen, und gibst sie vollständig ab.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu den Ableitungen bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5967fbc7-94e7-5c6d-a3b4-0e18119a6221"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Angaben im Kurvenheft\n\nDas ist eine Prüfungsaufgabe mit maximal **15 Punkten**. Bearbeite sie allein und schick mir alle Teile in **einer** vollständigen Abgabe. Vorher prüfe oder bespreche ich nichts. Du kannst tippen oder gut lesbare Fotos schicken.\n\n---\n\nEin Kurvenheft zeigt auf jeder Seite einen anderen Graphen. Beide Achsen haben denselben Maßstab. Stelle für jede Seite die fehlende Angabe wieder her oder berichtige den Text. Begründe deine Entscheidungen.\n\n**A.** Auf der ersten Seite steht nur noch \\(r(x)=c/x^n\\) mit positiver ganzer Zahl \\(n\\). Bei \\(x=5\\) hat der Graph die Höhe \\(10\\) und die Steigung \\(-6\\). Bestimme den verlorenen Exponenten und den Faktor \\(c\\). Prüfe die Höhe mit deinem Ergebnis.\n\n**B.** Auf der zweiten Seite ist \\(p(x)=18/x^2\\) abgebildet. Zu einer Marke rechts von null gehört eine zweite, ebenfalls rechts von null, mit doppeltem Abstand von der senkrechten Achse. Die Beschriftung „Steigung \\(18/(2x)\\)“ sagt voraus, dass die zweite Tangente steigt und halb so steil ist wie die erste. Leite her, wie sich die Steilheit tatsächlich ändert. Steigt oder fällt die zweite Tangente nach rechts?\n\n**C.** Auf der dritten Seite sind beliebig viele, aber endlich viele verschiedene Stellen von \\(s(x)=27/x\\) markiert, mindestens eine links und eine rechts von null. Die Markierungen werden von links nach rechts durchnummeriert. Laut Bildtext liegt jede Marke tiefer als ihre Vorgängerin. Ermittle unabhängig von der Anzahl der Marken, wie oft dieser Vergleich scheitert, und begründe deine Antwort. Gib zwei benachbarte Markenstellen an, zwischen denen er scheitern kann.\n\n**D.** Auf der letzten Seite steht \\(w(x)=19+7\\sqrt{x}\\) für \\(x\\ge0\\). Am ersten Punkt des Graphen notiert jemand: „Zu jedem Kurvenpunkt gehört eine feste Steigung. Hier gibt es keine, also streiche ich den Punkt.“ Beurteile diese Überlegung. Zeige dazu, wie kurz ein positiver waagerechter Schritt sein muss, damit die gerade Verbindung vom ersten Punkt aus eine größere Steigung als \\(14\\) hat. Erkläre in Worten, warum sich auch jede größere Steigung übertreffen lässt. Gib auch die Höhe des ersten Punkts an.\n\n**E.** Auf derselben Seite ist die gerade Verbindung vom ersten Punkt zum Kurvenpunkt bei \\(x=9\\) eingezeichnet. Eine Tangente an den Graphen verläuft parallel dazu, ihr Berührpunkt fehlt im Heft. Bestimme ihn mithilfe der Ableitung und gib beide Koordinaten an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die fehlenden Angaben im Kurvenheft**\n\n**A. Exponent und Faktor**\n\nr(x) = c·x^(-n), also r'(x) = -n·c/x^(n+1) = -n·r(x)/x (für 1/x^n hergeleitet, der konstante Faktor c lässt sich aus dem Differenzenquotienten ausklammern).\n\nBei x = 5: r'(5) = -n·10/5 = -2n = -6, also **n = 3**.\n\nr(5) = c/5³ = 10, also **c = 1250**.\n\nProbe: r(5) = 1250/125 = 10 ✓ und r'(5) = -3·1250/625 = -6 ✓\n\n**B. Steilheit von p(x) = 18/x²**\n\np'(x) = 18·(-2)/x³ = -36/x³\n\nMarken bei a > 0 und 2a:\n\np'(a) = -36/a³\np'(2a) = -36/(8a³) = p'(a)/8\n\nDie zweite Tangente ist also **nur ein Achtel so steil**, nicht halb so steil. Beide Steigungen sind negativ, die zweite Tangente **fällt** nach rechts.\n\nDie Beschriftung 18/(2x) ist falsch: Für x > 0 wäre das positiv, der Graph fällt dort aber. Vermutlich wurde nur der Nenner abgeleitet.\n\n**C. Marken auf s(x) = 27/x**\n\ns'(x) = -27/x² < 0 für x ≠ 0. s fällt also auf jedem Ast für sich, aber nicht über die Lücke bei 0 hinweg.\n\n- Zwei benachbarte Marken links von 0: Die rechte liegt tiefer. Der Vergleich stimmt.\n- Zwei benachbarte Marken rechts von 0: ebenso.\n- Von der letzten linken zur ersten rechten Marke: Links ist s(x) < 0, rechts s(x) > 0. Die Nachfolgerin liegt also höher.\n\nVon links nach rechts gibt es genau einen solchen Wechsel, weil auf jeder Seite mindestens eine Marke liegt. Der Vergleich scheitert also **genau einmal**, egal wie viele Marken es sind.\n\nBeispiel für benachbarte Stellen: x = -3 und x = 3, mit s(-3) = -9 und s(3) = 9.\n\n**D. Der erste Punkt von w(x) = 19 + 7√x**\n\nw(0) = 19, der erste Punkt ist **(0 | 19)**.\n\nDie Überlegung ist falsch. Ob ein Punkt zum Graphen gehört, hängt nur davon ab, ob die Funktion dort definiert ist, und das ist sie. Dass es dort keine Ableitung gibt, heißt nur, dass der Graph da keine endliche Steigung hat. Der Punkt bleibt.\n\nSteigung der Verbindung vom ersten Punkt mit Schritt h > 0:\n\n(w(h) - w(0))/h = 7√h/h = 7/√h\n\n7/√h > 14 ⇔ √h < 1/2 ⇔ **0 < h < 1/4**\n\n(Alle Terme sind positiv, deshalb darf ich so umformen.)\n\nFür jede größere Zahl M > 0 gilt: 7/√h > M ⇔ h < 49/M². In Worten: Egal welche Steigung man vorgibt, man muss nur den Schritt kurz genug wählen, dann ist die Verbindung steiler. Die Sekantensteigungen wachsen unbeschränkt und nähern sich keiner Zahl. Deshalb gibt es bei x = 0 keine Ableitung, der Graph startet dort senkrecht.\n\n**E. Parallele Tangente**\n\nw(9) = 19 + 21 = 40\n\nSteigung der Verbindung: (40 - 19)/9 = 7/3\n\nFür x > 0 ist w'(x) = 7/(2√x).\n\n7/(2√x) = 7/3 ⇔ 2√x = 3 ⇔ x = 9/4\n\nw(9/4) = 19 + 7·3/2 = 29,5\n\nBerührpunkt: **(2,25 | 29,5)**\n\nProbe: w'(2,25) = 7/(2·1,5) = 7/3 ✓. Die Verbindungsgerade hätte bei x = 2,25 die Höhe 19 + 7/3·2,25 = 24,25 ≠ 29,5. Die Tangente ist also wirklich eine andere, parallele Gerade.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 15 von 15 Punkten, bestanden\n\n„Die fehlenden Angaben im Kurvenheft“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Exponent und Faktor | 3/3 | \\(n=3\\) aus Höhe und Steigung hergeleitet, \\(c=1250\\) bestimmt und die Höhe geprüft. |\n| **B** Steilheit | 3/3 | Allgemein für \\(a\\) und \\(2a\\) gezeigt, dass die Steilheit auf ein Achtel sinkt und die Tangente fällt. |\n| **C** Markenfolge | 3/3 | Beide Äste und den Sprung über die Lücke getrennt betrachtet: genau ein Fehlschlag, mit passendem Stellenpaar. |\n| **D** Erster Punkt | 3/3 | Punkt \\((0\\mid 19)\\) behalten, Schranke \\(0<h<\\tfrac14\\) bestimmt und das unbeschränkte Wachsen begründet. |\n| **E** Parallele Tangente | 3/3 | Steigungen gleichgesetzt und den Berührpunkt \\((2{,}25\\mid 29{,}5)\\) vollständig angegeben. |\n\n**Vergleich mit der Musterlösung:** Deine Wege entsprechen ihr im Kern. In A hast du \\(r'(x)=-n\\cdot r(x)/x\\) genutzt, sodass \\(c\\) beim Bestimmen von \\(n\\) gar nicht gebraucht wird. Deine Vermutung in B, dass bei der falschen Beschriftung nur der Nenner abgeleitet wurde, passt zur Musterlösung.\n\nAls Nächstes käme **„Ableitungen von Sinus- und Kosinusfunktionen herleiten“**. Dabei geht es auch darum, woher das Minuszeichen beim Kosinus kommt.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+      "expectedStateVersion": 63,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5967fbc7-94e7-5c6d-a3b4-0e18119a6221",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 15.2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ableitungen von Sinus- und Kosinusfunktionen herleiten\n\nDu weißt jetzt, wie man Ableitungen mit dem Differenzenquotienten begründet. Bei Sinus und Kosinus hilft ein Bild besser als reines Umformen: ein Punkt, der auf dem Einheitskreis läuft.\n\nZum Winkel \\(x\\) (im Bogenmaß, gegen den Uhrzeigersinn) gehört der Punkt\n\n$$P=(\\cos x\\mid \\sin x).$$\n\nWächst der Winkel um ein kleines Stück \\(h\\), wandert der Punkt ein Stück weiter. Die Ableitungen von Kosinus und Sinus sagen, wie schnell sich dabei seine waagerechte und seine senkrechte Koordinate ändern.\n\n**Was vermutest du: In welche Richtung bewegt sich der Punkt in diesem Moment, verglichen mit dem Radius zu \\(P\\), und wie schnell ist er pro Radiant?**\n\nEine Skizze oder eine erste Idee reicht. Wenn du lieber erst die Erklärung sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f9fdb733-5838-4983-888a-05624eabbe17"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,1019 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "e9ab0ef7-1baa-539f-92a5-856281cd6b1c",
+ "label": "distances-to-planes-using-hesse-normal-form",
+ "title": "Abstände zu Ebenen mit der Hesseschen Normalenform",
+ "taskId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+ "contentSha256": "sha256:efc89a117683dd822515e03734b1e64e5dc3abe6878b9b9475e02d86e9c22b7c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:c71f12c832126a189c09965f66ab163e8dd96818731217bdc8a48d0ed19e7cc3",
+   "sha256": "sha256:c5e7c1b727682772a8fdeeaf33f88e1f9601884def2f7bc4151670922f890a91",
+   "bytes": 716802,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+     "completed": true,
+     "turn": 35,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+     "completed": true,
+     "turn": 40,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 5,
+   "stoppedAtGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8fde8b0841b9344650d8974f3dfd89ac7ed93159a79e8731beca01c00557259f",
+    "rubricRevision": "sha256:269fcaa6a78e3cdd3e2addf38ceedad3e877a397bdde018d2def8360990bd201",
+    "fingerprint": "sha256:3f6bee2f248b30137f268045a9726a753352b81b03c3bc83375146556d7738eb",
+    "passedAt": "2026-12-25T21:00:08.295344Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8fde8b0841b9344650d8974f3dfd89ac7ed93159a79e8731beca01c00557259f",
+    "rubricRevision": "sha256:269fcaa6a78e3cdd3e2addf38ceedad3e877a397bdde018d2def8360990bd201",
+    "fingerprint": "sha256:3f6bee2f248b30137f268045a9726a753352b81b03c3bc83375146556d7738eb",
+    "passedAt": "2026-12-25T21:00:08.295344Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+   "toTitle": "Geradenscharen untersuchen (LK)",
+   "to": {
+    "block": "positions-and-angles-in-families-of-lines-and-planes",
+    "unitId": "2cda8750-2157-5ea6-a10a-aeb98933272f"
+   },
+   "turn": 43,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:57:58.528Z",
+   "endedAt": "2026-12-25T20:58:55.740Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:58:56.374Z",
+   "endedAt": "2026-12-25T21:00:26.378Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "36e0de23-1e3b-5c69-888f-e5e19e79cbbe": "Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)",
+  "8eb14d81-353a-4909-9464-61be7b1ba5b8": "Gerade-Ebene- und Ebene-Ebene-Abstände im Raum bestimmen",
+  "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588": "Abstände beim Leitungsbau im Schiff",
+  "edaf0bb4-e12e-5a6c-b484-91124ba209f3": "Geradenscharen untersuchen (LK)",
+  "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc": "Ebenenscharen in Koordinatengleichung untersuchen (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.6695,
+  "learnerUsd": 0.0934,
+  "totalUsd": 0.7629
+ },
+ "startedAt": "2026-12-25T20:57:58.528Z",
+ "finishedAt": "2026-12-25T21:00:26.378Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)**\n\nBeim Abstand hast du die Hessesche Normalenform schon mit Betrag benutzt. Jetzt geht es darum, was die Zahl **ohne Betrag** verrät und welche Rolle die Orientierung der Normalen spielt.\n\n**Welche Seite zeigt das Vorzeichen?**\n\nEine Höhlenschicht liegt in $E:6x+6y-3z=39$. Die $z$-Achse zeigt nach oben, und auch die gewählte Normale soll nach oben zeigen. Stelle die Hessesche Normalenform mit dieser Orientierung auf und deute ihren Wert bei $P(4\\mid7\\mid2)$ als Seite und Abstand.\n\nSchick mir deinen Weg mit kurzen Begründungen. Wenn du vorher lieber eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8eb14d81-353a-4909-9464-61be7b1ba5b8"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)\n\nAm Ende kannst du mit einer einzigen Zahl sagen, **wie weit** ein Punkt von einer Ebene entfernt ist und **auf welcher Seite** er liegt. Nützlich ist das zum Beispiel bei der Höhlenvermessung.\n\n**Zum Einstieg:** Eine ebene Gesteinsschicht geht durch $A(2\\mid4\\mid3)$ und steht senkrecht zu\n\n$$\\vec n=\\begin{pmatrix}2\\\\3\\\\6\\end{pmatrix}$$\n\nEin Punkt $X(x\\mid y\\mid z)$ soll in dieser Schicht liegen.\n\n**Was muss dann für den Pfeil $\\overrightarrow{AX}$ und den Vektor $\\vec n$ gelten? Welche Gleichung ergibt sich daraus für $x$, $y$ und $z$?**\n\nEine erste Idee reicht, auch eine unfertige. Wenn dir die Normalenform noch neu ist, sag einfach „Erklär's mir“, dann gehen wir das Beispiel zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8eb14d81-353a-4909-9464-61be7b1ba5b8"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Eine erste Idee: Weil $\\vec n$ senkrecht auf der Schicht steht und $\\overrightarrow{AX}$ in der Schicht liegt, müssen die beiden senkrecht zueinander sein. Also muss das Skalarprodukt null sein:\n\n$$\\vec n\\cdot\\overrightarrow{AX}=\\begin{pmatrix}2\\\\3\\\\6\\end{pmatrix}\\cdot\\begin{pmatrix}x-2\\\\y-4\\\\z-3\\end{pmatrix}=0$$\n\nAusmultipliziert:\n$2(x-2)+3(y-4)+6(z-3)=0$\n$2x+3y+6z-4-12-18=0$\n$2x+3y+6z=34$\n\nKurze Probe mit $A$: $4+12+18=34$, das passt.",
+   "coach": [
+    "**Alles richtig.** Du hast die Orthogonalität begründet, sauber ausmultipliziert und mit $A$ geprüft. Das ist die Normalenform und daraus die Koordinatenform.\n\n**Jetzt zum Abstand.** Nimm den Punkt $P(5\\mid1\\mid0)$. Setzt du ihn in $2x+3y+6z-34$ ein, erhältst du\n\n$$10+3+0-34=-21$$\n\n$P$ liegt also nicht in der Ebene, sonst käme null heraus.\n\n**Ist $P$ damit 21 Längeneinheiten von der Schicht entfernt?** Begründe deine Antwort. Wenn nicht: Wie groß ist der Abstand, und was könnte das Minuszeichen bedeuten?\n\nEin Tipp, falls du hängst: Überlege, was mit der Zahl $-21$ passiert, wenn du die Ebenengleichung auf beiden Seiten verdoppelst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, die 21 ist noch nicht der Abstand. Wenn ich die Ebenengleichung verdopple, also $4x+6y+12z-68=0$, beschreibt sie dieselbe Ebene. Für $P$ kommt dann aber $20+6+0-68=-42$ heraus. Der Punkt hat sich nicht bewegt, also kann die Zahl allein nicht der Abstand sein. Sie hängt von der Länge von $\\vec n$ ab.\n\nDeshalb teile ich durch die Länge des Normalenvektors:\n\n$$|\\vec n|=\\sqrt{2^2+3^2+6^2}=\\sqrt{49}=7$$\n\n$$d=\\frac{2\\cdot5+3\\cdot1+6\\cdot0-34}{7}=\\frac{-21}{7}=-3$$\n\nDer Abstand ist also $3$ Längeneinheiten. Bei der verdoppelten Gleichung kommt $\\frac{-42}{14}=-3$ heraus, also dasselbe.\n\nDas Minuszeichen bedeutet, glaube ich, dass $P$ auf der Seite der Ebene liegt, die entgegen der Richtung von $\\vec n$ ist.\n\nProbe: Ich gehe von $P$ um 3 Einheiten in Richtung $\\vec n$, also $P+\\frac{3}{7}\\vec n = \\left(\\frac{41}{7}\\mid\\frac{16}{7}\\mid\\frac{18}{7}\\right)$. Eingesetzt ergibt das $\\frac{82+48+108}{7}=\\frac{238}{7}=34$. Der Punkt liegt also in der Ebene.",
+   "coach": [
+    "**Richtig, und sehr gut begründet.** Mit der verdoppelten Gleichung zeigst du, warum man durch $|\\vec n|$ teilen muss. Deine Probe bestätigt auch das Vorzeichen: Von $P$ kommst du *in* Richtung $\\vec n$ zur Ebene, also liegt $P$ auf der Gegenseite.\n\nDie normierte Gleichung, die du dabei benutzt hast, heißt **Hessesche Normalenform**. Ihr Normalenvektor hat die Länge 1.\n\n**Jetzt eine neue Situation für dich allein:**\n\nEine Höhlenschicht liegt in $E:\\;6x+6y-3z=39$. Die $z$-Achse zeigt nach oben, und auch die gewählte Normale soll nach oben zeigen.\n\n1. Stelle die Hessesche Normalenform mit dieser Orientierung auf.\n2. Deute ihren Wert bei $P(4\\mid7\\mid2)$ als Seite und Abstand."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Normalenvektor $(6,6,-3)$ hat eine negative $z$-Komponente, zeigt also nach unten. Deshalb multipliziere ich die Gleichung $6x+6y-3z-39=0$ mit $-1$:\n\n$$-6x-6y+3z+39=0,\\qquad \\vec n=\\begin{pmatrix}-6\\\\-6\\\\3\\end{pmatrix}$$\n\nDie Länge ist $|\\vec n|=\\sqrt{36+36+9}=\\sqrt{81}=9$. Die Hessesche Normalenform ist damit\n\n$$\\frac{-6x-6y+3z+39}{9}=0 \\quad\\Leftrightarrow\\quad \\frac{-2x-2y+z+13}{3}=0$$\n\n2. $P(4\\mid7\\mid2)$ eingesetzt:\n\n$$\\frac{-8-14+2+13}{3}=-\\frac{7}{3}$$\n\n$P$ liegt also auf der Seite entgegen der Normalen, das heißt **unterhalb** der Schicht. Der Abstand ist $\\frac73\\approx 2{,}33$ Längeneinheiten. Gemeint ist der senkrechte Abstand zur Schicht, nicht der in $z$-Richtung.\n\nKurze Probe: $P+\\frac73\\cdot\\frac13\\begin{pmatrix}-2\\\\-2\\\\1\\end{pmatrix}=\\left(\\frac{22}{9}\\mid\\frac{49}{9}\\mid\\frac{25}{9}\\right)$. In die ursprüngliche Gleichung eingesetzt: $\\frac{132+294-75}{9}=\\frac{351}{9}=39$. Das passt.",
+   "coach": [
+    "**Alles richtig, damit ist das Lernziel gemeistert und gespeichert.**\n\n- **Orientierung:** Du hast erkannt, dass $(6,6,-3)$ nach unten zeigt, und die ganze Gleichung mit $-1$ multipliziert.\n- **Hessesche Normalenform:** Länge 9 und Kürzen auf $\\frac{-2x-2y+z+13}{3}=0$ stimmen.\n- **Deutung:** $-\\frac73$ heißt: unterhalb der Schicht, im senkrechten Abstand $\\frac73$.\n- **Probe:** Sie bestätigt, dass dein Weg entlang der Normalen wirklich in der Ebene endet.\n\nAls Nächstes bietet sich **„Gerade-Ebene- und Ebene-Ebene-Abstände im Raum bestimmen“** an. Darin kannst du dein Abstandsverfahren direkt weiterverwenden.\n\n**Passt es, wenn wir damit weitermachen, oder hast du noch Fragen zur Hesseschen Normalenform?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36e0de23-1e3b-5c69-888f-e5e19e79cbbe",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8eb14d81-353a-4909-9464-61be7b1ba5b8"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gerade-Ebene- und Ebene-Ebene-Abstände im Raum bestimmen\n\nDie gute Nachricht: Das Rechnen kennst du schon vom Punkt. Neu ist vor allem die Frage, **wann ein einziger Punkt für eine ganze Gerade oder Ebene sprechen darf**.\n\n**Zum Einstieg:** Ein gerades Rohr verläuft über einer ebenen Dachfläche. Seine Achse ist\n\n$$g:\\;\\vec x=\\begin{pmatrix}6\\\\4\\\\9\\end{pmatrix}+t\\begin{pmatrix}5\\\\2\\\\0\\end{pmatrix},$$\n\ndas Dach liegt in $E:\\;2x-5y+14z=73$. Eine Einheit ist ein Dezimeter.\n\n**Welchen Abstand hat die Rohrachse vom Dach? Und warum darfst du dafür einen beliebigen Punkt der Achse nehmen?**\n\nPrüfe also zuerst, wie $g$ zu $E$ liegt. Eine erste Idee reicht auch hier, und wenn du lieber eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "edaf0bb4-e12e-5a6c-b484-91124ba209f3"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast heute **„Normalenform und Hessesche Normalenform einer Ebene anwenden“** gemeistert, und das ist gespeichert.\n\nDas neue Ziel zu den Abständen von Geraden und Ebenen ist noch offen. Zum Weitermachen startest du einfach wieder über „Lernen starten“ auf skillpilot.com.\n\nBis zum nächsten Mal und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gerade-Ebene- und Ebene-Ebene-Abstände im Raum bestimmen\n\nDie Leitfrage dazu: Wie weit verläuft ein gerades Rohr von einer ebenen Dachfläche entfernt? Und warum kann man überhaupt von *dem einen* Abstand sprechen?\n\nProbier es zuerst mit einer Idee. Gegeben sind\n\n$$E:\\ x+2y+2z=6 \\qquad g:\\ \\vec x=\\begin{pmatrix}4\\\\4\\\\3\\end{pmatrix}+t\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$$\n\n**Wie liegt $g$ zu $E$, und wie würdest du den Abstand bestimmen?**\n\nEine grobe Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir erst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "edaf0bb4-e12e-5a6c-b484-91124ba209f3"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Zuerst schaue ich, ob der Richtungsvektor von g senkrecht zum Normalenvektor n = (1, 2, 2) von E ist: (2, 1, −2)·(1, 2, 2) = 2 + 2 − 4 = 0. Also verläuft g parallel zu E (oder liegt darin).\n\nDer Punkt (4|4|3) liefert 4 + 8 + 6 = 18 ≠ 6, also liegt g nicht in E. Weil g parallel ist, hat jeder Punkt von g denselben Abstand zu E. Deshalb reicht es, den Abstand des Aufpunkts mit der Hesseschen Normalenform zu berechnen: |n| = √(1 + 4 + 4) = 3, also d = |18 − 6| / 3 = 4.\n\nKurze Probe: Ich gehe vom Aufpunkt 4 Längeneinheiten entgegen der Richtung n/3, also (4|4|3) − 4/3·(1|2|2) = (8/3 | 4/3 | 1/3). Eingesetzt in E: 8/3 + 8/3 + 2/3 = 6. Das passt.",
+   "coach": [
+    "Das ist vollständig richtig: Lage geprüft, „parallel“ von „liegt in E“ unterschieden und den Abstand $d=4$ sauber berechnet. Auch deine Probe überzeugt, denn du landest nach genau 4 Einheiten senkrecht zur Ebene tatsächlich auf $E$.\n\nJetzt geht es um das Warum und um zwei Ebenen. Gegeben sind\n\n$$E:\\ x+2y+2z=6,\\qquad H:\\ 2x+4y+4z=-18,\\qquad K:\\ 2x-y+2z=5$$\n\n1. Du hast gesagt, *jeder* Punkt von $g$ habe denselben Abstand zu $E$. Begründe das für einen beliebigen Punkt von $g$.\n2. Bestimme den Abstand zwischen $E$ und $H$. Begründe auch, warum **jeder** Punkt von $H$ diesen Abstand zu $E$ hat.\n3. Wie groß ist der Abstand zwischen $E$ und $K$? Erkläre geometrisch, warum."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ein beliebiger Punkt von g ist P_t = (4+2t | 4+t | 3−2t). Eingesetzt in die linke Seite von E:\n\n(4+2t) + 2(4+t) + 2(3−2t) = 18 + (2t + 2t − 4t) = 18\n\nDamit ist d(P_t, E) = |18 − 6| / 3 = 4, unabhängig von t. Das t fällt genau deshalb weg, weil sein Vorfaktor das Skalarprodukt aus Richtungsvektor und Normalenvektor ist, und das ist 0.\n\n**2.** H durch 2 geteilt: x + 2y + 2z = −9. H hat also denselben Normalenvektor (1, 2, 2) wie E, aber eine andere rechte Seite (−9 ≠ 6). Die Ebenen sind damit echt parallel.\n\nFür jeden Punkt Q von H gilt x + 2y + 2z = −9, egal welchen man wählt. Also ist\n\nd(Q, E) = |−9 − 6| / 3 = 15/3 = 5\n\nProbe mit Q = (−9|0|0): Der Punkt liegt in H, und |−9 − 6| / 3 = 5 passt.\n\n**3.** K hat den Normalenvektor (2, −1, 2). Er ist kein Vielfaches von (1, 2, 2), also sind E und K nicht parallel. Sie schneiden sich in einer Geraden, und in den Schnittpunkten haben sie keinen Abstand voneinander. Deshalb ist **d(E, K) = 0**.\n\nProbe mit einem gemeinsamen Punkt: Für y = 0 gilt x + 2z = 6 und 2x + 2z = 5, also x = −1 und z = 3,5. Der Punkt (−1|0|3,5) erfüllt beide Gleichungen.\n\nAndere Punkte von K haben zwar einen Abstand größer als 0 zu E, aber der Abstand zweier Ebenen ist der *kleinste* Abstand zwischen ihren Punkten.",
+   "coach": [
+    "Alles richtig, und gut begründet:\n\n- **Gerade und Ebene:** Mit $P_t$ hast du gezeigt, dass $t$ herausfällt, weil Richtungs- und Normalenvektor senkrecht zueinander stehen. Damit gilt $d=4$ für jeden Punkt von $g$.\n- **Parallele Ebenen:** $d=5$. Dein Argument gilt für jeden Punkt $Q$ von $H$, weil du nur die Ebenengleichung benutzt und keinen bestimmten Punkt.\n- **Schneidende Ebenen:** $d=0$. Du hast den entscheidenden Punkt genannt: Gemeint ist der *kleinste* Abstand, auch wenn andere Punkte von $K$ weiter von $E$ entfernt liegen.\n\n**Das Lernziel „Gerade-Ebene- und Ebene-Ebene-Abstände im Raum bestimmen“ ist damit aus meiner Sicht erreicht und gespeichert.** 🎉\n\nAls Nächstes ist die Prüfungsaufgabe **„Abstände beim Leitungsbau im Schiff“** vorgeschlagen, die du allein bearbeitest und als Ganzes abgibst. Möchtest du damit weitermachen, oder hast du noch Fragen zu den Abständen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8eb14d81-353a-4909-9464-61be7b1ba5b8",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abstände beim Leitungsbau im Schiff\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Schiffsplan mit Längen in Dezimetern stellt Trennwände und Ebenen für Leitungen als unbegrenzte Ebenen dar.\n\n**A.** Auf einer Trennwand $E$ liegt $A(11\\mid7\\mid10)$. Die Verbindung von dort zu $B(15\\mid8\\mid18)$ steht senkrecht zur Wand. Entwickle für einen beliebigen Punkt $X(x\\mid y\\mid z)$ eine Formel, die seinen senkrechten Abstand auf der Seite von $B$ positiv und auf der Gegenseite negativ angibt. Begründe den Maßstab deiner Formel und deute ihren Wert für $P(14\\mid6\\mid8)$.\n\n**B.** Eine gerade Leitungsachse geht durch $C(14\\mid15\\mid8)$ und $D(17\\mid11\\mid7)$. Für die ganze unbegrenzte Achse sind mindestens $1/2$ Dezimeter Abstand zur Trennwand $E$ vorgeschrieben. Entscheide mit einer Begründung, die für jeden Achsenpunkt gilt, ob der Abstand ausreicht. Um wie viel wird die Vorgabe übertroffen oder unterschritten?\n\n**C.** Eine neue Ebene für Leitungen soll überall $7/3$ Dezimeter von $E$ entfernt liegen. Ermittle alle möglichen Ebenengleichungen. Für den Einbau muss der Punkt $T(12\\mid10\\mid9)$ strikt zwischen der neuen Ebene und $E$ liegen. Begründe, welche Ebene eingebaut werden kann und warum der geforderte Abstand auf der ganzen Ebene gilt.\n\n**D.** Für eine weitere Wand $H: 4x+y+7z=124$ verwendet jemand den Wandpunkt $W(12\\mid6\\mid10)$ und meldet $1/3$ Dezimeter als Abstand der beiden Wände $H$ und $E$. Erkläre, was diese Zahl misst, und entscheide mit geometrischer Begründung, welcher Abstand im Modell zwischen den Wänden gilt.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "edaf0bb4-e12e-5a6c-b484-91124ba209f3"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Abstände beim Leitungsbau im Schiff** (alle Längen in dm)\n\n**A.** Die Strecke AB steht senkrecht auf E, also ist n = B − A = (4, 1, 8) ein Normalenvektor mit |n| = √(16+1+64) = 9.\nMit A: 4·11 + 7 + 8·10 = 131, also E: 4x + y + 8z = 131.\n\n**d(X) = (4x + y + 8z − 131) / 9**\n\n*Maßstab:* Ich zerlege den Weg von A nach X in einen Anteil parallel zur Wand und einen senkrecht dazu. Das Skalarprodukt n·(X − A) erfasst nur den senkrechten Anteil und liefert |n| = 9 mal dessen Länge mit Vorzeichen. Deshalb muss man durch 9 teilen. Positiv ist der Wert in Richtung von n, also auf der Seite von B.\nProbe: d(B) = (212 − 131)/9 = 9 = |AB|, und d(A) = 0.\n\n*P(14|6|8):* d(P) = (56 + 6 + 64 − 131)/9 = **−5/9**. P liegt 5/9 dm von der Wand entfernt, und zwar auf der Gegenseite von B.\n\n**B.** Achse: X(t) = (14+3t | 15−4t | 8−t), Richtungsvektor D − C = (3, −4, −1).\n4(14+3t) + (15−4t) + 8(8−t) = 135 + (12 − 4 − 8)t = 135\n\nAlso gilt für **jeden** Achsenpunkt d = (135 − 131)/9 = 4/9. Die Achse verläuft parallel zu E auf der Seite von B.\n4/9 = 8/18 < 9/18 = 1/2. **Der Abstand reicht nicht aus, die Vorgabe wird um 1/18 dm unterschritten.**\n\n**C.** Gesucht sind Ebenen mit |d(X)| = 7/3 = 21/9, also 4x + y + 8z − 131 = ±21:\n\n**F₁: 4x + y + 8z = 152** (Seite von B)\n**F₂: 4x + y + 8z = 110** (Gegenseite)\n\nT: 48 + 10 + 72 = 130, also d(T) = −1/9. T liegt auf der Gegenseite von B, 1/9 dm von E entfernt. Strikt zwischen E und der neuen Ebene kann T daher nur bei F₂ liegen: 110 < 130 < 131. Bei F₁ liegen T und die neue Ebene auf verschiedenen Seiten von E. **Eingebaut werden kann also F₂.**\n\nAbstand überall: F₂ hat denselben Normalenvektor wie E und ist damit parallel. Jeder Punkt von F₂ erfüllt 4x + y + 8z = 110, also d = (110 − 131)/9 = −21/9 = −7/3. Der Abstand ist somit überall 7/3 dm.\n\n**D.** W liegt auf H, denn 48 + 6 + 70 = 124. Außerdem ist d(W) = (48 + 6 + 80 − 131)/9 = 3/9 = 1/3.\nDie Zahl misst also **nur den senkrechten Abstand des einen Punktes W zur Wand E**, nicht den Abstand der beiden Wände.\n\nH hat den Normalenvektor (4, 1, 7). Er ist kein Vielfaches von (4, 1, 8), denn bei Faktor 1 für die ersten beiden Einträge müsste auch der dritte übereinstimmen. Die Ebenen sind daher nicht parallel und schneiden sich in einer Geraden. Ein gemeinsamer Punkt: E minus H ergibt z = 7, dann 4x + y = 75, zum Beispiel S(17|7|7).\nProbe: E: 68 + 7 + 56 = 131, H: 68 + 7 + 49 = 124.\n\nDa der Abstand zweier Ebenen der kleinste Abstand zwischen ihren Punkten ist, gilt im Modell **d(H, E) = 0**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten – bestanden 🎉\n\nBestanden hättest du ab 10 Punkten. **Die Prüfung ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast aus $\\overrightarrow{AB}$ die vorzeichenbehaftete Formel entwickelt, das Teilen durch 9 begründet und $-5/9$ als Seite und Abstand gedeutet. |\n| **B** | 3/3 | Du hast den Abstand $4/9$ für die ganze Achse nachgewiesen, nicht nur an einem Punkt, und den Fehlbetrag von $1/18$ dm angegeben. |\n| **C** | 3/3 | Du hast beide Ebenen hergeleitet, mit $T$ begründet $F_2$ gewählt und erklärt, warum der Abstand auf der ganzen Ebene gilt. |\n| **D** | 3/3 | Du hast $1/3$ als Abstand nur des Punktes $W$ zu $E$ erkannt und den Wandabstand $0$ mit dem Schnitt begründet. |\n\n**Vergleich mit der Musterlösung**\n- Deine Wege stimmen im Kern mit ihr überein.\n- In D nennt sie den gemeinsamen Punkt $(16\\mid11\\mid7)$, du $(17\\mid7\\mid7)$. Beide sind richtig, denn die Schnittmenge ist eine ganze Gerade.\n- Für D hätte schon eines von beidem gereicht: die nicht vielfachen Normalen *oder* ein gemeinsamer Punkt. Du hast beides geliefert.\n\nAls Nächstes wäre **„Geradenscharen untersuchen (LK)“** vorgeschlagen. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+      "expectedStateVersion": 34,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eea6a59a-ee5a-5a64-9bab-3a06c0bfe588",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "edaf0bb4-e12e-5a6c-b484-91124ba209f3"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geradenscharen untersuchen (LK)\n\nEine **Geradenschar** ist eine ganze Familie von Geraden: Jeder Wert des Parameters $a$ liefert eine Gerade, und $t$ läuft dann auf dieser einen Geraden. Spannend ist, was sich mit $a$ ändert und wann eine Gerade der Schar etwas Bestimmtes tut, zum Beispiel eine andere trifft.\n\nProbier es an diesem Beispiel:\n\n$$g_a:\\ \\vec x=\\begin{pmatrix}6\\\\1\\\\a\\end{pmatrix}+t\\begin{pmatrix}1\\\\2\\\\-1\\end{pmatrix} \\qquad h:\\ \\vec x=\\begin{pmatrix}4\\\\9\\\\11\\end{pmatrix}+s\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}$$\n\n1. Wie liegen die Geraden der Schar zueinander, wenn sich $a$ ändert?\n2. Für welches $a$ schneiden sich $g_a$ und $h$? Prüfe den Schnittpunkt.\n3. Wie liegen $g_a$ und $h$ für alle anderen $a$? Begründe.\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fd4b7145-5c28-5b33-bf2e-0ca68f29f2fc"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "edaf0bb4-e12e-5a6c-b484-91124ba209f3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}

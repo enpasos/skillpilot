@@ -1,0 +1,1012 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b1667ebd-39cc-5906-ad1c-ba1963fa07c9",
+ "label": "net-change-with-exponentially-damped-rates",
+ "title": "Bilanzen bei exponentiell gedämpften Raten",
+ "taskId": "9d65098a-e993-5873-9659-2601901263fb",
+ "contentSha256": "sha256:757cd7e96280ca9595a4ceaa56aab4025223367fd70e23b68d999086db2b07bd",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2f7a5fb1c2d60b49cd94cd14c2ea9e2ca564d60127fa844c7ee34584f2885dca"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "relative-spread-as-sample-size-increases",
+   "justifying-the-fundamental-theorem-of-calculus",
+   "the-natural-logarithm-as-an-antiderivative",
+   "volume-of-a-solid-of-revolution",
+   "relative-positions-of-two-planes",
+   "a-full-analysis-of-the-graphs-of-a-family-of-polynomials",
+   "integrals-of-a-family-of-polynomials",
+   "choosing-a-family-of-functions-to-model-a-flash-of-light",
+   "net-change-with-exponentially-damped-rates"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-lk/manual/walk-manual-transcript-101.json",
+   "finalSha256": "sha256:b924f9d0d05f74e0931f7e0c42bf389ce06b491d6b3ae17d2ee5616bfcee0640",
+   "sha256": "sha256:2c544ed66ab920c3017ae0032511d3380dc9660518fb9a7ee90e0b2a7bcc9491",
+   "bytes": 323119,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 180,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 91,
+   "firstGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 90
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+     "completed": true,
+     "turn": 93,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+     "completed": true,
+     "turn": 97,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 95,
+   "conversation": 17,
+   "stoppedAtGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 96,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9d65098a-e993-5873-9659-2601901263fb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:261f64066a156c81c9c26f16ac956145adc9aa881a225ce439494e8d29f9fa08",
+    "rubricRevision": "sha256:987030117992a32ddf50d4d114921d31eb91f81366f3accd33860650c2ab3372",
+    "fingerprint": "sha256:e2d26ff1baca2638e95ed17d6d17632fe8fd7011e45babaf9043a6828b2fbaf9",
+    "passedAt": "2026-12-25T20:13:44.461565Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 98,
+   "taskCoverage": 1,
+   "handedInTurn": 99,
+   "evaluatedInTurn": 99,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 99,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 99,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:261f64066a156c81c9c26f16ac956145adc9aa881a225ce439494e8d29f9fa08",
+    "rubricRevision": "sha256:987030117992a32ddf50d4d114921d31eb91f81366f3accd33860650c2ab3372",
+    "fingerprint": "sha256:e2d26ff1baca2638e95ed17d6d17632fe8fd7011e45babaf9043a6828b2fbaf9",
+    "passedAt": "2026-12-25T20:13:44.461565Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+   "toTitle": "Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 100,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 90,
+   "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 94,
+   "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 98,
+   "goalId": "9d65098a-e993-5873-9659-2601901263fb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 100,
+   "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:11:51.901Z",
+   "endedAt": "2026-12-25T20:12:40.447Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T20:12:41.106Z",
+   "endedAt": "2026-12-25T20:14:13.020Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ccfd4e60-5728-568f-adb7-0b932d8e5aac": "Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen",
+  "0e8417d7-effb-5314-93ba-a571b01726ce": "Integrale bei verknüpften Exponential- und ganzrationalen Funktionen berechnen",
+  "9d65098a-e993-5873-9659-2601901263fb": "Wann kommt mehr Wirkstoff an?",
+  "21676dae-8619-59d1-89e3-a35bb2297e2c": "Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren",
+  "85eda551-cfc1-52c6-a252-4c7394c1f7e6": "Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren"
+ },
+ "cost": {
+  "coachUsd": 0.6004,
+  "learnerUsd": 0.0895,
+  "totalUsd": 0.6899
+ },
+ "startedAt": "2026-12-25T20:11:51.901Z",
+ "finishedAt": "2026-12-25T20:14:13.020Z",
+ "transcript": [
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen**\n\nBisher hast du meist eine bestimmte Kurve an Werte angepasst. Jetzt geht es um eine ganze Schar: Wie verändert der Parameter den Graphen? Wir schauen uns das für Produkte, Summen und Verkettungen an und beginnen mit einem Produkt.\n\n**Der Gipfel am Ende des Zeitfensters**\n\nFür $t\\ge0$ und $k>0$ gilt $f_k(t)=t^2e^{-kt}$.\n\n1. Beschreibe Nullstellen, Gipfel und Verhalten für große Zeiten.\n2. Für welche Dämpfung ist die Rate gerade am Ende eines Zeitfensters von $t=0$ bis $t=11$ am größten und hat dort eine waagerechte Tangente?\n3. Vergleiche diese Kurve mit jeder stärker gedämpften Kurve bei derselben positiven Zeit.\n\nLeite deine Aussagen kurz her. Wenn du vorher lieber eine Erklärung oder ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen\n\nStell dir eine Zuflussrate vor, die erst steigt und dann abklingt:\n\n$$f_k(t)=t\\cdot e^{-kt},\\qquad t\\ge 0,\\ k>0$$\n\nDabei ist $t$ die Zeit in Stunden und $k$ die Dämpfung. Zwei Anteile arbeiten gegeneinander: Der Faktor $t$ treibt die Rate nach oben, der Faktor $e^{-kt}$ drückt sie nach unten.\n\n**Deine erste Einschätzung:** Was passiert mit dem Gipfel der Kurve, wenn du die Dämpfung $k$ vergrößerst? Kommt er früher oder später, und wird er höher oder niedriger? Begründe kurz, gern mit einer Rechnung. Eine Vermutung reicht für den Anfang auch.\n\nWenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Gipfel kommt früher und wird niedriger: Aus $f_k'(t)=(1-kt)\\,e^{-kt}=0$ folgt $t=\\frac1k$ mit der Höhe $f_k\\!\\left(\\frac1k\\right)=\\frac{1}{ke}$, und beides wird kleiner, wenn $k$ wächst (Kontrolle: Vor $\\frac1k$ ist $f_k'>0$, danach $<0$, also wirklich ein Maximum).",
+   "coach": [
+    "Das ist richtig und vollständig begründet: Stelle $\\frac1k$, Höhe $\\frac{1}{ke}$, und der Vorzeichenwechsel sichert das Maximum. Bei stärkerer Dämpfung kommt der Gipfel also früher und fällt niedriger aus.\n\nBisher ging es um ein **Produkt**. Jetzt kommen die beiden anderen Verknüpfungen, jeweils mit $a\\in\\mathbb{R}$:\n\n**a) Summe:** $s_a(x)=e^{x}-a\\,x$ mit $x\\in\\mathbb{R}$\nFür welche $a$ hat der Graph einen Tiefpunkt, und wo liegt er? Was passiert bei den übrigen $a$?\n\n**b) Verkettung:** $g_a(x)=e^{\\,ax-x^2}$ mit $x\\ge 0$\nWo nimmt $g_a$ seinen größten Wert an, und wie groß ist er? Wie verhält sich $g_a$ für große $x$? Und wie ändert sich der Funktionswert an einer festen Stelle $x>0$, wenn $a$ wächst?\n\nBegründe jeweils kurz. Du kannst auch erst a) schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Summe:** $s_a'(x)=e^x-a$\n\n- **$a>0$:** $s_a'(x)=0$ gilt bei $x=\\ln a$. Wegen $s_a''(x)=e^x>0$ ist das ein Tiefpunkt $T(\\ln a \\mid a-a\\ln a)$.\n- **$a=0$:** $s_0(x)=e^x$ ist streng monoton steigend und hat keinen Tiefpunkt. Für $x\\to-\\infty$ geht es gegen $0$.\n- **$a<0$:** $s_a'(x)=e^x-a>0$, also auch streng monoton steigend ohne Tiefpunkt. Für $x\\to-\\infty$ geht $s_a(x)\\to-\\infty$.\n\nKontrolle mit $a=1$: Der Tiefpunkt ist $(0\\mid 1)$, das passt zu $e^x-x$.\n\n**b) Verkettung:** Die e-Funktion ist streng monoton steigend, also ist $g_a$ dort am größten, wo der Exponent $u(x)=ax-x^2$ am größten ist. Es gilt $u'(x)=a-2x$.\n\n- **$a>0$:** Das Maximum liegt bei $x=\\frac a2$ mit dem Wert $g_a\\!\\left(\\frac a2\\right)=e^{a^2/4}$ ($u'$ wechselt dort von $+$ nach $-$).\n- **$a\\le 0$:** Für $x>0$ ist $u'(x)<0$, also liegt das Maximum am Rand bei $x=0$ mit dem Wert $1$.\n- **Große $x$:** $u(x)=x(a-x)\\to-\\infty$, also $g_a(x)\\to 0$ für jedes $a$.\n- **Wachsendes $a$ bei festem $x>0$:** Der Exponent $ax-x^2$ wird größer, also wächst auch $g_a(x)$. Bei $x=0$ ändert sich nichts, dort ist der Wert immer $1$.",
+   "coach": [
+    "**Alles richtig und sauber begründet.** Nach meiner Einschätzung beherrschst du „Funktionenscharen mit Exponential- und ganzrationalen Anteilen untersuchen“, und das ist jetzt gespeichert.\n\n- **Summe:** Du hast die Fälle $a>0$, $a=0$ und $a<0$ vollständig getrennt. Auch der Tiefpunkt $(\\ln a \\mid a-a\\ln a)$ stimmt.\n- **Verkettung:** Du hast über die Monotonie der e-Funktion argumentiert und bei $a\\le 0$ das Randmaximum erkannt. Grenzverhalten und Parametereinfluss passen ebenfalls.\n- **Produkt:** Gipfelstelle und Gipfelhöhe hattest du schon vorher korrekt hergeleitet.\n\nAls Nächstes würde „Integrale bei verknüpften Exponential- und ganzrationalen Funktionen berechnen“ passen. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Scharen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0e8417d7-effb-5314-93ba-a571b01726ce"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Integrale bei verknüpften Exponential- und ganzrationalen Funktionen berechnen\n\nBisher hast du untersucht, wie solche Funktionen verlaufen. Jetzt geht es darum, was sich über ein Zeitfenster aufsummiert.\n\n**Aufnahme in einem Zeitfenster**\n\nEin Stoff gelangt mit der Rate\n\n$$r_k(t)=(8t+6)\\,e^{-kt}$$\n\nin Milligramm pro Stunde in den Körper. Die Zeit $t\\ge0$ zählt Stunden, $k>0$ ist fest.\n\nFür $k=4$:\n\n1. Finde eine Stammfunktion von $r_4$.\n2. Weise sie durch Ableiten nach.\n3. Berechne die Menge, die vom Ende der ersten bis zum Ende der dritten Stunde aufgenommen wird, mit Einheit.\n\nWenn du nicht weißt, wie du zur Stammfunktion kommst, sag Bescheid. Dann erkläre ich dir den Weg zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Die Funktionenscharen sind als beherrscht gespeichert, die Aufgabe zu den Integralen ist noch offen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls deine Sitzung dann abgelaufen ist. Bis bald und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Integrale bei verknüpften Exponential- und ganzrationalen Funktionen berechnen**\n\nDie Frage dahinter: Wenn du nur weißt, wie schnell etwas ankommt, wie viel ist dann in einem Zeitraum insgesamt angekommen? Dafür integrierst du die Rate und weist deine Stammfunktion durch Ableiten nach.\n\n**Aufnahme in einem Zeitfenster**\n\nIm Modell gelangt ein Stoff mit der Rate\n\n$$r_k(t)=(8t+6)\\,e^{-kt}$$\n\n(in Milligramm pro Stunde) in den Körper. Die Zeit $t\\ge0$ zählt Stunden, $k>0$ ist fest.\n\nFür $k=4$:\n\n1. Finde eine Stammfunktion.\n2. Weise sie durch Ableiten mit der Produktregel nach, sodass wieder die ganze Rate herauskommt.\n3. Berechne die aufgenommene Menge vom Ende der ersten bis zum Ende der dritten Stunde, mit Einheit.\n\nProbier es ruhig erst einmal, auch ein erster Ansatz reicht. Wenn du lieber vorher eine Erklärung mit einem anderen Beispiel möchtest, sag Bescheid. Und falls du zu diesem Ziel schon etwas gerechnet hast: Was genau?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stammfunktion**\n\nIch setze an mit F(t) = (at + b)·e^(−4t).\n\n**2. Nachweis mit der Produktregel**\n\nF′(t) = a·e^(−4t) + (at + b)·(−4)·e^(−4t) = (−4at + a − 4b)·e^(−4t)\n\nKoeffizientenvergleich mit (8t + 6):\n- −4a = 8, also a = −2\n- a − 4b = 6, also −2 − 4b = 6 und damit b = −2\n\nAlso ist **F(t) = (−2t − 2)·e^(−4t)**.\n\nProbe: F′(t) = −2·e^(−4t) + (−2t − 2)·(−4)·e^(−4t) = (−2 + 8t + 8)·e^(−4t) = (8t + 6)·e^(−4t) ✓\n\n**3. Menge von t = 1 bis t = 3**\n\n∫₁³ r(t) dt = F(3) − F(1) = −8e^(−12) − (−4e^(−4)) = 4e^(−4) − 8e^(−12) ≈ 0,07326 − 0,00005 ≈ **0,0732 mg**\n\nKurzer Check: Das Ergebnis ist positiv, was zur positiven Rate passt. Es ist auch klein, weil e^(−4t) schon ab t = 1 sehr klein ist.",
+   "coach": [
+    "**Alles richtig: Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Stammfunktion:** Dein Ansatz $(at+b)\\,e^{-4t}$ mit Koeffizientenvergleich führt sauber auf $F(t)=(-2t-2)\\,e^{-4t}$.\n- **Nachweis:** Du hast mit der Produktregel abgeleitet und wieder die ganze Rate $(8t+6)\\,e^{-4t}$ erhalten.\n- **Menge:** $F(3)-F(1)=4e^{-4}-8e^{-12}\\approx 0{,}0732$ mg stimmt, auch mit Einheit.\n\nDein Plausibilitätscheck am Ende war gut. „Positiv und klein“ schützt vor allem vor Vorzeichenfehlern beim Einsetzen der Grenzen.\n\nAls Nächstes käme die Abschlussaufgabe **„Wann kommt mehr Wirkstoff an?“**. Das ist eine Prüfungsaufgabe, die du ohne Hilfen bearbeitest und einmal komplett abgibst. Wollen wir damit weitermachen, oder hast du noch Fragen zur eben gelösten Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9d65098a-e993-5873-9659-2601901263fb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wann kommt mehr Wirkstoff an?**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie dann einmal gesammelt ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nBei einer Modellrechnung zur Wirkstoffaufnahme beginnt die Uhr mitten im Vorgang. Für die Zeit $t\\ge0$ in Minuten beträgt die Aufnahmerate $r_k(t)=(t+5)\\,e^{-kt}$ Milligramm pro Minute. Die Dämpfung $k>0$ hat die Einheit $1/\\mathrm{min}$.\n\n**A.** Für eine Einstellung liegt die höchste Rate sieben Minuten nach dem Start der Uhr. Rekonstruiere die Dämpfung und erkläre, wie sich die Gipfelzeit bei stärkerer Dämpfung verändert und ab welchem $k$ der Gipfel am Rand liegt.\n\n**B.** Die Rate bei doppelter Dämpfung wird für einen Vergleich dreifach vergrößert angezeigt, also als $3r_{2k}(t)$. Wann fällt diese Anzeige erstmals auf die Hälfte von $r_k(t)$? Jemand behauptet: In jedem Zeitfenster danach ist die tatsächlich aufgenommene Menge bei doppelter Dämpfung kleiner als $20$ Prozent der Menge bei einfacher Dämpfung $k$. Die Vergrößerung der Anzeige zählt dabei nicht mit. Beurteile das für alle solchen Zeitfenster und begründe.\n\n**C.** Für die seit dem Start der Uhr aufgenommene Menge wird $G_k(t)=\\dfrac{5-(t+5)\\,e^{-kt}}{k}$ vorgeschlagen. Korrigiere das Mengenmodell. Weise durch Ableiten nach, dass es die ursprüngliche Rate liefert, und prüfe den Startwert.\n\n**D.** Für einen Vergleich gilt nun $k=\\dfrac{\\ln(2)}{13}$. In welchem der ersten beiden aufeinanderfolgenden Abschnitte von je $13$ Minuten wird mehr aufgenommen, und um wie viel? Begründe rechnerisch. Du darfst $\\ln(2)\\approx0{,}6931$ verwenden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d65098a-e993-5873-9659-2601901263fb",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d65098a-e993-5873-9659-2601901263fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d65098a-e993-5873-9659-2601901263fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Wann kommt mehr Wirkstoff an?**\n\n**A. Dämpfung und Gipfelzeit**\n\nMit der Produktregel: r_k′(t) = e^(−kt) − k(t+5)·e^(−kt) = (1 − kt − 5k)·e^(−kt)\n\nDa e^(−kt) > 0 ist, gilt r_k′(t) = 0 genau bei t = 1/k − 5. Die Klammer fällt in t, also wechselt r_k′ dort von + nach −. Es ist ein Maximum.\n\nGipfel bei t = 7: 1/k − 5 = 7, also **k = 1/12 pro Minute**.\n\n- Für 0 < k < 1/5 liegt der Gipfel bei t = 1/k − 5 > 0. Wegen d/dk (1/k − 5) = −1/k² < 0 kommt er bei stärkerer Dämpfung früher.\n- **Ab k = 1/5** liegt er am Rand t = 0. Für k > 1/5 ist r_k′(t) < 0 für alle t ≥ 0, die Rate fällt also von Anfang an. Die Gipfelzeit bleibt dann bei 0.\n\n**B. Vergleich mit doppelter Dämpfung**\n\n3·r_2k(t) / r_k(t) = 3·e^(−kt)\n\n3·e^(−kt) = 1/2 ergibt e^(−kt) = 1/6, also **t = ln(6)/k**. Weil 3·e^(−kt) streng fällt und bei 3 startet, ist das der erste Zeitpunkt.\n\nDie Behauptung **stimmt**. Ohne Vergrößerung gilt r_2k(t) = e^(−kt)·r_k(t). Für t ≥ ln(6)/k ist e^(−kt) ≤ 1/6, also r_2k(t) ≤ (1/6)·r_k(t).\n\nFür jedes Fenster [a; b] mit ln(6)/k ≤ a < b folgt:\n\n∫ₐᵇ r_2k dt ≤ (1/6)·∫ₐᵇ r_k dt < 0,2·∫ₐᵇ r_k dt\n\nDie letzte Ungleichung gilt, weil r_k > 0 und damit das Integral positiv ist. Es sind also höchstens etwa 16,7 %. (Gemeint sind Fenster mit positiver Länge, bei Länge 0 wären beide Mengen 0.)\n\n**C. Korrektur des Mengenmodells**\n\nProbe des Vorschlags: G_k′(t) = −(1/k)·(e^(−kt) − k(t+5)·e^(−kt)) = (t+5)·e^(−kt) − (1/k)·e^(−kt)\n\nDer zweite Term ist zu viel. Ich gleiche ihn mit (1 − e^(−kt))/k² aus:\n\n**M_k(t) = (5 − (t+5)·e^(−kt))/k + (1 − e^(−kt))/k²**\n\nAbleitung: M_k′(t) = (t+5)·e^(−kt) − (1/k)·e^(−kt) + (1/k)·e^(−kt) = (t+5)·e^(−kt) = r_k(t) ✓\n\nStartwert: M_k(0) = (5 − 5)/k + (1 − 1)/k² = 0 ✓\n\n**D. Zwei Abschnitte von je 13 Minuten**\n\nMit k = ln(2)/13 ist e^(−13k) = 1/2 und e^(−26k) = 1/4.\n\n- M(0) = 0\n- M(13) = (5 − 9)/k + (1/2)/k² = −4/k + 1/(2k²)\n- M(26) = (5 − 31/4)/k + (3/4)/k² = −11/(4k) + 3/(4k²)\n\nErster Abschnitt: I₁ = M(13) = −4/k + 1/(2k²)\n\nZweiter Abschnitt: I₂ = M(26) − M(13) = 5/(4k) + 1/(4k²)\n\nDifferenz: I₂ − I₁ = 21/(4k) − 1/(4k²)\n\nMit 1/k = 13/ln(2) ≈ 18,756 und 1/k² ≈ 351,80:\n\nI₁ ≈ 100,88 mg, I₂ ≈ 111,40 mg\n\n**Im zweiten Abschnitt (13 bis 26 min) wird mehr aufgenommen, und zwar um etwa 10,52 mg.**\n\nCheck: Der Gipfel liegt bei 1/k − 5 ≈ 13,8 min, also zu Beginn des zweiten Abschnitts. Das passt dazu.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | $k=\\tfrac1{12}$ aus dem Maximum hergeleitet und mit dem Vorzeichenwechsel abgesichert. Du hast auch erklärt, dass der Gipfel früher kommt und ab $k=\\tfrac15$ am Rand liegt. |\n| **B** | 3 / 3 | $t=\\ln(6)/k$ berechnet, Anzeige und tatsächliche Rate sauber getrennt und die Ordnung der Raten auf jedes spätere Fenster übertragen. |\n| **C** | 3 / 3 | Korrekte Mengenfunktion, vollständig abgeleitet und mit geprüftem Startwert $M_k(0)=0$. |\n| **D** | 3 / 3 | Beide Abschnittsmengen richtig gebildet. Im zweiten Abschnitt kommen rund $10{,}52$ mg mehr an. |\n\n**Vergleich mit der Musterlösung:**\n- **C:** Sie schreibt die Menge als $F_k(t)-F_k(0)$ mit $F_k(t)=-\\left(t+5+\\tfrac1k\\right)\\dfrac{e^{-kt}}{k}$. Das ist dieselbe Funktion wie dein $M_k$.\n- **D:** Sie fasst die Differenz direkt zu $\\dfrac{21k-1}{4k^2}$ zusammen. Daran sieht man das Vorzeichen ohne Dezimalzahlen, weil $21\\ln(2)>13$ ist. Dein Weg ist genauso richtig.\n\nDamit sind alle 27 Ziele in deinem aktuellen Lernfokus erreicht. Möchtest du jetzt **den nächsten Lernbereich auswählen**, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9d65098a-e993-5873-9659-2601901263fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d65098a-e993-5873-9659-2601901263fb",
+      "expectedStateVersion": 63,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d65098a-e993-5873-9659-2601901263fb",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 18,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Lass uns den nächsten Lernbereich auswählen. Ich nehme den, den du empfiehlst, und wenn du keinen empfiehlst, den ersten in deiner Liste.",
+   "coach": [
+    "Ich habe das Halbjahr Q2 gewählt (erster Bereich der Liste) und das vorgeschlagene nächste Ziel gestartet; jetzt lade ich noch das Bild dazu.",
+    "**Dein aktives Lernziel: Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren**\n\nBisher hast du Stammfunktionen berechnet. Jetzt geht es ohne Term: Du kennst nur den Graphen der Steigung $f$ und erschließt daraus, wie der Graph von $F$ mit $F'=f$ verläuft.\n\n**Ein Bachbett mit flacher Stelle**\n\nDie waagerechte Strecke entlang eines Bachbetts wächst nach rechts. Der Graph seiner **Steigung** verläuft so:\n\n1. Er liegt zunächst unter der Achse.\n2. Er steigt bei der ersten Markierung bis auf null.\n3. Er fällt wieder bis zu einem negativen Tiefpunkt.\n4. Er steigt dann durch null bis über die Achse.\n\n**Deine Aufgabe:**\n- Skizziere in Worten eine mögliche Höhe des Bachbetts (oder zeichne sie und schick ein Foto) und begründe den Verlauf.\n- Begründe, worin sich die beiden Stellen mit Steigung null unterscheiden.\n- Wie ändert sich deine Skizze, wenn du den Anfangswert um $16$ cm erhöhst, und warum?\n\nProbier es einfach. Wenn du lieber erst eine Erklärung an einem anderen Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-math-lk:structure:math-q2"
+      ],
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "21676dae-8619-59d1-89e3-a35bb2297e2c"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "85eda551-cfc1-52c6-a252-4c7394c1f7e6"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 2.1
+   }
+  }
+ ]
+}

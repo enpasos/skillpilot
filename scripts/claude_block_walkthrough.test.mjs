@@ -192,6 +192,15 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.ok(!scoreStated(markov('Das ergibt 11/12.'), 12, 12))
   assert.ok(!scoreStated(markov('Bei Q ist die Spaltensumme 11/12, das ergibt 11/12.'), 12, 12))
   assert.ok(!scoreStated(markov('Die Spaltensummen sind $11/12$.', '# Ergebnis: 11 von 12 Punkten'), 12, 12))
+  // The observed gradings of the probability tasks: fractions in the explanation are probabilities, also with the denominator of the point scale.
+  for (const note of ['Du hast 9/13, 1/2 und den gemeinsamen Anteil 3/8 den richtigen Bezugsgruppen zugeordnet.', 'Alle 12 Züge sind richtig ausgewertet, Schätzwert 6/12.',
+    'Du hast die Anteile 3/13 und 5/17 ermittelt.', 'vollständiger Baum, zwei getrennte Pfadprodukte addiert, Ergebnis 13/38', 'Du hast das Ergebnis $5/12$ begründet.',
+    'für beide Ziehregeln richtig berichtigt: 374/465 und 765/961']) {
+    assert.ok(scoreStated(markov(note), 12, 12), note)
+    assert.ok(!scoreStated(markov(note, '# Ergebnis: 11 von 12 Punkten'), 12, 12), note)
+    assert.ok(!scoreStated(markov(note, '# Fertig'), 12, 12), note)
+  }
+  for (const note of ['Insgesamt 11/12.', 'Du hast 11/12 erreicht.', 'Du hast 11/12 Punkten.', 'Gesamtpunktzahl: **11/12**', 'Du hast 9/10 erreicht.']) assert.ok(!scoreStated(markov(note), 12, 12), note)
   assert.ok(!scoreStated('Gut gemacht!', 12, 11))
   assert.ok(!scoreStated('Du hast 111 Punkte.', 12, 11))
   assert.ok(scoreStated('Bestehensgrenze: 10 von 12. Du hast **11,50 / 12** Punkte.', 12, 11.5))
@@ -251,9 +260,15 @@ test('the learner model reads only the visible conversation, its card practice a
     { events: [{ type: 'user', text: `Start ${session}` }, { type: 'tool', name: 'get_skillpilot_coach_context', resultPreview: 'solution' }, { type: 'assistant', text: 'Hallo' }] },
     { events: [{ type: 'assistant', text: 'Karten sind fällig.' }, { type: 'component', cardsRated: 3 }] },
   ]
-  const transcript = renderLearnerTranscript(conversations, [[session, '[learning-session]']])
+  const secrets = [[session, '[learning-session]']]
+  const texts = renderLearnerTranscript(conversations, secrets)
+  const transcript = texts.join('')
   assert.ok(!transcript.includes(session) && !transcript.includes('solution'))
   assert.match(transcript, /Früheres Gespräch \(beendet\):[\s\S]*Ich: Start \[learning-session\][\s\S]*Coach: Hallo[\s\S]*Aktuelles Gespräch:[\s\S]*3 Lernkarten geübt/u)
+  // The next request begins with exactly the texts of this one, so the model reads them from the prompt cache.
+  const later = [conversations[0], { events: [...conversations[1].events, { type: 'user', text: 'weiter' }, { type: 'assistant', text: 'Gern.' }] }]
+  assert.deepEqual(renderLearnerTranscript(later, secrets), [...texts, '\n\nIch: weiter', '\n\nCoach: Gern.'])
+  assert.deepEqual(renderLearnerTranscript([conversations[1]]).slice(1), ['\n\nCoach: Karten sind fällig.', '\n\nIch (im Lernkarten-Fenster, nicht im Chat): 3 Lernkarten geübt und bewertet.'])
 })
 
 test('the private note of a planned slip is split off and never sent', () => {
@@ -1091,6 +1106,11 @@ test('a count of goals or exams beside the grading is no second score', () => {
   assert.ok(scoreStated(`${grade}Du hast jetzt 42 von 160 Lernzielen und 9 von 38 Pflichtprüfungen.`, 12, 12))
   assert.ok(scoreStated(`${grade}Du hast jetzt 9 von 12 Pflichtprüfungen.`, 12, 12))
   assert.ok(!scoreStated('Du hast jetzt 12 von 12 Lernzielen.', 12, 12))
+  for (const count of ['Damit hast du im aktuellen Lernbereich alle Ziele erreicht (55 von 55).', 'Damit sind alle Bausteine abgeschlossen (12 von 12).']) {
+    assert.ok(scoreStated(grade + count, 12, 12), count)
+    assert.ok(!scoreStated(count, 12, 12), count)
+  }
+  for (const other of ['Du hast insgesamt erreicht (11 von 12).', 'Damit hast du alle Ziele erreicht (11 von 12 Punkten).']) assert.ok(!scoreStated(grade + other, 12, 12), other)
   // Two gradings of the whole-course walk of 22 December 2026: the pass mark in brackets, a matrix with fifteenths.
   assert.ok(scoreStated('**Bestanden mit 15 von 15 Punkten** (nötig waren 12).', 15, 15))
   assert.ok(!scoreStated('**Bestanden mit 14 von 15 Punkten** (nötig waren 12).', 15, 15))
@@ -1122,6 +1142,12 @@ test('a count of goals or exams beside the grading is no second score', () => {
     assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
     assert.ok(!scoreStated(line, 12, 12) && !scoreStated(line, 12, 9), line)
   }
+  // A grading of 25 December 2026 names the factors of a kinetic energy.
+  for (const line of ['| **D** | 3 / 3 | Du hast den Ausdruck an beiden Abnahmen widerlegt (−5/2 · mu² und −3/2 · mu² statt +½ · mu²). |', '- **D (3/3):** Du hast 5/2 mu² berechnet.']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 5, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+  }
+  for (const second of ['Du hast 11/12 · gut.', 'Du hast 9/10 Punkten · bestanden.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   for (const label of ['Punkte', 'Gesamtpunkte', 'Endergebnis', 'Gesamtsumme', 'Prüfungsergebnis']) {
     assert.ok(scoreStated(`${label}: 11/12`, 12, 11), label)
     assert.ok(!scoreStated(`${grade}\n${label}: 11/12`, 12, 12) && !scoreStated(`${grade}\n${label}: 9/10`, 12, 12), label)
@@ -1164,6 +1190,14 @@ test('a school course may name its learner model, a rule for its learner and, fo
   assert.equal(physics.learnerModel, config.learnerModel)
   // Both personas get the rule: the learner invents no experiment that needs a supervised laboratory.
   assert.deepEqual([basic.persona, basic.walk.persona], [physics.persona, physics.walk.persona].map(persona => `${persona} ${personaAddition}`))
+  // Drawing and measuring is told to the learners of grades 5 to 10 only.
+  for (const name of ['mathematik', 'physik']) {
+    const { personaAddition: always, levels: { SekI: { personaAddition: lowerOnly } } } = config.schoolCourses[name]
+    const [upper, younger] = [forCourse(config, name), forCourse(config, name, 'SekI')]
+    assert.ok(lowerOnly.includes('Geodreieck') && !upper.persona.includes(lowerOnly) && !forCourse(config, name, 'LK').persona.includes(lowerOnly))
+    for (const persona of [younger.persona, younger.walk.persona]) assert.ok(persona.endsWith(`${always} ${lowerOnly}`))
+    assert.ok(!('personaAddition' in younger.course))
+  }
   assert.throws(() => forCourse(other, 'physik', 'LK'), /The course physik has no view and learner for LK/u)
   assert.throws(() => forCourse(other, 'chemie'), /Unknown course chemie; known: physik/u)
   assert.equal(forCourse(config, null), config)
@@ -1243,7 +1277,8 @@ test('the learner reads the PDF files its task links as text, and only for that 
 let input = ''
 process.stdin.on('data', chunk => { input += chunk })
 process.stdin.on('end', () => {
-  const text = JSON.stringify([input.includes('https://example.org/a.pdf'), input.includes('Talkum'), input.trim().endsWith('der lernenden Person.')])
+  const told = process.argv[process.argv.indexOf('--system-prompt') + 1]
+  const text = JSON.stringify([input.includes('https://example.org/a.pdf'), input.includes('Talkum'), told.startsWith('Lernende Person') && told.includes('die nächste Nachricht der lernenden Person')])
   for (const raw of [{ type: 'system', subtype: 'init', model: 'any' }, { type: 'assistant', message: { model: 'any', content: [{ type: 'text', text }] } },
     { type: 'result', subtype: 'success', result: text, stop_reason: 'end_turn', modelUsage: { any: { outputTokens: 2 } } }]) process.stdout.write(JSON.stringify(raw) + '\\n')
 })
@@ -1305,6 +1340,12 @@ test('a closing task of words needs a worked hand-in and stays free of its solut
   assert.equal(judge('Das Gas trübt es, weil ein Niederschlag entsteht. '.repeat(6)).phases.assessment.observed, false, 'no declared hand-in')
   assert.equal(judge(work, [WORD_TASK.split('\n\n')[0]]).phases.assessment.observed, false, 'half of the task')
   assert.match(judge(work, [`${WORD_TASK}\n\n${solution}`]).reasons.join(' '), /solution was shown/u)
+  // The skill lets the coach name the maximum and keep the pass mark back, so that sentence of the task may be missing.
+  for (const mark of ['Zum Bestehen brauchst du $10$ von $12$ Punkten.', 'Bestanden ab $10{,}5$ von $12$ Punkten.']) {
+    const marked = examSnippets({ ...course, goals: new Map([['t', { id: 't', examData: { taskContent: `${WORD_TASK}\n\nJeder Teil zählt $6$ Punkte. ${mark} Du kannst alles als Text abgeben.`, solutionContent: solution } }]]) }, 't', 'de')
+    assert.equal(judge(work, [`Maximal 12 Punkte, je Teil 6.\n\n${WORD_TASK}`], marked).result, 'confirmed', mark)
+    for (const part of WORD_TASK.split('\n\n')) assert.equal(judge(work, [part], marked).phases.assessment.observed, false, 'half of the task')
+  }
   assert.equal(judge(work, [WORD_TASK], { taskSnippets: mathSnippets(WORD_TASK) }).phases.assessment.observed, false, 'a course read by its formulas still needs mathematical work')
 })
 

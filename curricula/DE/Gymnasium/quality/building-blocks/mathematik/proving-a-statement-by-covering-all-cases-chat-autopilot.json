@@ -1,0 +1,772 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "3559c062-e7cd-54ce-99a0-07e36a14c57d",
+ "label": "proving-a-statement-by-covering-all-cases",
+ "title": "Vollständig beweisen durch Fallunterscheidung",
+ "taskId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+ "contentSha256": "sha256:96e75a4f950414658d454a3e486e8aef7dcaa20f756bbf0e7a636307361e7bf8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:54a24b4ea61702c5f1b18cefd756ccc8cc9e68a484aaaa311ec3e6a482ac0a48"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 22,
+  "sequence": [
+   "antiderivatives-and-their-gradients",
+   "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+   "how-differentiation-and-integration-fit-together",
+   "finding-antiderivatives-when-the-inner-function-is-linear",
+   "distinguishing-area-from-net-change",
+   "lengths-and-angles-using-the-scalar-product",
+   "directions-of-flight-and-angles-between-flight-paths",
+   "planes-and-bounded-regions-in-parametric-form",
+   "the-normal-to-a-plane-and-the-equation-of-the-plane",
+   "finding-a-plane-from-measured-points",
+   "angles-between-lines-and-planes-in-3d",
+   "from-random-outcomes-to-the-distribution-of-winnings",
+   "expected-value-and-spread-in-games-of-chance",
+   "from-trial-sequences-to-the-binomial-probability-formula",
+   "how-likely-is-a-given-range-of-successes",
+   "finding-the-required-number-of-trials",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "seeing-how-a-parameter-affects-a-family-of-curves",
+   "proving-a-statement-by-covering-all-cases",
+   "roots-and-extrema-in-terms-of-a-parameter",
+   "fitting-a-parameter-to-a-requirement",
+   "solutions-of-linear-systems-as-intersections"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 292,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-gk/autopilot/walk-autopilot-transcript-292.json",
+   "finalSha256": "sha256:f1c2b615ff7b7c65bb507d337f39b04057b6c45481f713434c99b8fb35e85901",
+   "sha256": "sha256:1143f6fe343447da21e164578b1ae4193951bb4136a1c92f07633dc6a718004e",
+   "bytes": 914953,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 169,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 250,
+   "firstGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+   "chosenBy": "backend",
+   "startedInTurn": 249
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+     "completed": true,
+     "turn": 252,
+     "conversation": 37,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+     "completed": true,
+     "turn": 256,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 253,
+   "conversation": 37,
+   "stoppedAtGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 38,
+   "turn": 254,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fd36c5bdbd360f89de64afb666053802f1dd3c28938be7dae9d445397edcc898",
+    "rubricRevision": "sha256:60486c4eec4fe30e7ec289342a988cb5b8379c964baf2df9a79297221fb02484",
+    "fingerprint": "sha256:3cbdd1cc4acdb70d0197e1ec91d285c5d4d6f328d67edf3645822bc3c6e359c7",
+    "passedAt": "2026-12-25T19:34:30.559041Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 257,
+   "taskCoverage": 1,
+   "handedInTurn": 258,
+   "evaluatedInTurn": 258,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 258,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 258,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fd36c5bdbd360f89de64afb666053802f1dd3c28938be7dae9d445397edcc898",
+    "rubricRevision": "sha256:60486c4eec4fe30e7ec289342a988cb5b8379c964baf2df9a79297221fb02484",
+    "fingerprint": "sha256:3cbdd1cc4acdb70d0197e1ec91d285c5d4d6f328d67edf3645822bc3c6e359c7",
+    "passedAt": "2026-12-25T19:34:30.559041Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5e615e88-25b6-50d5-8f1a-c57e5f9466ed",
+   "toTitle": "Parameter für vorgegebene Nullstellen bestimmen",
+   "to": {
+    "block": "roots-and-extrema-in-terms-of-a-parameter",
+    "unitId": "eeaa07a6-8089-5491-a63e-6481f6ee124b"
+   },
+   "turn": 258,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 249,
+   "goalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 252,
+   "goalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 256,
+   "goalId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 258,
+   "goalId": "5e615e88-25b6-50d5-8f1a-c57e5f9466ed",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 37,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:32:23.745Z",
+   "endedAt": "2026-12-25T19:33:12.964Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 38,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:33:13.589Z",
+   "endedAt": "2026-12-25T19:34:35.340Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9ea981ed-8b78-502c-b316-01d8cb885814": "Beweis mit Fallunterscheidung",
+  "f2df01c0-355e-5e51-973f-d31b0eed28ec": "Beweise verständlich präsentieren",
+  "fb55ec08-b594-5d71-b997-ed1f08c102ea": "Markierungen auf der Zahlengeraden",
+  "5e615e88-25b6-50d5-8f1a-c57e5f9466ed": "Parameter für vorgegebene Nullstellen bestimmen",
+  "2380ed20-64ac-57dc-98ed-05ac35ae6813": "Die Mittellinie einer Klangspur"
+ },
+ "cost": {
+  "coachUsd": 0.4367,
+  "learnerUsd": 0.1173,
+  "totalUsd": 0.554
+ },
+ "startedAt": "2026-12-25T19:32:23.745Z",
+ "finishedAt": "2026-12-25T19:34:35.340Z",
+ "transcript": [
+  {
+   "index": 249,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Höhen relativ zur Linie $y=13$**\n\nIch ziehe von jedem Tabellenwert 13 ab, also $f_a(x)-13=a\\,g(x)$:\n\n| | $x=-6$ | $x=7$ | $x=11$ |\n|---|---|---|---|\n| $a=-3$ | $6$ | $-3$ | $-9$ |\n| $a=2$ | $-4$ | $2$ | $6$ |\n| $a=6$ | $-12$ | $6$ | $18$ |\n\nTeilt man jede Zeile durch ihr $a$, kommt immer dasselbe heraus: $g(-6)=-2$, $g(7)=1$, $g(11)=3$.\n\nDie Abstände zur Linie $y=13$ sind also in jeder Spalte proportional zu $a$:\n\n- Von $a=2$ zu $a=6$ werden sie verdreifacht. Die Punkte bleiben auf derselben Seite der Linie.\n- Von $a=-3$ zu $a=2$ werden sie mit $-\\tfrac23$ multipliziert. Die Abstände werden kleiner und die Punkte wechseln die Seite, sie werden also an $y=13$ gespiegelt.\n- Von $a=-3$ zu $a=6$ werden sie mit $-2$ multipliziert, also gespiegelt und verdoppelt.\n\nDer Parameter streckt oder staucht demnach senkrecht von der Linie $y=13$ aus.\n\n**Offen bleibt:** Die Tabelle zeigt nur drei Zeitpunkte. Wie die Kurve dazwischen verläuft, wo ihre Hoch- und Tiefpunkte liegen, wie groß die Amplitude ist und wo sie die Linie $y=13$ schneidet, lässt sich daraus nicht ablesen.\n\n**B. Gleiche Höhe bei $a=22$ und $a=37$**\n\n$13+22\\,g(s)=13+37\\,g(s)$, also $15\\,g(s)=0$ und damit $g(s)=0$.\n\nDann ist $f_a(s)=13+a\\cdot 0=13$ für **jedes** $a$. Ein dritter Wert von $a$ kann keine andere Höhe liefern. Die Höhe ist $13$.\n\n**C. Abnahme um 11**\n\n$f_a(11)-f_a(7)=a\\,(g(11)-g(7))=a\\,(3-1)=2a$\n\nEine Abnahme um 11 bedeutet $2a=-11$, also $a=-5{,}5$.\n\nHöhe rechts: $f_{-5,5}(11)=13-5{,}5\\cdot 3=-3{,}5$\n\nProbe: $f_{-5,5}(7)=13-5{,}5=7{,}5$ und $7{,}5-(-3{,}5)=11$ ✓\n\n**D. Andere Wiedergaben**\n\n**Periode:** $h_{-3}(x)=g(-3x)$. Es gilt $h_{-3}(x+T)=g(-3x-3T)$. Das Argument muss sich um eine Periode von $g$ ändern, und die kleinste ist 18. Also ist $3T=18$ und $T=6$.\n\nDer Entwurf ist falsch: Die neue Periode ist nicht dreimal so lang, sondern **ein Drittel** so lang. Der Graph wird in x-Richtung auf $\\tfrac13$ gestaucht und wegen des Minus an der y-Achse gespiegelt.\n\n**Zeitpunkt:** Der Punkt $(11\\,|\\,3)$ der Grundkurve erscheint dort, wo $-3x=11$ ist, also bei $x=-\\tfrac{11}{3}$. Wegen der Periode 6 wiederholt sich diese Höhe auch bei $-\\tfrac{11}{3}+6k$ mit $k\\in\\mathbb Z$.\n\n**Verschiebung:** Der Punkt wandert von $x=11$ nach $x=6$, also um 5 nach links. Der Term ist $k(x)=g(x+5)$.\n\nProbe: $k(6)=g(11)$ ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist dieses Lernziel erreicht, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Seitenwechsel beim Vorzeichenwechsel und Skalierung der Abstände an den Werten belegt. Du hast auch gesagt, was zwischen den Spalten offenbleibt. |\n| **B** | 3 / 3 | Aus der Gleichheit $g(s)=0$ gefolgert und damit für **jedes** $a$ die Höhe $13$ begründet. |\n| **C** | 3 / 3 | $a=-\\tfrac{11}{2}$ mit richtigem Vorzeichen hergeleitet, Höhe $-\\tfrac72$. |\n| **D** | 3 / 3 | Periode $6$ statt der behaupteten Verdreifachung am Term begründet, Zeitpunkt $-\\tfrac{11}{3}$ und Term $g(x+5)$ richtig. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie vergleicht die erste Zeile direkt mit der mittleren: andere Seite der Linie, Abstände anderthalbmal so groß. Du hast dieselbe Beziehung in der Gegenrichtung mit $-\\tfrac23$ angegeben.\n- **C:** Sie bestimmt die Änderung der Grundkurve aus der Zeile $a=2$, also $4/2=2$. Du hast zuerst alle Werte von $g$ berechnet. Beide Wege sind gleichwertig.\n\nAls Nächstes käme **„Beweis mit Fallunterscheidung“**: Aussagen beweisen, bei denen man mehrere Fälle trennen und alle abdecken muss. **Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+      "expectedStateVersion": 106,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2380ed20-64ac-57dc-98ed-05ac35ae6813",
+      "savedMastery": 1,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 250,
+   "conversation": 37,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beweis mit Fallunterscheidung\n\nBei dieser Beweisart teilst du alle möglichen Werte in Fälle ein, zeigst die Behauptung in jedem Fall und begründest, dass keiner fehlt.\n\n**Aufgabe: Ein Betrag im Produkt**\n\nFür $a\\in\\mathbb R$ ist $f_a(x)=x\\,(|x|-a)$ auf der reellen Zahlengeraden gegeben. Behaupte und beweise für jeden Parameter, wie viele verschiedene Nullstellen es gibt. Erkläre, warum deine Fälle alle Möglichkeiten erfassen.\n\nSchick mir deinen Versuch, auch wenn er noch unfertig ist. Wenn du lieber erst eine Erklärung mit einem Beispiel möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f2df01c0-355e-5e51-973f-d31b0eed28ec"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 251,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier ist mein Versuch.\n\n**Behauptung:** Für a ≤ 0 hat f_a genau **eine** Nullstelle, für a > 0 genau **drei** verschiedene.\n\n**Beweis:** Ein Produkt ist genau dann 0, wenn ein Faktor 0 ist. Also ist f_a(x) = 0 genau dann, wenn x = 0 oder |x| = a. Damit ist x = 0 immer eine Nullstelle, und es kommt darauf an, welche Lösungen |x| = a hat.\n\n- **Fall 1, a < 0:** Es gilt |x| ≥ 0 > a, also hat |x| = a keine Lösung. Die einzige Nullstelle ist 0, also **eine**.\n- **Fall 2, a = 0:** |x| = 0 gilt nur für x = 0. Das ist dieselbe Nullstelle wie vorher und zählt nicht doppelt, also **eine**.\n- **Fall 3, a > 0:** |x| = a gilt für x = a und x = −a. Wegen a > 0 ist −a < 0 < a, also sind 0, a und −a verschieden. Das sind **drei**.\n\n**Vollständigkeit:** Jede reelle Zahl a ist entweder kleiner als 0, gleich 0 oder größer als 0. Deshalb fehlt kein Parameter, und die Fälle überschneiden sich auch nicht.\n\n**Kurze Probe:** Für a = 2 ist f(2) = 2·(2 − 2) = 0 und f(−2) = −2·(2 − 2) = 0. Für a = −1 ist f(x) = x·(|x| + 1), und die Klammer ist immer mindestens 1.",
+   "coach": [
+    "**Dein Beweis ist richtig und vollständig.** Du hast die Nullstellen sauber mit dem Nullprodukt und dem Wertebereich des Betrags begründet. Im Grenzfall a = 0 hast du erkannt, dass die Lösungen zusammenfallen, und du hast begründet, warum kein Parameter fehlt.\n\nEine kleine Schärfung für Fall 3: Schreib „|x| = a gilt **genau** für x = a oder x = −a“. Für die Anzahl brauchst du auch, dass es keine weiteren Lösungen gibt. Deine Probe ist korrekt, für den Beweis aber nicht nötig.\n\nBisher hast du die Fälle nach dem Parameter gebildet und Nullstellen gezählt. Zwei Dinge möchte ich noch sehen, bevor ich das Lernziel als erreicht speichere:\n\n**a)** Beweise, dass für alle reellen x gilt:\n$$|x+1|+|x-3|\\ge 4$$\nGib außerdem an, für welche x genau Gleichheit gilt, und begründe das.\n\n**b)** Wie viele Lösungen x hat die Gleichung $(a-2)\\,x = a^2-4$ für jedes reelle a? Beweise deine Antwort.\n\nBegründe bei a) auch, warum deine Fälle alles abdecken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 252,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Behauptung:** Für alle x gilt |x+1| + |x−3| ≥ 4, mit Gleichheit genau für −1 ≤ x ≤ 3.\n\nDie Beträge wechseln ihre Form bei x = −1 und x = 3. Daraus ergeben sich drei Fälle:\n\n- **Fall 1, x < −1:** x+1 < 0 und x−3 < 0. Die Summe ist −(x+1) − (x−3) = −2x + 2. Wegen x < −1 ist −2x > 2, also die Summe **> 4**.\n- **Fall 2, −1 ≤ x ≤ 3:** x+1 ≥ 0 und x−3 ≤ 0. Die Summe ist (x+1) − (x−3) = **4**.\n- **Fall 3, x > 3:** x+1 > 0 und x−3 > 0. Die Summe ist (x+1) + (x−3) = 2x − 2. Wegen x > 3 ist 2x − 2 > 4, also die Summe **> 4**.\n\nIn jedem Fall ist die Summe mindestens 4. Gleichheit gilt für alle x aus Fall 2 und für kein x aus Fall 1 oder 3, weil die Summe dort echt größer als 4 ist.\n\n**Vollständigkeit:** Die Stellen −1 und 3 teilen die Zahlengerade in x < −1, −1 ≤ x ≤ 3 und x > 3. Jede reelle Zahl liegt in genau einem dieser Bereiche.\n\n**b) Behauptung:** Für a ≠ 2 gibt es genau eine Lösung, für a = 2 unendlich viele.\n\nEs ist a² − 4 = (a−2)(a+2), also lautet die Gleichung (a−2)·x = (a−2)(a+2).\n\n- **Fall 1, a ≠ 2:** a−2 ≠ 0, also darf ich durch a−2 teilen. Das ist eine Äquivalenzumformung und ergibt x = a+2. Es gibt also **genau eine** Lösung.\n- **Fall 2, a = 2:** Die Gleichung lautet 0·x = 0. Das stimmt für jedes reelle x, also gibt es **unendlich viele** Lösungen.\n\n**Vollständigkeit:** Für jedes reelle a gilt entweder a = 2 oder a ≠ 2.\n\n**Probe:** Für a = −2 heißt die Gleichung −4x = 0, also x = 0 = a+2. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Beides stimmt. Ich werte „Beweis mit Fallunterscheidung“ als erreicht, und das ist gespeichert.**\n\n- **Zu a):** Deine drei Bereiche decken alle reellen Zahlen ab. Du hast in den äußeren Fällen die echte Ungleichung „> 4“ gezeigt. Damit ist auch belegt, dass Gleichheit **genau** für −1 ≤ x ≤ 3 gilt.\n- **Zu b):** Du hast vor dem Teilen den Fall a = 2 abgetrennt, in dem a − 2 null ist. Genau darauf kam es an, und beide Anzahlen sind richtig begründet.\n\nAls Nächstes käme **„Beweise verständlich präsentieren“**: wie du einen Beweis so aufschreibst, dass man ihn ohne Nachfragen versteht. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Fallunterscheidungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+      "savedMastery": 1,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 253,
+   "conversation": 37,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Nachweis zur Fallunterscheidung ist gespeichert. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 254,
+   "conversation": 38,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Beweise verständlich präsentieren\n\nHier geht es darum, einen Beweis so aufzuschreiben, dass ihn jemand ohne Nachfragen versteht: Es ist klar, **worüber** du sprichst, **warum** jeder Schritt gilt und **was** am Ende herauskommt.\n\n**Ein Beweis für einen ganzen Bereich**\n\nIm Heft steht:\n\n> „Jede reelle Zahl $x$ ist weiter von $1$ entfernt als von $27$. Das klappt bei $x=20$ und bei $x=35$.“\n\n1. Beurteile die Behauptung und belege dein Urteil.\n2. Bestimme alle reellen $x$, für die die Aussage „$x$ ist weiter von $1$ entfernt als von $27$“ stimmt.\n3. Schreibe dazu einen verständlichen Beweis. Bezeichne beide Abstände eindeutig und begründe jeden Fall.\n4. Ordne dein Ergebnis auf der Zahlengeraden ein.\n\nSchreib deine Lösung hier auf oder schick ein gut lesbares Foto aus dem Heft. Wenn du lieber erst eine Erklärung oder einen Denkanstoß möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir auch kurz, was du dabei bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5e615e88-25b6-50d5-8f1a-c57e5f9466ed"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 255,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Urteil:** Die Behauptung ist falsch. Gegenbeispiel x = 0: Der Abstand zu 1 ist 1, der Abstand zu 27 ist 27. Also ist 0 *näher* an 1 als an 27. Ein Gegenbeispiel reicht, weil die Behauptung „jede reelle Zahl“ sagt. Die Beispiele x = 20 (Abstände 19 und 7) und x = 35 (34 und 8) stimmen zwar, beweisen aber nichts für alle Zahlen.\n\n**2. Ergebnis:** Die Aussage stimmt genau für x > 14.\n\n**3. Beweis:** Sei x eine beliebige reelle Zahl. Ich nenne a = |x − 1| den Abstand von x zu 1 und b = |x − 27| den Abstand von x zu 27. Gesucht ist, wann a > b gilt. Die Beträge lösen sich je nach Lage von x unterschiedlich auf, deshalb gibt es drei Fälle.\n\n- **Fall 1: x ≤ 1.** Dann ist a = 1 − x und b = 27 − x. Es gilt b − a = 26 > 0, also a < b. Die Aussage ist **falsch**.\n- **Fall 2: 1 < x < 27.** Dann ist a = x − 1 und b = 27 − x.\n  a > b ⇔ x − 1 > 27 − x ⇔ 2x > 28 ⇔ x > 14.\n  (Ich habe x und 1 addiert und durch 2 geteilt. Das sind Äquivalenzumformungen, und weil 2 positiv ist, bleibt das Zeichen gleich.) Die Aussage ist hier also **genau für 14 < x < 27** wahr.\n- **Fall 3: x ≥ 27.** Dann ist a = x − 1 und b = x − 27. Es gilt a − b = 26 > 0, also a > b. Die Aussage ist **wahr**.\n\nDie drei Fälle decken alle reellen Zahlen ab. Zusammen ergibt sich: **|x − 1| > |x − 27| ⇔ x > 14**, also L = (14; ∞). ∎\n\n**Probe an der Grenze:** Für x = 14 sind beide Abstände 13. Sie sind gleich, also gehört 14 nicht dazu.\n\n**4. Zahlengerade:**\n\n```\n   1                  14                 27\n---|-------------------o------------------|----------->\n   näher an 1          |   weiter von 1 entfernt als von 27\n```\n\n14 ist die Mitte zwischen 1 und 27, weil (1 + 27) : 2 = 14. Links davon liegt x näher an 1, rechts davon näher an 27. Bei 14 ist ein offener Kreis, weil die Zahl nicht zur Lösung gehört.",
+   "coach": [
+    "Das ist ein sehr gut lesbarer und richtiger Beweis.\n\n- **Urteil:** Dein Gegenbeispiel widerlegt die Behauptung, und du erklärst richtig, warum zwei passende Beispiele nichts für alle Zahlen beweisen.\n- **Aufbau:** Du führst $x$, $a$ und $b$ ein, bevor du sie benutzt. Deine drei Fälle decken alle reellen Zahlen ab.\n- **Schlüsse:** Mit „genau für“, den Äquivalenzumformungen und der Begründung „weil 2 positiv ist“ trägt dein Ergebnis in beide Richtungen.\n- **Einordnung:** Die Mitte 14 erklärt anschaulich, warum dort die Grenze liegt.\n\nEine Kleinigkeit zur Präzision: In Fall 2 und 3 könntest du noch dazuschreiben, dass rechts von 14 die Zahl näher an 27 liegt, **auch jenseits von 27**. Deine Skizze zeigt das schon.\n\nFür das Lernziel fehlt noch ein zweiter Weg: Abstände über ihre **Quadrate** vergleichen und dabei den verwendeten Satz bzw. die Definition **ausdrücklich nennen**.\n\n**Neue Aufgabe**\n\nFür welche reellen Zahlen $x$ ist der Abstand zu $-3$ **kleiner** als der Abstand zu $11$?\n\n- Beweise dein Ergebnis **ohne Fallunterscheidung**, indem du die Quadrate der Abstände vergleichst.\n- Begründe, warum dieser Vergleich erlaubt ist und in beide Richtungen gilt. Nenne dabei die Eigenschaften oder Definitionen, auf die du dich stützt.\n- Schließe mit einem Antwortsatz und ordne das Ergebnis auf der Zahlengeraden ein. Eine Beschreibung in Worten genügt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 256,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Behauptung:** Der Abstand von x zu −3 ist genau dann kleiner als der Abstand zu 11, wenn x < 4 ist.\n\n**Bezeichnungen:** Sei x eine beliebige reelle Zahl, a = |x − (−3)| = |x + 3| der Abstand zu −3 und b = |x − 11| der Abstand zu 11. Gesucht ist, wann a < b gilt.\n\n**Warum ich die Quadrate vergleichen darf:** Abstände sind Beträge, also a ≥ 0 und b ≥ 0. Nach der 3. binomischen Formel gilt\n\nb² − a² = (b − a)(b + a).\n\n- Wenn a < b ist, dann ist b − a > 0 und b + a > 0 (weil b > a ≥ 0). Das Produkt ist also positiv, und damit a² < b².\n- Wenn a² < b² ist, dann ist (b − a)(b + a) > 0. Wegen b + a ≥ 0 kann das Produkt nur positiv sein, wenn b + a > 0 und b − a > 0 ist. Also a < b.\n\nDamit gilt für nichtnegative Zahlen: a < b ⇔ a² < b². Außerdem ist |t|² = t², weil |t| entweder t oder −t ist und beide das Quadrat t² haben.\n\n**Rechnung:**\n\na < b\n⇔ (x + 3)² < (x − 11)²\n⇔ x² + 6x + 9 < x² − 22x + 121  (binomische Formeln)\n⇔ 28x < 112  (−x², +22x, −9 auf beiden Seiten)\n⇔ x < 4  (durch 28 > 0 geteilt, das Zeichen bleibt)\n\nAlle Schritte sind Äquivalenzumformungen, deshalb gilt der Schluss in beide Richtungen. ∎\n\n**Antwort:** Genau die reellen Zahlen x < 4, also L = (−∞; 4), sind näher an −3 als an 11.\n\n**Zahlengerade:** 4 ist die Mitte zwischen −3 und 11, denn (−3 + 11) : 2 = 4. Bei 4 ist ein offener Kreis, und markiert ist alles links davon, auch die Zahlen links von −3. Rechts von 4 liegt x näher an 11, auch jenseits von 11.\n\n**Probe:** x = 4 hat beide Abstände 7, gehört also nicht dazu. x = 0 hat die Abstände 3 und 11 (passt), x = 20 hat 23 und 9 (passt nicht).",
+   "coach": [
+    "Richtig bewiesen. **„Beweise verständlich präsentieren“ ist damit nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Quadratvergleich:** Du hast $a<b \\Leftrightarrow a^2<b^2$ in beide Richtungen bewiesen, statt es nur zu behaupten, und dabei gesagt, wo $a,b\\ge 0$ gebraucht wird.\n- **Verweise:** Du nennst die 3. binomische Formel und begründest $|t|^2=t^2$ aus der Definition des Betrags.\n- **Darstellung:** Behauptung, Bezeichnungen, Begründung, Rechnung und Antwortsatz sind klar getrennt. Die Probe und die Einordnung an der Zahlengeraden runden den Beweis ab.\n\nAls Nächstes steht die Prüfungsaufgabe **„Markierungen auf der Zahlengeraden“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Beweis bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f2df01c0-355e-5e51-973f-d31b0eed28ec",
+      "savedMastery": 1,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 257,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Markierungen auf der Zahlengeraden\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Du arbeitest allein und gibst alles **einmal vollständig** ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise.\n\n**A.** Auf der Zahlengeraden liegen zwei Markierungen bei $-a$ und $a$ mit $a\\ge0$. Von der Zahl $17$ aus beträgt die Summe der beiden Abstände $46$. Rekonstruiere den Parameter. Begründe, warum keine andere Lage der Markierungen passt, und prüfe die beiden Abstände.\n\n**B.** Nun werden alle Nullstellen von $f_b(x)=(x-9)(x^2-b)$ auf der Zahlengeraden markiert. Dabei ist $b$ eine beliebige reelle Zahl. Wie viele verschiedene Markierungen entstehen? Gib die Anzahl für jedes $b$ an und beweise deine Angabe. Erkläre, weshalb kein Fall fehlt.\n\n**C.** Für die Markierungen $-a$ und $a$ mit $a\\ge0$ steht in einem Beweis: „Ein Punkt mit gleichen Abständen erfüllt $(x-a)^2=(x+a)^2$. Nach dem Ausmultiplizieren folgt $4ax=0$. Ich teile durch den Parameter. Also ist für jedes $a$ nur der Ursprung gleich weit entfernt.“ Finde den fehlenden Fall und repariere den Schluss für den ganzen Parameterbereich. Warum darfst du hier aus gleichen Quadraten auf gleiche Abstände schließen?\n\n**D.** Zwei Markierungen liegen bei $-5$ und $21$. Jeder reellen Zahl $x$ wird die Zahl $z=16-x$ zugeordnet. In einer Notiz steht: „Platztausch. Gleiche Summe.“ Formuliere daraus einen verständlichen Beweis, warum die Summe der Abstände zu den beiden Markierungen beim Wechsel von $x$ zu $z$ gleich bleibt. Erkläre den Platztausch mit eindeutigen Bezeichnungen und begründe jede Betragsregel, die du benutzt. Beschreibe auch, wie $x$ und $z$ auf der Zahlengeraden zueinander liegen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 258,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Parameter rekonstruieren**\n\nDie Abstände von 17 zu den Markierungen −a und a sind |17 + a| und |17 − a|. Also muss gelten: |17 + a| + |17 − a| = 46.\n\nWegen a ≥ 0 ist 17 + a > 0, also |17 + a| = 17 + a. Beim zweiten Betrag gibt es zwei Fälle:\n\n- **0 ≤ a ≤ 17:** Die Summe ist (17 + a) + (17 − a) = 34 ≠ 46. Hier gibt es keine Lösung.\n- **a > 17:** Die Summe ist (17 + a) + (a − 17) = 2a. Aus 2a = 46 folgt a = 23, und das passt zu a > 17.\n\nDie Fälle decken alle a ≥ 0 ab, also ist **a = 23** die einzige Möglichkeit. Die Markierungen liegen bei −23 und 23.\nProbe: |17 − (−23)| = 40 und |17 − 23| = 6, zusammen 46.\n\n**B. Anzahl der Nullstellen-Markierungen**\n\nNach dem Satz vom Nullprodukt gilt f_b(x) = 0 ⇔ x = 9 oder x² = b. Die Markierung 9 gibt es also immer.\n\n- **b < 0:** x² = b hat keine Lösung, weil x² ≥ 0 ist. Es gibt **1** Markierung (9).\n- **b = 0:** x² = 0 gilt nur für x = 0. Es gibt **2** Markierungen (0 und 9).\n- **b > 0:** x² = b hat genau die Lösungen √b und −√b. Sie sind verschieden, weil √b > 0 ist. −√b < 0 kann nie 9 sein. √b = 9 gilt genau für b = 81.\n  - **b = 81:** Es gibt **2** Markierungen (−9 und 9). Die 9 ist doppelte Nullstelle, wird aber nur einmal markiert.\n  - **b > 0 und b ≠ 81:** Es gibt **3** Markierungen (−√b, √b, 9).\n\nKein Fall fehlt, weil jedes b entweder negativ, null oder positiv ist und die positiven b in b = 81 und b ≠ 81 aufgeteilt sind.\n\n**C. Fehlender Fall**\n\n(x − a)² = (x + a)² ⇔ x² − 2ax + a² = x² + 2ax + a² ⇔ 4ax = 0.\n\nDurch a darf man nur teilen, wenn a ≠ 0 ist. Nach dem Satz vom Nullprodukt gilt 4ax = 0 ⇔ a = 0 oder x = 0.\n\n- **a > 0:** Nur x = 0, der Ursprung, ist gleich weit entfernt.\n- **a = 0:** Beide Markierungen fallen auf 0 zusammen. Die Gleichung 0 = 0 gilt für jedes x, also ist **jeder Punkt** gleich weit entfernt.\n\nWarum gleiche Quadrate gleiche Abstände bedeuten: Sei u = |x − a| und v = |x + a|. Es ist u² = (x − a)² und v² = (x + a)². Aus u² = v² folgt (u − v)(u + v) = 0, also u = v oder u = −v. Weil u, v ≥ 0 sind, geht u = −v nur bei u = v = 0, und auch dann ist u = v. Umgekehrt folgt aus u = v natürlich u² = v².\n\n**D. Platztausch, gleiche Summe**\n\nSei x eine beliebige reelle Zahl und z = 16 − x. Die Abstandssummen sind S(x) = |x + 5| + |x − 21| und S(z) = |z + 5| + |z − 21|.\n\nBenutzte Regel: |−t| = |t|. Begründung: |t| ist der Abstand von t zur 0, und t und −t liegen spiegelbildlich zur 0. Nach der Definition ist der Betrag bei beiden die nichtnegative der Zahlen t und −t.\n\n- |z + 5| = |16 − x + 5| = |21 − x| = |−(x − 21)| = |x − 21|\n- |z − 21| = |16 − x − 21| = |−5 − x| = |−(x + 5)| = |x + 5|\n\nDer Platztausch heißt also: z ist von −5 so weit entfernt wie x von 21, und z ist von 21 so weit entfernt wie x von −5. Damit gilt\n\nS(z) = |x − 21| + |x + 5| = S(x),\n\nweil man Summanden vertauschen darf. Das gilt für jedes reelle x. ∎\n\n**Lage:** (x + z) : 2 = 16 : 2 = 8, und 8 ist auch die Mitte von −5 und 21. x und z liegen also spiegelbildlich zur 8. Für x = 8 ist z = 8, beide fallen dann zusammen.\nProbe: x = 0 gibt 5 + 21 = 26, z = 16 gibt 21 + 5 = 26.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist „Markierungen auf der Zahlengeraden“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Du setzt keine Lage stillschweigend voraus: $0\\le a\\le17$ liefert immer 34, $a>17$ liefert $a=23$. Die Abstände 40 und 6 hast du geprüft. |\n| **B** | 3 / 3 | Alle Fälle sind vollständig, einschließlich $b=0$ und des Zusammenfallens bei $b=81$. Du erklärst auch, warum kein $b$ fehlt. |\n| **C** | 3 / 3 | Du findest den verlorenen Fall $a=0$, bei dem jeder Punkt gleich weit entfernt ist, und begründest den Schluss von den Quadraten auf die Abstände. |\n| **D** | 3 / 3 | Es ist klar, welcher alte Abstand zu welchem neuen wird. Die Betragsregel ist begründet und die Spiegelung an der 8 erklärt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen mit ihr überein. In C argumentiert sie kürzer, dass Quadrieren für nichtnegative Zahlen eindeutig umkehrbar ist. Du hast das über $(u-v)(u+v)=0$ ausdrücklich nachgewiesen, was ebenso gut ist.\n\nAls Nächstes käme **„Parameter für vorgegebene Nullstellen bestimmen“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+      "expectedStateVersion": 109,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb55ec08-b594-5d71-b997-ed1f08c102ea",
+      "savedMastery": 1,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e615e88-25b6-50d5-8f1a-c57e5f9466ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e615e88-25b6-50d5-8f1a-c57e5f9466ed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 13.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,1170 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "904f527f-fbc8-5483-bd3a-5826d7f5fb69",
+ "label": "storing-energy-in-a-parallel-plate-capacitor",
+ "title": "Der Plattenkondensator als Energiespeicher",
+ "taskId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+ "contentSha256": "sha256:ba27b24d390e30046d33dbb9ac0cd0218dc02b9c848aab8c1b6cfdac99bc9fb6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0acb60be05cc3255227294d246099ebead18df1f0659d2265d461daa325d477b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 7,
+  "sequence": [
+   "electric-fields-and-superposition",
+   "work-and-potential-difference-between-parallel-plates",
+   "storing-energy-in-a-parallel-plate-capacitor",
+   "particles-in-longitudinal-and-transverse-electric-fields",
+   "finding-charge-from-a-capacitor-s-current-time-graph",
+   "measuring-the-magnetic-field-of-a-coil",
+   "particle-paths-in-a-magnetic-field"
+  ],
+  "leftOpen": [
+   "Lernkarten zur Ladung aus Strommessungen"
+  ],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-gk/manual/walk-manual-transcript-93.json",
+   "finalSha256": "sha256:7c3f0c27e355f70664550b5821a4025d041f24f8b07121bb2ab4392a60406b3a",
+   "sha256": "sha256:fc7d60970a2ef7fe75d2eca3d3e523c9f5789dcdd9e97d5ab20cfb55ddda8d34",
+   "bytes": 303561,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 24,
+   "firstGoalId": "9f59a088-3939-59e9-821d-167fadfda782",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9f59a088-3939-59e9-821d-167fadfda782",
+     "completed": true,
+     "turn": 32,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+     "completed": true,
+     "turn": 38,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 5,
+   "stoppedAtGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:281a472065422877ecd7e8a944400a504ff91a163eef433960e7433e1720f948",
+    "rubricRevision": "sha256:6e2d293cedf1e1fac0e7eae2f412064cf007a3ecf8a38b1869edab5def09d9c7",
+    "fingerprint": "sha256:7fd6fbcc9e6e6f82ae5cbdc6c85934f5965f190129a6017a50ae13bc5ef8179e",
+    "passedAt": "2026-12-25T17:02:32.369290Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 0.963,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:281a472065422877ecd7e8a944400a504ff91a163eef433960e7433e1720f948",
+    "rubricRevision": "sha256:6e2d293cedf1e1fac0e7eae2f412064cf007a3ecf8a38b1869edab5def09d9c7",
+    "fingerprint": "sha256:7fd6fbcc9e6e6f82ae5cbdc6c85934f5965f190129a6017a50ae13bc5ef8179e",
+    "passedAt": "2026-12-25T17:02:32.369290Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+   "toTitle": "Geladene Teilchen in homogenen elektrischen Feldern untersuchen",
+   "to": {
+    "block": "particles-in-longitudinal-and-transverse-electric-fields",
+    "unitId": "6ac267d6-a342-5fa0-bdaf-b1840721a296"
+   },
+   "turn": 43,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "9f59a088-3939-59e9-821d-167fadfda782",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 40,
+   "goalId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 43,
+   "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:58:36.729Z",
+   "endedAt": "2026-12-25T17:00:46.391Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:00:46.908Z",
+   "endedAt": "2026-12-25T17:02:57.076Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9f59a088-3939-59e9-821d-167fadfda782": "Kondensator und Feld im Plattenkondensator",
+  "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20": "Energie des elektrischen Feldes",
+  "aba974cf-b104-53ba-ba88-a2339bab5ee1": "Wie viel Energie liefert die verstellbare Elektrode?",
+  "741774ef-15fc-4bcf-a370-e2c5cf4257d0": "Geladene Teilchen in homogenen elektrischen Feldern untersuchen",
+  "baa2bf3c-798a-5ec3-a667-031bf062d96c": "Elektrische Leitfähigkeit von Stoffen untersuchen",
+  "c6355a22-24cf-5d8b-88af-ea11711460fb": "Kraft auf stromdurchflossene Leiter",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c": "Lernkarten zur Ladung aus Strommessungen",
+  "0b4f2020-8486-5372-9cb9-6e59f698ac2d": "Auf- und Entladen eines Kondensators"
+ },
+ "cost": {
+  "coachUsd": 0.7097,
+  "learnerUsd": 0.119,
+  "totalUsd": 0.8287
+ },
+ "startedAt": "2026-12-25T16:58:36.729Z",
+ "finishedAt": "2026-12-25T17:02:57.076Z",
+ "transcript": [
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Leitfähigkeit von Stoffen untersuchen\n\nOb ein Stoff Strom durchlässt, kannst du ihm nicht ansehen. Du musst es ausprobieren.\n\nStell dir vor, du hast eine 4,5-V-Batterie, ein Lämpchen und ein paar Drähte. Vor dir liegen ein Metalllöffel und ein Holzbrettchen.\n\n**Wie würdest du herausfinden, welches von beiden den Strom leitet?** Beschreibe kurz:\n\n1. wie du alles verbindest,\n2. woran du das Ergebnis erkennst,\n3. wie du sicherstellst, dass eine dunkle Lampe wirklich am Gegenstand liegt und nicht an deinem Aufbau.\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid.\n\n*Experimentiere dabei nur mit der Batterie, niemals mit der Steckdose.*"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f59a088-3939-59e9-821d-167fadfda782"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baa2bf3c-798a-5ec3-a667-031bf062d96c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kondensator und Feld im Plattenkondensator\n\nEin Plattenkondensator besteht aus zwei parallelen Metallplatten, die entgegengesetzt geladen sind. Weit weg vom Rand ist das Feld zwischen ihnen **homogen**: Die Feldlinien sind parallel, gleich gerichtet und gleich dicht.\n\n**Die wichtigsten Größen** (U Spannung, d Plattenabstand, A überlappende Fläche, Q Ladung auf einer Platte):\n\n- Feldstärke: $E = \\dfrac{U}{d}$\n- Kapazität, also Ladung pro Volt: $C = \\dfrac{Q}{U}$, gemessen in Farad (F)\n- Für den Plattenkondensator: $C = \\varepsilon_0\\,\\varepsilon_r\\,\\dfrac{A}{d}$\n\n$\\varepsilon_r$ gibt an, um welchen Faktor der Isolierstoff zwischen den Platten (das **Dielektrikum**) die Kapazität gegenüber Vakuum vergrößert.\n\n**Entscheidend ist, was festgehalten wird:** Bleibt die Spannungsquelle angeschlossen, ist die Spannung fest. Wird sie vorher abgetrennt, kann die Ladung nicht mehr weg, also ist Q fest.\n\n**Jetzt du: Eine verschiebbare Elektrode**\n\nZwei große Platten überlappen sich auf $0{,}016\\,\\mathrm{m^2}$ bei einem Abstand von $0{,}80\\,\\mathrm{mm}$. Ein homogenes Dielektrikum mit $\\varepsilon_r=2{,}5$ füllt den Spalt auch nach dem Verschieben vollständig. Verwende $\\varepsilon_0=8{,}85\\cdot10^{-12}\\,\\mathrm{F/m}$ und vernachlässige Randeffekte.\n\n1. Bei angeschlossenen $32\\,\\mathrm V$ wird der Abstand verdreifacht. Bestimme Kapazität und Feldstärke vorher und nachher.\n2. Wie ändern sich Spannung und Feldstärke, wenn du stattdessen die Quelle vor dem Verschieben abtrennst?\n\nSchreib deinen Rechenweg und bei Teil 2 deine Begründung dazu. Fragen zur Erklärung kannst du vorher stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f59a088-3939-59e9-821d-167fadfda782",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f59a088-3939-59e9-821d-167fadfda782",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c6355a22-24cf-5d8b-88af-ea11711460fb"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f59a088-3939-59e9-821d-167fadfda782",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f59a088-3939-59e9-821d-167fadfda782",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Quelle bleibt angeschlossen (U = 32 V fest)**\n\nVorher (d = 0,80 mm = 8,0·10⁻⁴ m):\n- C = ε₀·εr·A/d = 8,85·10⁻¹² F/m · 2,5 · 0,016 m² / 8,0·10⁻⁴ m ≈ 4,43·10⁻¹⁰ F = **443 pF**\n- E = U/d = 32 V / 8,0·10⁻⁴ m = **4,0·10⁴ V/m**\n\nNachher (d = 2,4 mm = 2,4·10⁻³ m):\n- C ≈ **148 pF**, also ein Drittel, weil C proportional zu 1/d ist.\n- E = 32 V / 2,4·10⁻³ m ≈ **1,33·10⁴ V/m**, also auch ein Drittel.\n\n**2. Quelle vorher abgetrennt (Q fest)**\n\nDie Ladung kann nicht weg: Q = C·U = 4,425·10⁻¹⁰ F · 32 V ≈ 1,42·10⁻⁸ C.\n\nC sinkt wie oben auf ein Drittel. Wegen U = Q/C **verdreifacht sich die Spannung**: U = 1,42·10⁻⁸ C / 1,475·10⁻¹⁰ F = **96 V**.\n\nE = U/d = 96 V / 2,4·10⁻³ m = **4,0·10⁴ V/m**, die Feldstärke **bleibt also gleich**, weil sich U und d beide verdreifachen.\n\nZur Probe: Die Ladung pro Fläche auf den Platten ändert sich nicht und das Dielektrikum auch nicht, deshalb passt es, dass das Feld gleich bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, auch die Rechnung zu beiden Fällen. Gut ist vor allem deine Probe: Bei abgetrennter Quelle bleibt die Ladung pro Fläche gleich, deshalb bleibt auch die Feldstärke gleich.\n\nDen Abstand hast du damit im Griff. Offen sind noch die Beschreibung des Feldes sowie der Einfluss von Fläche und Dielektrikum.\n\n**Ein Drehkondensator**\n\nEin Plattenkondensator mit Luft im Spalt (εr ≈ 1) bleibt an einer Spannungsquelle angeschlossen. Du drehst die Platten so, dass sich die überlappende Fläche **verdoppelt**. Danach füllst du den ganzen Spalt mit einem Öl mit **εr = 3**. Der Abstand bleibt gleich.\n\n1. Beschreibe das Feld zwischen den Platten weit weg vom Rand: Wie verlaufen die Feldlinien, und was bedeutet das für die Feldstärke an verschiedenen Stellen?\n2. Um welchen Faktor ändern sich insgesamt C, die Ladung Q und die Feldstärke E?\n3. Erkläre in eigenen Worten, ohne nur auf die Formel zu zeigen, warum bei doppelter Fläche mehr Ladung auf die Platten passt.\n4. Was sagt εr = 3 darüber aus, was das Öl bewirkt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f59a088-3939-59e9-821d-167fadfda782",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Das Feld**\nWeit weg vom Rand ist das Feld homogen. Die Feldlinien verlaufen gerade und parallel, senkrecht von der positiven zur negativen Platte, und überall gleich dicht. Die Feldstärke ist also an jeder Stelle dort gleich groß und hat die gleiche Richtung, egal ob nahe an einer Platte oder in der Mitte.\n\n**2. Faktoren (Quelle angeschlossen, U und d fest)**\n- C = ε₀·εr·A/d: Die Fläche gibt den Faktor 2 und das Öl den Faktor 3, zusammen **C · 6**.\n- Q = C·U: U ist fest, also **Q · 6**.\n- E = U/d: U und d ändern sich nicht, also **Faktor 1**, E bleibt gleich.\n\n**3. Warum mehr Fläche mehr Ladung bedeutet**\nDie Spannungsquelle und der Abstand bleiben gleich, also auch das Feld. Auf jedem Quadratzentimeter Platte sitzt dann genauso viel Ladung wie vorher. Bei doppelter Fläche gibt es doppelt so viele solche Stücke, und die Quelle schiebt so lange Ladung nach, bis auch die neuen Stücke gefüllt sind. Das ist wie zwei gleiche Kondensatoren, die parallel an derselben Quelle hängen.\n\n**4. Was εr = 3 bedeutet**\nMit Öl ist die Kapazität dreimal so groß wie ohne (Vakuum, praktisch auch Luft). Die Moleküle im Öl werden im Feld polarisiert, also ausgerichtet oder etwas verschoben. An der Seite zur positiven Platte zeigt sich dann negative Ladung und umgekehrt. Das schwächt das Feld der Plattenladungen teilweise ab. Damit trotzdem wieder 32 V bzw. die Spannung der Quelle anliegt, muss die Quelle mehr Ladung auf die Platten bringen, insgesamt dreimal so viel wie ohne Öl. Das Öl selbst leitet dabei keinen Strom.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Du hast das homogene Feld sauber beschrieben, die Faktoren stimmen (C und Q mal 6, E unverändert), und mit der Polarisation hast du erklärt, warum das Öl mehr Ladung ermöglicht. Auch dein Vergleich mit zwei parallel geschalteten Kondensatoren passt genau.\n\n**„Kondensator und Feld im Plattenkondensator“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\nIn dieser Einheit sind jetzt **4 Lernkarten fällig**. Danach käme **„Energie des elektrischen Feldes“**: wie viel Energie ein geladener Kondensator speichert und wieder abgibt.\n\nMöchtest du zuerst die Lernkarten machen? Du kannst auch gleich mit dem neuen Thema weitermachen oder vorher noch Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f59a088-3939-59e9-821d-167fadfda782",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f59a088-3939-59e9-821d-167fadfda782",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energie des elektrischen Feldes\n\nEin Kamerablitz braucht in einem Moment viel Energie. Dafür lädt die Kamera vorher einen Kondensator auf, und beim Auslösen entlädt er sich durch die Blitzlampe.\n\n**Die Idee dahinter:** Beim Laden verschiebt die Quelle Ladung von einer Platte auf die andere. Jede kleine Portion ΔQ kostet die Arbeit ΔQ mal **die Spannung, die in diesem Moment schon anliegt**. Die Energie steckt danach im elektrischen Feld:\n\n$$E_{\\mathrm{el}} = \\tfrac12\\,Q\\,U = \\tfrac12\\,C\\,U^2$$\n\n$E_{\\mathrm{el}}$ ist die Energie in Joule. $E$ ohne Index bleibt die Feldstärke.\n\n**Jetzt du: Eine Widerstandsbahn wird warm**\n\nEin Kondensator mit $75\\,\\mathrm{\\mu F}$ wird auf $16\\,\\mathrm V$ geladen und von der Quelle getrennt. Er entlädt sich allein durch eine Widerstandsbahn. Bei $10\\,\\mathrm V$ wird der Stromkreis geöffnet.\n\n1. Wie viel Energie hat die Bahn aufgenommen?\n2. Erkläre, warum beim Laden nicht das Produkt aus Endspannung und Endladung im Feld gespeichert wurde.\n\nSchreib deinen Rechenweg dazu. Wenn du erst ein Beispiel oder eine ausführlichere Erklärung möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "741774ef-15fc-4bcf-a370-e2c5cf4257d0"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die offene Aufgabe musst du jetzt nicht mehr bearbeiten.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schöne Feiertage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energie des elektrischen Feldes\n\n**4 Lernkarten dieser Einheit sind fällig.** Wie möchtest du weitermachen?\n\n1. **Erst die Lernkarten**\n2. **Direkt mit der Feldenergie:** Ein Kondensator ist anfangs ungeladen und wird dann an einer Spannungsquelle geladen. Warum kostet es gegen Ende mehr Arbeit als am Anfang, noch eine kleine Portion Ladung von einer Platte auf die andere zu bringen? Und was bedeutet das für die gespeicherte Energie?\n\nFür Option 2 reicht eine erste Vermutung in deinen eigenen Worten. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "741774ef-15fc-4bcf-a370-e2c5cf4257d0"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme direkt die Feldenergie: Am Anfang sind die Platten noch neutral, später stoßen die schon vorhandenen Ladungen die neuen ab, und die Spannung U = Q/C ist größer, also braucht jede weitere Portion mehr Arbeit (ΔW = U·ΔQ). Deshalb wächst die gespeicherte Energie vermutlich nicht gleichmäßig, sondern immer schneller mit der Ladung, vielleicht quadratisch.",
+   "coach": [
+    "**Deine Idee trägt.** Weil U = Q/C ist, wächst mit jeder übertragenen Ladungsportion auch die Spannung, und die nächste Portion kostet nach ΔW = U·ΔQ mehr Arbeit. Deine Vermutung stimmt: Bei fester Kapazität wächst die Energie **quadratisch** mit der Ladung. Doppelt so viel Ladung bedeutet also viermal so viel Energie.\n\nDen genauen Vorfaktor kannst du gleich selbst herausfinden, und zwar an diesem Beispiel:\n\n**Eine Widerstandsbahn wird warm**\n\nEin Kondensator mit 75 µF wird auf 16 V geladen und von der Quelle getrennt. Er entlädt sich allein durch eine Widerstandsbahn. Bei 10 V wird der Stromkreis geöffnet.\n\n1. Wie viel Energie hat die Bahn aufgenommen?\n2. Erkläre, warum beim Laden nicht das Produkt aus Endspannung und Endladung im Feld gespeichert wurde.\n\nSchreib deinen Rechenweg mit auf. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Energie in der Widerstandsbahn**\n\nZuerst der Vorfaktor: Weil U = Q/C linear mit Q wächst, ist die Arbeit die Fläche unter der Geraden im Q-U-Diagramm, also ein Dreieck: E = ½·Q·U = ½·C·U².\n\nDie Bahn bekommt die Energie, die der Kondensator zwischen 16 V und 10 V verliert:\n\n- Anfang: E₁ = ½ · 75·10⁻⁶ F · (16 V)² = 9,6 mJ\n- Ende: E₂ = ½ · 75·10⁻⁶ F · (10 V)² = 3,75 mJ\n- Differenz: ΔE = 9,6 mJ − 3,75 mJ = **5,85 mJ**\n\nDabei nehme ich an, dass die Leitungen und der Kondensator selbst praktisch keine Energie aufnehmen.\n\nKontrolle über die Ladung: Q₁ = 1,2 mC, Q₂ = 0,75 mC, also ΔQ = 0,45 mC. Die mittlere Spannung ist 13 V, und 0,45 mC · 13 V = 5,85 mJ. Das passt. Man darf nicht ½·C·(6 V)² rechnen, das gäbe nur 1,35 mJ.\n\n**2. Warum nicht Q·U?**\n\nDie volle Spannung von 16 V liegt erst ganz am Ende an. Die erste Ladungsportion wird bei fast 0 V verschoben und die späteren bei immer höherer Spannung. Im Mittel sind es nur 8 V, deshalb ist im Feld nur ½·Q·U = ½ · 1,2 mC · 16 V = 9,6 mJ gespeichert und nicht 19,2 mJ.",
+   "coach": [
+    "**Alles richtig, und sauber begründet.** Die 5,85 mJ stimmen, deine Kontrolle über die mittlere Spannung passt, und du hast die typische Falle mit den 6 V selbst erkannt. Auch die Herleitung von ½ über die Dreiecksfläche sitzt.\n\nFür das ganze Lernziel fehlen noch die Rückrechnung auf die Spannung und die Frage, was beim Ändern des Kondensators passiert. Dazu eine neue Aufgabe:\n\n**a) Blitzgerät**\nEin Kondensator mit 150 µF soll für einen Blitz 6,75 J speichern. Auf welche Spannung muss er geladen werden?\n\n**b) Engerer Plattenabstand**\nEin Plattenkondensator hat 200 pF. Sein Plattenabstand wird halbiert. *Danach* wird der ungeladene Kondensator an einer 100-V-Quelle geladen.\n- Wie viel Energie speichert er im Vergleich zum ursprünglichen Abstand?\n- Wie viel Energie gibt die Quelle beim Laden ab, und wo bleibt der Unterschied?\n- Wie könnte man bei gleicher Spannung sonst noch mehr Energie speichern?\n\n**c) Platten auseinanderziehen**\nJetzt wird der ursprüngliche 200-pF-Kondensator auf 100 V geladen und **von der Quelle getrennt**. Dann verdoppelst du den Plattenabstand. Was passiert mit Ladung, Spannung und Energie? Woher kommt die Änderung der Energie?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Blitzgerät**\n\nE = ½·C·U², also U = √(2E/C) = √(2 · 6,75 J / 150·10⁻⁶ F) = √(90 000 V²) = **300 V**\n\nProbe: ½ · 150 µF · (300 V)² = 6,75 J. Passt.\n\n**b) Abstand halbiert, dann an 100 V geladen**\n\nWegen C = ε₀·εᵣ·A/d verdoppelt sich C bei halbem Abstand auf 400 pF.\n\n- Vorher: E = ½ · 200 pF · (100 V)² = 1,0 µJ\n- Jetzt: E = ½ · 400 pF · (100 V)² = 2,0 µJ, also **doppelt so viel**\n\nDie Quelle schiebt Q = C·U = 400 pF · 100 V = 40 nC durch, und zwar die ganze Zeit bei 100 V. Sie gibt also W = Q·U = **4,0 µJ** ab. Die fehlenden 2,0 µJ werden beim Laden im Widerstand der Leitungen und der Quelle zu Wärme (ein kleiner Teil vielleicht auch zu Funken oder Abstrahlung).\n\nMehr Energie bei gleicher Spannung geht durch ein größeres C: größere Plattenfläche oder ein Dielektrikum zwischen den Platten. Den Abstand kann man auch noch weiter verkleinern, aber nur bis zum Durchschlag.\n\n**c) Von der Quelle getrennt, dann Abstand verdoppelt**\n\n- Die Ladung kann nirgends hin und bleibt Q = 200 pF · 100 V = **20 nC**.\n- C halbiert sich auf 100 pF.\n- U = Q/C = 20 nC / 100 pF = **200 V**, also doppelt so groß.\n- E = ½·Q·U = ½ · 20 nC · 200 V = **2,0 µJ**, vorher 1,0 µJ.\n\nDie zusätzliche 1,0 µJ kommt aus der mechanischen Arbeit beim Auseinanderziehen: Die Platten sind entgegengesetzt geladen und ziehen sich an, also muss ich gegen diese Kraft ziehen. Anschaulich bleibt die Feldstärke gleich (weil Q und A gleich bleiben), aber das Feld füllt jetzt das doppelte Volumen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle drei Teile sind richtig, das Lernziel „Energie des elektrischen Feldes“ ist geschafft und gespeichert.**\n\n- **a)** Du hast sauber nach U aufgelöst und mit einer Probe abgesichert: 300 V.\n- **b)** Doppelte Kapazität, doppelte Feldenergie, und die Quelle gibt 4,0 µJ ab. Du hast klar getrennt zwischen dem, was sie liefert, und dem, was im Feld ankommt.\n- **c)** Ladung bleibt, Spannung und Energie verdoppeln sich, und die Differenz stammt aus deiner mechanischen Arbeit. Das Bild vom gleich starken Feld im doppelten Volumen erklärt es sehr anschaulich.\n\nAls Nächstes sind **5 Lernkarten dieser Einheit fällig**. Danach folgt als Vorschlag die Prüfungsaufgabe „Wie viel Energie liefert die verstellbare Elektrode?“.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du erst noch Fragen zur Feldenergie?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "aba974cf-b104-53ba-ba88-a2339bab5ee1"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Bewerte sie direkt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist. Dann geht es mit der Prüfungsaufgabe „Wie viel Energie liefert die verstellbare Elektrode?“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 30,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Energie liefert die verstellbare Elektrode?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Du kannst den Text tippen oder Fotos deines Rechenwegs schicken.\n\n---\n\nEin Labor erprobt Energiespeicher mit großen parallelen Platten, vernachlässigbaren Randfeldern und einem Spalt, den ein einheitliches lineares Dielektrikum vollständig füllt.\n\n**A.** Bei einer Überlappungsfläche von 0,012 m² liefert die Messung folgende Paare:\n\n| Abstand in mm | Kapazität in pF |\n|---|---|\n| 0,90 | 472 |\n| 1,80 | 236 |\n| 2,40 | 177 |\n\nDie Kapazitäten sind auf 1 pF gerundet, die Abstände gelten im Modell als genau. Ist ein gemeinsamer Wert der relativen Permittivität mit allen drei Messungen vereinbar? Ermittle einen passenden Wert und sage, ob die Daten ihn exakt festlegen. Welche Kapazität erwartest du bei 1,60 mm? Verwende ε₀ = 8,85 · 10⁻¹² F/m.\n\n**B.** In einem anderen Versuch liegen anfangs 66 V bei 1,10 mm an. Der Abstand wird auf 2,75 mm erhöht, Fläche und Füllstoff bleiben gleich. Nachher misst eine Sonde fern vom Rand 60 kV/m. Während der Änderung war die Quelle entweder abgetrennt (Schalter offen) oder weiter angeschlossen. Erschließe aus der Messung, was zutrifft, und begründe, warum dafür ein Messort fern vom Rand genügt. Erkläre, ob sich die Feldenergie geändert hat und woher ein Zuwachs stammt.\n\n**C.** Für eine Ausführung mit angeschlossener Quelle muss der Abstand wegen der Bauform auf das 1,4-Fache wachsen. Bei gleicher Spannung und gleichem Füllstoff soll die gespeicherte Energie auf das 1,75-Fache steigen. Eine Kollegin hält den größeren Spalt allein dafür für ausreichend. Prüfe ihren Vorschlag und bestimme, wie groß die Überlappungsfläche im Verhältnis zur bisherigen sein muss. Erkläre, wie die zusätzliche Energie beim Laden ins Feld gelangt.\n\n**D.** Ein fertig geladener Kondensator mit 680 pF versorgt nach Abtrennen der Quelle zwei Widerstände. Bis zur Unterbrechung nehmen sie 1,18 µJ und 1,88 µJ auf. Andere Energieübertragungen sind vernachlässigbar. Bei der Unterbrechung liegen noch 45 V am Kondensator an. Rekonstruiere die Spannung vor der Entladung und die Ladung, die damals auf einer Platte saß. Beim Laden von null bis zu dieser Spannung gelangte je Coulomb Ladung im Mittel weniger Energie ins Feld, als die Endspannung angibt. Erkläre das mit der Spannung am Kondensator während des Ladens."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "aba974cf-b104-53ba-ba88-a2339bab5ee1"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "741774ef-15fc-4bcf-a370-e2c5cf4257d0"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Permittivität**\n\nAus C = ε₀·εᵣ·A/d folgt: C·d = ε₀·εᵣ·A muss konstant sein.\n\n- 472 pF · 0,90 mm = 424,8 pF·mm\n- 236 pF · 1,80 mm = 424,8 pF·mm\n- 177 pF · 2,40 mm = 424,8 pF·mm\n\nEin gemeinsames εᵣ passt also zu allen drei Messungen:\nεᵣ = C·d/(ε₀·A) = 424,8·10⁻¹⁵ F·m / (8,85·10⁻¹² F/m · 0,012 m²) = **4,00**\n\nExakt festgelegt ist der Wert nicht, weil C auf 1 pF gerundet ist (±0,5 pF). Daraus folgen für C·d diese Bereiche in pF·mm:\n- bei 0,90 mm: 424,35 bis 425,25\n- bei 1,80 mm: 423,9 bis 425,7\n- bei 2,40 mm: 423,6 bis 426,0\n\nGemeinsam ist 424,35 bis 425,25, also etwa **3,996 ≤ εᵣ ≤ 4,004**.\n\nBei 1,60 mm: C = 424,8 pF·mm / 1,60 mm = **265,5 pF** (möglicher Bereich etwa 265,2 bis 265,8 pF).\n\n**B. Schalter offen oder geschlossen?**\n\nAnfangs ist E = U/d = 66 V / 1,10 mm = 60 kV/m.\n\n- Quelle angeschlossen: U bleibt 66 V, also E = 66 V / 2,75 mm = 24 kV/m.\n- Quelle getrennt: Q bleibt gleich, und wegen E = Q/(ε₀·εᵣ·A) bleibt auch E = 60 kV/m.\n\nGemessen werden 60 kV/m, also war der **Schalter offen**. Die Spannung ist danach U = 60 kV/m · 2,75 mm = 165 V.\n\nEin Messort genügt, weil das Feld zwischen großen parallelen Platten fern vom Rand homogen ist. Es hat dort überall denselben Wert.\n\nEnergie: Der Abstand wird 2,5-mal so groß, also wird C 0,4-mal so groß. Mit W = Q²/(2C) wird die **Feldenergie 2,5-mal so groß** (Kontrolle: W = ½·Q·U, und U steigt von 66 V auf 165 V, Faktor 2,5). Der Zuwachs stammt aus der mechanischen Arbeit beim Auseinanderziehen gegen die Anziehung der entgegengesetzt geladenen Platten. Die Quelle ist getrennt und liefert nichts.\n\n**C. Vorschlag der Kollegin**\n\nW = ½·C·U² mit C = ε₀·εᵣ·A/d. Nur den Abstand auf das 1,4-Fache zu vergrößern, gibt C und W das 1/1,4 ≈ 0,71-Fache. Die Energie **sinkt** also, der Vorschlag reicht nicht.\n\nNötig ist W'/W = (A'/A) / 1,4 = 1,75, also **A'/A = 1,75 · 1,4 = 2,45**.\n\nBeim Laden: C und damit Q = C·U sind 1,75-mal so groß. Die Quelle transportiert also mehr Ladung von einer Platte zur anderen. Jede Portion ΔQ bringt u·ΔQ ins Feld, wobei die Kondensatorspannung u von 0 bis U steigt. Zusammen sind das ½·Q·U. Die Quelle selbst gibt Q·U ab, die andere Hälfte wird beim Laden des ungeladenen Kondensators in den Widerständen zu Wärme.\n\n**D. Rekonstruktion**\n\nRestenergie: ½ · 680 pF · (45 V)² = 0,6885 µJ\n\nAnfangsenergie: 1,18 µJ + 1,88 µJ + 0,6885 µJ = 3,7485 µJ\n\nU₀ = √(2W/C) = √(2 · 3,7485·10⁻⁶ J / 680·10⁻¹² F) = √11025 V = **105 V**\n\nQ₀ = C·U₀ = 680 pF · 105 V = **71,4 nC**\n\nKontrolle: ½ · 71,4 nC · 105 V = 3,75 µJ. Passt.\n\nZum Mittelwert: Beim Laden steigt die Spannung am Kondensator linear mit der Ladung (u = q/C) von 0 auf 105 V. Nur die letzte Ladung wird bei 105 V verschoben, alle früheren bei weniger. Im Mittel sind es 52,5 V, also kommen je Coulomb nur 52,5 J ins Feld statt 105 J.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Volle Punktzahl: 12 von 12, bestanden** (nötig waren 10). Die Prüfungsaufgabe ist damit nach meiner Bewertung geschafft und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Permittivität | 3 / 3 | Du hast alle drei Messungen über C·d geprüft, εᵣ = 4,00 bestimmt und 265,5 pF vorhergesagt. Mit den Rundungsintervallen hast du sauber gezeigt, wie genau εᵣ festliegt. |\n| **B** Schalterstellung | 3 / 3 | Der Vergleich von 24 kV/m mit 60 kV/m entscheidet eindeutig für den offenen Schalter. Das homogene Feld und die mechanische Arbeit sind richtig begründet. |\n| **C** Vorschlag der Kollegin | 3 / 3 | Du hast den Vorschlag widerlegt, den Flächenfaktor 2,45 bestimmt und erklärt, wie die Energie beim Laden ins Feld kommt. |\n| **D** Rekonstruktion | 3 / 3 | Du hast die Restenergie mitgerechnet und kommst auf 105 V und 71,4 nC. Der Mittelwert von 52,5 V ist richtig erklärt. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In A und C gehst du sogar etwas weiter, mit den Fehlergrenzen und der Energiebilanz der Quelle. In D rechnet die Musterlösung in einem Schritt mit U₀² = (45 V)² + 2·3,06 µJ / C. Das ist gleichwertig zu deinem Weg über die Gesamtenergie.\n\nJetzt ist **1 Lernkarte dieser Einheit fällig**. Danach wäre „Geladene Teilchen in homogenen elektrischen Feldern untersuchen“ dran.\n\nIst es für dich in Ordnung, so weiterzumachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aba974cf-b104-53ba-ba88-a2339bab5ee1",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "741774ef-15fc-4bcf-a370-e2c5cf4257d0"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 18.1
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist gestartet. Bewerte sie direkt in der Kartenansicht und schreib mir dann „weiter“. Danach geht es mit „Geladene Teilchen in homogenen elektrischen Feldern untersuchen“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "3701f1c3-aa3d-59e9-8cfc-cac6df053f0c",
+      "practiceScopeId": "physics-q1",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geladene Teilchen in homogenen elektrischen Feldern untersuchen\n\nDafür hilft ein Beispiel aus einem Museum für Fernsehtechnik:\n\nIn einer luftleeren Glasröhre fliegt ein **Elektronenstrahl waagerecht nach rechts** zwischen zwei waagerechte Platten. Die **untere Platte ist positiv** geladen, die **obere negativ**. Zwischen ihnen soll das Feld homogen sein, und die Schwerkraft kannst du vernachlässigen.\n\n**Was vermutest du:**\n1. Wohin wird der Strahl abgelenkt, und warum?\n2. Welche Form hat seine Bahn zwischen den Platten? Begründe das mit der Bewegung nach rechts und der Bewegung quer dazu.\n\nEine erste Idee in deinen eigenen Worten genügt. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "741774ef-15fc-4bcf-a370-e2c5cf4257d0"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.5
+   }
+  }
+ ]
+}

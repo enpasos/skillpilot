@@ -1,0 +1,990 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "bfd9feba-d96e-5ca2-aa4f-3cc54e767b47",
+ "label": "symmetry-of-a-translated-curve-and-its-derivative",
+ "title": "Symmetrie einer verschobenen Kurve und ihrer Ableitung",
+ "taskId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+ "contentSha256": "sha256:db96f2659ef055a8efc6878daafe9b00482efc41a1683172d40dab6cad7ba4b7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 294,
+   "firstGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 293
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+     "completed": true,
+     "turn": 301,
+     "conversation": 44,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 297,
+   "conversation": 43,
+   "stoppedAtGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 44,
+   "turn": 298,
+   "newLearningSession": true,
+   "resumedAtGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e4cb9c8645be39a8f851f8c68c49feab9daaabdbe11b78ecc940b6de211b500e",
+    "rubricRevision": "sha256:7c9be962b3ae752249fb94fb46fdda8c222e597e607dcac651091bb19b154500",
+    "fingerprint": "sha256:6f79c7f048bac11145d5a8786d9ce34303ea1007b1abbef8b1b524a4a0a81b91",
+    "passedAt": "2026-12-25T18:02:26.854564Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 303,
+   "taskCoverage": 1,
+   "handedInTurn": 304,
+   "evaluatedInTurn": 304,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 304,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 304,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e4cb9c8645be39a8f851f8c68c49feab9daaabdbe11b78ecc940b6de211b500e",
+    "rubricRevision": "sha256:7c9be962b3ae752249fb94fb46fdda8c222e597e607dcac651091bb19b154500",
+    "fingerprint": "sha256:6f79c7f048bac11145d5a8786d9ce34303ea1007b1abbef8b1b524a4a0a81b91",
+    "passedAt": "2026-12-25T18:02:26.854564Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+   "toTitle": "Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen",
+   "to": {
+    "block": "composing-two-functions-to-build-a-model",
+    "unitId": "1e144cff-1d3f-542b-84b2-9afa5c793f07"
+   },
+   "turn": 305,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 293,
+   "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 303,
+   "goalId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 305,
+   "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 43,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:00:12.412Z",
+   "endedAt": "2026-12-25T18:00:51.095Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 44,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:00:52.201Z",
+   "endedAt": "2026-12-25T18:02:47.519Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "62a1c6f2-1775-5a19-98e0-ed3dd722039f": "Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen",
+  "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e": "Die fehlende Hälfte eines Ableitungsgraphen",
+  "d8f1fd06-785e-5d15-a8e5-7d8b36f91287": "Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe",
+  "9634bfe1-39ea-5428-a042-c3f970f811a3": "Exponentialfunktionen und Ableitungsregeln anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.5163,
+  "learnerUsd": 0.098,
+  "totalUsd": 0.6143
+ },
+ "startedAt": "2026-12-25T18:00:12.412Z",
+ "finishedAt": "2026-12-25T18:02:47.519Z",
+ "transcript": [
+  {
+   "index": 293,
+   "conversation": 42,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen\n\nHier geht es um die Frage: Wenn ein Graph eine Symmetrie hat, was folgt daraus für seine **Steigungen**?\n\nStarte mit diesem Beispiel, definiert für alle reellen Zahlen:\n\n$$f(x) = (x+3)^4 - 2(x+3)^2$$\n\n1. Welche Symmetrie hat der Graph von f, und wo liegt ihre Mitte? Begründe das für **beliebige** Abstände h von dieser Mitte.\n2. Was vermutest du: Wie hängen die Steigungen an zwei Stellen zusammen, die gleich weit links und rechts von der Mitte liegen? Kannst du das anschaulich begründen, etwa mit einem gespiegelten Steigungsdreieck?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+      "expectedStateVersion": 182,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 183
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 183,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8f1fd06-785e-5d15-a8e5-7d8b36f91287"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+      "expectedStateVersion": 183,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 294,
+   "conversation": 43,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen\n\nWomit möchtest du anfangen?\n\n1. **Lernkarten:** 1 Lernkarte dieser Einheit ist fällig.\n2. **Direkt zum Lernziel:** Wir machen bei den Symmetrien weiter. Falls du daran schon gearbeitet hast, schreib mir kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 183,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8f1fd06-785e-5d15-a8e5-7d8b36f91287"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+      "expectedStateVersion": 183,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 295,
+   "conversation": 43,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gut, dann machen wir mit den Symmetrien weiter. Hier ist eine Aufgabe zum Ausprobieren.\n\n**Zwei Seiten eines verschobenen Graphen**\n\nEine Funktion ist auf der ganzen Zahlengeraden gegeben durch\n\n$$p(x)=5+(x+6)^3-7(x+6)$$\n\n1. Prüfe, ob ihr Graph bei $x=-6$ zu einer senkrechten Geraden oder zu einem Punkt symmetrisch ist.\n2. Begründe die Symmetrie des Ableitungsgraphen durch die Wirkung der passenden Spiegelung auf die Steigung.\n3. Welche Steigung folgt bei $x=-8$ aus der bei $x=-4$?\n\nSchreib deinen Ansatz einfach so auf, wie er dir einfällt, auch wenn er noch unvollständig ist. Ein möglicher Start ist, gleich weit von $-6$ nach rechts und links zu gehen. Wenn du lieber zuerst eine Erklärung an einem anderen Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 296,
+   "conversation": 43,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Symmetrie von p**\n\nIch gehe von −6 gleich weit nach rechts und links:\n\n- p(−6+h) = 5 + h³ − 7h\n- p(−6−h) = 5 − h³ + 7h\n\nDie beiden Werte sind im Allgemeinen nicht gleich (z. B. h = 1: −1 und 11), also gibt es keine Symmetrie zur Geraden x = −6. Addiert ergibt sich aber immer 10, der Mittelwert ist also 5. Der Graph ist damit **punktsymmetrisch zum Punkt (−6 | 5)**.\n\n**2. Symmetrie von p′**\n\nDie Punktspiegelung an (−6 | 5) ist eine Drehung um 180°, und sie bildet den Graphen auf sich selbst ab. Dabei wird die Tangente an der Stelle −6+h zur Tangente an der Stelle −6−h. Eine um 180° gedrehte Gerade ist parallel zur ursprünglichen und hat deshalb dieselbe Steigung. (Anders gesagt: Δx und Δy wechseln beide das Vorzeichen, der Quotient bleibt gleich.)\n\nAlso gilt p′(−6+h) = p′(−6−h). Der Graph von p′ ist **achsensymmetrisch zur Geraden x = −6**.\n\nKontrolle: p′(x) = 3(x+6)² − 7, und mit x = −6±h kommt beide Male 3h² − 7 heraus.\n\n**3. Steigung bei x = −8**\n\n−4 und −8 liegen beide 2 von −6 entfernt, deshalb ist p′(−8) = p′(−4).\n\np′(−4) = 3 · 2² − 7 = 5, also **p′(−8) = 5**.\n\nProbe: 3 · (−2)² − 7 = 5 ✓",
+   "coach": [
+    "Das ist alles richtig und sauber begründet. Du hast die Punktsymmetrie für jedes $h$ gezeigt und die Achsensymmetrie mit einem Gegenbeispiel ausgeschlossen. Die Begründung für $p'$ über die Drehung passt, und deine Rechnung bestätigt sie.\n\nDamit hast du den Weg von einem **punktsymmetrischen** Graphen zu seiner Ableitung gezeigt. Offen ist noch der achsensymmetrische Fall:\n\n**Neue Aufgabe**\n\nEine Funktion $f$ ist auf der ganzen Zahlengeraden differenzierbar. Ihr Graph ist achsensymmetrisch zur Geraden $x=4$. An der Stelle $x=1$ hat er die Steigung $-6$. Einen Funktionsterm kennst du nicht.\n\n1. Welche Symmetrie hat der Graph von $f'$? Gib auch die Achse oder das Zentrum an und begründe es mit der Wirkung der Spiegelung auf die Steigung.\n2. An welcher anderen Stelle kennst du damit die Steigung, und wie groß ist sie?\n3. Was lässt sich über $f'(4)$ sagen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 297,
+   "conversation": 43,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel ist noch offen. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 298,
+   "conversation": 44,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen\n\n**Zuerst zur Wahl:** In dieser Einheit ist 1 Lernkarte fällig. Wenn du sie zuerst wiederholen möchtest, sag einfach „Karten“.\n\n**Oder wir starten direkt mit dem Lernziel.** Dafür eine Einstiegsfrage:\n\nDer Graph einer Funktion $f$ ist achsensymmetrisch zur senkrechten Geraden $x = 3$. An der Stelle $x = 5$ hat er die Steigung $4$.\n\n**Was vermutest du: Welche Steigung hat er bei $x = 1$, und warum?**\n\nEine erste Idee reicht, auch wenn du noch unsicher bist. Wenn dir das Thema neu ist, erkläre ich es dir erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 183,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8f1fd06-785e-5d15-a8e5-7d8b36f91287"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+      "expectedStateVersion": 183,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 299,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, bei $x=1$ ist die Steigung $-4$: $x=1$ und $x=5$ liegen beide 2 Einheiten von der Achse $x=3$ entfernt, und beim Spiegeln wird aus „bergauf“ genauso steil „bergab“.",
+   "coach": [
+    "Richtig, und gut begründet. Du hast beides genannt, worauf es ankommt: Die Stellen liegen gleich weit von der Achse entfernt, und beim Spiegeln kehrt sich das Vorzeichen der Steigung um. Allgemein heißt das $f'(3+h) = -f'(3-h)$ für jeden Abstand $h$. Der Ableitungsgraph ist also punktsymmetrisch zu $(3 \\mid 0)$.\n\nJetzt ein neuer Fall, in dem du selbst vom Term ausgehst. Die Funktion ist für alle reellen Zahlen definiert:\n\n$$p(x) = 5 + (x+6)^3 - 7(x+6)$$\n\n1. Ist der Graph von $p$ bei $x = -6$ symmetrisch zu einer senkrechten Geraden oder zu einem Punkt? Gib die Gerade oder den Punkt an und begründe das für **beliebige** Abstände $h$.\n2. Welche Symmetrie hat dann der Ableitungsgraph? Begründe das damit, was die passende Spiegelung mit der Steigung macht.\n3. Was folgt daraus für die Steigung bei $x = -8$, verglichen mit der bei $x = -4$? Bestimme auch ihren Wert.\n\nVersuch es zuerst allein. Stichpunkte reichen, solange deine Begründung erkennbar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 300,
+   "conversation": 44,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1.** Punktsymmetrisch zum Punkt $(-6 \\mid 5)$.\nMit beliebigem $h$:\n$p(-6+h) = 5 + h^3 - 7h$\n$p(-6-h) = 5 + (-h)^3 - 7(-h) = 5 - h^3 + 7h$\nVon der Höhe 5 aus geht es also rechts um $h^3-7h$ nach oben und links um genauso viel nach unten. Anders gesagt: $p(-6+h) + p(-6-h) = 10 = 2\\cdot 5$.\n\n**2.** Der Ableitungsgraph ist achsensymmetrisch zur Geraden $x=-6$.\nEine Punktspiegelung ist eine Drehung um 180°. Dabei geht eine Tangente in eine parallele Tangente über, die Steigung bleibt also gleich (auch mit Vorzeichen). Deshalb gilt $p'(-6+h) = p'(-6-h)$.\n\n**3.** $-8$ und $-4$ liegen beide 2 von $-6$ entfernt, also ist $p'(-8) = p'(-4)$.\n$p'(x) = 3(x+6)^2 - 7$\n$p'(-4) = 3\\cdot 2^2 - 7 = 5$\nProbe: $p'(-8) = 3\\cdot(-2)^2 - 7 = 5$, passt.",
+   "coach": [
+    "Alle drei Teile stimmen. Du hast die Punktsymmetrie für beliebiges $h$ nachgewiesen, mit der halben Drehung erklärt, warum die Steigung gleich bleibt, und den Wert $5$ richtig bestimmt.\n\nZwei Dinge fehlen noch, bevor das Lernziel sitzt: eine Achsensymmetrie selbst nachweisen und eine vermutete Symmetrie kritisch prüfen.\n\n**a)** Gegeben ist $q(x) = (x-3)^4 - 8(x-3)^2 + 2$ für alle reellen $x$. Welche Symmetrie hat der Graph? Begründe das diesmal mit einer **Verschiebung**: Von welchem einfacheren Graphen gehst du aus, was weißt du über ihn, und was passiert beim Verschieben?\n\n**b)** Gegeben ist $r(x) = (x-2)^3 - 4(x-2) + 1$. Jemand behauptet: „$r(0) = r(4)$, also ist der Graph achsensymmetrisch zu $x = 2$.“ Hat die Person recht? Begründe, was dieses eine Wertepaar beweist und was nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 301,
+   "conversation": 44,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)** Der Graph von $q$ ist achsensymmetrisch zur Geraden $x=3$.\n\nIch gehe vom einfacheren Graphen $g(x)=x^4-8x^2+2$ aus. Er hat nur gerade Exponenten (und eine Konstante), also gilt $g(-x)=g(x)$. Damit ist er achsensymmetrisch zur y-Achse.\n\nEs ist $q(x)=g(x-3)$, der Graph von $g$ wird also um 3 nach rechts verschoben. Dabei wandert die Symmetrieachse mit, von $x=0$ nach $x=3$.\nKontrolle: $q(3+h)=g(h)=g(-h)=q(3-h)$ für jedes $h$.\n\n**b)** Die Person hat nicht recht.\n$r(0)=(-2)^3-4\\cdot(-2)+1=-8+8+1=1$\n$r(4)=2^3-4\\cdot 2+1=1$\n\nDie Werte sind also wirklich gleich. Das beweist aber nur, dass bei diesem einen Abstand $h=2$ die beiden Punkte spiegelbildlich liegen. Für Achsensymmetrie müsste $r(2+h)=r(2-h)$ für **jedes** $h$ gelten.\n\nGegenbeispiel mit $h=1$:\n$r(3)=1-4+1=-2$\n$r(1)=-1+4+1=4$\nDas ist verschieden, also ist der Graph nicht achsensymmetrisch zu $x=2$.\n\nEr ist sogar punktsymmetrisch zu $(2\\mid 1)$, denn $r(2+h)+r(2-h)=(h^3-4h+1)+(-h^3+4h+1)=2$. Dass $r(0)=r(4)$ ist, liegt nur daran, dass $h^3-4h$ bei $h=2$ gerade null ist. Beide Punkte liegen deshalb auf der Höhe 1 des Symmetriepunkts.",
+   "coach": [
+    "Alles richtig. In **a)** hast du die Symmetrie von $g$ an den geraden Exponenten erkannt, die Achse mit verschoben und das Ergebnis mit $h$ kontrolliert. In **b)** hast du sauber getrennt: Ein passendes Wertepaar beweist keine Symmetrie, ein unpassendes wie bei $h=1$ widerlegt sie. Auch deine Erklärung, warum $r(0)=r(4)$ trotzdem gilt, trifft genau.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Symmetrieeigenschaften verschobener Funktions- und Ableitungsgraphen begründen“, und es ist gespeichert.**\n\nAls Nächstes ist 1 Lernkarte dieser Einheit fällig. Danach wäre die Prüfungsaufgabe **„Die fehlende Hälfte eines Ableitungsgraphen“** dran.\n\n**Ist es okay, so weiterzumachen, oder möchtest du noch bei Fragen zur Symmetrie bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+      "expectedStateVersion": 183,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "62a1c6f2-1775-5a19-98e0-ed3dd722039f",
+      "savedMastery": 1,
+      "stateVersion": 184,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 302,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir wieder „weiter“. Dann geht es mit der Prüfungsaufgabe **„Die fehlende Hälfte eines Ableitungsgraphen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q1",
+      "expectedStateVersion": 184,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 184,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 303,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlende Hälfte eines Ableitungsgraphen\n\nDas ist eine Prüfungsaufgabe mit **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und kommentiere keine Teilergebnisse.\n\n---\n\nAlle betrachteten Funktionen sind auf der ganzen reellen Zahlengeraden differenzierbar. In den Graphen läuft die Eingabe waagerecht nach rechts.\n\n**A.** Eine Kurve hat den Term\n$$F(x)=(x+9)^4+k(x+8)^2+34(x+9)$$\nBestimme alle Werte von $k$, für die die Gerade $x=-9$ eine Symmetrieachse ist. Belege, dass deine Wahl für die ganze Kurve reicht. Welche Höhe hat die Kurve dann auf der Achse?\n\n**B.** Ein anderer Ausgangsgraph ist achsensymmetrisch zu $x=14$. Von seinem Ableitungsgraphen ist nur die linke Hälfte erhalten:\n$$m(x)=(x-14)^2+9(x-14) \\quad \\text{für } x\\le 14$$\nRekonstruiere die ganze rechte Hälfte durch einen Term und begründe die Rekonstruktion an den Steigungen. Welchen Wert hat der rekonstruierte Graph bei $x=25$?\n\n**C.** Eine dritte Kurve hat den Term\n$$g(x)=37+18(x+11)+\\frac{(x+11)^3}{3}$$\nWelche Symmetrie hat ihr Graph, und wo liegt die Mitte? Begründe das für die ganze Kurve, zum Beispiel durch Verschieben in den Ursprung. Welche Symmetrie hat dann der Graph von $g'$? Begründe auch das.\n\n**D.** Eine vierte Kurve hat die Ableitung\n$$d(x)=(x-19)^2+(x-19)\\big((x-19)^2-36\\big)$$\nJemand findet links und rechts von $19$ im Abstand sechs dieselbe Steigung und schließt auf einen Symmetriepunkt der Ausgangskurve bei dieser waagerechten Koordinate. Prüfe das angeführte Wertepaar und erkläre, warum gerade dieses Paar passt. Hat die Ausgangskurve bei $x=19$ wirklich einen Symmetriepunkt? Belege deine Antwort mit einer Rechnung. Welche Eigenschaft des Ableitungsgraphen wäre bei einer solchen Punktsymmetrie zwingend?\n\n---\n\nDu kannst deine Lösung tippen oder ein gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 185,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+      "expectedStateVersion": 185,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 186
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 186,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d8f1fd06-785e-5d15-a8e5-7d8b36f91287"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 304,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Ich setze $u=x+9$, dann ist $x+8=u-1$:\n\n$F = u^4+k(u-1)^2+34u = u^4+ku^2+(34-2k)u+k$\n\nFür die Achse $x=-9$ muss für **jedes** $h$ gelten: $F(-9+h)=F(-9-h)$. Die Differenz ist\n$F(-9+h)-F(-9-h)=2(34-2k)h$.\nSie ist nur dann für alle $h$ null, wenn $34-2k=0$, also **$k=17$**. Das ist der einzige Wert.\n\nEr reicht für die ganze Kurve: $F(-9+h)=h^4+17h^2+17=F(-9-h)$, weil nur gerade Potenzen vorkommen.\n\nHöhe auf der Achse: $F(-9)=$ **17**.\n\n**B.** Der Ausgangsgraph $f$ ist achsensymmetrisch zu $x=14$. Beim Spiegeln an einer senkrechten Geraden wird aus der Steigung $s$ die Steigung $-s$. Also gilt $f'(14+h)=-f'(14-h)$.\n\nFür $h\\ge 0$ ist $f'(14-h)=m(14-h)=h^2-9h$, also $f'(14+h)=-h^2+9h$.\n\nRechte Hälfte: **$f'(x)=-(x-14)^2+9(x-14)$ für $x\\ge 14$**\n\nKontrolle: Bei $x=14$ ergeben beide Hälften $0$. Das passt, denn auf der Achse muss $f'(14)=-f'(14)$ sein.\n\nWert bei $x=25$ ($h=11$): $-121+99=$ **$-22$**. Probe: $m(3)=121-99=22$, gespiegelt $-22$.\n\n**C.** Ich verschiebe mit $u=x+11$ und ziehe 37 ab: $G(u)=g(u-11)-37=\\frac{u^3}{3}+18u$.\n\n$G$ hat nur ungerade Potenzen, also $G(-u)=-G(u)$: punktsymmetrisch zum Ursprung. Zurückverschoben ist der Graph von $g$ **punktsymmetrisch zu $(-11\\mid 37)$**. Kontrolle: $g(-11+h)+g(-11-h)=74$ für jedes $h$.\n\nDer Graph von $g'$ ist **achsensymmetrisch zu $x=-11$**. Die Punktspiegelung ist eine Drehung um 180°, Tangenten gehen dabei in parallele Tangenten über, die Steigung bleibt also gleich. Rechnerisch: $g'(x)=18+(x+11)^2$, also $g'(-11+h)=18+h^2=g'(-11-h)$.\n\n**D.** Mit $u=x-19$ ist $d=u^2+u(u^2-36)$.\n\nWertepaar:\n$d(25)=36+6\\cdot 0=36$\n$d(13)=36+(-6)\\cdot 0=36$\nDie Steigungen sind also gleich. Das passt, weil bei $u=\\pm6$ die Klammer $u^2-36$ null ist. Dann bleibt nur $u^2$ übrig, und das ist für $+6$ und $-6$ gleich.\n\nBei einer Punktsymmetrie der Ausgangskurve mit Mitte bei $x=19$ **müsste** der Ableitungsgraph achsensymmetrisch zu $x=19$ sein, also $d(19+h)=d(19-h)$ für jedes $h$ (halbe Drehung, Steigung bleibt gleich).\n\nTest mit $h=1$:\n$d(20)=1+1\\cdot(-35)=-34$\n$d(18)=1+(-1)\\cdot(-35)=36$\n\nDas ist verschieden. Die Ausgangskurve hat also bei $x=19$ **keinen** Symmetriepunkt, egal auf welcher Höhe. Allgemein ist $d(19+h)-d(19-h)=2h(h^2-36)$, das ist nur für $h=0$ und $h=\\pm6$ null. Ein passendes Paar beweist deshalb nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du „Die fehlende Hälfte eines Ableitungsgraphen“, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | $k=17$ als einzigen Wert aus dem Vergleich gespiegelter Stellen bestimmt, für die ganze Kurve belegt, Höhe $17$ angegeben. |\n| **B** | 3/3 | Den Vorzeichenwechsel der Steigungen begründet, die rechte Hälfte $-(x-14)^2+9(x-14)$ rekonstruiert, Wert $-22$. |\n| **C** | 3/3 | Punktsymmetrie um $(-11\\mid 37)$ durch Verschieben in den Ursprung begründet, Achsensymmetrie von $g'$ erklärt. |\n| **D** | 3/3 | Erklärt, warum das Paar bei Abstand $6$ passt, und den Symmetriepunkt mit dem Gegenbeispiel bei $h=1$ widerlegt. |\n\n**Vergleich mit der Musterlösung:**\n- **A:** Sie vergleicht direkt $F(-9+h)$ mit $F(-9-h)$ und erhält als Differenz $(68-4k)h$. Das ist dasselbe wie dein $2(34-2k)h$. Deine Substitution $u=x+9$ macht die Rechnung übersichtlich.\n- **B bis D:** Die Wege stimmen im Kern mit deinen überein. Stark ist in D deine allgemeine Differenz $2h(h^2-36)$: Sie zeigt auf einen Blick, bei welchen Abständen die Steigungen zufällig übereinstimmen.\n\nAls Nächstes wäre **„Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen“** dran.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+      "expectedStateVersion": 186,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fdcd6e5-26db-5af8-a586-eee98fbc8a7e",
+      "savedMastery": 1,
+      "stateVersion": 187,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d8f1fd06-785e-5d15-a8e5-7d8b36f91287"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 305,
+   "conversation": 44,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zusammengesetzte Funktionen für quantifizierbare Zusammenhänge nutzen\n\nZum Einstieg eine Situation, in der zwei Zusammenhänge hintereinandergeschaltet sind:\n\nEine Wandergruppe startet auf $600\\,\\text{m}$ Höhe und steigt gleichmäßig um $300$ Höhenmeter pro Stunde. Ihre Höhe in Metern nach $t$ Stunden ist\n$$H(t)=600+300t$$\n\nDie Lufttemperatur in Grad Celsius hängt im Modell von der Höhe $h$ in Metern ab:\n$$T(h)=18-0{,}006\\,(h-600)$$\n\n**Was glaubst du:**\n1. Wie findest du die Temperatur, die die Gruppe nach $2$ Stunden erlebt?\n2. Welche der beiden Funktionen ist dabei die **innere** und welche die **äußere**, und was bedeuten sie hier?\n3. Warum wäre es falsch, einfach $T(2)$ auszurechnen?\n\nEine erste Idee reicht. Wenn dir Verkettungen noch neu sind, erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "expectedStateVersion": 187,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 188
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 188,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9634bfe1-39ea-5428-a042-c3f970f811a3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+      "expectedStateVersion": 188,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8f1fd06-785e-5d15-a8e5-7d8b36f91287",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2.1
+   }
+  }
+ ]
+}

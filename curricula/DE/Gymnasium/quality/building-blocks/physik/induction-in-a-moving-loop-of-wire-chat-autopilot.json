@@ -1,0 +1,916 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "35f82ec5-18ec-5260-a442-57c5ce42cb04",
+ "label": "induction-in-a-moving-loop-of-wire",
+ "title": "Induktion an einer bewegten Leiterschleife",
+ "taskId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+ "contentSha256": "sha256:6f50afdf4908a92ca2cac130b877202b4eb0cfd87f92cce6904c55348ca0db1a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:362d873780a5a68bd90a8e464ade1288ffab63b82535e5de0a2e9123bd5f0d20"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 21,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 10,
+  "sequence": [
+   "induction-in-a-moving-loop-of-wire",
+   "induced-emf-and-lenz-s-law",
+   "the-period-of-a-mass-on-a-spring",
+   "elastic-potential-energy-and-the-motion-of-a-trolley-on-a-spring",
+   "energy-transfers-in-an-oscillating-circuit",
+   "how-a-wave-travels",
+   "wavefronts-at-boundaries-and-openings",
+   "destructive-interference-and-standing-waves",
+   "the-electromagnetic-spectrum",
+   "linear-polarisation-of-light"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q2-gk/autopilot/walk-autopilot-transcript-107.json",
+   "finalSha256": "sha256:64cc6fa41e17328d1ea65891a8adab5623e199c1f31cdaa50600969fffc8a93e",
+   "sha256": "sha256:2e0d74e7fb623d0123f1eca3e26dad86dce1ab20b5d859946a0d2c68cc569d0c",
+   "bytes": 332163,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 113,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8a0a1b307874ada9a42b0372b6b03bad975384a21eb9bcc2998b5f66b33d68cd",
+    "rubricRevision": "sha256:bf389b462338254f3f7b80304d1fe231c9a5fbe54912f4f6424e6aee8bf17038",
+    "fingerprint": "sha256:b7b820ef9d775e7e9698013982a6cc268d69f4fdf3965972e8e7a5349a010f42",
+    "passedAt": "2026-12-25T17:46:33.436612Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8a0a1b307874ada9a42b0372b6b03bad975384a21eb9bcc2998b5f66b33d68cd",
+    "rubricRevision": "sha256:bf389b462338254f3f7b80304d1fe231c9a5fbe54912f4f6424e6aee8bf17038",
+    "fingerprint": "sha256:b7b820ef9d775e7e9698013982a6cc268d69f4fdf3965972e8e7a5349a010f42",
+    "passedAt": "2026-12-25T17:46:33.436612Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+   "toTitle": "Induktionsgesetz und Lenz’sche Regel",
+   "to": {
+    "block": "induced-emf-and-lenz-s-law",
+    "unitId": "0b6d4e54-71bc-53a1-9707-87d72e6b8fcb"
+   },
+   "turn": 11,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 11,
+   "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:44:05.679Z",
+   "endedAt": "2026-12-25T17:44:48.836Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:44:49.302Z",
+   "endedAt": "2026-12-25T17:46:38.677Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a522c8c0-f3a4-5568-acae-3010ed9feb87": "Bewegungsinduktion und Ladungstrennung",
+  "1a037489-3c95-540b-8cae-0acd360358ee": "Induktion durch Änderung des magnetischen Flusses",
+  "34a29345-a502-5818-8cbe-c3c92b91a7c9": "Was verrät die Spannung am Kupferrahmen?",
+  "eb1ea150-ec6c-5000-bce3-f46c820dccf8": "Induktionsgesetz und Lenz’sche Regel",
+  "d03f1cb6-c224-53db-ad91-76cc7827978d": "Harmonische Schwingung verstehen",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2"
+ },
+ "cost": {
+  "coachUsd": 0.4922,
+  "learnerUsd": 0.0867,
+  "totalUsd": 0.5789
+ },
+ "startedAt": "2026-12-25T17:44:05.679Z",
+ "finishedAt": "2026-12-25T17:46:38.677Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Bewegungsinduktion und Ladungstrennung**\n\nDie Frage dahinter: Wie kann ein Stück Metall zur Spannungsquelle werden, nur weil du es durch ein Magnetfeld bewegst? Die Lorentzkraft auf freie Ladungen, die du dafür brauchst, hast du schon nachgewiesen.\n\n**Stell dir Folgendes vor:**\nDu schaust von vorn auf ein Blatt. Darauf liegt **waagerecht** ein blanker Metallstab, beide Enden sind frei. Du bewegst ihn auf dem Blatt **nach oben**. Ein homogenes Magnetfeld zeigt **in das Blatt hinein**.\n\n**Was passiert deiner Meinung nach mit den frei beweglichen Elektronen im Stab, und was folgt daraus für die beiden Enden?**\n\nEine erste Vermutung reicht, sie muss nicht perfekt sein. Wenn dir das Thema noch neu ist, sag einfach „erklär's mir“, dann gehen wir es gemeinsam Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d03f1cb6-c224-53db-ad91-76cc7827978d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Lorentzkraft schiebt die Elektronen im Stab nach rechts: Ein positives Teilchen würde nach der Drei-Finger-Regel nach links gedrückt, Elektronen also in die Gegenrichtung. Dann wird das rechte Ende negativ und das linke positiv, und zwischen den Enden entsteht eine Spannung.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Du hast die Regel für positive Ladung angewendet, für das Elektron umgedreht und daraus die Polung abgeleitet: rechts Minuspol, links Pluspol.\n\nJetzt drehen wir den Spieß um, mit einer neuen Situation:\n\nDu schaust wieder von vorn auf das Blatt. Ein offener Messingstab steht diesmal **senkrecht**. Das Magnetfeld zeigt **in das Blatt hinein**. Der Stab fährt in der Blattebene quer zu seiner Länge, und **am oberen Ende sammeln sich Elektronen**.\n\n1. **In welche Richtung fährt der Stab?** Wie kommst du darauf?\n2. Er fährt gleichmäßig weiter. **Warum wächst die Spannung trotzdem nicht immer weiter an?** Erkläre es mit den Kräften, die auf ein einzelnes Elektron im Stab wirken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Der Stab fährt nach links.**\nOben sammeln sich Elektronen, also wirkt die Lorentzkraft auf sie nach oben. Ein positives Teilchen würde dann nach unten gedrückt. Bei der Drei-Finger-Regel (rechte Hand) zeigt der Zeigefinger (B) ins Blatt und der Mittelfinger (Kraft) nach unten. Der Daumen (Bewegung positiver Ladung) zeigt dann nach links.\nKontrolle: Würde der Stab nach rechts fahren, ginge die Kraft auf positive Ladung nach oben und die Elektronen wanderten nach unten. Das passt nicht, also stimmt links.\n\n**2. Warum die Spannung nicht immer weiter wächst:**\nDurch die Verschiebung wird das obere Ende negativ und das untere positiv. Dadurch entsteht im Stab ein elektrisches Feld. Auf ein einzelnes Elektron wirken dann zwei Kräfte:\n- die Lorentzkraft F_L = e·v·B nach oben,\n- die elektrische Kraft F_el = e·E nach unten, weil das Elektron vom negativen oberen Ende abgestoßen und vom positiven unteren angezogen wird.\n\nJe mehr Elektronen oben sind, desto größer wird E und damit F_el. F_L bleibt bei gleichmäßiger Fahrt gleich. Sobald beide Kräfte gleich groß sind, ist die resultierende Kraft null und es wandern keine weiteren Elektronen mehr nach oben:\n\ne·E = e·v·B, also E = v·B\n\nMit U = E·l (l ist die Länge des Stabs) folgt U = B·v·l. Die Spannung bleibt also konstant, solange v gleich bleibt. Von den Einheiten her passt das: T · m/s · m = V.",
+   "coach": [
+    "**Beides stimmt vollständig.** Die Richtung hast du sauber zurückgeschlossen und mit der Gegenprobe abgesichert. Beim Kräftegleichgewicht hast du alles Wesentliche genannt, und U = B·v·l samt Einheitenprobe ist sogar mehr, als verlangt war.\n\nEin Fall fehlt noch:\n\nDerselbe Messingstab ist anfangs neutral und steht wieder senkrecht auf dem Blatt, das Magnetfeld zeigt weiterhin in das Blatt hinein. Jetzt bewegst du den Stab aber **senkrecht vom Blatt weg nach hinten**, also in die Blickrichtung. Dabei bleibt er aufrecht.\n\n**Entsteht zwischen seinen Enden eine Spannung? Begründe es mit dem, was mit einem Leitungselektron passiert.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Nein, es entsteht keine Spannung.**\n\nEin Leitungselektron bewegt sich mit dem Stab nach hinten, also **parallel zum Magnetfeld**, das ja auch ins Blatt zeigt. Die Lorentzkraft wirkt nur, wenn es eine Geschwindigkeitskomponente senkrecht zum Feld gibt: F_L = e·v·B·sin α. Hier ist α = 0°, also sin α = 0 und damit F_L = 0.\n\nDie Elektronen werden deshalb zu keinem Ende hin verschoben. Der Stab bleibt überall neutral, es baut sich kein elektrisches Feld auf, und U = 0, egal wie schnell ich ihn bewege.",
+   "coach": [
+    "**Richtig, und damit ist auch der letzte Fall geklärt.** Entscheidend ist nicht, dass sich der Stab bewegt, sondern dass er sich **quer zu den Feldlinien** bewegt. Bei Bewegung parallel zum Feld ist F_L = 0, also werden keine Ladungen getrennt.\n\n**„Bewegungsinduktion und Ladungstrennung“ hast du aus meiner Sicht sicher drauf, das ist jetzt als gemeistert gespeichert.** Du hast gezeigt:\n- wie die Lorentzkraft die Ladungen trennt und so eine Spannung entsteht,\n- wie man aus der Polung auf die Bewegungsrichtung zurückschließt,\n- warum die Spannung durch das Kräftegleichgewicht nicht weiter wächst,\n- wann gar keine Spannung entsteht.\n\nAls Nächstes käme **„Induktion durch Änderung des magnetischen Flusses“**. Dort geht es darum, wie man Induktion auch dann erklärt, wenn man nicht nur auf einen bewegten Stab schaut, sondern auf eine ganze Leiterschleife.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Bewegungsinduktion und Ladungstrennung“ ist gespeichert, das war starke Arbeit.\n\nWenn du weitermachen möchtest, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/), denn die jetzige Lernsitzung gilt nur 24 Stunden. Schöne Weihnachtstage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Induktion durch Änderung des magnetischen Flusses\n\nDie Bewegungsinduktion kennst du schon: Ladungen im bewegten Leiter werden getrennt. Jetzt suchen wir eine allgemeinere Regel dafür, wann in einer Leiterschleife eine Spannung entsteht.\n\nDazu brauchen wir den **magnetischen Fluss**. Er beschreibt, wie stark ein Magnetfeld eine Fläche durchsetzt. In einem homogenen Feld gilt:\n\n$$\\Phi = B \\cdot A \\cdot \\cos(\\alpha)$$\n\n- $B$ ist die magnetische Flussdichte, also die Stärke des Feldes.\n- $A$ ist die von der Schleife aufgespannte Fläche im Feld.\n- $\\alpha$ ist der Winkel zwischen der Feldrichtung und der **Flächennormalen**, einer Richtung senkrecht zur Schleifenfläche.\n\nSteht die Schleife quer zum Feld, sodass die Normale in Feldrichtung zeigt, ist der Fluss maximal. Liegt das Feld in der Schleifenebene, ist er null.\n\n**Was vermutest du?** Eine Schleife liegt vollständig und ruhend in einem homogenen Magnetfeld, die Normale zeigt in Feldrichtung. Nun wird das Feld gleichmäßig stärker, während sich die Schleife nicht bewegt. Entsteht eine Spannung? Begründe mit der Formel, so gut du kannst.\n\nEine erste Idee genügt. Wenn dir etwas unklar ist, erkläre ich es dir an einem Beispiel. Falls du zu diesem Ziel schon Aufgaben gelöst hast, schreib mir auch kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d03f1cb6-c224-53db-ad91-76cc7827978d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich vermute, dass eine Spannung entsteht: Fläche und Winkel bleiben gleich (cos 0° = 1), aber B wird größer, also ändert sich der Fluss Φ = B·A mit der Zeit. Ich denke, es kommt auf diese Änderung an, obwohl sich nichts bewegt und deshalb meine Erklärung mit der Ladungstrennung durch Bewegung hier nicht passt.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** $A$ und $\\alpha$ bleiben gleich, $B$ wächst, also ändert sich $\\Phi$, und es entsteht eine Induktionsspannung.\n\nAuch dein Einwand stimmt: In der ruhenden Schleife gibt es keine Bewegung, die die Ladungen trennen könnte. Trotzdem werden sie angetrieben, denn ein sich änderndes Magnetfeld erzeugt ein elektrisches Feld. Die Regel mit der Flussänderung deckt beide Fälle ab.\n\nJetzt kommt der Winkel ins Spiel:\n\n**Das gekippte Drahtfenster**\n\nIn einer Werkstatt steht ein ebenes Drahtrechteck der Fläche $0{,}018\\,\\mathrm{m^2}$ vollständig in einem homogenen Feld von $0{,}065\\,\\mathrm T$. Von vorn gesehen zeigt das Feld ins Blatt. Zur gewählten Normalen beträgt der Winkel zunächst $45^\\circ$, dann nach dem Kippen $135^\\circ$. Es gilt $\\cos(45^\\circ)\\approx0{,}707$ und $\\cos(135^\\circ)\\approx-0{,}707$.\n\n1. Berechne beide Flüsse.\n2. Jemand erwartet wegen gleicher Flussbeträge während der gleichmäßigen Kippbewegung durchgehend keine Spannung. Prüfe das.\n3. Sage voraus, was beim anschließenden Festhalten geschieht, und begründe es."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Flüsse**\n\nB · A = 0,065 T · 0,018 m² = 0,00117 Wb\n\n- bei 45°: Φ₁ = 0,00117 Wb · 0,707 ≈ **+8,3 · 10⁻⁴ Wb**\n- bei 135°: Φ₂ = 0,00117 Wb · (−0,707) ≈ **−8,3 · 10⁻⁴ Wb**\n\n**2. Während des Kippens**\n\nDie Erwartung stimmt nicht. Die Beträge sind nur am Anfang und am Ende gleich, die Vorzeichen aber verschieden. Der Fluss ändert sich um ΔΦ = Φ₂ − Φ₁ ≈ −1,65 · 10⁻³ Wb. Dazwischen nimmt er ständig ab und ist bei 90° null. Weil er sich ändert, entsteht während des Kippens eine Spannung.\n\nIch denke, sie ist aber nicht konstant: Auch wenn sich der Winkel gleichmäßig ändert, ändert sich cos α nicht gleichmäßig, sondern bei 90° am schnellsten. Dort müsste die Spannung also am größten sein, obwohl der Fluss gerade null ist.\n\n**3. Festhalten**\n\nDann bleiben B, A und α konstant. Der Fluss bleibt bei etwa −8,3 · 10⁻⁴ Wb und ändert sich nicht, also ist die Spannung null. Dass der Fluss nicht null ist, spielt dafür keine Rolle.",
+   "coach": [
+    "**Alles richtig.** Du hast die Vorzeichen beachtet und die Spannung an die Änderung des Flusses geknüpft, nicht an seinen Wert. Auch deine Zusatzüberlegung stimmt: Bei gleichmäßiger Drehung ändert sich der Fluss bei 90° am schnellsten, dort ist die Spannung am größten, obwohl $\\Phi = 0$ ist.\n\nEin Fall fehlt noch, außerdem ein Detail beim Winkel. Beides steckt in dieser Aufgabe:\n\n**Die Schleife am Feldrand**\n\n**a)** Eine ebene Leiterschleife mit $A = 0{,}020\\,\\mathrm{m^2}$ liegt vollständig in einem homogenen Feld mit $B = 0{,}050\\,\\mathrm T$. Die **Schleifenebene** bildet mit der Feldrichtung einen Winkel von $60^\\circ$. Die Normale ist so gewählt, dass der Fluss positiv ist. Berechne $\\Phi$.\n\n**b)** Nun liegt eine rechteckige Schleife flach in der Blattebene. Ein homogenes Feld zeigt ins Blatt, aber nur links von einer geraden, senkrecht verlaufenden Grenze. Die Schleife beginnt ganz im Feld und gleitet gleichmäßig und ohne Halt nach rechts, bis sie ganz außerhalb ist.\n\nEntsteht eine Spannung, solange sie\n- noch ganz im Feld ist,\n- die Grenze überquert,\n- ganz außerhalb ist?\n\nBegründe jede Antwort mit dem Fluss und sage, welche Größe sich gegebenenfalls ändert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Fluss**\n\nDie 60° sind hier der Winkel zwischen **Schleifenebene** und Feld, nicht zur Normalen. Die Normale steht senkrecht auf der Ebene, also ist α = 90° − 60° = 30°.\n\nΦ = B · A · cos α = 0,050 T · 0,020 m² · cos 30° = 0,0010 Wb · 0,866 ≈ **8,7 · 10⁻⁴ Wb**\n\nKurze Prüfung: Der Wert ist kleiner als das Maximum von 1,0 · 10⁻³ Wb. Weil die Ebene eher steil zum Feld steht, passt es, dass er nah am Maximum liegt.\n\n**b) Schleife am Feldrand** (Normale ins Blatt gewählt, also α = 0°)\n\n- **Ganz im Feld:** Keine Spannung. B, die vom Feld durchsetzte Fläche und α bleiben gleich, also ist Φ = B · A konstant, obwohl sich die Schleife bewegt.\n- **Beim Überqueren der Grenze:** Es entsteht eine Spannung. B (links) und α bleiben gleich, aber der Teil der Schleifenfläche, der im Feld liegt, wird kleiner. Damit nimmt Φ = B · A_im Feld ab. Weil die Schleife rechteckig ist und gleichmäßig gleitet, nimmt die Fläche gleichmäßig ab. Die Spannung müsste hier also konstant sein.\n- **Ganz außerhalb:** Keine Spannung. Φ = 0 und bleibt null.\n\nBeim Überqueren passt auch meine alte Erklärung: Nur die linke Seite ist dann noch im Feld und bewegt sich, dort werden die Ladungen getrennt. Ganz im Feld passiert das links und rechts gleichermaßen, und die beiden Spannungen heben sich in der Schleife auf.",
+   "coach": [
+    "**Sehr gut, beides stimmt.** Du hast den Winkel zur Ebene richtig in den Winkel zur Normalen umgerechnet. Am Feldrand hast du erkannt, dass sich nur beim Überqueren die Fläche im Feld ändert, obwohl sich die Schleife die ganze Zeit bewegt. Auch die Verbindung zur Ladungstrennung passt.\n\n**„Induktion durch Änderung des magnetischen Flusses“ hast du damit gemeistert, und das ist gespeichert.** Du hast die Änderung über $B$, $A$ und $\\alpha$ selbst erklärt und den Fluss mit Vorzeichen berechnet.\n\nAls Nächstes steht **1 fällige Karteikarte** aus dieser Einheit an. Danach kannst du dein nächstes Lernziel wählen, zum Beispiel „Induktionsgesetz und Lenz’sche Regel“. Damit berechnest du, wie groß die Spannung ist und in welche Richtung der Strom fließt.\n\n**Wollen wir mit der Karte weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a037489-3c95-540b-8cae-0acd360358ee",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "34a29345-a502-5818-8cbe-c3c92b91a7c9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit ist **1 Karteikarte** fällig. Übe sie in der Kartenansicht und schreib danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "physics-q2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt, als Nächstes kommt eine Prüfungsaufgabe. Hier ist sie vollständig.\n\nDein aktives Lernziel: Was verrät die Spannung am Kupferrahmen?\n\nDas läuft wie eine schriftliche Arbeit: Bearbeite **alle vier Teile selbstständig** und gib sie **in einer Nachricht gemeinsam** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Zwischenergebnisse. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nDu blickst von vorn auf einen rechteckigen Kupferrahmen, rechts und oben wie auf dem Blatt. Im Feldbereich zeigt das homogene Feld ins Blatt, außerhalb ist das Feld null.\n\n**A.** Ein einzelner senkrechter Stab mit freien Enden fährt im Feld nach rechts, sein markiertes Ende liegt oben. Wechselt die Marke den Pol, wenn der Stab für einen zweiten Lauf umgedreht wird, also mit der Marke unten nach links fährt? Begründe die Polung der Marke in beiden Läufen. Gehe darauf ein, wo sich Elektronen sammeln und weshalb die Spannung bei gleichförmiger Fahrt einen festen Wert annimmt.\n\n**B.** Der ganze Rahmen mit Innenfläche $0{,}023\\,\\mathrm{m^2}$ ruht vollständig in einem Feld von $0{,}074\\,\\mathrm T$. Die Rahmenebene schließt mit dem Feld $38^\\circ$ ein. Die gewählte Normale weist schräg ins Blatt hinein. Welchen vorzeichenbehafteten Fluss würdest du ins Prüfblatt eintragen? Begründe die Winkelwahl. Nutze $\\cos(38^\\circ)\\approx0{,}788$ und $\\cos(52^\\circ)\\approx0{,}616$.\n\n**C.** Für eine Fahrt liegt der Rahmen parallel zum Blatt, anfangs halb im Feld. Das Feld liegt rechts einer geraden senkrechten Grenze und reicht beliebig weit nach rechts. Der Rahmen kann nur waagerecht gleiten. An einer schmalen Unterbrechung misst ein mitfahrendes ideales Voltmeter die Umlaufspannung. Seine Polung ist so gewählt, dass eine wachsende Fläche im Feld einen positiven Ausschlag ergibt. Das Signal ist erst positiv, dann eine Weile null, dann negativ. Während der Nullanzeige war der Rahmen unterwegs, ohne an der Grenze zu warten. Rekonstruiere Lage und Bewegung in den drei Abschnitten. Später steht der Rahmen still und ganz im Feld, und das Feld wird abgeschaltet. Zeigt das Voltmeter dabei etwas an? Begründe.\n\n**D.** Zur Kontrolle fährt der Rahmen in der Blattebene ohne Drehung nach links, einmal ganz in einem schwächeren, einmal ganz in einem stärkeren homogenen Feld. Er fährt beide Male gleichförmig und gleich schnell. Beide Felder zeigen ins Blatt. Ein Mechaniker erwartet nur im stärkeren Feld eine bleibende Umlaufspannung. Prüfe das anhand der beiden senkrechten Querstücke und gib die Polung eines einzelnen senkrechten Stabs an, der im stärkeren Feld genauso fährt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "34a29345-a502-5818-8cbe-c3c92b91a7c9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "34a29345-a502-5818-8cbe-c3c92b91a7c9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eb1ea150-ec6c-5000-bce3-f46c820dccf8"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zu allen vier Teilen**\n\n**A. Einzelner Stab**\n\nAuf bewegte Ladungen wirkt die Lorentzkraft. Elektronen sind negativ, die Kraft auf sie zeigt also entgegen v × B.\n\n- **Lauf 1** (nach rechts, Feld ins Blatt, Marke oben): v × B zeigt nach oben, die Kraft auf Elektronen nach unten. Die Elektronen sammeln sich unten. Die **Marke oben ist der Pluspol**.\n- **Lauf 2** (nach links, Marke unten): v × B zeigt nach unten, die Elektronen sammeln sich oben. Unten bleibt Elektronenmangel, die **Marke ist wieder der Pluspol**.\n\nDie Marke wechselt den Pol also nicht. Die Bewegungsrichtung und die Lage des Stabs werden beide umgekehrt, und das hebt sich auf.\n\n**Fester Wert:** Durch die getrennten Ladungen entsteht im Stab ein elektrisches Feld, das die Elektronen zurücktreibt. Sie verschieben sich nur so lange, bis elektrische Kraft und Lorentzkraft gleich groß sind: e · E = e · v · B. Mit der Stablänge L ist dann U = E · L = B · L · v. Bei gleichbleibendem v, B und L ist U konstant.\n\n**B. Fluss**\n\nDie 38° liegen zwischen Rahmen**ebene** und Feld. Gebraucht wird der Winkel zwischen Normale und Feld: α = 90° − 38° = 52°. Die Normale weist schräg ins Blatt, also in Richtung des Feldes. Deshalb ist der Fluss positiv.\n\nΦ = B · A · cos 52° = 0,074 T · 0,023 m² · 0,616 = 0,001702 Wb · 0,616 ≈ **+1,05 · 10⁻³ Wb**\n\n**C. Rekonstruktion**\n\nDie Spannung entsteht hier nur, wenn sich die Fläche im Feld ändert, denn B und α sind während der Fahrt fest.\n\n1. **Positiv:** Die Fläche im Feld wächst. Der Rahmen liegt anfangs halb im Feld und fährt **nach rechts** hinein, über die Grenze.\n2. **Null:** Die Fläche im Feld bleibt gleich, obwohl er fährt. Er ist also **ganz im Feld**. Irgendwann in diesem Abschnitt muss er umkehren.\n3. **Negativ:** Die Fläche im Feld nimmt ab. Er fährt **nach links** und überquert die Grenze wieder nach außen.\n\nGanz außerhalb kann die Nullphase nicht gewesen sein, weil er nach dem ersten Abschnitt im Feld ist und das Feld nach rechts nicht endet.\n\n**Abschalten:** Ja, das Voltmeter zeigt während des Abschaltens etwas an, obwohl der Rahmen ruht. B sinkt auf null, also ändert sich Φ = B · A. Der Fluss nimmt ab, wie beim Verkleinern der Fläche, deshalb ist der Ausschlag **negativ**. Sobald das Feld ganz weg ist, ist die Anzeige wieder null.\n\n**D. Kontrollfahrt**\n\nDer Mechaniker hat nicht recht: Die Umlaufspannung ist **in beiden Feldern null**.\n\nBei Fahrt nach links zeigt v × B nach unten. In beiden senkrechten Querstücken wird also das untere Ende positiv und das obere negativ, jeweils mit U = B · L · v. Beide Stücke sind gleich lang, gleich schnell und im gleichen Feld. Beim Umlauf um den Rahmen wirken die zwei Spannungen gegeneinander und heben sich auf. Im stärkeren Feld ist jede einzelne größer, die Differenz bleibt aber null.\n\nKontrolle mit dem Fluss: Der Rahmen ist ganz im homogenen Feld, B, A und α sind konstant, also ändert sich Φ nicht.\n\n**Einzelner Stab** im stärkeren Feld: **unten Plus, oben Minus** (Elektronen sammeln sich oben). Die Spannung U = B · L · v bleibt bestehen und ist größer als im schwächeren Feld.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Was verrät die Spannung am Kupferrahmen?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Einzelner Stab | 3 / 3 | Die Marke bleibt in beiden Läufen Pluspol, begründet über die Kraft auf die Elektronen. Den festen Wert erklärst du mit dem Gleichgewicht von elektrischer und magnetischer Kraft. |\n| **B** Fluss | 3 / 3 | Du hast den richtigen Winkel zur Normalen (52°) gewählt und Vorzeichen und Einheit angegeben: $+1{,}05\\cdot10^{-3}\\,\\mathrm{Wb}$. |\n| **C** Rekonstruktion | 3 / 3 | Eintritt, Fahrt ganz im Feld mit Umkehr, Austritt. Beim Abschalten hast du den Ausschlag mit dem sinkenden Fluss begründet. |\n| **D** Kontrollfahrt | 3 / 3 | Die Umlaufspannung ist in beiden Feldern null, weil sich die Querstücke aufheben. Die Polung des einzelnen Stabs stimmt. |\n\n**Zum Lösungsweg:** Die Musterlösung geht denselben Weg wie du. Du hast zusätzlich $U = B \\cdot L \\cdot v$ hergeleitet, das negative Vorzeichen beim Abschalten bestimmt und D mit dem Fluss gegengeprüft.\n\nDas Muster dahinter: **In einem einzelnen bewegten Stab kann eine Spannung bestehen, obwohl die Umlaufspannung des ganzen Rahmens null ist.** Für den Rahmen zählt nur, ob sich $\\Phi$ ändert.\n\nAls Nächstes folgt **„Induktionsgesetz und Lenz’sche Regel“**. Dort berechnest du, wie groß die Induktionsspannung ist und in welche Richtung der Strom fließt.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "34a29345-a502-5818-8cbe-c3c92b91a7c9",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 15.3
+   }
+  }
+ ]
+}

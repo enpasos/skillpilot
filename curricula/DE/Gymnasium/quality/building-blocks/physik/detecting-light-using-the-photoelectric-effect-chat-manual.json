@@ -1,0 +1,1475 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "83fd32ac-0985-51ac-aec0-028d0d65df31",
+ "label": "detecting-light-using-the-photoelectric-effect",
+ "title": "Lichtnachweis mit dem Fotoeffekt",
+ "taskId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+ "contentSha256": "sha256:02792b2e3ebf16b31c10b40a1d4634bd5e23683eeff501ef95862d3d32acb998",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:221758bef1f06b68a115fda6e1c660808142fbb81a74625e7ce12cbce33d6c7e",
+   "sha256": "sha256:db38a89d7e4bb5427898b23e62e0328ff4f777b32d72a94e51478f420732b6d4",
+   "bytes": 409939,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 65,
+   "firstGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+     "completed": true,
+     "turn": 67,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+     "completed": true,
+     "turn": 70,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5476480f-7ff2-529f-aade-968198c782a9",
+     "completed": true,
+     "turn": 75,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+     "completed": true,
+     "turn": 79,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 11,
+   "stoppedAtGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:02be0251ff8b4b69464d052c915fab2210fe7579b0ac5de4ec418bb801f16368",
+    "rubricRevision": "sha256:8fec4aa89179a74aa5364e94e16447ebdf24da8db14e794348720c571383e349",
+    "fingerprint": "sha256:75ef5e70dad965ef401c9e2a7746d3aca5d622449b2fa5dc502f193e7ac049b4",
+    "passedAt": "2026-12-25T18:56:43.674341Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 80,
+   "taskCoverage": 0.976,
+   "handedInTurn": 81,
+   "evaluatedInTurn": 81,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 81,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 81,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:02be0251ff8b4b69464d052c915fab2210fe7579b0ac5de4ec418bb801f16368",
+    "rubricRevision": "sha256:8fec4aa89179a74aa5364e94e16447ebdf24da8db14e794348720c571383e349",
+    "fingerprint": "sha256:75ef5e70dad965ef401c9e2a7746d3aca5d622449b2fa5dc502f193e7ac049b4",
+    "passedAt": "2026-12-25T18:56:43.674341Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+   "toTitle": "Gemeinsame Messergebnisse verschränkter Paare mit lokalen Modellen vergleichen",
+   "to": {
+    "block": "entangled-pairs-and-local-models",
+    "unitId": "c9f3a6ea-6ddf-5589-bda6-83e1eac8ad40"
+   },
+   "turn": 82,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 69,
+   "goalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "5476480f-7ff2-529f-aade-968198c782a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 77,
+   "goalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:52:53.696Z",
+   "endedAt": "2026-12-25T18:54:28.044Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:54:28.776Z",
+   "endedAt": "2026-12-25T18:57:04.950Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f": "Fotoeffekt und Einstein-Deutung",
+  "28f6a324-5f5e-5771-91d2-c007f6c275aa": "Methode: Naturkonstanten bestimmen (Linearisierung)",
+  "5476480f-7ff2-529f-aade-968198c782a9": "Fotoeffekt-Daten auswerten",
+  "d81576e9-0320-5a90-8a1d-cd824981f2f6": "Verantwortung naturwissenschaftlicher Forschung reflektieren",
+  "2b778a39-b404-55d4-a242-6e7db3c693d2": "Lichtnachweis mit dem Fotoeffekt",
+  "b9fcbad4-a855-54b7-8017-4caac1e2ffb7": "Gemeinsame Messergebnisse verschränkter Paare mit lokalen Modellen vergleichen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "904670af-8e4c-543e-bc9b-e6248d87a10d": "Emission, Absorption und Linienspektren"
+ },
+ "cost": {
+  "coachUsd": 0.9527,
+  "learnerUsd": 0.158,
+  "totalUsd": 1.1107
+ },
+ "startedAt": "2026-12-25T18:52:53.696Z",
+ "finishedAt": "2026-12-25T18:57:04.950Z",
+ "transcript": [
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fotoeffekt und Einstein-Deutung\n\nBisher ging es darum, was Messungen und Modelle aussagen. Jetzt kommt ein Experiment, bei dem das klassische Wellenbild an seine Grenze stößt.\n\nIm Museumslabor fällt Licht auf eine Magnesiumplatte im Vakuum. Ein Messgerät zeigt an, ob Elektronen die Metalloberfläche verlassen, und wenn ja, wie viel Bewegungsenergie die schnellsten haben. Dabei beobachtet man:\n\n- **Rotes Licht**, auch sehr helles und lange eingestrahlt, löst keine Elektronen aus.\n- **Ultraviolettes Licht**, auch sehr schwaches, löst Elektronen aus.\n\n**Womit hättest du gerechnet, wenn Licht nur eine klassische Welle wäre, die ihre Energie stetig an die Elektronen abgibt? Und was könnte den Befund stattdessen erklären?**\n\nEine erste Idee in eigenen Worten genügt. Falls du den Fotoeffekt und Einsteins Deutung lieber zuerst an einem Beispiel erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d81576e9-0320-5a90-8a1d-cd824981f2f6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fotoeffekt und Einstein-Deutung\n\nStell dir ein Museumslabor vor: Eine Magnesiumplatte liegt im Vakuum, und durch ein Fenster fällt Licht darauf. Unter bestimmten Bedingungen treten Elektronen aus der Metalloberfläche aus. Das ist der **äußere Fotoeffekt**, und damit kann man Licht nachweisen.\n\nDabei zeigt sich etwas Merkwürdiges:\n\n- **Ultraviolettes Licht** (310 nm) löst Elektronen aus, auch wenn es schwach ist.\n- **Rotes Licht** (635 nm) löst keine aus, auch wenn es sehr hell ist und lange leuchtet.\n\n**Was würdest du erwarten, wenn Licht einfach eine Welle wäre, die stetig Energie an die Elektronen liefert? Und wo passt das nicht zu diesem Befund?**\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich dir zuerst Einsteins Idee an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d81576e9-0320-5a90-8a1d-cd824981f2f6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wäre Licht nur eine Welle, müsste auch helles rotes Licht irgendwann genug Energie auf ein Elektron übertragen, sodass es nach einer Weile austritt, und die Helligkeit müsste dabei entscheidend sein. Dass Rot trotzdem nichts auslöst, schwaches UV aber schon, passt nicht dazu. Offenbar kommt es auf die Frequenz an.",
+   "coach": [
+    "Genau, das ist der Kern. Die klassische Wellenvorstellung sagt voraus, dass helles Rot irgendwann genügen müsste. Tatsächlich gibt es aber eine **Grenzfrequenz**, unter der auch mit viel Helligkeit und Geduld nichts passiert.\n\nDas fehlende Stück ist Einsteins Idee:\n\n- Licht gibt seine Energie nicht stetig ab, sondern in Portionen, den **Photonen**, jedes mit der Energie $E = hf$.\n- Ein Photon gibt seine ganze Energie an **ein einzelnes** Elektron ab. Das Elektron sammelt nicht mehrere nacheinander.\n- Um die Oberfläche zu verlassen, braucht das Elektron mindestens die **Austrittsarbeit** $W_A$.\n\nJetzt bist du dran. Für Magnesium ist $W_A = 3{,}68\\,\\mathrm{eV}$. Ein Photon mit 250 nm hat etwa $4{,}96\\,\\mathrm{eV}$.\n\n1. Stelle die Energiebilanz auf. Wie viel Bewegungsenergie kann ein austretendes Elektron höchstens haben?\n2. Erkläre mit dem Photonenmodell, warum rotes Licht auch bei großer Helligkeit nichts auslöst.\n3. Nun wird die Intensität des 250-nm-Lichts verdreifacht. Was passiert mit der Zahl der austretenden Elektronen und mit ihrer maximalen Bewegungsenergie? Begründe, und vergleiche mit dem, was die Wellenvorstellung erwarten ließe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Energiebilanz:** Die Photonenenergie wird für das Austreten gebraucht, der Rest bleibt als Bewegungsenergie:\n\n$hf = W_A + E_{kin,max}$\n\n$E_{kin,max} = 4{,}96\\,\\mathrm{eV} - 3{,}68\\,\\mathrm{eV} = 1{,}28\\,\\mathrm{eV}$\n\n\"Höchstens\", weil manche Elektronen tiefer im Metall sitzen oder auf dem Weg nach draußen Energie verlieren. $W_A$ ist nur das Minimum.\n\n**2. Rotes Licht:** Ein Photon mit 635 nm hat $E = \\frac{hc}{\\lambda} \\approx \\frac{1240\\,\\mathrm{eV\\,nm}}{635\\,\\mathrm{nm}} \\approx 1{,}95\\,\\mathrm{eV}$. Das ist weniger als 3,68 eV. Weil ein Elektron nur ein Photon aufnimmt und nicht mehrere sammelt, reicht es nie. Mehr Helligkeit bedeutet nur mehr Photonen, aber jedes einzelne ist genauso zu schwach.\n\n**3. Dreifache Intensität bei 250 nm:** Es kommen pro Sekunde dreimal so viele Photonen an, also treten etwa dreimal so viele Elektronen pro Sekunde aus. $E_{kin,max}$ bleibt bei 1,28 eV, weil sich $f$ und damit die Energie pro Photon nicht ändert.\n\nNach der Wellenvorstellung müsste eine größere Intensität jedem Elektron mehr Energie liefern, die Elektronen müssten also auch schneller werden. Das passiert aber nicht.",
+   "coach": [
+    "Sehr gut gelöst. **„Fotoeffekt und Einstein-Deutung“ ist damit gemeistert und gespeichert.**\n\n- **Energiebilanz:** Sie stimmt, mit 1,28 eV. Auch dein „höchstens“ hast du richtig begründet: $W_A$ ist die Mindestenergie, und tiefer sitzende Elektronen verlieren mehr.\n- **Rotes Licht:** Ein Photon bringt weniger als die Austrittsarbeit mit, und mehr Helligkeit ändert daran nichts.\n- **Intensität:** Du hast sauber getrennt: Die Intensität bestimmt die Zahl der Elektronen pro Sekunde, die Frequenz die maximale Energie. Du hast auch gezeigt, wo die Wellenvorstellung scheitert.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach ginge es mit „Methode: Naturkonstanten bestimmen (Linearisierung)“ weiter, wo du das Plancksche Wirkungsquantum $h$ aus Messdaten bestimmst.\n\n**Möchtest du jetzt die fällige Karte üben und danach weitermachen, oder hast du noch Fragen zum Fotoeffekt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "28f6a324-5f5e-5771-91d2-c007f6c275aa"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht bereit. Bearbeite und bewerte sie dort.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit der Bestimmung von $h$ aus Fotoeffekt-Messdaten los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 52,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Methode: Naturkonstanten bestimmen (Linearisierung)\n\nJetzt drehst du die Einstein-Gleichung um: Du setzt $h$ nicht ein, sondern **gewinnst es aus Messdaten**.\n\n**So misst man $E_{kin,max}$:** Eine zweite, negativ geladene Elektrode bremst die austretenden Elektronen. Man erhöht diese Gegenspannung, bis auch die schnellsten den Auffänger nicht mehr erreichen. Diesen Grenzbetrag nennt man $U_G$. Dann gilt:\n\n$$E_{kin,max} = e\\,U_G$$\n\nDabei ist $e = 1{,}602\\cdot10^{-19}\\,\\mathrm C$.\n\n**Deine Messreihe** für eine Metallfläche:\n\n| $f$ in $10^{14}$ Hz | 5,5 | 6,5 | 7,5 | 8,5 | 9,5 |\n|---|---|---|---|---|---|\n| $U_G$ in V | 0,29 | 0,67 | 1,11 | 1,50 | 1,94 |\n\n**Deine Aufgabe:**\n\n1. Erkläre, was du gegen was auftragen musst, damit eine Gerade entsteht, und wofür Steigung und Achsenabschnitt stehen.\n2. Zeichne die Punkte mit einer Ausgleichsgeraden und bestimme daraus $h$ in $\\mathrm{J\\,s}$. Schreib dazu, welche zwei Punkte du für die Steigung abliest und warum gerade diese.\n3. Was bedeutet der Zahlenwert der Steigung physikalisch: Was passiert, wenn man die Frequenz erhöht?\n\nEin Foto deiner Zeichnung kannst du gern mitschicken. Wenn du beim Ansatz hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "28f6a324-5f5e-5771-91d2-c007f6c275aa"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5476480f-7ff2-529f-aade-968198c782a9"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was gegen was:**\nIch setze $E_{kin,max} = eU_G$ in $hf = W_A + E_{kin,max}$ ein:\n\n$U_G = \\frac{h}{e}\\cdot f - \\frac{W_A}{e}$\n\nTrägt man $U_G$ (y-Achse) gegen $f$ (x-Achse) auf, entsteht eine Gerade. Die Steigung ist $h/e$ und der y-Achsenabschnitt $-W_A/e$. Der Schnittpunkt mit der f-Achse ist die Grenzfrequenz.\n\n**2. Zeichnung und h:**\nIch habe die Punkte auf Karopapier gezeichnet (ein Foto schicke ich nicht mit). Sie liegen fast genau auf einer Geraden, mit nur kleinen Abweichungen nach oben und unten.\n\nFür die Steigung lese ich zwei Punkte **auf der Ausgleichsgeraden** ab:\n\n- P1: (6,0·10¹⁴ Hz | 0,48 V)\n- P2: (9,0·10¹⁴ Hz | 1,72 V)\n\nIch nehme keine Messpunkte, weil jeder einzelne einen Messfehler hat, während die Gerade über alle Werte mittelt. Außerdem liegen P1 und P2 weit auseinander, dann wirkt sich ein Ablesefehler weniger aus.\n\n$\\frac{h}{e} = \\frac{1{,}72\\,\\mathrm V - 0{,}48\\,\\mathrm V}{3{,}0\\cdot10^{14}\\,\\mathrm{Hz}} \\approx 4{,}13\\cdot10^{-15}\\,\\mathrm{Vs}$\n\n$h = 4{,}13\\cdot10^{-15}\\,\\mathrm{Vs}\\cdot 1{,}602\\cdot10^{-19}\\,\\mathrm C \\approx 6{,}62\\cdot10^{-34}\\,\\mathrm{J\\,s}$\n\nKontrolle: Der Literaturwert ist $6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, das passt sehr gut.\n\nNebenbei: Verlängert man die Gerade bis $f=0$, kommt man auf etwa $-2{,}0\\,\\mathrm V$, also $W_A \\approx 2{,}0\\,\\mathrm{eV}$. Die Grenzfrequenz liegt bei etwa $4{,}8\\cdot10^{14}\\,\\mathrm{Hz}$.\n\n**3. Bedeutung der Steigung:**\nErhöht man die Frequenz um $1\\cdot10^{14}\\,\\mathrm{Hz}$, steigt die nötige Gegenspannung um etwa 0,41 V. Die schnellsten Elektronen haben dann also etwa 0,41 eV mehr Bewegungsenergie. Die Steigung $h/e$ hängt nicht vom Metall ab. Bei einem anderen Metall wäre die Gerade nur parallel verschoben, weil sich $W_A$ ändert.",
+   "coach": [
+    "Stark, das war vollständig und sauber begründet. **„Methode: Naturkonstanten bestimmen (Linearisierung)“ ist gemeistert und gespeichert.**\n\n- **Linearisierung:** $U_G = \\frac{h}{e}f - \\frac{W_A}{e}$ mit richtig gedeuteter Steigung und richtigem Achsenabschnitt.\n- **Auswertung:** $h \\approx 6{,}62\\cdot10^{-34}\\,\\mathrm{J\\,s}$ passt. Du hast Punkte auf der Ausgleichsgeraden gewählt, die weit auseinanderliegen, und das richtig begründet.\n- **Deutung:** Die Steigung ist vom Metall unabhängig, ein anderes $W_A$ verschiebt die Gerade nur parallel.\n\nEine Feinheit: Trägst du statt $U_G$ direkt $E_{kin,max}$ in Joule auf, ist die Steigung selbst $h$. Bei deiner Auftragung ist sie $h/e$, deshalb war der Faktor $e$ nötig. Genau das hast du gemacht.\n\nAls Nächstes käme **„Fotoeffekt-Daten auswerten“**. Das schließt eng an und befasst sich besonders mit der Wahl der Achsengrößen und dem materialabhängigen Achsenabschnitt.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5476480f-7ff2-529f-aade-968198c782a9"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fotoeffekt-Daten auswerten\n\nDiesmal ist die Messreihe nicht so vorbereitet wie eben. Im Museumslabor werden **zwei Metalle** mit denselben Lichtfarben untersucht, notiert sind aber nur die **Wellenlängen**:\n\n| $\\lambda$ in nm | 400 | 320 | 250 |\n|---|---|---|---|\n| $E_{kin,max}$ Metall A in $10^{-19}$ J | 1,37 | 2,62 | 4,36 |\n| $E_{kin,max}$ Metall B in $10^{-19}$ J | 0,41 | 1,66 | 3,40 |\n\nEs gilt $c = 3{,}00\\cdot10^8\\,\\mathrm{m/s}$.\n\n**Deine Aufgabe:**\n\n1. Welche Größe musst du waagerecht auftragen, damit Geraden entstehen? Begründe das mit der Einstein-Gleichung und berechne die Werte dafür.\n2. Bestimme aus der Steigung das Plancksche Wirkungsquantum. Achte auf die Einheiten.\n3. Bestimme für beide Metalle den senkrechten Achsenabschnitt. Was bedeutet er, und welches Metall hält seine Elektronen stärker fest?\n4. Wie liegen die beiden Geraden zueinander, und warum?\n\nDu kannst hier auch rechnerisch arbeiten, eine Zeichnung ist nicht nötig."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5476480f-7ff2-529f-aade-968198c782a9",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d81576e9-0320-5a90-8a1d-cd824981f2f6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5476480f-7ff2-529f-aade-968198c782a9",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Fotoeffekt-Daten auswerten“ bleibt offen. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“.\n\nSchöne Weihnachten und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fotoeffekt-Daten auswerten\n\nStell dir ein Museumslabor vor: Zwei Metallflächen werden mit denselben Lichtfarben bestrahlt. Für jede Farbe misst man die Gegenspannung \\(U_G\\), die gerade noch alle Elektronen stoppt. Trägt man \\(U_G\\) über der Frequenz \\(f\\) auf, entsteht für jedes Metall eine Gerade. **Was verraten uns diese Geraden über das Licht und über die Metalle?**\n\nDein Werkzeug ist die Einstein-Gleichung:\n\n\\[e\\cdot U_G = h\\cdot f - W_A\\]\n\nAm Ende kannst du aus solchen Messdaten das Plancksche Wirkungsquantum \\(h\\) bestimmen und deuten, wo die Gerade die senkrechte Achse schneidet, auch bei anders gewählten Achsen.\n\n**Zum Einstieg:** Die Frequenz \\(f\\) steht waagerecht, die Gegenspannung \\(U_G\\) senkrecht.\n\n1. Welche Steigung und welchen Achsenabschnitt hat die Gerade? Begründe mit der Gleichung.\n2. Was erwartest du für die Geraden der beiden Metalle: Worin stimmen sie überein, worin unterscheiden sie sich?\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unsicher ist. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d81576e9-0320-5a90-8a1d-cd824981f2f6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5476480f-7ff2-529f-aade-968198c782a9",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Umgestellt ist U_G = (h/e)·f − W_A/e, also ist die Steigung h/e und der Achsenabschnitt −W_A/e. Ich vermute, dass beide Geraden parallel sind, weil h und e nicht vom Metall abhängen, aber wegen verschiedener Austrittsarbeiten unterschiedlich hoch liegen und damit auch verschiedene Grenzfrequenzen f_G = W_A/h haben.",
+   "coach": [
+    "Das stimmt alles, und du hast es sauber begründet. Die Steigung \\(h/e\\) ist für beide Metalle gleich, deshalb verlaufen die Geraden parallel. Das Metall mit der größeren Austrittsarbeit hat die tiefer liegende Gerade und die höhere Grenzfrequenz \\(f_G = W_A/h\\). Links davon werden keine Elektronen ausgelöst; der Achsenabschnitt \\(-W_A/e\\) gehört also nur zur rückwärts verlängerten Geraden.\n\nJetzt eine neue Situation mit anderen Achsen:\n\n**Die Überschrift für eine Achse fehlt**\n\nBei zwei Metallen steht \\(E_{\\mathrm{kin,max}}\\) in Joule an der senkrechten Achse. Die waagerechte Achse der linearen Auswertung trägt nur die Einheit \\(\\mathrm{m^{-1}}\\). Beide Geraden steigen je \\(10^6\\,\\mathrm{m^{-1}}\\) um \\(1{,}98\\cdot10^{-19}\\,\\mathrm J\\). Ihre Verlängerungen schneiden die Energieachse bei \\(-4{,}80\\cdot10^{-19}\\,\\mathrm J\\) und \\(-6{,}24\\cdot10^{-19}\\,\\mathrm J\\).\n\nEs gilt \\(c = 3{,}00\\cdot10^8\\,\\mathrm{m/s}\\).\n\n1. Ergänze die fehlende Achsengröße und begründe deine Wahl.\n2. Ermittle das Plancksche Wirkungsquantum.\n3. Erkläre, für welches Metall der Austritt mehr Energie verlangt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Achsengröße:** An der waagerechten Achse steht **1/λ**, der Kehrwert der Wellenlänge. Mit f = c/λ wird aus der Einstein-Gleichung:\n\nE_kin,max = h·f − W_A = (h·c)·(1/λ) − W_A\n\n1/λ hat die Einheit m⁻¹, und E_kin,max hängt linear davon ab. Die Steigung ist dann h·c und der Achsenabschnitt −W_A. Die Frequenz selbst passt nicht, weil sie die Einheit s⁻¹ hätte.\n\n**2. Plancksches Wirkungsquantum:**\n\nSteigung m = 1,98·10⁻¹⁹ J / 10⁶ m⁻¹ = 1,98·10⁻²⁵ J·m\n\nh = m/c = 1,98·10⁻²⁵ J·m / (3,00·10⁸ m/s) = **6,60·10⁻³⁴ J·s**\n\nProbe: Die Einheit J·s stimmt, und der Wert liegt nah am Literaturwert 6,63·10⁻³⁴ J·s.\n\n**3. Austrittsarbeit:** Weil hier direkt die Energie aufgetragen ist, ist der Achsenabschnitt −W_A, ohne durch e zu teilen.\n\n- Metall 1: W_A = 4,80·10⁻¹⁹ J (etwa 3,00 eV)\n- Metall 2: W_A = 6,24·10⁻¹⁹ J (etwa 3,90 eV)\n\nBeim zweiten Metall braucht der Austritt mehr Energie, und zwar 1,44·10⁻¹⁹ J mehr. Seine Gerade liegt tiefer, und es braucht Licht mit kürzerer Wellenlänge, damit überhaupt Elektronen austreten.",
+   "coach": [
+    "Richtig gelöst, alle drei Teile:\n\n- **Achse:** Du hast \\(1/\\lambda\\) aus \\(f = c/\\lambda\\) hergeleitet und die Steigung als \\(h\\cdot c\\) gedeutet.\n- **Wirkungsquantum:** \\(h = 6{,}60\\cdot10^{-34}\\,\\mathrm{J\\,s}\\) stimmt, samt Einheit.\n- **Austrittsarbeit:** Du hast erkannt, dass der Achsenabschnitt hier direkt \\(-W_A\\) ist. Das zweite Metall verlangt mehr Energie.\n\nZusammen mit deiner ersten Antwort zu \\(U_G\\) über \\(f\\) ist das Lernziel **„Fotoeffekt-Daten auswerten“** nach meiner Einschätzung erreicht und als gemeistert gespeichert.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme das Thema **„Verantwortung naturwissenschaftlicher Forschung reflektieren“**.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zum Fotoeffekt bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5476480f-7ff2-529f-aade-968198c782a9",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5476480f-7ff2-529f-aade-968198c782a9",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d81576e9-0320-5a90-8a1d-cd824981f2f6"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist in der Kartenansicht bereit. Deck die Antwort erst auf, wenn du sie selbst versucht hast, und bewerte dich dann ehrlich.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit **„Verantwortung naturwissenschaftlicher Forschung reflektieren“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 57,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verantwortung naturwissenschaftlicher Forschung reflektieren\n\nDu hast eben aus Messdaten Schlüsse gezogen. Jetzt geht es darum, was man aus einer Messung behaupten darf und wer dafür geradestehen muss, wenn andere danach entscheiden.\n\n**Was belegt die Gegenspannung?**\n\nUnter zwei Pflanzenleuchten misst eine Forscherin an derselben unveränderten Metallfläche die gleiche Gegenspannung. In ihrem Bericht an ein Museum steht: „Beide Leuchten liefern den Pflanzen in einer Stunde gleich viel Lichtenergie.“ Das Museum hat daraufhin die billigere Leuchte gekauft. Erst jetzt fällt der Forscherin auf, dass der Satz nicht belegt ist.\n\n1. Formuliere den belegten Befund und zeige die Grenze der Aussage mit einem möglichen Gegenbeispiel.\n2. Was sollte die Forscherin nun tun, und was könnte die Forschungsgemeinschaft beitragen?\n3. Wäge ab, was für und was gegen eine sofortige Berichtigung spricht, und begründe dein Urteil.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind. Wenn du lieber erst ein Beispiel besprechen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d81576e9-0320-5a90-8a1d-cd824981f2f6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b9fcbad4-a855-54b7-8017-4caac1e2ffb7"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Befund und Grenze**\n- **Belegt:** Beide Leuchten lösen an dieser Metallfläche Elektronen mit derselben maximalen kinetischen Energie aus (E_kin,max = e·U_G). Aus e·U_G = h·f − W_A folgt bei gleichem W_A: Die höchste wirksame Frequenz im Licht beider Leuchten ist gleich.\n- **Nicht belegt:** wie viel Lichtenergie pro Stunde ankommt. U_G hängt nicht von der Intensität ab, also nicht von der Zahl der Photonen pro Sekunde. Über die schwächeren Frequenzanteile sagt U_G auch nichts, vor allem nicht über die unterhalb der Grenzfrequenz.\n- **Gegenbeispiel:** Beide Leuchten senden blaues Licht derselben Frequenz aus, Leuchte A aber mit 10 W Lichtleistung und Leuchte B mit 2 W. U_G ist gleich, doch A liefert in einer Stunde 36 000 J und B nur 7 200 J, also ein Fünftel.\n\n**2. Was zu tun ist**\n- **Forscherin:** Sie sollte dem Museum sofort schriftlich mitteilen, dass der Satz nicht belegt ist, was die Messung wirklich zeigt und dass die Kaufentscheidung sich nicht darauf stützen darf. Dann sollte sie nachmessen: Lichtleistung bzw. Bestrahlungsstärke am Ort der Pflanzen und das Spektrum beider Leuchten, weil Pflanzen nicht alle Farben gleich gut nutzen.\n- **Forschungsgemeinschaft:** Kolleginnen und Kollegen prüfen Berichte vor der Weitergabe gegen und wiederholen Messungen. Sie können Messgeräte bereitstellen, Standards dafür festlegen, was ein Bericht belegen muss, und offen mit Fehlern umgehen, damit Berichtigungen nicht als Blamage gelten.\n\n**3. Sofort berichtigen?**\n- **Dafür:** Das Museum hat auf Grundlage des Satzes schon gehandelt. Es kann vielleicht noch umtauschen, und die Pflanzen könnten bei zu wenig Licht Schaden nehmen. Außerdem ist Ehrlichkeit Teil der Verantwortung.\n- **Dagegen (bzw. für Abwarten):** Die billigere Leuchte könnte trotzdem ausreichen, was man erst nach einer Nachmessung weiß. Eine vorschnelle Meldung kann verunsichern, und die Forscherin fürchtet um ihren Ruf.\n- **Urteil:** Sofort berichtigen. Dass der Satz unbelegt ist, steht jetzt schon fest, auch ohne neue Messung. Sie muss dabei nicht behaupten, die Leuchte sei schlechter, sondern nur, dass es offen ist, und eine Nachmessung anbieten. Der eigene Ruf wiegt weniger als eine Fehlentscheidung anderer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine starke Abgabe. Du trennst den Messbefund sauber von der Behauptung: \\(U_G\\) sagt etwas über die höchste wirksame Frequenz, aber nichts über die Lichtenergie pro Stunde. Dein Gegenbeispiel mit 36 000 J und 7 200 J belegt das eindeutig. Auch dein Urteil überzeugt, besonders der Punkt, dass die Forscherin berichtigen kann, ohne die Leuchte schlechtzureden.\n\nEin Aspekt des Lernziels kam in diesem Fall noch nicht vor: die Verantwortung gegenüber der **Politik**. Dazu eine letzte, kürzere Aufgabe:\n\n**Die Abstimmung im Stadtrat**\n\nEin Stadtrat will nächste Woche entscheiden, ob alle Straßenlaternen auf eine neue LED umgerüstet werden, die weniger Insekten anlocken soll. Eine Forschungsgruppe hat bisher nur zehn Nächte an einem Standort gemessen: In den Fallen unter der neuen LED waren 30 % weniger Insekten. Die Ratsvorsitzende verlangt von der Gruppe: „Sagen Sie uns einfach, ob wir umrüsten sollen.“\n\n**Wie sollte die Gruppe antworten?** Begründe, was sie dem Stadtrat schuldet und wo ihre Aufgabe endet und die der Politik beginnt. Drei bis fünf Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Gruppe sollte dem Stadtrat ehrlich sagen, was belegt ist: In zehn Nächten an einem Standort waren unter der neuen LED 30 % weniger Insekten in den Fallen. Sie schuldet ihm auch verständlich die Grenzen, nämlich dass Wetter, Jahreszeit, Standort, Insektenarten und mögliche Unterschiede in der Helligkeit die Zahl beeinflusst haben können und dass „weniger in der Falle“ noch nicht „weniger Schaden für die Insekten“ heißt. Außerdem sollte sie sagen, was eine bessere Messung bräuchte (mehrere Standorte, abwechselnd alte und neue LED bei gleicher Helligkeit, über eine ganze Saison) und wie lange das dauert, etwa mit dem Vorschlag, erst einmal nur in einigen Straßen umzurüsten. Ob umgerüstet wird, entscheidet dagegen der Stadtrat, weil er Insektenschutz gegen Kosten, Verkehrssicherheit und das Risiko einer Fehlentscheidung abwägen muss und dafür politisch verantwortlich ist. Die Gruppe darf eine Einschätzung geben, wenn sie diese klar als ihre Bewertung und nicht als Messergebnis kennzeichnet.",
+   "coach": [
+    "Überzeugend beantwortet. Du hast klar getrennt, was die Gruppe dem Stadtrat schuldet (Befund, Grenzen, Weg zu einer besseren Messung) und was der Rat selbst entscheiden und politisch verantworten muss. Gut ist auch, dass eine eigene Einschätzung erlaubt bleibt, solange sie als Bewertung gekennzeichnet ist.\n\nZusammen mit dem Fall im Museum ist **„Verantwortung naturwissenschaftlicher Forschung reflektieren“** nach meiner Einschätzung erreicht und als gemeistert gespeichert.\n\nAls Nächstes steht die Abschlussaufgabe **„Lichtnachweis mit dem Fotoeffekt“** an. Sie läuft wie eine kleine Klausur: Du bekommst die ganze Aufgabe auf einmal, bearbeitest sie ohne Hilfen und gibst sie einmal vollständig ab.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d81576e9-0320-5a90-8a1d-cd824981f2f6",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2b778a39-b404-55d4-a242-6e7db3c693d2"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lichtnachweis mit dem Fotoeffekt\n\nDas ist die Abschlussaufgabe, maximal **20 Punkte**. Bearbeite alles selbstständig und gib es **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teile.\n\n---\n\n**A. Ein Sensor für die Sternwarte**\n\nEine Sternwarte möchte das Licht aus der Stadt erfassen. Im Labor trifft jeweils einfarbiges Licht auf die Metallfläche eines Sensors im Vakuum. Das Team misst die größte Bewegungsenergie der austretenden Elektronen. Die Werte sind idealisiert. Es gilt \\(c=3{,}00\\cdot10^8\\,\\mathrm{m/s}\\).\n\n| Wellenlänge in nm | 500 | 400 | 300 |\n|---|---:|---:|---:|\n| Größte Bewegungsenergie in \\(10^{-19}\\,\\mathrm J\\) | 0,56 | 1,55 | 3,20 |\n\n**A1.** Ermittle aus der Messreihe das Plancksche Wirkungsquantum und die Austrittsarbeit. Wähle dafür selbst die Achsen einer Geraden und erkläre die physikalische Bedeutung ihrer Steigung und ihres Schnittpunkts mit der senkrechten Achse. Zeige deinen Rechenweg mit Einheiten. *(5 Punkte)*\n\n**A2.** Bis zu welcher Wellenlänge reicht der Nachweis im Grenzfall? Das Team prüft nun Licht von 550 nm und von 660 nm getrennt. Es verdoppelt jeweils die Intensität bei unveränderter beleuchteter Fläche. Was erwartest du in jedem Versuch für die Zahl der austretenden Elektronen pro Sekunde und ihre größte Bewegungsenergie vor und nach der Verdopplung? Für die Zahl genügen relative Angaben. Gib die größte Bewegungsenergie, sofern es sie gibt, mit Zahlenwert und Einheit an. Erkläre deine Vorhersagen physikalisch und arbeite einen Widerspruch zur klassischen Vorstellung heraus, ein Elektron könne kontinuierlich Wellenenergie ansammeln. *(5 Punkte)*\n\nDie Oberfläche bleibt unverändert. Mehrphotonenprozesse, Erwärmung und Sättigung sind vernachlässigbar.\n\n**B. Die Meldung im Stadtblatt**\n\nEin anderes Team prüft vor und nach einem Lampenwechsel dieselben 60 Standorte. Identische Fotozellen melden pro Standort nur, ob während einer Minute ein Signal auftrat. Vor dem Wechsel melden 30 Standorte ein Signal, danach 18. Im Entwurf für das Stadtblatt steht\n\n\\[\\frac{30-18}{30}=0{,}40.\\]\n\n„In der Stadt strahlen die Lampen jetzt insgesamt 40 Prozent weniger Lichtenergie pro Minute ab.“\n\n**B1.** Deute die Rechnung. Prüfe den Satz mit einem konkreten physikalisch möglichen Beispiel, das zu beiden Zählungen passt. Formuliere eine durch die Messung gedeckte Meldung. *(5 Punkte)*\n\n**B2.** Der Stadtrat will morgen über weitere Lampenwechsel abstimmen. Welche Verantwortung trägt die Forscherin, die den Entwurf heute gegenliest, und welche trägt die Forschungsgemeinschaft? Begründe für beide je eine konkrete Handlung. Wäge den Nutzen einer schnellen Veröffentlichung für die Öffentlichkeit gegen das Risiko für die Entscheidung im Rat ab. Entscheide, was du wann veröffentlichen würdest. *(5 Punkte)*"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b9fcbad4-a855-54b7-8017-4caac1e2ffb7"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1. h und Austrittsarbeit**\n\nIch trage E_kin,max über f = c/λ auf. Aus E_kin,max = h·f − W_A folgt: Die **Steigung ist h**, und der **Schnittpunkt mit der senkrechten Achse ist −W_A**. W_A ist die Mindestenergie, um ein Elektron aus der Oberfläche zu lösen. Der Schnittpunkt entsteht nur durch Rückwärtsverlängern, bei f = 0 treten keine Elektronen aus.\n\n| f in 10¹⁴ Hz | 6,00 | 7,50 | 10,0 |\n|---|---|---|---|\n| E_kin,max in 10⁻¹⁹ J | 0,56 | 1,55 | 3,20 |\n\n- Steigung 1: (1,55 − 0,56)·10⁻¹⁹ J / (1,50·10¹⁴ Hz) = 6,60·10⁻³⁴ J·s\n- Steigung 2: (3,20 − 1,55)·10⁻¹⁹ J / (2,50·10¹⁴ Hz) = 6,60·10⁻³⁴ J·s\n\nDie Punkte liegen also auf einer Geraden, und **h = 6,60·10⁻³⁴ J·s**.\n\nW_A = h·f − E_kin,max = 6,60·10⁻³⁴ J·s · 6,00·10¹⁴ Hz − 0,56·10⁻¹⁹ J = **3,40·10⁻¹⁹ J** (etwa 2,13 eV)\n\nProbe bei 300 nm: 6,60 − 3,40 = 3,20 (in 10⁻¹⁹ J) ✓\n\n**A2. Grenzwellenlänge und Intensität**\n\nλ_G = h·c/W_A = 1,98·10⁻²⁵ J·m / (3,40·10⁻¹⁹ J) = 5,82·10⁻⁷ m ≈ **582 nm**\n\n| Licht | Elektronen pro s (vorher → nachher) | E_kin,max (vorher → nachher) |\n|---|---|---|\n| 550 nm | N → 2N | 2,0·10⁻²⁰ J → 2,0·10⁻²⁰ J |\n| 660 nm | 0 → 0 | gibt es nicht |\n\n- 550 nm: E_Photon = h·c/λ = 3,60·10⁻¹⁹ J, also E_kin,max = 3,60·10⁻¹⁹ J − 3,40·10⁻¹⁹ J = 0,20·10⁻¹⁹ J.\n- 660 nm: E_Photon = 3,00·10⁻¹⁹ J < W_A, also tritt kein Elektron aus.\n\nErklärung: Ein Elektron nimmt die Energie genau eines Photons auf. Doppelte Intensität bei gleicher Farbe und Fläche heißt doppelt so viele Photonen pro Sekunde, aber jedes hat dieselbe Energie. Deshalb verdoppelt sich bei 550 nm die Zahl der Elektronen, nicht ihre Energie. Bei 660 nm reicht auch die doppelte Zahl nicht, weil Mehrphotonenprozesse vernachlässigt werden.\n\nWiderspruch zur klassischen Vorstellung: Könnte ein Elektron Wellenenergie kontinuierlich ansammeln, müsste es auch bei 660 nm irgendwann genug beisammen haben, bei höherer Intensität sogar schneller. Außerdem wäre zu erwarten, dass stärkeres Licht schnellere Elektronen liefert. Beides passt nicht zum Fotoeffekt.\n\n**B1. Die Meldung**\n\nDie Rechnung gibt an, dass die **Zahl der Standorte mit Signal** um 40 % der ursprünglichen 30 gesunken ist. Bezogen auf alle 60 Standorte ging der Anteil von 50 % auf 30 % zurück, also um 20 Prozentpunkte. Über Lichtenergie sagt sie nichts.\n\nGegenbeispiel (angenommen, die Zellen haben eine Grenzwellenlänge wie in A):\n- Vorher: An 30 Standorten kommt je 1 J pro Minute Licht von 400 nm an, an den anderen nichts. Zusammen 30 J.\n- Nachher: An 18 Standorten kommt weiter je 1 J von 400 nm an, an den übrigen 42 je 5 J von 660 nm. Zusammen 18 J + 210 J = 228 J.\n\nDie Zählungen sind genau 30 und 18, obwohl die ankommende Energie stark gestiegen ist. Außerdem meldet die Zelle nur ja oder nein, also auch keine Intensität, und sie misst nur an diesen Punkten, nicht die Abstrahlung der ganzen Stadt.\n\nGedeckte Meldung: „Vor dem Lampenwechsel meldeten 30 von 60 untersuchten Standorten innerhalb einer Minute ein Fotozellensignal, danach 18. Ob sich die abgestrahlte Lichtenergie verändert hat, lässt sich daraus nicht bestimmen.“\n\n**B2. Verantwortung**\n\n- **Forscherin:** Sie muss verhindern, dass der falsche Satz erscheint. Konkret streicht sie ihn noch heute, ersetzt ihn durch die gedeckte Meldung und erklärt dem Team schriftlich, warum.\n- **Forschungsgemeinschaft:** Sie muss für prüfbare Qualität sorgen. Konkret sollte eine unabhängige Gruppe die Auswertung gegenlesen und eine Nachmessung mit kalibrierten Strahlungsmessgeräten und Spektrometern an denselben Standorten unterstützen, zu vergleichbaren Zeiten und bei vergleichbarem Wetter.\n- **Abwägung:** Eine schnelle Veröffentlichung informiert die Öffentlichkeit noch vor der Abstimmung. Dagegen steht, dass eine Zahl wie „40 %“ leicht als Energieeinsparung verstanden wird und der Rat dann auf falscher Grundlage weitere Lampen wechselt. Schweigen hilft aber auch nicht, wenn der Rat ohnehin morgen entscheidet.\n- **Entscheidung:** Ich würde **heute**, vor der Abstimmung, nur die gedeckte Meldung mit dem Hinweis auf die Grenzen veröffentlichen und sie auch direkt dem Stadtrat schicken. Die 40 % würde ich nicht in die Überschrift setzen. Eine Aussage zur Lichtenergie käme erst nach der Nachmessung. Ob der Rat abstimmt oder vertagt, entscheidet er selbst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**20 von 20 Punkten, bestanden.** Die Abschlussaufgabe **„Lichtnachweis mit dem Fotoeffekt“** ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A1** | 5/5 | Achsen begründet gewählt, Steigung und Achsenabschnitt gedeutet, \\(h = 6{,}60\\cdot10^{-34}\\,\\mathrm{J\\,s}\\) und \\(W_A = 3{,}40\\cdot10^{-19}\\,\\mathrm J\\) richtig. Die Kontrolle mit zwei Steigungen ist ein Plus. |\n| **A2** | 5/5 | \\(\\lambda_G \\approx 582\\,\\mathrm{nm}\\), beide Lichtfarben richtig vorhergesagt, Widerspruch zum stetigen Ansammeln klar herausgearbeitet. |\n| **B1** | 5/5 | 40 % richtig auf die anfangs 30 Standorte bezogen, passendes Gegenbeispiel, gedeckte Meldung. |\n| **B2** | 5/5 | Für beide Seiten eine begründete Handlung, Nutzen und Risiko abgewogen, klares Urteil mit Zeitpunkt. |\n\n**Ein Vergleich mit der Musterlösung zu B1 (ohne Punktabzug):** Der Satz im Entwurf handelt von der Energie, die die Lampen **abstrahlen**. Dein Beispiel rechnet mit der Energie, die an den Standorten **ankommt**. Die Musterlösung trifft die Behauptung direkter: Die Lampen strahlen gleich viel ab wie vorher, aber neue Reflektoren lenken an 12 Standorten das Licht an der Fotozelle vorbei. So bleiben die Zählungen gleich, ganz ohne Annahme über eine Grenzwellenlänge.\n\nAls Nächstes käme das Thema **„Gemeinsame Messergebnisse verschränkter Paare mit lokalen Modellen vergleichen“**.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zur Aufgabe klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+      "expectedStateVersion": 61,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2b778a39-b404-55d4-a242-6e7db3c693d2",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b9fcbad4-a855-54b7-8017-4caac1e2ffb7"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 21.3
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gemeinsame Messergebnisse verschränkter Paare mit lokalen Modellen vergleichen\n\nDie Leitfrage: Eine Quelle schickt je ein Teilchen an zwei weit entfernte Stationen. Die Ergebnisse passen auffällig zusammen. **Haben die Teilchen ihre Antworten von der Quelle mitbekommen, oder lässt sich das so nicht erklären?**\n\n**Das Werkzeug dafür**\n\n- Jede Station wählt unabhängig zwischen den Einstellungen 0 und 1. „01“ heißt: links 0, rechts 1.\n- Für jedes Einstellungspaar bildet man \\(E\\) = Anteil gleicher Ergebnisse − Anteil verschiedener Ergebnisse.\n- **Lokales Modell** heißt: Die Teilchen können von der Quelle gemeinsame Vorgaben mitbekommen, aber keine Station erfährt, was an der anderen eingestellt oder gemessen wird.\n- **Vergleichsregel:** Für jedes solche Modell liegt \\(S = E_{00}+E_{01}+E_{10}-E_{11}\\) zwischen \\(-2\\) und \\(+2\\).\n\n**Erste Aufgabe: Der Vergleich bleibt innerhalb der Grenze**\n\nZwei getrennte Stationen registrieren Stern oder Ring. Alle Paare zählen, die Einstellungen werden unabhängig voneinander und von der Quelle gewählt, ohne Austausch zwischen den Stationen. Die exakten Anteile gleicher Zeichen sind:\n\n| Einstellungen | 00 | 01 | 10 | 11 |\n|---|---:|---:|---:|---:|\n| Anteil gleich | 9/12 | 7/12 | 8/12 | 5/12 |\n\n1. Bestimme die Anteile verschiedener Zeichen und die vier Werte \\(E\\).\n2. Berechne \\(S\\).\n3. Was folgt aus dem Vergleich mit der lokalen Grenze, und was bleibt offen?\n\nWenn dir die Idee hinter der Vergleichsregel noch unklar ist, erkläre ich sie dir gern vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "904670af-8e4c-543e-bc9b-e6248d87a10d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,1230 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "8af70e98-1a6b-588f-b2f0-ffcb7a73143c",
+ "label": "finding-a-limiting-temperature-from-measurements",
+ "title": "Eine Grenztemperatur aus Messdaten bestimmen",
+ "taskId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+ "contentSha256": "sha256:81d9cf6f2291d0803645da4cef2c8905cdd7dd1a433029dde5d8598ac81d7ffa",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cd75047ef35bccde5cca4f93b8d39c6688a9e66c8c9761accab4429de5b7a5cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 47,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 23,
+  "sequence": [
+   "exponential-growth-and-its-instantaneous-rate",
+   "finding-an-inverse-function-on-part-of-a-graph",
+   "the-inner-derivative-when-differentiating-exponentials",
+   "modelling-tides-and-time-windows-with-a-sine-curve",
+   "the-velocity-of-an-oscillating-object",
+   "choosing-between-a-sine-curve-and-a-polynomial-model",
+   "finding-a-limiting-temperature-from-measurements",
+   "the-product-rule-for-exponential-damping",
+   "solving-systems-of-linear-equations-by-gaussian-elimination",
+   "fitting-a-curve-to-a-given-peak-and-steepest-point",
+   "joining-curves-without-jumps-or-sharp-corners",
+   "where-lines-meet-the-coordinate-planes",
+   "intersections-and-relative-positions-of-lines-in-3d",
+   "comparing-and-modifying-matrices-of-the-same-dimensions",
+   "from-transition-proportions-to-a-new-distribution",
+   "the-order-of-two-transitions-in-a-matrix-product",
+   "reconstructing-the-initial-distribution",
+   "events-as-sets-and-paths",
+   "conditional-probability-and-independence",
+   "teams-roles-and-the-binomial-coefficient",
+   "estimating-a-probability-by-simulation",
+   "symmetry-of-a-translated-curve-and-its-derivative",
+   "composing-two-functions-to-build-a-model"
+  ],
+  "leftOpen": [
+   "Exponentialfunktionen und Ableitungsregeln anwenden"
+  ],
+  "status": "complete",
+  "turns": 315,
+  "conversations": 46,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-gk/manual/walk-manual-transcript-315.json",
+   "finalSha256": "sha256:75583ba2c61869a266a1b7f076475ea6ffe55f738528a021d438d29de6095d03",
+   "sha256": "sha256:5ebec892789abbb5d309ef9e754a0c5a0f092e30edbca85efefe0c790f5a1802",
+   "bytes": 1074890,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 165,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 87,
+   "firstGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 86
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+     "completed": true,
+     "turn": 91,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+     "completed": true,
+     "turn": 96,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+     "completed": true,
+     "turn": 98,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 93,
+   "conversation": 13,
+   "stoppedAtGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 94,
+   "newLearningSession": true,
+   "resumedAtGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c5e572da8ee7c432b59291b7149590e1d3bff521b3aaadcbe988c516ad26dd71",
+    "rubricRevision": "sha256:e62bc573b37276978bf818d1301b7fc193a4c79f3675b5e38008dee6446536a3",
+    "fingerprint": "sha256:311ba555657826f0acd301a5b9f246a3028a1aa1587ca0a83ed84f8f9623c8a2",
+    "passedAt": "2026-12-25T17:16:11.745431Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 99,
+   "taskCoverage": 0.984,
+   "handedInTurn": 100,
+   "evaluatedInTurn": 100,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 100,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 100,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c5e572da8ee7c432b59291b7149590e1d3bff521b3aaadcbe988c516ad26dd71",
+    "rubricRevision": "sha256:e62bc573b37276978bf818d1301b7fc193a4c79f3675b5e38008dee6446536a3",
+    "fingerprint": "sha256:311ba555657826f0acd301a5b9f246a3028a1aa1587ca0a83ed84f8f9623c8a2",
+    "passedAt": "2026-12-25T17:16:11.745431Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
+   "toTitle": "Produktregel beim Ableiten anwenden",
+   "to": {
+    "block": "the-product-rule-for-exponential-damping",
+    "unitId": "ac2f1319-e92b-5643-8797-257bd38b1c78"
+   },
+   "turn": 101,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 86,
+   "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 92,
+   "goalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 99,
+   "goalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 101,
+   "goalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:13:12.849Z",
+   "endedAt": "2026-12-25T17:14:31.861Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:14:32.380Z",
+   "endedAt": "2026-12-25T17:16:28.244Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4ae9e316-509f-517d-bd94-a165817af24f": "Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren",
+  "886caebc-a042-4a94-91f9-6dc184203c42": "Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten",
+  "ccd83f05-a0ae-4cd1-8917-24793a219fee": "Asymptotisches Verhalten begrenzten Wachstums beschreiben",
+  "b0c3a3d5-eca0-5bf4-9294-d902e948752d": "Ein kalter Stein auf dem Labortisch",
+  "cf48c918-f6c1-5429-8da6-14df43f2f550": "Produktregel beim Ableiten anwenden",
+  "1341c20b-87ab-51e7-bd4a-50166c27806e": "Verknüpfungen von ganzrationalen und Exponentialfunktionen strukturieren"
+ },
+ "cost": {
+  "coachUsd": 0.7729,
+  "learnerUsd": 0.1191,
+  "totalUsd": 0.892
+ },
+ "startedAt": "2026-12-25T17:13:12.849Z",
+ "finishedAt": "2026-12-25T17:16:28.244Z",
+ "transcript": [
+  {
+   "index": 86,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren\n\nBeim begrenzten Prozess geht es nicht gegen null, sondern auf einen **Grenzwert** zu. Exponentiell schrumpft dabei der **Abstand** zu dieser Grenze.\n\n**Die fehlende Zeile im Wiegeprotokoll**\n\nWie viel Masse behält trocknendes Papier bei gleichbleibender Luftfeuchte auf Dauer?\n\n- In drei aufeinanderfolgenden Viertelstunden verliert es $7{,}5$, $4{,}5$ und $2{,}7$ Gramm.\n- Am Ende der ersten Viertelstunde wiegt das Papier $39{,}25$ Gramm.\n\nDie Verluste sind auf Zehntelgramm gerundet, die Wägung auf Hundertstelgramm. Nutze die Anzeigen als Modellwerte.\n\n1. Bestimme das begrenzte Zerfallsmodell in Abhängigkeit von der Zahl der Viertelstunden seit Beginn.\n2. Welche Annahme über das Trocknen machst du?\n3. Ein Randvermerk nennt $36$ Gramm als endgültige Masse. Prüfe ihn.\n\nProbier es direkt, gern auch unfertig. Wenn du zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cf48c918-f6c1-5429-8da6-14df43f2f550"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren\n\nDie Frage dahinter: **Wie erkennst du an wenigen Messwerten, wo ein Vorgang am Ende landet, obwohl du das Ende nie gemessen hast?**\n\nEin Beispiel: Ein Tee kühlt in einem Raum mit gleichbleibender Temperatur ab. Du liest alle 4 Minuten die Temperatur ab, das erste Mal gleich zu Beginn:\n\n| Zeit in min | 0 | 4 | 8 | 12 |\n|---|---|---|---|---|\n| Temperatur in °C | 75 | 57 | 45 | 37 |\n\n**Was fällt dir an den Temperaturverlusten von Ablesung zu Ablesung auf, und was könnte das darüber verraten, auf welche Temperatur der Tee zusteuert?**\n\nEine erste Vermutung reicht, sie muss nicht stimmen. Wenn dir das Thema neu ist, erkläre ich es dir an diesem Beispiel. Und falls du schon an diesem Ziel gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cf48c918-f6c1-5429-8da6-14df43f2f550"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Verluste sind 18, 12 und 8 Grad, also jedes Mal nur noch ⅔ vom vorigen. Wenn das so weitergeht, kommen nach 37 °C insgesamt noch ungefähr 16 Grad dazu (5,3 + 3,6 + 2,4 + …), also vermute ich, dass der Tee auf etwa 21 °C zusteuert, die Raumtemperatur.",
+   "coach": [
+    "Stark, das stimmt: **21 °C**. Du hast das gleichbleibende Verhältnis ⅔ erkannt und die noch ausstehenden Verluste bis zum Ende aufsummiert. Das gilt unter der Annahme, dass es bei diesem Faktor bleibt, also zum Beispiel die Raumtemperatur sich nicht ändert.\n\nJetzt kommt ein neuer Fall, den du allein angehst, diesmal bis zum vollständigen Modell.\n\n**Die fehlende Zeile im Wiegeprotokoll**\n\nWie viel Masse behält trocknendes Papier bei gleichbleibender Luftfeuchte auf Dauer? In drei aufeinanderfolgenden Viertelstunden verliert es 7,5, 4,5 und 2,7 Gramm. Am Ende der ersten Viertelstunde wiegt das Papier 39,25 Gramm. Die Verluste sind auf Zehntelgramm gerundet, die Wägung auf Hundertstelgramm. Nutze die Anzeigen als Modellwerte.\n\n1. Bestimme das begrenzte Zerfallsmodell in Abhängigkeit von der Zahl der Viertelstunden seit Beginn.\n2. Welche Annahme über das Trocknen machst du?\n3. Ein Randvermerk nennt 36 Gramm als endgültige Masse. Prüfe ihn.\n\nSchreib deinen Rechenweg mit auf, also wie du auf die einzelnen Größen in deinem Term kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Modell:** m(t) = S + a · qᵗ, mit t in Viertelstunden seit Beginn und m in Gramm. Ich nehme an, dass die drei genannten Verluste die ersten drei Viertelstunden sind.\n\n**1. Rechenweg**\n- **Faktor q:** 4,5 : 7,5 = 0,6 und 2,7 : 4,5 = 0,6, also q = 0,6.\n- **Endmasse S:** Nach der ersten Viertelstunde (39,25 g) kommen noch die Verluste 4,5 + 2,7 + … dazu. Jeder ist das 0,6-Fache vom vorigen, zusammen also 4,5 : (1 − 0,6) = 11,25 g. Damit ist S = 39,25 − 11,25 = 28 g.\n- **Anfangsüberschuss a:** Am Anfang wog das Papier 39,25 + 7,5 = 46,75 g, also a = 46,75 − 28 = 18,75 g.\n\n**m(t) = 28 + 18,75 · 0,6ᵗ**\n\nProbe: m(1) = 39,25, m(2) = 34,75 und m(3) = 32,05. Die Verluste sind 7,5, 4,5 und 2,7 g, das passt.\n\n**2. Annahme:** Luftfeuchte und Temperatur bleiben gleich, und der Überschuss über der Endmasse nimmt auch später in jeder Viertelstunde auf das 0,6-Fache ab (er verliert also immer 40 %).\n\n**3. Randvermerk:** 36 g können nicht die Endmasse sein. Schon nach der zweiten Viertelstunde wiegt das Papier nur 39,25 − 4,5 = 34,75 g, also weniger als 36 g, und beim Trocknen wird es nicht wieder schwerer. Nach meinem Modell ist die Endmasse etwa 28 g. Wegen der gerundeten Anzeigen ist das nicht aufs Hundertstel genau.",
+   "coach": [
+    "**Alles richtig, damit ist diese Aufgabe gelöst.**\n\n- Du hast q = 0,6, die Endmasse 28 g und den Anfangsüberschuss 18,75 g sauber hergeleitet und die Wägung dem richtigen Zeitpunkt zugeordnet. Deine Probe bestätigt das Modell.\n- Deine Annahme trifft den Kern: Vom Überschuss über der Endmasse bleibt in jeder Viertelstunde derselbe Anteil.\n- Den Randvermerk hast du mit einem konkreten Messwert widerlegt: 34,75 g liegen schon unter 36 g.\n- Gut ist auch dein Hinweis, dass die 28 g wegen der gerundeten Anzeigen nicht ganz genau sind.\n\nFür das ganze Lernziel fehlt noch die andere Richtung: **begrenztes Wachstum**, bei dem sich eine Größe **von unten** einer Grenze nähert. Bisher hattest du zwei Vorgänge, bei denen die Werte fallen.\n\nWollen wir das mit einer neuen Aufgabe angehen, oder hast du erst noch eine Frage dazu?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Neue Aufgabe: Die Flasche aus dem Kühlschrank**\n\nEine Flasche Saft kommt aus dem Kühlschrank in ein Zimmer mit gleichbleibender Temperatur. Alle 5 Minuten wird die Safttemperatur gemessen, das erste Mal sofort beim Herausnehmen:\n\n| Zeit in min | 0 | 5 | 10 | 15 |\n|---|---|---|---|---|\n| Temperatur in °C | 6 | 10 | 13 | 15,25 |\n\nNutze die Anzeigen als Modellwerte.\n\n1. Stelle ein Modell T(t) für die Safttemperatur auf, mit t in **Minuten**. Zeig, wie du auf die einzelnen Größen kommst.\n2. Was bedeuten die Zahlen in deinem Term für den Saft und das Zimmer, und welche Annahme steckt im Modell?\n3. Jemand sagt: „Wenn man lange genug wartet, wird der Saft 25 °C warm.“ Prüfe das."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Modell**\n\nAnsatz: T(t) = S − a · q^(t/5), weil sich die Temperatur von unten einer Grenze S nähert. t ist in Minuten, T in °C.\n\n- **Zuwächse je 5 Minuten:** 4, 3 und 2,25 Grad\n- **Faktor q:** 3 : 4 = 0,75 und 2,25 : 3 = 0,75, also q = 0,75\n- **Grenze S:** Ab dem Start kommen insgesamt 4 + 3 + 2,25 + … = 4 : (1 − 0,75) = 16 Grad dazu, also S = 6 + 16 = 22\n- **Anfangsabstand a:** a = 22 − 6 = 16\n\n**T(t) = 22 − 16 · 0,75^(t/5)**\n\nProbe: T(5) = 22 − 12 = 10, T(10) = 22 − 9 = 13, T(15) = 22 − 6,75 = 15,25. Das passt zur Tabelle.\n\n**2. Bedeutung und Annahme**\n\n- 22 °C ist die Temperatur, der sich der Saft nähert, also die Zimmertemperatur.\n- 16 Grad ist der Abstand zwischen Saft und Zimmer beim Herausnehmen (Start bei 6 °C).\n- 0,75 bedeutet, dass nach je 5 Minuten noch 75 % des vorigen Abstands übrig sind. Der Abstand nimmt also um 25 % ab.\n\nAnnahme: Die Zimmertemperatur bleibt gleich, und der Abstand schrumpft auch nach den 15 Minuten immer mit demselben Faktor.\n\n**3. „Der Saft wird 25 °C warm“**\n\nDas stimmt nach dem Modell nicht. 16 · 0,75^(t/5) ist immer positiv, also ist T(t) < 22 für jedes t. Der Saft kommt beliebig nah an 22 °C heran, erreicht aber nicht einmal diese Temperatur und erst recht keine 25 °C. Das wäre nur möglich, wenn sich die Bedingungen ändern, zum Beispiel wenn es im Zimmer wärmer wird oder die Flasche in der Sonne steht.",
+   "coach": [
+    "**Alles richtig. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist so gespeichert.**\n\n- **Beide Richtungen:** Beim trocknenden Papier näherten sich die Werte der Grenze von oben, beim Saft von unten. Beide Male hast du Faktor, Grenze und Anfangsabstand selbst aus den Daten bestimmt und das Modell an den Werten geprüft.\n- **Deutung:** Du hast erklärt, was die Parameter bedeuten und unter welcher Annahme das Modell gilt.\n- **Grenze:** Gut begründet ist, warum der Saft weder 25 °C noch ganz 22 °C erreicht: Der Restabstand 16 · 0,75^(t/5) bleibt immer positiv.\n\nAls Nächstes passt **„Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten“**. Dabei geht es darum, was ein Grenzwert langfristig vorhersagt und ob das zur Situation passt.\n\nWollen wir damit weitermachen, oder möchtest du noch Fragen zum jetzigen Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ae9e316-509f-517d-bd94-a165817af24f",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "886caebc-a042-4a94-91f9-6dc184203c42"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten\n\nBisher hast du begrenzte Modelle aufgestellt. Jetzt geht es darum, **welches Modell überhaupt eine glaubwürdige Vorhersage auf lange Sicht liefert**, denn am Anfang können sehr verschiedene Kurven zu denselben Daten passen.\n\n**Welche Vorhersage taugt für die Nachtschicht?**\n\nWelches Modell eignet sich für die Belegung eines Lesesaals mit 144 Plätzen? Eine Stunde vor einer langen Abendveranstaltung sind 48 Plätze belegt, bei Beginn 72, beide Zahlen sind genau gezählt. Drei Modelle schreiben diese Entwicklung ab der ersten Zählung fort:\n\n- Eines addiert stündlich gleich viele Personen.\n- Eines vervielfacht die Zahl stündlich mit demselben Faktor.\n- Im dritten wird jede Stunde derselbe Bruchteil der noch freien Plätze belegt.\n\n1. Bestimme die drei Regeln so, dass sie zu den Zählungen passen.\n2. Welche taugt für die Planung bis spät in die Nacht, wenn niemand geht und weiter Gäste kommen?\n3. Was lässt sich über einzelne Ankunftszeiten sagen?\n\nBeschreib bei Frage 2 für jedes der drei Modelle, was es auf lange Sicht vorhersagt. Wenn du vorher eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ccd83f05-a0ae-4cd1-8917-24793a219fee"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein Erfolg beim Modellieren begrenzter Wachstums- und Zerfallsprozesse ist gespeichert. Die Lesesaal-Aufgabe ist noch offen, und du kannst später in Ruhe damit weitermachen.\n\nWenn du zurückkommst und der Zugang abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten\n\nEs geht darum, was ein Modell **auf lange Sicht** vorhersagt und ob man das in der Situation glauben kann.\n\n**Ein Beispiel:** Ein Schwamm kann höchstens 90 g Wasser aufnehmen. Du wiegst nur das aufgenommene Wasser: zuerst 24 g, eine Minute später 36 g (auf ganze Gramm gerundet). Die Zeit $t$ wird in Minuten gemessen.\n\nDrei Modelle passen zu diesen beiden Werten:\n\n- **linear:** $L(t)=24+12t$\n- **exponentiell:** $E(t)=24\\cdot 1{,}5^{\\,t}$\n- **begrenzt:** $B(t)=90-66\\cdot\\left(\\tfrac{9}{11}\\right)^{t}$\n\n**Deine erste Einschätzung:** Wohin gehen die Werte der drei Modelle, wenn $t$ sehr groß wird? Und welches Modell würdest du für eine Vorhersage über mehrere Stunden nehmen, wenn ständig Wasser nachfließt? Begründe kurz.\n\nDu darfst ruhig erst einmal vermuten. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ccd83f05-a0ae-4cd1-8917-24793a219fee"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass L(t) und E(t) immer weiter ins Unendliche wachsen (E viel schneller), während B(t) sich von unten den 90 g nähert, weil (9/11)^t gegen 0 geht. Für mehrere Stunden würde ich B nehmen, weil der Schwamm höchstens 90 g aufnehmen kann, auch wenn ständig Wasser nachfließt.",
+   "coach": [
+    "Das stimmt. $L$ und $E$ wachsen unbegrenzt, $E$ auf Dauer viel schneller. $B$ nähert sich von unten den 90 g, weil $\\left(\\tfrac{9}{11}\\right)^t$ gegen 0 geht. Auch deine Wahl passt zur Situation.\n\nEine Ergänzung: Dass $B$ wirklich zutrifft, ist damit noch nicht bewiesen. Das Modell nimmt an, dass sich der Schwamm unter gleichbleibenden Bedingungen vollständig vollsaugen kann. Zwei Messwerte allein zeigen das nicht.\n\n**Jetzt eine neue Situation:** Eine Tasse Kakao mit 80 °C steht in einem Zimmer mit 21 °C. Jemand modelliert die Temperatur so ($t$ in Minuten, $K$ in °C):\n\n$$K(t)=80\\cdot 0{,}9^{\\,t}$$\n\n1. Was sagt dieses Modell langfristig über den Kakao voraus?\n2. Passt das zur Situation? Begründe.\n3. Falls nicht: Wie müsste ein besseres Modell aussehen, das auch bei 80 °C startet? Den Faktor 0,9 darfst du beibehalten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Langfristig geht 0,9^t gegen 0, also auch K(t) = 80 · 0,9^t. Das Modell sagt also voraus, dass der Kakao sich 0 °C nähert (von oben, ohne den Wert ganz zu erreichen).\n\n2. Das passt nicht. Der Kakao kann nur so weit abkühlen, bis er so warm wie das Zimmer ist, also 21 °C. Nach dem Modell wäre er irgendwann kälter als die Umgebung. Zum Beispiel ist K(20) = 80 · 0,9^20 ≈ 80 · 0,122 ≈ 9,7 °C.\n\n3. Exponentiell abnehmen darf nicht die ganze Temperatur, sondern nur der Unterschied zur Zimmertemperatur. Am Anfang ist der Unterschied 80 − 21 = 59 Grad:\n\nK(t) = 21 + 59 · 0,9^t\n\nProbe: K(0) = 21 + 59 = 80 °C. Für große t geht 59 · 0,9^t gegen 0, also nähert sich K(t) von oben den 21 °C.\n\nOb der Faktor 0,9 wirklich zu diesem Kakao passt, müsste man aber mit Messwerten prüfen.",
+   "coach": [
+    "Sehr gut, alle drei Teile stimmen:\n\n- Du hast den Grenzwert 0 als Vorhersage gedeutet: Der Kakao würde sich 0 °C nähern.\n- Du hast begründet, warum das bei 21 °C Zimmertemperatur nicht sein kann, und es mit $K(20)$ belegt.\n- Dein besseres Modell $K(t)=21+59\\cdot 0{,}9^{\\,t}$ lässt nur den **Temperaturunterschied** abnehmen. Es startet bei 80 °C und nähert sich von oben 21 °C.\n\nAuch dein Hinweis, dass man den Faktor 0,9 mit Messwerten prüfen müsste, ist richtig.\n\n**Das Lernziel „Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\nAls Nächstes ist **„Asymptotisches Verhalten begrenzten Wachstums beschreiben“** vorgeschlagen. Sollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "886caebc-a042-4a94-91f9-6dc184203c42",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ccd83f05-a0ae-4cd1-8917-24793a219fee"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Asymptotisches Verhalten begrenzten Wachstums beschreiben\n\nJetzt schauen wir genauer auf die **Sättigung**: Wie nah kommt ein begrenztes Wachstum an seine Grenze, was passiert dabei mit dem Wachstumstempo, und was davon kann man überhaupt messen?\n\n**Wann ist der Rest zu klein für die Waage?**\n\nEine Probe nimmt unter gleichbleibenden Bedingungen Wasser auf. Ihre Masse nach $t$ Tagen beträgt im Modell\n\n$$M(t)=57-25\\left(\\tfrac{1}{5}\\right)^{t}$$\n\nGramm. Bei einem Unterschied unter $0{,}2$ Gramm kann die Waage die Masse nicht mehr zuverlässig von der Sättigungsmasse unterscheiden.\n\n1. Für welche Zeiten gilt das?\n2. Nimmt die Probe im Modell dann überhaupt noch Wasser auf? Begründe.\n3. Was wird aus der momentanen Änderungsrate, und was bedeutet die Sättigungsmasse hier?\n\nProbier es ruhig selbst. Wenn du zuerst eine Erklärung zu einem der Punkte möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cf48c918-f6c1-5429-8da6-14df43f2f550"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wann ist der Unterschied kleiner als 0,2 g?**\n\nDie Sättigungsmasse ist 57 g, weil (1/5)^t gegen 0 geht. Der Rest bis dahin ist\n\n57 − M(t) = 25 · (1/5)^t < 0,2  | : 25\n(1/5)^t < 0,008 = 1/125 = (1/5)^3\n\nWeil die Basis kleiner als 1 ist, werden die Potenzen mit wachsendem t kleiner. Also gilt **t > 3**, also nach mehr als 3 Tagen.\n\nProbe: M(3) = 57 − 25/125 = 56,8 g. Da ist der Unterschied genau 0,2 g.\n\n**2. Nimmt die Probe dann noch Wasser auf?**\n\nJa. Die Änderungsrate ist\n\nM′(t) = −25 · ln(1/5) · (1/5)^t = 25 · ln(5) · (1/5)^t\n\nDas ist für jedes t positiv, also steigt M(t) immer weiter, auch nach 3 Tagen. Zum Beispiel ist M′(3) = 25 · 1,609 · 0,008 ≈ 0,32 g pro Tag. Die Waage kann nur den Abstand zu 57 g nicht mehr zuverlässig erkennen, das heißt aber nicht, dass die Aufnahme aufgehört hat.\n\n**3. Änderungsrate und Sättigungsmasse**\n\nFür große t geht (1/5)^t gegen 0, also auch M′(t). Die Probe nimmt immer langsamer Wasser auf.\n\nDie 57 g sind die Masse der Probe samt Wasser, der sie sich von unten beliebig nähert, die sie im Modell aber nie ganz erreicht. Am Anfang sind es M(0) = 32 g, sie kann also insgesamt höchstens 25 g Wasser aufnehmen. Das gilt nur, solange die Bedingungen gleich bleiben.",
+   "coach": [
+    "Alles richtig, und sauber begründet:\n\n- **Zeitbereich:** $t>3$ Tage. Die Grenze $t=3$ gehört nicht dazu, weil der Unterschied dort genau 0,2 g beträgt.\n- **Weitere Aufnahme:** $M'(t)>0$, die Masse steigt also weiter, auch wenn die Waage den Rest nicht mehr zuverlässig erkennt.\n- **Sättigung:** Die Rate geht gegen 0, und die Masse nähert sich von unten 57 g. Du hast das richtig eingeordnet: 32 g am Anfang, insgesamt höchstens 25 g Wasser, bei gleichbleibenden Bedingungen.\n\n**Das Lernziel „Asymptotisches Verhalten begrenzten Wachstums beschreiben“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\nAls Nächstes ist die Prüfungsaufgabe **„Ein kalter Stein auf dem Labortisch“** vorgeschlagen, der Abschluss dieser Einheit. Sie läuft wie eine Klausur: Du bearbeitest sie allein und ohne Hilfen und gibst einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccd83f05-a0ae-4cd1-8917-24793a219fee",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b0c3a3d5-eca0-5bf4-9294-d902e948752d"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein kalter Stein auf dem Labortisch\n\n**A.** Ein kalter Stein liegt ab Minute null in einem wärmeren Raum mit konstanter Temperatur und ohne weitere Wärmequelle. Nach $6$, $12$ und $18$ Minuten zeigt das Thermometer $14$, $23$ und $26$ Grad Celsius an, mit einer Messgenauigkeit von einem halben Grad. Wie warm war der Stein beim Hinlegen und auf welche Temperatur steuert er zu? Rekonstruiere einen Modellterm für die Temperatur ab Minute null. Behandle die Anzeigen für die Rechnung als exakt und lege deine Annahme für die Erwärmung offen.\n\n**B.** Für eine Vorhersage bis zum nächsten Morgen schlägt jemand vor, ab der ersten Messung stets denselben Temperaturzuwachs je sechs Minuten anzusetzen. Eine andere Person will den Celsiuswert stets mit demselben Faktor vervielfachen. Passe beide Vorschläge an die ersten beiden Anzeigen an. Beurteile anhand ihrer langfristigen Vorhersagen und der Bedingungen im Raum, welches der drei Modelle du für diesen Zweck verwenden würdest. Was weißt du über die tatsächliche Temperatur zwischen zwei Messungen?\n\n**C.** Im Protokoll steht: „Sobald das Thermometer keinen Unterschied zur Raumtemperatur mehr auflösen kann, endet auch im Modell die Erwärmung.“ Prüfe das für den Stein. Was geschieht auf Dauer mit dem Abstand und mit der momentanen Änderungsrate? Wie schnell erwärmt sich der Stein sechs Minuten nach dem Hinlegen gerade?\n\n**D.** Für welche Zeiten nach dem Hinlegen ist der Temperaturunterschied zur Raumtemperatur im Modell kleiner als die angegebene Messgenauigkeit? Begründe die Grenze deines Zeitbereichs. Ins Protokoll eingetragen wird das erst, wenn der Abstand bei zwei aufeinanderfolgenden vollen Minuten unter der Schwelle lag. In welcher Minute ist der Eintrag frühestens möglich?\n\nJeder Teil zählt $3$ Punkte, insgesamt sind es $12$. Gib deine Lösung als Text ab, möglichst alle Teile auf einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cf48c918-f6c1-5429-8da6-14df43f2f550"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Modell rekonstruieren**\n\n*Annahme:* Der Unterschied zur Raumtemperatur S nimmt in gleichen Zeiten um den gleichen Faktor ab (begrenztes Wachstum): T(t) = S − d · q^t.\n\nDie Zuwächse je 6 Minuten sind 23 − 14 = 9 und 26 − 23 = 3. Der Faktor je 6 Minuten ist also q⁶ = 3/9 = 1/3.\n\nMit a = Abstand bei t = 6 gilt:\nS − a = 14 und S − a/3 = 23, also (2/3)·a = 9, a = 13,5 und S = 27,5.\n\nDer Abstand am Anfang ist d = 13,5 · 3 = 40,5.\n\n**T(t) = 27,5 − 40,5 · (1/3)^(t/6)** (t in Minuten, T in °C)\n\nDer Stein hatte beim Hinlegen **T(0) = −13 °C** und steuert auf **27,5 °C** zu.\nProbe: T(6) = 14, T(12) = 23, T(18) = 27,5 − 1,5 = 26 ✓\n\n**B. Vergleich der Modelle**\n\n*Linear:* +9 Grad je 6 Minuten, also L(t) = 14 + 1,5·(t − 6) = 5 + 1,5t.\n\n*Exponentiell:* Faktor 23/14 je 6 Minuten, also E(t) = 14 · (23/14)^((t−6)/6).\n\nBeide wachsen langfristig unbegrenzt. Bis zum Morgen, z. B. t = 720, wäre schon L = 1085 °C, und E wäre noch viel größer. Das geht nicht, weil der Stein ohne weitere Wärmequelle nicht wärmer als der Raum werden kann. Sie passen auch nicht zur dritten Messung: L(18) = 32 und E(18) ≈ 37,8 statt 26.\n\nIch würde das **begrenzte Modell T** nehmen, solange die Raumtemperatur konstant bleibt.\n\n*Zwischen zwei Messungen* weiß ich die tatsächliche Temperatur nicht, weil dort nicht gemessen wurde. Das Modell liefert nur Schätzwerte, z. B. T(9) ≈ 19,7 °C. Auch die Messwerte selbst sind nur auf ein halbes Grad genau.\n\n**C. Die Protokollaussage**\n\nDie Aussage ist falsch. Der Abstand ist 27,5 − T(t) = 40,5 · (1/3)^(t/6). Er ist für jedes t positiv.\n\nDie Änderungsrate ist\nT′(t) = −40,5 · ln(1/3) · 1/6 · (1/3)^(t/6) = 6,75 · ln(3) · (1/3)^(t/6) > 0.\n\nDer Stein erwärmt sich im Modell also immer weiter, auch wenn das Thermometer es nicht mehr anzeigen kann. Auf Dauer gehen Abstand und Änderungsrate beide gegen 0, ohne 0 zu erreichen.\n\nNach 6 Minuten: T′(6) = 2,25 · ln(3) ≈ **2,47 °C pro Minute**.\n\n**D. Abstand kleiner als 0,5 Grad**\n\n40,5 · (1/3)^(t/6) < 0,5\n(1/3)^(t/6) < 1/81 = (1/3)⁴\n\nDie Basis ist kleiner als 1, also werden die Potenzen mit wachsendem Exponenten kleiner: t/6 > 4, also **t > 24 Minuten**.\n\nBei t = 24 ist der Abstand genau 0,5 Grad, also noch nicht kleiner. Weil der Abstand ständig abnimmt, bleibt er danach immer unter der Schwelle.\n\nDie ersten vollen Minuten darunter sind 25 (Abstand ≈ 0,42) und 26 (Abstand ≈ 0,35). Der Eintrag ist also **frühestens in Minute 26** (bei t = 26) möglich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | Annahme zum Restabstand genannt. Grenze 27,5 °C und Startwert −13 °C aus den Zuwächsen 9 und 3 hergeleitet, Probe an allen drei Messungen. |\n| **B** | 3/3 | Beide Regeln richtig angepasst, das unbegrenzte Wachstum am Temperaturausgleich widerlegt und die Grenzen der Zwischenwerte benannt. |\n| **C** | 3/3 | Abstand und Rate bleiben positiv und gehen gegen 0. $T'(6)\\approx2{,}5$ °C pro Minute, mit Einheit. |\n| **D** | 3/3 | $t>24$ mit Randfall und Monotonie begründet, frühester Eintrag in Minute 26. |\n\n**Vergleich mit der Musterlösung:** Dein Weg und alle Ergebnisse stimmen mit ihr überein. In C nutzt sie den kompakten Zusammenhang $T'(t)=\\frac{\\ln 3}{6}\\cdot R(t)$ mit dem Restabstand $R(t)$: Die Rate ist immer derselbe Anteil des Rests. Das ist gleichwertig zu deiner Form und macht $T'(6)=\\frac{\\ln 3}{6}\\cdot 13{,}5$ sehr schnell.\n\nBesonders gut war in B dein zusätzlicher Check, dass das lineare und das exponentielle Modell die dritte Messung deutlich verfehlen.\n\nAls Nächstes ist **„Produktregel beim Ableiten anwenden“** vorgeschlagen. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+      "expectedStateVersion": 66,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b0c3a3d5-eca0-5bf4-9294-d902e948752d",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cf48c918-f6c1-5429-8da6-14df43f2f550"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Produktregel beim Ableiten anwenden\n\nEin neuer Abschnitt beginnt: **Die Produktregel bei exponentieller Dämpfung**. Zuerst geht es um die Regel selbst.\n\n**Wie schnell wächst das Rechteck?**\n\nEin Rechteck hat zur Zeit $t$ in Sekunden die Seitenlängen $t+1$ und $t^2-1$ in Zentimetern, mit $t>1$. Wenn sich beide Seiten ändern, kommen an zwei Seiten schmale Streifen hinzu. Ihr gemeinsames Eckstück wird beim Übergang zur momentanen Rate vernachlässigbar. Für das Produkt $A=u\\cdot v$ gilt deshalb\n\n$$A'=u'v+uv'$$\n\n1. Bestimme die momentane Flächenänderung nach zwei Sekunden.\n2. Erkläre, wofür die beiden Summanden stehen.\n3. Prüfe dein Ergebnis durch Ausmultiplizieren.\n\nProbier es direkt. Wenn du vorher genauer wissen möchtest, warum die Regel zwei Summanden hat und wo das Eckstück bleibt, erkläre ich dir das gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1341c20b-87ab-51e7-bd4a-50166c27806e"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cf48c918-f6c1-5429-8da6-14df43f2f550",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.4
+   }
+  }
+ ]
+}

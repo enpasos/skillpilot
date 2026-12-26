@@ -1,0 +1,1011 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "500ede8f-81a0-57d2-b4ef-b0eea0a6b59a",
+ "label": "ions-in-a-mass-spectrometer",
+ "title": "Ionen im Massenspektrometer",
+ "taskId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+ "contentSha256": "sha256:3ba416a229f672787695b7334857b2a04055c8f154f48afa0d8db015965f3b38",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/autopilot/walk-autopilot-transcript-107.json",
+   "finalSha256": "sha256:3ef4add5c31932646c6024f1717107ca555f4a4b0d734eda81532d0a3874e824",
+   "sha256": "sha256:c661410dec1ae8e83221815e0eec4a941443e97c8bf8190ec4a4df34d73c2481",
+   "bytes": 367672,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 74,
+   "firstGoalId": "3b866aea-3e4d-5f23-91de-759148382710",
+   "chosenBy": "backend",
+   "startedInTurn": 75
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3b866aea-3e4d-5f23-91de-759148382710",
+     "completed": true,
+     "turn": 78,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+     "completed": true,
+     "turn": 83,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 79,
+   "conversation": 15,
+   "stoppedAtGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 80,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:120fc2cb6336a6f177b734764a700ce5d7c30e77e8b902d379136828e4e96a80",
+    "rubricRevision": "sha256:45ecbb792c55ce3d7f1ee21afd93c1d264f9ff6ab14f80d49277f6f3cf8e1dab",
+    "fingerprint": "sha256:2ba2ded7a398cd60f979c60d24d53eef8784354ee1534b1de98ae087f1f5c0e6",
+    "passedAt": "2026-12-25T17:34:13.651125Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 85,
+   "taskCoverage": 1,
+   "handedInTurn": 86,
+   "evaluatedInTurn": 86,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 86,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 86,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:120fc2cb6336a6f177b734764a700ce5d7c30e77e8b902d379136828e4e96a80",
+    "rubricRevision": "sha256:45ecbb792c55ce3d7f1ee21afd93c1d264f9ff6ab14f80d49277f6f3cf8e1dab",
+    "fingerprint": "sha256:2ba2ded7a398cd60f979c60d24d53eef8784354ee1534b1de98ae087f1f5c0e6",
+    "passedAt": "2026-12-25T17:34:13.651125Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+   "toTitle": "Ladungsträger in Magnetfeldern bei beliebigem Eintrittswinkel beschreiben",
+   "to": {
+    "block": "helical-paths-in-a-magnetic-field",
+    "unitId": "012af17b-1c0a-5fab-90cf-adc5d849be11"
+   },
+   "turn": 86,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 75,
+   "goalId": "3b866aea-3e4d-5f23-91de-759148382710",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 78,
+   "goalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 85,
+   "goalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 86,
+   "goalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:31:02.356Z",
+   "endedAt": "2026-12-25T17:32:33.544Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:32:34.193Z",
+   "endedAt": "2026-12-25T17:34:19.639Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3b866aea-3e4d-5f23-91de-759148382710": "Kreisbahnen geladener Teilchen quantitativ bestimmen",
+  "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c": "Massenspektrometer als Feldanwendung beschreiben",
+  "4a73f109-ed4e-5b58-aa6c-daa0cdda9960": "Wo muss der Ionensammler sitzen?",
+  "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a": "Ladungsträger in Magnetfeldern bei beliebigem Eintrittswinkel beschreiben",
+  "b4175564-4397-5c08-90ba-4f13231a75ec": "Feldbilder und Magnetfeldmodelle eigenständig anwenden",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1"
+ },
+ "cost": {
+  "coachUsd": 0.6673,
+  "learnerUsd": 0.1315,
+  "totalUsd": 0.7988
+ },
+ "startedAt": "2026-12-25T17:31:02.356Z",
+ "finishedAt": "2026-12-25T17:34:19.639Z",
+ "transcript": [
+  {
+   "index": 74,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Feldbilder und Magnetfeldmodelle eigenständig anwenden\n\nDas ist eine **Prüfung (maximal 12 BE)**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Die Zeichnungen kannst du zum Beispiel als gut lesbare Fotos hier hochladen, Rechnungen und Erklärungen als Text oder Foto. Bis zur Abgabe gebe ich keine Hinweise und prüfe keine Teile. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder ohne Bewertung aussteigen.\n\n---\n\n**Bearbeiten Sie alle sechs Teile.** Die Anordnungen und Zahlen sind eigens zusammengestellte Modellfälle. Es wird kein realer Versuch verlangt. Konventioneller Strom ist gemeint; die Zeichnungen müssen Pfeile und eindeutig bezeichnete Ansichten enthalten. Die drei Feldbilder müssen Sie selbst erstellen; reine Formeln ersetzen sie nicht.\n\n**1. Stabmagnet (2 BE)**\nEin Stabmagnet liegt waagerecht, Nordpol links und Südpol rechts. Zeichnen Sie mehrere geschlossene Feldlinien mit Pfeilen einschließlich ihres Verlaufs im Magneten. Markieren Sie einen Punkt außerhalb und zeichnen Sie dort die Feldrichtung ein. Erläutern Sie, was Tangentenrichtung und größere Liniendichte innerhalb Ihres Bildes bedeuten und warum Feldlinien Modelllinien sind.\n\n**2. Gerader Leiter (2 BE)**\nEin langer dünner gerader Leiter steht senkrecht auf dem Blatt; der Strom kommt auf Sie zu. Zeichnen Sie das Feld in der Blattebene. Bestimmen und begründen Sie mit der Rechte-Hand-Regel seine Umlaufrichtung sowie die Richtung am Punkt rechts vom Leiter. Zeigen Sie qualitativ die Abnahme der Feldstärke mit dem Abstand.\n\n**3. Spule (2 BE)**\nEine lange eng gewickelte Spule hat ihre Achse waagerecht. Vom rechten Ende aus auf die Spule gesehen fließt der Wicklungsstrom gegen den Uhrzeigersinn. Zeichnen Sie einen Längsschnitt des Feldbildes im Inneren und außerhalb einschließlich der Rückführung. Bestimmen Sie mit der Rechte-Hand-Regel die axiale Richtung im Inneren und kennzeichnen Sie den ungefähr homogenen Bereich.\n\n**4. Flussdichte am Leiter (2 BE)**\nDerselbe gerade Leiter befindet sich in Luft und führt I = 3,0 A. Berechnen Sie die Flussdichte in r = 1,5 cm Abstand und nach Verdoppelung dieses Abstands. Wählen Sie das passende Modell aus der untenstehenden Formelsammlung, begründen Sie die Auswahl und geben Sie Einheit und Umrechnung an.\n\n**5. Spule mit Kern (2 BE)**\nFür eine idealisierte lange Spule mit homogenem linearem Kern gelten N = 600, ℓ = 0,30 m, I = 0,20 A und μᵣ = 2,0. Wählen und begründen Sie das passende Modell. Berechnen Sie die Flussdichte weit von beiden Enden sowie den Wert bei gleichem Strom nach Ersatz des Kerns durch Luft (μᵣ ≈ 1).\n\n**6. Gültigkeitsgrenzen (2 BE)**\nBegründen Sie die unterschiedlichen Gültigkeitsgrenzen beider ausgewählter Modelle: Abstand zum Leiter und seinen Enden; Spulenlänge gegenüber Durchmesser, Ort im Inneren/Randbereich und Bedeutung des homogenen linearen Kerns. Erläutern Sie insbesondere, weshalb ein beliebiger ferromagnetischer Kern bei jedem Strom nicht einfach durch dieselbe konstante Zahl μᵣ beschrieben werden darf.\n\n**Formelsammlung ohne Zuordnung:**\n- B = μ₀I/(2πr)\n- B ≈ μ₀μᵣ(N/ℓ)I\n\nVerwenden Sie μ₀ ≈ 4π·10⁻⁷ T·m/A. Die Gültigkeitsbegründung verlangt keine Herleitung dieser Formeln. Alle Teilanforderungen sind verbindlich; ein kleiner Rechen- oder Darstellungsfehler kann nach dem Raster toleriert werden."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b866aea-3e4d-5f23-91de-759148382710"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b866aea-3e4d-5f23-91de-759148382710"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe, alle sechs Teile**\n\n**1. Stabmagnet** (Ansicht: Längsschnitt in der Blattebene)\n\n```\n      ┌───────────────→──P→───────────────┐\n      │   ┌───────────→───────────────┐   │\n      │   │   ┌───────→───────────┐   │   │\n      │   │   │                   │   │   │\n      │   │   │  ┌─────────────┐  │   │   │\n      └───┴───┴──┤N ←←←←←←←←← S├──┴───┴───┘\n      ┌───┬───┬──┤  ←←←←←←←←←  ├──┬───┬───┐\n      │   │   │  └─────────────┘  │   │   │\n      │   │   │                   │   │   │\n      │   │   └───────→───────────┘   │   │\n      │   └───────────→───────────────┘   │\n      └───────────────→───────────────────┘\n```\nDie Linien sind eigentlich glatte, ovale Bögen, die sich nicht schneiden. Außen laufen sie von N (links) nach S (rechts), innen von S zurück nach N. So ist jede Linie geschlossen. Im Punkt P (oberhalb der Mitte) zeigt das Feld tangential nach rechts.\n\n- Die Tangente an eine Feldlinie gibt die Richtung des B-Feldes an diesem Ort an (dorthin zeigt der Nordpol einer kleinen Kompassnadel).\n- Wo die Linien dichter liegen (an den Polen und im Magneten), ist das Feld stärker als weit außen.\n- Feldlinien sind Modelllinien: Das Feld ist auch zwischen ihnen vorhanden, und wie viele Linien ich zeichne, ist frei gewählt. Nur der Vergleich der Dichte innerhalb eines Bildes sagt etwas aus.\n\n**2. Gerader Leiter** (Ansicht: Blick von vorn auf das Blatt, Strom ⊙ kommt auf mich zu)\n\n```\n                 ←\n          .-------------.\n       /       ←           \\\n     /       .---.           \\\n    |      /       \\          |\n   ↓|     ↓|   ⊙ • |↑ Q       |↑\n    |      \\       /          |\n     \\       '---'           /\n       \\       →           /\n          '-------------'\n                 →\n```\nGemeint sind konzentrische Kreise um ⊙, gegen den Uhrzeigersinn. Ich zeichne die Radien 1, 2 und 4 (Einheiten), der Abstand zwischen den Kreisen wird also nach außen größer. Das zeigt, dass das Feld mit dem Abstand schwächer wird.\n\nRechte-Hand-Regel: Der Daumen zeigt in Stromrichtung (aus dem Blatt zu mir), die gekrümmten Finger geben den Umlaufsinn an, also gegen den Uhrzeigersinn. Im Punkt Q rechts vom Leiter zeigt B tangential **nach oben**.\n\n**3. Spule** (Ansicht: Längsschnitt von vorn, das rechte Spulenende liegt rechts)\n\n```\n     ┌──────────────←───────────────────┐\n     │   ┌──────────←───────────────┐   │\n     │   │   ⊙ ⊙ ⊙ ⊙ ⊙ ⊙ ⊙ ⊙ ⊙    │   │\n     └───┴──→──[→ → → → → → →]──→───┴───┘\n      S        [→ homogen → →]        N\n     ┌───┬──→──[→ → → → → → →]──→───┬───┐\n     │   │   ⊗ ⊗ ⊗ ⊗ ⊗ ⊗ ⊗ ⊗ ⊗    │   │\n     │   └──────────←───────────────┘   │\n     └──────────────←───────────────────┘\n```\nRechte-Hand-Regel für Spulen: Die Finger folgen dem Wicklungsstrom (von rechts gesehen gegen den Uhrzeigersinn), dann zeigt der Daumen zum Betrachter, also **nach rechts**. Im Inneren zeigt B nach rechts, das rechte Ende ist der Nordpol. Außen laufen die Linien von rechts nach links zurück und liegen viel weiter auseinander. Im Schnitt heißt das: Strom oben ⊙, unten ⊗.\n\nUngefähr homogen ist der mit [ ] markierte Bereich in der Mitte des Inneren, weg von den Enden (parallele, gleich dichte Linien).\n\n**4. Flussdichte am Leiter**\n\nIch nehme B = μ₀I/(2πr), weil es ein langer gerader Leiter in Luft ist (Luft wie Vakuum, μᵣ ≈ 1). r = 1,5 cm = 0,015 m.\n\nB = (4π·10⁻⁷ T·m/A · 3,0 A)/(2π · 0,015 m) = (2·10⁻⁷ · 3,0 / 0,015) T = **4,0·10⁻⁵ T = 40 µT**\n\nBei r = 0,030 m: B = **2,0·10⁻⁵ T = 20 µT**\n\nProbe: B ~ 1/r, also halbiert sich B bei doppeltem Abstand. Einheit: (T·m/A)·A/m = T.\n\n**5. Spule mit Kern**\n\nIch nehme B ≈ μ₀μᵣ(N/ℓ)I, weil es eine lange Spule mit homogenem linearem Kern ist und der Ort weit von den Enden liegt.\n\nN/ℓ = 600/0,30 m = 2000 m⁻¹\n\nB = 4π·10⁻⁷ · 2,0 · 2000 · 0,20 T ≈ **1,0·10⁻³ T = 1,0 mT**\n\nMit Luft (μᵣ ≈ 1): B ≈ **5,0·10⁻⁴ T = 0,50 mT**, also die Hälfte, weil B proportional zu μᵣ ist.\n\n**6. Gültigkeitsgrenzen**\n\n*Leiter:* Die Formel gilt für einen unendlich lang gedachten geraden Draht. In echt muss r klein gegen die Länge und gegen den Abstand zu den Enden sein, denn nahe an den Enden oder weit weg fehlen Leiterstücke, die zum Feld beitragen müssten, und die Kreissymmetrie mit 1/r stimmt nicht mehr gut. Außerdem muss r mindestens so groß wie der Drahtradius sein, weil im Draht nur ein Teil des Stroms umschlossen wird. Andere Magnete, Ströme oder Eisen in der Nähe sind nicht berücksichtigt.\n\n*Spule:* Die Länge muss groß gegen den Durchmesser sein und die Wicklung eng. Dann ist das Feld in der Mitte fast homogen und das Außenfeld schwach. Am Rand bzw. an den Enden treten die Feldlinien auseinander, und B ist kleiner (am Ende einer langen Spule etwa nur halb so groß). Dort gilt die Formel nicht.\n\n*Kern:* Die Formel mit festem μᵣ setzt voraus, dass der Kern das Innere gleichmäßig ausfüllt und überall gleich sowie linear reagiert, also B proportional zu I ist. Bei einem ferromagnetischen Kern ist das im Allgemeinen nicht so: Die Elementarmagnete richten sich mit wachsendem Strom aus, und irgendwann sind fast alle ausgerichtet (Sättigung). Dann wächst B kaum noch mit dem Kern, und das effektive μᵣ hängt von I ab. Außerdem gibt es Hysterese: Nach dem Abschalten bleibt eine Restmagnetisierung, B hängt also auch von der Vorgeschichte ab. Auch die Temperatur spielt eine Rolle (oberhalb der Curie-Temperatur geht der Ferromagnetismus verloren). Deshalb darf man nicht für jeden Strom dieselbe Zahl μᵣ einsetzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 BE** (Bestehensgrenze 11 BE). Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | BE | Was überzeugt |\n|---|---|---|\n| 1. Stabmagnet | 2/2 | Außen von N nach S, innen von S nach N. Tangente bei P, Liniendichte und Modellcharakter sind richtig erklärt. |\n| 2. Gerader Leiter | 2/2 | Umlauf gegen den Uhrzeigersinn, rechts nach oben, sauber mit der Rechte-Hand-Regel begründet. Die wachsenden Kreisabstände zeigen die Abnahme. |\n| 3. Spule | 2/2 | Feld innen nach rechts, ⊙ oben und ⊗ unten passen dazu. Rückführung außen und homogener Bereich sind gekennzeichnet. |\n| 4. Flussdichte am Leiter | 2/2 | Modell begründet, richtig umgerechnet: 40 µT und 20 µT. |\n| 5. Spule mit Kern | 2/2 | Rund 1,0 mT mit Kern und 0,50 mT mit Luft, beides richtig. |\n| 6. Gültigkeitsgrenzen | 2/2 | Beide Geometriegrenzen sowie Sättigung und Hysterese sind gut begründet. |\n\n**Zwei Ergänzungen ohne Punktabzug:**\n- **Spulenbild:** Auf Papier würde ich die Linien an den Enden sichtbar auffächern und als runde Bögen zeichnen. Deine Textzeichnung ist eckig, das Auffächern beschreibst du erst in Teil 6.\n- **Kern:** Die Musterlösung nennt noch einen Punkt. Bei offener Kerngeometrie, etwa einem Stabkern, können Entmagnetisierungsfelder eine Rolle spielen. Dann wirkt im Kern nicht einfach der volle Materialwert μᵣ.\n\nAls Nächstes käme **„Kreisbahnen geladener Teilchen quantitativ bestimmen“**. Ist es okay, damit weiterzumachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4175564-4397-5c08-90ba-4f13231a75ec",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b866aea-3e4d-5f23-91de-759148382710",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b866aea-3e4d-5f23-91de-759148382710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kreisbahnen geladener Teilchen quantitativ bestimmen\n\nDie Lorentzkraft kennst du schon. Jetzt geht es darum, wie groß der Kreis wird, den ein Ion im Magnetfeld fliegt, und wie lange ein Umlauf dauert. Darauf baut zum Beispiel das Massenspektrometer auf.\n\n**Die Situation:** Ein Teilchen mit Masse m und Ladung q fliegt mit dem Tempo v senkrecht in ein homogenes Magnetfeld B. Andere Kräfte wirken nicht, und v ist klein gegen die Lichtgeschwindigkeit.\n\n**Deine erste Idee:** Warum entsteht dabei eine Kreisbahn, und mit welchem Ansatz kommst du von dort zum Radius r? Wenn du magst, leite auch gleich die Umlaufzeit T her.\n\nDu kannst einfach drauflos überlegen, auch unvollständig. Oder sag „erklär es mir“, dann gehe ich es mit dir an einem Zahlenbeispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3b866aea-3e4d-5f23-91de-759148382710",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b866aea-3e4d-5f23-91de-759148382710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Lorentzkraft steht immer senkrecht zur Geschwindigkeit, ändert also nur die Richtung und nicht das Tempo, und wirkt damit als Zentripetalkraft auf einer Kreisbahn. Aus qvB = mv²/r folgt r = mv/(qB) (für q als Betrag) und mit T = 2πr/v dann T = 2πm/(qB), also unabhängig vom Tempo.",
+   "coach": [
+    "Das stimmt vollständig. Du hast begründet, warum die Lorentzkraft als Zentripetalkraft wirkt, und r und T richtig hergeleitet, einschließlich der Unabhängigkeit der Umlaufzeit vom Tempo.\n\nJetzt wende das auf einen neuen Fall an:\n\n**Ein Kreisbogen mit Zeitmarken**\nEin langsames Ion durchläuft in einem homogenen Feld von 0,47 T senkrecht zum Feld einen Drittelkreis in 1,9 µs. Weitere Kräfte fehlen. Der Radius beträgt 51 mm.\n\n1. Bestimme das Tempo und das Verhältnis von Masse zu Ladungsbetrag.\n2. Was geschieht mit der Durchlaufzeit für denselben Winkel, wenn dieselbe Ionensorte langsamer eintritt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b866aea-3e4d-5f23-91de-759148382710",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Tempo und m/|q|**\n\nEin Drittelkreis ist ein Drittel der Umlaufzeit, also T = 3 · 1,9 µs = 5,7 µs.\n\nDie Bogenlänge ist s = 2πr/3 = 2π · 0,051 m / 3 ≈ 0,1068 m.\nv = s/t = 0,1068 m / 1,9·10⁻⁶ s ≈ **5,6·10⁴ m/s**\n\nAus r = mv/(|q|B) folgt m/|q| = rB/v = (0,051 m · 0,47 T)/(5,62·10⁴ m/s) ≈ **4,3·10⁻⁷ kg/C**\n\nProbe: T = 2π · (m/|q|)/B = 2π · 4,26·10⁻⁷ / 0,47 s ≈ 5,7·10⁻⁶ s. Das passt. v ist auch viel kleiner als c.\n\n**2. Langsameres Ion**\n\nDie Durchlaufzeit für denselben Winkel bleibt **1,9 µs**. Es gilt T = 2πm/(|q|B), und darin kommt v nicht vor. Das langsamere Ion fliegt auf einem kleineren Kreis (r ~ v), sein Bogen ist also im selben Verhältnis kürzer, wie sein Tempo kleiner ist.",
+   "coach": [
+    "**Richtig, und beide Teile sind sauber begründet:**\n\n- **Tempo und m/|q|:** v ≈ 5,6·10⁴ m/s und m/|q| ≈ 4,3·10⁻⁷ kg/C stimmen, und deine Probe über die Umlaufzeit bestätigt das.\n- **Langsameres Ion:** Es braucht wieder 1,9 µs. Du hast das sowohl über die Formel für T als auch über den kürzeren Bogen auf dem kleineren Kreis erklärt.\n\n**„Kreisbahnen geladener Teilchen quantitativ bestimmen“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes käme **„Massenspektrometer als Feldanwendung beschreiben“**, wo du genau diese Kreisbahnen nutzen kannst. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu den Kreisbahnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b866aea-3e4d-5f23-91de-759148382710",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b866aea-3e4d-5f23-91de-759148382710",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Prüfung und das Lernziel zu den Kreisbahnen sind gespeichert. Das war stark heute!\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Massenspektrometer als Feldanwendung beschreiben\n\nDie Leitfrage dahinter: **Wie sortiert man Teilchen, die viel zu klein zum Anfassen sind?** Ein Massenspektrometer macht das mit elektrischen und magnetischen Feldern. Wie geladene Teilchen sich in solchen Feldern einzeln verhalten, hast du schon untersucht. Jetzt setzt du beides zu einem Gerät zusammen.\n\n**Stell dir Folgendes vor:** Eine Ionenquelle schießt positive Ionen als Strahl in ein homogenes Magnetfeld, senkrecht zu den Feldlinien. Dort fliegen sie Kreisbögen. Die Ionen haben unterschiedliche Massen, aber alle dieselbe Ladung, und leider auch **verschiedene Geschwindigkeiten**.\n\n1. Warum kann man dann aus dem Auftreffort eines Ions nicht sicher auf seine Masse schließen?\n2. Hast du eine Idee, wie man mit Feldern vorher dafür sorgen könnte, dass nur Ionen mit einem bestimmten Tempo ins Magnetfeld gelangen?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht fertig sein. Wenn dir das Gerät noch ganz neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Bahnradius ist r = m·v/(q·B), er hängt also bei gleicher Ladung von m *und* v ab, sodass ein leichtes, schnelles Ion am selben Ort landen kann wie ein schweres, langsames.\n2. Vielleicht kann man ein elektrisches und ein magnetisches Feld gekreuzt anlegen, sodass sich beide Kräfte (q·E und q·v·B) nur bei v = E/B aufheben und nur diese Ionen geradeaus durch eine Blende kommen.",
+   "coach": [
+    "Beides stimmt, und deine Begründungen tragen. Beim Magnetfeld allein stecken Masse und Tempo gemeinsam im Radius. Dein zweiter Vorschlag ist genau der **Geschwindigkeitsfilter**: Aus q·E = q·v·B folgt v = E/B, und weil sich q herauskürzt, gilt das für Ionen jeder Ladung und Masse.\n\nJetzt setz das Gerät zusammen. Hinter der Blende treten die Ionen senkrecht in ein zweites homogenes Magnetfeld B₂ ein, durchlaufen einen Halbkreis und treffen auf einen Detektor neben der Eintrittsöffnung.\n\nZwei Ionensorten X und Y werden bei denselben Feldeinstellungen gemessen:\n- X trifft **60 mm** von der Eintrittsöffnung entfernt auf.\n- Y trifft **90 mm** von der Eintrittsöffnung entfernt auf.\n\n1. Was kannst du allein daraus über X und Y schließen, und warum?\n2. Jemand sagt: „Y ist weiter außen gelandet, also ist Y schwerer als X.“ Stimmt das zwingend?\n3. Nun erfährst du: X ist einfach, Y zweifach positiv geladen. Was folgt für die Massen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Beide kommen mit demselben Tempo v = E/B aus dem Filter und fliegen im selben B₂. Der Auftreffabstand ist der Durchmesser, also d = 2r = 2·m·v/(q·B₂) und damit d ∼ m/q. Daraus folgt nur etwas über das Verhältnis Masse zu Ladung:\n(m/q)_Y : (m/q)_X = 90 mm : 60 mm = 1,5.\nDie einzelnen Massen kann ich daraus nicht bestimmen.\n\n2. Nein, nicht zwingend. Weiter außen heißt nur, dass Y das größere m/q hat. Das wäre zum Beispiel auch so, wenn Y gleich schwer wie X wäre, aber eine kleinere Ladung hätte.\n\n3. Mit q_X = e und q_Y = 2e:\nm_Y / m_X = 1,5 · q_Y / q_X = 1,5 · 2 = 3.\nY ist also dreimal so schwer wie X.\nProbe: m_Y/q_Y = 3·m_X/(2e) = 1,5 · m_X/e, das passt zu 90 mm : 60 mm.",
+   "coach": [
+    "Alle drei Antworten sind richtig und sauber begründet. Besonders gut: Du trennst klar zwischen dem, was die Messung liefert (m/q), und dem, was man erst mit der Ladung weiß (m). Und deine Probe in 3 passt.\n\nZwei Dinge fehlen noch, dann ist das Bild vollständig.\n\n**1. Neue Einstellung:** Bisher trifft X (einfach positiv) 60 mm von der Eintrittsöffnung entfernt auf. Nun wird im Geschwindigkeitsfilter die elektrische Feldstärke E **verdoppelt**. B₁ und B₂ bleiben gleich. Bei dieser neuen Einstellung trifft ein unbekanntes Ion Z bei **90 mm** auf.\n\nWie groß ist m/q von Z im Vergleich zu X? Begründe.\n\n**2. Das ganze Gerät:** Beschreibe in wenigen Sätzen den Weg von einer neutralen Probe bis zum Treffer auf dem Detektor. Was passiert in jeder Station, und welche Aufgabe haben dort die Felder?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Neue Einstellung**\n\nWegen v = E/B₁ verdoppelt sich mit E auch das Tempo: v' = 2v.\nDer Auftreffabstand ist d = 2·(m/q)·v/B₂, also m/q = d·B₂/(2v).\n\nX würde bei der neuen Einstellung nicht mehr bei 60 mm landen, sondern bei 120 mm. Damit kann ich Z bei gleichem Tempo vergleichen:\n(m/q)_Z : (m/q)_X = 90 mm : 120 mm = 0,75.\n\nZ hat also nur drei Viertel des m/q von X, obwohl es weiter außen als die 60 mm auftrifft.\nProbe: 0,75 (m/q) · 2 (Tempo) = 1,5, und 1,5 · 60 mm = 90 mm. Passt.\n\n**2. Das ganze Gerät**\n\n1. **Ionenquelle:** Die neutrale Probe wird verdampft und ionisiert, z. B. durch Elektronenstoß. Das ist nötig, weil Felder auf neutrale Teilchen hier keine ablenkende Kraft ausüben.\n2. **Beschleunigung:** Ein elektrisches Feld (Spannung U) beschleunigt die Ionen zu einem Strahl, Blenden bündeln ihn. Dabei ist q·U = ½·m·v², die Tempos hängen also von q/m ab und streuen auch noch wegen der unterschiedlichen Startbedingungen.\n3. **Geschwindigkeitsfilter:** E und B₁ stehen senkrecht zueinander und zum Strahl, die beiden Kräfte wirken entgegengesetzt. Nur Ionen mit v = E/B₁ fliegen geradeaus durch die Blende, die anderen werden abgelenkt.\n4. **Ablenkfeld:** Im Feld B₂ wirkt die Lorentzkraft als Zentripetalkraft. Sie ändert nur die Richtung, nicht das Tempo, und die Ionen fliegen Halbkreise mit r = m·v/(q·B₂).\n5. **Detektor:** Er misst den Abstand d = 2r. Daraus folgt m/q = d·B₁·B₂/(2E). Die Masse erhält man erst, wenn man die Ladung kennt.",
+   "coach": [
+    "Sehr gut gemacht: **„Massenspektrometer als Feldanwendung beschreiben“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Neue Einstellung:** 0,75 ist richtig. Du hast erkannt, dass X bei doppeltem Tempo bei 120 mm landen würde. So zeigt sich, dass ein Ion trotz größerem Abstand ein kleineres m/q haben kann, wenn sich das Tempo geändert hat.\n- **Ganzes Gerät:** Alle Stationen und die Aufgaben der Felder stimmen, auch m/q = d·B₁·B₂/(2E). Dass die Tempos nach der Beschleunigung noch von q/m abhängen und streuen, begründet gut, warum man den Filter braucht.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du mit der Prüfungsaufgabe **„Wo muss der Ionensammler sitzen?“** weitermachen, wenn du magst.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Massenspektrometer?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4a73f109-ed4e-5b58-aa6c-daa0cdda9960"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach kurz „fertig“, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "500ede8f-81a0-57d2-b4ef-b0eea0a6b59a",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die Lernkarte ist erledigt, jetzt kommt die Prüfungsaufgabe.\n\nDein aktives Lernziel: Wo muss der Ionensammler sitzen?\n\nDas läuft wie eine Klausur: Bearbeite alle Teile selbstständig und gib sie **einmal zusammen** ab. Vorher prüfe oder bespreche ich nichts. Maximal erreichbar sind **15 Punkte**.\n\n---\n\nEin Massenspektrometer sammelt positive Ionen aus einer dünnen Salzschicht. Für die nichtrelativistischen Ionen im Vakuum sind die Felder in jedem Geräteabschnitt homogen und zeitlich konstant.\n\n**A.** Welche elektrische Feldstärke braucht der Filter, damit Ionen mit dem Tempo eines kurzen Referenzpulses gerade durchfliegen? Der Puls legt feldfrei $153\\,\\mathrm{mm}$ in $4{,}5\\,\\mu\\mathrm s$ zurück. Das Magnetfeld im Filter beträgt $0{,}19\\,\\mathrm T$. Begründe, warum die Ionen bei der berechneten Feldstärke gerade durchfliegen. Begründe auch, ob die Einstellung bereits eine bestimmte Ionensorte auswählt.\n\n**B.** Ein Referenzion mit $m/|q|=3{,}625\\cdot10^{-7}\\,\\mathrm{kg/C}$ tritt mit dem ausgewählten Tempo senkrecht in ein reines Trennfeld von $0{,}425\\,\\mathrm T$ ein. Der Eintritt liegt bei der Skalenmarke $-13\\,\\mathrm{mm}$. Nach einem Halbkreis liegt der Auftreffpunkt auf derselben Skala in Richtung wachsender Werte. Wo muss der Sammler sitzen? Leite die Position aus der auf das Ion wirkenden Kraft ab.\n\n**C.** Eine Uhr startet beim Eintritt ins Trennfeld. Der Sammler öffnet zur erwarteten Ankunftszeit. Bei einem Umbau steigt der Betrag des Trennfelds um ein Viertel, sonst ändert sich am Trennfeld nichts. Zugleich lässt eine neue Filtereinstellung schnellere Referenzionen derselben Sorte durch. Der Sammler wird räumlich nachgeführt. „Ohne das neue Tempo können wir seine Öffnungszeit nicht einstellen.“ Prüfe das für den erneuten Halbkreis und bestimme die Zeit vom Eintritt bis zum Auftreffen.\n\n**D.** In zwei weiteren Läufen bleibt das Trennfeld gleich. Der Abstand vom Eintritt zum Treffer nach einem Halbkreis beträgt zunächst $64\\,\\mathrm{mm}$, dann $72\\,\\mathrm{mm}$. Im zweiten Lauf beträgt die elektrische Feldstärke im Filter drei Viertel des ersten Werts, sein Magnetfeld bleibt gleich. Erschließe aus beiden Treffern das Verhältnis der Masse-Ladungs-Quotienten, zweiter zu erstem. Begründe anhand dieser Daten, ob der zweite Treffer zwingend zu einer größeren Masse gehört. Behandle die Abstände als Modellwerte.\n\n**E.** Für einen Kontrolllauf wird der Filter vollständig aus dem Strahlweg genommen. Alle Ionen treten am selben Ort in derselben Richtung senkrecht ins Trennfeld ein. Die Quelle erzeugt nur eine Sorte positiver Ionen, der Nachweis erfasst hinter dem Trennfeld dennoch mehrere Auftrefforte. Erkläre diese Beobachtung anhand des Wegs der Ionen durch das Gerät. Welche Änderung würde bei gleicher Quelle im idealen Modell wieder einen einzelnen Treffort ergeben?\n\n---\n\nDu kannst deine Lösung tippen oder ein gut lesbares Foto schicken. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a73f109-ed4e-5b58-aa6c-daa0cdda9960"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4a73f109-ed4e-5b58-aa6c-daa0cdda9960"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Feldstärke im Filter**\n\nv = s/t = 0,153 m / 4,5·10⁻⁶ s = 34 000 m/s\n\nE und B stehen senkrecht zueinander und zur Flugrichtung und sind so gerichtet, dass die elektrische und die magnetische Kraft entgegengesetzt wirken. Gerade Flugbahn heißt:\n|q|·E = |q|·v·B → E = v·B = 34 000 m/s · 0,19 T = **6460 V/m**\n\nDann ist die resultierende Kraft null (Gewichtskraft vernachlässigt), und die Ionen fliegen mit konstanter Geschwindigkeit geradeaus. Schnellere oder langsamere Ionen werden abgelenkt, weil nur die magnetische Kraft von v abhängt.\n\nEine Ionensorte wird damit **nicht** ausgewählt: q kürzt sich heraus, und m kommt gar nicht vor. Ausgewählt wird nur das Tempo.\n\n**B. Ort des Sammlers**\n\nDie Lorentzkraft F = |q|·v·B steht immer senkrecht zur Geschwindigkeit. Sie ändert also nur die Richtung, nicht das Tempo. Weil ihr Betrag konstant ist, entsteht eine Kreisbahn, und sie ist die Zentripetalkraft:\n|q|·v·B = m·v²/r → r = (m/|q|)·v/B\nr = 3,625·10⁻⁷ kg/C · 34 000 m/s / 0,425 T = 0,029 m = 29 mm\n\nNach einem Halbkreis ist das Ion um den Durchmesser 2r = 58 mm vom Eintritt entfernt.\nPosition: −13 mm + 58 mm = **+45 mm**\n\n**C. Öffnungszeit**\n\nFür den Halbkreis gilt:\nt = π·r/v = π·(m/|q|)/B\n\nv kürzt sich heraus, weil ein schnelleres Ion einen im gleichen Verhältnis größeren Halbkreis fliegt. Die Aussage ist also **falsch**: Für die Öffnungszeit braucht man das neue Tempo nicht (für den neuen Ort des Sammlers dagegen schon).\n\nB' = 1,25 · 0,425 T = 0,53125 T\nt = π · 3,625·10⁻⁷ kg/C / 0,53125 T = **2,14·10⁻⁶ s ≈ 2,14 µs**\n\nProbe: Vorher war t = π·0,029 m / 34 000 m/s = 2,68 µs, und 2,68 µs / 1,25 = 2,14 µs.\n\n**D. Zwei Läufe**\n\nAus v = E/B₁ und d = 2·(m/|q|)·v/B₂ folgt bei gleichen Magnetfeldern m/|q| ∼ d/E.\n\n(m/|q|)₂ : (m/|q|)₁ = (72/64) : (3/4) = 1,125 · 4/3 = **1,5**\n\nEine größere Masse folgt daraus **nicht zwingend**, denn m₂/m₁ = 1,5 · |q₂|/|q₁|, und die Ladungen sind nicht bekannt. Bei gleicher Ladung wäre das zweite Ion 1,5-mal so schwer. Bei |q₁| = 2e und |q₂| = e wäre aber m₂/m₁ = 0,75, das zweite Ion also leichter.\n\n**E. Kontrolllauf ohne Filter**\n\nDie Ionen werden aus der Salzschicht freigesetzt und dann zum Trennfeld hin beschleunigt. Dabei haben sie nicht alle das gleiche Endtempo: Sie starten schon mit unterschiedlichen Anfangsgeschwindigkeiten, und eventuell auch an Orten mit etwas verschiedenem Potential, durchlaufen also nicht genau dieselbe Spannung.\n\nOhne Filter kommen alle diese Tempos im Trennfeld an. m, q und B sind gleich, aber r = m·v/(|q|·B) wächst mit v. Deshalb gibt es mehrere Auftrefforte, obwohl es nur eine Ionensorte ist.\n\nÄnderung: Den **Geschwindigkeitsfilter wieder einsetzen**, mit fester Einstellung von E und B und einer engen Blende. Dann gelangen nur Ionen mit v = E/B ins Trennfeld, und im idealen Modell gibt es genau einen Treffort. Nur das Trennfeld zu ändern, würde nicht helfen, weil sich die Orte dann zwar verschieben, aber verschieden bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten: bestanden.** Nach meiner Einschätzung ist **„Wo muss der Ionensammler sitzen?“** gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Filter | 3/3 | E = 6,46 kV/m aus dem Kräftegleichgewicht hergeleitet und klar begründet, dass nur ein Tempo ausgewählt wird, keine Ionensorte. |\n| **B** Sammlerort | 3/3 | Radius aus der Lorentzkraft als Zentripetalkraft gewonnen, mit dem Durchmesser gerechnet: Marke +45 mm. |\n| **C** Öffnungszeit | 3/3 | Die Behauptung richtig widerlegt, weil sich v herauskürzt: t ≈ 2,14 µs. Die Probe über die alte Zeit ist eine gute Kontrolle. |\n| **D** Zwei Läufe | 3/3 | Unterschiedliche Durchlasstempi berücksichtigt (Verhältnis 1,5) und mit einem Gegenbeispiel gezeigt, dass die Masse nicht größer sein muss. |\n| **E** Ohne Filter | 3/3 | Die Aufspaltung aus der Tempoverteilung erklärt und eine passende Abhilfe genannt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. Dein Zusatz in E, dass eine Änderung nur am Trennfeld die Orte verschiebt, sie aber nicht zusammenführt, ist richtig und geht über das Verlangte hinaus.\n\nAls Nächstes käme **„Ladungsträger in Magnetfeldern bei beliebigem Eintrittswinkel beschreiben“**: Was passiert, wenn ein Teilchen schräg ins Magnetfeld fliegt?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+      "expectedStateVersion": 50,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a73f109-ed4e-5b58-aa6c-daa0cdda9960",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 15.5
+   }
+  }
+ ]
+}

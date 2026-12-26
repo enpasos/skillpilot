@@ -1,0 +1,781 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "4e894602-b517-5096-9877-4c6117cef7a6",
+ "label": "energy-levels-of-hydrogen-like-ions",
+ "title": "Die Energien wasserstoffähnlicher Ionen",
+ "taskId": "916e718e-62c8-5f91-b766-39f07b45c403",
+ "contentSha256": "sha256:c1868a05becb39a585382694020d9069a402873e288cda315e9fe1692b6c486a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment energy-levels-of-hydrogen-like-ions: 2 learner message(s) before the hand-in",
+  "pause Die Energien wasserstoffähnlicher Ionen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:e7b0f6050e6a595e49c69add1d4bb83891c62d4dc61e073faf8808e58822e1ae",
+   "sha256": "sha256:53bf29a1bd404ee44ae2ad308551587140621b68df205b08db5500bdd86e29d2",
+   "bytes": 385822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 91,
+   "firstGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 90
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+     "completed": true,
+     "turn": 92,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 94,
+   "conversation": 17,
+   "stoppedAtGoalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 95,
+   "newLearningSession": true,
+   "resumedAtGoalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "916e718e-62c8-5f91-b766-39f07b45c403",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1a1f167272569fdf45cf027c8de06677d3bf93cffd082b4af9b6ca4cd8493676",
+    "rubricRevision": "sha256:0cbd687285a3d9b79ca410ba789b7778f04569035ca39eb67cbb40ef029af0c1",
+    "fingerprint": "sha256:ea37f667c8f71186193c9c4616a86d844a06bc91e3a24e180fd75eeeb755338e",
+    "passedAt": "2026-12-25T19:25:58.850751Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 93,
+   "taskCoverage": 1,
+   "handedInTurn": 96,
+   "evaluatedInTurn": 96,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 96,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 96,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1a1f167272569fdf45cf027c8de06677d3bf93cffd082b4af9b6ca4cd8493676",
+    "rubricRevision": "sha256:0cbd687285a3d9b79ca410ba789b7778f04569035ca39eb67cbb40ef029af0c1",
+    "fingerprint": "sha256:ea37f667c8f71186193c9c4616a86d844a06bc91e3a24e180fd75eeeb755338e",
+    "passedAt": "2026-12-25T19:25:58.850751Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+   "toTitle": "Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten",
+   "to": {
+    "block": "the-pauli-exclusion-principle-in-electron-shells",
+    "unitId": "92f66265-dc56-5e95-af5f-cf4b89e0ce44"
+   },
+   "turn": 97,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 90,
+   "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 93,
+   "goalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:24:38.319Z",
+   "endedAt": "2026-12-25T19:25:24.675Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:25:25.365Z",
+   "endedAt": "2026-12-25T19:26:23.018Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bacae732-2016-5a83-bc61-d0f94ed5a0e4": "Energien wasserstoffähnlicher Ein-Elektronensysteme",
+  "916e718e-62c8-5f91-b766-39f07b45c403": "Können zwei Ionen dieselbe Sternlinie liefern?",
+  "badb0ef3-233d-560e-bc2a-9df99f09fe7d": "Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten",
+  "7e9e814c-fe12-42a9-8d80-e09e7fb52964": "Charakteristisches Röntgenspektrum mit Energieniveaus der Atomhülle erklären"
+ },
+ "cost": {
+  "coachUsd": 0.4604,
+  "learnerUsd": 0.0568,
+  "totalUsd": 0.5172
+ },
+ "startedAt": "2026-12-25T19:24:38.319Z",
+ "finishedAt": "2026-12-25T19:26:23.018Z",
+ "transcript": [
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energien wasserstoffähnlicher Ein-Elektronensysteme\n\nIm Sternenlicht können auch Atome leuchten, denen alle Elektronen bis auf eines fehlen. Solche Ionen heißen **wasserstoffähnlich**. Im Coulomb-Modell mit ruhendem Kern gilt, gemessen von der Ionisationsgrenze:\n\n$$E_n \\approx -13{,}6\\,\\mathrm{eV}\\cdot\\frac{Z^2}{n^2}$$\n\nDabei ist $Z$ die Kernladungszahl und $n$ die Hauptquantenzahl.\n\n**Aufgabe: Wie weit liegt die Ionisationsgrenze entfernt?**\n\nEin Sauerstoffkern ($Z=8$) bindet genau ein Elektron. Aus dem Niveau $n=5$ nimmt es ein Photon mit $21{,}216\\,\\mathrm{eV}$ auf.\n\n1. Bleibt das Elektron gebunden? Woran erkennst du das?\n2. Welches Niveau erreicht es?\n3. Deute physikalisch: Warum hängt die Bindungsenergie so von $Z$ und von $n$ ab?\n\nVersuch es in deinen eigenen Worten. Wenn du zu Teil 3 oder zum Ganzen erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "badb0ef3-233d-560e-bc2a-9df99f09fe7d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energien wasserstoffähnlicher Ein-Elektronensysteme\n\nEs geht um Ionen, denen nur noch ein Elektron geblieben ist. Du kennst schon die Energieniveaus des Wasserstoffatoms. Jetzt kommt die Frage dazu, was ein stärker geladener Kern daran ändert.\n\n**Wie weit liegt die Ionisationsgrenze entfernt?**\n\nEin Sauerstoffkern mit $Z=8$ bindet genau ein Elektron. Es nimmt aus dem Niveau $n=5$ ein Photon mit $21{,}216\\,\\mathrm{eV}$ auf. Verwende das Coulomb-Modell mit ruhendem Kern und $13{,}6\\,\\mathrm{eV}$ als Grundzustandsbindung des Wasserstoffs.\n\n- **a)** Bestimme das erreichte Niveau und erkläre, woran du erkennst, ob das Elektron gebunden bleibt.\n- **b)** Erkläre in eigenen Worten, wie und warum die Niveauenergien von $Z$ und von $n$ abhängen.\n\nRechne und begründe so, wie du es dir gerade denkst, eine erste Idee reicht auch. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst? Und wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "badb0ef3-233d-560e-bc2a-9df99f09fe7d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich nehme E_n = −13,6 eV · Z²/n², wobei E = 0 die Ionisationsgrenze ist.\n\n- Z² = 64, also 13,6 eV · 64 = 870,4 eV\n- E_5 = −870,4 eV / 25 = −34,816 eV\n- Nach der Absorption: E = −34,816 eV + 21,216 eV = −13,600 eV\n- n² = 870,4 / 13,6 = 64, also **n = 8**\n\nDas Elektron bleibt gebunden, weil die Gesamtenergie noch negativ ist. Bis zur Ionisationsgrenze fehlen 13,6 eV, das Photon hätte dafür mindestens 34,816 eV haben müssen. Probe: E_8 − E_5 = −13,6 eV + 34,816 eV = 21,216 eV, passt.\n\n**b)** Z steht quadratisch drin, und das erkläre ich mir so: Ein größeres Z zieht das Elektron stärker an, die potentielle Energie ist E_pot ∝ −Z/r. Gleichzeitig wird die Bahn enger, im Bohrmodell r ∝ n²/Z. Ein Z kommt also von der Ladung selbst und eins vom kleineren Abstand, zusammen Z². Die Gesamtenergie ist dabei halb so groß wie E_pot, also auch ∝ −Z²/n².\n\nBei n ist es so: Mit größerem n ist das Elektron im Mittel weiter vom Kern entfernt (r ∝ n²) und deshalb schwächer gebunden. Die Energie geht mit 1/n² gegen null, sodass die Niveaus nach oben immer dichter liegen.\n\nWoher r ∝ n²/Z genau kommt, habe ich hier nur übernommen und nicht hergeleitet.",
+   "coach": [
+    "**Alles richtig, und das Lernziel „Energien wasserstoffähnlicher Ein-Elektronensysteme“ ist jetzt als gemeistert gespeichert.**\n\n- **a)** Du hast $n=8$ korrekt bestimmt und die Bindung richtig an der negativen Gesamtenergie festgemacht. Auch die 34,816 eV als Mindestenergie zur Ionisation von $n=5$ aus stimmen, und deine Probe schließt die Rechnung sauber ab.\n- **b)** Deine Erklärung für $Z^2$ trägt: ein Faktor $Z$ aus der stärkeren Anziehung, einer aus dem kleineren Abstand. Die Abhängigkeit von $n$ samt den nach oben dichter liegenden Niveaus hast du ebenfalls richtig gedeutet.\n\nDass du $r \\propto n^2/Z$ nur übernommen hast, ist für dieses Ziel in Ordnung. Sieh die Bohr-Bahn aber als Modellbild: Quantenmechanisch gilt die Skalierung für den mittleren Abstand, nicht für eine feste Kreisbahn.\n\nAls Nächstes ist die Prüfungsaufgabe **„Können zwei Ionen dieselbe Sternlinie liefern?“** vorgeschlagen. Die bearbeitest du allein, ohne Hilfen, und die Rückmeldung bekommst du nach der Abgabe.\n\nWollen wir damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "916e718e-62c8-5f91-b766-39f07b45c403"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Können zwei Ionen dieselbe Sternlinie liefern?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab. Die Bewertung bekommst du nach der Abgabe.\n\n---\n\n**A.** Im Sternenlicht wurde eine Linie bei $55{,}5\\,\\mathrm{eV}$ gemessen. Der Messwert weicht um höchstens $0{,}1\\,\\mathrm{eV}$ vom wahren Wert ab. Im ersten Ion mit genau einem Elektron endet der Übergang bei $n=3$. Vor der Emission war das Elektron nur ein Viertel so stark gebunden wie danach. Ermittle die Kernladungszahl aus der Linie und gib die Ladung des Ions an. Verwende für alle Teile das nichtrelativistische Coulomb-Modell mit ruhendem Kern, die Grundzustandsbindung des Wasserstoffs $13{,}6\\,\\mathrm{eV}$ und die positive Elementarladung $e$.\n\n**B.** Ein zweites Ion mit genau einem Elektron und $Z=22$ kann zur selben Linie beitragen. Bei ihm endet der Übergang auf dem neunten Niveau. Rekonstruiere sein Anfangsniveau und erkläre, weshalb die Linie allein die beiden Ionen nicht unterscheidet.\n\n**C.** Beide Ionen werden aus ihren jeweiligen Anfangsniveaus vor der Emission um genau eine Stufe weiter nach oben angeregt. Bestimme die Energien dieser beiden neuen Zustände relativ zur Ionisationsgrenze. Welches der so vorbereiteten Ionen lässt sich leichter ionisieren?\n\n**D.** Eine weitere Sternlinie hat die fünfundzwanzigfache Energie einer Wasserstofflinie. Jemand rechnet mit fünf Protonen und ordnet sie deshalb demselben Übergang in neutralem Bor zu. Beurteile, ob diese Übereinstimmung die Zuordnung trägt. Begründe anhand der Bindung des Elektrons und gib an, für welchen Ladungszustand von Bor der Faktor begründet wäre."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "badb0ef3-233d-560e-bc2a-9df99f09fe7d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Prüfungsaufgabe wird nicht bewertet, weil du nichts abgegeben hast, und du kannst sie später bearbeiten. Dein vorheriges Lernziel zu den wasserstoffähnlichen Ionen bleibt als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu, falls deine jetzige Sitzung dann abgelaufen ist. Sie gilt höchstens 24 Stunden.\n\nSchöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Können zwei Ionen dieselbe Sternlinie liefern?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie **einmal gesammelt** ab. Bis dahin gebe ich weder Hinweise noch Rückmeldungen zu einzelnen Teilen. Wenn du feststeckst, kannst du abgeben, was du hast (es wird so bewertet), oder die Prüfung ohne Wertung verlassen.\n\n---\n\n**A.** Im Sternenlicht wurde eine Linie bei 55,5 eV gemessen. Der Messwert weicht um höchstens 0,1 eV vom wahren Wert ab. Im ersten Ion mit genau einem Elektron endet der Übergang bei n = 3. Vor der Emission war das Elektron nur ein Viertel so stark gebunden wie danach. Ermittle die Kernladungszahl aus der Linie und gib die Ladung des Ions an. Verwende für alle Teile das nichtrelativistische Coulomb-Modell mit ruhendem Kern, die Grundzustandsbindung des Wasserstoffs 13,6 eV und die positive Elementarladung *e*.\n\n**B.** Ein zweites Ion mit genau einem Elektron und Z = 22 kann zur selben Linie beitragen. Bei ihm endet der Übergang auf dem neunten Niveau. Rekonstruiere sein Anfangsniveau und erkläre, weshalb die Linie allein die beiden Ionen nicht unterscheidet.\n\n**C.** Beide Ionen werden aus ihren jeweiligen Anfangsniveaus vor der Emission um genau eine Stufe weiter nach oben angeregt. Bestimme die Energien dieser beiden neuen Zustände relativ zur Ionisationsgrenze. Welches der so vorbereiteten Ionen lässt sich leichter ionisieren?\n\n**D.** Eine weitere Sternlinie hat die fünfundzwanzigfache Energie einer Wasserstofflinie. Jemand rechnet mit fünf Protonen und ordnet sie deshalb demselben Übergang in neutralem Bor zu. Beurteile, ob diese Übereinstimmung die Zuordnung trägt. Begründe anhand der Bindung des Elektrons und gib an, für welchen Ladungszustand von Bor der Faktor begründet wäre.\n\n---\n\nSchreib deine Lösung hier in den Chat oder lade ein gut lesbares Foto hoch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "badb0ef3-233d-560e-bc2a-9df99f09fe7d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A.** Modell: E_n = −13,6 eV · Z²/n²\n\n- Vorher nur ein Viertel so stark gebunden heißt |E_i| = |E_f|/4. Also ist n_i² = 4·n_f² und damit n_i = 6 (Übergang 6 → 3).\n- ΔE = 13,6 eV · Z² · (1/9 − 1/36) = 13,6 eV · Z²/12\n- Z² = 12 · 55,5/13,6 = 48,97, also Z ≈ 7.\n- Unsicherheit: Für 55,4 bis 55,6 eV liegt Z² zwischen 48,88 und 49,06. Nur Z = 7 passt.\n- Probe: 13,6 · 49/12 = 55,53 eV ✓\n\nEs ist Stickstoff mit nur einem Elektron, N⁶⁺, mit der Ladung +6e.\n\n**B.** Z = 22 (Ti²¹⁺), n_f = 9\n\n- 13,6 eV · 484 = 6582,4 eV, und 6582,4/81 = 81,26 eV.\n- 6582,4/n_i² = 81,26 − 55,5 = 25,76, also n_i² = 255,5 und n_i ≈ 16.\n- Probe: 81,264 − 25,713 = 55,55 eV ✓ (innerhalb 55,5 ± 0,1 eV)\n- Die Nachbarniveaus passen nicht: n = 15 gibt 52,0 eV, n = 17 gibt 58,5 eV.\n\nDie Linie verrät nur die Energie*differenz* zwischen zwei Niveaus, also das Produkt Z²·(1/n_f² − 1/n_i²), nicht Z und die Niveaus einzeln. Für N⁶⁺ ist es 49/12 = 4,0833, für Ti²¹⁺ 484·(1/81 − 1/256) = 4,0847. Die Energien (55,53 eV und 55,55 eV) unterscheiden sich nur um etwa 0,02 eV. Das ist viel weniger als die Messunsicherheit von 0,1 eV.\n\n**C.** Neue Niveaus: N⁶⁺ bei n = 7, Ti²¹⁺ bei n = 17. Die Ionisationsgrenze liegt bei E = 0.\n\n- N⁶⁺: E = −13,6 · 49/49 = −13,6 eV\n- Ti²¹⁺: E = −13,6 · 484/289 = −22,8 eV\n\nDas N⁶⁺-Ion lässt sich leichter ionisieren, weil es nur 13,6 eV braucht statt 22,8 eV. Obwohl beide vorher fast dieselbe Linie liefern, sind ihre Zustände also verschieden stark gebunden.\n\n**D.** Die Übereinstimmung trägt die Zuordnung nicht.\n\n- Der Faktor Z² = 25 gilt nur, wenn ein einziges Elektron allein im Coulombfeld von 5 Protonen ist.\n- Neutrales Bor hat 5 Elektronen. Die anderen Elektronen schirmen den Kern ab und stoßen das betrachtete Elektron ab. Besonders ein äußeres Elektron spürt deutlich weniger als +5e (grob eher etwa +1e). Es ist also viel schwächer gebunden, und die Niveaus folgen nicht einfach 25-mal den Wasserstoffniveaus.\n- Begründet wäre der Faktor für B⁴⁺ (vierfach positiv, Ladung +4e, ein Elektron).\n- Auch dann beweist die passende Energie allein die Zuordnung nicht, denn wie in A und B können verschiedene Ionen und Übergänge fast dieselbe Linie liefern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten – bestanden.** Nach meiner Bewertung beherrschst du das Lernziel „Können zwei Ionen dieselbe Sternlinie liefern?“, und das ist jetzt gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kernladungszahl | 3 / 3 | n_i = 6 aus dem Bindungsverhältnis, Z = 7 aus der Linie und Ladung +6e. Stark: Du hast geprüft, dass innerhalb von ±0,1 eV nur Z = 7 passt. |\n| **B** Zweites Ion | 3 / 3 | n_i = 16 rekonstruiert und erklärt, dass die Linie nur eine Energiedifferenz festlegt. Die Nachbarniveaus n = 15 und n = 17 hast du sauber ausgeschlossen. |\n| **C** Angeregte Zustände | 3 / 3 | −13,6 eV und −22,8 eV mit richtigem Vorzeichen; N⁶⁺ lässt sich leichter ionisieren. |\n| **D** Neutrales Bor | 3 / 3 | Die Zuordnung wegen Abschirmung und Elektronenabstoßung verworfen und B⁴⁺ als passenden Ladungszustand genannt. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie geht direkt über die Endbindung: 55,5 eV sind drei Viertel davon, also 74,0 eV. Daraus folgt Z ≈ 7. Dein Weg über n_i = 6 ist gleichwertig.\n- **B und C:** Deine Rechnungen und Ergebnisse stimmen mit ihr überein.\n- **D:** Sie ergänzt, warum bei B⁴⁺ für gleiche Quantenzahlen der Faktor 25 entsteht: Die Anziehung ist fünfmal so stark und der mittlere Abstand fünfmal so klein.\n\nAls Nächstes würde „Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten“ passen; das knüpft an deine Überlegung zum neutralen Bor an. **Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+      "expectedStateVersion": 61,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "916e718e-62c8-5f91-b766-39f07b45c403",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "badb0ef3-233d-560e-bc2a-9df99f09fe7d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mehrelektronenatome mit Pauli-Prinzip und Energieniveaus deuten\n\nIn Teil D hast du schon gesehen, dass sich Elektronen in einer Hülle gegenseitig beeinflussen. Jetzt geht es darum, **welche Plätze sie überhaupt besetzen können**.\n\n**Das Werkzeug dafür**\n- Ein **Orbital** ist ein räumlicher Zustand eines Elektrons, zum Beispiel 1s, 2s oder 2p. Im Energieniveauschema zeichnet man es als Kästchen; höher heißt mehr Energie.\n- Zum vollständigen Zustand gehört außerdem der **Spin** (↑ oder ↓).\n- **Pauli-Prinzip:** Kein vollständiger Zustand, also keine Kombination aus Orbital und Spin, ist doppelt besetzt.\n- In Atomen mit mehreren Elektronen liegt 2s tiefer als 2p, anders als beim Wasserstoff, wo beide dieselbe Energie haben.\n\n**Deine erste Idee: Lithium hat drei Elektronen.** Wie verteilst du sie im Grundzustand auf die Orbitale, und warum sitzen nicht alle drei im tiefsten Orbital 1s?\n\nDu kannst die Besetzung einfach so schreiben: „Orbitalname: Pfeile“. Wenn du lieber erst ein durchgerechnetes Beispiel an einem anderen Atom sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7e9e814c-fe12-42a9-8d80-e09e7fb52964"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.2
+   }
+  }
+ ]
+}

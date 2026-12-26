@@ -1,0 +1,1463 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "2f0734d8-ea7d-5ded-87b6-a5439c8546e0",
+ "label": "identifying-the-shape-of-a-solid-from-its-vertices",
+ "title": "Die Form eines Körpers aus Eckpunkten bestimmen",
+ "taskId": "263ae790-7a88-534e-9929-45a718a18eb5",
+ "contentSha256": "sha256:bd6bd36681aeda87d9c70b22656d990b4d71e8c27e034e65cca2d155060538de",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 155,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/manual/walk-manual-transcript-155.json",
+   "finalSha256": "sha256:c144a2af8b6c7ae758a0a57b0c5aedffa0abdb72486ce707ae2b2f90a39c2641",
+   "sha256": "sha256:7a71ce7bbdb3c76743993ad7e45042be6897ee34982de42ecfe23e3763ed6786",
+   "bytes": 533131,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+     "completed": true,
+     "turn": 13,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "636b3e2d-c687-5469-8850-e085df06878d",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 7,
+   "conversation": 1,
+   "stoppedAtGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 8,
+   "newLearningSession": true,
+   "resumedAtGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "263ae790-7a88-534e-9929-45a718a18eb5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:48ec9dc40e5c2d1eb26a29a652d816cec60888998816a234b1f89d3b378a8f22",
+    "rubricRevision": "sha256:c6845aed435905a4df28c0e13374b063f80c937fae3eb278506d426a3097b448",
+    "fingerprint": "sha256:9a4a52638a15e97bbd0d18d5ebf2537ee90d6b1b91899c1fed49219763e8d6a0",
+    "passedAt": "2026-12-25T20:19:14.034351Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 16,
+   "taskCoverage": 1,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:48ec9dc40e5c2d1eb26a29a652d816cec60888998816a234b1f89d3b378a8f22",
+    "rubricRevision": "sha256:c6845aed435905a4df28c0e13374b063f80c937fae3eb278506d426a3097b448",
+    "fingerprint": "sha256:9a4a52638a15e97bbd0d18d5ebf2537ee90d6b1b91899c1fed49219763e8d6a0",
+    "passedAt": "2026-12-25T20:19:14.034351Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+   "toTitle": "Volumen von Zylindern aus Radius und Höhe bestimmen",
+   "to": {
+    "block": "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+    "unitId": "488a1be6-aad3-5637-9bf4-67631d97ae2b"
+   },
+   "turn": 18,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "636b3e2d-c687-5469-8850-e085df06878d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "263ae790-7a88-534e-9929-45a718a18eb5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:14:26.413Z",
+   "endedAt": "2026-12-25T20:16:18.468Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:16:19.117Z",
+   "endedAt": "2026-12-25T20:19:34.332Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d379e28b-d9d5-5cab-b383-318e0499c0c7": "Einfache geometrische Körper im Raum beschreiben",
+  "50eb5156-5046-5887-80dc-3128c5f8cbd6": "Längen- und Winkelbeziehungen einfacher Körper untersuchen",
+  "eb070ed2-7ef4-5afe-b203-190ebb0116af": "Parallelität und Orthogonalität einfacher Körper untersuchen",
+  "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2": "Symmetrien einfacher Körper untersuchen",
+  "636b3e2d-c687-5469-8850-e085df06878d": "Körpereigenschaften fachlich begründen",
+  "263ae790-7a88-534e-9929-45a718a18eb5": "Holzkörper für eine Ausstellung",
+  "c71ae268-f28e-59f0-982d-91db8f963378": "Volumen von Zylindern aus Radius und Höhe bestimmen",
+  "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda": "Volumen von Kugeln aus dem Radius bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.9968,
+  "learnerUsd": 0.2101,
+  "totalUsd": 1.2069
+ },
+ "startedAt": "2026-12-25T20:14:26.413Z",
+ "finishedAt": "2026-12-25T20:19:34.332Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache geometrische Körper im Raum beschreiben\n\nDie Frage dahinter: **Wie erkennt man allein an der Lage der Eckpunkte, welche Form ein Körper hat?**\n\nStell dir einen Holzbaustein vor. Seine Unterseite ist ein Rechteck und liegt waagerecht. Die x-Achse zeigt nach vorn, die y-Achse nach rechts und die z-Achse nach oben. Die obere Fläche entsteht, indem du **jede untere Ecke um denselben Vektor verschiebst**.\n\n- **Baustein A:** Verschiebung um (0 | 0 | 9)\n- **Baustein B:** Verschiebung um (0 | 4 | 9)\n\n**Deine erste Idee:** Worin unterscheiden sich die Seitenkanten der beiden Bausteine, und wie würdest du die Körper nennen?\n\nDu darfst ruhig vermuten. Wenn dir die Begriffe noch neu sind, sag es einfach, dann erkläre ich sie dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d379e28b-d9d5-5cab-b383-318e0499c0c7"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c71ae268-f28e-59f0-982d-91db8f963378"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Idee: Bei Baustein A stehen die Seitenkanten senkrecht auf der Unterseite, bei Baustein B sind sie schräg, weil die Oberseite beim Hochschieben auch um 4 nach rechts verrutscht (Länge √(4² + 9²) = √97 statt 9). A würde ich Quader nennen und B ein schiefes Prisma, genauer vielleicht Parallelepiped oder Spat.",
+   "coach": [
+    "**Alles richtig, und gut begründet.** Bei A stehen die Seitenkanten senkrecht auf der Grundfläche, bei B nicht. Auch deine Länge √97 stimmt.\n\nZu den Namen:\n- **A** ist ein Quader und damit zugleich ein *gerades* Prisma.\n- **B** ist ein *schiefes* Prisma. Weil die Grundfläche ein Rechteck und damit ein Parallelogramm ist, passt auch **Spat** (Parallelepiped).\n\n**Jetzt du, mit neuen Körpern**\n\nAlle drei haben dieselbe Grundfläche:\nA(0 | 0 | 0), B(4 | 0 | 0), C(4 | 4 | 0), D(0 | 4 | 0)\n\n- **Körper 1:** Jede der vier Ecken wird um den Vektor (0 | 0 | 4) verschoben. So entsteht die Deckfläche.\n- **Körper 2:** Alle vier Ecken werden durch Kanten mit dem Punkt S(2 | 2 | 6) verbunden.\n- **Körper 3:** Alle vier Ecken werden mit dem Punkt T(4 | 4 | 6) verbunden.\n\n**Benenne jeden Körper so genau wie möglich und begründe die Bezeichnung.** Sag bei den Körpern 2 und 3 auch, ob sie gerade oder schief sind und woran du das an den Koordinaten erkennst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Grundfläche (für alle drei):** AB = BC = CD = DA = 4, und die Kanten verlaufen abwechselnd in x- und y-Richtung, stehen also senkrecht aufeinander. ABCD ist ein Quadrat in der xy-Ebene (z = 0) mit Mittelpunkt M(2 | 2 | 0).\n\n**Körper 1: Würfel**\nDer Verschiebungsvektor (0 | 0 | 4) zeigt nur in z-Richtung, die Seitenkanten stehen also senkrecht auf der Grundfläche. Sie sind 4 lang, genauso wie die Grundkanten. Alle 12 Kanten sind gleich lang und alle Winkel rechte Winkel. Damit ist er auch ein Quader und ein gerades quadratisches Prisma.\n\n**Körper 2: gerade quadratische Pyramide**\nEs ist eine Pyramide, weil alle Ecken in einer Spitze zusammenlaufen. S(2 | 2 | 6) hat dieselben x- und y-Werte wie M, liegt also senkrecht über dem Mittelpunkt, mit Höhe 6.\nProbe: Alle Seitenkanten sind gleich lang, √(2² + 2² + 6²) = √44.\n\n**Körper 3: schiefe quadratische Pyramide**\nT(4 | 4 | 6) liegt nicht über M, sondern senkrecht über der Ecke C(4 | 4 | 0). Die Höhe ist auch hier 6.\nProbe: Die Seitenkanten sind verschieden lang:\n- TA = √(16 + 16 + 36) = √68\n- TB = TD = √(16 + 36) = √52\n- TC = 6\n\nDie Kante TC steht dabei senkrecht auf der Grundfläche. Die Pyramide ist trotzdem schief, weil es auf die Lage der Spitze zum Mittelpunkt ankommt.",
+   "coach": [
+    "**Sehr stark, alle drei Körper sind richtig benannt und begründet.**\n\n- **Würfel:** Du hast sowohl die senkrechte Verschiebung als auch die gleiche Kantenlänge geprüft und ihn als Sonderfall von Quader und geradem Prisma eingeordnet.\n- **Gerade Pyramide:** Entscheidend ist, dass S senkrecht über M liegt. Deine Probe mit den gleich langen Seitenkanten passt dazu.\n- **Schiefe Pyramide:** Besonders gut ist, dass du dich von der senkrechten Kante TC nicht hast täuschen lassen. Es zählt, ob die Spitze über der Mitte liegt.\n\nDamit ist das Lernziel **„Einfache geometrische Körper im Raum beschreiben“ erreicht und gespeichert.** 🎉\n\nAls Nächstes käme **„Längen- und Winkelbeziehungen einfacher Körper untersuchen“**. Da rechnest du an solchen Körpern mit Vektoren weiter, und deine Kantenlängen waren dafür schon ein guter Anfang.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zu den Körpern?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d379e28b-d9d5-5cab-b383-318e0499c0c7",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "50eb5156-5046-5887-80dc-3128c5f8cbd6"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Längen- und Winkelbeziehungen einfacher Körper untersuchen\n\nJetzt geht es darum, was **im Inneren und quer über die Flächen** eines Körpers passiert. Deine Werkzeuge kennst du schon:\n\n- **Längen:** Betrag des Verbindungsvektors (oder Pythagoras)\n- **Winkel:** cos φ = (u · v) / (|u| · |v|), wobei beide Vektoren **im Scheitel beginnen**\n\nDazu kommt oft ein Argument aus der Form selbst, etwa gleiche Kanten oder Symmetrie. Damit kannst du manches begründen, ohne viel zu rechnen.\n\n**Zum Einstieg: ein Würfel mit Kantenlänge 7 cm**\n\nWähle eine Ecke E. Sie hat drei Nachbarecken P, Q und R. Verbinde P, Q und R paarweise miteinander.\n\n1. **Was für ein Dreieck ist PQR, und wie groß sind seine Innenwinkel?** Begründe möglichst aus den Eigenschaften des Würfels.\n2. **Wie groß ist der Winkel zwischen der Raumdiagonale und einer Flächendiagonale**, die beide in derselben Ecke beginnen? Die Flächendiagonale liegt dabei auf einer Seitenfläche des Würfels. Bestimme ihn mit Vektoren.\n\nSchreib deinen Ansatz gern mit auf. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eb070ed2-7ef4-5afe-b203-190ebb0116af"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Dreieck PQR**\n\nJede der drei Seiten verbindet zwei Nachbarecken von E und ist damit eine Flächendiagonale auf einer der drei Seitenflächen, die in E zusammenstoßen. Alle Seitenflächen sind gleich große Quadrate, also sind auch die Diagonalen gleich lang: PQ = QR = RP = √(7² + 7²) = 7√2 ≈ 9,90 cm.\n\nPQR ist also ein **gleichseitiges Dreieck**, alle Innenwinkel sind **60°**.\n\n**2. Winkel zwischen Raum- und Flächendiagonale**\n\nIch lege die gemeinsame Ecke in den Ursprung und die Kanten auf die Achsen.\n\n- Raumdiagonale: u = (7 | 7 | 7), |u| = 7√3\n- Flächendiagonale (auf der Grundfläche): v = (7 | 7 | 0), |v| = 7√2\n\nu · v = 49 + 49 + 0 = 98\n\ncos φ = 98 / (7√3 · 7√2) = 98 / (49√6) = 2/√6 ≈ 0,8165, also **φ ≈ 35,3°**\n\nFür die Flächendiagonalen auf den anderen beiden Seitenflächen durch diese Ecke kommt dasselbe heraus, weil nur die 0 an einer anderen Stelle steht.\n\nProbe: Flächendiagonale, senkrechte Kante und Raumdiagonale bilden ein rechtwinkliges Dreieck mit tan φ = 7 / (7√2) = 1/√2, also φ ≈ 35,3°. Passt.",
+   "coach": [
+    "**Beides stimmt.** Beim Dreieck hast du ganz ohne Winkelrechnung aus der Form des Würfels argumentiert. Beim zweiten Teil passen Skalarprodukt und Tangens-Probe zusammen.\n\nOffen sind noch Quader, Prismen und Pyramiden. Gib bei jedem Winkel auch kurz an, was er über den Körper aussagt oder warum er so liegt.\n\n**a) Quader**\nDie Grundkanten sind 6 cm und 3 cm lang, die Raumdiagonale 9 cm. Wie hoch ist der Quader?\n\n**b) Schiefes Prisma**\nDie Grundfläche ist das Dreieck A(0 | 0 | 0), B(6 | 0 | 0), C(0 | 8 | 0). Die Deckfläche DEF entsteht durch Verschieben um (0 | 3 | 4), dabei liegt D über A, E über B und F über C.\n- Wie lang sind die Seitenkanten, und wie hoch ist das Prisma?\n- Unter welchem Winkel sind die Seitenkanten gegen die Grundfläche geneigt?\n- Welchen Winkel schließen AB und AD ein, und welche Form hat demnach die Seitenfläche ABED?\n\n**c) Gerade quadratische Pyramide**\nDie Grundkante ist 8 cm lang, jede Seitenkante 9 cm. Bestimme die Höhe und den Neigungswinkel der Seitenkanten gegen die Grundfläche.\n\n**d) Schiefe quadratische Pyramide**\nDie Grundfläche ist A(0 | 0 | 0), B(8 | 0 | 0), C(8 | 8 | 0), D(0 | 8 | 0), die Spitze T(8 | 8 | 7).\n- Welchen Winkel bilden die Kanten TA und TC an der Spitze?\n- Vergleiche die Neigung von TA und TC gegen die Grundfläche und erkläre den Unterschied."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Quader**\n\nFür die Raumdiagonale gilt d² = a² + b² + h², also 81 = 36 + 9 + h². Damit ist h² = 36 und **h = 6 cm**.\n\nProbe: √(36 + 9 + 36) = √81 = 9.\n\nNeigung der Raumdiagonale gegen die Grundfläche: sin φ = 6/9, also φ ≈ 41,8°. Sie steigt etwas flacher als 45°, weil die Höhe (6) kleiner ist als die Diagonale der Grundfläche (√45 ≈ 6,7).\n\n**b) Schiefes Prisma**\n\n- Die Seitenkanten sind der Verschiebungsvektor: |(0 | 3 | 4)| = √(9 + 16) = **5**.\n- Die Grundfläche liegt in z = 0, also ist die Höhe die z-Komponente: **h = 4**.\n- Neigung: sin α = 4/5, also **α ≈ 53,1°**. Weil es nicht 90° sind, ist das Prisma schief.\n- AB = (6 | 0 | 0), AD = (0 | 3 | 4), AB · AD = 0, also **90°**. **ABED ist ein Rechteck** (6 × 5), obwohl das Prisma schief ist. Das liegt daran, dass die Verschiebung keinen x-Anteil hat und deshalb quer zu AB kippt.\n\n**c) Gerade quadratische Pyramide**\n\nDie Spitze liegt über der Mitte M. Die Diagonale der Grundfläche ist 8√2, also ist der Abstand von Ecke zu M gleich 4√2 = √32.\n\nh² = 81 − 32 = 49, also **h = 7 cm**.\n\ncos β = √32 / 9 ≈ 0,6285, also **β ≈ 51,1°**. Probe: sin β = 7/9 ergibt auch 51,1°. Der Winkel ist bei allen vier Seitenkanten gleich, weil jede Ecke gleich weit von M entfernt ist.\n\n**d) Schiefe quadratische Pyramide**\n\nTA = (−8 | −8 | −7), |TA| = √177\nTC = (0 | 0 | −7), |TC| = 7\nTA · TC = 49\n\ncos γ = 49 / (7 · √177) = 7/√177 ≈ 0,5261, also **γ ≈ 58,3°**.\n\nNeigungen:\n- TC steht senkrecht auf der Grundfläche: **90°**.\n- TA: Der waagerechte Anteil ist AC = 8√2 ≈ 11,31, also tan δ = 7/11,31 ≈ 0,619 und **δ ≈ 31,7°**.\n\nBeide Kanten überwinden dieselbe Höhe 7. TC geht dabei aber gar nicht zur Seite, TA dagegen über die ganze Diagonale, deshalb ist TA viel flacher. Probe: Im rechtwinkligen Dreieck ACT (rechter Winkel bei C) gilt 58,3° + 31,7° = 90°.",
+   "coach": [
+    "**Alle vier Teile sind richtig**, Ergebnisse wie Begründungen.\n\n- **a)** Die Höhe hast du sauber aus der Raumdiagonale zurückgerechnet und den Winkel stimmig gedeutet.\n- **b)** Besonders gut: ABED ist trotz des schiefen Prismas ein Rechteck, weil die Verschiebung senkrecht zu AB ist.\n- **c)** Dass alle Seitenkanten gleich geneigt sind, folgt genau aus dem gleichen Abstand der Ecken zu M.\n- **d)** Du hast erklärt, warum bei gleicher Höhe TC senkrecht steht und TA flach verläuft. Die Probe mit der Winkelsumme im Dreieck ACT rundet das ab.\n\nDamit ist **„Längen- und Winkelbeziehungen einfacher Körper untersuchen“ erreicht und gespeichert.** 🎉\n\nAls Nächstes käme **„Parallelität und Orthogonalität einfacher Körper untersuchen“**. Da prüfst du, wann Kanten, Flächen oder Richtungen parallel oder senkrecht zueinander sind.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50eb5156-5046-5887-80dc-3128c5f8cbd6",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eb070ed2-7ef4-5afe-b203-190ebb0116af"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parallelität und Orthogonalität einfacher Körper untersuchen\n\nJetzt geht es nicht mehr um Maße, sondern um die Frage: **Was liegt parallel, und was steht senkrecht aufeinander?** Zwei Werkzeuge reichen für den Anfang:\n\n- **Parallel:** Die Richtungsvektoren sind Vielfache voneinander.\n- **Senkrecht:** Das Skalarprodukt ist 0.\n\nSpannend wird es, wenn es um **ganze Flächen** geht, denn dort liegen unendlich viele Richtungen.\n\n**Ein Prisma zum Untersuchen**\n\nDie Grundfläche ABCD ist ein Parallelogramm, die Deckfläche EFGH entsteht durch Verschiebung (E über A, F über B, G über C, H über D). Gegeben sind:\n\nA(2 | 1 | 3), B(4 | 3 | 4), D(1 | 3 | 1), E(3 | 1 | 1)\n\n1. Welches besondere Viereck ist die Grundfläche?\n2. Welche Kanten sind parallel zu AB? Welche Seitenflächen sind zueinander parallel, und warum?\n3. Steht die Kante AE senkrecht auf der Grundfläche? Begründe, warum deine Prüfung dafür ausreicht.\n4. Steht eine der Seitenflächen senkrecht auf der Grundfläche? Wenn ja, welche und warum?\n\nDu kannst auch Teil für Teil antworten oder nach einem Tipp fragen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c71ae268-f28e-59f0-982d-91db8f963378"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Heute sind zwei Lernziele dazugekommen und gespeichert:\n\n- Einfache geometrische Körper im Raum beschreiben\n- Längen- und Winkelbeziehungen einfacher Körper untersuchen\n\n**Parallelität und Orthogonalität** ist noch offen. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die Lernsitzung gilt nur 24 Stunden.\n\nSchöne Feiertage und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Parallelität und Orthogonalität einfacher Körper untersuchen**\n\nDie Frage dahinter: Wie erkennst du allein aus Zahlen, welche Form ein Körper hat, auch wenn eine Schrägbildzeichnung die Winkel verzerrt?\n\n**Das Werkzeug**\n\n- **Parallel:** Zwei Kanten sind parallel, wenn ein Richtungsvektor ein Vielfaches des anderen ist. Beispiel: $(1,2,0)$ und $(-3,-6,0)$ sind parallel, die Pfeile zeigen aber in entgegengesetzte Richtungen.\n- **Orthogonal:** Zwei Richtungen stehen senkrecht aufeinander, wenn ihr Skalarprodukt null ist. Beispiel: $(1,2,0)\\cdot(2,-1,5)=2-2+0=0$.\n- **Kante senkrecht zu einer Fläche:** Sie muss zu **zwei nicht parallelen** Richtungen der Fläche senkrecht sein. Eine Probe allein reicht nicht.\n\n**Deine Aufgabe: Zwei Pfeile auf der Grundfläche**\n\nDie Grundfläche eines Holzprismas ist ein Parallelogramm mit den Kantenvektoren\n\n$$\\vec a=\\begin{pmatrix}1\\\\-3\\\\1\\end{pmatrix},\\qquad \\vec b=\\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}$$\n\nEin Seitenkantenvektor lautet\n\n$$\\vec c=\\begin{pmatrix}4\\\\1\\\\-1\\end{pmatrix}$$\n\n1. Welches besondere Viereck ist die Grundfläche? Begründe.\n2. Ist das Prisma gerade? Begründe.\n3. Gib für die zu $\\vec b$ parallele Deckelkante einen Pfeil mit umgekehrtem Richtungssinn an.\n\nSchreib deine Rechnung und Begründung einfach in den Chat. Wenn dir etwas davon noch neu ist, frag gern zuerst nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c71ae268-f28e-59f0-982d-91db8f963378"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grundfläche**\n\n$\\vec a\\cdot\\vec b = 1\\cdot 2 + (-3)\\cdot 1 + 1\\cdot 1 = 2-3+1 = 0$\n\nAlso stehen $\\vec a$ und $\\vec b$ senkrecht aufeinander. Ein Parallelogramm mit einem rechten Winkel ist ein **Rechteck**.\nEin Quadrat ist es nicht, weil die Seiten verschieden lang sind: $|\\vec a|=\\sqrt{1+9+1}=\\sqrt{11}$ und $|\\vec b|=\\sqrt{4+1+1}=\\sqrt6$.\n\n**2. Gerades Prisma?**\n\nDafür muss $\\vec c$ senkrecht auf $\\vec a$ und auf $\\vec b$ stehen. $\\vec a$ und $\\vec b$ sind nicht parallel, also reichen diese zwei Proben.\n\n$\\vec c\\cdot\\vec a = 4-3-1 = 0$\n$\\vec c\\cdot\\vec b = 8+1-1 = 8 \\neq 0$\n\nDas Prisma ist also **nicht gerade, sondern schief**. $\\vec c$ steht zwar senkrecht zu $\\vec a$, aber nicht zu $\\vec b$.\n\n**3. Deckelkante**\n\n$-\\vec b=\\begin{pmatrix}-2\\\\-1\\\\-1\\end{pmatrix}$\n\nDas ist das $(-1)$-Fache von $\\vec b$, also parallel und gleich lang, aber in die Gegenrichtung.",
+   "coach": [
+    "**Alles richtig, und gut begründet.** Besonders stark: Du hast festgehalten, dass $\\vec a$ und $\\vec b$ nicht parallel sind und deshalb zwei Proben gegen die Grundfläche reichen.\n\nBevor das Lernziel sitzt, möchte ich noch drei Dinge sehen: rückwärts rechnen, Flächen zueinander untersuchen und Parallelität selbst prüfen.\n\n**Neue Aufgabe: ein anderes Prisma**\n\nDie Grundfläche ist ein Parallelogramm mit\n\n$$\\vec a=\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix},\\qquad \\vec b=\\begin{pmatrix}1\\\\2\\\\-2\\end{pmatrix}$$\n\nDer Seitenkantenvektor ist\n\n$$\\vec c=\\begin{pmatrix}3\\\\0\\\\k\\end{pmatrix}$$\n\n1. Für welches $k$ steht $\\vec c$ senkrecht auf $\\vec a$? Ist das Prisma dann gerade?\n2. Steht bei diesem $k$ eine Seitenfläche senkrecht auf der Grundfläche? Wenn ja, welche und warum?\n3. Zwei Stäbe haben die Richtungen\n$$\\vec d=\\begin{pmatrix}-6\\\\-3\\\\-6\\end{pmatrix},\\qquad \\vec e=\\begin{pmatrix}4\\\\2\\\\-4\\end{pmatrix}$$\nVerläuft einer davon parallel zu einer Grundkante? Prüfe beide."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. k bestimmen**\n\n$\\vec c\\cdot\\vec a = 3\\cdot 2+0\\cdot 1+k\\cdot 2 = 6+2k = 0$, also $k=-3$ und $\\vec c=\\begin{pmatrix}3\\\\0\\\\-3\\end{pmatrix}$.\n\nGerade ist das Prisma trotzdem nicht, denn $\\vec c\\cdot\\vec b = 3+0+6 = 9 \\neq 0$.\n\n**2. Seitenflächen**\n\nJa, die beiden Seitenflächen, die von $\\vec b$ und $\\vec c$ aufgespannt werden (sie liegen sich gegenüber), stehen senkrecht auf der Grundfläche.\n\n$\\vec a\\cdot\\vec b = 2+2-4 = 0$ und $\\vec a\\cdot\\vec c = 0$. $\\vec b$ und $\\vec c$ sind nicht parallel, also steht $\\vec a$ senkrecht auf diesen Seitenflächen. Weil $\\vec a$ in der Grundfläche liegt, stehen die Flächen senkrecht zueinander.\n\nDie Seitenflächen mit $\\vec a$ und $\\vec c$ stehen nicht senkrecht auf der Grundfläche: Die gemeinsame Kante ist $\\vec a$. Senkrecht dazu verläuft in der Seitenfläche $\\vec c$ und in der Grundfläche $\\vec b$. Wegen $\\vec c\\cdot\\vec b = 9 \\neq 0$ ist der Winkel dazwischen kein rechter.\n\n**3. Stäbe**\n\n- $\\vec d = -3\\cdot\\vec a$, denn $-3\\cdot(2,1,2)=(-6,-3,-6)$. Also ist $\\vec d$ **parallel zu $\\vec a$**, nur in die Gegenrichtung.\n- $\\vec e=(4,2,-4)$ im Vergleich zu $\\vec a$: Die Faktoren wären $2,\\ 2,\\ -2$, also nicht gleich. Im Vergleich zu $\\vec b$: Die Faktoren wären $4,\\ 1,\\ 2$, auch nicht gleich. Also ist $\\vec e$ **zu keiner Grundkante parallel**.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Parallelität und Orthogonalität einfacher Körper untersuchen“ sitzt und ist als gemeistert gespeichert.** 🎉\n\n- **Rückwärts rechnen:** Du hast $k=-3$ bestimmt und erkannt, dass eine Null allein noch kein gerades Prisma ergibt.\n- **Flächen:** Das war der stärkste Teil. Ein schiefes Prisma kann trotzdem Seitenflächen haben, die senkrecht auf der Grundfläche stehen. Du hast das für beide Flächenpaare sauber begründet.\n- **Parallelität:** Du hast $\\vec d=-3\\vec a$ gefunden und bei $\\vec e$ gezeigt, dass kein gemeinsamer Faktor existiert.\n\nAls Nächstes schlage ich **Symmetrien einfacher Körper untersuchen** vor, also Symmetrieachsen und Symmetrieebenen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb070ed2-7ef4-5afe-b203-190ebb0116af",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Symmetrien einfacher Körper untersuchen**\n\nNach Kanten und Winkeln fragst du jetzt: Welche Bewegungen bilden einen Körper wieder auf sich selbst ab?\n\n**Zwei Arten von Symmetrie**\n\n- **Symmetrieebene:** Du spiegelst an der Ebene, und der Körper deckt sich mit sich selbst. Die Strecke von einem Punkt zu seinem Bild steht senkrecht auf der Ebene und wird von ihr halbiert. Punkte auf der Ebene bleiben fest.\n- **Symmetrieachse (Drehachse):** Du drehst um eine Gerade, um weniger als eine volle Umdrehung, und der Körper deckt sich mit sich selbst. Punkte auf der Achse bleiben fest.\n\n**Beispiel: Quader mit drei verschiedenen Kantenlängen**\n\n- Die Ebene genau in der Mitte zwischen linker und rechter Seite ist eine Symmetrieebene: Links und rechts tauschen die Plätze.\n- Die Gerade durch die Mitten von Boden und Deckel ist eine Drehachse: Nach einer halben Drehung (180°) passt der Quader wieder. Nach einer Vierteldrehung passt er nicht, weil die Grundfläche kein Quadrat ist.\n\n**Deine Aufgabe: Eine markierte Pyramidenspitze**\n\nEine gerade quadratische Holzpyramide steht auf ihrer Grundfläche. Die Bodenecken heißen von der Spitze aus gesehen im Uhrzeigersinn $J, K, L, M$.\n\n1. Beschreibe eine **Symmetrieebene**, die $J$ und $K$ vertauscht. Wohin gelangen dabei die Spitze und die übrigen Grundecken?\n2. Beschreibe die **Achse und die Drehung**, die $J$ nach $K$ bringt. Wohin gelangen dabei die Spitze und die übrigen Grundecken?\n\nEine kleine Skizze der Grundfläche von oben hilft dir vielleicht. Wenn du erst noch Fragen hast, stell sie gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c71ae268-f28e-59f0-982d-91db8f963378"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Skizze von oben** (Mittelpunkt bei (0|0)): $J(-1|1)$, $K(1|1)$, $L(1|-1)$, $M(-1|-1)$. Die Spitze $S$ liegt über der Mitte.\n\n**1. Symmetrieebene**\n\nDie Ebene steht senkrecht auf der Grundfläche und geht durch die Spitze und die Mitten der Kanten $JK$ und $LM$.\n\n- $J \\leftrightarrow K$ und $L \\leftrightarrow M$\n- $S$ bleibt fest, weil sie in der Ebene liegt.\n\nKontrolle: Die Strecken $JK$ und $LM$ stehen senkrecht auf der Ebene und werden von ihr halbiert.\n\n**2. Drehachse und Drehung**\n\nDie Achse ist die Gerade durch die Spitze und den Mittelpunkt des Quadrats. Gedreht wird um **90° im Uhrzeigersinn**, von der Spitze aus gesehen.\n\n- $J \\to K$, $K \\to L$, $L \\to M$, $M \\to J$\n- $S$ bleibt fest, weil sie auf der Achse liegt.\n\nKontrolle mit den Koordinaten: Eine Vierteldrehung im Uhrzeigersinn macht aus $(x|y)$ den Punkt $(y|-x)$. Aus $J(-1|1)$ wird $(1|1)=K$. Das passt.",
+   "coach": [
+    "**Beides stimmt.** Du hast die Ebene und die Achse eindeutig festgelegt, alle Ecken zugeordnet und die festen Punkte begründet. Auch deine Kontrolle mit den Koordinaten ist sauber.\n\nBisher hast du jeweils **eine** passende Symmetrie gefunden. Jetzt geht es darum, **alle** zu finden und auch eine auszuschließen.\n\n**a) Quader**\n\nDie Ecken eines Quaders sind alle Kombinationen aus $x\\in\\{0;6\\}$, $y\\in\\{0;4\\}$ und $z\\in\\{0;2\\}$.\n\n1. Gib alle seine Symmetrieebenen mit ihrer Gleichung an.\n2. Beschreibe alle seine Drehachsen: Wo verlaufen sie, und um welchen Winkel drehst du?\n3. Ist die senkrechte Ebene durch die Kante $x=0,\\ y=0$ und die Kante $x=6,\\ y=4$ eine Symmetrieebene? Begründe.\n\n**b) Deine Pyramide**\n\nWelche Symmetrieebenen hat sie außer der gefundenen noch? Beschreibe sie und nenne jeweils, welche Ecken die Plätze tauschen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Quader**\n\n**1. Symmetrieebenen**\n\nEs sind drei Ebenen, jeweils in der Mitte zwischen zwei gegenüberliegenden Flächen:\n\n- $x=3$ (vertauscht $x=0$ und $x=6$)\n- $y=2$ (vertauscht $y=0$ und $y=4$)\n- $z=1$ (vertauscht $z=0$ und $z=2$)\n\nMehr gibt es nicht, weil alle Kantenlängen (6, 4, 2) verschieden sind und die schrägen Ebenen deshalb nicht passen.\n\n**2. Drehachsen**\n\nEs sind drei Achsen durch die Mitten gegenüberliegender Flächen, alle durch den Mittelpunkt $(3|2|1)$. Gedreht wird jeweils um 180°.\n\n- parallel zur $x$-Achse: $y=2,\\ z=1$\n- parallel zur $y$-Achse: $x=3,\\ z=1$\n- parallel zur $z$-Achse: $x=3,\\ y=2$\n\nUm 90° passt er nie, weil jede Fläche ein Rechteck und kein Quadrat ist.\n\n**3. Schräge Ebene**\n\nNein. Die Ebene hat die Gleichung $2x-3y=0$ mit dem Normalenvektor $n=(2,-3,0)$. Ich spiegele die Ecke $P(6|0|0)$:\n\n$2\\cdot 6-3\\cdot 0=12$ und $|n|^2=13$\n\n$P' = (6,0,0)-\\frac{2\\cdot 12}{13}(2,-3,0)=\\left(\\frac{30}{13}\\,\\middle|\\,\\frac{72}{13}\\,\\middle|\\,0\\right)$\n\n$P'$ ist keine Ecke (schon weil $y>4$ ist). Die Ebene halbiert zwar den Quader, spiegelt ihn aber nicht auf sich selbst.\n\n**b) Pyramide**\n\nAußer der gefundenen Ebene (durch $S$ und die Mitten von $JK$ und $LM$) gibt es noch drei. Alle stehen senkrecht auf der Grundfläche und gehen durch $S$, das immer fest bleibt.\n\n- durch die Mitten von $KL$ und $MJ$: $J\\leftrightarrow M$, $K\\leftrightarrow L$\n- durch die Diagonale $JL$: $K\\leftrightarrow M$, während $J$ und $L$ fest bleiben\n- durch die Diagonale $KM$: $J\\leftrightarrow L$, während $K$ und $M$ fest bleiben\n\nInsgesamt hat die Pyramide also vier Symmetrieebenen. Hier gehen die diagonalen Ebenen, weil die Grundfläche ein Quadrat ist.",
+   "coach": [
+    "**Vollständig richtig. Das Lernziel „Symmetrien einfacher Körper untersuchen“ ist gemeistert und gespeichert.** 🎉\n\n- **Quader:** Du hast alle drei Ebenen und alle drei Achsen mit Lage und Drehwinkel angegeben.\n- **Schräge Ebene:** Sehr gründlich. Ein einziges Gegenbeispiel, also eine Ecke, deren Bild keine Ecke ist, reicht zum Widerlegen. Genau das hast du gezeigt.\n- **Pyramide:** Alle vier Ebenen mit richtiger Eckenzuordnung. Du hast auch erkannt, warum die Diagonalebenen hier passen und beim Quader nicht.\n\nAls Nächstes schlage ich **Körpereigenschaften fachlich begründen** vor. Dabei leitest du Eigenschaften eines Körpers aus der Lage seiner Kanten und Flächen her.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Symmetrien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "636b3e2d-c687-5469-8850-e085df06878d"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Körpereigenschaften fachlich begründen**\n\nBisher hast du viel nachgerechnet. Jetzt geht es darum, ob ein Schluss **immer** gilt.\n\n**So baust du eine Begründung**\n\n1. **Gegeben:** Was weißt du sicher?\n2. **Schluss:** Welcher geometrische Zusammenhang folgt daraus?\n3. **Urteil:** Gilt die Behauptung oder nicht?\n\n- **Um eine Behauptung zu beweisen,** muss dein Argument für jeden Körper gelten, der die Voraussetzungen erfüllt.\n- **Um sie zu widerlegen,** reicht ein einziges Gegenbeispiel. Es muss alle Voraussetzungen erfüllen und die Behauptung verletzen.\n\n**Kleines Beispiel:** „Alle vier Seiten eines Vierecks sind gleich lang, also ist es ein Quadrat.“ Das ist falsch: Eine Raute mit einem Winkel von 60° hat vier gleich lange Seiten, aber keinen rechten Winkel.\n\n**Deine Aufgabe: Was beweist eine quadratische Seite?**\n\nEin Spat (ein Körper aus sechs Parallelogrammen) hat eine **quadratische Grundfläche**. Eine **Seitenkante ist genauso lang wie eine Grundkante**. Jemand schließt daraus: „Also ist der Spat ein Würfel.“\n\n1. Prüfe den Schluss mit einem eigenen Beispiel, etwa mit konkreten Kantenvektoren, oder mit einer räumlichen Konstruktion.\n2. Welche zusätzliche Bedingung an die Lage der Kanten oder Flächen würde genügen? Begründe, warum dann wirklich ein Würfel entsteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "636b3e2d-c687-5469-8850-e085df06878d",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "636b3e2d-c687-5469-8850-e085df06878d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c71ae268-f28e-59f0-982d-91db8f963378"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "636b3e2d-c687-5469-8850-e085df06878d",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "636b3e2d-c687-5469-8850-e085df06878d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Prüfung mit einem Gegenbeispiel**\n\nIch nehme\n$$\\vec a=\\begin{pmatrix}2\\\\0\\\\0\\end{pmatrix},\\quad \\vec b=\\begin{pmatrix}0\\\\2\\\\0\\end{pmatrix},\\quad \\vec c=\\begin{pmatrix}0\\\\1{,}2\\\\1{,}6\\end{pmatrix}$$\n\n- **Grundfläche quadratisch:** $\\vec a\\cdot\\vec b=0$ und $|\\vec a|=|\\vec b|=2$.\n- **Seitenkante genauso lang:** $|\\vec c|=\\sqrt{1{,}44+2{,}56}=\\sqrt4=2$.\n- **Kein Würfel:** $\\vec c\\cdot\\vec b=2{,}4\\neq0$, also ist der Winkel zwischen diesen Kanten nicht 90°.\n- **Wirklich ein Körper:** $\\vec c$ hat einen $z$-Anteil und zeigt damit aus der Grundfläche heraus.\n\nDer Schluss ist also **falsch**. Alle Voraussetzungen sind erfüllt, aber der Spat ist schief. Es ist sogar $\\vec c\\cdot\\vec a=0$, ein einzelner rechter Winkel an der Seitenkante reicht also auch nicht.\n\n**2. Zusätzliche Bedingung**\n\nDie Seitenkante muss **senkrecht auf der Grundfläche** stehen, also $\\vec c\\cdot\\vec a=0$ und $\\vec c\\cdot\\vec b=0$.\n\n**Begründung:**\n- **Gegeben:** $|\\vec a|=|\\vec b|=|\\vec c|=s$, $\\vec a\\perp\\vec b$ und jetzt auch $\\vec c\\perp\\vec a$, $\\vec c\\perp\\vec b$.\n- **Schluss:** Beim Spat ist jede Kante parallel zu $\\vec a$, $\\vec b$ oder $\\vec c$ und genauso lang. Also sind alle 12 Kanten $s$ lang. Jede der sechs Flächen wird von zwei dieser drei Vektoren aufgespannt, und die stehen paarweise senkrecht aufeinander. Damit ist jede Fläche ein Quadrat mit Seitenlänge $s$.\n- **Urteil:** Ein Spat aus sechs gleich großen Quadraten ist ein Würfel. Das gilt für jeden Spat mit diesen Voraussetzungen, nicht nur für mein Zahlenbeispiel.",
+   "coach": [
+    "**Richtig, und vorbildlich aufgebaut. Das Lernziel „Körpereigenschaften fachlich begründen“ ist gemeistert und gespeichert.** 🎉\n\n- **Gegenbeispiel:** Du hast alle Voraussetzungen nachgeprüft, die Verletzung der Behauptung gezeigt und sogar sichergestellt, dass wirklich ein Körper entsteht.\n- **Beweis:** Deine Bedingung genügt. Du hast allgemein argumentiert, für alle Kanten und alle Flächen, und nicht nur an deinem Zahlenbeispiel.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Holzkörper für eine Ausstellung“**. Darin geht es um Form und Symmetrien von Holzskulpturen anhand ihrer Eckdaten.\n\nSie läuft wie eine kleine Klausur: Du bekommst alle Teile auf einmal, arbeitest ohne Hilfen und gibst einmal ab. Die Bewertung folgt danach, und wiederholen kannst du sie, falls es nicht reicht.\n\nMöchtest du jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "636b3e2d-c687-5469-8850-e085df06878d",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "636b3e2d-c687-5469-8850-e085df06878d",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "263ae790-7a88-534e-9929-45a718a18eb5"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Holzkörper für eine Ausstellung**\n\nDas ist die Prüfungsaufgabe. Bearbeite alle Teile selbstständig und gib sie **zusammen in einem Mal** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen. Maximal sind **15 Punkte** erreichbar.\n\n---\n\nDie Werkstatt plant ihre Holzskulpturen in Zentimetern, mit den Achsen $x,y,z$ nach vorn, rechts und oben.\n\n**A.** Eine Skulptur hat eine waagerechte quadratische Grundfläche mit den gegenüberliegenden Ecken $J(22\\mid32\\mid14)$ und $L(36\\mid46\\mid14)$. Alle Seitenflächen laufen in $S(29\\mid43\\mid35)$ zusammen. Wie heißt der Körper möglichst genau? Begründe die Einordnung und erkläre, warum der Blick allein auf die erste Koordinate der Spitze täuschen kann.\n\n**B.** An einem Quader treffen zwei Flächendiagonalen in derselben Ecke zusammen. Die zugehörigen Rechtecke haben eine gemeinsame Kante von $12\\,\\mathrm{cm}$. Ihre anderen Kanten messen $16\\,\\mathrm{cm}$ und $5\\,\\mathrm{cm}$. Ist der Winkel zwischen diesen Diagonalen größer als der entsprechende Winkel am Würfel? Belege den Vergleich und gib die beiden Diagonalenlängen an.\n\n**C.** Ein Spat hat an $A(31\\mid27\\mid19)$ die Kantennachbarn $B(35\\mid29\\mid23)$, $D(37\\mid21\\mid16)$ und $E(k\\mid19\\mid27)$. Der Auftrag verlangt einen Quader. Bestimme den fehlenden Eintrag und belege, dass der fertige Spat die Anforderung erfüllt. Gib auch die Ecke gegenüber von $A$ an.\n\n**D.** Am fertigen Quader sollen $A$ und $B$ durch Spiegelung ineinander übergehen. Die Werkstatt will beides mit einer Strecke zwischen zwei Flächenmitten markieren: Entlang der Strecke verläuft eine Drehachse, senkrecht durch ihre Mitte die gesuchte Symmetrieebene. Welche Flächenmitten verbindest du? Belege die Spiegelung an allen Ecken. Wie groß ist die kleinste positive Drehung um diese Achse, die den Quader auf sich abbildet?\n\n**E.** Bei einem weiteren Spat sind alle Kanten genau $11\\,\\mathrm{cm}$ lang. Zwei benachbarte Flächen sind Quadrate. Auf einer der übrigen Flächen misst eine Diagonale $15\\,\\mathrm{cm}$. Im Prüfblatt steht: „Wegen der gleichen Kantenlängen ist das ein Würfel.“ Beurteile diese Freigabe mit einem Beleg für genau dieses Stück. Welche zusätzliche Winkelprüfung wäre bei den beiden gegebenen Quadratflächen ausreichend gewesen?\n\n---\n\nDu kannst alles als Text abgeben. Jeder Teil zählt 3 Punkte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "263ae790-7a88-534e-9929-45a718a18eb5",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "263ae790-7a88-534e-9929-45a718a18eb5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c71ae268-f28e-59f0-982d-91db8f963378"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "263ae790-7a88-534e-9929-45a718a18eb5",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe „Holzkörper für eine Ausstellung“\n\n## A. Körper mit Spitze S\n\n**Grundfläche:** $\\overrightarrow{JL}=(14,14,0)$ ist die Diagonale. Das Quadrat hat also die Seitenlänge 14 cm, und die Seiten sind parallel zur $x$- und $y$-Achse. Die anderen Ecken sind $(36|32|14)$ und $(22|46|14)$. Der Mittelpunkt ist $M(29|39|14)$.\n\n**Spitze:** Der Lotfußpunkt von $S$ ist $(29|43|14)$. Er liegt nicht in $M$, sondern ist um 4 cm in $y$-Richtung verschoben. Die Höhe ist $35-14=21$ cm.\n\n**Einordnung:** Es ist eine **schiefe quadratische Pyramide**: vier Dreiecksflächen laufen in $S$ zusammen, die Grundfläche ist ein Quadrat, und die Spitze steht nicht senkrecht über der Mitte. Der Fußpunkt liegt noch innerhalb des Quadrats. Die Ebene $x=29$ ist eine Symmetrieebene.\n\n**Täuschung:** Die erste Koordinate 29 stimmt mit der des Mittelpunkts überein. Schaut man nur darauf, hält man die Pyramide für gerade. Die zweite Koordinate (43 statt 39) zeigt aber die Verschiebung.\n\n## B. Winkel zwischen den Flächendiagonalen\n\nDie drei Kanten an der Ecke sind 12, 16 und 5 cm lang und stehen paarweise senkrecht.\n\n$d_1=(12,16,0)$, also $|d_1|=\\sqrt{144+256}=20$ cm\n$d_2=(12,0,5)$, also $|d_2|=\\sqrt{144+25}=13$ cm\n\n$\\cos\\varphi=\\dfrac{d_1\\cdot d_2}{20\\cdot 13}=\\dfrac{144}{260}=\\dfrac{36}{65}$, also $\\varphi\\approx 56{,}4^\\circ$.\n\nAm Würfel bilden die drei Flächendiagonalen zwischen den Endpunkten ein gleichseitiges Dreieck, der Winkel ist also $60^\\circ$.\n\n**Nein**, der Winkel am Quader ist nicht größer, sondern kleiner.\n\n## C. Fehlender Eintrag\n\n$\\overrightarrow{AB}=(4,2,4)$, $\\overrightarrow{AD}=(6,-6,-3)$, $\\overrightarrow{AE}=(k-31,-8,8)$\n\n$\\overrightarrow{AB}\\cdot\\overrightarrow{AE}=4k-124-16+32=4k-108=0$, also $k=27$ und $\\overrightarrow{AE}=(-4,-8,8)$.\n\n**Nachweis:**\n- $\\overrightarrow{AB}\\cdot\\overrightarrow{AD}=24-12-12=0$\n- $\\overrightarrow{AB}\\cdot\\overrightarrow{AE}=-16-16+32=0$\n- $\\overrightarrow{AD}\\cdot\\overrightarrow{AE}=-24+48-24=0$\n\nDie drei Kanten an $A$ stehen paarweise senkrecht. Beim Spat sind alle anderen Kanten dazu parallel, also sind alle Flächen Rechtecke. Damit ist er ein **Quader** (Kanten 6, 9 und 12 cm).\n\n**Gegenecke:** $G=A+\\overrightarrow{AB}+\\overrightarrow{AD}+\\overrightarrow{AE}=(37|15|28)$\n\n## D. Spiegelung und Drehachse\n\nIch verbinde die Mitten der Flächen $ADHE$ und $BCGF$, die senkrecht zu $AB$ sind:\n\n$M_1=A+\\tfrac12(\\overrightarrow{AD}+\\overrightarrow{AE})=(32|20|21{,}5)$\n$M_2=M_1+\\overrightarrow{AB}=(36|22|25{,}5)$\n\nDie Mitte der Strecke ist $(34|21|23{,}5)$. Die Ebene hat den Normalenvektor $(2,1,2)$:\n\n$$2x+y+2z=136$$\n\n**Alle Ecken:** $B(35|29|23)$, $C(41|23|20)$, $D(37|21|16)$, $E(27|19|27)$, $F(31|21|31)$, $G(37|15|28)$, $H(33|13|24)$\n\n| Paar | Verbindungsvektor | Mittelpunkt | $2x+y+2z$ |\n|---|---|---|---|\n| $A\\leftrightarrow B$ | $(4,2,4)$ | $(33, 28, 21)$ | 136 |\n| $D\\leftrightarrow C$ | $(4,2,4)$ | $(39, 22, 18)$ | 136 |\n| $E\\leftrightarrow F$ | $(4,2,4)$ | $(29, 20, 29)$ | 136 |\n| $H\\leftrightarrow G$ | $(4,2,4)$ | $(35, 14, 26)$ | 136 |\n\nJede Verbindung steht senkrecht auf der Ebene und wird von ihr halbiert. Die Spiegelung bildet also den Quader auf sich ab.\n\n**Drehung:** Die kleinste positive Drehung ist **180°**. Quer zur Achse liegt ein Rechteck mit 9 cm und 12 cm, kein Quadrat, deshalb passt eine Vierteldrehung nicht.\n\n## E. Freigabe „Würfel“\n\nDie beiden Quadrate haben die Kante $\\vec a$ gemeinsam. Also gilt $\\vec a\\perp\\vec b$ und $\\vec a\\perp\\vec c$, mit allen Längen 11 cm.\n\nDie Fläche mit der Diagonale 15 cm kann keines der Quadrate oder deren Gegenflächen sein, denn dort ist die Diagonale $11\\sqrt2\\approx15{,}56$ cm. Sie wird also von $\\vec b$ und $\\vec c$ aufgespannt. Dort wäre bei rechtem Winkel ebenfalls $11\\sqrt2$ nötig. Wegen $15\\neq11\\sqrt2$ ist diese Fläche nur eine Raute.\n\nZum Winkel: $15^2=11^2+11^2-2\\cdot121\\cdot\\cos\\gamma$, also $\\cos\\gamma=\\frac{17}{242}$ und $\\gamma\\approx 86{,}0^\\circ$ (der Nachbarwinkel ist $94{,}0^\\circ$).\n\n**Die Freigabe ist falsch.** Dieses Stück ist kein Würfel, gleiche Kantenlängen allein reichen nicht.\n\n**Ausreichende Zusatzprüfung:** Die beiden Quadratflächen stehen senkrecht aufeinander, also $\\vec b\\perp\\vec c$ (beide senkrecht zur gemeinsamen Kante gemessen). Dann stehen $\\vec a,\\vec b,\\vec c$ paarweise senkrecht und sind gleich lang. Alle sechs Flächen sind Quadrate, es ist ein Würfel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 15 von 15 Punkten 🎉\n\nDie Prüfungsaufgabe **„Holzkörper für eine Ausstellung“ ist gemeistert und gespeichert.** Zum Bestehen waren 12,5 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Pyramide | 3/3 | Du hast „schiefe quadratische Pyramide“ über den Vergleich von Lotfußpunkt und Mittelpunkt begründet und erklärt, warum $x=29$ allein täuscht. |\n| **B** Winkel | 3/3 | Beide Längen (20 cm und 13 cm) stimmen, und $56{,}4^\\circ<60^\\circ$ ist sauber belegt. |\n| **C** Quader | 3/3 | $k=27$, alle drei Kantenpaare geprüft, Gegenecke $(37\\mid15\\mid28)$. |\n| **D** Spiegelung | 3/3 | Richtige Flächenmitten, Spiegelung an allen acht Ecken belegt, Drehung um $180^\\circ$. |\n| **E** Freigabe | 3/3 | Du hast die Freigabe an genau diesem Stück widerlegt und die fehlende Prüfung $\\vec b\\perp\\vec c$ genannt. |\n\n**Vergleich mit der Musterlösung**\n\nBei D geht die Musterlösung einen kürzeren Weg: Alle vier zu $AB$ parallelen Kanten stehen senkrecht auf der Ebene durch ihre Mitten. Weil du $AB\\perp AD$ und $AB\\perp AE$ schon in C gezeigt hattest, folgt daraus die Spiegelung aller acht Ecken ohne Tabelle. Deine Rechnung ist genauso gültig.\n\nBei E reicht schon $15^2=225\\neq242=11^2+11^2$. Deine Winkelberechnung mit etwa $86^\\circ$ ist eine schöne Ergänzung.\n\nAls Nächstes schlage ich **Volumen von Zylindern aus Radius und Höhe bestimmen** vor.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "263ae790-7a88-534e-9929-45a718a18eb5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "263ae790-7a88-534e-9929-45a718a18eb5",
+      "expectedStateVersion": 20,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "263ae790-7a88-534e-9929-45a718a18eb5",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c71ae268-f28e-59f0-982d-91db8f963378"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 28.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Volumen von Zylindern aus Radius und Höhe bestimmen**\n\nDie Formel kennst du schon. Neu ist, dass du Radius und Höhe erst aus Koordinaten herauslesen musst, auch wenn der Zylinder schräg im Raum liegt.\n\n**Die Idee**\n\nJeder Schnitt parallel zum Boden ist derselbe Kreis mit der Fläche $\\pi r^2$. „Grundfläche mal Höhe“ ergibt\n\n$$V=\\pi r^2\\cdot h$$\n\n**Aus Koordinaten (gerader Zylinder)**\n\n- **Höhe $h$:** der Abstand der beiden Kreismittelpunkte. Das ist nicht unbedingt ein Unterschied in der $z$-Richtung.\n- **Radius $r$:** der Abstand von einem Mittelpunkt zu einem Randpunkt **desselben** Kreises.\n- **Kontrolle:** Der Radiuspfeil steht senkrecht auf der Achse.\n\n**Deine Aufgabe: Der richtige Kreis**\n\nEine zylindrische Wachsstange hat die Kreismittelpunkte $M(21\\mid14\\mid13)$ und $N(21\\mid19\\mid25)$. Auf dem Kreis um $M$ liegt $T(29\\mid14\\mid13)$. Alle Koordinaten sind in Millimetern angegeben.\n\n1. Bestimme das Volumen der Wachsstange.\n2. Begründe, welcher Abstand den Radius liefert, und prüfe seine Richtung an der Achse."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2f2c9f1a-07f0-59e4-b84a-60648c3b0bda"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c71ae268-f28e-59f0-982d-91db8f963378",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.1
+   }
+  }
+ ]
+}

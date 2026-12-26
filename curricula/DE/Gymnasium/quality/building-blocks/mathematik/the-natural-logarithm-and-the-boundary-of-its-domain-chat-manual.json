@@ -1,0 +1,1356 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "f48b5d47-136a-5e9e-8eaa-eb7506fafce5",
+ "label": "the-natural-logarithm-and-the-boundary-of-its-domain",
+ "title": "Der natürliche Logarithmus und seine Definitionsgrenze",
+ "taskId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+ "contentSha256": "sha256:5552097481918c293753d6bec1fb3403b42932673dbc3ebba44777f915aef4a0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7fbe87646182825923431d5aeec4a1989cd710a6e191668457d4aba828921ff4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 19,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 9,
+  "sequence": [
+   "long-term-behaviour-of-exponential-and-power-functions",
+   "stationary-distributions-and-limits-of-matrix-powers",
+   "reading-sums-and-products-from-two-graphs",
+   "the-chain-rule-when-the-inner-derivative-varies",
+   "linear-independence-of-vectors",
+   "the-centroid-as-the-average-of-three-vertex-positions",
+   "the-natural-logarithm-and-the-boundary-of-its-domain",
+   "strictly-increasing-functions-and-horizontal-tangents",
+   "two-growth-forecasts-based-on-uncertain-measurements"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 131,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q1-lk/manual/walk-manual-transcript-131.json",
+   "finalSha256": "sha256:e530029b87af3a33234207351bc31519b27772a9e01ff45fc9fd11a67eb7675a",
+   "sha256": "sha256:0b664c37d25df501e84db08bde42c57312b9f18f51b6d6df8a56995ebe2eacc7",
+   "bytes": 450012,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 135,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 89,
+   "firstGoalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 88
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+     "completed": true,
+     "turn": 91,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+     "completed": true,
+     "turn": 94,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+     "completed": true,
+     "turn": 99,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+     "completed": true,
+     "turn": 102,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 96,
+   "conversation": 13,
+   "stoppedAtGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 97,
+   "newLearningSession": true,
+   "resumedAtGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:7f65b67aa5866d59e45b184c4482579033a3510f1159f53a560ed1b8b9a52e95",
+    "rubricRevision": "sha256:b94ee721d5e9db662bd30db7888a7c214c6eca3ee155e4e1f2d846008e8cf7ca",
+    "fingerprint": "sha256:f938e478bf0b0717b1860d5e20fdc4906d589489bc0d705ea42914b2c4a22809",
+    "passedAt": "2026-12-25T18:31:32.842643Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 103,
+   "taskCoverage": 0.983,
+   "handedInTurn": 104,
+   "evaluatedInTurn": 104,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 104,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 104,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:7f65b67aa5866d59e45b184c4482579033a3510f1159f53a560ed1b8b9a52e95",
+    "rubricRevision": "sha256:b94ee721d5e9db662bd30db7888a7c214c6eca3ee155e4e1f2d846008e8cf7ca",
+    "fingerprint": "sha256:f938e478bf0b0717b1860d5e20fdc4906d589489bc0d705ea42914b2c4a22809",
+    "passedAt": "2026-12-25T18:31:32.842643Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+   "toTitle": "Monotoniesatz erläutern und Nichtumkehrbarkeit begründen",
+   "to": {
+    "block": "strictly-increasing-functions-and-horizontal-tangents",
+    "unitId": "45b58180-f33e-56d6-b833-fcfed5cfaa66"
+   },
+   "turn": 105,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 88,
+   "goalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 92,
+   "goalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 95,
+   "goalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 100,
+   "goalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 103,
+   "goalId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 105,
+   "goalId": "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:28:15.375Z",
+   "endedAt": "2026-12-25T18:29:41.626Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:29:42.372Z",
+   "endedAt": "2026-12-25T18:31:56.430Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "06ce2b1b-e888-5322-9ed9-dfc6d322956a": "Den natürlichen Logarithmus als Umkehrfunktion der e-Funktion erklären (LK)",
+  "a111f535-ff21-5953-90f6-bee81d61b186": "Definitionen und Sätze präzise nutzen (LK)",
+  "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8": "Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK)",
+  "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c": "Transformationen von Logarithmusgraphen deuten (LK)",
+  "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161": "Teilstriche einer Logarithmusskala",
+  "f76d00dc-6b31-59cd-b01a-3610eadc9908": "Monotoniesatz erläutern und Nichtumkehrbarkeit begründen",
+  "b35f8254-dfcc-5d4d-b77f-7b182999617f": "Stil und Präzision verbessern (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.8246,
+  "learnerUsd": 0.1547,
+  "totalUsd": 0.9793
+ },
+ "startedAt": "2026-12-25T18:28:15.375Z",
+ "finishedAt": "2026-12-25T18:31:56.430Z",
+ "transcript": [
+  {
+   "index": 88,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Den natürlichen Logarithmus als Umkehrfunktion der e-Funktion erklären (LK)**\n\nDie e-Funktion fragt: „Was kommt bei diesem Exponenten heraus?“ Der natürliche Logarithmus fragt rückwärts: „Welchen Exponenten brauche ich, um diese Zahl zu erhalten?“ Also bedeutet $y=\\ln(x)$ dasselbe wie $e^y=x$.\n\n- **Warum ist das eine Funktion?** $e^x$ wächst streng monoton und nimmt jeden positiven Wert an. Zu jedem $x>0$ gibt es deshalb genau einen passenden Exponenten.\n- **Hin und zurück:** $\\ln(e^x)=x$ gilt für jedes reelle $x$, aber $e^{\\ln(x)}=x$ nur für $x>0$.\n- **Im Graphen:** Aus dem Punkt $(2\\mid e^2)$ auf der e-Funktion wird beim Rückwärtslesen der Punkt $(e^2\\mid 2)$ auf dem Logarithmusgraphen.\n\n**Deine Aufgabe: Ein Ausschnitt in Gegenrichtung**\n\n> Ein Ausschnitt des Exponentialgraphen reicht von der Höhe $\\tfrac1{17}$ bis zur Höhe $17$. Gib für den zugehörigen Ausschnitt des Umkehrgraphen die Endpunkte an. Beschreibe, wie die beiden Ausschnitte bei gleichen Achseneinheiten ineinander übergehen.\n\nErkläre dabei in eigenen Worten, warum der zweite Graph zur Umkehrfunktion gehört. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a111f535-ff21-5953-90f6-bee81d61b186"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Den natürlichen Logarithmus als Umkehrfunktion der e-Funktion erklären (LK)**\n\nDie Leitfrage dahinter lautet: **„$e$ hoch wie viel ergibt $x$?“** Die Antwort darauf ist $\\ln(x)$. Die e-Funktion führt vom Exponenten zum Wert, der Logarithmus vom Wert zurück zum Exponenten.\n\n**Deine Aufgabe**\n\nEin Ausschnitt des Graphen von $y=e^x$ reicht von der Höhe $\\tfrac{1}{17}$ bis zur Höhe $17$.\n\n1. Gib die Endpunkte des zugehörigen Ausschnitts auf dem Umkehrgraphen an.\n2. Beschreibe, wie die beiden Ausschnitte bei gleichen Achseneinheiten ineinander übergehen, und erkläre, warum.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst? Ist das Thema neu oder bist du unsicher, erkläre ich es dir gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a111f535-ff21-5953-90f6-bee81d61b186"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Daran habe ich noch nicht gearbeitet, ich versuche es aber direkt.\n\n**1. Endpunkte**\n\nAuf $y=e^x$ suche ich zuerst die x-Werte zu den beiden Höhen:\n- $e^x = 17 \\Rightarrow x = \\ln 17 \\approx 2{,}833$\n- $e^x = \\tfrac{1}{17} \\Rightarrow x = \\ln\\tfrac{1}{17} = -\\ln 17 \\approx -2{,}833$\n\nDer Ausschnitt geht also von $\\left(-\\ln 17 \\mid \\tfrac{1}{17}\\right)$ bis $(\\ln 17 \\mid 17)$.\n\nBeim Umkehrgraphen $y=\\ln x$ werden x und y vertauscht. Die Endpunkte sind deshalb $\\left(\\tfrac{1}{17} \\mid -\\ln 17\\right)$ und $(17 \\mid \\ln 17)$.\n\n**2. Zusammenhang**\n\nDie beiden Ausschnitte gehen durch Spiegelung an der Geraden $y=x$ ineinander über. Der Grund: Ein Punkt $(a \\mid b)$ liegt auf $y=e^x$, wenn $b=e^a$ ist. Das bedeutet genau $a=\\ln b$, also liegt $(b \\mid a)$ auf $y=\\ln x$. Das Vertauschen der Koordinaten ist geometrisch die Spiegelung an $y=x$. Die gleichen Achseneinheiten braucht man, damit das auch im Bild wie eine Spiegelung aussieht.\n\nKurze Probe: $e^{\\ln 17}=17$ und $e^{-\\ln 17}=\\tfrac{1}{17}$, das passt.",
+   "coach": [
+    "Das ist alles richtig. Du hast beide Endpunkte aus den Exponenten gebildet und die Spiegelung sauber über das Vertauschen der Koordinaten begründet. Auch dein Hinweis zu den gleichen Achseneinheiten stimmt.\n\nZum Ziel gehört noch, was passiert, wenn man beide Funktionen hintereinander ausführt. Dazu eine Behauptung zum Prüfen:\n\n> „Für **jede** reelle Zahl $x$ gilt $\\ln(e^x)=x$ und ebenso $e^{\\ln(x)}=x$.“\n\n1. Stimmt das? Prüfe beide Gleichungen getrennt an $x=-6$.\n2. Gib für jede Gleichung an, für welche $x$ sie gilt.\n3. Begründe das mit den Eigenschaften der e-Funktion. Warum gehört außerdem zu jeder Zahl, die einen Logarithmus hat, **genau ein** Wert $\\ln(x)$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Prüfung an $x=-6$**\n\n- Erste Gleichung: $e^{-6}\\approx 0{,}00248$ ist positiv, also darf ich den Logarithmus nehmen: $\\ln(e^{-6})=-6$. Das stimmt.\n- Zweite Gleichung: $e^{\\ln(-6)}$ geht nicht, weil $\\ln(-6)$ nicht definiert ist. Es gibt keine reelle Zahl $a$ mit $e^a=-6$.\n\nDie Behauptung ist also in dieser Form **falsch**.\n\n**2. Gültigkeit**\n\n- $\\ln(e^x)=x$ gilt für alle $x\\in\\mathbb{R}$.\n- $e^{\\ln x}=x$ gilt nur für $x>0$.\n\n**3. Begründung**\n\nDie e-Funktion ist für alle reellen Zahlen definiert und nimmt nur positive Werte an. Deshalb ist $e^x$ immer eine erlaubte Eingabe für $\\ln$, und $\\ln(e^x)$ fragt: „e hoch wie viel ergibt $e^x$?“ Die Antwort ist $x$.\n\nUmgekehrt kommt bei $e^{\\ln x}$ zuerst der Logarithmus. Den gibt es nur für Zahlen, die als Wert der e-Funktion vorkommen, also nur für positive $x$.\n\n**Genau ein Wert:**\n- *Mindestens einer:* Die e-Funktion ist stetig, geht für $x\\to-\\infty$ gegen $0$ und für $x\\to\\infty$ gegen $\\infty$. Nach dem Zwischenwertsatz nimmt sie daher jede positive Zahl an.\n- *Höchstens einer:* Es ist $(e^x)'=e^x>0$, also ist sie streng monoton steigend und nimmt keinen Wert zweimal an.\n\nDamit gibt es zu jedem $x>0$ genau ein $a$ mit $e^a=x$, und dieses $a$ ist $\\ln x$.",
+   "coach": [
+    "**Das Lernziel ist erreicht und als gemeistert gespeichert.** 🎉\n\nDu hast alles selbstständig gezeigt:\n- **Umkehrfunktion und Spiegelung:** Du hast die Endpunkte richtig übertragen und das Vertauschen der Koordinaten begründet.\n- **Gültigkeitsbereiche:** $\\ln(e^x)=x$ gilt für alle reellen $x$, $e^{\\ln x}=x$ nur für $x>0$. Dein Test mit $x=-6$ macht den Unterschied deutlich.\n- **Eindeutigkeit:** Du hast sauber getrennt, warum es mindestens einen Wert gibt (Zwischenwertsatz mit den Grenzwerten) und warum höchstens einen (strenge Monotonie). Das ist eine sehr gute Begründung.\n\nAls Nächstes ist **„Definitionen und Sätze präzise nutzen (LK)“** vorgeschlagen: Voraussetzungen prüfen und Sätze korrekt anwenden. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum Logarithmus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06ce2b1b-e888-5322-9ed9-dfc6d322956a",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a111f535-ff21-5953-90f6-bee81d61b186"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Definitionen und Sätze präzise nutzen (LK)**\n\nEin Satz liefert seine Folgerung nur, wenn seine Voraussetzungen erfüllt sind. Präzise arbeiten heißt deshalb: Satz nennen, Voraussetzungen prüfen, erst dann anwenden. Beim Logarithmus kennst du schon eine solche Grenze: Das Argument muss positiv sein.\n\n**Deine Aufgabe: Welcher Faktor darf ins Argument?**\n\nFür welche reellen Zahlen $z$ stimmt\n\n$$\\ln(11z)=\\ln(11)+\\ln(z)$$\n\nals Gleichung reeller Zahlen?\n\n1. Gib den Bereich an und begründe ihn.\n2. Leite die Gleichung für diesen Bereich aus der Definition des Logarithmus oder einem Potenzgesetz her. Nenne dabei, was du an welcher Stelle verwendest.\n\nVersuch es gern direkt. Wenn du lieber erst ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bereich: $z>0$**\n\n- Linke Seite: $\\ln(11z)$ ist nur definiert, wenn $11z>0$ ist. Wegen $11>0$ heißt das $z>0$.\n- Rechte Seite: $\\ln(11)$ ist definiert, weil $11>0$ ist, und $\\ln(z)$ braucht ebenfalls $z>0$.\n\nFür $z\\le 0$ ist also keine der beiden Seiten eine reelle Zahl. Für $z>0$ sind beide definiert.\n\n**2. Herleitung für $z>0$**\n\n- Ich setze $a=\\ln 11$ und $b=\\ln z$. Das geht, weil $11$ und $z$ positiv sind.\n- Nach der **Definition des Logarithmus** gilt dann $e^a=11$ und $e^b=z$.\n- Mit dem **Potenzgesetz** $e^{a+b}=e^a\\cdot e^b$ (gilt für alle reellen $a,b$) folgt $e^{a+b}=11z$.\n- $11z$ ist positiv, hat also einen Logarithmus. Weil es **genau einen** Exponenten gibt, mit dem $e$ hoch diesen Exponenten $11z$ ergibt, ist $\\ln(11z)=a+b=\\ln 11+\\ln z$.\n\n**Probe** mit $z=2$: $\\ln 22\\approx 3{,}091$ und $\\ln 11+\\ln 2\\approx 2{,}398+0{,}693=3{,}091$. Das passt.",
+   "coach": [
+    "Alles richtig und sehr sauber. Du hast den Bereich an den Argumenten begründet, die Definition und das Potenzgesetz an der passenden Stelle genannt und auch die Eindeutigkeit genutzt. Die Probe ist eine nette Kontrolle, die Begründung trägt aber schon allein.\n\nJetzt ein Fall, in dem die Voraussetzungen kniffliger sind. Jemand rechnet:\n\n$$\\ln\\big((z-4)^2\\big)=2\\ln(z-4)$$\n\n1. Für welche reellen $z$ ist die linke Seite definiert, für welche die rechte? Wo stimmt die Gleichung also?\n2. Ändere die rechte Seite so, dass die Gleichung **überall** gilt, wo die linke Seite definiert ist.\n3. Begründe deine neue Formel mit einem Satz und prüfe dessen Voraussetzungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Definitionsbereiche**\n\n- Links: $\\ln((z-4)^2)$ braucht $(z-4)^2>0$. Ein Quadrat ist nie negativ und nur bei $z=4$ gleich null. Die linke Seite ist also für alle $z\\neq 4$ definiert.\n- Rechts: $2\\ln(z-4)$ braucht $z-4>0$, also $z>4$.\n\nDie Gleichung stimmt daher nur für $z>4$. Für $z<4$ gibt es zwar die linke Seite, die rechte aber nicht.\n\n**2. Neue Formel**\n\n$$\\ln\\big((z-4)^2\\big)=2\\ln|z-4| \\quad \\text{für alle } z\\neq 4$$\n\n**3. Begründung**\n\nIch verwende das Logarithmengesetz $\\ln(u\\cdot v)=\\ln u+\\ln v$ mit der Voraussetzung $u>0$ und $v>0$. Das ist die Regel, die ich eben mit $11$ und $z$ hergeleitet habe, und die Herleitung geht für beliebige positive Zahlen genauso.\n\n- Für jede reelle Zahl gilt $(z-4)^2=|z-4|^2=|z-4|\\cdot|z-4|$.\n- Ich setze $u=v=|z-4|$. Für $z\\neq 4$ ist $|z-4|>0$, die Voraussetzung ist also erfüllt.\n- Damit folgt $\\ln((z-4)^2)=\\ln|z-4|+\\ln|z-4|=2\\ln|z-4|$.\n\n**Probe** mit $z=1$: Links steht $\\ln 9\\approx 2{,}197$, rechts $2\\ln 3\\approx 2\\cdot 1{,}099=2{,}197$. Das passt. Die alte rechte Seite wäre hier $2\\ln(-3)$, und das ist nicht definiert.",
+   "coach": [
+    "**Auch dieses Lernziel ist erreicht und als gemeistert gespeichert.** 🎉\n\n- **Voraussetzungen:** Du hast beide Seiten getrennt untersucht und so $z>0$ bei der ersten und $z>4$ gegenüber $z\\neq4$ bei der zweiten Gleichung richtig erkannt.\n- **Satz und Herleitung:** Du hast Definition, Potenzgesetz und Eindeutigkeit an den passenden Stellen genannt.\n- **Präzisieren:** Mit $2\\ln|z-4|$ hast du die Formel auf den ganzen Bereich erweitert und vor dem Anwenden geprüft, dass $u=v=|z-4|>0$ ist.\n\nAls Nächstes ist **„Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK)“** vorgeschlagen: Definitions- und Wertemenge, Nullstelle, Monotonie und Randverhalten, alles aus der Umkehrung der e-Funktion begründet. Ist es okay, damit weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a111f535-ff21-5953-90f6-bee81d61b186",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK)**\n\nDu weißt schon, dass $\\ln$ die e-Funktion umkehrt. Damit lässt sich alles Wichtige über den Logarithmusgraphen begründen, ohne neue Rechenregeln: Jede Eigenschaft von $e^x$ hat ein Gegenstück bei $\\ln x$.\n\n**Deine Aufgabe: Ein Steckbrief für $f(x)=\\ln x$**\n\nBegründe jeden Punkt aus den Eigenschaften der e-Funktion:\n\n1. **Definitionsmenge und Wertemenge**\n2. **Nullstelle:** Wo liegt sie, und gibt es nur diese eine?\n3. **Monotonie:** Warum folgt aus $0<x_1<x_2$, wie sich $\\ln x_1$ und $\\ln x_2$ zueinander verhalten?\n4. **Randverhalten:** Was passiert für $x\\to 0^+$ und für $x\\to\\infty$?\n5. Jemand behauptet: „Der Graph wird nach rechts immer flacher, also gibt es eine Höhe, die er nie überschreitet.“ Was sagst du dazu?\n\nDu kannst direkt loslegen. Wenn du zu einem Punkt erst eine Erklärung möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f76d00dc-6b31-59cd-b01a-3610eadc9908"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Heute hast du zwei Lernziele gemeistert, beide sind gespeichert: den natürlichen Logarithmus als Umkehrfunktion und das präzise Nutzen von Definitionen und Sätzen.\n\nDer Steckbrief zu $\\ln x$ ist noch offen. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK)\n\nAm Ende kannst du Definitions- und Wertemenge, Nullstelle, Monotonie und Randverhalten von ln **begründen**, und zwar allein aus dem, was du über die e-Funktion weißt.\n\nDer Schlüssel ist die Umkehrbeziehung: $\\ln(w) = u$ bedeutet genau $e^u = w$. Stell dir dazu den Graphen von $e^u$ vor und eine waagerechte Linie in der Höhe $w$. Trifft sie den Graphen, ist die waagerechte Koordinate des Schnittpunkts gerade $\\ln(w)$.\n\n**Dein erster Schritt:** Für welche Höhen $w$ trifft die Linie den Graphen, und was folgt daraus für die **Definitionsmenge** von ln? Welche Werte $u$ können dabei als Schnittstellen vorkommen, was also ist die **Wertemenge**? Begründe beides kurz in deinen Worten.\n\nFalls du schon an diesem Ziel gearbeitet hast, sag mir, was du bereits gelöst hast. Und wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f76d00dc-6b31-59cd-b01a-3610eadc9908"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Linie in der Höhe w trifft den Graphen von e^u nur, wenn w > 0 ist. Denn e^u ist immer positiv und kommt beliebig nah an 0 heran (u → −∞), wird aber auch beliebig groß (u → ∞). Weil e^u stetig ist, wird dazwischen jeder positive Wert angenommen. Und weil e^u streng monoton steigt, gibt es genau einen Schnittpunkt, sodass ln(w) eindeutig ist.\n\n- **Definitionsmenge von ln:** alle w > 0, also D = ℝ⁺. Für w ≤ 0 gibt es kein u mit e^u = w.\n- **Wertemenge von ln:** Die Schnittstelle u kann jede reelle Zahl sein, weil man zu jedem u die Höhe w = e^u > 0 wählen kann, und dann ist ln(w) = u. Also W = ℝ.\n\nKurz geprüft: ln(1) = 0, weil e^0 = 1. Und ln(0,5) ist negativ, weil man dafür links von 0 sein muss. Das passt dazu, dass auch negative Werte vorkommen.",
+   "coach": [
+    "Das ist sauber begründet. Du hast sogar mitgedacht, was man leicht vergisst: Mit der Stetigkeit zeigst du, dass **jede** positive Höhe wirklich getroffen wird, und mit der strengen Monotonie, dass es nur **einen** Schnittpunkt gibt. Auch Wertemenge und Nullstelle stimmen.\n\nJetzt fehlen noch Monotonie und Randverhalten von ln. Beides steckt in dieser Aufgabe:\n\n**Zwei Grenzen eines Fensters**\n\nIn einem Zeichenfenster sieht man vom Graphen von $\\ln$ nur die Höhen von $-16$ bis $24$ (beide eingeschlossen).\n\n1. Bestimme das genaue Intervall der Eingaben $x$, deren Graphenpunkte sichtbar sind.\n2. Begründe mit der e-Funktion, in welche Richtung der Graph das Fenster an jedem der beiden Enden verlässt.\n3. Kann er weiter links oder weiter rechts noch einmal ins Fenster zurückkommen? Begründe auch das."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Intervall**\nSichtbar heißt −16 ≤ ln(x) ≤ 24. Wegen ln(x) = u ⇔ e^u = x liegen die Randpunkte bei x = e^(−16) und x = e^24. Weil e^u streng monoton steigt, gehören zu den Höhen u zwischen −16 und 24 genau die Eingaben dazwischen:\n\n**x ∈ [e^(−16); e^24]**, also ungefähr von 1,1 · 10^(−7) bis 2,6 · 10^10.\n\n**2. Richtung an den Enden**\nZuerst zeige ich, dass ln streng monoton steigt: Sei 0 < a < b, u = ln(a) und v = ln(b). Dann ist e^u = a < b = e^v. Wäre u ≥ v, dann wäre auch e^u ≥ e^v, ein Widerspruch. Also ist u < v.\n\n- Links: Für 0 < x < e^(−16) ist ln(x) < −16. Der Graph verlässt das Fenster also **nach unten**.\n- Rechts: Für x > e^24 ist ln(x) > 24. Der Graph verlässt es **nach oben**.\n\n**3. Kommt er zurück?**\nNein. Weil ln streng monoton steigt, bleibt links von e^(−16) alles unter −16 und rechts von e^24 alles über 24.\n\nFür das Randverhalten gilt das mit jeder Grenze, nicht nur mit −16 und 24: Zu jedem noch so großen M ist ln(x) > M, sobald x > e^M ist. Also geht ln(x) → ∞ für x → ∞, auch wenn das sehr langsam passiert. Genauso ist ln(x) < −M, sobald 0 < x < e^(−M) ist. Also geht ln(x) → −∞ für x → 0 von rechts, und die y-Achse ist eine senkrechte Asymptote.",
+   "coach": [
+    "Sehr stark. **Das Lernziel „Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Intervall:** $[e^{-16};\\, e^{24}]$ ist richtig, einschließlich der Ränder.\n- **Monotonie:** Dein Widerspruchsbeweis leitet das Wachsen von ln sauber aus dem der e-Funktion ab.\n- **Enden:** Richtung und fehlender Wiedereintritt sind korrekt begründet.\n- **Randverhalten:** Du hast selbst von den Zahlen $-16$ und $24$ auf jede Grenze $M$ verallgemeinert. Genau das zeigt $\\ln(x)\\to\\pm\\infty$, obwohl der Graph rechts immer flacher wird.\n\nAls Nächstes kämen **„Transformationen von Logarithmusgraphen deuten“**: wie man Streckungen und Verschiebungen am Funktionsterm erkennt. Wollen wir damit weitermachen, oder hast du noch Fragen zum Logarithmus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Transformationen von Logarithmusgraphen deuten (LK)\n\nDie Leitfrage ist: **Was macht eine Änderung im Term mit dem Graphen?** Dabei hilft es zu unterscheiden:\n\n- **Änderungen außerhalb des ln** wirken auf die Höhen, also auf den Funktionswert.\n- **Änderungen innerhalb des ln** wirken darauf, *an welcher Stelle* eine Höhe erreicht wird.\n\n**Erste Aufgabe:** Gegeben ist\n\n$$h(x) = -2\\ln(x+5) + 3$$\n\n1. Wie entsteht der Graph von $h$ Schritt für Schritt aus dem von $\\ln(x)$?\n2. Wo liegt die senkrechte Asymptote, und warum gerade dort?\n3. Wohin wandert der Punkt $(1 \\mid 0)$ von $\\ln$?\n4. Ist $h$ steigend oder fallend, und was passiert nahe der Asymptote?\n\nBegründe besonders bei der Verschiebung in x-Richtung, warum sie in diese Richtung geht. Wenn du lieber zuerst ein Beispiel erklärt haben möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f76d00dc-6b31-59cd-b01a-3610eadc9908"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schritte vom Graphen von ln(x) zu h**\n1. Um 5 nach **links** verschieben: ln(x+5)\n2. Mit Faktor 2 in y-Richtung strecken: 2·ln(x+5)\n3. An der x-Achse spiegeln: −2·ln(x+5)\n4. Um 3 nach **oben** verschieben: −2·ln(x+5) + 3\n\n**Warum nach links?** h erreicht eine bestimmte „innere Zahl“ w = x+5 schon bei x = w − 5, also 5 Einheiten früher als ln. Was ln an der Stelle 1 macht (ln(1) = 0), passiert bei ln(x+5) schon an der Stelle x = −4.\n\n**2. Asymptote: x = −5**\nln ist nur für positive Eingaben definiert, also muss x + 5 > 0 sein, d. h. x > −5. Geht x von rechts gegen −5, geht x+5 von oben gegen 0 und der ln dort gegen −∞. Die senkrechte Asymptote von ln bei x = 0 wandert also mit nach x = −5.\n\n**3. Punkt (1 | 0)**\nx + 5 = 1 ergibt x = −4, und h(−4) = −2·0 + 3 = 3. Der Punkt wandert nach **(−4 | 3)**.\n\n**4. Monotonie und Verhalten an der Asymptote**\nh ist **streng monoton fallend**: ln(x+5) steigt streng, und die Multiplikation mit −2 dreht die Ordnung um. Das +3 ändert daran nichts.\nFür x → −5 von rechts gilt ln(x+5) → −∞, also −2·ln(x+5) → +∞ und damit **h(x) → +∞**.\n\nKurze Probe: h(−4) = 3 und h(−4,9) = −2·ln(0,1) + 3 ≈ 7,6. Näher an der Asymptote liegt der Wert also höher, das passt zu „fallend“.",
+   "coach": [
+    "Alles richtig. Die Verschiebung nach links hast du gut über die innere Zahl begründet, und auch die Umkehr der Monotonie durch den negativen Faktor sitzt.\n\nJetzt fehlen noch der Rückweg vom Graphen zum Term und das Strecken in x-Richtung.\n\n**A. Rückwärts**\nEine Kurve der Form $k(x) = a\\ln(x-c)+d$ hat die senkrechte Asymptote $x = 2$. Außerdem verläuft sie durch die Punkte $(2+e \\mid 1)$ und $(2+e^3 \\mid 7)$. Bestimme $a$, $c$ und $d$.\n\n**B. Abstand zur Grenze**\nEine Kurve entsteht aus dem Graphen von $\\ln(x)$ durch eine waagerechte Streckung mit Faktor $9$ (von der y-Achse aus) und danach eine Verschiebung um $16$ nach links.\n\n1. Bestimme ihren Term und ihre Asymptote. Begründe, was beim Strecken im Argument stehen muss.\n2. Welche senkrechte Verschiebung hätte nach derselben Linksverschiebung die waagerechte Streckung ersetzt? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Rückwärts**\n\n- Die Asymptote liegt dort, wo das Argument x − c gegen 0 geht, also bei x = c. Damit ist **c = 2**.\n- Punkt (2+e | 1): a·ln(e) + d = 1, also a + d = 1.\n- Punkt (2+e³ | 7): a·ln(e³) + d = 7, also 3a + d = 7.\n- Die zweite Gleichung minus die erste ergibt 2a = 6, also **a = 3** und **d = −2**.\n\nDamit ist k(x) = 3·ln(x−2) − 2.\nProbe: k(2+e) = 3 − 2 = 1 und k(2+e³) = 9 − 2 = 7. Passt.\n\n**B. Abstand zur Grenze**\n\n**1.** Beim Strecken mit Faktor 9 soll jede Höhe erst an der 9-fachen Stelle erreicht werden. Was ln bei x = 1 macht, soll also bei x = 9 passieren. Deshalb muss im Argument **x/9** stehen (nicht 9x): ln(x/9).\n\nDanach verschiebe ich um 16 nach links, ersetze also x durch x + 16:\n\n**f(x) = ln((x+16)/9)**\n\nDas Argument muss positiv sein, also x > −16. Die Asymptote ist **x = −16**. Das Strecken von der y-Achse aus lässt die Asymptote x = 0 fest, erst die Verschiebung bewegt sie.\n\n**2.** Für x > −16 gilt mit dem Logarithmusgesetz:\n\nln((x+16)/9) = ln(x+16) − ln(9)\n\nStatt waagerecht zu strecken, hätte man also **um ln(9) ≈ 2,20 nach unten** verschieben können.\n\nDas Logarithmusgesetz folgt aus der e-Funktion: Mit u = ln(x+16) und v = ln(9) ist e^(u−v) = e^u / e^v = (x+16)/9. Also ist u − v der ln von (x+16)/9.\n\nProbe: Bei x = −7 ist f(−7) = ln(1) = 0 und ln(9) − ln(9) = 0. Passt.",
+   "coach": [
+    "Auch das ist vollständig richtig. **Das Lernziel „Transformationen von Logarithmusgraphen deuten“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Rückwärts:** $c$ hast du aus der Asymptote bestimmt. $a$ und $d$ kamen sauber aus dem Gleichungssystem, mit Probe.\n- **Waagerecht strecken:** Du hast begründet, warum $x/9$ und nicht $9x$ im Argument stehen muss.\n- **Ersatz durch Verschieben:** $\\ln\\frac{x+16}{9} = \\ln(x+16)-\\ln 9$, also um $\\ln 9$ nach unten. Das Logarithmusgesetz hast du sogar selbst aus der e-Funktion hergeleitet.\n\nAls Nächstes wird die Prüfungsaufgabe **„Teilstriche einer Logarithmusskala“** vorgeschlagen. Sie läuft wie eine kleine Klausur: Du bearbeitest alles allein, gibst einmal vollständig ab, und erst danach gibt es die Bewertung.\n\nWollen wir mit der Prüfungsaufgabe weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8b3ce429-e6bb-5d33-b6aa-6ded41afc74c",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Teilstriche einer Logarithmusskala\n\nDas ist eine Prüfungsaufgabe. Bearbeite alle Teile allein und gib deine Lösung **einmal vollständig** ab. Bewertet wird erst danach. Insgesamt gibt es **15 Punkte**, jeder Teil zählt 3 Punkte.\n\n---\n\n**A.** Auf dem Graphen von $y=e^x$ sind zwei Punkte markiert. Der linke hat die waagerechte Koordinate $-7$, die Höhe des rechten ist das $e^{11}$-Fache der Höhe des linken. Gib das zugehörige Punktpaar auf dem Graphen der Umkehrfunktion an. Beschreibe die geometrische Zuordnung beider Graphen und begründe die fehlenden Koordinaten.\n\n**B.** Ein Entwurf für eine Skalenbeschriftung behauptet: Wo $\\ln((x-41)(x-47))$ definiert ist, darf man dafür $\\ln(x-41)+\\ln(x-47)$ drucken. Prüfe den vollständigen Geltungsbereich dieser Ersetzung. Gib eine für den ganzen ursprünglichen Bereich gültige Fassung mit zwei Logarithmen an und begründe sie.\n\n**C.** Eine umgekehrt beschriftete Skala hat bei der waagerechten Eingabe $w$ die Höhe $-\\ln(w)$. Jemand vermutet, die immer flachere Kurve ende rechts an einer untersten Höhe. Verfasse aus der Umkehrbeziehung zur Exponentialfunktion ein begründetes Profil der Skala mit Definitionsmenge, Wertemenge, Nullstelle, Monotonie und Verhalten an beiden Rändern. Entscheide damit über die Vermutung.\n\n**D.** Eine verschobene Skala hat die Form $a\\ln(x-c)+d$. Ihre senkrechte Asymptote liegt bei $x=23$. Die beiden exakten Marken sind $(23+e^{-2}\\mid 25)$ und $(23+e^4\\mid -17)$. Rekonstruiere den Funktionsterm aus den Marken und begründe, auf welcher Seite der Asymptote die Kurve liegt.\n\n**E.** Zwei Skalen $V(x)=5\\ln(x-59)$ und $W(x)=-8\\ln(x-67)$ sollen auf breiteres Papier. Jede Marke soll ihren waagerechten Abstand zur jeweiligen Asymptote verdreifachen und ihre Höhe behalten. Die Druckerei kann beide ursprünglichen Kurven nur um dieselbe Strecke in dieselbe senkrechte Richtung versetzen. Prüfe rechnerisch, ob das den Auftrag erfüllt. Gib die jeweils nötige Verschiebung an.\n\n---\n\nGib deine Lösung als Text ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f76d00dc-6b31-59cd-b01a-3610eadc9908"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n- Linker Punkt auf eˣ: (−7 | e^(−7)).\n- Rechter Punkt: Seine Höhe ist e^11 · e^(−7) = e^4. Wegen e^x = e^4 und der strengen Monotonie ist x = 4, also (4 | e^4).\n- Zugehöriges Punktpaar auf ln: **(e^(−7) | −7)** und **(e^4 | 4)**.\n\nZuordnung: Der Graph von ln entsteht durch Spiegelung des Graphen von eˣ an der Geraden y = x, wobei die Koordinaten vertauscht werden. Begründung: (u | v) liegt auf eˣ ⇔ v = e^u ⇔ u = ln(v) ⇔ (v | u) liegt auf ln.\n\n**Teil B**\n\n- Der ursprüngliche Term ist definiert, wenn (x−41)(x−47) > 0 ist, also wenn beide Faktoren dasselbe Vorzeichen haben: **x < 41 oder x > 47**.\n- ln(x−41) + ln(x−47) braucht x > 41 und x > 47, also x > 47. Für x < 41 ist der Ersatz nicht definiert. Die Behauptung ist daher **falsch**, sie gilt nur für x > 47.\n- Gültig auf dem ganzen Bereich ist **ln|x−41| + ln|x−47|**.\n\nBegründung: Im ganzen Bereich ist das Produkt positiv, also (x−41)(x−47) = |x−41| · |x−47|, und beide Beträge sind positiv. Mit p = ln|x−41| und q = ln|x−47| ist e^(p+q) = e^p · e^q = |x−41| · |x−47|. Also ist p + q der ln des Produkts.\n\nProbe bei x = 40: Das Produkt ist (−1)·(−7) = 7, und ln 1 + ln 7 = ln 7. Passt.\n\n**Teil C**\n\nProfil von g(w) = −ln(w), mit u = ln(w) ⇔ e^u = w:\n\n- **Definitionsmenge:** w > 0, weil e^u immer positiv ist und jeden positiven Wert annimmt (stetig, beliebig nah an 0, beliebig groß).\n- **Wertemenge:** ℝ. Zu jeder Höhe h liefert w = e^(−h) > 0 den Wert g(w) = −(−h) = h.\n- **Nullstelle:** g(w) = 0 ⇔ ln(w) = 0 ⇔ w = e^0 = 1.\n- **Monotonie:** streng fallend. Sei 0 < a < b. Wäre ln(a) ≥ ln(b), so wäre wegen des Wachsens von eˣ auch a ≥ b, ein Widerspruch. Also ist ln(a) < ln(b) und damit g(a) > g(b).\n- **Linker Rand:** Für beliebiges M gilt g(w) > M, sobald 0 < w < e^(−M). Also g(w) → +∞ für w → 0 von rechts (senkrechte Asymptote w = 0).\n- **Rechter Rand:** g(w) < −M, sobald w > e^M. Also g(w) → −∞ für w → ∞.\n\n**Entscheidung:** Die Vermutung ist **falsch**. Die Kurve wird zwar immer flacher, unterschreitet aber jede noch so tiefe Höhe. Es gibt keine unterste Höhe.\n\n**Teil D**\n\n- Die Asymptote liegt bei x = c, also c = 23.\n- Erste Marke: a·ln(e^(−2)) + d = 25, also −2a + d = 25.\n- Zweite Marke: a·ln(e^4) + d = −17, also 4a + d = −17.\n- Subtraktion: 6a = −42, also a = −7 und d = 11.\n\n**f(x) = −7·ln(x−23) + 11**\n\nProbe: −7·(−2) + 11 = 25 und −7·4 + 11 = −17. Passt.\n\nDie Kurve liegt **rechts** der Asymptote, weil ln(x−23) nur für x − 23 > 0, also x > 23, definiert ist.\n\n**Teil E**\n\nDie Asymptoten sind x = 59 (V) und x = 67 (W). Wird der Abstand zur Asymptote s verdreifacht, muss die neue Kurve bei x die alte Höhe von der Stelle s + (x−s)/3 haben. Im Argument steht also (x−s)/3.\n\n- V_neu(x) = 5·ln((x−59)/3) = V(x) − 5·ln 3. V muss also um **5·ln 3 ≈ 5,49 nach unten**.\n- W_neu(x) = −8·ln((x−67)/3) = W(x) + 8·ln 3. W muss also um **8·ln 3 ≈ 8,79 nach oben**.\n\nDie Verschiebungen haben entgegengesetzte Richtungen und verschiedene Beträge. Eine gemeinsame Verschiebung erfüllt den Auftrag deshalb **nicht**.\n\nProbe: Die Nullmarke von V bei x = 60 (Abstand 1) muss nach x = 62 (Abstand 3): V(62) − 5·ln 3 = 0. Die von W bei x = 68 muss nach x = 70: W(70) + 8·ln 3 = 0. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 15 von 15 Punkten, bestanden\n\n**Die Prüfungsaufgabe „Teilstriche einer Logarithmusskala“ ist aus meiner Sicht gelöst und gespeichert.** Zum Bestehen waren 12,5 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Punktpaar | 3 / 3 | Beide Punkte richtig hergeleitet, Spiegelung an $y=x$ genannt und mit dem Koordinatentausch begründet. |\n| **B** Ersetzung | 3 / 3 | Behauptung widerlegt, den linken Ast erfasst und $\\ln\\lvert x-41\\rvert+\\ln\\lvert x-47\\rvert$ begründet. |\n| **C** Skalenprofil | 3 / 3 | Alle Eigenschaften aus der Umkehrbeziehung hergeleitet, Vermutung klar widerlegt. |\n| **D** Term | 3 / 3 | $-7\\ln(x-23)+11$ richtig rekonstruiert, Lage rechts der Asymptote begründet. |\n| **E** Druckauftrag | 3 / 3 | Beide Verschiebungen mit Betrag und Richtung, daraus das richtige Nein. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen in allen Teilen damit überein. Zwei Feinheiten für künftige Klausuren:\n\n- **Zu A:** Die Spiegelung an $y=x$ sieht im Bild nur dann so aus, wenn beide Achsen dieselbe Einheit haben.\n- **Zu B:** Schreib ruhig ausdrücklich hin, dass bei $x=41$ und $x=47$ das Produkt null ist und $\\ln$ dort nicht definiert ist. Dein „$>0$“ deckt das ab, so ist es aber unübersehbar.\n\nAls Nächstes wird **„Monotoniesatz erläutern und Nichtumkehrbarkeit begründen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+      "expectedStateVersion": 70,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0ac8961b-cfa3-5ec6-a95c-4c2b5a014161",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f76d00dc-6b31-59cd-b01a-3610eadc9908"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Monotoniesatz erläutern und Nichtumkehrbarkeit begründen\n\nDie Leitfrage lautet: **Wie schließt man von der Steigung an einzelnen Stellen auf das Verhalten auf einem ganzen Intervall, und gilt das auch rückwärts?**\n\nZur Erinnerung: $f$ steigt **streng monoton**, wenn für alle $a<b$ gilt: $f(a)<f(b)$. Das ist eine Aussage über je zwei Stellen. Die Ableitung beschreibt dagegen nur die Steigung an einer Stelle. Die Brücke dazwischen schlägt der Monotoniesatz. Den Mittelwertsatz darfst du benutzen: Zwischen $a$ und $b$ ist die Tangente irgendwo so steil wie die Sekante.\n\n**Aufgaben**\n\n1. Untersuche $f(x)=x^3-12x$ mit der Ableitung: Auf welchen Intervallen steigt bzw. fällt $f$ streng?\n2. Erläutere, **warum** aus $f'(x)>0$ auf einem Intervall das strenge Steigen folgt.\n3. Formuliere die Umkehrung für den fallenden Fall. Widerlege sie mit einer eigenen Funktion, die streng fällt und bei $x=5$ eine waagerechte Tangente hat. Begründe auch, dass sie über diese Stelle hinweg streng fällt.\n4. Jemand sagt: „$g(x)=\\frac1x$ hat überall, wo es definiert ist, eine negative Ableitung, also fällt $g$ streng monoton.“ Stimmt das?\n\nDu kannst auch mit einem Teil anfangen oder dir zuerst die Idee erklären lassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b35f8254-dfcc-5d4d-b77f-7b182999617f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f76d00dc-6b31-59cd-b01a-3610eadc9908",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

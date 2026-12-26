@@ -1,0 +1,1183 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "de164106-6c41-5d9f-8ff7-a747e0f4280b",
+ "label": "simulating-motion-with-friction",
+ "title": "Bewegungen mit Reibung simulieren",
+ "taskId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+ "contentSha256": "sha256:e0057821d62382833ac9ea108ac77e29f7145fbce36eee3450f7ecacf65105f4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e3f0c87a453c7b1bae9c4637a0dc884def71c349e9f7911b51839547282926d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 29,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 14,
+  "sequence": [
+   "reaction-distance-and-braking-distance",
+   "work-and-kinetic-energy",
+   "energy-balance-on-a-roller-coaster",
+   "terminal-velocity-in-a-fall",
+   "momentum-and-impulse-during-braking",
+   "conservation-of-momentum-in-recoil",
+   "elastic-and-inelastic-collisions",
+   "gravitational-force-and-field-strength",
+   "gravity-in-a-circular-orbit",
+   "simulating-motion-with-friction",
+   "temperature-and-internal-energy-of-a-gas",
+   "irreversible-processes-and-the-loss-of-useful-energy",
+   "the-carbon-footprint-of-a-heating-system",
+   "work-heat-and-internal-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 204,
+  "conversations": 28,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-e2/manual/walk-manual-transcript-204.json",
+   "finalSha256": "sha256:c8da2980304045aa0fcee3fca17c6ce5164901c40dcfb581c6ad607358424c79",
+   "sha256": "sha256:b1a9876b43f73f82d7aa764345fe6282dc01f71a82e14f9eb1655b1d26aa11cf",
+   "bytes": 633648,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 115,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 137,
+   "firstGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 136
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+     "completed": true,
+     "turn": 139,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+     "completed": true,
+     "turn": 146,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 142,
+   "conversation": 19,
+   "stoppedAtGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 143,
+   "newLearningSession": true,
+   "resumedAtGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:279e426afa1724426e7bb7441b2dcb6a6dcafedab06eec84b03a743c82d9bf94",
+    "rubricRevision": "sha256:74ed97461c882696ba32bb34e0dbf7c1f8692748453772d117b9c71174d408d3",
+    "fingerprint": "sha256:28f009946ed48c1387334c86358a2b9e67a2075e49e39e3044308bf2431805e9",
+    "passedAt": "2026-12-25T16:21:59.919582Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 148,
+   "taskCoverage": 1,
+   "handedInTurn": 149,
+   "evaluatedInTurn": 149,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 149,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 149,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:279e426afa1724426e7bb7441b2dcb6a6dcafedab06eec84b03a743c82d9bf94",
+    "rubricRevision": "sha256:74ed97461c882696ba32bb34e0dbf7c1f8692748453772d117b9c71174d408d3",
+    "fingerprint": "sha256:28f009946ed48c1387334c86358a2b9e67a2075e49e39e3044308bf2431805e9",
+    "passedAt": "2026-12-25T16:21:59.919582Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+   "toTitle": "Wärmeenergie als innere Energie deuten",
+   "to": {
+    "block": "temperature-and-internal-energy-of-a-gas",
+    "unitId": "ce24c9e8-b3a2-5a22-89ff-8101b0daae8f"
+   },
+   "turn": 150,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 136,
+   "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 141,
+   "goalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 148,
+   "goalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 150,
+   "goalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:18:36.322Z",
+   "endedAt": "2026-12-25T16:20:02.700Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:20:03.393Z",
+   "endedAt": "2026-12-25T16:22:18.302Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ac25ffe3-fd42-592d-a937-79cc13460313": "Methode: Modellbildung mit Tabellenkalkulation",
+  "761a0879-fc15-5d0c-a2b7-2b439efecd5b": "Numerische Simulation von Bewegungen",
+  "f78e2585-0500-5faf-9402-0d54ac4f242a": "Zieht die Schnur den Gleiter zurück?",
+  "88d07c80-5d7d-5c70-b385-b22769381e44": "Wärmeenergie als innere Energie deuten",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "cbdc0b5f-8a48-5ade-be53-ab6aacaa3e73": "Energieentwertung vs. Energieverbrauch"
+ },
+ "cost": {
+  "coachUsd": 0.8021,
+  "learnerUsd": 0.1533,
+  "totalUsd": 0.9554
+ },
+ "startedAt": "2026-12-25T16:18:36.322Z",
+ "finishedAt": "2026-12-25T16:22:18.302Z",
+ "transcript": [
+  {
+   "index": 136,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Methode: Modellbildung mit Tabellenkalkulation\n\n**Die Idee:** Du rechnest eine Bewegung in kleinen Zeitschritten $\\Delta t$ durch, eine Tabellenzeile pro Zeitpunkt. Innerhalb eines Schritts tust du so, als blieben die alten Werte gültig (**Euler-Schritt**):\n\n$$s_{n+1}=s_n+v_n\\,\\Delta t,\\qquad v_{n+1}=v_n+a_n\\,\\Delta t$$\n\n**Kurzes Beispiel:** Bei $s=0$, $v=2\\,\\mathrm{m/s}$, $a=-1\\,\\mathrm{m/s^2}$ und $\\Delta t=0{,}5\\,\\mathrm s$ ist nach einem Schritt $s=1\\,\\mathrm m$ und $v=1{,}5\\,\\mathrm{m/s}$.\n\n**Jetzt du:** Ein Seil zieht einen gleitenden Kasten auf dem Hallenboden mit $4{,}8\\,\\mathrm N$ nach rechts. Die Gleitreibung wirkt mit $1{,}2\\,\\mathrm N$ entgegen, die Masse beträgt $1{,}8\\,\\mathrm{kg}$. Rechts zählt positiv.\n\nDeine Tabelle hat in Zeile 2 diese Startwerte:\n\n| Zelle | Größe | Wert |\n|---|---|---|\n| A2 | Zeit | $0\\,\\mathrm s$ |\n| B2 | Ort | $0{,}3\\,\\mathrm m$ |\n| C2 | Geschwindigkeit | $0{,}4\\,\\mathrm{m/s}$ |\n| D2 | Beschleunigung | noch zu bestimmen |\n| E2 | Schrittweite | $0{,}3\\,\\mathrm s$ |\n\nE3 übernimmt E2, D3 übernimmt D2.\n\n1. Bestimme D2.\n2. Gib für A3, B3 und C3 Formeln an, die man nach unten kopieren kann.\n3. Berechne die nächsten zwei Zeilen.\n4. Ändere nur die Reibung auf $3{,}0\\,\\mathrm N$. Welche Größe reagiert schon in der ersten Folgezeile anders, welche erst später? Begründe.\n\nWenn du vorher eine Frage zu den Tabellenformeln hast, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "88d07c80-5d7d-5c70-b385-b22769381e44"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Methode: Modellbildung mit Tabellenkalkulation\n\nDie Leitfrage ist: **Wie wird aus einer Kraft eine Zeile in der Tabellenkalkulation?** Die Grundidee ist, die Bewegung in kurze Zeitschritte zu zerlegen und jede neue Zeile aus der vorherigen zu berechnen.\n\n**Aufgabe: Eine Tabelle für den Seilzug**\n\nEin Seil zieht einen gleitenden Kasten auf dem Hallenboden mit $4{,}8\\,\\mathrm N$ nach rechts. Die Gleitreibung wirkt mit $1{,}2\\,\\mathrm N$ entgegen. Die Masse beträgt $1{,}8\\,\\mathrm{kg}$. Rechts zählt positiv.\n\nDie Startzeile der Tabelle sieht so aus:\n\n| Zelle | Größe | Startwert |\n|---|---|---|\n| A2 | Zeit | $0\\,\\mathrm s$ |\n| B2 | Ort | $0{,}3\\,\\mathrm m$ |\n| C2 | Geschwindigkeit | $0{,}4\\,\\mathrm{m/s}$ |\n| D2 | Beschleunigung | bestimmst du |\n| E2 | Schrittweite | $0{,}3\\,\\mathrm s$ |\n\n1. Bestimme die Beschleunigung.\n2. Gib kopierbare Formeln für A3, B3 und C3 an.\n3. Berechne die nächsten zwei Zeilen.\n4. Ändere dann nur die Reibung auf $3{,}0\\,\\mathrm N$. Welche Größe in der ersten Folgezeile reagiert sofort, welche erst danach? Begründe.\n\nEin Tabellenprogramm brauchst du nicht, Papier oder der Chat reichen. Falls dir das Verfahren noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel.\n\nWas du zu diesem Lernziel in früheren Gesprächen schon gelöst hast, kann ich nicht sehen. Hast du schon etwas davon bearbeitet, und wenn ja, was?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "88d07c80-5d7d-5c70-b385-b22769381e44"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, soweit ich weiß, habe ich dazu noch nichts gelöst. Ich probiere es direkt.\n\n**1. Beschleunigung**\nF_res = 4,8 N − 1,2 N = 3,6 N\na = F_res / m = 3,6 N / 1,8 kg = 2,0 m/s² (nach rechts)\n\n**2. Formeln** (die Schrittweite halte ich mit $ fest)\n- A3: `=A2+$E$2`\n- B3: `=B2+C2*$E$2`\n- C3: `=C2+D2*$E$2`\n- Zusätzlich D3: `=D2`, weil die Kräfte gleich bleiben. Sonst wäre D3 beim Runterziehen leer.\n\n**3. Die nächsten zwei Zeilen**\n\n| t in s | x in m | v in m/s | a in m/s² |\n|---|---|---|---|\n| 0 | 0,30 | 0,4 | 2,0 |\n| 0,3 | 0,3 + 0,4·0,3 = 0,42 | 0,4 + 2,0·0,3 = 1,0 | 2,0 |\n| 0,6 | 0,42 + 1,0·0,3 = 0,72 | 1,0 + 2,0·0,3 = 1,6 | 2,0 |\n\nKontrolle: Mit x = x₀ + v₀t + ½at² käme bei 0,6 s 0,90 m heraus. Die Tabelle liegt darunter, weil sie in jedem Schritt mit der alten, kleineren Geschwindigkeit rechnet.\n\n**4. Reibung 3,0 N**\na = (4,8 N − 3,0 N) / 1,8 kg = 1,0 m/s²\n\nIn der ersten Folgezeile ändert sich sofort die Geschwindigkeit: C3 = 0,4 + 1,0·0,3 = 0,7 m/s statt 1,0 m/s.\nDer Ort reagiert erst danach: B3 bleibt 0,42 m, weil in der Formel nur die alte Geschwindigkeit C2 steht und die ist ein vorgegebener Startwert. Erst B4 = 0,42 + 0,7·0,3 = 0,63 m (statt 0,72 m) ist anders.\n\n(D2 selbst ändert sich natürlich direkt in der Startzeile.)",
+   "coach": [
+    "**Alles richtig.** Die Beschleunigung, die Formeln mit `$E$2`, beide Zeilen und die Reihenfolge der Wirkung stimmen: Die Reibung ändert zuerst a, dann v und erst einen Schritt später x. Dein Vergleich mit 0,90 m ist auch stark, du erklärst damit, warum die Tabelle hier unter dem Modellwert liegt.\n\nFür das Lernziel fehlt noch, die Schrittweite gezielt zu untersuchen, einen Parameter systematisch zu variieren und die Modellannahmen zu prüfen. Das geht zusammen in einer neuen Situation.\n\n**Aufgabe: Ein Boot läuft aus**\n\nEin Boot (m = 50 kg) treibt nach Abschalten des Motors geradeaus. Waagerecht wirkt nur der Wasserwiderstand F = −b·v mit b = 75 kg/s. Zu Beginn ist x = 0 m und v = 2,0 m/s. Die Spalten A bis E sind wie vorher belegt.\n\n1. **Umsetzen:** Welche Formel gehört jetzt in D2, und was passiert mit ihr beim Herunterkopieren?\n2. **Schrittweite:** Berechne v bei t = 0,8 s einmal mit zwei Schritten zu Δt = 0,4 s und einmal mit einem Schritt zu Δt = 0,8 s. Deute beide Ergebnisse für die Bewegung. Wie würdest du prüfen, ob deine Schrittweite klein genug ist?\n3. **Parameter:** Untersuche, wie die Masse den Bewegungsverlauf beeinflusst. Wähle selbst geeignete Werte, rechne so viel wie nötig (mit Δt = 0,4 s) und formuliere das Ergebnis. Was hältst du dabei fest?\n4. **Modell:** Nenne eine Annahme, die in diesem Modell steckt, und eine Situation, in der sie nicht mehr passt. Kommt das Boot nach diesem Modell jemals ganz zum Stehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Umsetzen**\n\na = F/m = −b·v/m, also D2: `=-75*C2/50`\n\nBeim Herunterkopieren wird aus C2 dann C3, C4 usw. Die Beschleunigung wird also in jeder Zeile mit der aktuellen Geschwindigkeit neu berechnet. Anders als beim Seilzug ist sie nicht konstant.\n\n**2. Schrittweite**\n\nZwei Schritte mit Δt = 0,4 s:\n- a₀ = −1,5 · 2,0 = −3,0 m/s², also v(0,4) = 2,0 − 3,0·0,4 = 0,8 m/s\n- a₁ = −1,5 · 0,8 = −1,2 m/s², also v(0,8) = 0,8 − 1,2·0,4 = **0,32 m/s**\n\nEin Schritt mit Δt = 0,8 s:\n- v(0,8) = 2,0 − 3,0·0,8 = **−0,4 m/s**\n\nMit zwei Schritten wird das Boot langsamer und fährt weiter vorwärts. Mit einem Schritt würde es rückwärts fahren. Das kann nicht sein, weil der Widerstand nur bremst. Er verschwindet bei v = 0 und kann das Boot nicht umkehren. Der Fehler kommt daher, dass die große Anfangskraft über die ganzen 0,8 s als gleich angenommen wird.\n\nPrüfen würde ich, indem ich Δt halbiere und bei derselben Zeit vergleiche, so lange, bis sich kaum noch etwas ändert. Mit Δt = 0,2 s ist der Faktor pro Schritt 0,7, also v(0,8) = 2,0·0,7⁴ ≈ 0,48 m/s. Mit Δt = 0,1 s ist er 0,85, also v(0,8) = 2,0·0,85⁸ ≈ 0,54 m/s. Demnach sind 0,4 s noch zu grob.\n\n**3. Parameter Masse**\n\nFestgehalten: b = 75 kg/s, v₀ = 2,0 m/s, x₀ = 0, Δt = 0,4 s. Gewählt: 50, 100 und 200 kg. 25 kg habe ich nicht genommen, weil v dort schon im ersten Schritt negativ wird (2,0 − 6,0·0,4 = −0,4 m/s).\n\n| m in kg | a₀ in m/s² | v(0,4) | v(0,8) in m/s | x(0,4) | x(0,8) in m |\n|---|---|---|---|---|---|\n| 50 | −3,0 | 0,8 | 0,32 | 0,8 | 1,12 |\n| 100 | −1,5 | 1,4 | 0,98 | 0,8 | 1,36 |\n| 200 | −0,75 | 1,7 | 1,445 | 0,8 | 1,48 |\n\nErgebnis: Je größer die Masse, desto kleiner ist der Betrag der Anfangsbeschleunigung, desto langsamer nimmt v ab und desto weiter kommt das Boot in derselben Zeit. x(0,4) ist überall gleich, weil der erste Schritt nur mit v₀ rechnet. Die Zahlen sind wegen der groben Schrittweite nur ungefähr, vor allem bei 50 kg.\n\n**4. Modell**\n\nAnnahme: Der Widerstand ist proportional zu v, und das Wasser ruht (kein Wind, keine Strömung). Das passt nicht mehr bei einem schnellen Boot, wo der Widerstand eher mit v² wächst, oder auf einem Fluss mit Strömung.\n\nGanz zum Stehen kommt das Boot im Modell nie: Mit kleinerem v wird auch die Bremskraft kleiner. In der Tabelle wird v in jedem Schritt mit 0,4 multipliziert (bei 50 kg) und wird so nie genau null. Der Weg bleibt trotzdem begrenzt: 0,8 m + 0,32 m + 0,128 m + … nähert sich etwa 1,33 m. Praktisch steht das Boot also irgendwann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig und sehr gut begründet. Aus meiner Sicht beherrschst du „Modellbildung mit Tabellenkalkulation“, das ist jetzt gespeichert.**\n\n- **Umsetzen:** Deine Formel greift richtig auf die Geschwindigkeit derselben Zeile zu.\n- **Schrittweite:** Du hast das unphysikalische Rückwärtsfahren erkannt, erklärt und mit kleineren Schritten geprüft. Zum Vergleich: Die exakte Lösung liefert v(0,8 s) ≈ 0,60 m/s, deine Werte 0,32, 0,48 und 0,54 nähern sich ihr.\n- **Parameter:** Du hast nur die Masse geändert, die Werte richtig berechnet und die Grenze der Ergebnisse benannt.\n- **Modell:** Annahmen und Grenzen passen. Auch dein Grenzwert von etwa 1,33 m stimmt und ergibt sich genauso aus dem kontinuierlichen Modell (v₀·m/b).\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Die würde ich zuerst anbieten, danach käme als nächstes Thema **„Numerische Simulation von Bewegungen“**.\n\nMöchtest du mit der Karte weitermachen, oder hast du erst noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac25ffe3-fd42-592d-a937-79cc13460313",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "761a0879-fc15-5d0c-a2b7-2b439efecd5b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet, es ist **1 Karte fällig**. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit **„Numerische Simulation von Bewegungen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 96,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Numerische Simulation von Bewegungen\n\nDu baust hier direkt auf dem Boot auf. Neu ist die Frage, **wann man einer Simulation nicht trauen darf**: Liegt es an der Schrittweite oder an der Kraftregel selbst?\n\n**Aufgabe: Eine Reibungsregel am Endpunkt prüfen**\n\nEin Puck gleitet auf ebenem Boden nach rechts, rechts zählt positiv. Anfangs gelten $s = 0\\,\\mathrm m$ und $v = 0{,}9\\,\\mathrm{m/s}$. Ein Tabellenblatt behält die Beschleunigung durch Gleitreibung, $a = -3\\,\\mathrm{m/s^2}$, in jeder Zeile bei.\n\n1. Berechne Ort und Geschwindigkeit mit **einem Schritt** von $0{,}4\\,\\mathrm s$.\n2. Berechne beides alternativ mit **zwei Schritten** von je $0{,}2\\,\\mathrm s$.\n3. Vergleiche beide Rechnungen und prüfe den Richtungswechsel. Was sagt es dir, wie die beiden Geschwindigkeiten zueinander stehen?\n4. Welche Änderung braucht das Modell am Ende der Gleitphase?\n\nRechne direkt hier im Chat. Wenn du vorher eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "761a0879-fc15-5d0c-a2b7-2b439efecd5b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "88d07c80-5d7d-5c70-b385-b22769381e44"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Heute hast du „Modellbildung mit Tabellenkalkulation“ geschafft, und das ist gespeichert. „Numerische Simulation von Bewegungen“ ist noch offen.\n\nWenn du später weitermachen willst, wähle auf skillpilot.com wieder „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Numerische Simulation von Bewegungen**\n\nEs geht darum, Bewegungen mit Reibung Schritt für Schritt zu berechnen, etwa in einer Tabellenkalkulation, und zu erkennen, wann man dem Ergebnis trauen darf.\n\n**Eine verdächtige Simulation:** Ein Schwimmkörper gleitet ohne Antrieb durch ruhendes Wasser nach rechts (rechts ist positiv). Der Wasserwiderstand bremst ihn mit\n\na = −k · v, mit k = 1,5 s⁻¹.\n\nEr startet mit v₀ = 0,8 m/s. Die Simulation rechnet mit einem Zeitschritt von Δt = 1 s:\n\n- a₀ = −1,5 s⁻¹ · 0,8 m/s = −1,2 m/s²\n- v₁ = v₀ + a₀ · Δt = 0,8 m/s − 1,2 m/s = **−0,4 m/s**\n\nLaut Tabelle schwimmt der Körper nach einer Sekunde also **rückwärts**.\n\n**Was meinst du: Kann der Widerstand des ruhenden Wassers das wirklich bewirken? Und falls nicht, wo steckt der Fehler in der Rechnung?**\n\nEine erste Vermutung reicht. Wenn dir das Vorgehen neu ist, erkläre ich es dir zuerst an einem Beispiel. Hast du an diesem Ziel schon gearbeitet, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "88d07c80-5d7d-5c70-b385-b22769381e44"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, das kann nicht sein, denn der Widerstand wirkt nur gegen die Bewegung. Wird v null, ist auch die Kraft null, also kann er den Körper nur abbremsen. Der Fehler liegt wohl im großen Zeitschritt: Die Rechnung tut so, als bliebe a = −1,2 m/s² die ganze Sekunde lang gleich, obwohl die Bremsung mit sinkender Geschwindigkeit schwächer wird.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Der Widerstand ∝ v wird mit der Geschwindigkeit schwächer und verschwindet bei v = 0. Die Rechnung hält die anfängliche Bremsung aber eine ganze Sekunde lang fest. Mit zwei Schritten zu je 0,5 s erhält man 0,2 m/s und dann 0,05 m/s, also kein Rückwärtstreiben mehr.\n\n**Jetzt bist du dran, mit einer anderen Art von Reibung:**\n\nEin Puck gleitet auf ebenem Boden nach rechts, rechts zählt positiv. Anfangs gelten s = 0 m und v = 0,9 m/s. Ein Rechenblatt behält die Beschleunigung durch Gleitreibung von −3 m/s² **in jeder Zeile** bei.\n\n1. Schreib auf, wie deine Tabelle aus einer Zeile (sₙ, vₙ) und dem Zeitschritt Δt die nächste Zeile berechnet.\n2. Rechne für Ort und Geschwindigkeit einmal **einen Schritt von 0,4 s** und zum Vergleich **zwei Schritte von je 0,2 s**.\n3. Prüfe den Richtungswechsel: Ist er echt? Was sagt dir, dass beide Rechnungen dieselbe Endgeschwindigkeit liefern?\n4. Welche Änderung braucht das Modell am Ende der Gleitphase?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechenvorschrift** (mit a = −3 m/s²):\n- sₙ₊₁ = sₙ + vₙ · Δt\n- vₙ₊₁ = vₙ + a · Δt\n\n**2. Rechnung**\n\nEin Schritt mit 0,4 s:\n- s₁ = 0 + 0,9 · 0,4 = 0,36 m\n- v₁ = 0,9 − 3 · 0,4 = −0,3 m/s\n\nZwei Schritte mit je 0,2 s:\n- s₁ = 0,9 · 0,2 = 0,18 m, v₁ = 0,9 − 0,6 = 0,3 m/s\n- s₂ = 0,18 + 0,3 · 0,2 = 0,24 m, v₂ = 0,3 − 0,6 = −0,3 m/s\n\n**3. Richtungswechsel**\n\nEr ist nicht echt. Die Gleitreibung wirkt nur, solange der Puck gleitet, und immer gegen die Bewegung. Bei v = 0, also nach t = 0,9/3 = 0,3 s, bleibt er liegen.\n\nDass beide Rechnungen −0,3 m/s liefern, liegt nur daran, dass a konstant eingesetzt ist: 0,4 s · (−3 m/s²) ergibt immer −1,2 m/s, egal wie man unterteilt. Die Übereinstimmung zeigt also nicht, dass das Ergebnis stimmt, denn der Fehler steckt im Modell. Ein kleinerer Zeitschritt hilft da nicht. Die Orte unterscheiden sich übrigens (0,36 m und 0,24 m).\n\n**4. Änderung am Modell**\n\nWenn vₙ + a · Δt ≤ 0 wird, darf das Blatt nicht den ganzen Schritt rechnen. Die Restzeit bis zum Stillstand ist vₙ/3 m/s². Danach gilt v = 0 und a = 0, und s bleibt gleich (auf ebenem Boden zieht nichts den Puck weiter).\n\nZur Kontrolle der genaue Haltepunkt: s = 0,9 · 0,3 − ½ · 3 · 0,3² = 0,135 m. Beide Tabellenwerte liegen also auch beim Ort zu weit.",
+   "coach": [
+    "**Sehr stark, alles richtig.** Du hast sauber getrennt, was am Zeitschritt liegt und was am Modell. Den Halt nach 0,3 s bei 0,135 m hast du korrekt bestimmt, und deine Abbruchregel behebt genau den Fehler im Blatt.\n\nOffen ist noch eine geschwindigkeitsabhängige Reibung, die du selbst simulierst, und der Rückweg von Messwerten zur Kraft.\n\n**Ein Boot läuft aus:** Ohne Antrieb gleitet es geradeaus. Im Modell gilt a = −k · v² mit k = 0,5 m⁻¹ (vorwärts positiv). Start: s = 0 m, v = 2,0 m/s.\n\n1. **Simulation:** Gehe vom Differenzenquotienten Δv/Δt aus und gib an, wie deine Tabelle die nächste Zeile berechnet. Rechne s und v für zwei Schritte zu je 0,5 s.\n2. **Feineres Raster:** Berechne v bei t = 0,5 s noch einmal mit zwei Schritten zu je 0,25 s.\n3. **Rückwärts:** An einem echten Boot (m = 60 kg) wurde gemessen:\n\n| t in s | 0 | 0,5 | 1,0 |\n|---|---|---|---|\n| v in m/s | 2,00 | 1,33 | 1,00 |\n\nBestimme für beide Zeitabschnitte die Beschleunigung und die resultierende Kraft.\n\n4. **Urteil:** Passt das quadratische Modell zu den Messwerten, oder wäre a proportional zu v besser? Begründe und berücksichtige, woher Abweichungen zu deiner Simulation kommen können."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Simulation**\n\nAus Δv/Δt = a = −k · vₙ² folgt:\n- vₙ₊₁ = vₙ − k · vₙ² · Δt\n- sₙ₊₁ = sₙ + vₙ · Δt\n\nMit Δt = 0,5 s:\n\n| t in s | s in m | v in m/s | a in m/s² |\n|---|---|---|---|\n| 0 | 0 | 2,00 | −2,00 |\n| 0,5 | 1,00 | 1,00 | −0,50 |\n| 1,0 | 1,50 | 0,75 | |\n\n**2. Feineres Raster (Δt = 0,25 s)**\n- v(0,25 s) = 2,0 − 0,5 · 2,0² · 0,25 = 1,50 m/s\n- v(0,5 s) = 1,50 − 0,5 · 1,50² · 0,25 ≈ 1,22 m/s\n\nStatt 1,00 m/s kommen jetzt 1,22 m/s heraus.\n\n**3. Rückwärts aus den Messwerten** (a = Δv/Δt, F = m · a)\n- 0 bis 0,5 s: a = (1,33 − 2,00)/0,5 = −1,34 m/s², F ≈ −80 N\n- 0,5 bis 1,0 s: a = (1,00 − 1,33)/0,5 = −0,66 m/s², F ≈ −40 N\n\nDas Minus bedeutet, dass die Kraft gegen die Fahrtrichtung wirkt.\n\n**4. Urteil**\n\nDiese a-Werte sind Mittelwerte über einen Abschnitt, deshalb vergleiche ich sie mit der mittleren Geschwindigkeit im Abschnitt (etwa 1,67 und 1,17 m/s):\n\n| Abschnitt | a/v in s⁻¹ | a/v² in m⁻¹ |\n|---|---|---|\n| 1 | −0,80 | −0,48 |\n| 2 | −0,57 | −0,49 |\n\na/v² bleibt fast gleich und liegt nahe bei −k = −0,5 m⁻¹. a/v ändert sich dagegen deutlich. **Das quadratische Modell passt also besser** als a ∼ v, jedenfalls in diesem Bereich und bei nur drei Messwerten.\n\nDie Simulation liegt unter den Messwerten (1,00 bzw. 1,22 statt 1,33 m/s), weil sie die starke Anfangsbremsung für den ganzen Schritt festhält und deshalb zu viel abbremst. Mit kleinerem Δt nähert sie sich dem Messwert. Die Abweichung kommt hier also vor allem vom Zeitschritt und nicht vom Modell. Kleine Reste können auch von der Rundung und Ungenauigkeit der Messwerte kommen.",
+   "coach": [
+    "**Das hast du hervorragend gelöst. Das Lernziel „Numerische Simulation von Bewegungen“ ist damit gemeistert und gespeichert.**\n\n- **Modell und Simulation:** Aus dem Differenzenquotienten hast du die Rechenvorschrift aufgestellt und sowohl konstante als auch quadratische Reibung richtig durchgerechnet.\n- **Rückwärtsrechnen:** Aus den Messwerten hast du Beschleunigung und Kraft korrekt bestimmt.\n- **Modellprüfung:** Besonders gut war, die mittleren Beschleunigungen mit den mittleren Geschwindigkeiten zu vergleichen. Du hast auch klar zwischen Fehlern durch den Zeitschritt und Fehlern im Modell unterschieden.\n\nEine kleine Ergänzung: Mit Δt = 0,25 s liegst du bei 1,22 m/s. Verfeinerst du weiter, nähert sich die Simulation bei t = 0,5 s dem Wert 1,33 m/s, der auch gemessen wurde.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Die würde ich zuerst machen. Danach wäre die Prüfungsaufgabe **„Zieht die Schnur den Gleiter zurück?“** dran.\n\n**Möchtest du jetzt mit der Karte weitermachen, oder hast du noch Fragen zur Simulation?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+      "savedMastery": 1,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f78e2585-0500-5faf-9402-0d54ac4f242a"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 10
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Lernkarten-Übung für die E-Phase gestartet. **1 Karte ist fällig.** Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit der Prüfungsaufgabe **„Zieht die Schnur den Gleiter zurück?“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 99,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zieht die Schnur den Gleiter zurück?**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Gleiter mit 1,25 kg Masse fährt auf einer waagerechten Schiene, rechts zählt positiv. Ein Dämpfer bremst ohne trockene Reibung. Seine Kraft ist proportional zur gerichteten Geschwindigkeit und ihr entgegengesetzt: Bei einer Geschwindigkeit v in Metern pro Sekunde beträgt die Kraft in Newton −2,5 v. Bei Stillstand ist sie null. Zusätzlich lässt sich eine waagerechte Schnur mit konstantem Zug einklinken.\n\nFür die Simulation gelten Euler-Schritte. Ort und Geschwindigkeit der neuen Zeile berechnest du dabei aus den Werten der alten Zeile. Runde erst die Ausgabe. Alle Teile lassen sich auf Papier rechnen.\n\n**A.** Zunächst ist die Schnur ausgehängt. A2, B2, C2 und E2 enthalten Startzeit 0 s, Startort 0,12 m, Geschwindigkeit 0,60 m/s und Schrittweite 0,25 s. Spalte D ist für die Beschleunigung reserviert. Gib kopierbare Einträge für D2 und die Folgezeile A3 bis E3 an. Im Ausdruck steht bei 0,50 s der Ort 0,2325 m. Passt er zu deinem Blatt? Belege dein Urteil mit den ersten beiden Folgezeilen für Zeit, Ort und Geschwindigkeit.\n\n**B.** Mit eingeklinkter Schnur startet die Rechnung bei denselben Werten. Nach dem ersten Schritt steht in C3 jetzt +0,10 m/s. Welchen Zug mit welcher Richtung muss die Schnur auf den Gleiter ausüben? Ändere dann in diesem Blatt nur die Masse auf 2,5 kg. Welche Werte stehen jetzt in B3 und C3?\n\n**C.** Mit Schnur und wieder 1,25 kg Masse ergibt das grobe Raster bei 0,50 s die Geschwindigkeit −0,15 m/s. Das halbe Raster liefert bei 0,25 s, 0,375 s und 0,50 s der Reihe nach +0,163, +0,022 und −0,084 m/s (gerundet). Ist die Umkehr physikalisch zu erwarten? Begründe das für den Augenblick des Stillstands und grenze die Umkehr in beiden Rechnungen zeitlich ein.\n\n**D.** Ohne Schnur zeigt ein einzelner Schritt von 0,75 s ab demselben Startwert ebenfalls eine Rückfahrt. Prüfe sie mit zwei halben Schritten und erkläre, wodurch der grobe Schritt sie erzeugt. Ein Techniker will die Dämpferkraft dauerhaft auf den Anfangswert setzen und dafür das Raster verfeinern. Würde das die Physik verbessern? Begründe das für den Augenblick des Stillstands.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f78e2585-0500-5faf-9402-0d54ac4f242a"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "88d07c80-5d7d-5c70-b385-b22769381e44"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Lösung zu A bis D** (rechts positiv)\n\n**A. Blatt ohne Schnur**\n\nHilfszellen: G1 = 1,25 (Masse in kg), G2 = 0 (Schnurkraft in N).\n\n- D2: `=(-2,5*C2+$G$2)/$G$1`\n- A3: `=A2+E2`\n- B3: `=B2+C2*E2`\n- C3: `=C2+D2*E2`\n- D3: `=(-2,5*C3+$G$2)/$G$1`\n- E3: `=E2`\n\n| t in s | s in m | v in m/s | a in m/s² |\n|---|---|---|---|\n| 0 | 0,12 | 0,60 | −1,2 |\n| 0,25 | 0,27 | 0,30 | −0,6 |\n| 0,50 | 0,345 | 0,15 | −0,3 |\n\nDer Ausdruck mit 0,2325 m **passt nicht** zu meinem Blatt, dort steht 0,345 m. Vermutlich wurde der Ort mit der *neuen* Geschwindigkeit berechnet: 0,12 + 0,30 · 0,25 = 0,195 und 0,195 + 0,15 · 0,25 = 0,2325. Das widerspricht der Vorgabe, die alten Werte zu nehmen.\n\n**B. Schnurzug**\n\n- a₀ = (0,10 − 0,60)/0,25 = −2,0 m/s²\n- Resultierende Kraft: F = 1,25 kg · (−2,0 m/s²) = −2,5 N\n- Dämpfer: −2,5 · 0,60 = −1,5 N\n- Schnur: −2,5 N − (−1,5 N) = **−1,0 N, also 1,0 N nach links** (G2 = −1)\n\nMit m = 2,5 kg (G1 = 2,5): a₀ = −2,5/2,5 = −1,0 m/s².\n- **B3 = 0,27 m** (unverändert, weil der Ort mit der alten Geschwindigkeit berechnet wird)\n- **C3 = 0,60 − 0,25 = 0,35 m/s**\n\n**C. Umkehr mit Schnur**\n\nDie Umkehr **ist zu erwarten**. Im Augenblick des Stillstands ist v = 0 und damit die Dämpferkraft null. Die Schnur zieht aber weiter mit 1,0 N nach links. Also ist a = −1,0 N / 1,25 kg = −0,8 m/s², und der Gleiter fährt nach links an.\n\nEingrenzung über den Vorzeichenwechsel:\n- Grobes Raster: zwischen 0,25 s (+0,10 m/s) und 0,50 s (−0,15 m/s)\n- Halbes Raster: zwischen 0,375 s (+0,022 m/s) und 0,50 s (−0,084 m/s)\n\nDas sind die Grenzen in den Rechnungen, nicht der exakte Zeitpunkt der wirklichen Umkehr.\n\n**D. Ohne Schnur**\n\nEin Schritt mit 0,75 s:\n- v = 0,60 − 1,2 · 0,75 = −0,30 m/s\n- s = 0,12 + 0,60 · 0,75 = 0,57 m\n\nZwei Schritte mit 0,375 s:\n\n| t in s | s in m | v in m/s | a in m/s² |\n|---|---|---|---|\n| 0 | 0,12 | 0,60 | −1,2 |\n| 0,375 | 0,345 | 0,15 | −0,3 |\n| 0,75 | 0,401 | 0,0375 | |\n\nMit halben Schritten gibt es keine Rückfahrt. Der grobe Schritt hält die anfängliche Bremsung von −1,2 m/s² die ganzen 0,75 s fest. Damit wäre v schon nach 0,5 s null, und in den restlichen 0,25 s wird rechnerisch weiter nach links beschleunigt. In Wirklichkeit wird die Dämpferkraft mit kleinerem v schwächer.\n\n**Technikervorschlag:** Er verbessert die Physik **nicht**. Bei konstant −1,5 N wäre im Stillstand (nach 0,5 s) noch a = −1,2 m/s², und der Gleiter würde zurückfahren. Ein echter Dämpfer übt bei v = 0 aber keine Kraft aus, und ohne Schnur zieht nichts den Gleiter zurück. Ein feineres Raster rechnet dann nur das falsche Modell genau aus: Bei t = 0,75 s käme bei jeder Schrittweite −0,30 m/s heraus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Tabellenblatt | 3/3 | Alle Zellregeln sind richtig und nehmen die alten Werte. Die beiden Zeilen stimmen, und du hast den Ausdruck begründet abgelehnt. |\n| **B** Schnurzug | 3/3 | 1,0 N nach links, sauber aus dem Differenzenquotienten und der alten Dämpferkraft bestimmt. B3 = 0,27 m und C3 = 0,35 m/s stimmen. |\n| **C** Umkehr | 3/3 | Du hast mit der Kraft im Stillstand begründet und beide Zeitintervalle richtig angegeben. |\n| **D** Grober Schritt | 3/3 | Die Probe mit Halbschritten ist richtig. Du hast den Zeitschrittfehler klar vom falschen Kraftmodell getrennt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **A:** Sie setzt Zahlen direkt ein (`=-2,5*C2/1,25`). Deine Lösung mit den Hilfszellen G1 und G2 ist gleichwertig und flexibler, weil du in B nur einen Wert ändern musst. Sie erklärt den falschen Ausdruck genauso wie du, nämlich mit der neuen statt der alten Geschwindigkeit.\n- **C:** Die Raster stützen die Richtung der Umkehr, legen aber keinen exakten Zeitpunkt fest. Diese Einschränkung hast du selbst genannt.\n- **D:** Ein festgehaltener Anfangswert würde sogar einen ruhenden Gleiter antreiben, auch im feinsten Raster.\n\nAls Nächstes käme **„Wärmeenergie als innere Energie deuten“**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Aufgabe klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+      "expectedStateVersion": 101,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f78e2585-0500-5faf-9402-0d54ac4f242a",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "88d07c80-5d7d-5c70-b385-b22769381e44"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wärmeenergie als innere Energie deuten**\n\nHier geht es um einen alten Ausdruck, der zwei Dinge leicht vermischt: Energie, die in einem System steckt, und Energie, die gerade übertragen wird. Das baut auf der mechanischen Energie auf, die du schon kennst.\n\n**Zwei Wege zum warmen Löffel**\n\nIn einem alten Text steht etwas von der „Wärmeenergie im Silber“. Ein Silberlöffel wird in zwei Versuchen erwärmt:\n\n1. Er wird in warmes Wasser gelegt.\n2. Er wird mit einem Tuch gerieben, bis er **dieselbe Endtemperatur** erreicht.\n\nDer Löffel ruht jeweils vor und nach dem Versuch.\n\n**Erkläre in heutiger Fachsprache: Was nimmt im Silber zu, und wie unterscheiden sich die beiden Wege? Warum passt dein Begriff besser als „Wärmeenergie“?**\n\nSchreib einfach deine erste Idee. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cbdc0b5f-8a48-5ade-be53-ab6aacaa3e73"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88d07c80-5d7d-5c70-b385-b22769381e44",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.5
+   }
+  }
+ ]
+}

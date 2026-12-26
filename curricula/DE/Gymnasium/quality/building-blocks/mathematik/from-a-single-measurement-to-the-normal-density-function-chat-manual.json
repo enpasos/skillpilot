@@ -1,0 +1,1397 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "d7c61bf3-9846-59bd-a08b-dd919017946f",
+ "label": "from-a-single-measurement-to-the-normal-density-function",
+ "title": "Vom einzelnen Messwert zur Normaldichte",
+ "taskId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+ "contentSha256": "sha256:8ec668db156266be6729b82ac93b5c0f005d2a51e13f3a203e47e4dc3f00b807",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:c71f12c832126a189c09965f66ab163e8dd96818731217bdc8a48d0ed19e7cc3",
+   "sha256": "sha256:c5e7c1b727682772a8fdeeaf33f88e1f9601884def2f7bc4151670922f890a91",
+   "bytes": 716802,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 90,
+   "firstGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 89
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+     "completed": true,
+     "turn": 93,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+     "completed": true,
+     "turn": 97,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+     "completed": true,
+     "turn": 102,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+     "completed": true,
+     "turn": 105,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 99,
+   "conversation": 13,
+   "stoppedAtGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 100,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7b7e6375714eccd99461801dcf413c837e0755f4ac8215395d723558e316ebf8",
+    "rubricRevision": "sha256:664f9dba6a1fba0dc22dc67e2f11cb1551b915d8f822acee04a52885c353d1eb",
+    "fingerprint": "sha256:bf0b7953fbae46ad34e8979276f098524367d050da077f8decec71b49216d76a",
+    "passedAt": "2026-12-25T21:15:14.253252Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 106,
+   "taskCoverage": 1,
+   "handedInTurn": 107,
+   "evaluatedInTurn": 107,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 107,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 107,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7b7e6375714eccd99461801dcf413c837e0755f4ac8215395d723558e316ebf8",
+    "rubricRevision": "sha256:664f9dba6a1fba0dc22dc67e2f11cb1551b915d8f822acee04a52885c353d1eb",
+    "fingerprint": "sha256:bf0b7953fbae46ad34e8979276f098524367d050da077f8decec71b49216d76a",
+    "passedAt": "2026-12-25T21:15:14.253252Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+   "toTitle": "Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK)",
+   "to": {
+    "block": "probabilities-under-the-bell-curve",
+    "unitId": "4839e8ee-b41a-5035-9207-131075c96489"
+   },
+   "turn": 108,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 89,
+   "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 94,
+   "goalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 98,
+   "goalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 103,
+   "goalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 108,
+   "goalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:11:49.643Z",
+   "endedAt": "2026-12-25T21:13:27.077Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:13:27.734Z",
+   "endedAt": "2026-12-25T21:15:31.607Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b": "Diskrete und stetige Zufallsgrößen unterscheiden (LK)",
+  "b431148b-526c-4bde-b04b-48d23101d0d3": "Annähernd normalverteilte Zufallsgrößen in Situationen erkennen",
+  "fd13605e-21d9-523f-bcf4-6824b6cc09e5": "Dichtefunktion der Normalverteilung angeben und deuten (LK)",
+  "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140": "Normalverteilungsdichte über μ, σ und Grapheneigenschaften beschreiben (LK)",
+  "3ceac410-4e04-5efe-aadb-78a3b2ac5009": "Abweichungen auf der Paketwaage",
+  "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16": "Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK)",
+  "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d": "Sigma-Regeln für Verteilungen anwenden",
+  "8c32d941-b51c-5663-951c-a610f8900f76": "Wahrscheinlichkeiten normalverteilter Zufallsgrößen bestimmen (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.8908,
+  "learnerUsd": 0.1456,
+  "totalUsd": 1.0364
+ },
+ "startedAt": "2026-12-25T21:11:49.643Z",
+ "finishedAt": "2026-12-25T21:15:31.607Z",
+ "transcript": [
+  {
+   "index": 89,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Diskrete und stetige Zufallsgrößen unterscheiden (LK)\n\nJetzt geht es in die Stochastik. Die Kernfrage lautet: **Wird gezählt oder gemessen?**\n\n| | diskret | stetig |\n|---|---|---|\n| **Wertebereich** | einzeln aufzählbare Werte | alle Werte eines Intervalls |\n| **Beschreibung** | jeder Wert hat eine Wahrscheinlichkeit $P(X=k)$, alle zusammen ergeben 1 | eine Dichte $f$, die gesamte Fläche darunter ist 1 |\n| **Berechnung** | Wahrscheinlichkeiten addieren | Fläche über einem Intervall: $P(a\\le X\\le b)=\\int_a^b f(x)\\,dx$ |\n\nZum Beispiel ist die Anzahl „Kopf“ bei zehn Münzwürfen diskret, die genaue Laufzeit bei einem Sprint dagegen stetig. Wichtig ist: Die Dichte selbst ist **keine** Wahrscheinlichkeit, erst die Fläche unter ihr.\n\nProbier es an diesem Fall:\n\n**Pegelstand im Protokoll**\nEine Station speichert den Pegelstand auf ganze Zentimeter gerundet. Im stetigen Modell ist die Dichte in der Nähe von $184$ Zentimetern positiv. Erkläre, weshalb der Eintrag $184$ eine positive Wahrscheinlichkeit haben kann, obwohl der genaue Pegelstand $184$ die Wahrscheinlichkeit null hat. Ordne beide Größen nach ihren möglichen Werten ein."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b431148b-526c-4bde-b04b-48d23101d0d3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Diskrete und stetige Zufallsgrößen unterscheiden (LK)\n\nStell dir eine Waage in der Bäckerei vor. Darauf kannst du zwei Dinge untersuchen:\n\n- **X:** Wie viele Brötchen liegen in einem zufällig gewählten Beutel?\n- **Y:** Wie schwer ist ein zufällig gewähltes Brötchen, ganz exakt gemessen?\n\nBeides sind Zufallsgrößen, weil das Ergebnis vom Zufall abhängt. Trotzdem beschreibt man ihre Wahrscheinlichkeiten auf verschiedene Weise.\n\n**Was meinst du: Welche Werte können X und Y jeweils annehmen, und worin unterscheiden sich diese beiden Wertemengen?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest oder hier schon Aufgaben gelöst hast, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b431148b-526c-4bde-b04b-48d23101d0d3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: X kann nur ganze Zahlen wie 0, 1, 2, 3, … annehmen, man kann die Werte also abzählen. Y kann jeden beliebigen Wert in einem Intervall annehmen, z. B. zwischen 40 g und 80 g, auch 57,3184… g, und zwischen zwei Werten liegen immer noch unendlich viele weitere.",
+   "coach": [
+    "Ja, das trifft den Kern. Die Werte von X kannst du einzeln aufzählen, auch wenn die Liste nicht enden müsste: X ist **diskret**. Y kann jeden Wert eines ganzen Intervalls annehmen: Y ist **stetig**.\n\nEine kleine Schärfung: „Dazwischen liegen immer unendlich viele weitere“ reicht allein nicht, denn das gilt auch für die Brüche, und die kann man trotzdem abzählen. Entscheidend ist dein erster Punkt, dass **jeder** Wert des Intervalls möglich ist. Diese Werte lassen sich nicht aufzählen.\n\nJetzt zum zweiten Unterschied, der Beschreibung der Wahrscheinlichkeiten:\n\n**Wie würdest du angeben, mit welchen Wahrscheinlichkeiten X seine Werte annimmt? Warum klappt das bei Y nicht genauso, und wie groß ist wohl die Wahrscheinlichkeit, dass ein Brötchen *exakt* 57 g wiegt?**\n\nAuch hier genügt eine Vermutung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei X würde ich für jeden möglichen Wert eine Wahrscheinlichkeit angeben, also eine Tabelle oder ein Säulendiagramm mit P(X=0), P(X=1), …, die zusammen 1 ergeben. Bei Y geht das nicht, weil es unendlich viele, nicht aufzählbare Werte gibt. Ich vermute, P(Y = exakt 57 g) ist 0, und man kann nur Intervallen wie „zwischen 56,5 g und 57,5 g“ eine positive Wahrscheinlichkeit geben.",
+   "coach": [
+    "Genau. Bei X hat jeder einzelne Wert seine Wahrscheinlichkeit, und alle zusammen ergeben 1. Bei Y hat jeder exakte Einzelwert die Wahrscheinlichkeit 0.\n\nDir fehlt nur noch das Werkzeug für die Intervalle: die **Dichtefunktion**. Das ist eine Kurve, bei der die **Fläche** über einem Intervall die Wahrscheinlichkeit angibt. Die gesamte Fläche unter ihr ist 1. Die Höhe der Kurve ist selbst keine Wahrscheinlichkeit, und über einem einzelnen Punkt hat die Fläche die Breite null.\n\nProbier das jetzt an einer neuen Situation aus:\n\n**Pegelstand im Protokoll**\n\nEine Station speichert den Pegelstand auf ganze Zentimeter gerundet. Im stetigen Modell ist die Dichte in der Nähe von 184 Zentimetern positiv. Erkläre, weshalb der Eintrag 184 eine positive Wahrscheinlichkeit haben kann, obwohl der genaue Pegelstand 184 die Wahrscheinlichkeit null hat. Ordne beide Größen nach ihren möglichen Werten ein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einordnung:**\n- Der genaue Pegelstand X ist **stetig**, weil er jeden Wert in einem Intervall annehmen kann, z. B. 183,7281… cm.\n- Der Protokolleintrag R ist der auf ganze cm gerundete Pegelstand. Er ist **diskret**, weil nur ganze Zahlen vorkommen (…, 183, 184, 185, …), die man aufzählen kann.\n\n**Begründung:**\nDer Eintrag 184 entsteht nicht nur, wenn der Pegel exakt 184 cm beträgt, sondern für alle Werte, die auf 184 gerundet werden:\n\nP(R = 184) = P(183,5 ≤ X < 184,5) = ∫ von 183,5 bis 184,5 über f(x) dx\n\nDieses Intervall hat die Breite 1 cm. Weil die Dichte f in der Nähe von 184 positiv ist, liegt über dem Intervall eine Fläche größer als 0, also ist P(R = 184) > 0.\n\nFür den exakten Wert gilt dagegen P(X = 184) = ∫ von 184 bis 184 über f(x) dx = 0, weil die Fläche die Breite 0 hat.\n\n**Kurze Kontrolle:** Wenn f dort z. B. ungefähr 0,02 pro cm wäre, ergäbe sich P(R = 184) ≈ 0,02 · 1 = 0,02. Das ist positiv, obwohl der einzelne Punkt 184 die Wahrscheinlichkeit 0 hat. Ob die Randwerte 183,5 und 184,5 dazugehören, ändert nichts an der Wahrscheinlichkeit, weil Einzelwerte bei X die Wahrscheinlichkeit 0 haben.",
+   "coach": [
+    "Richtig, und sauber begründet. Du hast beide Größen nach ihren möglichen Werten eingeordnet: den Pegelstand als stetig und den gerundeten Eintrag als diskret. Außerdem hast du klar getrennt: Der Eintrag 184 gehört zu einem 1 cm breiten Intervall mit positiver Fläche, der exakte Wert 184 nur zu einem Punkt ohne Breite. Auch dein Hinweis zu den Randwerten stimmt.\n\nZusammen mit deiner Tabelle für X und deiner Überlegung zu Y ist das Lernziel aus meiner Sicht erreicht. Ich habe **„Diskrete und stetige Zufallsgrößen unterscheiden“** als gemeistert gespeichert. 🎉\n\nAls Nächstes käme **„Annähernd normalverteilte Zufallsgrößen in Situationen erkennen“**: Wann darf man bei einer Größe überhaupt mit einer Glockenkurve rechnen?\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "55d0474b-b82c-59b6-a62a-b6a0a34d9c4b",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b431148b-526c-4bde-b04b-48d23101d0d3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Annähernd normalverteilte Zufallsgrößen in Situationen erkennen\n\nDie Frage ist jetzt: Von stetigen Größen wie dem Brötchengewicht gibt es viele. Aber bei welchen passt eine **Glockenkurve**, also eine symmetrische Dichte mit einem Gipfel in der Mitte, deren Ränder nach beiden Seiten flach auslaufen?\n\nVergleiche zwei Situationen:\n\n- **A:** Eine gut eingestellte Maschine füllt Mehl in 1-kg-Tüten. Gemessen wird die Füllmenge einer zufällig gewählten Tüte.\n- **B:** An einer wenig besuchten Hotline vergeht Zeit bis zum nächsten Anruf. Meist klingelt es bald, manchmal dauert es aber sehr lange.\n\n**Bei welcher Größe würdest du ungefähr eine Glockenkurve erwarten, bei welcher nicht, und warum?**\n\nÜberlege auch, wodurch die Schwankungen jeweils zustande kommen. Eine Vermutung reicht, und wenn du erst eine Erklärung möchtest, sag es."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fd13605e-21d9-523f-bcf4-6824b6cc09e5"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, bei A passt ungefähr eine Glockenkurve. Die Füllmenge schwankt durch viele kleine, voneinander unabhängige Einflüsse (Mehlfeuchte, Erschütterungen, Dosiergenauigkeit), die mal nach oben und mal nach unten wirken. Deshalb liegen die meisten Werte nahe am Mittelwert, und Abweichungen in beide Richtungen sind etwa gleich häufig.\n\nBei B passt sie nicht. Die Wartezeit kann nicht negativ sein, kurze Zeiten sind am häufigsten, und nach oben gibt es einen langen Ausläufer. Die Verteilung ist also schief statt symmetrisch, und es addieren sich hier auch nicht viele kleine Einflüsse, sondern es zählt nur, wann zufällig der nächste Anruf kommt.",
+   "coach": [
+    "Beides ist gut begründet. Bei A nennst du den entscheidenden Grund: viele kleine, unabhängige Einflüsse, von denen keiner überwiegt. Bei B erkennst du die Schiefe und die Grenze bei null. „Ungefähr“ ist bei A wichtig, denn die Glocke ist ein Modell und kein exaktes Abbild.\n\nBisher hast du aus der Entstehung der Werte argumentiert. Jetzt kommen Daten dazu:\n\n**Zwei Laufgruppen in einer Liste**\n\nFür zwei Laufgruppen liegen zusammengefasste Rundenzeiten in sieben gleich breiten Abschnitten vor. Von kurz nach lang sind es 7, 24, 39, 11, 34, 21, 6 Zeiten. Jemand erwartet bei noch mehr Runden eine Glocke.\n\n**Beurteile das gemeinsame Normalmodell für diese Zeiten und schlage eine Prüfung mit den Gruppenangaben vor.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Daten:** Insgesamt sind es 7 + 24 + 39 + 11 + 34 + 21 + 6 = **142 Zeiten**.\n\n| Abschnitt | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|---|---|\n| Anzahl | 7 | 24 | 39 | 11 | 34 | 21 | 6 |\n\n**Beurteilung:** Ein gemeinsames Normalmodell passt hier nicht. Die Verteilung hat **zwei Gipfel** (39 im 3. und 34 im 5. Abschnitt) und dazwischen ein deutliches Tal (nur 11). Eine Glockenkurve hat aber nur einen Gipfel und wäre gerade in der Mitte hoch. Dass die Ränder flach auslaufen und das Bild grob symmetrisch wirkt, reicht also nicht.\n\nMehr Runden machen daraus auch nicht automatisch eine Glocke. Wenn die beiden Gruppen verschieden schnell sind, bleiben die zwei Gipfel bestehen und werden mit mehr Daten nur deutlicher.\n\n**Vermutete Ursache:** Die beiden Laufgruppen haben verschiedene typische Rundenzeiten und wurden in einer Liste gemischt. Aus den zusammengefassten Zahlen allein ist das aber noch nicht bewiesen.\n\n**Prüfung mit den Gruppenangaben:**\n1. Die Zeiten nach Laufgruppe trennen.\n2. Für jede Gruppe ein eigenes Histogramm mit denselben sieben Abschnitten zeichnen.\n3. Für jede Gruppe prüfen: Gibt es nur einen Gipfel, ist sie ungefähr symmetrisch und fällt sie zu beiden Seiten ab?\n4. Vergleichen, ob die Gipfel an verschiedenen Stellen liegen (z. B. um den 3. und den 5. Abschnitt).\n\nWenn das so ist, wäre für **jede Gruppe einzeln** ein Normalmodell denkbar. Zeigt auch eine einzelne Gruppe zwei Gipfel oder eine deutliche Schiefe, muss man nach weiteren Ursachen suchen, etwa verschiedenen Strecken, Trainingstagen oder Ermüdung.",
+   "coach": [
+    "Sehr gut. Du hast die zwei Gipfel als Ausschlussmerkmal erkannt, begründet, warum mehr Runden nichts daran ändern, und eine passende Prüfung getrennt nach Gruppen vorgeschlagen.\n\nEin Fall fehlt noch, dann haben wir alles:\n\n**Messfehler an der Waage**\n\nEine Waage hat einen zufälligen Messfehler, der um 0 g schwankt. Er entsteht durch viele kleine, unabhängige Einflüsse und lässt sich gut durch eine Normalverteilung mit Mittelwert 0 beschreiben. Im Protokoll wird aber nur der **Betrag** des Fehlers notiert, also die Abweichung ohne Vorzeichen.\n\n**Ist auch dieser Betrag annähernd normalverteilt? Begründe, wie seine Verteilung ungefähr aussieht.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, der Betrag ist **nicht** annähernd normalverteilt, obwohl der Fehler selbst es ist.\n\n**Begründung:** Sei X der Fehler (normalverteilt mit Mittelwert 0) und Y = |X| der notierte Betrag.\n\n- Y kann nicht negativ sein.\n- Ein Betrag y > 0 entsteht auf zwei Wegen, nämlich durch X = y oder X = −y. Man klappt also die linke Hälfte der Glocke an der Stelle 0 nach rechts und addiert sie zur rechten.\n- Weil die Glocke symmetrisch ist, verdoppelt sich dabei die Höhe: g(y) = 2 · f(y) für y ≥ 0 und g(y) = 0 für y < 0.\n\n**Aussehen:** Die Dichte ist bei 0 am höchsten, fällt nach rechts immer weiter ab und läuft flach aus. Es ist eine „halbe Glocke“ mit doppelter Höhe. Sie ist nicht symmetrisch und hat keinen Gipfel in der Mitte mit Rändern auf beiden Seiten.\n\n**Kontrolle:** Die Fläche unter f rechts von 0 ist 0,5. Mit dem Faktor 2 ergibt sich 1, wie es bei einer Dichte sein muss. Außerdem ist der Mittelwert von Y größer als 0, weil alle Beträge positiv sind (außer genau 0) und sich nichts mehr gegenseitig aufhebt.\n\nViele kleine Einflüsse allein reichen also nicht: Es kommt darauf an, welche Größe man am Ende betrachtet.",
+   "coach": [
+    "Richtig, und genau begründet. Du hast die linke Hälfte der Glocke nach rechts geklappt, daraus g(y) = 2·f(y) für y ≥ 0 hergeleitet und über die Fläche geprüft, dass es wieder 1 ergibt. Die entstehende halbe Glocke hat ihr Maximum am Rand und ist klar schief.\n\nDamit hast du gezeigt, dass du aus der Entstehung der Werte und aus Häufigkeiten beurteilen kannst, ob ein Normalmodell passt. Das Lernziel **„Annähernd normalverteilte Zufallsgrößen in Situationen erkennen“** ist aus meiner Sicht gemeistert und gespeichert. 🎉\n\nAls Nächstes käme **„Dichtefunktion der Normalverteilung angeben und deuten“**: die Formel hinter der Glocke und was μ und σ mit ihr machen.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b431148b-526c-4bde-b04b-48d23101d0d3",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fd13605e-21d9-523f-bcf4-6824b6cc09e5"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Dichtefunktion der Normalverteilung angeben und deuten (LK)\n\nEine Läuferin trainiert immer dieselbe Runde, und ihre Rundenzeit X in Sekunden sei normalverteilt. Die Glocke dazu hat eine Formel:\n\n$$\\varphi_{\\mu,\\sigma}(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\;e^{-\\frac12\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}$$\n\nDabei ist **μ** der Erwartungswert und **σ > 0** die Standardabweichung.\n\nDu kennst die e-Funktion schon gut, deshalb kannst du vieles selbst aus dem Term lesen. Nimm μ = 87 und σ = 4:\n\n1. **Symmetrie und Vorzeichen:** Vergleiche die Funktionswerte bei 87 − d und 87 + d. Wo liegt das Maximum, und kann die Funktion null oder negativ werden? Begründe am Term.\n2. **Parameter:** Was passiert mit dem Graphen, wenn du nur μ änderst? Und was, wenn du nur σ änderst?\n3. **Fläche:** Wie groß ist die Fläche unter dem gesamten Graphen, und was bedeutet das für die Rundenzeiten?\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn du zuerst eine Erklärung möchtest, sag es."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nSchöne Weihnachtstage und bis bald! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dichtefunktion der Normalverteilung angeben und deuten (LK)\n\nEine Läuferin trainiert immer dieselbe Runde unter vergleichbaren Bedingungen. Ihre Zeiten streuen um eine Mitte: Werte nahe der Mitte kommen häufiger vor, weit entfernte seltener. Wir modellieren die Zeit in Sekunden als normalverteilt. Heute geht es darum, wie man diese Glockenkurve als Term schreibt und was der Term über die Zeiten verrät:\n\n$$\\varphi_{\\mu,\\sigma}(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\;e^{-\\frac12\\left(\\frac{x-\\mu}{\\sigma}\\right)^2}$$\n\n- $\\mu$ ist der Erwartungswert, also die Mitte.\n- $\\sigma>0$ ist die Standardabweichung, also das Maß für die Streuung.\n\n**Deine erste Idee:** Nimm $\\mu=87$ und $\\sigma=4$. Vergleiche am Term die Höhen der Kurve bei $x=83$, $x=87$ und $x=91$. Was fällt dir auf, und woran im Term liegt das?\n\nEine Vermutung reicht. Wenn du lieber erst die Bausteine des Terms erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ad2c9c4-9362-5cb9-8fc1-e3815bfa504d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Höhen bei x=83 und x=91 sind gleich, und bei x=87 ist die Kurve am höchsten. Das liegt am Quadrat: (x−μ)/σ ist −1 bzw. +1, quadriert jeweils 1, also steht dort e^(−1/2) ≈ 0,61 mal die Höhe bei 87, wo der Exponent 0 ist (1/(4·√(2π)) ≈ 0,0997, an den Rändern ≈ 0,0605).",
+   "coach": [
+    "Genau, alles richtig. Du hast sauber begründet, warum die Kurve symmetrisch zu $x=\\mu=87$ ist: Durch das Quadrat zählt nur der Abstand zur Mitte, nicht die Richtung. Bei einer Standardabweichung Abstand hat die Kurve noch etwa 61 % ihrer Gipfelhöhe.\n\n**Jetzt eine neue Situation: Ein Vorfaktor bleibt stehen**\n\nFür einen Wasserstand in Zentimetern gilt ein Normalmodell mit $\\mu=158$ und $\\sigma=7$. Nach einer Änderung bleibt die Mitte gleich, die Streuung wächst auf $21$ Zentimeter.\n\n1. Gib die neue Dichtefunktion an.\n2. Begründe, ob es genügt, im alten Term nur den Exponenten zu ändern. Argumentiere mit der Fläche unter dem Graphen und sag, was diese Fläche für den Wasserstand bedeutet.\n3. Kann die neue Dichte für sehr große oder sehr kleine $x$ null oder negativ werden? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Mit μ = 158 und σ = 21:\n\nφ(x) = 1/(21·√(2π)) · e^(−½·((x−158)/21)²)\n\n**2.** Nur den Exponenten zu ändern reicht nicht. Die Fläche unter dem Graphen muss 1 sein, weil der Wasserstand mit 100 % Wahrscheinlichkeit irgendeinen Wert annimmt. σ wird verdreifacht, dadurch wird die Kurve dreimal so breit. Bliebe der Vorfaktor 1/(7·√(2π)), wäre sie noch gleich hoch, und die Fläche wäre 3, also „300 % Wahrscheinlichkeit“. Deshalb muss der Vorfaktor auf ein Drittel sinken: Die Gipfelhöhe geht von ca. 0,057 auf ca. 0,019 zurück.\n\n**3.** Nein. Der Vorfaktor ist positiv, und e hoch irgendetwas ist auch immer positiv. Für sehr große oder sehr kleine x wird der Exponent stark negativ, die Dichte nähert sich also 0, erreicht es aber nie. (Im Modell wären damit auch negative Wasserstände möglich, aber nur mit verschwindend kleiner Wahrscheinlichkeit.)",
+   "coach": [
+    "Alles richtig. **„Dichtefunktion der Normalverteilung angeben und deuten“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Term:** $\\sigma=21$ steht korrekt im Vorfaktor und im Exponenten.\n- **Fläche:** Dein Argument trägt. Dreifache Breite bei unveränderter Höhe ergäbe die Fläche 3, deshalb muss die Höhe auf ein Drittel sinken.\n- **Positivität:** Die Dichte nähert sich 0, erreicht 0 aber nie. Gut ist auch dein Hinweis, dass das Modell negative Wasserstände formal zulässt, obwohl sie praktisch keine Rolle spielen.\n\nAls Nächstes käme **„Normalverteilungsdichte über μ, σ und Grapheneigenschaften beschreiben“**. Dort geht es darum, $\\mu$ und $\\sigma$ aus Term oder Graph abzulesen und Hochpunkt und Wendepunkte zu bestimmen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd13605e-21d9-523f-bcf4-6824b6cc09e5",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Normalverteilungsdichte über μ, σ und Grapheneigenschaften beschreiben (LK)\n\nEben hast du mit $\\mu$ und $\\sigma$ die Dichte aufgestellt. Jetzt geht es umgekehrt darum, was Term und Graph verraten: Wo liegt der Gipfel der Glocke, und wo ändert sie ihre Krümmung?\n\n**Was verrät der Nenner?**\n\nDie Dichte einer Rundenzeit in Sekunden ist proportional zu\n\n$$e^{-(x-113)^2/98}$$\n\n1. Bestimme $\\mu$ und $\\sigma$. Welche Zahl ist hier die Varianz?\n2. An welcher Stelle liegt der Hochpunkt?\n3. Wo liegen die Wendepunkte? Begründe das über die Krümmung, also mit der zweiten Ableitung und ihrem Vorzeichenwechsel.\n\nFang an, wo du magst. Wenn du bei der Ableitung hängst oder erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich vergleiche mit der allgemeinen Form e^(−(x−μ)²/(2σ²)). Damit ist μ = 113 und 2σ² = 98, also σ² = 49 (das ist die Varianz) und σ = 7. Die 98 selbst ist also nicht die Varianz, sondern das Doppelte.\n\n**2.** Der Hochpunkt liegt bei x = 113. Dort ist der Exponent 0, sonst ist er negativ. Bei der echten Dichte ist die Höhe 1/(7·√(2π)) ≈ 0,057.\n\n**3.** Mit f(x) = c·e^(−(x−113)²/98) und c > 0:\n\nf′(x) = −(x−113)/49 · f(x) (Kettenregel)\n\nf″(x) = −1/49 · f(x) + (x−113)²/49² · f(x) = ((x−113)² − 49)/2401 · f(x) (Produktregel)\n\nWeil f(x) > 0 ist, hängt das Vorzeichen nur von (x−113)² − 49 ab. Null wird das bei x = 106 und x = 120.\n\n- x < 106: f″ > 0, linksgekrümmt\n- 106 < x < 120: f″ < 0, rechtsgekrümmt\n- x > 120: f″ > 0, linksgekrümmt\n\nAn beiden Stellen wechselt das Vorzeichen, also sind dort Wendestellen, genau bei μ ± σ. Die Höhe ist jeweils c·e^(−1/2), also ca. 0,035. Als Probe: Das sind wieder die 61 % der Gipfelhöhe von vorhin.",
+   "coach": [
+    "Alle drei Teile stimmen, auch die Begründung mit dem Vorzeichenwechsel. Richtig ist auch, dass nicht die 98 die Varianz ist, sondern ihre Hälfte.\n\nBisher hast du vom **Term** aus gearbeitet. Jetzt gehst du vom **Graphen** aus.\n\n**Zwei Glocken am Pegel**\n\nWaagerecht ist der Wasserstand in cm aufgetragen (etwa 130 bis 200), senkrecht die Dichte (0 bis 0,09). Beide Kurven sind Normalverteilungsdichten. Sie sind glockenförmig, liegen überall über der x-Achse und schneiden die senkrechte Achse im gezeigten Ausschnitt nicht.\n\n| | Hochpunkt | weitere Punkte auf der Kurve |\n|---|---|---|\n| Kurve A | (150 \\| 0,080) | (145 \\| 0,048) und (155 \\| 0,048) |\n| Kurve B | (170 \\| 0,040) | (160 \\| 0,024) und (180 \\| 0,024) |\n\n1. Bestimme für beide Kurven $\\mu$ und $\\sigma$ und erkläre, woran du $\\sigma$ erkennst. Prüfe einen der Werte für $\\sigma$ zusätzlich nur mithilfe der Gipfelhöhe.\n2. Beschreibe, wie sich Kurve B von Kurve A unterscheidet. Welcher Unterschied kommt von $\\mu$, welcher von $\\sigma$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich erkenne σ an der Höhe: Bei μ ± σ hat die Kurve noch e^(−1/2) ≈ 61 % der Gipfelhöhe, und dort liegen auch die Wendepunkte.\n\n- **Kurve A:** Der Hochpunkt liegt bei 150, also μ = 150. Es ist 0,048 / 0,080 = 0,6, also ungefähr 61 %. Die Punkte 145 und 155 sind 5 von der Mitte entfernt, also **σ = 5**.\n- **Kurve B:** μ = 170. Es ist 0,024 / 0,040 = 0,6, der Abstand zur Mitte ist 10, also **σ = 10**.\n\n**Probe für A über die Gipfelhöhe:** Die Höhe ist 1/(σ·√(2π)), also σ = 1/(0,080 · 2,5066) ≈ 4,99 ≈ 5. Das passt.\n\n**2.**\n- **Durch μ:** B ist um 20 cm nach rechts verschoben. Der mittlere Wasserstand ist also höher. Die Form ändert sich dadurch nicht.\n- **Durch σ:** σ ist bei B doppelt so groß. Deshalb ist B doppelt so breit und nur halb so hoch (0,040 statt 0,080), die Wasserstände streuen also stärker. Die Fläche bleibt bei beiden 1.",
+   "coach": [
+    "Alles richtig. **„Normalverteilungsdichte über μ, σ und Grapheneigenschaften beschreiben“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Ablesen:** Du hast $\\sigma$ über die 61-%-Höhe aus dem Graphen bestimmt und für Kurve A mit der Gipfelhöhe bestätigt.\n- **Parameter:** Du hast sauber getrennt: $\\mu$ verschiebt die Kurve, $\\sigma$ bestimmt Breite und Höhe bei gleicher Fläche 1.\n\nAls Nächstes steht die Prüfungsaufgabe **„Abweichungen auf der Paketwaage“** an. Darin untersuchst du, was sich aus der Glockenkurve von Wägefehlern über einzelne Wägungen ableiten lässt. Du bearbeitest sie selbstständig wie eine Klausur, ohne Hilfen, und gibst sie einmal vollständig ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d9c565c-8df1-40ca-b3c6-2d4ec51e9140",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3ceac410-4e04-5efe-aadb-78a3b2ac5009"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abweichungen auf der Paketwaage\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nEine Paketwaage wird mit derselben bekannten Last wiederholt geprüft. Der Wägefehler ist das angezeigte Gewicht vor dem Runden minus das bekannte Gewicht, gemessen in Gramm.\n\n**A.** Eine Wägung mit einem Fehler von genau null nennen wir einen Treffer. Jemand rechnet: „Die Dichte hat ihren Gipfel bei null, er ist $0{,}37$ pro Gramm hoch. Also sind $37\\,\\%$ der Wägungen Treffer.“ Stimmt das? Begründe dein Urteil im stetigen Modell. Ist die Zahl der Treffer diskret oder stetig, und der Fehler einer einzelnen Wägung? Welche obere Schranke folgt allein aus der Gipfelhöhe für die Wahrscheinlichkeit, dass der Betrag des Fehlers unter $0{,}05$ Gramm liegt?\n\n**B.** Bei einer zweiten Waage wirken viele kleine unabhängige Einflüsse ohne erkennbare Vorzugsrichtung. Die vorzeichenbehafteten Fehler häufen sich um null und werden zu beiden Seiten ähnlich selten. Im neuen Protokoll steht nur noch der Betrag jedes Fehlers. Beurteile für beide Protokolle den Vorschlag, eine Glocke um null zu verwenden. Würden wesentlich mehr Wägungen dein Urteil über die Beträge ändern?\n\n**C.** Bei einer weiteren Waage liegen die Wendestellen der Normaldichte bei $-0{,}84$ und $0{,}48$ Gramm. Eine Korrektur erhöht jeden angezeigten Wert um $0{,}26$ Gramm. Rekonstruiere aus den ursprünglichen Wendestellen den Term der korrigierten Dichte und gib die neuen Wendestellen an. Begründe den Übergang.\n\n**D.** Eine andere Waage speichert den Fehler in Gramm. Für die Korrektur des Gewichts soll sie den entgegengesetzten Wert in Milligramm angeben. In Gramm hat der Fehler die Dichte $f$ der Normalverteilung mit $\\mu=0{,}31$ und $\\sigma=0{,}27$. Jemand schlägt für den Korrekturwert $u$ in Milligramm die Dichte $f(-u/1000)$ vor. Stelle den richtigen Term auf und begründe am Flächeninhalt, ob der Vorschlag stimmt. Lies am neuen Term ab, zu welcher Stelle der Graph symmetrisch ist und welches Vorzeichen die Dichtewerte haben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Urteil:** Nein, die Rechnung stimmt nicht. 0,37 pro Gramm ist ein Dichtewert und keine Wahrscheinlichkeit. Wahrscheinlichkeiten sind Flächen unter dem Graphen. Ein Fehler von genau 0 entspricht einem Intervall der Breite 0, also P(X = 0) = 0. Im stetigen Modell sind demnach nicht 37 % der Wägungen Treffer, sondern Treffer haben die Wahrscheinlichkeit 0 (was nicht heißt, dass sie logisch unmöglich sind).\n\n**Diskret oder stetig:** Die Anzahl der Treffer ist diskret (0, 1, 2, …). Der Fehler einer einzelnen Wägung ist stetig, weil er vor dem Runden jeden Wert in einem Intervall annehmen kann.\n\n**Schranke:** |X| < 0,05 heißt −0,05 < X < 0,05, die Breite ist 0,1 g. Die Dichte ist dort höchstens 0,37 pro Gramm, also\n\nP(|X| < 0,05) ≤ 0,1 · 0,37 = 0,037, das sind höchstens 3,7 %.\n\n**Teil B**\n\n**Vorzeichenbehaftete Fehler:** Die Glocke um null ist ein plausibles Modell. Viele kleine unabhängige Einflüsse addieren sich, und ihre Summe ist dann näherungsweise normalverteilt. Ohne Vorzugsrichtung liegt die Mitte bei 0, und die Fehler werden nach beiden Seiten ähnlich selten. Bewiesen ist das Modell damit nicht, man sollte es mit einem Histogramm der Daten vergleichen.\n\n**Beträge:** Die Glocke um null passt nicht. Beträge sind nie negativ, eine Normalverteilung um 0 legt aber die Hälfte der Wahrscheinlichkeit auf negative Werte. Passend wäre die an der senkrechten Achse „umgeklappte“ Glocke: Dichte 2·φ₀,σ(x) für x ≥ 0 und 0 für x < 0. Die Fläche ist dann wieder 1.\n\n**Mehr Wägungen:** Sie ändern mein Urteil nicht. Auch dann ist kein Betrag negativ. Das Histogramm würde nur die einseitige Form genauer zeigen. Die Näherung durch viele Einflüsse betrifft die Zusammensetzung *eines* Fehlers, nicht die Anzahl der Wägungen.\n\n**Teil C**\n\nDie Wendestellen liegen bei μ ± σ:\n\n- μ = (−0,84 + 0,48) / 2 = −0,18\n- σ = (0,48 − (−0,84)) / 2 = 0,66\n\nDie Korrektur addiert zu jeder Anzeige 0,26 g. Das bekannte Gewicht bleibt gleich, also wird auch jeder Fehler um 0,26 größer: Y = X + 0,26. Der Graph wird nur nach rechts verschoben, g(x) = f(x − 0,26). Damit ist μ neu = 0,08, und σ bleibt 0,66, weil sich die Abstände zur Mitte nicht ändern.\n\ng(x) = 1/(0,66·√(2π)) · e^(−½·((x − 0,08)/0,66)²)\n\n**Neue Wendestellen:** −0,58 g und 0,74 g (Probe: 0,08 ∓ 0,66).\n\n**Teil D**\n\nDer Korrekturwert ist U = −1000 · X. Die Mitte wird zu −1000 · 0,31 = −310 mg, die Streuung zu |−1000| · 0,27 = 270 mg (eine Streuung ist nie negativ).\n\nh(u) = 1/(270·√(2π)) · e^(−½·((u + 310)/270)²) = **1/1000 · f(−u/1000)**\n\n**Zum Vorschlag:** Er ist falsch, weil der Faktor 1/1000 fehlt. Die Spiegelung ändert den Flächeninhalt nicht, aber die Streckung in waagerechter Richtung mit dem Faktor 1000 vertausendfacht ihn. Da die Fläche unter f gleich 1 ist, hat f(−u/1000) die Fläche 1000 und ist damit keine Dichte. Mit dem Faktor 1/1000 ist die Fläche wieder 1.\n\n**Am Term abgelesen:** Der Graph ist symmetrisch zur Geraden u = −310 (mg). Alle Dichtewerte sind positiv, auch für negative u, denn der Vorfaktor und die e-Funktion sind immer positiv. Das Minuszeichen der Korrektur spiegelt den Graphen nur an der senkrechten Achse, nicht an der waagerechten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (die Bestehensgrenze liegt bei 10). **„Abweichungen auf der Paketwaage“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n| Teil | Punkte | Das hat überzeugt |\n|---|---|---|\n| **A** Treffer und Dichte | 3 / 3 | Du trennst Dichtewert und Wahrscheinlichkeit, begründest $P(X=0)=0$ und unterscheidest diskrete Trefferzahl und stetigen Fehler. Die Schranke $0{,}1\\cdot 0{,}37=0{,}037$ ist begründet. |\n| **B** Fehler und Beträge | 3 / 3 | Du beurteilst beide Protokolle getrennt und erklärst, warum auch mehr Wägungen keine negativen Beträge erzeugen. |\n| **C** Korrigierte Dichte | 3 / 3 | $\\mu$ und $\\sigma$ sind richtig aus den Wendestellen gewonnen. Verschiebung, Term und neue Wendestellen $-0{,}58$ g und $0{,}74$ g stimmen. |\n| **D** Umrechnung in mg | 3 / 3 | Der Term ist normiert, der Faktor $1/1000$ über die Fläche begründet, Symmetrie und Vorzeichen sind korrekt. |\n\n**Vergleich mit der Musterlösung:** Deine Lösungswege decken sich mit ihr. In B gehst du mit der „umgeklappten“ Glocke $2\\varphi_{0,\\sigma}(x)$ für $x\\ge 0$ sogar weiter als verlangt. Das passt, sofern die vorzeichenbehafteten Fehler wirklich um 0 normalverteilt sind.\n\nAls Nächstes käme **„Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten“**. Dort geht es darum, wie aus Flächen unter der Glocke eine eigene Funktion wird.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+      "expectedStateVersion": 70,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ceac410-4e04-5efe-aadb-78a3b2ac5009",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 14.9
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK)\n\nBei der Paketwaage hast du Wahrscheinlichkeiten als Flächen gedeutet. Jetzt lassen wir die rechte Grenze dieser Fläche wandern: Jeder Stelle $x$ wird die bis dorthin angesammelte Fläche zugeordnet. So entsteht eine eigene Funktion, die Verteilungsfunktion.\n\n**Links vom Pegelstrich**\n\nIn einem Normalmodell für den Wasserstand $X$ (Mitte $\\mu$, Standardabweichung $\\sigma$) liegt ein Pegelstrich bei $s$, rechts vom mittleren Wasserstand. Zwischen der Mitte und dem Strich beträgt die Fläche unter der Dichte $0{,}187$.\n\n1. Bestimme den Wert der Verteilungsfunktion am Strich.\n2. Schreibe das zugehörige Integral auf und sag, welches Ereignis es beschreibt.\n3. Was geschieht mit dem Verteilungswert, wenn der Strich weiter nach rechts rückt? Begründe am Graphen der Dichte.\n\nProbier es einfach. Wenn du erst eine Erklärung zur Verteilungsfunktion möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8c32d941-b51c-5663-951c-a610f8900f76"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a7778885-17aa-5eeb-a6a7-fbf4c8d55a16",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.5
+   }
+  }
+ ]
+}

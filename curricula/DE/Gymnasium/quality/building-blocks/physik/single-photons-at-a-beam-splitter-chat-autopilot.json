@@ -1,0 +1,726 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "23151b9a-599f-5ebc-8475-9ec00e59b4d2",
+ "label": "single-photons-at-a-beam-splitter",
+ "title": "Einzelne Photonen am Strahlteiler",
+ "taskId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+ "contentSha256": "sha256:b903bffce102b934e7e481ff54deb671fb2ae556514f911b3db1a632e925a4c0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:17b4b754047a68c5dfa5d75303543635d10ad0875958fcdd1abd53c10cf32c44"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 11,
+  "sequence": [
+   "dark-fringes-in-a-double-slit-pattern",
+   "single-slit-diffraction",
+   "mirror-movement-in-a-michelson-interferometer",
+   "delayed-choice-in-an-interferometer",
+   "finding-detection-probabilities-from-the-wave-function",
+   "uncertainty-in-position-and-momentum",
+   "single-photons-at-a-beam-splitter",
+   "energy-and-where-particles-are-detected-in-a-potential-well",
+   "energy-levels-of-hydrogen-like-ions",
+   "the-pauli-exclusion-principle-in-electron-shells",
+   "spectral-lines-and-the-cut-off-in-an-x-ray-spectrum"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 112,
+  "conversations": 22,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-lk/autopilot/walk-autopilot-transcript-112.json",
+   "finalSha256": "sha256:f509dfc44050949aa5b4a9786c02b6346033a51481ca50ce4ad66259e298b0c9",
+   "sha256": "sha256:c2385a8e58ecdfda125e7001479a645a6584dffd8fc77526e9f05897170c3622",
+   "bytes": 352569,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 129,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 60,
+   "firstGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+   "chosenBy": "backend",
+   "startedInTurn": 59
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+     "completed": true,
+     "turn": 66,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 62,
+   "conversation": 13,
+   "stoppedAtGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 63,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d2f12e5e7ab7f0fb8ed7ccf055184ec3a1de3ff7d29a15a706b5de929d4c6fa3",
+    "rubricRevision": "sha256:1a29bdb740f24108c329bfbc2a7936d8e4252d28e6e780edebdaddddea5d8455",
+    "fingerprint": "sha256:9dd5ab97252ff174652b59367ee6fb72a8c9c12c0d4bdd02ff743d27d0f21601",
+    "passedAt": "2026-12-25T19:20:32.829939Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 67,
+   "taskCoverage": 0.925,
+   "handedInTurn": 68,
+   "evaluatedInTurn": 68,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 68,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 68,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d2f12e5e7ab7f0fb8ed7ccf055184ec3a1de3ff7d29a15a706b5de929d4c6fa3",
+    "rubricRevision": "sha256:1a29bdb740f24108c329bfbc2a7936d8e4252d28e6e780edebdaddddea5d8455",
+    "fingerprint": "sha256:9dd5ab97252ff174652b59367ee6fb72a8c9c12c0d4bdd02ff743d27d0f21601",
+    "passedAt": "2026-12-25T19:20:32.829939Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+   "toTitle": "Diskrete Energien im unendlichen Potenzialtopf berechnen",
+   "to": {
+    "block": "energy-and-where-particles-are-detected-in-a-potential-well",
+    "unitId": "12c5b33d-404f-55a2-afee-526e8907cafd"
+   },
+   "turn": 68,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 59,
+   "goalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 66,
+   "goalId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:18:44.095Z",
+   "endedAt": "2026-12-25T19:19:06.177Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:19:06.919Z",
+   "endedAt": "2026-12-25T19:20:38.099Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "aef1e312-6a0c-5323-9202-c22ae84086f2": "Koinzidenznachweis einzelner Photonen",
+  "0237d265-8206-505d-bab2-ee1aa8ea73cc": "Welche Quelle arbeitet im Satellitenlabor?",
+  "d05a146f-7fcd-56ae-b9b9-b54203328579": "Diskrete Energien im unendlichen Potenzialtopf berechnen",
+  "3fa17cb1-c008-541c-81e2-f7875e499510": "Der fehlende Eintrag zur Spaltöffnung"
+ },
+ "cost": {
+  "coachUsd": 0.4414,
+  "learnerUsd": 0.1079,
+  "totalUsd": 0.5493
+ },
+ "startedAt": "2026-12-25T19:18:44.095Z",
+ "finishedAt": "2026-12-25T19:20:38.099Z",
+ "transcript": [
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nDer Anteil im festen 26-mm-Streifen sinkt von 71 % auf 48 %. Der Unterschied ist viel größer als die Ablesegenauigkeit. Die Treffer sind danach also breiter verteilt.\n\nBeim fernen Schirm gehört zu einem Ort x auf dem Schirm ungefähr der Querimpuls p_q ≈ p·x/L. Strahl und Abstand sind gleich, also entspricht der Streifen beide Male demselben Querimpulsbereich. Danach liegen mehr Elektronen außerhalb dieses Bereichs, die Querimpulsstreuung ist also größer. Bei gleichmäßig ausgeleuchtetem Spalt heißt das, dass der **Spalt enger** geworden ist: Δx ist kleiner, und die Beugung ist breiter. Die Ungleichung Δx·Δp ≥ h/(4π) allein gibt nur eine Untergrenze, der Schluss stützt sich auf das Beugungsbild.\n\nEin einzelner Treffer in der Mitte sagt nicht, ob er vor oder nach der Änderung entstanden ist. Beides ist gut möglich (71 % bzw. 48 % für den Streifen). Die Änderung erkennt man erst an der Verteilung vieler Treffer.\n\n**B.**\nDas Aufteilen hilft nicht. Alle Elektronen sind gleich vorbereitet, also gehört zu jedem in beiden Hälften dieselbe Welle.\n- Für denselben scharfen Ort bei allen müsste die Welle eng auf eine Stelle begrenzt sein. Dafür muss man viele Wellenlängen, also viele Impulse, überlagern.\n- Für denselben scharfen Impuls bei allen bräuchte man eine einzige Wellenlänge. Diese Welle ist aber räumlich weit ausgedehnt.\n\nKeine Welle erfüllt beides. Jedes Team kann seine Größe zwar an jedem Elektron genau messen, aber nicht bei beiden kommt immer derselbe Wert heraus. Besteht man auf enger räumlicher Begrenzung, muss die **Impulsmessreihe** streuen.\n\n**C.**\nDer engere Spalt bringt sie einer exakten Bahn nicht näher. Er macht Δx quer kleiner, der Ort im Spalt ist also genauer festgelegt. Dafür wird die Querimpulsstreuung größer, und damit ist die Richtung nach dem Spalt weniger festgelegt. Für eine Bahn bräuchte man beides gleichzeitig scharf.\n\nDie Linie vom Spalt zum Treffer kann man nachträglich zeichnen. Sie zeigt aber nicht, dass das Elektron diesen Weg genommen hat. Zwischen Spalt und Schirm wird es durch eine ausgebreitete Welle beschrieben, und vorhersagen lässt sich der Treffer damit auch nicht.\n\nDass erst der Nachweis störe, stimmt als Erklärung nicht. Die Unbestimmtheit steckt schon in der Welle, die der Spalt vorbereitet, also vor jedem Nachweis. Es gibt keine exakte Bahn, die der Detektor erst kaputt macht.\n\n**D.**\n- Ortsstreuung am Start: unter 2 µm\n- Beitrag der Geschwindigkeit: unter 3 µm/s · 4 s = 12 µm\n- Zusammen, ungünstig addiert: unter 14 µm = 0,014 mm\n\nDas ist viel kleiner als 0,7 mm (etwa Faktor 50). Die klassische Bahn reicht für diesen Zweck also sehr gut.\n\nZur Masse: Aus Δx·Δp ≥ h/(4π) und Δp = m·Δv folgt Δv ≥ h/(4π·m·Δx). Bei großer m ist die unvermeidbare Geschwindigkeitsstreuung winzig. Zum Beispiel ergibt sich mit m = 0,1 kg (angenommen) und Δx = 2 µm: Δv_min ≈ 5,3·10⁻³⁵ / (0,1 · 2·10⁻⁶) ≈ 2,7·10⁻²⁸ m/s. Ort und Geschwindigkeit können also beide sehr eng festgelegt sein. Die Unbestimmtheit gilt auch für den Ball, sie fällt nur nicht ins Gewicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Der fehlende Eintrag zur Spaltöffnung“** ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Kleinerer Anteil im Streifen, also größere Querimpulsstreuung und engerer Spalt. Ein einzelner mittiger Treffer passt zu beiden Verteilungen. |\n| **B** | 3 / 3 | Beide Teams erhalten denselben Zustand, und keine Welle ist zugleich räumlich eng und hat nur eine Wellenlänge. Die Impulsreihe muss streuen. |\n| **C** | 3 / 3 | Der engere Spalt liefert keine exakte Bahn, und die Streuung gehört schon zum Zustand vor dem Nachweis. |\n| **D** | 3 / 3 | Höchstens 14 µm Streuung gegenüber 0,7 mm erlaubter Abweichung. Den Einfluss der Masse hast du über Δv erklärt. |\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Auch sie kommt in D auf 0,014 mm, also ein Fünfzigstel der Toleranz. Sie begründet die Masse knapper: Bei gleicher Impulsstreuung hat die größere Masse eine kleinere Geschwindigkeitsstreuung. Dein Zahlenbeispiel zeigt genau das. Besonders gut war in A dein Hinweis, dass die Ungleichung nur eine Untergrenze liefert und der Schluss auf dem Beugungsbild beruht.\n\nAls Nächstes käme das Thema **„Koinzidenznachweis einzelner Photonen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+      "expectedStateVersion": 33,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3fa17cb1-c008-541c-81e2-f7875e499510",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 16
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Koinzidenznachweis einzelner Photonen\n\nDie Kernfrage lautet: **Woran erkennt man im Experiment, dass ein Photon beim Nachweis nicht geteilt wird?**\n\nStell dir diesen Aufbau vor: Licht trifft auf einen 50:50-Strahlteiler, und hinter jedem der beiden Ausgänge steht ein Detektor. Eine Uhr gibt kurze Zeitfenster vor. Klicken beide Detektoren im selben Fenster, nennt man das eine **Koinzidenz**.\n\n**Was erwartest du für die Koinzidenzen,**\n1. wenn das Licht am Strahlteiler wie eine klassische Welle einfach in zwei Hälften aufgeteilt wird,\n2. wenn in jedem Fenster genau ein Photon ankommt?\n\nBegründe kurz, so wie du es dir gerade vorstellst. Eine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d05a146f-7fcd-56ae-b9b9-b54203328579"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung:\n\n1. Bei einer klassischen Welle bekommt jeder Ausgang gleichzeitig die halbe Intensität. Deshalb können beide Detektoren im selben Fenster klicken, und es gibt Koinzidenzen, ungefähr so viele, wie der Zufall bei zwei unabhängig klickenden Detektoren liefert.\n2. Ein einzelnes Photon wird nicht geteilt und kann nur in einem der beiden Detektoren nachgewiesen werden. Deshalb sollte es (bis auf Störungen wie Dunkelklicks) keine Koinzidenzen geben.",
+   "coach": [
+    "Deine Vermutung trägt in beiden Punkten. Wichtig ist vor allem dein Vergleich mit dem Zufall: Auch unabhängig klickende Detektoren treffen manchmal im selben Fenster. Die Vorhersage „keine Koinzidenzen“ gilt für den Idealfall mit genau einem Photon pro Fenster.\n\nJetzt prüfst du das an Messdaten:\n\n**Was zählt als gemeinsames Fenster?**\n\nEine schwache Lampe beleuchtet einen Strahlteiler. Für 1500 Zeitfenster steht im Laborbuch:\n\n| Ergebnis im Fenster | Anzahl Fenster |\n|---|---|\n| nur links | 163 |\n| nur rechts | 243 |\n| beide | 32 |\n\n1. Prüfe mit diesen Daten, ob die gemeinsamen Klicks gegenüber unabhängigen Signalen deutlich unterdrückt sind.\n2. Was folgt für die Behauptung, die Lampe liefere einzelne Photonen in getrennten Fenstern?\n\nSchreib deinen Rechenweg und deine Begründung dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Koinzidenznachweis einzelner Photonen\n\nDie Leitfrage dazu: **Woran erkennt man im Experiment, dass ein Photon beim Nachweis unteilbar ist?**\n\nStell dir folgenden Aufbau vor: Licht trifft auf einen 50:50-Strahlteiler, und hinter jedem der beiden Ausgänge steht ein Detektor. Eine Uhr teilt die Messung in kurze Zeitfenster. Klicken beide Detektoren im selben Fenster, nennt man das eine **Koinzidenz**.\n\n**Deine erste Idee:** Nun kommt in einem Zeitfenster genau *ein* Photon am Strahlteiler an. Was erwartest du für die gemeinsamen Klicks, wenn es sich dort einfach in zwei Hälften teilen könnte, die beide nachweisbar wären? Und was, wenn es beim Nachweis unteilbar ist?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d05a146f-7fcd-56ae-b9b9-b54203328579"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wenn sich das Photon in zwei nachweisbare Hälften teilen könnte, müssten beide Detektoren im selben Zeitfenster klicken, also gäbe es regelmäßig Koinzidenzen. Ist es beim Nachweis unteilbar, klickt höchstens einer von beiden (zufällig der eine oder der andere), und es gibt keine Koinzidenzen, abgesehen vielleicht von Störklicks.",
+   "coach": [
+    "Genau, das ist der Kern: Ein unteilbares Photon gibt seine Energie nur an **einem** Ausgang ab. An welchem, ist im Einzelfall zufällig. Teilte es sich in zwei nachweisbare Hälften, müssten bei idealen Detektoren beide klicken.\n\nIm echten Labor ist es kniffliger: Eine Quelle liefert nicht automatisch genau ein Photon pro Fenster, und Detektoren verpassen manche. Ob „wenige“ Koinzidenzen wirklich wenige sind, muss man deshalb an den Daten prüfen.\n\n**Was zählt als gemeinsames Fenster?**\n\nEine schwache Lampe beleuchtet einen Strahlteiler. Für 1500 Zeitfenster steht im Laborbuch:\n\n| Ergebnis im Fenster | Anzahl Fenster |\n|---|---|\n| Klick nur links | 163 |\n| Klick nur rechts | 243 |\n| Klick an beiden | 32 |\n\nPrüfe mit diesen Daten, ob die gemeinsamen Klicks gegenüber unabhängigen Signalen **deutlich unterdrückt** sind. Was folgt für die Behauptung, die Lampe liefere einzelne Photonen in getrennten Fenstern?\n\nSchreib deinen Rechenweg und dein Urteil mit Begründung auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n\n- Klicks links insgesamt (Doppelklicks zählen mit): 163 + 32 = 195, also p_L = 195/1500 = 0,130\n- Klicks rechts insgesamt: 243 + 32 = 275, also p_R = 275/1500 ≈ 0,183\n- Wären beide Signale unabhängig, erwartet man N · p_L · p_R = 1500 · 0,130 · 0,183 ≈ 35,8 Koinzidenzen.\n- Gemessen sind 32, das Verhältnis ist 32/35,75 ≈ 0,90.\n- Schwankung: ungefähr √35,75 ≈ 6. Die Abweichung von 3,8 ist also nur etwa 0,6 Standardabweichungen.\n\nKontrolle: 163 + 243 + 32 = 438 Fenster haben mindestens einen Klick, 1062 keinen. Das passt zu 1500.\n\n**Urteil**\n\nDie Koinzidenzen sind **nicht deutlich unterdrückt**. Der Wert ist mit unabhängigen Signalen vereinbar. Bei einzelnen Photonen in getrennten Fenstern müsste er nahe 0 liegen (bis auf Störklicks). Die Behauptung wird durch die Daten also nicht gestützt. Vermutlich kommen bei der Lampe in manchen Fenstern zufällig zwei oder mehr Photonen an.\n\nDaraus folgt aber nicht, dass sich Photonen teilen. Mit dieser Lichtquelle lässt sich die Unteilbarkeit nur nicht nachweisen.",
+   "coach": [
+    "Alles richtig, sowohl die Rechnung als auch das Urteil. Besonders wichtig ist deine Unterscheidung am Ende: Die Daten widerlegen nicht die Unteilbarkeit des Photons. Diese Lichtquelle eignet sich nur nicht, um sie zu zeigen.\n\nJetzt kommt eine bessere Quelle ins Labor.\n\n**Die Paarquelle**\n\nDie Quelle sendet Photonen paarweise aus. Ein Photon jedes Paares geht zu einem zusätzlichen Detektor H, das andere zum Strahlteiler. Ausgewertet werden nur die 2000 Zeitfenster, in denen H geklickt hat:\n\n| in diesen 2000 Fenstern | Anzahl |\n|---|---|\n| Klicks links (einschließlich gemeinsamer) | 240 |\n| Klicks rechts (einschließlich gemeinsamer) | 300 |\n| Klicks an beiden | 3 |\n\nEine Mitschülerin wendet ein: *„Links und rechts klickt es ja nur selten. Die Detektoren verpassen offenbar die meisten Photonen. Dass es kaum gemeinsame Klicks gibt, liegt nur daran und sagt nichts über das Photon.“*\n\n1. Wozu dient der Detektor H?\n2. Hat die Mitschülerin recht? Begründe mit den Daten.\n3. Was folgt aus dem Ergebnis über das Photon, und wie kommt man zu diesem Schluss? Was ist damit noch **nicht** bewiesen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 14,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Wozu dient H?**\nH meldet, dass ein Paar entstanden ist. Wegen der paarweisen Aussendung weiß man dann, dass in diesem Fenster auch ein Photon zum Strahlteiler unterwegs ist. Man wertet also nur Fenster aus, in denen (fast immer) genau ein Photon dort ankommen sollte, und nicht die vielen leeren.\n\n**2. Hat die Mitschülerin recht?**\nNein. Dass die Detektoren viel verpassen, steckt schon in den Einzelraten:\n\n- p_L = 240/2000 = 0,12\n- p_R = 300/2000 = 0,15\n- Bei unabhängigen Signalen erwartet man 2000 · 0,12 · 0,15 = 36 gemeinsame Klicks.\n- Gemessen sind 3, also 3/36 ≈ 0,08, rund ein Zwölftel.\n- Schwankung: etwa √36 = 6. Die Abweichung von 33 sind etwa 5,5 Standardabweichungen und damit kein Zufall.\n\nSeltene Klicks machen auch die Koinzidenzen seltener, aber nur auf etwa 36, nicht auf 3.\n\n**3. Was folgt?**\nDie gemeinsamen Klicks sind deutlich unterdrückt: Wenn links ein Klick kommt, klickt es rechts fast nie, und umgekehrt. Das Photon wird also nur an *einem* der beiden Ausgänge nachgewiesen und nicht in zwei nachweisbare Hälften geteilt. Der Schluss kommt aus dem Vergleich der gemessenen Koinzidenzen mit dem, was bei unabhängigen Signalen zu erwarten wäre. Die 3 Restereignisse können z. B. von Störklicks oder gelegentlich zwei Paaren im selben Fenster kommen.\n\n**Noch nicht bewiesen** ist damit:\n\n- dass das Photon schon am Strahlteiler einen bestimmten Weg „wählt“ und wie ein Kügelchen nur dort entlangfliegt. Gezeigt ist nur die Unteilbarkeit beim Nachweis.\n- dass es keine Welleneigenschaften hat. Dafür bräuchte man z. B. einen Interferenzversuch.\n- dass die Quelle in jedem Fall exakt ein Photon liefert, denn es gibt ja noch 3 Koinzidenzen.",
+   "coach": [
+    "Sehr stark gelöst, in allen drei Teilen:\n\n- **Detektor H:** Du hast erklärt, dass er die Fenster auswählt, in denen ein Photon zum Strahlteiler unterwegs ist.\n- **Verluste:** Den Einwand hast du sauber widerlegt. Seltene Einzelklicks senken auch die Zufallserwartung, aber nur auf 36 und nicht auf 3.\n- **Schluss und Grenzen:** Du hast die Unteilbarkeit beim Nachweis begründet und klar davon getrennt, was die Zählungen nicht zeigen.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel: Koinzidenznachweis einzelner Photonen**. Es ist als gemeistert gespeichert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Welche Quelle arbeitet im Satellitenlabor?“** (12 Punkte). Du bearbeitest sie wie eine Klausur: allein, ohne Hinweise und mit einer einzigen Abgabe.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Quelle arbeitet im Satellitenlabor?\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\n**A.** Im Satellitenlabor fehlt die Zuordnung der Farben zu zwei Quellen: einer Quelle für einzeln vorbereitete Photonen und einer schwachen Lampe mit unabhängigen Ausgangssignalen. Beide leuchten auf denselben Strahlteiler, alle Zeitfenster sind gleich lang. Das Protokoll nennt für jede Quelle alle Fenster, dann die mit linkem Klick, mit rechtem Klick und mit beiden Klicks (gemeinsame Fenster zählen auch links und rechts):\n\n| Quelle | alle Fenster | Klick links | Klick rechts | beide Klicks |\n|---|---|---|---|---|\n| Grün | $5000$ | $900$ | $750$ | $12$ |\n| Violett | $60\\,000$ | $960$ | $800$ | $12$ |\n\nOrdne die Quellen anhand der Zählungen zu und begründe, warum die Zuordnung trotz der gleichen gemeinsamen Zählung sinnvoll ist. Wie sicher ist eine Aussage über jedes einzelne Fenster?\n\n**B.** Für eine Vorführung trifft in jedem belegten Fenster genau ein Photon mit bekannter Energie auf einen Strahlteiler mit zwei gleich wahrscheinlichen Ausgängen. Eine Besucherin vermutet: „An jedem Ausgang wird eine Hälfte des Photons absorbiert. Jede Hälfte löst ihren Detektor nur in der Hälfte der Fälle aus, unabhängig von der anderen.“\n\nWelche Zählungen links, rechts und gemeinsam erwartest du nach ihrer Vermutung in $1200$ belegten Fenstern, welche beim Nachweis ganzer Photonen mit idealen Detektoren? Woran lassen sich beide Vorstellungen in den Zählungen unterscheiden? Welche Energie wäre beim ganzen Photon am ansprechenden Detektor zu messen?\n\n**C.** Bei einer Wiederholung mit gleicher Fensterzahl erfassen schlechtere Detektoren links nur die Hälfte und rechts nur ein Viertel der bisherigen Klicks. Die Verluste sind unabhängig voneinander und von der Quelle, zusätzliche Klicks gibt es nicht. Jemand erwartet, dass schon dadurch eine Lampe wie eine Einzelphotonenquelle aussieht.\n\nPrüfe diese Vorhersage im Mittel. Wie ändern sich die Einzelzählungen und die gemeinsame Zählung?\n\n**D.** Im Podcast heißt es: „Ein Photon ist beim Nachweis unteilbar. Also kann es auch nicht interferieren.“ In einem anderen Aufbau werden die Wege ohne Wegmessung an einem zweiten Strahlteiler zusammengeführt. Für je $650$ einzeln vorbereitete Photonen nennt das Protokoll:\n\n| | Treffer links | Treffer rechts | gemeinsam |\n|---|---|---|---|\n| zuerst | $602$ | $48$ | $0$ |\n| nach einer Änderung des Wegunterschieds | $39$ | $611$ | $0$ |\n\nBeurteile den Schluss anhand dieser Zählungen. Was sagt die gemeinsame Zählung über den Nachweis?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnung**\n\nIch vergleiche die gemeinsamen Klicks mit der Erwartung bei unabhängigen Signalen, N · p_L · p_R.\n\n- Grün: p_L = 900/5000 = 0,18 und p_R = 750/5000 = 0,15. Erwartet 5000 · 0,18 · 0,15 = **135**, gemessen 12, Verhältnis ≈ 0,09.\n- Violett: p_L = 960/60000 = 0,016 und p_R = 800/60000 ≈ 0,0133. Erwartet 60000 · 0,016 · 0,0133 = **12,8**, gemessen 12, Verhältnis ≈ 0,94.\n\n**Grün ist die Einzelphotonenquelle, Violett die Lampe.** Die 12 allein sagt nichts, weil sie zu Fensterzahl und Einzelraten in Beziehung gesetzt werden muss. Bei Grün liegt sie etwa 10 Standardabweichungen unter der Erwartung (√135 ≈ 11,6), bei Violett passt sie zum Zufall (√12,8 ≈ 3,6).\n\nDas ist eine statistische Aussage über die Quelle. Über ein einzelnes Fenster kann man nicht sicher sagen, dass genau ein Photon darin war. Auch Grün hat 12 Doppelklicks, und in vielen Fenstern klickt gar nichts.\n\n**B. Halbe oder ganze Photonen (1200 Fenster, Erwartungswerte)**\n\n| | links | rechts | beide |\n|---|---|---|---|\n| Vermutung der Besucherin | 1200 · ½ = 600 | 600 | 1200 · ½ · ½ = 300 |\n| ganzes Photon, ideal | 600 | 600 | 0 |\n\nKontrolle: Bei der Vermutung gibt es je 300 Fenster nur links, nur rechts, beide und keinen Klick. Beim ganzen Photon sind es etwa 600 nur links und 600 nur rechts.\n\nDie Einzelzählungen sind gleich und unterscheiden also nichts. Der Unterschied liegt in den **gemeinsamen Klicks** (300 gegen 0), nach der Vermutung auch in den 300 leeren Fenstern.\n\nAm ansprechenden Detektor wäre die **ganze Energie E = h·f** des Photons zu messen, nicht E/2.\n\n**C. Schlechtere Detektoren**\n\nLinks bleibt jeder Klick mit der Wahrscheinlichkeit ½ erhalten, rechts mit ¼, unabhängig voneinander:\n\n- links: Faktor ½\n- rechts: Faktor ¼\n- gemeinsam: Faktor ½ · ¼ = ⅛\n- Zufallserwartung N · p_L · p_R: ebenfalls Faktor ⅛\n\nDas Verhältnis von gemessen zu erwartet **bleibt also im Mittel gleich**. Für die Lampe (Violett) ergibt das links 480, rechts 200, gemeinsam 1,5 bei einer Erwartung von 60000 · (480/60000) · (200/60000) = 1,6. Das Verhältnis ist wieder ≈ 0,94.\n\nDie Vorhersage ist damit falsch: Verluste machen aus der Lampe keine Einzelphotonenquelle. Allerdings werden die Zahlen so klein, dass man in einer einzelnen Messung schlechter unterscheiden kann. Dafür müsste man länger messen.\n\n**D. Podcast**\n\nZuerst gehen 602/650 ≈ 93 % nach links, nach der Änderung nur noch 39/650 = 6 %, dafür 94 % nach rechts. Die Summe ist beide Male 650. Dass die Verteilung so vom Wegunterschied abhängt, ist **Interferenz**, und zwar mit einzeln vorbereiteten Photonen. Der Schluss im Podcast ist also falsch.\n\nGemeinsame Klicks gibt es keine, obwohl bei unabhängigen Signalen etwa 650 · (602/650) · (48/650) ≈ 44 bzw. 650 · (39/650) · (611/650) ≈ 37 zu erwarten wären. Jedes Photon wird also als Ganzes an nur einem Ausgang nachgewiesen.\n\nBeides gilt zugleich: Unteilbar beim Nachweis, und die Wahrscheinlichkeit, wo der Nachweis passiert, zeigt Interferenz. Welchen Weg ein einzelnes Photon genommen hat, sagen die Daten nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist die Prüfungsaufgabe gemeistert und als solche gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Zuordnung | 3 / 3 | Du hast jede Quelle mit ihrer eigenen Zufallserwartung verglichen (135 und 12,8), richtig zugeordnet und die Aussage über einzelne Fenster begrenzt. |\n| **B** Halbe oder ganze Photonen | 3 / 3 | Beide Zählungen stimmen (600 / 600 / 300 bzw. 600 / 600 / 0). Du hast die gemeinsamen Fenster als Unterscheidungsmerkmal erkannt und E = h·f genannt. |\n| **C** Verluste | 3 / 3 | Gemeinsame Zählung und Zufallserwartung sinken beide auf ⅛, das Verhältnis bleibt im Mittel gleich. |\n| **D** Interferenz | 3 / 3 | Du hast den Podcast mit den wechselnden Anteilen widerlegt und die fehlenden Koinzidenzen richtig gedeutet. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt zu denselben Ergebnissen. In D ergänzt sie einen Gedanken: Weil die Photonen einzeln vorbereitet sind, wirken bei der Interferenz die Beiträge **beider Wege desselben Photons** zusammen. Es sind also nicht verschiedene Photonen, die sich gegenseitig beeinflussen.\n\nAls Nächstes käme **„Diskrete Energien im unendlichen Potenzialtopf berechnen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+      "expectedStateVersion": 35,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0237d265-8206-505d-bab2-ee1aa8ea73cc",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d05a146f-7fcd-56ae-b9b9-b54203328579",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 15.9
+   }
+  }
+ ]
+}

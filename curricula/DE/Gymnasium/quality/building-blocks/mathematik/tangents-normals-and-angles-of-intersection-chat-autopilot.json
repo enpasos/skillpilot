@@ -1,0 +1,1300 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "4d5e034c-513d-59f6-888f-4bd03227ab74",
+ "label": "tangents-normals-and-angles-of-intersection",
+ "title": "Tangente, Normale und Schnittwinkel",
+ "taskId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+ "contentSha256": "sha256:36e015fdc97593a5216c45d438c368cf9b1bdf04bc25c6c1e26abbdea9ce0f71",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 225,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/autopilot/walk-autopilot-transcript-225.json",
+   "finalSha256": "sha256:2fdcdce6432f7690b701bd18d9040d988f7e139c3cd9749859bcd5355ed85c02",
+   "sha256": "sha256:b79e794435f64fa68e0ec244b5ee03df597830b82e5c278b5a8d6b4642e8df8a",
+   "bytes": 696837,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 98,
+   "firstGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+   "chosenBy": "backend",
+   "startedInTurn": 97
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+     "completed": true,
+     "turn": 100,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+     "completed": true,
+     "turn": 103,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+     "completed": true,
+     "turn": 106,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+     "completed": true,
+     "turn": 110,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+     "completed": true,
+     "turn": 113,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+     "completed": true,
+     "turn": 116,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 107,
+   "conversation": 19,
+   "stoppedAtGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 108,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5b06d18d7d0b25f1eb93ed3ad26d5ae782767eeaf3742d44f70373fa45fe10db",
+    "rubricRevision": "sha256:cb7c2a05c09b94c5df55ff52dc9610defd9b9b0325f66b1e6a60f301327f72a0",
+    "fingerprint": "sha256:ae64032d2e2454931346bf0edd65706a3af83ac9bd8ca526fd6ceea0996081d6",
+    "passedAt": "2026-12-25T16:16:15.110289Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 117,
+   "taskCoverage": 1,
+   "handedInTurn": 118,
+   "evaluatedInTurn": 118,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 118,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 118,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5b06d18d7d0b25f1eb93ed3ad26d5ae782767eeaf3742d44f70373fa45fe10db",
+    "rubricRevision": "sha256:cb7c2a05c09b94c5df55ff52dc9610defd9b9b0325f66b1e6a60f301327f72a0",
+    "fingerprint": "sha256:ae64032d2e2454931346bf0edd65706a3af83ac9bd8ca526fd6ceea0996081d6",
+    "passedAt": "2026-12-25T16:16:15.110289Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+   "toTitle": "Tangenten als lineare Approximationen nutzen",
+   "to": {
+    "block": "using-a-tangent-as-an-approximation",
+    "unitId": "7210593e-82e7-5950-9185-bf41a41cc719"
+   },
+   "turn": 118,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 97,
+   "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 100,
+   "goalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 103,
+   "goalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 106,
+   "goalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 110,
+   "goalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 113,
+   "goalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 116,
+   "goalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 118,
+   "goalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:12:25.213Z",
+   "endedAt": "2026-12-25T16:14:07.021Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:14:07.760Z",
+   "endedAt": "2026-12-25T16:16:20.497Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7c0dee9b-a827-456d-9f88-b196fc4e9a13": "Sekanten-, Tangenten- und Normalensteigungen bestimmen",
+  "0264591c-fdd7-41c6-9fb9-7cb3a03f7658": "Tangentengleichungen und Steigungswinkel bestimmen",
+  "6aed5be9-f62f-482a-9b98-4253c3275e6e": "Sekanten-, Tangenten- und Normalensteigungen mit Steigungswinkeln bestimmen",
+  "b43a1e45-f05c-4d78-8453-f6fa677dc24c": "Tangenten- und Normalengleichungen in einfachen Fällen aufstellen",
+  "f042385e-f772-42db-9c96-f21a792ac5ea": "Tangenten- und Normalengleichungen bestimmen",
+  "56b4acb5-6024-573f-9890-35fbd21ee343": "Schnittwinkel zwischen Funktionsgraphen deuten",
+  "8cfc3ef7-256c-532f-8b39-ab33c2a259c8": "Die Kreuzung im Stickmuster",
+  "06bdbecb-53e0-5ac3-992f-d6fd20555b59": "Tangenten als lineare Approximationen nutzen",
+  "8f62c193-8de2-5885-9a71-13f7ce638c39": "Die Richtung am Fächerblatt"
+ },
+ "cost": {
+  "coachUsd": 0.8158,
+  "learnerUsd": 0.1917,
+  "totalUsd": 1.0075
+ },
+ "startedAt": "2026-12-25T16:12:25.213Z",
+ "finishedAt": "2026-12-25T16:16:20.497Z",
+ "transcript": [
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Position aus dem Änderungspfeil**\n\nDie Spitze liegt bei $(\\cos x\\mid\\sin x)$. Abgeleitet ergibt das den Änderungspfeil\n$(s\\mid t)=(-\\sin x\\mid\\cos x)$.\n\nAlso ist $\\cos x=t$ und $\\sin x=-s$. **Die Spitze liegt bei $(t\\mid -s)$ relativ zum Fußpunkt.**\n\nBegründung am Kreis: Die Spitze läuft gegen den Uhrzeigersinn auf dem Einheitskreis. Ihre Bewegungsrichtung ist tangential, also immer um 90° gegen den Uhrzeigersinn zum Blatt gedreht, und der Pfeil hat die Länge 1. Um das Blatt zu bekommen, dreht man den Pfeil um 90° im Uhrzeigersinn zurück.\n\n| Lage der Spitze | Bewegung | Vorzeichen $(s\\mid t)$ |\n|---|---|---|\n| rechts | nach oben | $(0\\mid 1)$ |\n| rechts oben | nach links oben | $s<0,\\ t>0$ |\n| oben | nach links | $(-1\\mid 0)$ |\n| links oben | nach links unten | $s<0,\\ t<0$ |\n| links | nach unten | $(0\\mid -1)$ |\n| links unten | nach rechts unten | $s>0,\\ t<0$ |\n| unten | nach rechts | $(1\\mid 0)$ |\n| rechts unten | nach rechts oben | $s>0,\\ t>0$ |\n\nJede Kombination kommt nur einmal vor, die Zuordnung ist also eindeutig.\n\n**Pro Grad:** Ein Grad sind $\\frac{\\pi}{180}$ Radiant, also braucht man den Faktor $\\frac{\\pi}{180}$.\n\n**B. Steigungsgraph**\n\nDie waagerechte Koordinate ist $\\cos x$, hier von unten ($x=-\\pi/2$) über rechts ($x=0$) bis oben ($x=\\pi/2$). Die Ableitung ist $-\\sin x$.\n\n- Unten: Steigung $+1$\n- Rechts: Steigung $0$\n- Oben: Steigung $-1$\n\nDer Steigungsgraph fällt durchgehend von $1$ auf $-1$. Er beginnt fast waagerecht, fällt in der Mitte bei $x=0$ am steilsten und läuft am Ende wieder waagerecht aus. Vor $x=0$ ist er positiv, danach negativ.\n\nSeine Nullstelle erkennt man im ursprünglichen Diagramm am Maximum: Dort ist die Tangente waagerecht, und die Kurve wechselt vom Steigen zum Fallen (Spitze ganz rechts).\n\n**C. Strich beim schnellsten Höhenzuwachs**\n\n$H(x)=11\\sin x$, also $H'(x)=11\\cos x$.\n\nDer Bereich von $5\\pi/3$ bis $11\\pi/6$ entspricht 300° bis 330°. Dort wächst der Kosinus streng, von $\\frac12$ auf $\\frac{\\sqrt3}{2}$. Deshalb ist $H'$ nur am **rechten Rand $x=11\\pi/6$** am größten. Jede andere Stelle im Ausschnitt hat einen kleineren Kosinuswert.\n\nÄnderungsrate dort: $H'(11\\pi/6)=\\frac{11\\sqrt3}{2}\\approx 9{,}53$ cm pro Radiant.\n\n**D. Höhenkurve**\n\n$H'(x)=a\\cos x$\n\n$a\\cdot\\left(-\\frac{\\sqrt3}{2}\\right)=-6\\sqrt3$, also $a=12$.\n\n$H(7\\pi/6)=12\\cdot\\left(-\\frac12\\right)+d=17$, also $d=23$.\n\nDamit ist $H(x)=12\\sin x+23$ (in mm).\n\n**Behauptung der Zeichnerin:** Sie ist falsch. Höher setzen heißt $H(x)+c$ mit $c>0$. Jeder Punkt wandert um gleich viel nach oben, die Form der Kurve bleibt gleich. Die Ableitung ist weiterhin $12\\cos x$, weil $c$ beim Ableiten wegfällt.\n\nAn der Stelle $7\\pi/6$ bleibt die Steigung $-6\\sqrt3\\approx -10{,}39$ mm pro Radiant, **die Kurve fällt** also. Das passt zum Verlauf: $7\\pi/6$ liegt kurz nach dem fallenden Durchgang durch die Mittellinie bei $\\pi$ (Steigung $-12$) und vor dem Tiefpunkt bei $3\\pi/2$ (Steigung $0$).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Prüfung bestanden: 12 von 12 Punkten 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast die Position $(t\\mid -s)$ aus dem Pfeil zurückgewonnen und mit Tangentenrichtung, 90°-Drehung und Länge 1 begründet. Der Faktor $\\pi/180$ stimmt. |\n| **B** | 3 / 3 | Vorzeichen und Verlauf des Steigungsgraphen von $1$ über $0$ auf $-1$ sind richtig. Die Nullstelle hast du dem Maximum mit waagerechter Tangente zugeordnet. |\n| **C** | 3 / 3 | Der Strich gehört an den rechten Rand bei $11\\pi/6$. Mit dem streng wachsenden Kosinus hast du auch alle Stellen im Inneren ausgeschlossen. Die Rate $11\\sqrt3/2$ cm pro Radiant stimmt. |\n| **D** | 3 / 3 | $a=12$ und $d=23$ sind richtig. Die Behauptung hast du mit unveränderter Steigung widerlegt und „fällt“ als Richtung angegeben. |\n\n**Zum Vergleich mit der Musterlösung**\n- Die Lösungswege stimmen überein.\n- In A lässt sich die Pfeillänge 1 noch genauer begründen: Bei kleinen Winkelschritten nähert sich das Verhältnis von Sehne zu Bogen der 1, und am Einheitskreis ist der Bogen so lang wie der Winkelschritt.\n- In C würde die volle Steigung $11$ erst bei $2\\pi$ erreicht, also außerhalb des Ausschnitts.\n\n**Die Prüfung „Die Richtung am Fächerblatt“ ist damit aus meiner Sicht bestanden und gespeichert.** ✅\n\nAls Nächstes folgt das Lernziel „Sekanten-, Tangenten- und Normalensteigungen bestimmen“. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+      "earnedPoints": 12,
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f62c193-8de2-5885-9a71-13f7ce638c39",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sekanten-, Tangenten- und Normalensteigungen bestimmen\n\nEs geht darum, wie steil eine Kurve ist, und zwar auf drei Arten betrachtet:\n\n- **Sekante:** Sie verbindet zwei Kurvenpunkte. Ihre Steigung zeigt die *mittlere* Änderung zwischen diesen beiden Punkten.\n- **Tangente:** Sie berührt die Kurve in einem Punkt. Ihre Steigung ist die *momentane* Änderung dort, also die Ableitung.\n- **Normale:** Sie geht durch denselben Punkt und steht senkrecht auf der Tangente.\n\nProbier es direkt aus:\n\n> Für $u(x)=18-\\dfrac{x^2}{2}$ verbindest du die Kurvenpunkte bei $x=-4$ und $x=-2$. Bestimme die Steigung der Verbindung und die Steigungen von Tangente und Normale am rechten Punkt. Deute jede Zahl.\n\nSchreib deinen Rechenweg dazu und begründe auch, warum die Normale gerade diese Steigung hat. Wenn du erst ein vorgerechnetes Beispiel sehen möchtest oder irgendwo hängst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0264591c-fdd7-41c6-9fb9-7cb3a03f7658"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Sekante** (x = -4 bis x = -2):\nu(-4) = 18 - 16/2 = 10\nu(-2) = 18 - 4/2 = 16\nm_s = (16 - 10) / (-2 - (-4)) = 6/2 = **3**\nDeutung: Zwischen x = -4 und x = -2 steigt der Funktionswert im Mittel um 3, wenn x um 1 zunimmt.\n\n**Tangente** bei x = -2:\nu'(x) = -x, also m_t = u'(-2) = **2**\nDeutung: Genau an der Stelle x = -2 ist die momentane Änderungsrate 2. Die Kurve steigt dort so steil wie eine Gerade, die pro Schritt nach rechts um 2 nach oben geht.\n\n**Normale** im selben Punkt (-2 | 16):\nm_n = -1/m_t = **-1/2**\nDeutung: Die Gerade steht senkrecht auf der Tangente und fällt um 0,5, wenn x um 1 zunimmt. Sie beschreibt nicht, wie sich u ändert, sondern nur die Richtung quer zur Kurve.\n\n**Begründung für -1/2:** Die Tangente hat das Steigungsdreieck „1 nach rechts, 2 nach oben“. Wenn ich das um 90° drehe, wird daraus „2 nach links, 1 nach oben“. Die Steigung ist also 1/(-2) = -1/2. Probe: 2 · (-1/2) = -1 ✓\n\nKurzer Check zur Sekante: Die Ableitung ist bei x = -4 gleich 4 und bei x = -2 gleich 2. Der Mittelwert 3 passt zu m_s = 3 ✓",
+   "coach": [
+    "Das ist alles richtig: die drei Steigungen, die Deutungen und auch deine Begründung mit dem gedrehten Steigungsdreieck. Du trennst sauber zwischen dem mittleren Anstieg (3) und der Steigung im Punkt (2).\n\nEin Hinweis zu deinem Check: Dass die Sekantensteigung genau der Mittelwert der beiden Ableitungen ist, klappt bei **quadratischen Funktionen** immer, bei anderen Funktionen im Allgemeinen nicht. Als Probe hier ist das gut, als allgemeine Regel solltest du es nicht verwenden.\n\nEin Fall fehlt noch, dann bist du mit diesem Ziel durch:\n\n> Gegeben ist $f(x)=x^2-6x+5$. Bestimme im Kurvenpunkt bei $x=3$ die Steigung der Tangente und die der Normalen. Beschreibe, wie beide Geraden verlaufen, und begründe deine Antwort zur Normalen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Punkt:** f(3) = 9 - 18 + 5 = -4, also P(3 | -4).\n\n**Tangente:** f'(x) = 2x - 6, also m_t = f'(3) = **0**.\nDie Tangente verläuft waagerecht: **y = -4**.\n\n**Normale:** Hier kann ich nicht m_n = -1/m_t rechnen, weil ich durch 0 teilen müsste. Die Normale steht senkrecht auf der waagerechten Tangente, also verläuft sie senkrecht: **x = 3**. Sie hat **keine Steigung** (nicht definiert).\n\n**Begründung:** Auf der Geraden x = 3 bleibt x immer gleich und nur y ändert sich. Für die Steigung Δy/Δx wäre Δx = 0, und durch 0 darf man nicht teilen. Deshalb kann man sie auch nicht in der Form y = mx + b schreiben.\n\n**Check:** f(x) = (x - 3)² - 4, der Scheitelpunkt ist also (3 | -4). Dort ist die Tangente waagerecht, und die Normale x = 3 ist die Symmetrieachse der Parabel ✓",
+   "coach": [
+    "Auch das stimmt vollständig. Du hast erkannt, dass $-1/m_t$ bei $m_t=0$ nicht funktioniert, und die Normale $x=3$ richtig begründet: Weil $\\Delta x = 0$ ist, hat sie keine Steigung.\n\n**Das Lernziel „Sekanten-, Tangenten- und Normalensteigungen bestimmen“ ist damit gemeistert und gespeichert.** ✓\n\nAls Nächstes kommt **„Tangentengleichungen und Steigungswinkel bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c0dee9b-a827-456d-9f88-b196fc4e9a13",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tangentengleichungen und Steigungswinkel bestimmen\n\nDie Tangentensteigung kennst du schon. Neu ist, daraus die **ganze Geradengleichung** und den **Winkel** zu bestimmen.\n\n- **Gleichung:** Du brauchst den Berührpunkt $(x_0 \\mid f(x_0))$ und die Steigung $m=f'(x_0)$:\n  $$y = m\\,(x-x_0) + f(x_0)$$\n- **Steigungswinkel $\\alpha$:** Das ist der Winkel zwischen der positiven $x$-Richtung und der Tangente. Im Steigungsdreieck ist „Höhenänderung durch Schritt nach rechts“ genau der Tangens dieses Winkels:\n  $$m=\\tan\\alpha \\quad\\Rightarrow\\quad \\alpha=\\arctan(m)$$\n\n**Kleines Beispiel:** Bei $m=\\sqrt{3}$ ist $\\alpha = \\arctan(\\sqrt{3}) = 60^\\circ$. Dein Rechner muss dafür auf Gradmaß (DEG) stehen, und beide Achsen müssen gleich skaliert sein, damit der Winkel auch in der Zeichnung stimmt.\n\n**Jetzt du:**\n\n> Gegeben ist $s(x)=20-\\dfrac{x^2}{10}$, beide Achsen sind gleich skaliert. Stelle die Gleichung der Tangente bei $x=5$ auf und berechne ihren Steigungswinkel. Erkläre, was das Vorzeichen des Winkels bedeutet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Berührpunkt:** s(5) = 20 - 25/10 = 17,5, also P(5 | 17,5).\n\n**Steigung:** s'(x) = -2x/10 = -x/5, also m = s'(5) = **-1**.\n\n**Tangentengleichung:**\ny = -1 · (x - 5) + 17,5\n**y = -x + 22,5**\n\n**Steigungswinkel:** α = arctan(-1) = **-45°**\n\n**Bedeutung des Vorzeichens:** Das Minus heißt, dass die Tangente fällt. Von der positiven x-Richtung aus wird der Winkel um 45° nach unten, also im Uhrzeigersinn, gemessen. Wenn man den Winkel von 0° bis 180° angibt, wäre es dieselbe Gerade mit 135°.\n\n**Check:** Bei x = 5 liefert die Tangente -5 + 22,5 = 17,5 ✓. Weil die Parabel nach unten geöffnet ist und x = 5 rechts vom Scheitel liegt, muss die Tangente dort fallen ✓",
+   "coach": [
+    "Alles richtig: Berührpunkt, Steigung, Tangentengleichung und $\\alpha=-45^\\circ$. Auch das Vorzeichen hast du treffend erklärt, und deine Bemerkung zu den 135° stimmt: Es ist dieselbe Gerade, nur anders gemessen. Hier legen wir den Winkel wie von dir berechnet zwischen $-90^\\circ$ und $90^\\circ$ fest.\n\nEine Aufgabe noch, diesmal mit steigender Tangente und einem Winkel, den man nicht auswendig weiß:\n\n> Gegeben ist $g(x)=\\dfrac{x^3}{6}-x$.\n> 1. Stelle die Gleichung der Tangente bei $x=3$ auf und berechne ihren Steigungswinkel.\n> 2. Jemand zeichnet den Graphen so, dass eine Einheit auf der $y$-Achse nur halb so lang ist wie auf der $x$-Achse. Kann man den berechneten Winkel dann mit dem Geodreieck in der Zeichnung nachmessen? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Berührpunkt:** g(3) = 27/6 - 3 = 4,5 - 3 = 1,5, also P(3 | 1,5).\n\n**Steigung:** g'(x) = x²/2 - 1, also m = g'(3) = 4,5 - 1 = **3,5**.\n\n**Tangentengleichung:**\ny = 3,5 · (x - 3) + 1,5\n**y = 3,5x - 9**\n\n**Steigungswinkel:** α = arctan(3,5) ≈ **74,05°** (Rechner auf DEG). Die Tangente steigt also.\n\n**Check:** 3,5 · 3 - 9 = 1,5 ✓. Und 74° ist steiler als 60° (tan 60° ≈ 1,73), das passt zu m = 3,5.\n\n**2.** Nein, den Winkel von 74° kann man dort nicht nachmessen. Wenn eine y-Einheit nur halb so lang gezeichnet ist, wird jede Höhe gestaucht. Das Steigungsdreieck „1 nach rechts, 3,5 nach oben“ sieht dann aus wie „1 nach rechts, 1,75 nach oben“, gemessen in x-Längen. Auf dem Geodreieck liest man deshalb arctan(1,75) ≈ **60,3°** ab.\n\nDie Steigung 3,5 und die Gleichung bleiben trotzdem richtig, nur das Bild ist verzerrt. Der Winkel wird auch nicht einfach halbiert (das wären etwa 37°), sondern man muss die Steigung halbieren und dann den arctan nehmen.",
+   "coach": [
+    "Beide Teile stimmen. Die Tangente $y=3{,}5x-9$ und $\\alpha\\approx74{,}05^\\circ$ sind richtig. Besonders gut ist deine Begründung zur verzerrten Zeichnung: Dort misst man etwa $60{,}3^\\circ$, weil die Steigung halbiert erscheint und nicht der Winkel.\n\n**Das Lernziel „Tangentengleichungen und Steigungswinkel bestimmen“ ist damit gemeistert und gespeichert.** ✓\n\nAls Nächstes käme **„Sekanten-, Tangenten- und Normalensteigungen mit Steigungswinkeln bestimmen“**. Es verbindet deine letzten beiden Themen. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0264591c-fdd7-41c6-9fb9-7cb3a03f7658",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sekanten-, Tangenten- und Normalensteigungen mit Steigungswinkeln bestimmen\n\nDie Werkzeuge kennst du alle schon. Jetzt geht es darum, sie **zusammen an einer Kurve** zu nutzen und die Richtungen zu vergleichen. Achte dabei auf zwei Dinge:\n\n- Alle Winkel werden gleich gemessen: von der positiven $x$-Richtung aus, zwischen $-90^\\circ$ und $90^\\circ$, bei gleich skalierten Achsen.\n- Die Normale steht senkrecht auf der Tangente **im selben Punkt**, nicht unbedingt auf der Sekante.\n\n**Deine Aufgabe:**\n\n> Auf der Kurve $q(x)=\\dfrac{x^2}{3}-7$ verbindest du die Punkte bei $x=-3$ und $x=3$. Betrachte diese Sekante sowie die Tangente und die Normale am **linken** Punkt.\n> 1. Bestimme alle drei Steigungen und die zugehörigen Steigungswinkel.\n> 2. Ordne die Winkel vom kleinsten zum größten und begründe die Reihenfolge mit den Steigungen.\n> 3. Wie groß ist der Winkel zwischen Sekante und Tangente?\n\nDu darfst $\\arctan(2)\\approx63{,}4^\\circ$ verwenden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Punkte:** q(-3) = 9/3 - 7 = -4 und q(3) = -4, also A(-3 | -4) und B(3 | -4).\n\n**1. Steigungen und Winkel**\n\n- **Sekante:** m_s = (-4 - (-4)) / (3 - (-3)) = 0/6 = **0**, also α_s = arctan(0) = **0°**\n- **Tangente in A:** q'(x) = 2x/3, also m_t = q'(-3) = **-2**. Damit ist α_t = arctan(-2) = -arctan(2) ≈ **-63,4°**\n- **Normale in A:** m_n = -1/m_t = **1/2**, also α_n = arctan(0,5) ≈ **26,6°**\n\n**2. Reihenfolge**\n\nα_t (-63,4°) < α_s (0°) < α_n (26,6°)\n\nDie Steigungen sind genauso geordnet: -2 < 0 < 1/2. Der arctan wächst streng monoton, deshalb gehört zur größeren Steigung auch der größere Winkel. Negative Steigung heißt negativer Winkel (fallend), Steigung 0 heißt 0° (waagerecht), positive Steigung heißt positiver Winkel (steigend).\n\n**3. Winkel zwischen Sekante und Tangente**\n\nα_s - α_t = 0° - (-63,4°) = **63,4°**\n\n**Check:** Tangente und Normale müssen 90° einschließen: 26,6° - (-63,4°) = 90° ✓. Außerdem ist die Sekante waagerecht, weil die Parabel symmetrisch zur y-Achse ist und -3 und 3 gleich weit von ihr entfernt sind ✓",
+   "coach": [
+    "Alles richtig: die drei Steigungen, die Winkel, die Reihenfolge mit dem Monotonie-Argument und die $63{,}4^\\circ$. Auch dein $90^\\circ$-Check passt.\n\nWeil die Sekante hier waagerecht war, war der Winkel zur Tangente einfach abzulesen. Deshalb noch eine kurze Aufgabe mit schräger Sekante:\n\n> Auf der Kurve $h(x)=\\dfrac{x^2}{2}$ verbindest du die Punkte bei $x=1$ und $x=5$.\n> 1. Berechne den Winkel zwischen dieser Sekante und der Tangente am linken Punkt.\n> 2. Jemand rechnet dafür: „Ich ziehe die Steigungen voneinander ab und nehme davon den arctan.“ Stimmt das? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Punkte:** h(1) = 0,5 und h(5) = 12,5, also A(1 | 0,5) und B(5 | 12,5).\n\n**1. Winkel zwischen Sekante und Tangente**\n\n- **Sekante:** m_s = (12,5 - 0,5) / (5 - 1) = 12/4 = **3**, also α_s = arctan(3) ≈ 71,57°\n- **Tangente in A:** h'(x) = x, also m_t = h'(1) = **1** und α_t = arctan(1) = 45°\n\nWinkel dazwischen: α_s - α_t ≈ 71,57° - 45° = **26,57°**\n\n**2. Stimmt „Steigungen abziehen, dann arctan“?**\n\n**Nein.** Damit käme arctan(3 - 1) = arctan(2) ≈ 63,4° heraus, richtig sind aber etwa 26,6°.\n\nDer Grund ist, dass der arctan nicht linear ist: arctan(3) - arctan(1) ist nicht dasselbe wie arctan(3 - 1). Gleiche Unterschiede in der Steigung bedeuten nicht gleiche Unterschiede im Winkel. Je steiler die Gerade schon ist, desto weniger ändert sich der Winkel, wenn die Steigung um 1 wächst. Von 0 auf 1 sind es 45°, von 1 auf 2 nur noch etwa 18,4° und von 2 auf 3 etwa 8,1°.\n\nMan muss also **erst beide Winkel einzeln berechnen und dann abziehen**.\n\n**Check:** 18,4° + 8,1° = 26,5°, das passt bis auf Rundung zu 26,6° ✓",
+   "coach": [
+    "Beides stimmt: $26{,}57^\\circ$ ist richtig, und du hast klar begründet, warum man erst beide Winkel einzeln berechnen muss. Deine Zahlenreihe $45^\\circ$, $18{,}4^\\circ$, $8{,}1^\\circ$ zeigt das sehr anschaulich.\n\n**Das Lernziel „Sekanten-, Tangenten- und Normalensteigungen mit Steigungswinkeln bestimmen“ ist damit gemeistert und gespeichert.** ✓\n\nAls Nächstes käme **„Tangenten- und Normalengleichungen in einfachen Fällen aufstellen“**. Die Tangentengleichung beherrschst du schon, neu dazu kommt vor allem die Gleichung der Normalen. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6aed5be9-f62f-482a-9b98-4253c3275e6e",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 6
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine gemeisterten Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**.\n\nBis zum nächsten Mal und schöne Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Tangenten- und Normalengleichungen in einfachen Fällen aufstellen**\n\nDie Ausgangsfrage ist: Wie beschreibst du an einem Punkt einer Kurve die Gerade, die ihrer Richtung folgt (**Tangente**), und die Gerade, die senkrecht darauf steht (**Normale**)? Die Ableitung liefert dir dafür die Steigung der Kurve an diesem Punkt.\n\nProbier es direkt aus:\n\n**Zwei Geraden am Scheitel**\n\nGegeben ist $p(x)=x^2-14x+60$. Am Punkt mit $x=7$ soll je eine Gleichung die Richtung der Kurve und die dazu senkrechte Richtung angeben.\n\n1. Bestimme beide Geraden.\n2. Prüfe sie am Kurvenpunkt.\n3. Erkläre kurz in Fachsprache, was die verwendete Steigung über die Kurve an dieser Stelle aussagt.\n\nSchreib deinen Rechenweg oder auch nur deine erste Idee. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest oder irgendwo hängst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f042385e-f772-42db-9c96-f21a792ac5ea"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Punkt:** p(7) = 49 − 98 + 60 = 11, also P(7 | 11).\n\n**Steigung:** p′(x) = 2x − 14, also p′(7) = 0.\n\n**1. Die beiden Geraden**\n- Tangente: y = 0 · (x − 7) + 11, also **y = 11**.\n- Normale: Normalerweise ist die Steigung −1/m, aber bei m = 0 müsste ich durch null teilen. Senkrecht zu einer waagerechten Geraden ist eine senkrechte Gerade durch P, also **x = 7**. Man kann sie nicht in der Form y = mx + b schreiben.\n\n**2. Probe am Punkt**\n- Tangente: Bei x = 7 ist y = 11 = p(7). ✓\n- Normale: P hat den x-Wert 7 und liegt damit auf x = 7. ✓\n- Zur Kontrolle der Berührung: p(x) = (x − 7)² + 11. Die Parabel liegt also nie unter y = 11 und trifft die Gerade nur bei x = 7.\n\n**3. Bedeutung der Steigung**\np′(7) = 0 heißt, dass die momentane Änderungsrate an der Stelle 7 null ist. Die Kurve hat dort eine waagerechte Tangente. Weil es der Scheitel einer nach oben geöffneten Parabel ist, liegt dort ein Tiefpunkt: p′ wechselt das Vorzeichen von − nach +.",
+   "coach": [
+    "Das ist alles richtig. Du hast auch den Sonderfall sauber gelöst: Bei m = 0 funktioniert −1/m nicht, deshalb ist die Normale die senkrechte Gerade x = 7. Die Deutung der Steigung als momentane Änderungsrate passt, und den Tiefpunkt hast du mit dem Vorzeichenwechsel gut begründet.\n\nJetzt fehlt noch der Fall, in dem die Tangente **schräg** verläuft:\n\nGegeben ist $f(x)=\\sqrt{x}$ (mit $x>0$) und die Stelle $x_0=4$.\n\n1. Stelle die Gleichungen der Tangente und der Normale auf.\n2. Deute beide Steigungen: Was sagt die eine über den Graphen aus, und wie hängt die andere mit ihr zusammen?\n3. Wo schneidet die Normale die x-Achse?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Punkt:** f(4) = √4 = 2, also P(4 | 2).\n\n**Steigung:** f(x) = x^(1/2), also f′(x) = 1/(2√x) und f′(4) = 1/4.\n\n**1. Die Gleichungen**\n- Tangente: y = ¼ · (x − 4) + 2, also **y = ¼x + 1**\n- Normale: m_n = −1/(1/4) = −4, also y = −4 · (x − 4) + 2, das ergibt **y = −4x + 18**\n\nProbe bei x = 4: ¼ · 4 + 1 = 2 ✓ und −16 + 18 = 2 ✓\n\n**2. Deutung der Steigungen**\n- f′(4) = ¼ ist die momentane Änderungsrate an der Stelle 4. Der Graph steigt dort: Geht man ein kleines Stück nach rechts, nimmt y ungefähr um ein Viertel davon zu.\n- Die Normalensteigung −4 ist der negative Kehrwert der Tangentensteigung. Es gilt ¼ · (−4) = −1, also stehen die beiden Geraden senkrecht aufeinander. Die −4 ist aber nicht die Änderungsrate von f, sondern gehört nur zur Geraden.\n\n**3. Schnitt der Normale mit der x-Achse**\n0 = −4x + 18, also x = 4,5. Der Schnittpunkt ist **S(4,5 | 0)**.",
+   "coach": [
+    "Alles richtig. Du hast Tangente und Normale bei x₀ = 4 korrekt aufgestellt, geprüft und den Schnittpunkt S(4,5 | 0) richtig berechnet. Besonders gut ist deine Unterscheidung, dass ¼ die Änderungsrate von f ist, während −4 nur zur Normale gehört.\n\nZusammen mit der waagerechten Tangente aus der ersten Aufgabe ist das Ziel **„Tangenten- und Normalengleichungen in einfachen Fällen aufstellen“** aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes käme **„Tangenten- und Normalengleichungen bestimmen“**, mit Anwendungen in einfachen Kontexten. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b43a1e45-f05c-4d78-8453-f6fa677dc24c",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Tangenten- und Normalengleichungen bestimmen**\n\nBisher war die Stelle vorgegeben und du hast daraus die Steigung berechnet. Jetzt drehen wir das um: Die Richtung ist bekannt, und du musst herausfinden, wo die Gerade die Kurve berührt.\n\n**Wo beginnt die Gerade?**\n\nEine Linie auf Millimeterpapier folgt $k(x)=12-\\frac{x^2}{8}$. Eine Tangente an diese Linie soll die Steigung $-2$ haben.\n\n1. Finde den Berührpunkt.\n2. Gib die Tangentengleichung an.\n3. Bestimme, wo die Normale in diesem Punkt die senkrechte Achse schneidet.\n\nSchreib auf, wie du vorgehst. Wenn du beim Ansatz hängst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Die Tangentensteigung ist die Ableitung am Berührpunkt. Ich setze also k′(x) = −2 und löse nach x auf.\n\n**1. Berührpunkt**\nk(x) = 12 − ⅛x², also k′(x) = −¼x.\n−¼x = −2, also x = 8.\nk(8) = 12 − 64/8 = 4, also **B(8 | 4)**.\n\n**2. Tangente**\ny = −2 · (x − 8) + 4, also **y = −2x + 20**\n\n**3. Normale**\nm_n = −1/(−2) = ½\ny = ½ · (x − 8) + 4, also y = ½x.\nFür x = 0 ist y = 0. Die Normale schneidet die senkrechte Achse also **im Ursprung (0 | 0)**.\n\n**Probe:** Die Tangente liefert bei x = 8 den Wert −16 + 20 = 4 ✓, die Normale ½ · 8 = 4 ✓. Außerdem ist −2 · ½ = −1, die Geraden stehen also senkrecht aufeinander. Da k′(x) = −¼x = −2 nur eine Lösung hat, gibt es auch nur diesen einen Berührpunkt.",
+   "coach": [
+    "Alles richtig, auch deine Probe und die Begründung, warum es nur einen Berührpunkt gibt. Dass die Normale durch den Ursprung geht, stimmt ebenfalls.\n\nEin Fall fehlt noch: Diesmal kennst du **weder den Berührpunkt noch die Steigung**, sondern nur einen Punkt neben der Kurve, durch den die Tangente gehen soll.\n\n**Die gespannten Fäden**\n\nAuf einem Bastelbrett verläuft eine gebogene Kante entlang $f(x)=\\frac{x^2}{4}$ (Angaben in cm). Im Punkt $P(3\\mid 2)$ steckt ein Nagel. Von dort sollen gerade Fäden so gespannt werden, dass ihre Geraden die Kante **berühren**.\n\n1. Wie viele solche Geraden gibt es?\n2. Wo berühren sie die Kante?\n3. Wie lauten ihre Gleichungen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Den Berührpunkt kenne ich nicht, also nenne ich ihn B(a | a²/4). Dort ist die Steigung f′(a) = a/2, weil f′(x) = x/2 ist.\n\nDie Tangente in B ist dann\ny = a/2 · (x − a) + a²/4 = (a/2)·x − a²/4.\n\nSie soll durch den Nagel P(3 | 2) gehen, also setze ich ihn ein:\n2 = 3a/2 − a²/4 | · 4\n8 = 6a − a²\na² − 6a + 8 = 0\na = 3 ± √(9 − 8), also **a = 2** oder **a = 4**\n\n**1. Anzahl:** Es gibt **zwei** solche Geraden, weil die quadratische Gleichung zwei Lösungen hat.\n\n**2. Berührpunkte:** f(2) = 1 und f(4) = 4, also **B₁(2 | 1)** und **B₂(4 | 4)**.\n\n**3. Gleichungen:**\n- a = 2: Steigung 1, also **y = x − 1**\n- a = 4: Steigung 2, also **y = 2x − 4**\n\n**Probe:**\n- Durch P: 3 − 1 = 2 ✓ und 6 − 4 = 2 ✓\n- Berührung: x²/4 = x − 1 ergibt (x − 2)² = 0, und x²/4 = 2x − 4 ergibt (x − 4)² = 0. Beide haben jeweils nur eine doppelte Lösung ✓\n\nP ist dabei nicht der Berührpunkt. Er liegt unterhalb der Kante, denn f(3) = 2,25 > 2. Deshalb durfte ich f′(3) nicht als Steigung nehmen.",
+   "coach": [
+    "Alles richtig. Du hast den unbekannten Berührpunkt als Variable angesetzt, beide Tangenten gefunden und die Berührung über die doppelte Lösung geprüft. Dein Hinweis, dass f′(3) hier nicht die gesuchte Steigung ist, trifft genau die typische Falle.\n\n**„Tangenten- und Normalengleichungen bestimmen“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes käme **„Schnittwinkel zwischen Funktionsgraphen deuten“**: unter welchem Winkel sich zwei Kurven kreuzen. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f042385e-f772-42db-9c96-f21a792ac5ea",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Schnittwinkel zwischen Funktionsgraphen deuten**\n\nZwei Kurven haben eigentlich keine geraden Schenkel, zwischen denen man einen Winkel messen könnte. Trotzdem kann man sagen, unter welchem Winkel sie sich kreuzen. Deine Tangenten helfen dabei.\n\n**Zwei Bögen mit gemeinsamer Stelle**\n\nGegeben sind $u(x)=\\frac{x^2}{2}$ und $v(x)=\\frac{x^2}{2}-3x+9$, mit gleichem Maßstab auf beiden Achsen.\n\n1. Bestimme den Schnittpunkt der beiden Graphen.\n2. Bestimme den Schnittwinkel. Du darfst $\\arctan(3)\\approx 71{,}6^\\circ$ benutzen.\n3. Erkläre in eigenen Worten, was dieser Winkel geometrisch bedeutet.\n\nProbier es mit deiner eigenen Idee. Wenn du erst eine Erklärung zum Winkel zwischen zwei Kurven möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Schnittpunkt:** u(x) = v(x) setzen:\nx²/2 = x²/2 − 3x + 9, also 3x = 9 und x = 3.\nu(3) = 4,5 und v(3) = 4,5 − 9 + 9 = 4,5, also **S(3 | 4,5)**.\n\n**Schnittwinkel:** Ich nehme die Tangenten beider Graphen in S.\n- u′(x) = x, also m₁ = u′(3) = 3\n- v′(x) = x − 3, also m₂ = v′(3) = 0\n\nDie Tangente an v ist waagerecht (y = 4,5). Deshalb ist der Winkel zwischen den Tangenten einfach der Steigungswinkel der Tangente an u:\ntan α = 3, also **α = arctan(3) ≈ 71,6°**.\n\n**Bedeutung:** Der Schnittwinkel der Graphen ist der Winkel zwischen ihren Tangenten im Schnittpunkt. Wenn man sehr nah an S heranzoomt, sehen beide Kurven fast wie Geraden aus, und diese kreuzen sich unter etwa 71,6°. Auf der anderen Seite entsteht der Nebenwinkel von 108,4°. Als Schnittwinkel gibt man den kleineren an.\n\nDer gleiche Maßstab auf beiden Achsen ist wichtig, weil sonst der gezeichnete Winkel verzerrt wäre.",
+   "coach": [
+    "Alles richtig. Du hast beide Steigungen an derselben Stelle genommen, den kleineren Winkel gewählt und die Bedeutung mit dem Heranzoomen gut erklärt.\n\nHier war eine Tangente waagerecht, deshalb konntest du den Winkel direkt ablesen. Jetzt kommen die Fälle, in denen das nicht so einfach geht. Gegeben ist $f(x)=x^2-3$, wieder mit gleichem Maßstab auf beiden Achsen.\n\n1. **Zwei schräge Tangenten:** Der Graph von f und die Gerade $g(x)=-2x$ schneiden sich unter anderem bei $x=1$. Wie groß ist dort der Schnittwinkel? Du darfst $\\arctan(2)\\approx 63{,}4^\\circ$ benutzen.\n2. **Ohne Winkelrechnung:** Schneidet die Gerade $k(x)=-\\frac{x}{2}-\\frac{3}{2}$ den Graphen von f bei $x=1$ rechtwinklig? Begründe.\n3. **Sonderfall:** Unter welchem Winkel kreuzt die senkrechte Gerade $x=0$ den Graphen von f? Kannst du hier genauso begründen wie in Teil 2?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwei schräge Tangenten**\nGemeinsamer Punkt: f(1) = −2 und g(1) = −2, also S(1 | −2).\nSteigungen: f′(x) = 2x, also m₁ = f′(1) = 2, und m₂ = −2.\nSteigungswinkel: α₁ = arctan(2) ≈ 63,4° und α₂ = arctan(−2) ≈ −63,4°.\nDer Unterschied ist 126,9°. Als Schnittwinkel nehme ich den kleineren Nebenwinkel: **γ = 180° − 126,9° ≈ 53,1°**.\nKontrolle: tan γ = |(m₁ − m₂)/(1 + m₁·m₂)| = |4/(−3)| = 4/3, also γ ≈ 53,1° ✓\n\n**2. Ohne Winkelrechnung**\nk(1) = −½ − 3/2 = −2 = f(1), die Gerade geht also wirklich durch S.\nDie Steigungen sind f′(1) = 2 und m_k = −½, und es gilt 2 · (−½) = −1.\n**Ja, sie schneiden sich rechtwinklig.** k ist die Normale von f in S.\n\n**3. Sonderfall x = 0**\nSchnittpunkt ist (0 | −3). Wegen f′(0) = 0 ist die Tangente dort waagerecht (y = −3). Die Gerade x = 0 ist senkrecht, also beträgt der Winkel **90°**.\nGenauso wie in Teil 2 kann ich aber nicht begründen: Die senkrechte Gerade hat keine Steigung, deshalb kann ich das Produkt m₁ · m₂ = −1 nicht bilden. Ich argumentiere hier direkt damit, dass eine waagerechte und eine senkrechte Gerade senkrecht aufeinander stehen.",
+   "coach": [
+    "Alles richtig, in allen drei Teilen:\n\n- **Schräge Tangenten:** Du hast von 126,9° den Nebenwinkel genommen, also 53,1°, und das mit der Formel gegengeprüft.\n- **Rechtwinkligkeit:** Du hast zuerst geprüft, dass k wirklich durch S geht, und dann das Steigungsprodukt −1 benutzt.\n- **Sonderfall:** Du hast richtig erkannt, dass es für die senkrechte Gerade keine Steigung gibt und du geometrisch argumentieren musst.\n\n**„Schnittwinkel zwischen Funktionsgraphen deuten“** ist damit aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes käme eine **Prüfungsaufgabe: „Die Kreuzung im Stickmuster“** (12 Punkte). Sie läuft wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal, bearbeitest sie ohne Hilfen und gibst einmal vollständig ab. Danach bewerte ich sie. Ein Taschenrechner ist erlaubt.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "56b4acb5-6024-573f-9890-35fbd21ee343",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Kreuzung im Stickmuster**\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab. Ein Taschenrechner ist erlaubt.\n\n---\n\nAuf einem Stickmuster sind beide Achsen in Zentimetern gleich skaliert. Nach rechts wächst $x$, nach oben $y$. Von der gebogenen Linie $f(x)=(x-5)^2/2+6$ zeigt das Muster den Ausschnitt $5\\le x\\le9$. Winkel werden von der positiven waagerechten Achse zur nach rechts weisenden Geraden gemessen. Ein Taschenrechner ist erlaubt.\n\n**A.** Ein straffer gerader Faden verbindet Anfang und Ende der Linie. Laut Entwurf zeigt er am rechten Ende in dieselbe Richtung wie die Kurve. Prüfe die Aussage und gib an, um welchen Winkel der Faden dort für die Kurvenrichtung gedreht werden müsste. Welchen Steigungswinkel hat dort die Normale?\n\n**B.** Am rechten Endpunkt werden zwei gerade Fäden angelegt. Einer läuft in Kurvenrichtung weiter, der andere rechtwinklig dazu. Schreibe ihre Gleichungen auf und bestimme damit die beiden Höhen, die auf dem Rand bei $x=13$ markiert werden müssen. Ordne die höhere Marke ihrem Faden zu.\n\n**C.** Ein weiterer Faden soll die Kurve rechtwinklig treffen. Nach rechts fällt er auf drei Zentimetern um einen Zentimeter. Im Entwurf steht dafür der Ansatz $f'(x)=-\\frac13$. Beurteile den Ansatz und bestimme, wo genau der Stich durch die Kurve gehen muss. Gib zur Kontrolle die Gleichung der Tangente an diesem Stich an.\n\n**D.** Eine zweite gebogene Linie folgt $g(x)=(x-8)^2/4+31/4$ im selben Bereich. Im Muster steht „rechtwinklige Kreuzung“. Entscheide, ob die Beschriftung stimmt, und belege das am tatsächlichen Kreuzungspunkt. Welche Lösung für die waagerechte Koordinate liegt außerhalb des Musters?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Faden vom Anfang zum Ende**\n\nf(5) = 6 und f(9) = 16/2 + 6 = 14, also Anfang A(5 | 6) und Ende E(9 | 14).\n\n- Fadensteigung: m = (14 − 6)/(9 − 5) = 2\n- Kurvensteigung am Ende: f′(x) = x − 5, also f′(9) = 4\n\n**Die Aussage ist falsch**, weil 2 ≠ 4 ist. Der Faden gibt nur die mittlere Änderungsrate an, nicht die momentane am Ende.\n\nDie Richtungswinkel sind arctan(2) ≈ 63,43° und arctan(4) ≈ 75,96°. Der Faden müsste also um etwa **12,5° gegen den Uhrzeigersinn** (nach oben) gedreht werden.\n\nDie Normale hat die Steigung −1/4, ihr Steigungswinkel ist arctan(−¼) ≈ **−14,0°** (sie fällt nach rechts).\n\n**B. Zwei Fäden am rechten Endpunkt**\n\n- In Kurvenrichtung (Tangente): y = 4(x − 9) + 14, also **y = 4x − 22**\n- Rechtwinklig dazu (Normale): y = −¼(x − 9) + 14, also **y = −¼x + 65/4**\n\nBei x = 13:\n- Tangente: y = 52 − 22 = **30**\n- Normale: y = −13/4 + 65/4 = **13**\n\nDie **höhere Marke bei 30 cm gehört zum Tangentenfaden**, die Marke bei 13 cm zum Normalenfaden.\n\n**C. Rechtwinkliger Faden**\n\nDer Faden hat die Steigung −1/3. Der Ansatz f′(x) = −1/3 ist **falsch**: Damit würde man eine Stelle suchen, an der die Kurve parallel zum Faden läuft. Für einen rechten Winkel muss gelten:\n\nf′(x) · (−1/3) = −1, also f′(x) = 3\n\nx − 5 = 3, also x = 8. Das liegt im Ausschnitt 5 ≤ x ≤ 9.\nf(8) = 9/2 + 6 = 10,5. Der Stich muss durch **(8 | 10,5)** gehen.\n\nTangente dort: y = 3(x − 8) + 10,5, also **y = 3x − 13,5**.\nProbe: 3 · (−1/3) = −1 ✓\n\n**D. Zweite Linie**\n\nf(x) = g(x):\n(x − 5)²/2 + 6 = (x − 8)²/4 + 31/4 | · 4\n2x² − 20x + 74 = x² − 16x + 95\nx² − 4x − 21 = 0\nx = 2 ± 5, also x = 7 oder x = −3\n\n**x = −3 liegt außerhalb des Musters.** Der Kreuzungspunkt ist bei x = 7: f(7) = 8 und g(7) = 1/4 + 31/4 = 8, also K(7 | 8).\n\nSteigungen: f′(7) = 2 und g′(x) = (x − 8)/2, also g′(7) = −1/2.\n\nEs gilt 2 · (−1/2) = −1. **Die Beschriftung „rechtwinklige Kreuzung“ stimmt.**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Aufgabe ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Fadensteigung 2 und Kurvensteigung 4 verglichen, die Drehung von rund 12,5° und den Normalenwinkel von etwa −14,0° richtig bestimmt |\n| **B** | 3 / 3 | Beide Geraden durch den Endpunkt (9 \\| 14), die Marken 30 cm und 13 cm richtig zugeordnet |\n| **C** | 3 / 3 | Den Ansatz mit richtiger Begründung verworfen, den Stich (8 \\| 10,5) und die Tangente y = 3x − 13,5 bestimmt |\n| **D** | 3 / 3 | Kreuzung (7 \\| 8) gefunden, den rechten Winkel dort mit beiden Steigungen belegt und x = −3 ausgeschlossen |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen damit überein. Bei C ergänzt sie einen Punkt: Der falsche Ansatz f′(x) = −⅓ führt auf x = 14/3, also sogar aus dem Ausschnitt heraus. Für die Punkte war das nicht nötig.\n\nAls Nächstes käme **„Tangenten als lineare Approximationen nutzen“**: wie gut man mit einer Tangente Funktionswerte in der Nähe schätzen kann. Ist es okay, damit weiterzumachen, oder möchtest du erst noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+      "expectedStateVersion": 53,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 11.2
+   }
+  }
+ ]
+}

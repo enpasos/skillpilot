@@ -1,0 +1,914 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "c9f3a6ea-6ddf-5589-bda6-83e1eac8ad40",
+ "label": "entangled-pairs-and-local-models",
+ "title": "Verschränkte Paare und lokale Modelle",
+ "taskId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+ "contentSha256": "sha256:b91b09dee228c5c4c657542e1c324cb1c82e785355553ebd614578bcaa6665f7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:221758bef1f06b68a115fda6e1c660808142fbb81a74625e7ce12cbce33d6c7e",
+   "sha256": "sha256:db38a89d7e4bb5427898b23e62e0328ff4f777b32d72a94e51478f420732b6d4",
+   "bytes": 409939,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 83,
+   "firstGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 82
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+     "completed": true,
+     "turn": 88,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 85,
+   "conversation": 13,
+   "stoppedAtGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 86,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 30,
+    "maxPoints": 30,
+    "passingPoints": 25.5,
+    "taskRevision": "sha256:997a9f7be6b1a99a82402f5daf04d4397f49b7af2a936f7ab11d85e517a05731",
+    "rubricRevision": "sha256:f3f1c2907f0f03e16759c79a0c73d03b4831a6ff7072755615d27f861f070983",
+    "fingerprint": "sha256:d4b48b4bb5bcf17670deb65f78ac91b8207bd63ec939605a51308e7bfaab6977",
+    "passedAt": "2026-12-25T18:59:00.277409Z"
+   },
+   "earnedPoints": 30,
+   "maxPoints": 30,
+   "passingPoints": 25.5,
+   "presentedInTurn": 90,
+   "taskCoverage": 1,
+   "handedInTurn": 91,
+   "evaluatedInTurn": 91,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 91,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 30,
+   "savedInTurn": 91,
+   "receipt": {
+    "earnedPoints": 30,
+    "maxPoints": 30,
+    "passingPoints": 25.5,
+    "taskRevision": "sha256:997a9f7be6b1a99a82402f5daf04d4397f49b7af2a936f7ab11d85e517a05731",
+    "rubricRevision": "sha256:f3f1c2907f0f03e16759c79a0c73d03b4831a6ff7072755615d27f861f070983",
+    "fingerprint": "sha256:d4b48b4bb5bcf17670deb65f78ac91b8207bd63ec939605a51308e7bfaab6977",
+    "passedAt": "2026-12-25T18:59:00.277409Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+   "toTitle": "Emission, Absorption und Linienspektren",
+   "to": {
+    "block": "spectral-lines-of-hydrogen",
+    "unitId": "a004c664-8c3c-52e6-b7c8-f9050e04f8cf"
+   },
+   "turn": 92,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 82,
+   "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 90,
+   "goalId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 92,
+   "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:57:05.689Z",
+   "endedAt": "2026-12-25T18:57:34.594Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:57:35.363Z",
+   "endedAt": "2026-12-25T18:59:17.570Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b9fcbad4-a855-54b7-8017-4caac1e2ffb7": "Gemeinsame Messergebnisse verschränkter Paare mit lokalen Modellen vergleichen",
+  "528c6dca-bf5f-51c5-990e-ed3cd2c7d446": "Gemeinsame Ergebnisse aus vier Einstellungspaaren auswerten",
+  "904670af-8e4c-543e-bc9b-e6248d87a10d": "Emission, Absorption und Linienspektren",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "d7244ce4-5409-58d1-a1b4-bfae35f391e1": "Energieniveaus des Wasserstoffatoms"
+ },
+ "cost": {
+  "coachUsd": 0.5426,
+  "learnerUsd": 0.0745,
+  "totalUsd": 0.6171
+ },
+ "startedAt": "2026-12-25T18:57:05.689Z",
+ "finishedAt": "2026-12-25T18:59:17.570Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gemeinsame Messergebnisse verschränkter Paare mit lokalen Modellen vergleichen\n\nDie Leitfrage: Eine Quelle schickt je ein Teilchen an zwei weit entfernte Stationen. Die Ergebnisse passen auffällig zusammen. **Haben die Teilchen ihre Antworten von der Quelle mitbekommen, oder lässt sich das so nicht erklären?**\n\n**Das Werkzeug dafür**\n\n- Jede Station wählt unabhängig zwischen den Einstellungen 0 und 1. „01“ heißt: links 0, rechts 1.\n- Für jedes Einstellungspaar bildet man \\(E\\) = Anteil gleicher Ergebnisse − Anteil verschiedener Ergebnisse.\n- **Lokales Modell** heißt: Die Teilchen können von der Quelle gemeinsame Vorgaben mitbekommen, aber keine Station erfährt, was an der anderen eingestellt oder gemessen wird.\n- **Vergleichsregel:** Für jedes solche Modell liegt \\(S = E_{00}+E_{01}+E_{10}-E_{11}\\) zwischen \\(-2\\) und \\(+2\\).\n\n**Erste Aufgabe: Der Vergleich bleibt innerhalb der Grenze**\n\nZwei getrennte Stationen registrieren Stern oder Ring. Alle Paare zählen, die Einstellungen werden unabhängig voneinander und von der Quelle gewählt, ohne Austausch zwischen den Stationen. Die exakten Anteile gleicher Zeichen sind:\n\n| Einstellungen | 00 | 01 | 10 | 11 |\n|---|---:|---:|---:|---:|\n| Anteil gleich | 9/12 | 7/12 | 8/12 | 5/12 |\n\n1. Bestimme die Anteile verschiedener Zeichen und die vier Werte \\(E\\).\n2. Berechne \\(S\\).\n3. Was folgt aus dem Vergleich mit der lokalen Grenze, und was bleibt offen?\n\nWenn dir die Idee hinter der Vergleichsregel noch unklar ist, erkläre ich sie dir gern vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "904670af-8e4c-543e-bc9b-e6248d87a10d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gemeinsame Messergebnisse verschränkter Paare mit lokalen Modellen vergleichen\n\n**Die Frage dahinter:** Verschränkte Paare liefern auffällig gut zusammenpassende Ergebnisse. Könnte das nicht einfach daran liegen, dass die Quelle beiden Teilchen vorher etwas „mitgibt“? Am Ende sollst du prüfen können, wann so eine Erklärung reicht und wann nicht.\n\n**Der Aufbau:**\n- Eine Quelle schickt je ein Objekt an eine linke und eine rechte Station, die räumlich getrennt sind.\n- Jede Station zeigt als Ergebnis **Kreis** oder **Quadrat**.\n- In einem **lokalen Modell** kann die Quelle beiden Objekten etwas mitgeben. Jede Station reagiert aber nur auf das, was bei ihr ankommt, und auf ihre eigene Einstellung. Von der anderen Station erfährt sie nichts.\n\n**Deine erste Aufgabe:** Beide Stationen stehen fest auf Einstellung 0. In jeder Runde kommt **Verschiedenes** heraus: links Kreis und rechts Quadrat, oder umgekehrt. Jede Station zeigt dabei über viele Runden mal Kreis, mal Quadrat.\n\nWie könnte eine lokale Quelle das zustande bringen? Und was folgt daraus: Beweisen diese Ergebnisse allein schon, dass die Paare verschränkt sind?\n\nSchreib einfach deine erste Idee auf, oder sag mir, wenn ich es erst an einem Beispiel erklären soll. Falls du an diesem Lernziel schon früher gearbeitet hast, nenn mir kurz, was du dabei schon gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "904670af-8e4c-543e-bc9b-e6248d87a10d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Quelle legt für jedes Paar vorher fest, wer was zeigt. Sie würfelt, ob links „Kreis“ und rechts „Quadrat“ mitgegeben wird oder umgekehrt, und jede Station zeigt dann einfach an, was ankommt. So kommt immer Verschiedenes heraus, und jede Seite sieht trotzdem zufällig mal Kreis, mal Quadrat.\n\nDeshalb beweisen diese Ergebnisse allein noch nicht, dass die Paare verschränkt sind, weil ein lokales Modell sie genauso erklären kann.",
+   "coach": [
+    "Genau, das ist ein vollständiges lokales Modell. Die Quelle würfelt, gibt beiden Objekten eine feste, entgegengesetzte Antwort mit, und keine Station muss etwas von der anderen wissen. Dein Schluss stimmt auch: Ein solches Muster an **einem** Einstellungspaar schließt lokale Modelle nicht aus.\n\n**Jetzt mit vier Einstellungspaaren.** Jede Station wählt nun zwischen Einstellung 0 und 1, unabhängig von der anderen und von der Quelle. Alle Paare werden erfasst, und die Stationen tauschen sich nicht aus.\n\n**Die Vergleichsregel:**\n- Für jedes Einstellungspaar ist E = Anteil gleicher minus Anteil verschiedener Ergebnisse.\n- Daraus bildest du S = E₀₀ + E₀₁ + E₁₀ − E₁₁.\n- Lokale Modelle mit gemeinsamer Quelle schaffen nur −2 ≤ S ≤ 2.\n\n**Die Daten** sind exakte Chancen, angegeben in Vierzigsteln. K heißt Kreis, Q Quadrat, das erste Zeichen stammt von links.\n\n| Einstellungen links/rechts | KK | KQ | QK | QQ |\n|---|---:|---:|---:|---:|\n| 00 | 17 | 3 | 3 | 17 |\n| 01 | 16 | 4 | 4 | 16 |\n| 10 | 17 | 3 | 3 | 17 |\n| 11 | 4 | 16 | 16 | 4 |\n\n**Deine Aufgabe:**\n1. Bestimme für alle vier Einstellungspaare die Anteile gleicher und verschiedener Ergebnisse und daraus E.\n2. Berechne S. Kann ein lokales Modell mit gemeinsamer Quelle das **gesamte** Muster erklären? Begründe.\n3. Jemand sagt: „Die Quelle muss nur geschickter würfeln, welche Antworten sie mitgibt.“ Was entgegnest du?\n\nFür Teil 3 darfst du gern erst nachfragen, woher die Grenze 2 kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gemeinsame Messergebnisse verschränkter Paare mit lokalen Modellen vergleichen\n\n**Die Frage dahinter:** Eine Quelle schickt Teilchenpaare an zwei getrennte Stationen. Haben die Teilchen ihre Antworten schon als „Liste“ im Gepäck, oder lässt sich das Messmuster so nicht erklären?\n\n**Das Werkzeug:**\n- Für jedes Einstellungspaar ist E = Anteil gleicher Ergebnisse − Anteil verschiedener Ergebnisse.\n- Daraus bildet man S = E₀₀ + E₀₁ + E₁₀ − E₁₁.\n- Lokale Modelle mit gemeinsamer Quelle liefern immer −2 ≤ S ≤ 2.\n\n**Deine Aufgabe**\n\nZwei getrennte Stationen registrieren Stern oder Ring. Alle Paare zählen. Die Einstellungen werden unabhängig voneinander und von der Quelle gewählt, ohne Austausch zwischen den Stationen. Die exakten Anteile gleicher Zeichen sind:\n\n| Einstellungspaar | 00 | 01 | 10 | 11 |\n|---|---|---|---|---|\n| Anteil gleich | 9/12 | 7/12 | 8/12 | 5/12 |\n\n1. Bestimme die Anteile verschiedener Zeichen und die vier Differenzen E.\n2. Berechne S.\n3. Was folgt aus dem Vergleich mit der lokalen Grenze, und was bleibt offen? Begründe.\n\nRechne gern direkt los und schreib deinen Gedankengang dazu. Wenn dir noch unklar ist, woher die Grenze 2 kommt, frag einfach, dann erkläre ich es dir zuerst an einem Beispiel.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "904670af-8e4c-543e-bc9b-e6248d87a10d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe dieses Ziel noch nicht bearbeitet, also rechne ich direkt.\n\n**1. Anteile verschieden und E**\nVerschieden = 1 − gleich, und E = gleich − verschieden.\n\n| Paar | gleich | verschieden | E |\n|---|---|---|---|\n| 00 | 9/12 | 3/12 | 6/12 |\n| 01 | 7/12 | 5/12 | 2/12 |\n| 10 | 8/12 | 4/12 | 4/12 |\n| 11 | 5/12 | 7/12 | −2/12 |\n\n**2. S**\nS = E₀₀ + E₀₁ + E₁₀ − E₁₁ = (6 + 2 + 4 − (−2))/12 = 14/12 = 7/6 ≈ 1,17\n\nKurze Probe: Jedes E liegt zwischen −1 und 1, das passt.\n\n**3. Folgerung**\nS ≈ 1,17 liegt zwischen −2 und 2. Die lokale Grenze ist also nicht verletzt, und diese Daten widerlegen die Idee mit der „Liste im Gepäck“ nicht.\n\nOffen bleibt, ob es wirklich so eine Liste gibt. Die Grenze gilt für alle lokalen Modelle, aber sie einzuhalten beweist nicht, dass die Quelle so arbeitet. Auch eine Quelle mit verschränkten Teilchen könnte bei ungünstig gewählten Einstellungen unter 2 bleiben. Aus den Daten kann ich deshalb weder „nicht verschränkt“ noch „lokal erklärt“ sicher schließen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Anteile, Vorzeichen (auch das doppelte Minus bei E₁₁) und S = 7/6 stimmen. Auch deine Folgerung ist sauber: Der Test schließt lokale Modelle hier nicht aus, und das Einhalten der Grenze beweist nicht, dass die Quelle wirklich so arbeitet.\n\nEin Baustein des Lernziels fehlt noch, deshalb eine kurze zweite Aufgabe:\n\n**Nur ein Einstellungspaar**\n\nBeide Stationen messen immer mit demselben festen Einstellungspaar. In jeder Runde zeigen sie **entgegengesetzte** Zeichen: einmal Stern und einmal Ring. Jede einzelne Station sieht dabei auf lange Sicht in der Hälfte der Runden Stern und in der anderen Hälfte Ring.\n\nJemand sagt: *„Das geht nur, wenn eine Messung die andere sofort beeinflusst.“*\n\nWiderlege das: Beschreibe eine lokale Quelle, die genau dieses Muster erzeugt. Was schickt sie los, was tut jede Station, und warum muss dabei keine Station etwas von der anderen erfahren?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lokale Quelle:** Vor jeder Runde wirft die Quelle eine faire Münze.\n\n- **Kopf:** Sie schickt an Station A ein Teilchen mit dem Zettel „Stern“ und an Station B eines mit „Ring“.\n- **Zahl:** Sie schickt an A „Ring“ und an B „Stern“.\n\nJede Station liest nur den Zettel ihres eigenen Teilchens und zeigt das an.\n\n**Prüfung des Musters:**\n- In beiden Münzfällen stehen auf den Zetteln verschiedene Zeichen, also sind die Ergebnisse in jeder Runde entgegengesetzt (E = 0 − 1 = −1).\n- A sieht Stern bei Kopf und Ring bei Zahl, also je zur Hälfte. Bei B ist es umgekehrt, ebenfalls je zur Hälfte.\n\n**Warum keine Station etwas von der anderen erfahren muss:** Die Zusammengehörigkeit wird schon an der Quelle festgelegt, bevor die Teilchen getrennt werden. Jede Station braucht nur ihren eigenen Zettel. Wenn ich bei A „Stern“ sehe, weiß ich zwar sofort, dass B „Ring“ hat, aber ich erfahre damit nur etwas, das vorher schon feststand. An B wird dadurch nichts verändert. Das ist wie bei zwei Handschuhen, die getrennt verschickt werden.\n\nDie Behauptung ist damit widerlegt: Perfekt entgegengesetzte Ergebnisse bei *einem* festen Einstellungspaar beweisen keine sofortige Beeinflussung. Um lokale Modelle auf die Probe zu stellen, braucht man mehrere Einstellungspaare wie beim S-Test. Mein Modell sagt nur etwas über dieses eine Paar und nicht darüber, was bei anderen Einstellungen passieren würde.",
+   "coach": [
+    "**Sehr gut, damit hast du das Lernziel gemeistert, und es ist gespeichert.**\n\n- **Vier Einstellungspaare:** Du hast die Anteile und die vier E-Werte richtig bestimmt und S = 7/6 mit der Grenze verglichen. Du hast auch richtig gesagt, was dabei offen bleibt.\n- **Ein Einstellungspaar:** Deine Münzquelle erzeugt in jeder Runde entgegengesetzte Zeichen und an jeder Station halb Stern, halb Ring. Entscheidend ist dein Argument, dass alles schon an der Quelle festgelegt wird und das Ablesen an A nichts an B verändert.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme die Abschlussaufgabe **„Gemeinsame Ergebnisse aus vier Einstellungspaaren auswerten“**, eine Prüfungsaufgabe, die du ohne Hilfen bearbeitest.\n\nIst es okay, mit der Lernkarte weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "528c6dca-bf5f-51c5-990e-ed3cd2c7d446"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet: **1 Karte** ist heute fällig. Beantworte sie direkt in der Kartenansicht und bewerte dich dort.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit der Abschlussaufgabe **„Gemeinsame Ergebnisse aus vier Einstellungspaaren auswerten“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 64,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gemeinsame Ergebnisse aus vier Einstellungspaaren auswerten\n\nDas ist eine **Prüfungsaufgabe mit maximal 30 BE**. Bearbeite alle drei Teile selbstständig und gib sie zusammen in einer Abgabe ab. Vorher prüfe und kommentiere ich nichts.\n\n---\n\nVon einer Quelle gelangen Paare zu zwei räumlich getrennten Stationen A und B. In jeder Runde werden die beiden Einstellungen mit voneinander unabhängigen Zufallswahlen festgelegt. Das Einstellungspaar ist insgesamt unabhängig vom Zustand der Quelle. Jede Station registriert ein Zeichen. Zwischen der Wahl und der Registrierung tauschen die Stationen keine Signale aus. Alle Paare werden registriert.\n\nDie Tabelle gibt exakte Modellwahrscheinlichkeiten in Einheiten von 1/20 an. Die Spalten nennen zuerst das Zeichen an A, dann an B.\n\n| (A, B) | (+,+) | (+,−) | (−,+) | (−,−) |\n|---|---:|---:|---:|---:|\n| (a₀, b₀) | 8 | 2 | 2 | 8 |\n| (a₀, b₁) | 8 | 2 | 2 | 8 |\n| (a₁, b₀) | 8 | 2 | 2 | 8 |\n| (a₁, b₁) | 2 | 8 | 8 | 2 |\n\n**1.** Bestimme für jedes Einstellungspaar die Anteile gleicher und verschiedener Zeichen sowie ihre Differenz E = P(gleich) − P(verschieden). Zeige an mindestens einer Zeile, welche Ergebnisse du für jeden der beiden Anteile zusammenfasst. **(10 BE)**\n\n**2.** In der betrachteten lokalen Modellfamilie kann eine gemeinsame Ursache an der Quelle die Ergebnisse beider Seiten beeinflussen. Bei gegebener gemeinsamer Ursache hängt die Ergebnisregel jeder Station nur von ihrer eigenen Einstellung ab; zusätzliche lokale Zufallseinflüsse sind voneinander unabhängig. Unter den Versuchsbedingungen gilt für diese Modelle\n\nS = |E₀₀ + E₀₁ + E₁₀ − E₁₁| ≤ 2.\n\nDie Indizes bezeichnen die beiden Einstellungen. Berechne S und entscheide mit Begründung, was das Ergebnis über die Modellfamilie aussagt. **(10 BE)**\n\n**3.** Ein zweiter Versuch verwendet nur ein festes Einstellungspaar. Die Zeichen sind in jeder Runde entgegengesetzt. Beschreibe eine lokale Vorbereitung, die das leistet. Welche Aussage über lokale Modelle erlaubt diese eine Beobachtung? Begründe deine Antwort. **(10 BE)**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "528c6dca-bf5f-51c5-990e-ed3cd2c7d446"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "904670af-8e4c-543e-bc9b-e6248d87a10d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Anteile und E**\n\n„Gleich“ fasse ich aus (+,+) und (−,−) zusammen, „verschieden“ aus (+,−) und (−,+).\n\nBeispiel Zeile (a₀, b₀):\n- P(gleich) = 8/20 + 8/20 = 16/20\n- P(verschieden) = 2/20 + 2/20 = 4/20\n- E = 16/20 − 4/20 = 12/20 = 3/5\n\n| Paar | P(gleich) | P(verschieden) | E |\n|---|---|---|---|\n| (a₀, b₀) | 16/20 | 4/20 | +3/5 |\n| (a₀, b₁) | 16/20 | 4/20 | +3/5 |\n| (a₁, b₀) | 16/20 | 4/20 | +3/5 |\n| (a₁, b₁) | 4/20 | 16/20 | −3/5 |\n\nProbe: In jeder Zeile ist gleich + verschieden = 20/20.\n\n**Teil 2: S und Folgerung**\n\nS = |3/5 + 3/5 + 3/5 − (−3/5)| = 12/5 = 2,4\n\n2,4 > 2, die Grenze ist also verletzt. Kein Modell der betrachteten lokalen Familie kann alle vier Zeilen gleichzeitig erzeugen. Das gilt auch dann, wenn die Quelle eine gemeinsame Ursache mitschickt und die Stationen zusätzlich lokal würfeln.\n\nBegründung: Unter den genannten Bedingungen (Einstellungen unabhängig von der Quelle, kein Signalaustausch, alle Paare gezählt) muss jedes Modell der Familie S ≤ 2 liefern.\n\nGrenzen der Aussage:\n- Daraus folgt nicht, dass eine Station der anderen ein Signal schickt. In jeder Zeile sieht jede Station für sich + und − je mit 10/20, egal was die andere einstellt. Man kann damit also keine Nachricht übertragen.\n- Der Schluss hängt an den Voraussetzungen. Die Tabelle sagt auch nicht, welche andere Erklärung die richtige ist. Die Quantenphysik mit verschränkten Paaren kann solche Werte liefern.\n- Es sind exakte Modellwahrscheinlichkeiten. Bei einem echten Experiment müsste man noch die statistische Unsicherheit beachten.\n\n**Teil 3: Ein festes Einstellungspaar**\n\nVorbereitung: Die Quelle wirft in jeder Runde eine faire Münze.\n- Bei Kopf bekommt A den Zettel „+“ und B den Zettel „−“.\n- Bei Zahl bekommt A „−“ und B „+“.\n\nJede Station zeigt nur an, was auf ihrem eigenen Zettel steht. Die Ergebnisse sind dann in jeder Runde entgegengesetzt, also E = −1. Das ist lokal, weil alles an der gemeinsamen Quelle festgelegt wird und keine Station etwas von der anderen wissen muss.\n\nAussage: Diese eine Beobachtung lässt sich mit einem lokalen Modell erklären. Sie schließt lokale Modelle also nicht aus und beweist keine gegenseitige Beeinflussung. Sie beweist aber auch nicht, dass die Quelle wirklich mit solchen Zetteln arbeitet. Über andere Einstellungen sagt sie nichts, und S lässt sich aus nur einem Einstellungspaar nicht bestimmen. Dafür braucht man alle vier.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 30 von 30 BE.** Damit ist die Prüfungsaufgabe gemeistert und gespeichert.\n\n| Teil | Leistung | BE |\n|---|---|---:|\n| 1 | Zeichenpaare richtig zusammengefasst, Anteile für alle vier Zeilen | 5/5 |\n| 1 | E für alle vier Zeilen mit richtigem Vorzeichen | 5/5 |\n| 2 | S = 2,4 berechnet und mit der Grenze 2 verglichen | 5/5 |\n| 2 | Folgerung: Kein Modell der Familie erzeugt alle vier Verteilungen zugleich | 5/5 |\n| 3 | Lokale Vorbereitung mit Münze und Zetteln | 5/5 |\n| 3 | Begründung: Ein festes Einstellungspaar schließt lokale Modelle nicht aus | 5/5 |\n\n**Vergleich mit der Musterlösung:** Du kommst auf dieselben Werte (E = 0,6 dreimal, −0,6 einmal, S = 2,4) und auf dieselbe Münzidee. Besonders gut sind deine Grenzen der Aussage: Die Verletzung bedeutet keine Signalübertragung, und bei echten Messdaten müsste man die statistische Unsicherheit berücksichtigen.\n\nAls nächstes Thema schlage ich **„Emission, Absorption und Linienspektren“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfungsaufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+      "expectedStateVersion": 66,
+      "earnedPoints": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "528c6dca-bf5f-51c5-990e-ed3cd2c7d446",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "904670af-8e4c-543e-bc9b-e6248d87a10d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Emission, Absorption und Linienspektren\n\n**Die Frage dahinter:** Warum zeigt leuchtendes Gas nur einzelne farbige Linien statt eines durchgehenden Regenbogens?\n\n**Die Idee in Kürze**\n- Ein gebundenes Atom kann nur bestimmte Energien haben. Im Energieniveauschema ist jedes erlaubte Niveau ein waagerechter Strich, nach oben nimmt die Energie zu.\n- **Absorption:** Das Atom nimmt ein Photon auf. Der Pfeil zeigt vom besetzten unteren Niveau nach oben.\n- **Emission:** Das Atom gibt ein Photon ab. Der Pfeil zeigt vom besetzten oberen Niveau nach unten.\n- Das Photon trägt genau den Energieabstand: ΔE = h·f.\n\n**Deine Aufgabe**\n\nEin Modellatom hat genau drei gebundene Niveaus bei 0 eV, 1,28 eV und 3,73 eV relativ zum tiefsten Niveau. **Das mittlere ist besetzt.**\n\n1. Stelle alle von dort möglichen Übergänge mit einem Photon als Pfeile im Energieniveauschema dar. Eine Beschreibung genügt.\n2. Welche Photonenenergie gehört zu welchem Pfeil?\n\nWenn dir etwas unklar ist, frag einfach, dann erkläre ich es zuerst an einem Beispiel. Danach schauen wir uns an, was das mit den Linien im Spektrum zu tun hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d7244ce4-5409-58d1-a1b4-bfae35f391e1"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "904670af-8e4c-543e-bc9b-e6248d87a10d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,1448 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "7a96442b-a07e-537a-8d3c-9930f55b12f5",
+ "label": "finding-a-plane-from-measured-points",
+ "title": "Eine Ebene aus Messpunkten bestimmen",
+ "taskId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+ "contentSha256": "sha256:300c707cce39440aa206ecbbe821f53683a8cc96ecb545dd56586e125a2d49c9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:54a24b4ea61702c5f1b18cefd756ccc8cc9e68a484aaaa311ec3e6a482ac0a48"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 22,
+  "sequence": [
+   "antiderivatives-and-their-gradients",
+   "from-changes-over-short-intervals-to-the-integral-of-a-rate",
+   "how-differentiation-and-integration-fit-together",
+   "finding-antiderivatives-when-the-inner-function-is-linear",
+   "distinguishing-area-from-net-change",
+   "lengths-and-angles-using-the-scalar-product",
+   "directions-of-flight-and-angles-between-flight-paths",
+   "planes-and-bounded-regions-in-parametric-form",
+   "the-normal-to-a-plane-and-the-equation-of-the-plane",
+   "finding-a-plane-from-measured-points",
+   "angles-between-lines-and-planes-in-3d",
+   "from-random-outcomes-to-the-distribution-of-winnings",
+   "expected-value-and-spread-in-games-of-chance",
+   "from-trial-sequences-to-the-binomial-probability-formula",
+   "how-likely-is-a-given-range-of-successes",
+   "finding-the-required-number-of-trials",
+   "how-the-number-of-successes-varies-around-the-mean",
+   "seeing-how-a-parameter-affects-a-family-of-curves",
+   "proving-a-statement-by-covering-all-cases",
+   "roots-and-extrema-in-terms-of-a-parameter",
+   "fitting-a-parameter-to-a-requirement",
+   "solutions-of-linear-systems-as-intersections"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 320,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q2-gk/manual/walk-manual-transcript-320.json",
+   "finalSha256": "sha256:71bd33721ffb3a7f18cf378427a3b039bd0db703e09556b755d4a70735d0077c",
+   "sha256": "sha256:23a349f9d8922831c1e3e6c178526955c19489fe625f799cbff9ab2bae028cac",
+   "bytes": 1105325,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 169,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 148,
+   "firstGoalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 147
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+     "completed": true,
+     "turn": 151,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+     "completed": true,
+     "turn": 154,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+     "completed": true,
+     "turn": 159,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "06de364f-9b63-4044-8229-a975621dc6df",
+     "completed": true,
+     "turn": 162,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 156,
+   "conversation": 19,
+   "stoppedAtGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 157,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:12a34141e21f874c1d8cd59f44b11e8fba71bdfe5bfebcb4b277aa4f4fc00594",
+    "rubricRevision": "sha256:3887e896b57267472f70c7517eb110e53fc9a5efe7905d818084488a0c68c906",
+    "fingerprint": "sha256:38fb320b87d47bd83abe25229632d2e3e571f380bfd3160dc7c6dec3f17ea398",
+    "passedAt": "2026-12-25T19:15:30.426131Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 163,
+   "taskCoverage": 0.986,
+   "handedInTurn": 164,
+   "evaluatedInTurn": 164,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 164,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 164,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:12a34141e21f874c1d8cd59f44b11e8fba71bdfe5bfebcb4b277aa4f4fc00594",
+    "rubricRevision": "sha256:3887e896b57267472f70c7517eb110e53fc9a5efe7905d818084488a0c68c906",
+    "fingerprint": "sha256:38fb320b87d47bd83abe25229632d2e3e571f380bfd3160dc7c6dec3f17ea398",
+    "passedAt": "2026-12-25T19:15:30.426131Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+   "toTitle": "Schnittwinkel über Richtungs- und Normalenvektoren bestimmen",
+   "to": {
+    "block": "angles-between-lines-and-planes-in-3d",
+    "unitId": "679ac012-3935-5674-8cae-a28edef9745b"
+   },
+   "turn": 165,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 147,
+   "goalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 152,
+   "goalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 155,
+   "goalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 161,
+   "goalId": "06de364f-9b63-4044-8229-a975621dc6df",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 163,
+   "goalId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 165,
+   "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T19:11:54.009Z",
+   "endedAt": "2026-12-25T19:13:33.021Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T19:13:33.617Z",
+   "endedAt": "2026-12-25T19:15:47.840Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ce491ec0-c558-5872-86fd-289e60a38403": "Punktprobe und Lage eines Punktes zur Ebene prüfen",
+  "d76766a5-ce07-5c7a-987b-157f2998b05e": "Zwischen Ebenenformen umformen",
+  "ea4bd128-17ab-5a8b-ae98-29552d774fb0": "Ebenengleichung aus geometrischen Bedingungen bestimmen",
+  "06de364f-9b63-4044-8229-a975621dc6df": "Koordinatenformen von Ebenen zur Orientierung im Raum nutzen",
+  "072c0c28-1521-5f00-ab60-0b6a741698a6": "Das Protokoll einer Schieferfläche",
+  "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5": "Schnittwinkel über Richtungs- und Normalenvektoren bestimmen",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie",
+  "bda6a659-9640-53a5-8be0-24705ab623ef": "Winkel zwischen zwei Ebenen berechnen"
+ },
+ "cost": {
+  "coachUsd": 0.9313,
+  "learnerUsd": 0.1445,
+  "totalUsd": 1.0758
+ },
+ "startedAt": "2026-12-25T19:11:54.009Z",
+ "finishedAt": "2026-12-25T19:15:47.840Z",
+ "transcript": [
+  {
+   "index": 147,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Punktprobe und Lage eines Punktes zur Ebene prüfen\n\nHier geht es darum, ob ein Punkt auf einer Ebene liegt, und falls nicht, auf welcher Seite.\n\n**Über oder unter der Schicht?**\n\nEine Schicht ist gegeben durch\n\n$$\\vec x=\\begin{pmatrix}-1\\\\4\\\\6\\end{pmatrix}+r\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}+s\\begin{pmatrix}0\\\\2\\\\1\\end{pmatrix},\\qquad r,s\\in\\mathbb R$$\n\n1. Prüfe $U(4\\mid10\\mid4)$ in der **Parameterform**.\n2. Liegt $W(4\\mid10\\mid5)$ auf der Schicht, auf der Seite, zu der die Normale $\\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}$ zeigt, oder gegenüber? Belege deine Entscheidung.\n\nSchreib deinen Rechenweg dazu. Wenn du erst eine Erklärung zur Seitenentscheidung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 106
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d76766a5-ce07-5c7a-987b-157f2998b05e"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Punktprobe und Lage eines Punktes zur Ebene prüfen\n\nEs gehört zum Abschnitt „Eine Ebene aus Messpunkten bestimmen“. Es geht darum, ob ein Punkt auf einer Ebene liegt, und falls nicht, auf welcher Seite.\n\n**Zuerst zur Wahl:** In dieser Einheit ist **1 Lernkarte fällig**. Möchtest du sie kurz wiederholen?\n\n**Oder direkt zum Lernziel:** Dann sag mir, wie du prüfen würdest, ob ein Punkt auf einer Ebene liegt, die als Koordinatengleichung gegeben ist. Eine erste Idee reicht. Wenn du lieber eine Erklärung mit Beispiel möchtest, sag einfach „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d76766a5-ce07-5c7a-987b-157f2998b05e"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Koordinaten des Punktes für x, y und z in die Ebenengleichung einsetzen: Kommt eine wahre Aussage heraus, liegt er auf der Ebene, sonst nicht. Ich vermute, dass man an „links größer oder kleiner als rechts“ auch die Seite erkennt, bin mir aber nicht sicher, was „Seite“ genau bedeutet.",
+   "coach": [
+    "Deine Punktprobe stimmt, und deine Vermutung zur Seite auch.\n\n**Was „Seite“ bedeutet:** Eine Ebene teilt den Raum in zwei Hälften. Der Normalenvektor $\\vec n$ steht senkrecht auf der Ebene und zeigt in eine davon. Welche Hälfte gemeint ist, hängt also von der gewählten Normale ab, nicht von „oben“ oder „unten“.\n\n**Beispiel:** $E:\\ x+2y-z=3$ mit $\\vec n=(1,\\,2,\\,-1)$\n\n| Punkt | linke Seite | links − rechts | Lage |\n|---|---|---|---|\n| $P(1\\mid2\\mid2)$ | $1+4-2=3$ | $0$ | auf der Ebene |\n| $Q(1\\mid2\\mid0)$ | $5$ | $+2$ | auf der Seite, zu der $\\vec n$ zeigt |\n| $R(1\\mid2\\mid4)$ | $1$ | $-2$ | auf der Gegenseite |\n\n$Q$ liegt *unter* $P$ und trotzdem auf der Seite der Normalen, weil $\\vec n$ eine negative z-Komponente hat.\n\n**Warum das Vorzeichen reicht:** Gehst du von einem Ebenenpunkt um $k\\cdot\\vec n$ weg, ändert sich die linke Seite um $k\\cdot(\\vec n\\cdot\\vec n)$, hier $6k$. Da $\\vec n\\cdot\\vec n$ positiv ist, hat der Unterschied dasselbe Vorzeichen wie $k$.\n\n**Jetzt du: Über oder unter der Schicht?**\n\nEine Schicht ist durch\n\n$$\\vec x=\\begin{pmatrix}-1\\\\4\\\\6\\end{pmatrix}+r\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}+s\\begin{pmatrix}0\\\\2\\\\1\\end{pmatrix}$$\n\nmit reellen Parametern gegeben.\n\n1. Prüfe $U(4\\mid10\\mid4)$ in Parameterform.\n2. Liegt $W(4\\mid10\\mid5)$ auf der Schicht, auf der Seite der Normalen $\\begin{pmatrix}2\\\\-1\\\\2\\end{pmatrix}$ oder gegenüber? Belege deine Entscheidung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Punktprobe für U(4|10|4) in Parameterform**\n\n- x: −1 + r = 4, also r = 5\n- y: 4 + 2s = 10, also s = 3\n- z: 6 − r + s = 6 − 5 + 3 = 4, das passt.\n\nAlle drei Gleichungen sind mit r = 5 und s = 3 erfüllt, also **liegt U auf der Schicht**.\n\n**2. Lage von W(4|10|5)**\n\nAus x und y folgt wieder r = 5 und s = 3. Das ergibt z = 4 ≠ 5, also liegt W nicht auf der Schicht.\n\nFür die Seite stelle ich die Koordinatenform auf. Zuerst prüfe ich, ob n = (2, −1, 2) wirklich senkrecht auf beiden Spannvektoren steht:\n\n- (1, 0, −1) · n = 2 + 0 − 2 = 0\n- (0, 2, 1) · n = 0 − 2 + 2 = 0\n\nMit dem Stützpunkt (−1|4|6) ist d = −2 − 4 + 12 = 6, also E: 2x − y + 2z = 6.\n\nW eingesetzt: 8 − 10 + 10 = 8. Links − rechts = 8 − 6 = +2 > 0, also liegt **W auf der Seite, zu der n zeigt**.\n\nKontrolle: U ergibt 8 − 10 + 8 = 6, passt. W liegt genau 1 über U in z-Richtung, und n hat die z-Komponente +2, also ändert sich die linke Seite um +2.",
+   "coach": [
+    "Alles richtig und sauber begründet. Du hast für U alle drei Koordinaten mit demselben Paar r, s geprüft, die Normale vor dem Benutzen kontrolliert und die Seite auf genau diese Normale bezogen. Auch deine Kontrolle stimmt: Ein Schritt um 1 in z-Richtung ändert die linke Seite um +2.\n\nZwei Dinge fehlen noch: die Prüfung in **Punkt-Normalen-Form** und der Umgang mit den Seiten, wenn das Vorzeichen anders ausfällt oder die Normale gewechselt wird.\n\n**Neue Aufgabe**\n\n$$E:\\ \\left(\\vec x-\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}\\right)\\cdot\\begin{pmatrix}1\\\\3\\\\-2\\end{pmatrix}=0$$\n\n1. Prüfe $V(4\\mid0\\mid7)$ direkt in dieser Form, ohne vorher in die Koordinatenform umzurechnen. Wo liegt V bezogen auf die angegebene Normale?\n2. Jemand benutzt für dieselbe Ebene stattdessen die Normale $(-1,\\,-3,\\,2)$. Was ändert sich an deiner Rechnung und an deiner Aussage über die Lage von V, und was bleibt gleich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. V(4|0|7) in Punkt-Normalen-Form**\n\nVerbindungsvektor vom Stützpunkt zu V:\nV − (2|−1|3) = (2, 1, 4)\n\nSkalarprodukt mit n = (1, 3, −2):\n2·1 + 1·3 + 4·(−2) = 2 + 3 − 8 = **−3**\n\nDas Ergebnis ist nicht 0, also liegt V nicht auf E. Es ist negativ, also liegt **V auf der Gegenseite der Normalen (1, 3, −2)**.\n\n**2. Normale (−1, −3, 2)**\n\n2·(−1) + 1·(−3) + 4·2 = −2 − 3 + 8 = **+3**\n\n- **Es ändert sich:** Das Vorzeichen des Skalarprodukts dreht sich um. V liegt jetzt auf der Seite, zu der diese neue Normale zeigt.\n- **Es bleibt gleich:** Die Ebene ist dieselbe, denn −(Term) = 0 hat dieselben Lösungen wie Term = 0. V liegt weiterhin nicht darauf und auch in derselben Raumhälfte wie vorher. Nur die Beschreibung „mit oder gegen die Normale“ kehrt sich um, weil die neue Normale in die andere Richtung zeigt. Auch der Betrag 3 bleibt gleich.\n\nKurze Kontrolle: Gehe ich von V in Richtung (1, 3, −2), steigt der erste Wert von −3 in Richtung 0, ich bewege mich also auf die Ebene zu. Das passt dazu, dass V auf der Gegenseite dieser Normalen liegt.",
+   "coach": [
+    "Auch das stimmt vollständig. Du hast direkt in der Punkt-Normalen-Form gerechnet und richtig erkannt, dass die umgedrehte Normale nur das Vorzeichen und damit die Beschreibung der Seite ändert. V und die Ebene bleiben, wo sie sind. Auch deine Kontrolle mit dem Schritt in Richtung der Normalen passt.\n\n**„Punktprobe und Lage eines Punktes zur Ebene prüfen“ ist damit nach meiner Einschätzung gemeistert und gespeichert.** 🎉 Du hast die Punktprobe in Parameter-, Punkt-Normalen- und Koordinatenform selbstständig angewendet und beide Seiten richtig bestimmt.\n\nAls Nächstes ist **1 Lernkarte fällig**, danach ginge es mit **„Zwischen Ebenenformen umformen“** weiter. Ist das Weitergehen für dich in Ordnung, oder hast du noch Fragen zur Punktprobe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce491ec0-c558-5872-86fd-289e60a38403",
+      "savedMastery": 1,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d76766a5-ce07-5c7a-987b-157f2998b05e"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwischen Ebenenformen umformen\n\nDieselbe Ebene lässt sich auf drei Arten beschreiben, und jede hat ihren Zweck:\n\n- Die **Parameterform** erzeugt Punkte.\n- Die **Punkt-Normalen-Form** zeigt, welche Richtung senkrecht steht.\n- Die **Koordinatenform** eignet sich zum schnellen Prüfen.\n\nBeim Umformen muss die Punktmenge genau dieselbe bleiben.\n\n**Probier es gleich: Eine Ebene für zwei Arbeitsgänge**\n\nEin Möbelplan gibt die Fläche $2x+5y-z=18$ an. Zum Anfahren beliebiger Orte braucht die Fertigung eine Parameterform, zum Ausrichten eine Punkt-Normalen-Form. Liefere beide und erkläre jeweils, warum sie genau die angegebene Ebene beschreiben.\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 108
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ea4bd128-17ab-5a8b-ae98-29552d774fb0"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Parameterform**\n\nIch löse die Gleichung nach z auf: z = 2x + 5y − 18. x und y sind frei wählbar, also setze ich x = r und y = s:\n\n$$\\vec x=\\begin{pmatrix}0\\\\0\\\\-18\\end{pmatrix}+r\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+s\\begin{pmatrix}0\\\\1\\\\5\\end{pmatrix},\\quad r,s\\in\\mathbb R$$\n\n**Warum das genau die Ebene ist:**\n- Jeder erzeugte Punkt liegt darauf: 2r + 5s − (−18 + 2r + 5s) = 18. Das gilt für alle r und s.\n- Es fehlt kein Punkt: Erfüllt (x|y|z) die Gleichung, dann ist z = −18 + 2x + 5y. Mit r = x und s = y wird er also erzeugt.\n\n**Punkt-Normalen-Form**\n\nDie Koeffizienten geben die Normale n = (2, 5, −1). Als Stützpunkt nehme ich A(0|0|−18), denn 0 + 0 − (−18) = 18.\n\n$$E:\\ \\left(\\vec x-\\begin{pmatrix}0\\\\0\\\\-18\\end{pmatrix}\\right)\\cdot\\begin{pmatrix}2\\\\5\\\\-1\\end{pmatrix}=0$$\n\n**Warum das genau die Ebene ist:** Ausmultipliziert steht da 2x + 5y − (z + 18) = 0, also 2x + 5y − z = 18. Das ist eine Äquivalenzumformung, deshalb haben beide Gleichungen genau dieselben Lösungen.\n\n**Kontrolle:** Beide Spannvektoren stehen senkrecht auf n: (1, 0, 2) · n = 2 − 2 = 0 und (0, 1, 5) · n = 5 − 5 = 0. Außerdem sind sie keine Vielfachen voneinander, spannen also wirklich eine Ebene auf.",
+   "coach": [
+    "Beide Umformungen stimmen, und du hast jeweils in beide Richtungen argumentiert: Alle erzeugten Punkte liegen auf der Ebene, und keiner fehlt. Auch Stützpunkt, Normale und die Kontrolle der Spannvektoren sind richtig.\n\nOffen ist noch die Richtung, **von der Parameterform aus** zu starten. Dabei ist dir keine Normale vorgegeben.\n\n**Neue Aufgabe**\n\n$$E:\\ \\vec x=\\begin{pmatrix}1\\\\4\\\\2\\end{pmatrix}+r\\begin{pmatrix}1\\\\1\\\\-1\\end{pmatrix}+s\\begin{pmatrix}0\\\\2\\\\1\\end{pmatrix},\\quad r,s\\in\\mathbb R$$\n\nBestimme selbst einen Normalenvektor und gib damit die Punkt-Normalen-Form und die Koordinatenform an. Begründe kurz, warum dein Vektor als Normale taugt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 6
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Normalenvektor bestimmen**\n\nn = (a, b, c) muss senkrecht auf beiden Spannvektoren stehen:\n\n- (1, 1, −1) · n = a + b − c = 0\n- (0, 2, 1) · n = 2b + c = 0\n\nIch wähle b = −1. Dann ist c = 2 und a = c − b = 3, also **n = (3, −1, 2)**.\n\n**Warum n als Normale taugt:**\n- (1, 1, −1) · (3, −1, 2) = 3 − 1 − 2 = 0\n- (0, 2, 1) · (3, −1, 2) = 0 − 2 + 2 = 0\n\nn ist nicht der Nullvektor und steht senkrecht auf beiden Spannvektoren. Die beiden sind keine Vielfachen voneinander. Damit steht n auch auf jeder Kombination r·u + s·v senkrecht, also auf jeder Richtung in der Ebene.\n\n**Punkt-Normalen-Form** mit dem Stützpunkt (1|4|2):\n\n$$E:\\ \\left(\\vec x-\\begin{pmatrix}1\\\\4\\\\2\\end{pmatrix}\\right)\\cdot\\begin{pmatrix}3\\\\-1\\\\2\\end{pmatrix}=0$$\n\n**Koordinatenform**\n\nAusmultipliziert: 3(x − 1) − (y − 4) + 2(z − 2) = 0, also **E: 3x − y + 2z = 3**\n\n**Kontrolle:** Für r = 1 und s = 1 erhalte ich den Punkt (2|7|2). Eingesetzt: 6 − 7 + 4 = 3, passt.",
+   "coach": [
+    "Alles richtig. Du hast die Normale selbst aus den beiden Skalarproduktbedingungen bestimmt und begründet, warum sie auf jeder Richtung in der Ebene senkrecht steht. Punkt-Normalen-Form, Koordinatenform 3x − y + 2z = 3 und deine Kontrolle mit r = s = 1 stimmen.\n\n**„Zwischen Ebenenformen umformen“ ist damit nach meiner Einschätzung gemeistert und gespeichert.** 🎉\n\nAls Nächstes ist **1 Lernkarte fällig**, danach ginge es mit **„Ebenengleichung aus geometrischen Bedingungen bestimmen“** weiter. Ist das Weitergehen für dich in Ordnung, oder hast du noch Fragen zu den Ebenenformen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d76766a5-ce07-5c7a-987b-157f2998b05e",
+      "savedMastery": 1,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ea4bd128-17ab-5a8b-ae98-29552d774fb0"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ebenengleichung aus geometrischen Bedingungen bestimmen\n\nJetzt ist die Ebene noch nicht als Gleichung gegeben, du baust sie aus Angaben auf. Die Idee dabei: Drei Punkte auf einer Geraden reichen nicht, denn die Ebene könnte noch um diese Gerade kippen. Erst ein Punkt abseits davon legt sie fest.\n\n**Eine fehlende Höhe im Steinbruch**\n\nIm Modell einer ebenen Gesteinsschicht liegen $A(-2\\mid1\\mid5)$, $B(1\\mid2\\mid8)$ und $C(0\\mid4\\mid4)$. Prüfe, ob die Punkte die Ebene eindeutig festlegen. Bestimme ihre Gleichung und die Höhe der Schicht bei $x=3$, $y=5$."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 110
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "06de364f-9b63-4044-8229-a975621dc6df"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis dann und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte fällig**.\n\nMagst du zuerst die Karte machen oder direkt mit deinem Lernziel **„Ebenengleichung aus geometrischen Bedingungen bestimmen“** weiterlernen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "06de364f-9b63-4044-8229-a975621dc6df"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ebenengleichung aus geometrischen Bedingungen bestimmen\n\nDrei Punkte auf einer geraden Dachkante lassen das Dach noch um die Kante kippen. Erst ein Punkt abseits dieser Geraden legt die Ebene fest. Probier das an dieser Aufgabe aus:\n\n**Eine fehlende Höhe im Steinbruch**\n\nIm Modell einer ebenen Gesteinsschicht liegen $A(-2\\mid1\\mid5)$, $B(1\\mid2\\mid8)$ und $C(0\\mid4\\mid4)$.\n\n1. Prüfe, ob die Punkte die Ebene eindeutig festlegen.\n2. Bestimme eine Gleichung der Ebene.\n3. Bestimme die Höhe der Schicht bei $x=3$, $y=5$.\n\nSchreib deinen Rechenweg mit kurzer Begründung auf. Wenn du lieber erst eine Erklärung mit Beispiel möchtest oder irgendwo hängst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Eindeutigkeit**\nAB = B − A = (3 | 1 | 3)\nAC = C − A = (2 | 3 | −1)\n\nAC ist kein Vielfaches von AB: Für die x-Koordinate bräuchte man den Faktor 2/3, für die y-Koordinate den Faktor 3. Die drei Punkte liegen also nicht auf einer Geraden und legen die Ebene eindeutig fest.\n\n**2. Ebenengleichung**\nParameterform: E: x = (−2 | 1 | 5) + r·(3 | 1 | 3) + s·(2 | 3 | −1)\n\nFür die Koordinatenform nehme ich den Normalenvektor aus dem Kreuzprodukt:\nn = AB × AC = (1·(−1) − 3·3 | 3·2 − 3·(−1) | 3·3 − 1·2) = (−10 | 9 | 7)\n\nAlso −10x + 9y + 7z = d. Mit A: 20 + 9 + 35 = 64.\n**E: −10x + 9y + 7z = 64**\n\nProbe: B: −10 + 18 + 56 = 64 ✓, C: 0 + 36 + 28 = 64 ✓\n\n**3. Höhe bei x = 3, y = 5**\n−30 + 45 + 7z = 64\n7z = 49\n**z = 7**\n\nDie Schicht liegt dort also auf der Höhe 7 (in Längeneinheiten des Modells).",
+   "coach": [
+    "Alles richtig: Die Schicht liegt bei $x=3$, $y=5$ auf der Höhe **7**. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **Eindeutigkeit:** Du hast sauber begründet, dass $\\vec{AC}$ kein Vielfaches von $\\vec{AB}$ ist.\n- **Ebenengleichung:** Du hast die Parameterform aufgestellt, den Normalenvektor berechnet und daraus die Koordinatenform $-10x+9y+7z=64$ bestimmt.\n- **Kontrolle:** Deine Probe mit $B$ und $C$ sichert das Ergebnis gut ab.\n\nIn dieser Einheit ist **1 Lernkarte fällig**, die du als Nächstes machen kannst. Danach käme „Koordinatenformen von Ebenen zur Orientierung im Raum nutzen“.\n\nIst es für dich okay, so weiterzumachen, oder möchtest du noch Fragen zu dieser Aufgabe klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ea4bd128-17ab-5a8b-ae98-29552d774fb0",
+      "savedMastery": 1,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "06de364f-9b63-4044-8229-a975621dc6df"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Kartenübung für das Halbjahr Q2 gestartet, 1 Karte ist fällig. Beantworte und bewerte sie direkt dort.\n\nWenn du fertig bist, schreib wieder **„weiter“**, dann geht es mit „Koordinatenformen von Ebenen zur Orientierung im Raum nutzen“ los. Möchtest du die Karte lieber überspringen, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "math-q2",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 111,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Koordinatenformen von Ebenen zur Orientierung im Raum nutzen\n\nBisher hast du aus Punkten eine Gleichung gewonnen. Jetzt geht es auch darum, aus einer Gleichung abzulesen, wie die Ebene im Raum liegt.\n\n**Wo läuft die Naht entlang?**\n\nDie Ebene einer Naht enthält die Achsenpunkte $A(-14\\mid0\\mid0)$ und $B(0\\mid7\\mid0)$ und verläuft parallel zur Höhenachse ($z$-Achse).\n\n1. Rekonstruiere ihre Koordinatenform.\n2. Beschreibe die Lage der Ebene anhand ihrer Achsenschnittpunkte und ihrer Normalenrichtung.\n3. Gehört $Q(-6\\mid4\\mid11)$ zur Ebene?\n4. Bestimme zum Vergleich die Achsenschnittpunkte der Ebene $5x+2y+4z=20$ und skizziere die Ebene damit.\n\nDie Skizze kannst du als Foto schicken. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "06de364f-9b63-4044-8229-a975621dc6df"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "06de364f-9b63-4044-8229-a975621dc6df",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 113
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06de364f-9b63-4044-8229-a975621dc6df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "06de364f-9b63-4044-8229-a975621dc6df",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06de364f-9b63-4044-8229-a975621dc6df",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Koordinatenform**\nWeil die Ebene parallel zur z-Achse ist, kommt z nicht vor: ax + by = d.\nA: −14a = d, B: 7b = d. Mit d = 14 folgt a = −1 und b = 2.\n**E: −x + 2y = 14**\nProbe: A: 14 + 0 = 14 ✓, B: 0 + 14 = 14 ✓\n\n**2. Lage**\n- x-Achse: Schnitt bei (−14 | 0 | 0)\n- y-Achse: Schnitt bei (0 | 7 | 0)\n- z-Achse: kein Schnittpunkt, denn für x = y = 0 wäre 0 = 14.\n\nDer Normalenvektor ist n = (−1 | 2 | 0). Er hat keine z-Komponente, liegt also waagerecht (senkrecht zur z-Achse). Die Ebene steht damit senkrecht auf der xy-Ebene. Sie läuft entlang der Geraden durch A und B beliebig weit nach oben und unten.\n\n**3. Punkt Q(−6 | 4 | 11)**\n−(−6) + 2·4 = 6 + 8 = 14 ✓\n**Q liegt in der Ebene.** Die Höhe z = 11 spielt dabei keine Rolle.\n\n**4. Vergleich: 5x + 2y + 4z = 20**\nJeweils die anderen beiden Koordinaten null setzen:\n- 5x = 20, also S_x(4 | 0 | 0)\n- 2y = 20, also S_y(0 | 10 | 0)\n- 4z = 20, also S_z(0 | 0 | 5)\n\nSkizze (ein Foto habe ich nicht, deshalb beschreibe ich sie): Ich habe die drei Punkte auf den Achsen markiert und zu einem Dreieck verbunden. Dieses Dreieck ist der Ausschnitt der Ebene zwischen den positiven Achsen. Anders als die erste Ebene schneidet sie alle drei Achsen und ist zu keiner parallel.",
+   "coach": [
+    "Alles richtig. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n- **Gleichung:** Du hast aus der Parallelität zur $z$-Achse gefolgert, dass $z$ fehlt, und $-x+2y=14$ sauber hergeleitet.\n- **Lage:** Achsenschnitte, waagerechter Normalenvektor und senkrechter Verlauf passen zusammen, einschließlich der Begründung, warum es keinen Schnitt mit der $z$-Achse gibt.\n- **Punktprobe und Vergleich:** $Q$ liegt in der Ebene, und die drei Achsenschnittpunkte $(4\\mid0\\mid0)$, $(0\\mid10\\mid0)$, $(0\\mid0\\mid5)$ stimmen. Auch dein Vorgehen beim Zeichnen ist richtig beschrieben.\n\nAls Nächstes käme die Prüfungsaufgabe **„Das Protokoll einer Schieferfläche“**. Darin rekonstruierst du eine ebene Spaltfläche, prüfst eine Höhenmessung und überträgst Angaben für zwei Messverfahren. Du bearbeitest sie allein, ohne Hilfen, und gibst einmal vollständig ab.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei dieser Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06de364f-9b63-4044-8229-a975621dc6df",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06de364f-9b63-4044-8229-a975621dc6df",
+      "savedMastery": 1,
+      "stateVersion": 114,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "072c0c28-1521-5f00-ab60-0b6a741698a6"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Protokoll einer Schieferfläche\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nIn einer Schieferprobe werden Spaltflächen durch unbegrenzt gedachte Ebenen beschrieben. Die Planpunkte sind exakt, alle Koordinaten zählen Millimeter und die dritte Achse zeigt nach oben.\n\n**A.** Für dieselbe Fläche sind $A(11\\mid2\\mid14)$, $B(15\\mid4\\mid16)$ und $C(19\\mid6\\mid18)$ eingetragen. Ein Techniker möchte schon mit diesen drei Marken die Ebene festlegen. Beurteile seinen Ansatz. Ergänze die Marke $D(12\\mid0\\mid18)$ und leite aus den Marken eine Ebenengleichung her. Zeige auch, dass die Marken, die du dafür benutzt, die Ebene eindeutig festlegen. Welche der ursprünglichen Marken kannst du dabei entbehren?\n\n**B.** Am genau bekannten Ort $x=13$, $y=3$ liegt eine weitere Markierung. Ihre gemessene Höhe ist $15{,}16$ mit einem absoluten Fehler von höchstens $0{,}20$ Millimetern. Ermittle die Höhe, die genau zur ersten Spaltfläche passen würde, und entscheide, ob die Messung mit ihr vereinbar ist. Bestimmt sie eindeutig, auf welcher Seite der Ebene die markierte Stelle liegt? Begründe beide Entscheidungen.\n\n**C.** Für eine andere Fläche liefert das erste Gerät\n$$\\vec x=\\begin{pmatrix}3\\\\-2\\\\11\\end{pmatrix}+r\\begin{pmatrix}1\\\\0\\\\4\\end{pmatrix}+s\\begin{pmatrix}0\\\\2\\\\-2\\end{pmatrix}$$\nmit reellen Parametern. Das zweite Gerät braucht sowohl die Punkt-Normalen-Form zum Ausrichten als auch die Koordinatenform zur Punktprobe. Sein Startpunkt liegt bei $x=8$ und $y=-6$. Übersetze den Eintrag in beide Formen. Die Punkt-Normalen-Form soll an diesem Startpunkt verankert sein. Weshalb würde der Ortsvektor der ursprünglichen Startmarke als Normalenvektor hier eine falsche Ausrichtung liefern? Zeige es mit den Zahlen.\n\n**D.** Eine dritte Spaltfläche ist durch $5x+11y=0$ gegeben. Eine Kollegin möchte die Ebene zeichnen, indem sie drei einzelne Achsenschnittpunkte verbindet. Geht das? Beschreibe ihr die Lage der Ebene und begründe deine Beschreibung mit den Achsenschnitten. Gib außerdem die Richtung der Normalen und die Gerade am Boden an und prüfe, ob die Marke $H(22\\mid-10\\mid21)$ in der Ebene liegt.\n\n---\n\nJeder Teil zählt 3 Punkte. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 115
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Marken und Ebenengleichung**\n\nAB = (4 | 2 | 2), AC = (8 | 4 | 4) = 2·AB\n\nA, B und C liegen auf einer Geraden. Der Ansatz des Technikers reicht deshalb nicht: Durch diese Gerade gehen unendlich viele Ebenen, die man um sie \"kippen\" kann.\n\nMit D: AD = (1 | −2 | 4). AD ist kein Vielfaches von AB (für x bräuchte man den Faktor 1/4, für y den Faktor −1). A, B und D liegen also nicht auf einer Geraden und legen die Ebene eindeutig fest.\n\nn = AB × AD = (2·4 − 2·(−2) | 2·1 − 4·4 | 4·(−2) − 2·1) = (12 | −14 | −10), gekürzt (6 | −7 | −5)\n\nMit A: 66 − 14 − 70 = −18\n\n**E₁: 6x − 7y − 5z = −18**\n\nProbe: B: 90 − 28 − 80 = −18 ✓, C: 114 − 42 − 90 = −18 ✓, D: 72 − 0 − 90 = −18 ✓\n\nEntbehrlich ist **eine** der Marken A, B, C, zum Beispiel C. Zwei davon legen die Gerade schon fest, und zusammen mit D ergibt sich die Ebene. D ist nicht entbehrlich.\n\n**B. Höhenmessung**\n\nx = 13, y = 3: 78 − 21 − 5z = −18, also 5z = 75 und **z = 15 mm**\n\nDie Messung erlaubt Höhen von 14,96 mm bis 15,36 mm. 15 liegt in diesem Intervall, **die Messung ist also mit der Ebene vereinbar**.\n\n**Die Seite ist nicht eindeutig bestimmt.** Die wahre Höhe kann unter 15 liegen (z. B. 14,98, Stelle unter der Ebene), genau 15 sein (in der Ebene) oder darüber liegen (z. B. 15,2, Stelle über der Ebene). Alle drei Werte passen zur Messung.\n\n**C. Übersetzen der zweiten Fläche**\n\nu = (1 | 0 | 4), v = (0 | 2 | −2)\n\nu × v = (0·(−2) − 4·2 | 4·0 − 1·(−2) | 1·2 − 0·0) = (−8 | 2 | 2), also n = (4 | −1 | −1)\n\nMit (3 | −2 | 11): 12 + 2 − 11 = 3\n\n**Koordinatenform: 4x − y − z = 3**\n\nStartpunkt: 32 + 6 − z = 3, also z = 35, P(8 | −6 | 35)\n\n**Punkt-Normalen-Form: (4 | −1 | −1) · [x − (8 | −6 | 35)] = 0** (x ist hier der Ortsvektor)\n\nProbe: (4 | −1 | −1) · (8 | −6 | 35) = 32 + 6 − 35 = 3 ✓\n\nDer Ortsvektor (3 | −2 | 11) der ursprünglichen Startmarke führt nur vom Ursprung zu einem Punkt der Ebene. Ein Normalenvektor muss aber zu beiden Spannvektoren senkrecht sein:\n\n- (3 | −2 | 11) · (1 | 0 | 4) = 3 + 0 + 44 = 47 ≠ 0\n- (3 | −2 | 11) · (0 | 2 | −2) = 0 − 4 − 22 = −26 ≠ 0\n\nEr ist zu keinem von beiden senkrecht, die Ausrichtung wäre also falsch.\n\n**D. Dritte Fläche: 5x + 11y = 0**\n\nDas Verfahren mit drei einzelnen Achsenschnittpunkten **geht hier nicht**.\n\n- x-Achse (y = z = 0): 5x = 0, x = 0, also nur der Ursprung\n- y-Achse (x = z = 0): 11y = 0, y = 0, also wieder der Ursprung\n- z-Achse (x = y = 0): 0 = 0 gilt für jedes z, die ganze z-Achse liegt in der Ebene\n\nMan erhält also keine drei verschiedenen Punkte, die ein Dreieck bilden. Die Ebene steht senkrecht auf dem Boden (xy-Ebene) und enthält die z-Achse.\n\nNormalenrichtung: n = (5 | 11 | 0), waagerecht\n\nGerade am Boden (z = 0): 5x + 11y = 0, also x = t·(11 | −5 | 0)\n\nZum Zeichnen nimmt man diese Bodengerade und zieht sie parallel zur z-Achse nach oben und unten.\n\nH(22 | −10 | 21): 5·22 + 11·(−10) = 110 − 110 = 0 ✓, **H liegt in der Ebene** (auf die Höhe kommt es nicht an).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | Du hast erkannt, dass $A$, $B$, $C$ auf einer Geraden liegen. Mit $A$, $B$, $D$ hast du die Eindeutigkeit belegt, $6x-7y-5z=-18$ hergeleitet und die entbehrliche Marke richtig benannt. |\n| **B** | 3/3 | Die passende Höhe ist $z=15$ und liegt im Intervall $[14{,}96;\\,15{,}36]$. Du hast „vereinbar“ klar von „liegt genau in der Ebene“ getrennt und gezeigt, dass die Seite offen bleibt. |\n| **C** | 3/3 | Beide Formen stimmen, verankert bei $(8\\mid-6\\mid35)$. Mit den Skalarprodukten hast du gezeigt, warum der Ortsvektor keine Normale ist. |\n| **D** | 3/3 | Du hast aus den Achsenschnitten begründet, dass die Ebene senkrecht steht und die $z$-Achse enthält. Normale, Bodengerade und Punktprobe für $H$ stimmen. |\n\n**Zum Vergleich mit der Musterlösung**\n- In C nutzt sie die Normale $(-4\\mid1\\mid1)$. Deine $(4\\mid-1\\mid-1)$ ist nur das Negative davon und beschreibt dieselbe Ebene.\n- Den Startpunkt erreicht sie über die Parameter $r=5$, $s=-2$. Du hast $z=35$ über die Koordinatenform bestimmt, was genauso gut ist.\n- Um den Ortsvektor als Normale auszuschließen, hätte schon eines deiner beiden Skalarprodukte genügt.\n\nAls Nächstes käme **„Schnittwinkel über Richtungs- und Normalenvektoren bestimmen“**.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+      "expectedStateVersion": 115,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "072c0c28-1521-5f00-ab60-0b6a741698a6",
+      "savedMastery": 1,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 17
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schnittwinkel über Richtungs- und Normalenvektoren bestimmen\n\nDie Normalenvektoren, die du gerade sicher bestimmt hast, liefern jetzt auch den Winkel, unter dem eine Gerade auf eine Ebene trifft. Überlege dabei, **welchen** Winkel deine Rechnung eigentlich ergibt.\n\n**Eine schräge Bezugsebene**\n\nEine Messgerade mit Richtung $\\vec u=\\begin{pmatrix}-2\\\\6\\\\3\\end{pmatrix}$ trifft eine Bezugsebene mit der Normalen $\\vec n=\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}$.\n\n1. Bestimme den Schnittwinkel exakt.\n2. Erkläre anhand eines senkrecht auf die Ebene geworfenen Schattens, weshalb das Umkehren der Messrichtung den Winkel nicht ändert.\n\nEin erster Ansatz reicht zum Start. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 117
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "bda6a659-9640-53a5-8be0-24705ab623ef"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57b11e9a-4acf-5ebe-b2b6-c9f99d2b5bb5",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.4
+   }
+  }
+ ]
+}

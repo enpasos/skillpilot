@@ -1,0 +1,955 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "e7d0ec49-eeb6-561c-9f19-a4f4057d5dbf",
+ "label": "total-momentum-during-a-collision",
+ "title": "Der Gesamtimpuls während eines Stoßes",
+ "taskId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+ "contentSha256": "sha256:6ffaf54988dfa47ff7321df5695dd8de4b3525463d391dbee566d7e84ac8fa7a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2fe33613c71f18999bbe04df047413124fa0defa0cd9503ae5a7f743a4ebb897"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 17,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "total-momentum-during-a-collision",
+   "instantaneous-induced-emf",
+   "self-induction-and-energy-stored-in-a-coil",
+   "limits-of-the-simple-harmonic-model-of-a-pendulum",
+   "damping-and-resonance",
+   "a-trolley-on-a-spring-and-a-circuit-oscillating-in-step",
+   "a-wave-as-a-function-of-position-and-time",
+   "notes-produced-by-a-stretched-string"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 97,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q2-lk/autopilot/walk-autopilot-transcript-97.json",
+   "finalSha256": "sha256:71819edfe97e6fa794f9166dc4728dedef33dde277f4250cc060389ea7b3c70f",
+   "sha256": "sha256:2e114009db1eed1445026f8d83543e21b9d5d54c169dbe4e2bfb35f79836451d",
+   "bytes": 316631,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 191,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6777dc51e579257dc1a60677e0159268f698a3e0a16badfbb75edd081103d767",
+    "rubricRevision": "sha256:92b24cdff9b47d2c9e9e63f5a3e8384eeced0c974fc8542a6337f9884261b2e5",
+    "fingerprint": "sha256:f07f7fd96af1cd6296d95c084a6397bfa8bafbfb67fc06c4fe31c2be11d7ab91",
+    "passedAt": "2026-12-25T18:14:51.065862Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6777dc51e579257dc1a60677e0159268f698a3e0a16badfbb75edd081103d767",
+    "rubricRevision": "sha256:92b24cdff9b47d2c9e9e63f5a3e8384eeced0c974fc8542a6337f9884261b2e5",
+    "fingerprint": "sha256:f07f7fd96af1cd6296d95c084a6397bfa8bafbfb67fc06c4fe31c2be11d7ab91",
+    "passedAt": "2026-12-25T18:14:51.065862Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+   "toTitle": "Induktionsgesetz in Ableitungsform anwenden",
+   "to": {
+    "block": "instantaneous-induced-emf",
+    "unitId": "79e98b87-9568-5df6-83dd-58be6ad7a5a3"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 10
+  },
+  {
+   "turn": 10,
+   "goalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:12:13.441Z",
+   "endedAt": "2026-12-25T18:12:47.623Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:12:48.573Z",
+   "endedAt": "2026-12-25T18:14:56.476Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "059c1adc-e4d2-5222-a923-15abc417d59f": "Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen",
+  "f524f05c-4456-4fc3-a1f7-f40741fc1f16": "Impulserhaltung aus Newtonschen Axiomen (LK)",
+  "a2fe6bb2-47e6-549b-89f6-925dbc2d154b": "Was lässt sich beim Kuppeln aus den Impulsen lesen?",
+  "d18d4190-ddc1-5181-b1b6-e79947b737c2": "Induktionsgesetz in Ableitungsform anwenden",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.6035,
+  "learnerUsd": 0.0812,
+  "totalUsd": 0.6847
+ },
+ "startedAt": "2026-12-25T18:12:13.441Z",
+ "finishedAt": "2026-12-25T18:14:56.476Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen\n\nDie mittlere Kraft aus einer Impulsänderung kennst du schon. Jetzt geht es um die Kraft **in einem einzigen Augenblick**: Rückt bei der Sekante der zweite Punkt immer näher an den ersten, wird daraus die Tangente. Ihre Steigung ist die momentane resultierende Kraft:\n\n$$F_\\text{res}(t)=\\frac{\\mathrm dp}{\\mathrm dt}$$\n\n**Welche Kraft wirkt im Augenblick des Stillstands?**\n\nEin Wagen fester Masse rollt geradlinig. Das ruhende Gleis ist das Inertialsystem, Osten zählt positiv. Im Diagramm steht die Zeit waagerecht und der Impuls senkrecht.\n\n- Bei $1{,}35\\,\\mathrm s$ ist der Impuls null.\n- Die dort eingezeichnete Tangente hat bei $1{,}25\\,\\mathrm s$ die Höhe $-39\\,\\mathrm{kg\\,m/s}$ und bei $1{,}45\\,\\mathrm s$ die Höhe $+39\\,\\mathrm{kg\\,m/s}$.\n- Jede Höhe ist auf $\\pm2\\,\\mathrm{kg\\,m/s}$ ablesbar, die Zeiten sind fest.\n\nJemand behauptet: „Im Augenblick des Stillstands ist der Wagen kräftefrei.“ **Prüfe das mit einem Kraftbereich und einer Richtungsangabe.**\n\nSchreib deinen Rechenweg oder auch nur eine erste Idee. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d18d4190-ddc1-5181-b1b6-e79947b737c2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, der Wagen ist im Stillstand nicht kräftefrei. p = 0 sagt nur, dass er in diesem Augenblick nicht rollt. Die Kraft hängt davon ab, wie schnell sich p ändert, also von der Steigung der Tangente.\n\n**Steigung der Tangente:**\nF_res = Δp/Δt = (39 − (−39)) kg·m/s / (1,45 s − 1,25 s) = 78 / 0,20 N = 390 N\n\n**Kraftbereich** (jede Höhe ±2 kg·m/s, Zeiten fest):\n- größte Steigung: (41 − (−41)) / 0,20 = 410 N\n- kleinste Steigung: (37 − (−37)) / 0,20 = 370 N\n\nAlso gilt 370 N ≤ F_res ≤ 410 N, kurz (390 ± 20) N.\n\n**Richtung:** Die Steigung ist positiv, die resultierende Kraft zeigt also nach **Osten**.\n\n**Kontrolle:** Der ganze Bereich liegt weit von 0 N entfernt, die Ablesefehler können die Behauptung also nicht retten. Der Impuls wechselt von negativ (Westen) zu positiv (Osten). Der Wagen wird also nach Westen abgebremst, steht kurz und fährt dann nach Osten los. Dazu passt eine Kraft nach Osten.",
+   "coach": [
+    "**Alles richtig: Der Wagen ist im Stillstand nicht kräftefrei.**\n\n- **Kernidee:** Du trennst den Impuls selbst ($p=0$) von seiner Änderung. Die Kraft steckt in der Tangentensteigung.\n- **Wert und Bereich:** $390\\,\\mathrm N$ mit $370\\,\\mathrm N \\le F_\\text{res} \\le 410\\,\\mathrm N$ stimmt. Du hast die Ablesefehler richtig gegenläufig kombiniert.\n- **Richtung und Deutung:** Die Kraft zeigt nach Osten. Sie bremst die Westfahrt ab und lässt den Wagen danach nach Osten anfahren.\n\nNach meiner Einschätzung beherrschst du das Ziel „Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen“; das ist gespeichert.\n\nIn dieser Einheit ist **1 Lernkarte** fällig. Danach käme als nächstes Thema die **Impulserhaltung aus den Newtonschen Axiomen**.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Erfolg beim Impuls-Zeit-Diagramm ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie bitte zuerst in der Kartenansicht. Gib mir danach kurz Bescheid, dann machen wir mit der Impulserhaltung weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d18d4190-ddc1-5181-b1b6-e79947b737c2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e7d0ec49-eeb6-561c-9f19-a4f4057d5dbf",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet, wir können mit der Impulserhaltung weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Impulserhaltung aus Newtonschen Axiomen (LK)\n\nDie Leitfrage: Beim Andocken drückt eine Rangierlok kräftig gegen einen Güterwagen, und beide ändern ihre Geschwindigkeit. **Warum kann ihr gemeinsamer Impuls trotzdem gleich bleiben, und wann genau tut er das?**\n\nWir betrachten Lok und Wagen als System im Inertialsystem des Gleises. Keine Masse kommt dazu oder geht verloren, Osten zählt positiv. Von außen wirken längs des Gleises die Kräfte $F_1$ auf die Lok und $F_2$ auf den Wagen. An der Kupplung drückt die Lok mit der Kraft $K$ auf den Wagen.\n\n**Dein erster Schritt:**\n1. Schreibe Newtons zweites Axiom in Impulsform getrennt für die Lok ($p_1$) und für den Wagen ($p_2$) auf.\n2. Was passiert mit $K$, wenn du die Änderung von $p_\\text{ges} = p_1 + p_2$ bildest? Begründe das mit Newtons drittem Axiom.\n\nEin erster Versuch reicht völlig. Wenn du unsicher bist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d18d4190-ddc1-5181-b1b6-e79947b737c2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Newton II in Impulsform**\n\nDie Lok drückt mit K auf den Wagen. Nach Newton III drückt der Wagen dann mit −K auf die Lok, also gleich groß und entgegengesetzt.\n\n- Lok: dp₁/dt = F₁ − K\n- Wagen: dp₂/dt = F₂ + K\n\n**2. Summe**\n\ndp_ges/dt = dp₁/dt + dp₂/dt = F₁ − K + F₂ + K = F₁ + F₂\n\nK fällt heraus, weil Kraft und Gegenkraft an zwei verschiedenen Körpern angreifen, die aber beide zum System gehören. Als innere Kräfte heben sie sich in der Summe auf. Jeder einzelne Impuls kann sich also ändern, der Gesamtimpuls wird davon aber nicht beeinflusst.\n\n**Wann bleibt p_ges gleich?** Genau dann, wenn F₁ + F₂ = 0 ist, also die Summe der äußeren Kräfte längs des Gleises null ist. Das gilt, wenn keine äußeren Kräfte wirken oder sie sich gegenseitig aufheben, z. B. F₁ = −F₂. Bei Reibung oder wenn die Lok angetrieben oder gebremst wird, stimmt das im Allgemeinen nicht.\n\nKurze Prüfung: Die Einheit passt, denn kg·m/s pro Sekunde ergibt N.",
+   "coach": [
+    "Das ist eine saubere Herleitung. Du hast die Vorzeichen mit Newton III begründet und erklärt, warum $K$ erst in der Summe wegfällt. Auch deine Bedingung $F_1 + F_2 = 0$ stimmt, wenn $p_\\text{ges}$ **zu jedem Zeitpunkt** gleich bleiben soll.\n\nJetzt schauen wir auf ein **Zeitintervall**. Bei einem anderen Rangiermanöver wirkt auf Lok und Wagen zusammen diese resultierende äußere Kraft (Osten positiv):\n\n- zuerst $+240\\,\\mathrm{N}$ für $0{,}50\\,\\mathrm{s}$,\n- direkt danach $-150\\,\\mathrm{N}$ für $0{,}80\\,\\mathrm{s}$.\n\n**a)** Vergleiche $p_\\text{ges}$ am Anfang und am Ende. Leite den Zusammenhang, den du dafür brauchst, aus deiner Gleichung für $\\mathrm dp_\\text{ges}/\\mathrm dt$ her. War der Gesamtimpuls dabei erhalten? Begründe.\n\n**b)** Bei einem weiteren Manöver misst jemand $p_\\text{ges}$ nur zweimal, im Abstand von $0{,}40\\,\\mathrm{s}$, und erhält beide Male denselben Wert. Was folgt daraus für die äußere Kraft, und was nicht?\n\n**c)** Nun weißt du zusätzlich, dass die resultierende äußere Kraft in diesen $0{,}40\\,\\mathrm{s}$ nie nach Westen zeigt. Was kannst du jetzt sagen, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Aus dp_ges/dt = F₁ + F₂ = F_a (resultierende äußere Kraft) folgt durch Integrieren über die Zeit:\n\nΔp_ges = ∫F_a dt\n\nDa F_a abschnittsweise konstant ist, wird daraus die Summe der F_a·Δt:\n\n- Abschnitt 1: +240 N · 0,50 s = +120 Ns\n- Abschnitt 2: −150 N · 0,80 s = −120 Ns\n- Zusammen: Δp_ges = 0\n\nAm Anfang und am Ende ist p_ges also gleich. **Erhalten war er trotzdem nicht**, denn er ist zuerst um 120 kg·m/s gestiegen und danach wieder um 120 kg·m/s gefallen. Nach 0,50 s hatte er also einen anderen Wert als am Anfang. Erhaltung heißt, dass er zu jedem Zeitpunkt denselben Wert hat.\n\n**b)** Es folgt nur Δp_ges = ∫F_a dt = 0 über die 0,40 s. Die äußere Kraft ist also **im zeitlichen Mittel** null.\n\nEs folgt nicht, dass F_a die ganze Zeit null war oder dass p_ges dazwischen konstant war. Die Kraft könnte erst nach Osten und dann nach Westen gewirkt haben, wie in a).\n\n**c)** Jetzt ist F_a ≥ 0 (Osten positiv). Dann kann p_ges nie abnehmen. Wäre F_a für eine kurze Zeitspanne größer als null, würde das Integral positiv, und nichts könnte das wieder ausgleichen. Das widerspricht Δp_ges = 0.\n\nAlso war F_a während der ganzen 0,40 s null (höchstens in einzelnen Zeitpunkten nicht, was nichts am Impuls ändert), und p_ges war durchgehend konstant, also erhalten.",
+   "coach": [
+    "Alle drei Teile stimmen, diese Aufgabe ist damit gelöst.\n\n- **a)** Du hast aus deiner Gleichung integriert und klar getrennt: Anfang und Ende sind gleich, erhalten war der Impuls trotzdem nicht.\n- **b)** Aus zwei Messwerten folgt nur, dass die Kraft im Mittel null ist.\n- **c)** Dein Argument ist überzeugend: Ein positiver Beitrag könnte nie mehr ausgeglichen werden.\n\nEin Fall fehlt noch für dieses Lernziel, nämlich das Rückwärtslesen aus einer Kurve:\n\nIm Diagramm von $p_\\text{ges}$ gegen die Zeit (Osten positiv) verläuft ein Abschnitt **geradlinig**. Darin fällt $p_\\text{ges}$ innerhalb von $0{,}25\\,\\mathrm{s}$ gleichmäßig von $+310\\,\\mathrm{kg\\,m/s}$ auf $+220\\,\\mathrm{kg\\,m/s}$.\n\n**Was kannst du über die resultierende äußere Kraft in diesem Abschnitt sagen (Betrag und Richtung)? Und warum erfährst du hier mehr, als wenn du nur die beiden Werte am Anfang und am Ende kennen würdest?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Steigung im p-t-Diagramm:** Aus dp_ges/dt = F_a folgt, dass die resultierende äußere Kraft die Steigung der Kurve ist.\n\nF_a = Δp_ges/Δt = (220 − 310) kg·m/s / 0,25 s = −90 / 0,25 N = **−360 N**\n\nDie Kraft hat also den Betrag 360 N und zeigt nach **Westen**. Weil der Abschnitt geradlinig ist, ist die Steigung überall gleich. Damit wirkt in jedem Zeitpunkt des Abschnitts dieselbe Kraft von −360 N. p_ges ist dort nicht erhalten.\n\n**Warum das mehr ist als bei nur zwei Werten:** Aus Anfangs- und Endwert allein bekäme ich nur die *mittlere* Kraft von −360 N. Die wirkliche Kraft könnte dazwischen schwanken, z. B. zuerst nach Osten zeigen und danach umso stärker nach Westen. Erst der gerade Verlauf zeigt, wie sich p_ges zwischendurch ändert, und damit, dass die Kraft konstant war.\n\nKurze Probe: −360 N · 0,25 s = −90 Ns, und 310 − 90 = 220. Das passt.",
+   "coach": [
+    "Richtig: $-360\\,\\mathrm N$, also 360 N nach Westen, und zwar in jedem Zeitpunkt des Abschnitts. Du hast auch den entscheidenden Unterschied benannt: Zwei Werte liefern nur die mittlere Kraft, erst der gerade Verlauf zeigt, dass sie konstant war.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Impulserhaltung aus Newtonschen Axiomen (LK)“, und das ist gespeichert.** Du hast die Erhaltung aus Newton II und III hergeleitet, zwischen gleichen Werten am Anfang und Ende und fortlaufender Erhaltung unterschieden und aus Kraftrichtung und Kurvenverlauf richtige Schlüsse gezogen.\n\nIn dieser Einheit ist jetzt **1 Lernkarte** fällig. Danach kannst du zum Beispiel die Prüfungsaufgabe „Was lässt sich beim Kuppeln aus den Impulsen lesen?“ angehen, die zu diesem Thema passt, oder ein anderes Thema wählen.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur Impulserhaltung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f524f05c-4456-4fc3-a1f7-f40741fc1f16",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a2fe6bb2-47e6-549b-89f6-925dbc2d154b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie bitte in der Kartenansicht und gib mir danach kurz Bescheid. Dann wählen wir das nächste Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e7d0ec49-eeb6-561c-9f19-a4f4057d5dbf",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet, wir können das nächste Ziel wählen.",
+   "coach": [
+    "Die nächste Aufgabe ist geladen, hier ist sie.\n\nDein aktives Lernziel: Was lässt sich beim Kuppeln aus den Impulsen lesen?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie zusammen ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\n**A.** Zwei Wagen fester Masse kuppeln auf geradem Gleis. Für alle Fahrten ist das Gleis ein Inertialsystem, Osten zählt positiv. Eine Meldung warnt, wenn die westwärts gerichtete resultierende Kraft auf das Paar stärker als $685\\,\\mathrm N$ ist. Ist die Meldung zum markierten Zeitpunkt sicher fällig? Auf den zweiten Wagen wirkt zu diesem Zeitpunkt eine resultierende Kraft von $+105\\,\\mathrm N$. Im Impuls-Zeit-Diagramm des ersten steht die Zeit waagerecht. Die Tangente zum markierten Zeitpunkt $0{,}48\\,\\mathrm s$ hat bei den festen Zeiten $0{,}42\\,\\mathrm s$ und $0{,}54\\,\\mathrm s$ die Höhen $268\\,\\mathrm{kg\\,m/s}$ und $172\\,\\mathrm{kg\\,m/s}$, je auf $\\pm5\\,\\mathrm{kg\\,m/s}$ abgelesen. Schätze die momentane Kraft auf den ersten Wagen mit ihrem möglichen Bereich und begründe dein Urteil für das Paar.\n\n**B.** Während des Kuppelns misst niemand die Kraft in der Kupplung. Eine Technikerin möchte die Änderung des Gesamtimpulses trotzdem allein aus den äußeren Kräften über die Kontaktzeit bestimmen. Leite für genau diese beiden Wagen aus den Newtonschen Axiomen her, ob das geht. Erkläre dabei, was die Kupplung mit dem Impuls eines einzelnen Wagens machen kann.\n\n**C.** Bei einer weiteren Fahrt beschreibt das Modell den Gesamtimpuls durch gerade Stücke zwischen den Punkten $(0{,}00\\mid326)$, $(0{,}18\\mid326)$, $(0{,}46\\mid270)$ und $(0{,}81\\mid291)$. Die erste Koordinate ist die Zeit in $\\mathrm s$, die zweite der Gesamtimpuls in $\\mathrm{kg\\,m/s}$. Rekonstruiere, wann welche resultierende äußere Kraft wirkt. Was davon ließe sich noch sagen, wenn nur die vier Punkte gemessen wären?\n\n**D.** Für eine letzte Fahrt sind nur zwei exakt gleiche Gesamtimpulse zu Beginn und am Ende des Kuppelvorgangs bekannt. „Damit ist fortlaufende Erhaltung bewiesen“, heißt es im Protokoll. Prüfe das Argument zuerst für einen Antrieb, dessen Kraft in beide Richtungen wirken kann. Prüfe es dann für eine resultierende äußere Kraft ohne Sprünge, die immer nach Westen gerichtet oder null war. Begründe den Unterschied.\n\n---\n\nDu kannst deine Lösung getippt, gesprochen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a2fe6bb2-47e6-549b-89f6-925dbc2d154b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a2fe6bb2-47e6-549b-89f6-925dbc2d154b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d18d4190-ddc1-5181-b1b6-e79947b737c2"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Meldung beim markierten Zeitpunkt**\n\nAus dp₁/dt = F_res,1 folgt, dass die Kraft auf den ersten Wagen die Steigung der Tangente ist:\n\nF₁ = (172 − 268) kg·m/s / (0,54 s − 0,42 s) = −96 / 0,12 N = **−800 N**\n\nAblesefehler: Jede Höhe hat ±5, die Differenz liegt im ungünstigsten Fall also zwischen −106 und −86 kg·m/s. Damit liegt F₁ zwischen **−883 N und −717 N** (etwa −800 ± 83 N).\n\nFür das Paar heben sich die Kupplungskräfte nach Newton III auf. Die resultierende äußere Kraft ist deshalb die Summe der beiden resultierenden Kräfte auf die Wagen:\n\nF = F₁ + 105 N = **−695 N**, möglicher Bereich **−778 N bis −612 N**\n\nDie westwärts gerichtete Kraft liegt also zwischen 612 N und 778 N. Die Schwelle von 685 N liegt in diesem Bereich. **Die Meldung ist nicht sicher fällig.** Der Schätzwert 695 N liegt zwar darüber, die Ablesung lässt aber auch Werte darunter zu. Dabei nehme ich die +105 N als exakt an und die Tangente als richtig gezeichnet.\n\n**B. Nur äußere Kräfte?**\n\nF₁ und F₂ sind hier die äußeren Kräfte auf die Wagen, K die Kraft vom ersten auf den zweiten Wagen.\n\n- dp₁/dt = F₁ − K\n- dp₂/dt = F₂ + K (Newton III: die Gegenkraft −K wirkt in jedem Moment auf Wagen 1)\n\nAddiert: dp_ges/dt = F₁ + F₂\n\nIntegriert über die Kontaktzeit: **Δp_ges = ∫(F₁ + F₂) dt**\n\nJa, das geht, auch ohne K zu kennen. Voraussetzungen sind feste Massen, ein Inertialsystem und dass die äußeren Kräfte über die ganze Kontaktzeit bekannt sind (Verlauf oder Mittelwert).\n\nFür einen einzelnen Wagen geht das nicht, denn dort ist Δp₁ = ∫(F₁ − K) dt. Die Kupplung kann den Impuls eines Wagens stark vergrößern oder verkleinern. Was sie dem einen durch ihre Kraft zuführt, entzieht sie aber dem anderen. Sie verteilt den Impuls nur um.\n\n**C. Kräfte aus dem Modell**\n\nF = Δp/Δt auf jedem geraden Stück:\n\n- 0,00 bis 0,18 s: (326 − 326)/0,18 = **0 N**\n- 0,18 bis 0,46 s: (270 − 326)/0,28 = **−200 N** (200 N nach Westen)\n- 0,46 bis 0,81 s: (291 − 270)/0,35 = **+60 N** (60 N nach Osten)\n\nAn den Knicken bei 0,18 s und 0,46 s springt die Kraft im Modell, dort ist sie nicht festgelegt.\n\nProbe: 0 − 56 + 21 = −35 = 291 − 326. Passt.\n\nWären nur die vier Punkte gemessen, wären 0 N, −200 N und +60 N nur die **mittleren** Kräfte in den drei Abschnitten. Wann welche Momentankraft wirkte, wüsste man nicht. Auch im ersten Abschnitt könnte p_ges zwischendurch geschwankt haben.\n\n**D. Protokoll**\n\nAus zwei gleichen Werten folgt nur Δp_ges = ∫F dt = 0.\n\n*Kraft in beide Richtungen:* Das Argument ist falsch. Gegenbeispiel: erst +100 N für 1 s, dann −100 N für 1 s. Der Impuls steigt um 100 kg·m/s und fällt wieder auf den Anfangswert. Er war also nicht fortlaufend erhalten.\n\n*Kraft ohne Sprünge und immer F ≤ 0:* Hier stimmt der Schluss. Angenommen, zu irgendeinem Zeitpunkt wäre F < 0. Ohne Sprünge bliebe F dann auch in einer kleinen Zeitspanne darum negativ, und das Integral bekäme einen negativen Beitrag. Ausgleichen kann ihn nichts, weil F nie positiv ist. Das widerspricht ∫F dt = 0. Also ist F im ganzen Zeitraum null und p_ges konstant.\n\n*Unterschied:* Bei wechselndem Vorzeichen können sich Beiträge gegenseitig aufheben, bei einem festen Vorzeichen nicht. Die Bedingung „ohne Sprünge“ sorgt dafür, dass die Kraft nirgends nur in einem einzelnen Zeitpunkt von null abweicht. Die beiden Messwerte allein reichen also nicht, erst mit dem Zusatzwissen über die Kraft folgt die Erhaltung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du „Was lässt sich beim Kuppeln aus den Impulsen lesen?“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | $-800\\,\\mathrm N$ mit Bereich, den zweiten Wagen einbezogen und richtig geschlossen: Die Meldung ist nicht sicher fällig. |\n| **B** | 3/3 | $\\Delta p_\\text{ges}=\\int(F_1+F_2)\\,\\mathrm dt$ aus beiden Einzelbilanzen hergeleitet und die Wirkung der Kupplung auf einen einzelnen Wagen gedeutet. |\n| **C** | 3/3 | $0$, $-200$ und $+60\\,\\mathrm N$ den richtigen Zeitabschnitten zugeordnet. Aus vier Messpunkten folgen nur mittlere Kräfte. |\n| **D** | 3/3 | Gegenbeispiel für wechselnde Richtung und schlüssiger Beweis für die einseitige Kraft. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein.\n- In **A** ist der entscheidende Punkt, dass der Schätzwert von 695 N die Schwelle zwar überschreitet, aber auch 612 N möglich sind.\n- In **D** folgt wie bei dir: Weil die Kraft keine Sprünge macht, war sie sogar durchgehend null.\n\nAls Nächstes sind **10 Lernkarten** fällig. Danach folgt das Thema „Induktionsgesetz in Ableitungsform anwenden“.\n\nWollen wir mit den Lernkarten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a2fe6bb2-47e6-549b-89f6-925dbc2d154b",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 10,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 16.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,893 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "5816fe40-21d0-52dd-bb5d-5aee1b21219b",
+ "label": "colours-in-a-double-slit-pattern",
+ "title": "Farben am Doppelspalt",
+ "taskId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+ "contentSha256": "sha256:59de31f46a8dd3049f43a4a042c79a0890df370eed149b7e63ffd159a97294e5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback colours-in-a-double-slit-pattern: 14.5 of 15 points"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 106,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/autopilot/walk-autopilot-transcript-106.json",
+   "finalSha256": "sha256:cd3518a103904e3014166d67b6757fe930199f3364c5ad2733eb0db7cf89bbf6",
+   "sha256": "sha256:8b8241d22ec4b45fd890c09a99d8f9f0645200eaa9ba60af5929d75f776e2bf8",
+   "bytes": 350976,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 14.5,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:0c81965e9a3668dae30b77880eb9e7452cb2c7c0bde91444cfe4c5ae528d347e",
+    "rubricRevision": "sha256:1f81256014f4de4830599fb4561639baba4c8971d22c4060770a7008e76018a8",
+    "fingerprint": "sha256:c4dffdaf7e67e470fa1597631488d23b68f23d6f9101491546f45f4a29032a5e",
+    "passedAt": "2026-12-25T18:40:58.190537Z"
+   },
+   "earnedPoints": 14.5,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 14.5,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 14.5,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:0c81965e9a3668dae30b77880eb9e7452cb2c7c0bde91444cfe4c5ae528d347e",
+    "rubricRevision": "sha256:1f81256014f4de4830599fb4561639baba4c8971d22c4060770a7008e76018a8",
+    "fingerprint": "sha256:c4dffdaf7e67e470fa1597631488d23b68f23d6f9101491546f45f4a29032a5e",
+    "passedAt": "2026-12-25T18:40:58.190537Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+   "toTitle": "Photonen und Elektronen als Quantenobjekte beschreiben",
+   "to": {
+    "block": "energy-and-momentum-of-a-photon",
+    "unitId": "a30e992b-f1dd-5de1-8e6f-952d5ccb3e8a"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 10,
+   "goalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:38:39.037Z",
+   "endedAt": "2026-12-25T18:39:13.504Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:39:14.212Z",
+   "endedAt": "2026-12-25T18:41:04.419Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5b90066f-b5b3-4e82-8d31-7b95ff0a0451": "Kohärentes Licht als elektromagnetische Welle beschreiben",
+  "6270e558-d657-5363-a6b2-e49a032a453b": "Interferenz am Doppelspalt",
+  "f7f3ca11-a605-584b-bee5-2a9943643b8f": "Wo treffen die Farben der Lichtschau zusammen?",
+  "a359c859-eee0-40ef-a9d1-88db2e6c55b2": "Photonen und Elektronen als Quantenobjekte beschreiben",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3"
+ },
+ "cost": {
+  "coachUsd": 0.5036,
+  "learnerUsd": 0.081,
+  "totalUsd": 0.5846
+ },
+ "startedAt": "2026-12-25T18:38:39.037Z",
+ "finishedAt": "2026-12-25T18:41:04.419Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kohärentes Licht als elektromagnetische Welle beschreiben\n\nStell dir eine Lichtschau vor: Ein schmaler Lichtstrahl trifft auf zwei schmale Öffnungen nebeneinander. Dahinter können helle und dunkle Streifen entstehen. Selbst wenn man die Luft absaugt, kommt das Licht noch bei den Öffnungen an.\n\nAm Ende kannst du erklären:\n- was für eine Welle Licht ist und wie schnell sie sich im Vakuum ausbreitet,\n- was **kohärent** bedeutet und warum das für ein stabiles Streifenmuster wichtig ist.\n\nDu kennst schon mechanische Wellen, zum Beispiel Schall oder Seilwellen. **Was meinst du: Warum kommt Licht auch ohne Luft an, Schall aber nicht? Was könnte beim Licht da eigentlich schwingen?**\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann fange ich mit einem Beispiel an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a359c859-eee0-40ef-a9d1-88db2e6c55b2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Schall braucht Teilchen wie Luftmoleküle, die hin- und herschwingen. Licht ist dagegen eine elektromagnetische Welle, da schwingen elektrische und magnetische Felder, und die gibt es auch im Vakuum, mit etwa 300 000 km/s.",
+   "coach": [
+    "Deine Vermutung stimmt. Schall braucht einen Stoff, dessen Teilchen schwingen. Beim Licht schwingen ein elektrisches und ein magnetisches Feld, und die brauchen keinen Stoff. Auch dein Wert passt: 300 000 km/s sind c ≈ 3,0 · 10⁸ m/s, die Lichtgeschwindigkeit im Vakuum.\n\nNun zum zweiten Baustein, der **Kohärenz**. Dafür brauchst du zwei Begriffe:\n- Die **Phase** gibt an, wo im Schwingungsablauf das Feld gerade ist, zum Beispiel am Berg oder im Tal.\n- Treffen zwei gleich ausgerichtete Wellen am selben Ort zusammen, addieren sich ihre Feldwerte mit Vorzeichen. Das heißt **Interferenz**.\n\n**Kohärent** nennt man zwei Lichtwellen, wenn zwischen ihnen eine stabile Phasenbeziehung besteht.\n\nWende das gleich an:\n\n> Im Museumslabor werden zwei gleich starke, gleich ausgerichtete Beiträge eines einfarbigen Strahls zusammengeführt. An derselben Stelle trifft über viele Perioden jeder Berg des ersten Feldes auf ein Tal des zweiten. Eine Besucherin sagt: „Die Stelle ist dunkel, also sind die beiden Wellen nicht kohärent.“\n\n**Wie beurteilst du das? Begründe, warum die Stelle dunkel ist und ob die Wellen kohärent sind.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Stelle ist dunkel, weil sich die Feldwerte mit Vorzeichen addieren. Berg auf Tal heißt bei gleich starken, gleich ausgerichteten Wellen: E₁ = +E₀ und E₂ = −E₀, also E₁ + E₂ = 0. Das gilt auch zu jedem anderen Zeitpunkt, weil E₂ immer genau −E₁ ist. Das ist destruktive Interferenz.\n\nDie Besucherin liegt falsch, die Wellen sind kohärent. Weil über viele Perioden immer Berg auf Tal trifft, bleibt der Phasenunterschied konstant (180° bzw. eine halbe Periode). Das ist genau eine stabile Phasenbeziehung. Kohärent heißt also nicht „gleichphasig“ oder „hell“, sondern nur, dass der Phasenunterschied gleich bleibt.\n\nKurz geprüft: Wären die Wellen nicht kohärent, würde der Phasenunterschied ständig wechseln. Dann wäre die Stelle mal heller und mal dunkler, im Mittel hell und nicht dauerhaft dunkel.",
+   "coach": [
+    "Sehr gut gelöst, deine Begründung sitzt:\n\n- **Dunkelheit:** E₂ = −E₁ gilt zu jedem Zeitpunkt, deshalb ist die Summe dauerhaft null. Das ist destruktive Interferenz.\n- **Kohärenz:** Du hast richtig erkannt, dass ein konstanter Phasenunterschied genügt, auch wenn er 180° beträgt. Kohärent heißt weder „gleichphasig“ noch „hell“.\n- **Gegenprobe:** Auch die stimmt. Bei ständig wechselndem Phasenunterschied mitteln sich Verstärkung und Abschwächung, und die Stelle erscheint im Mittel mittelhell statt dunkel.\n\nZusammen mit deiner ersten Antwort zu den Feldern und zu c ist das Lernziel **„Kohärentes Licht als elektromagnetische Welle beschreiben“** nach meiner Einschätzung erreicht und gespeichert.\n\nAls Nächstes käme **„Interferenz am Doppelspalt“**. Dabei geht es darum, wo genau die hellen Streifen liegen und wie man damit die Wellenlänge des Lichts bestimmt.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Fortschritt von heute ist gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Interferenz am Doppelspalt\n\nDie Leitfrage dazu: **Warum macht ein Doppelspalt aus weißem Licht Farben?** Am Ende kannst du das erklären und aus Messungen am Schirm die Wellenlänge von Licht bestimmen.\n\nWir beginnen mit einer Farbe. Einfarbiges Licht fällt senkrecht auf zwei sehr schmale Spalte, und hinter beiden starten die Wellen im Gleichtakt. Auf einem weit entfernten Schirm siehst du helle und dunkle Streifen.\n\n**Was denkst du:** Warum ist es in der Mitte des Schirms hell, und wie kann es ein Stück daneben dunkel sein, obwohl dort Licht aus beiden Spalten ankommt?\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema neu ist, sag es, dann erkläre ich es dir an einem Beispiel. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a359c859-eee0-40ef-a9d1-88db2e6c55b2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: In der Mitte sind die Wege von beiden Spalten gleich lang, die Wellen kommen also im Gleichtakt an (Berg auf Berg) und verstärken sich. Daneben ist ein Weg etwas länger, und wenn der Unterschied eine halbe Wellenlänge beträgt, trifft Berg auf Tal und sie löschen sich aus.",
+   "coach": [
+    "Das stimmt. Du hast beides mit dem unterschiedlich langen Weg begründet: gleiche Wege bedeuten Berg auf Berg, eine halbe Wellenlänge Unterschied bedeutet Berg auf Tal. (Ganz dunkel wird es, wenn beide Wellen gleich stark sind.)\n\nJetzt machen wir daraus eine Formel. Die Spaltmitten haben den Abstand $d$. Ein Punkt auf dem sehr weit entfernten Schirm liegt unter dem Winkel $\\theta$ zur Mittelachse. Weil der Schirm so weit weg ist, verlaufen die beiden Wege dorthin praktisch parallel.\n\n1. **Wie groß ist der Gangunterschied $\\Delta s$, ausgedrückt durch $d$ und $\\theta$?** Begründe das mit einem rechtwinkligen Dreieck. Eine Skizze auf Papier hilft. Beschreibe mir, wo der rechte Winkel und wo $\\theta$ liegt, oder schick ein Foto.\n2. **Für welche $\\Delta s$ ist es hell, und zwar bei *allen* hellen Streifen, nicht nur in der Mitte?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Gangunterschied:** Ich zeichne die beiden Spalte S1 und S2 im Abstand d übereinander. Beide Wege laufen parallel unter dem Winkel θ zur Mittelachse nach oben rechts, zum Punkt P. S1 ist der obere Spalt, also näher an P.\nVon S1 fälle ich das Lot auf den Weg, der von S2 ausgeht. Der Fußpunkt heißt F. Dort liegt der rechte Winkel, und das Dreieck ist S1–F–S2 mit der Hypotenuse S1S2 = d.\nDer Winkel θ liegt bei S1, zwischen der Spaltebene (S1S2) und dem Lot S1F. Das passt, weil S1S2 senkrecht auf der Mittelachse steht und S1F senkrecht auf dem Strahl. Also ist der Winkel zwischen ihnen derselbe wie zwischen Achse und Strahl.\nDas Stück S2F ist der Umweg und liegt θ gegenüber:\nsin θ = Δs / d, also **Δs = d · sin θ**.\nKurzer Check: Bei θ = 0 ist Δs = 0, also die helle Mitte.\n\n2. **Hell** ist es immer dann, wenn wieder Berg auf Berg trifft, also wenn der Umweg eine ganze Zahl von Wellenlängen ist:\n**Δs = n · λ** mit n = 0, 1, 2, …, auf beiden Seiten der Mitte.\nZusammen: d · sin θ = n · λ.",
+   "coach": [
+    "Beides stimmt, und deine Herleitung ist vollständig: rechter Winkel, Lage von $\\theta$ mit Begründung und die Probe bei $\\theta = 0$.\n\nJetzt geht es an den Schirm. Dort misst man keine Winkel, sondern Strecken.\n\n**Messung:** Der Spaltmittenabstand ist $d = 0{,}30\\,\\mathrm{mm}$, der Schirm steht $L = 1{,}50\\,\\mathrm m$ entfernt. Bei einfarbigem Licht misst du vom dritten hellen Streifen links bis zum dritten hellen Streifen rechts $16{,}5\\,\\mathrm{mm}$. Die helle Mitte zählt nicht als „erster“ Streifen.\n\n1. **Bestimme die Wellenlänge.** Erkläre dabei, wie du von $d\\cdot\\sin\\theta = n\\lambda$ zu einer Formel mit $y$ (Abstand von der Mitte) und $L$ kommst. Welche Näherung benutzt du, und warum darf man das hier?\n2. **Nun ersetzt du das einfarbige Licht durch weißes.** Was siehst du in der Mitte, und was beim ersten hellen Streifen daneben? Welche Farbe liegt dort weiter außen, Rot oder Violett? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wellenlänge**\n\nVom 3. hellen Streifen links bis zum 3. rechts sind es 16,5 mm, und das liegt symmetrisch zur Mitte. Also ist y₃ = 16,5 mm / 2 = 8,25 mm, mit n = 3.\n\nIm Dreieck aus Spaltmitte, Schirmmitte und Punkt P gilt tan θ = y / L. In meiner Formel steht aber sin θ. Weil y viel kleiner als L ist, ist θ sehr klein, und dann gilt sin θ ≈ tan θ ≈ y / L.\n\nHier ist tan θ = 8,25 mm / 1500 mm = 0,0055, also θ ≈ 0,32°. Sinus und Tangens unterscheiden sich da praktisch nicht.\n\nDamit wird aus d · sin θ = n · λ:\nd · y / L = n · λ, also λ = d · y / (n · L)\n\nλ = (0,30·10⁻³ m · 8,25·10⁻³ m) / (3 · 1,50 m) = 5,5·10⁻⁷ m = **550 nm**\n\nCheck: Das ist sichtbares Licht, ungefähr grün, also plausibel.\n\n**2. Weißes Licht**\n\n- **Mitte:** Sie ist weiß. Dort ist Δs = 0 für jede Wellenlänge, also verstärken sich alle Farben am selben Ort und mischen sich wieder zu Weiß.\n- **Erster heller Streifen daneben:** Er ist ein Farbband wie ein kleines Spektrum. Es gilt y₁ = λ · L / d, der Ort hängt also von der Wellenlänge ab.\n- **Außen liegt Rot, innen Violett.** Rot hat die größere Wellenlänge und braucht deshalb einen größeren Gangunterschied, also einen größeren Winkel.\n\nZahlenprobe: Für Violett (400 nm) ist y₁ = 2,0 mm, für Rot (700 nm) ist y₁ = 3,5 mm.",
+   "coach": [
+    "Alles richtig: **Nach meiner Einschätzung beherrschst du das Lernziel „Interferenz am Doppelspalt“, und es ist als gemeistert gespeichert.**\n\n- Du hast helle und dunkle Stellen über den Gangunterschied erklärt und $\\Delta s = d\\sin\\theta$ sauber am Dreieck hergeleitet.\n- Du hast die Kleinwinkelnäherung begründet und $\\lambda = 550\\,\\mathrm{nm}$ korrekt bestimmt, mit $n = 3$ und dem halben Gesamtabstand.\n- Beim weißen Licht hast du die weiße Mitte und die Farbreihenfolge (Violett innen, Rot außen) begründet und mit Zahlen geprüft.\n\nAus dieser Einheit ist noch **1 Karteikarte** fällig. Danach kannst du dein nächstes Thema wählen.\n\n**Wollen wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zum Doppelspalt bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f7f3ca11-a605-584b-bee5-2a9943643b8f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit ist **1 Karteikarte** fällig. Du findest sie in der Kartenansicht. Bearbeite sie dort und schreib mir danach, dass du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die Karte geübt und bewertet.",
+   "coach": [
+    "Die Karte ist geübt, und ich habe als Nächstes eine Prüfungsaufgabe für dich geöffnet.\n\nDein aktives Lernziel: Wo treffen die Farben der Lichtschau zusammen?\n\n**Prüfung, maximal 15 Punkte.** Bearbeite alle Teile selbstständig und gib sie **einmal zusammen** ab, als Text oder als gut lesbares Foto. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nEine Lichtschau soll im Vakuum mit zwei Spalten, die gleich weit von der Schirmmitte entfernt sind, ein stabiles Streifenbild erzeugen. Die Breite der Spalte ist vernachlässigbar.\n\n**A.** Jeder Spalt soll eine eigene Glühlampe mit einem Farbfilter bekommen. Beide Filter sollen dieselbe Farbe durchlassen. Ist die folgende Begründung für ein stabiles Bild mit zwei unabhängigen Lampen tragfähig? „Beide Lampen gehen gleichzeitig an, und bis zum Schirm laufen beide Wellen gleich schnell.“ Begründe dein Urteil. Erkläre dabei, was im Vakuum mit welcher Geschwindigkeit läuft.\n\n**B.** Für die Messung trifft nun ein gemeinsamer einfarbiger Strahl senkrecht auf die Spalte mit $d=0{,}135\\,\\mathrm{mm}$. Auf dem weit entfernten Schirm bei $L=1{,}35\\,\\mathrm m$ misst das Team vom dritten hellen Streifen links bis zum vierten rechts $32{,}76\\,\\mathrm{mm}$. Rekonstruiere aus der Messstrecke die Wellenlänge und erkläre, weshalb die gezählten Streifen ganze Ordnungen markieren.\n\n**C.** Zur Probe setzt das Team zwei Spalte ein, die viel enger beieinanderliegen. Nun liegt ein heller Streifen $0{,}300\\,\\mathrm m$ neben der Mitte eines $1{,}20\\,\\mathrm m$ entfernten Schirms. Orte lassen sich dort auf $1\\,\\mathrm{mm}$ genau ablesen. Wäre der Fehler der Kleinwinkelnäherung bei diesem Streifen zu erkennen? Zeige deinen Größenvergleich.\n\n**D.** Das Team baut den Versuch aus B wieder auf. Nun fällt weißes Licht aus einer kleinen gemeinsamen Quelle senkrecht ein. Zwei schmale Filter lassen daraus wahlweise nur $415\\,\\mathrm{nm}$ oder nur $664\\,\\mathrm{nm}$ durch. Für das Modell gelten diese Werte als genau. Bestimme auf einer Schirmseite den ersten Ort außerhalb der Mitte, der mit jedem der beiden Filter hell ist. Vergleiche ihn mit der Mitte: Wird ohne Filter an beiden Orten jede Farbe verstärkt? Begründe.\n\n**E.** Jemand aus dem Team fragt, woher die Formel $\\Delta s=d\\sin\\theta$ für den Gangunterschied kommt. Dabei ist $\\theta$ der Winkel zur Mittelachse. Begründe die Formel in Worten oder mit einer Skizze, die du beschreibst. Was an deiner Begründung stimmt nicht mehr, wenn der Schirm nur wenige Spaltabstände entfernt ist?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f7f3ca11-a605-584b-bee5-2a9943643b8f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f7f3ca11-a605-584b-bee5-2a9943643b8f"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a359c859-eee0-40ef-a9d1-88db2e6c55b2"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Lampen mit Farbfiltern**\n\nDie Begründung ist **nicht tragfähig**. Für ein stabiles Streifenbild muss die Phasendifferenz an den beiden Spalten zeitlich konstant sein (Kohärenz). In einer Glühlampe senden viele Atome unabhängig voneinander kurze Wellenzüge mit zufälliger Phase aus. Zwischen zwei Lampen springt die Phasendifferenz deshalb ständig und extrem schnell. Die hellen und dunklen Stellen verschieben sich entsprechend, und man sieht im Mittel nur gleichmäßige Helligkeit.\n\n- Gleichzeitiges Einschalten legt die Phasen der einzelnen Wellenzüge nicht fest.\n- Gleiche Filter sorgen nur für ungefähr gleiche Wellenlänge, nicht für eine feste Phase.\n- Im Vakuum laufen die Wellenberge (die Phase) und auch die Wellenzüge mit ihrer Energie mit c ≈ 3,0·10⁸ m/s. Das gilt für beide Lampen. Gleiches Tempo heißt aber nur, dass sich unterwegs nichts zusätzlich ändert. Mit welchem Versatz die Wellen starten, bleibt zufällig.\n\n**B. Wellenlänge**\n\nBei einfarbigem, gemeinsamem Licht ist es hell, wenn Δs = n·λ gilt. In der Mitte ist n = 0. Von einem hellen Streifen zum nächsten wächst Δs um genau eine Wellenlänge, dazwischen liegt jeweils ein dunkler (halbzahliges Vielfaches). Der dritte Streifen links ist also die 3. Ordnung, der vierte rechts die 4. Ordnung.\n\nDie Strecke umfasst damit 3 + 4 = 7 Streifenabstände:\nΔy = 32,76 mm / 7 = 4,68 mm\n\nKleine Winkel: Der größte ist tan θ = 18,72 mm / 1350 mm ≈ 0,014, also gilt sin θ ≈ tan θ.\n\nλ = d·Δy / L = (0,135·10⁻³ m · 4,68·10⁻³ m) / 1,35 m = 4,68·10⁻⁷ m = **468 nm** (blau, plausibel)\n\n**C. Ist der Näherungsfehler erkennbar?**\n\ntan θ = 0,300 / 1,20 = 0,250, also θ = 14,04° und sin θ = 0,2425.\n\nDas richtige sin θ gehört zum Gangunterschied nλ. Die Näherung würde y = L·sin θ vorhersagen:\ny_Näherung = 1,20 m · 0,2425 = 0,2910 m\n\nDer Unterschied zum wirklichen Ort ist 0,300 m − 0,291 m ≈ **9 mm**. Das ist viel größer als die Ablesegenauigkeit von 1 mm, **der Fehler ist also erkennbar**. (Eine so berechnete Wellenlänge wäre etwa 3 % zu groß.)\n\n**D. Gemeinsamer heller Ort**\n\nBeide Farben brauchen am selben Ort denselben Gangunterschied:\nn₁ · 415 nm = n₂ · 664 nm, also n₁/n₂ = 664/415 = 8/5\n\nDie kleinste Lösung außer null ist n₁ = 8 (415 nm) und n₂ = 5 (664 nm), mit Δs = 3320 nm.\n\nsin θ = 3320·10⁻⁹ m / 0,135·10⁻³ m = 0,02459\ny = L·tan θ = 1,35 m · 0,02460 = **33,2 mm** neben der Mitte\n\nVergleich ohne Filter:\n- **Mitte:** Δs = 0 für jede Wellenlänge, also wird jede Farbe verstärkt. Die Mitte ist weiß.\n- **Bei 33,2 mm:** Maximal verstärkt werden nur die Wellenlängen λ = 3320 nm / m mit ganzem m, im Sichtbaren 664 nm (m = 5), 553 nm (m = 6), 474 nm (m = 7) und 415 nm (m = 8). **Nicht jede Farbe** wird verstärkt. Zum Beispiel ist 3320 nm / 6,5 ≈ 511 nm dort ausgelöscht. Der Ort ist also nicht so wie die weiße Mitte.\n\n**E. Woher kommt Δs = d·sin θ?**\n\nIst der Schirm sehr weit weg, verlaufen die Wege von S1 und S2 zum Punkt P praktisch parallel, beide unter θ zur Mittelachse. S1 sei der Spalt näher an P. Ich fälle von S1 das Lot auf den Weg von S2, der Fußpunkt ist F. Ab S1 und F sind die Reststrecken bis P gleich lang, der Umweg ist also S2F. Im Dreieck S1–F–S2 liegt der rechte Winkel bei F, die Hypotenuse ist d, und bei S1 liegt θ (die Schenkel stehen senkrecht auf denen des Winkels zwischen Achse und Strahl). S2F liegt θ gegenüber, also Δs = d·sin θ.\n\n**Bei nahem Schirm** (wenige Spaltabstände) sind die Wege nicht mehr parallel, sondern laufen sichtbar aufeinander zu. Dann sind die Strecken S1P und FP nicht mehr gleich lang (im rechtwinkligen Dreieck S1–F–P ist S1P die Hypotenuse und damit länger). S2F ist also nicht mehr der Gangunterschied, und auch „der eine Winkel θ“ passt nicht für beide Wege. Man muss beide Längen einzeln mit Pythagoras berechnen:\nΔs = √(L² + (y + d/2)²) − √(L² + (y − d/2)²)\n\nDie Bedingung Δs = n·λ für konstruktive Interferenz gilt weiterhin.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 14,5 von 15 Punkten** (Bestehensgrenze 12,5). Nach meiner Einschätzung ist die Prüfung gemeistert, und sie ist so gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Zwei Lampen | 2,5 / 3 | Urteil und Kohärenzbegründung sind richtig, auch dass gleiches Tempo keine feste Phase erzeugt. Beim Detail fehlt, *was* da läuft. |\n| **B** Wellenlänge | 3 / 3 | 7 Abstände, $\\lambda = 468\\,\\mathrm{nm}$, Ordnungen sauber begründet. |\n| **C** Näherungsfehler | 3 / 3 | Etwa 9 mm gegen 1 mm Ablesegenauigkeit, klar verglichen. |\n| **D** Gemeinsames Maximum | 3 / 3 | $8\\cdot415\\,\\mathrm{nm} = 5\\cdot664\\,\\mathrm{nm}$, $y \\approx 33{,}2\\,\\mathrm{mm}$, Vergleich mit der Mitte richtig begründet. |\n| **E** Herleitung | 3 / 3 | Dreieck korrekt, und die Grenze beim nahen Schirm genau erklärt. |\n\n**Zum halben Punkt in A:** Gefragt waren die **elektrischen und magnetischen Felder**, die sich im Vakuum ohne Trägerstoff mit $c \\approx 3{,}00\\cdot10^8\\,\\mathrm{m/s}$ ausbreiten. Dein Tempo stimmt, und „Phase und Energie laufen mit $c$“ ist nicht falsch. Die Felder selbst hast du aber nicht genannt.\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen damit überein. Sie ergänzt in A, dass für stabile Streifen eine *feste* Phasendifferenz genügt; sie muss nicht null sein. Stark waren deine Zusätze: die Gegenprobe mit 511 nm in D und die exakte Pythagoras-Formel in E.\n\nAls Nächstes folgt **„Photonen und Elektronen als Quantenobjekte beschreiben“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+      "expectedStateVersion": 12,
+      "earnedPoints": 14.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f7f3ca11-a605-584b-bee5-2a9943643b8f",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 20.3
+   }
+  }
+ ]
+}

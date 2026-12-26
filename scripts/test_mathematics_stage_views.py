@@ -1603,13 +1603,18 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # Since 25 December 2026 no skill of the upper stage builds on constructing axial
         # reflections, so each of its 34 Physics views loses this one demand. Five of the
         # demands that the national GK had lost are needed again by the reworked lower stage.
+        # In the national LK only an older task on field vectors asked for the change between
+        # components and direction angle. It left when the blocks of Q1 closed with their own tasks.
         reflection = '2f3d24e7-2450-55d8-97c2-3e106d2854c6'
-        self.assertEqual(len(live), 1278)
+        self.assertEqual(len(live), 1276)
         reflections = {key for key in removed if key[2] == reflection}
         self.assertEqual(len(reflections), 34)
         self.assertEqual(len({physics for _, physics, _ in reflections if '-sekii-' in physics}), 34)
-        self.assertEqual({physics for _, physics, _ in removed - reflections}, {'de-de-gym-sekii-physics-gk'})
-        self.assertCountEqual([old[key]['consumerGoalId'] for key in removed - reflections],
+        directions = {key for key in removed if key[2] == 'b954088f-edef-5009-b82e-02a2f05d3bc8'}
+        self.assertEqual({physics for _, physics, _ in directions}, {'de-de-gym-physics-lk', 'de-de-gym-sekii-physics-lk'})
+        self.assertEqual({old[key]['consumerGoalId'] for key in directions}, {'5307fc57-f913-5e44-893d-b9130f656cf5'})
+        self.assertEqual({physics for _, physics, _ in removed - reflections - directions}, {'de-de-gym-sekii-physics-gk'})
+        self.assertCountEqual([old[key]['consumerGoalId'] for key in removed - reflections - directions],
                               ['50328a4f-91e8-5c8b-8d61-8f9c98a5cddf'] * 12 +
                               ['14099861-897c-53f4-8c6c-48d088ee9f01'] * 1 +
                               ['58db62d4-458f-5e2d-9ca0-968e09f4944b'] * 1)
@@ -1621,7 +1626,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # now the first use for two and eight witnesses (24 December 2026).
         # The reworked prerequisites of grades 5 to 10 change the paths once more (25 December 2026).
         self.assertEqual(hashlib.sha256(json.dumps(sorted(live.items()), sort_keys=True).encode()).hexdigest(),
-                         'ea14fa36cb0b9a535b7ab7f675be0a73562d961b13d557f2d03a6616a74a68b4')
+                         'c4c0d70fc6b33a956600e99e42c463c6f18d98897b32cb4dc48fb3e5b8bfdc45')
 
     def test_planar_source_target_keeps_one_earlier_learning_place(self):
         policy = read(ROOT / 'app/scripts/config/math-planar-vector-placements.json')

@@ -5419,8 +5419,8 @@ public class LearnerService {
     }
 
     /**
-     * The older tasks of the introductory year, and the collections that held nothing else, for a learner of the course
-     * without a Land that no longer offers them (25 December 2026, {@link NationalPlanHistory#withdrawnTasks}). They are
+     * The older tasks from E1 to Q3, and the collections that held nothing else, for a learner of the course without a
+     * Land that no longer offers them (25 December 2026, {@link NationalPlanHistory#withdrawnTasks}). They are
      * named one by one: any other correction that takes a goal out of every course of the Land and stage still outdates
      * a plan. A Land keeps its tasks.
      */

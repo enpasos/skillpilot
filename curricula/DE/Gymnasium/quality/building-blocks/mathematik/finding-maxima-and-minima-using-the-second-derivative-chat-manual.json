@@ -1,0 +1,945 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "73c299aa-8c7d-5784-8580-d7a583fa1794",
+ "label": "finding-maxima-and-minima-using-the-second-derivative",
+ "title": "Hoch- und Tiefpunkte mit der zweiten Ableitung",
+ "taskId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+ "contentSha256": "sha256:08c18560c12c97152bea1042c75bbbdf9a8a0aaa60bd5828f3b72a508b63e6a5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 36,
+   "firstGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 35
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+     "completed": true,
+     "turn": 41,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 38,
+   "conversation": 7,
+   "stoppedAtGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 39,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ef8b4bdbd07965d844c6a3cd5b3595e1242772b0a8659b517d2f378d9e8821b1",
+    "rubricRevision": "sha256:4abaad6868ab521ddbf1ee08ddfe25e2d2a536e8e19e2348433d317c24556181",
+    "fingerprint": "sha256:4d5d479fcb4749843d888edf1711074e5b9468615414ab3ac7c97fc6f076bd8c",
+    "passedAt": "2026-12-25T16:00:54.681959Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 43,
+   "taskCoverage": 1,
+   "handedInTurn": 44,
+   "evaluatedInTurn": 44,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 44,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 44,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ef8b4bdbd07965d844c6a3cd5b3595e1242772b0a8659b517d2f378d9e8821b1",
+    "rubricRevision": "sha256:4abaad6868ab521ddbf1ee08ddfe25e2d2a536e8e19e2348433d317c24556181",
+    "fingerprint": "sha256:4d5d479fcb4749843d888edf1711074e5b9468615414ab3ac7c97fc6f076bd8c",
+    "passedAt": "2026-12-25T16:00:54.681959Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+   "toTitle": "Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben",
+   "to": {
+    "block": "concavity-and-points-of-inflection",
+    "unitId": "efb18bcb-0dc7-50e0-85ca-cc2d4a2ffc45"
+   },
+   "turn": 45,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 35,
+   "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 45,
+   "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T15:59:12.495Z",
+   "endedAt": "2026-12-25T15:59:37.286Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T15:59:37.959Z",
+   "endedAt": "2026-12-25T16:01:12.524Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d2b8f4e7-2418-412b-881f-917f04d26fca": "Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen",
+  "ca7d8d75-ca3c-5707-a1d2-8015d413ab27": "Die Dicke eines Filzstreifens",
+  "ad66009f-55fb-563f-ace0-dbfeae7c76c3": "Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben",
+  "ca708087-71f8-5fae-91c5-b80721a4208f": "Lernkarten - Analysis-Kernregeln",
+  "b3604df4-15a8-41c8-a8b0-50dadd698bd3": "Krümmung und Wendestellen mit der zweiten Ableitung untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.6249,
+  "learnerUsd": 0.0605,
+  "totalUsd": 0.6854
+ },
+ "startedAt": "2026-12-25T15:59:12.495Z",
+ "finishedAt": "2026-12-25T16:01:12.524Z",
+ "transcript": [
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen\n\nBisher hast du geprüft, ob $f'$ das Vorzeichen wechselt. Oft geht es kürzer. Liegt bei $x_0$ eine waagerechte Tangente vor, also $f'(x_0)=0$, dann gilt:\n\n- $f''(x_0)<0$: Hochpunkt\n- $f''(x_0)>0$: Tiefpunkt\n\nSpannend ist, **warum** das stimmt und was passiert, wenn auch $f''(x_0)=0$ ist.\n\n**1. Deine Begründung:** $f''$ ist die Steigung des Graphen von $f'$. Erkläre damit in eigenen Worten, warum aus $f'(x_0)=0$ und $f''(x_0)>0$ ein Tiefpunkt folgt.\n\n**2. Zwei waagerechte Tangenten:** Untersuche $p(x)=2-x^6$ und $q(x)=2x^5-1$ an der Stelle $0$.\n\n- Was kannst du jeweils aus den Werten der ersten und zweiten Ableitung an dieser Stelle schließen?\n- Wähle ein Verfahren, begründe die Wahl und entscheide, ob ein Hochpunkt, ein Tiefpunkt oder keins von beiden vorliegt. Gib gegebenenfalls die Koordinaten an.\n\nWenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ad66009f-55fb-563f-ace0-dbfeae7c76c3"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen\n\nDie Leitfrage heute: **Du hast eine Stelle mit waagerechter Tangente gefunden. Woran erkennst du, ob dort ein Hochpunkt oder ein Tiefpunkt liegt?**\n\nMit der ersten Ableitung hast du Extremstellen schon untersucht. Darauf bauen wir auf.\n\nNimm als Beispiel $f(x)=x^3-3x$. Hier ist $f'(x)=3x^2-3$, und bei $x=1$ gilt $f'(1)=0$.\n\n1. Berechne $f''(1)$.\n2. Was sagt dir dieser Wert darüber, wie sich $f'$ in der Nähe von $1$ verhält? Welche Vorzeichen hat $f'$ also links und rechts davon?\n3. Was vermutest du daraus: Hat $f$ bei $1$ einen Hochpunkt oder einen Tiefpunkt, und warum?\n\nEine erste Idee reicht, sie muss nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ad66009f-55fb-563f-ace0-dbfeae7c76c3"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne erst die zweite Ableitung aus.\n\n1. f'(x) = 3x² − 3, also f''(x) = 6x und damit **f''(1) = 6**.\n\n2. f''(1) > 0 heißt, dass f' bei 1 ansteigt. Weil f'(1) = 0 ist, muss f' links von 1 negativ und rechts davon positiv sein. Probe: f'(0,5) = 0,75 − 3 = −2,25 und f'(1,5) = 6,75 − 3 = 3,75. Das passt.\n\n3. Ich vermute einen **Tiefpunkt** bei x = 1: f fällt erst (f' < 0) und steigt danach wieder (f' > 0). Der Punkt wäre T(1 | −2), weil f(1) = 1 − 3 = −2 ist.",
+   "coach": [
+    "**Alles richtig.** Du hast $f''(1)=6$ als Steigung von $f'$ gedeutet und daraus den Vorzeichenwechsel von Minus nach Plus abgeleitet. Damit ist $T(1\\mid-2)$ nicht nur eine Vermutung, sondern nachgewiesen.\n\nEine kleine Feinheit: Der Nachweis steckt in deinem Argument mit $f'(1)=0$ und $f''(1)>0$. Deine Probe bei $0{,}5$ und $1{,}5$ ist eine gute Kontrolle, aber dafür nicht nötig.\n\nDiese Aufgabe ist damit erledigt. Für das ganze Lernziel fehlt noch:\n\n- die möglichen Extremstellen selbst über $f'(x)=0$ finden,\n- einen Hochpunkt nachweisen,\n- entscheiden, was zu tun ist, wenn auch $f''(x_0)=0$ ist.\n\nWollen wir mit einer Aufgabe dazu weitermachen, oder hast du vorher noch eine Frage?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Zum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen\n\nDu hast schon nachgewiesen, dass du Monotonie und Extremstellen mit der ersten Ableitung untersuchen kannst. Jetzt kommt eine zweite Möglichkeit dazu, Hoch- und Tiefpunkte zu erkennen.\n\n**Der Ausgangspunkt:** Ein Extrempunkt im Inneren kann bei einer ganzrationalen Funktion nur dort liegen, wo die Tangente waagerecht ist, also $f'(x_0)=0$. Damit weißt du aber noch nicht, ob dort ein Hochpunkt, ein Tiefpunkt oder keines von beiden liegt.\n\n**Deine erste Idee:** Angenommen, an einer Stelle $x_0$ gilt $f'(x_0)=0$ und $f''(x_0)>0$. Was macht dann der Graph von $f'$ in der Nähe von $x_0$, und was bedeutet das für den Graphen von $f$?\n\nEine Vermutung reicht. Wenn dir das neu ist, sag es einfach, dann erkläre ich es dir an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir stattdessen kurz, welche Aufgaben du dazu bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ad66009f-55fb-563f-ace0-dbfeae7c76c3"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Wenn f''(x₀) > 0 ist, dann steigt f' dort, und weil f'(x₀) = 0 ist, wechselt f' von negativ zu positiv. Also fällt f erst und steigt dann, das heißt, bei x₀ liegt ein Tiefpunkt.",
+   "coach": [
+    "Ja, das stimmt, und deine Begründung ist vollständig. Ein Detail macht sie noch genauer: $f''(x_0)>0$ heißt, dass $f'$ **an der Stelle $x_0$** ansteigt. Weil $f'$ dort den Wert null hat, ist $f'$ unmittelbar links negativ und unmittelbar rechts positiv. Genau daraus folgt der Tiefpunkt.\n\nJetzt wendest du das selbst an:\n\n$$f(x)=3x^5-5x^3$$\n\n1. Bestimme alle Stellen, an denen ein Extrempunkt liegen kann.\n2. Entscheide für jede dieser Stellen, ob dort ein Hochpunkt, ein Tiefpunkt oder keines von beiden vorliegt, und begründe dein Urteil.\n3. Gib die Koordinaten der Extrempunkte an.\n\nSchreib deinen Rechenweg mit. Achte darauf, ob dein Kriterium an jeder Stelle wirklich eine Entscheidung liefert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mögliche Stellen (f'(x) = 0):**\nf'(x) = 15x⁴ − 15x² = 15x²(x² − 1) = 0\nAlso x = −1, x = 0 oder x = 1.\n\n**2. Entscheidung mit f'':**\nf''(x) = 60x³ − 30x\n\n- f''(−1) = −60 + 30 = −30 < 0, also Hochpunkt.\n- f''(1) = 60 − 30 = 30 > 0, also Tiefpunkt.\n- f''(0) = 0: Hier liefert das Kriterium keine Entscheidung. Deshalb prüfe ich den Vorzeichenwechsel von f':\n  f'(−0,5) = 15 · 0,25 · (−0,75) = −2,8125\n  f'(0,5) = −2,8125\n\n  f' ist links und rechts von 0 negativ, und zwischen −1 und 1 liegt keine weitere Nullstelle außer 0. Es gibt also keinen Vorzeichenwechsel. f fällt vorher und nachher, deshalb liegt bei x = 0 weder ein Hoch- noch ein Tiefpunkt, sondern ein Sattelpunkt.\n\n**3. Koordinaten:**\nf(−1) = −3 + 5 = 2, also **H(−1 | 2)**\nf(1) = 3 − 5 = −2, also **T(1 | −2)**\n\nKurze Probe: f ist punktsymmetrisch zum Ursprung, und dazu passt, dass H und T gespiegelt liegen.",
+   "coach": [
+    "Das ist alles richtig. **Das Lernziel „Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **Kandidaten und Extrempunkte:** Deine Stellen, die Entscheidungen mit $f''$ und die Koordinaten H(−1 | 2) und T(1 | −2) stimmen.\n- **Der Fall $f''(0)=0$:** Du hast erkannt, dass das Kriterium hier nichts entscheidet, und richtig auf den Vorzeichenwechsel von $f'$ gewechselt. Stark ist dein Hinweis, dass zwischen −1 und 1 keine weitere Nullstelle von $f'$ liegt. Erst dadurch stehen deine beiden Testwerte für die ganze jeweilige Seite.\n- **Probe:** Die Punktsymmetrie ist eine gute zusätzliche Kontrolle.\n\nAls Nächstes sind **3 Karteikarten** aus dieser Einheit fällig, die ich dir zuerst anbiete. Danach würde die Prüfungsaufgabe **„Die Dicke eines Filzstreifens“** folgen.\n\nIst es für dich okay, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zu den Extrempunkten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d2b8f4e7-2418-412b-881f-917f04d26fca",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ca7d8d75-ca3c-5707-a1d2-8015d413ab27"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind bereit. Übe deine **3 fälligen Karten** direkt in der Kartenansicht: Dort deckst du sie auf und bewertest sie selbst.\n\nWenn du fertig bist, schreib einfach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ca708087-71f8-5fae-91c5-b80721a4208f",
+      "practiceScopeId": "math-e2",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 33,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Dicke eines Filzstreifens\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen **einmal** ab. Vor der Abgabe gebe ich weder Hinweise noch Rückmeldung.\n\n---\n\n**A.** An einem Filzstreifen ist $x$ der Abstand vom linken Rand in Zentimetern, $0\\le x\\le8$. Der Streifen liegt auf einer keilförmigen Unterlage. Ihre Oberseite liegt $5x+8$ Zehntelmillimeter über dem Tisch. Die Oberseite des Filzes liegt $x^3/3-4x^2+ax+50$ Zehntelmillimeter über dem Tisch. Mit $D(x)$ bezeichnen wir die Dicke des Filzes, senkrecht zum Tisch gemessen. Beim Herstellen lässt sich die Zahl $a$ einstellen. Gesucht ist ein Streifen, dessen Dickengraph bei der Marke $x=6$ eine waagerechte Tangente hat. Rekonstruiere die Einstellung und gib die Dicke an der Marke an.\n\n**B.** An der Marke $x=6$ soll der Filz örtlich am dünnsten sein. Auf dem Prüfzettel ist dafür nur Platz für zwei Zahlen, nämlich für $D'(6)$ und $D''(6)$. Trage beide ein und entscheide allein mit ihnen, ob dein Streifen die Vorgabe erfüllt. Erkläre, warum diese zwei Zahlen genügen, obwohl keine Dicke neben der Marke gemessen wurde.\n\n**C.** Ein Prüfgerät klebt bei derselben Einstellung an jede Stelle mit $D''(x)<0$ das Etikett „örtlich am dünnsten“. Prüfe diese Regel an den Stellen $x=1$ und $x=2$. Welche Etiketten gehören tatsächlich dorthin? Belege beide Entscheidungen und gib jeweils den Wert von $D''$ an.\n\n**D.** Bei einem anderen Streifen ist in der Nähe der Marke $x=7$ nur die Steigung der Dicke bekannt: $m(x)=(7-x)^3(x+1)$. Das Gerät meldet dort für die Änderung der Steigung null und lässt das Etikett leer. Entscheide, ob die Marke ein Etikett für eine dünnste oder dickste Stelle braucht. Begründe und gib das Vorzeichen von $m$ auf beiden Seiten an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ca7d8d75-ca3c-5707-a1d2-8015d413ab27"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ad66009f-55fb-563f-ace0-dbfeae7c76c3"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einstellung und Dicke**\n\nDie Dicke ist Filzoberseite minus Unterlage:\nD(x) = x³/3 − 4x² + ax + 50 − (5x + 8) = x³/3 − 4x² + (a − 5)x + 42\n\nD′(x) = x² − 8x + a − 5\n\nWaagerechte Tangente bei x = 6:\nD′(6) = 36 − 48 + a − 5 = a − 17 = 0, also **a = 17**.\n\nDamit ist D(x) = x³/3 − 4x² + 12x + 42 und D(6) = 72 − 144 + 72 + 42 = 42.\nDie Dicke an der Marke ist **42 Zehntelmillimeter = 4,2 mm**.\n\n**B. Prüfzettel**\n\nD′(x) = x² − 8x + 12 und D″(x) = 2x − 8\n\n**D′(6) = 0** und **D″(6) = 4 > 0**. Der Streifen erfüllt die Vorgabe: Bei x = 6 ist er örtlich am dünnsten.\n\nWarum das genügt: D″(6) > 0 heißt, dass D′ an der Stelle 6 ansteigt. Weil D′(6) = 0 ist, ist D′ unmittelbar links negativ und unmittelbar rechts positiv. Die Dicke nimmt also erst ab und dann zu. Das Verhalten neben der Marke folgt damit aus den beiden Zahlen, ohne dass man dort messen muss.\n\n**C. Die Regel des Prüfgeräts**\n\nDie Regel ist falsch: D″ < 0 allein reicht für kein Etikett, und zusammen mit D′ = 0 bedeutet es „am dicksten“, nicht „am dünnsten“.\n\n- **x = 1:** D″(1) = −6, aber D′(1) = 1 − 8 + 12 = 5 ≠ 0. Die Dicke nimmt dort zu, also **kein Etikett** (weder dünnste noch dickste Stelle).\n- **x = 2:** D″(2) = −4 und D′(2) = 4 − 16 + 12 = 0. D′ wechselt von positiv zu negativ, also gehört dorthin das Etikett **„örtlich am dicksten“**.\n\nProbe: D(1) ≈ 50,33, D(2) ≈ 52,67 und D(3) = 51. Das passt.\n\n**D. Marke x = 7 beim anderen Streifen**\n\nm(7) = 0, die Tangente ist dort also waagerecht.\nm′(x) = −3(7 − x)²(x + 1) + (7 − x)³, also m′(7) = 0. Die zweite Ableitung der Dicke entscheidet hier nichts, deshalb prüfe ich den Vorzeichenwechsel von m.\n\nIn der Nähe von 7 ist x + 1 > 0. Das Vorzeichen hängt also nur von (7 − x)³ ab:\n- links von 7 (x < 7): **m > 0**, die Dicke nimmt zu\n- rechts von 7 (x > 7): **m < 0**, die Dicke nimmt ab\n\nDie Marke **braucht ein Etikett: „örtlich am dicksten“**. Das leere Feld des Geräts heißt nur, dass sein Kriterium keine Entscheidung liefert, nicht, dass dort kein Extremum liegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Die Dicke eines Filzstreifens“ ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Einstellung und Dicke** | 3 / 3 | Die schräge Unterlage abgezogen, aus $D'(6)=0$ richtig $a=17$ bestimmt und $D(6)=42$ Zehntelmillimeter angegeben. |\n| **B. Prüfzettel** | 3 / 3 | $D'(6)=0$ und $D''(6)=4$ eingetragen und begründet, warum $D'$ von negativ zu positiv wechselt. |\n| **C. Regel des Prüfgeräts** | 3 / 3 | Die Regel an beiden Stellen widerlegt: bei $x=1$ kein Extremum, bei $x=2$ örtlich am dicksten. Beide Werte von $D''$ stimmen. |\n| **D. Marke $x=7$** | 3 / 3 | Trotz $m'(7)=0$ über den Vorzeichenwechsel von $m$ entschieden und die Vorzeichen den beiden Seiten richtig zugeordnet. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen vier Teilen. In D hast du zusätzlich $m'(7)=0$ nachgerechnet, und in C hast du mit drei Dickenwerten eine Probe gemacht.\n\nDer Kern aus C und D: $D''<0$ allein belegt kein Extremum, und $D''=0$ schließt keines aus.\n\nAls Nächstes käme **„Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ca7d8d75-ca3c-5707-a1d2-8015d413ab27",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ad66009f-55fb-563f-ace0-dbfeae7c76c3"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wendestellen und Krümmungsverhalten mit Ableitungen beschreiben\n\nBisher hast du $f''$ genutzt, um an einer waagerechten Tangente zwischen Hoch- und Tiefpunkt zu unterscheiden. Jetzt geht es darum, was $f''$ **überall** über die Form eines Graphen verrät, auch dort, wo er steigt oder fällt.\n\n**Deine erste Idee:** Stell dir vor, du gehst auf einem Graphen von links nach rechts. Es geht die ganze Zeit bergauf, aber der Weg wird immer flacher.\n\nIst der Graph dort links- oder rechtsgekrümmt? Und was bedeutet das für das Vorzeichen von $f'$ und von $f''$?\n\nBegründe kurz. Wenn dir die Begriffe neu sind, sag es, dann erkläre ich sie dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b3604df4-15a8-41c8-a8b0-50dadd698bd3"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad66009f-55fb-563f-ace0-dbfeae7c76c3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.5
+   }
+  }
+ ]
+}

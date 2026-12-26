@@ -1,0 +1,1134 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "059a8c71-355d-5406-a08d-9c099be2fd82",
+ "label": "distance-between-two-points-in-3d",
+ "title": "Abstand zweier Punkte im Raum",
+ "taskId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+ "contentSha256": "sha256:bd2eac26a007f4612e9f2caf827637d773d148455fd21ca52b79196ef5a49563",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 253,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/manual/walk-manual-transcript-253.json",
+   "finalSha256": "sha256:72b4477453d7bba99546762dd8083ad9e75d5063e1842c7e29d8f7cc5f67d812",
+   "sha256": "sha256:d17e62b41b604cc29ec10f27b9b02dd469966f4945fa1bf25724ce63d0754538",
+   "bytes": 863493,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 212,
+   "firstGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 211
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+     "completed": true,
+     "turn": 215,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+     "completed": true,
+     "turn": 222,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 218,
+   "conversation": 31,
+   "stoppedAtGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 219,
+   "newLearningSession": true,
+   "resumedAtGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f836351a4b51c8e1443db2b76917fbf26f225bb2a7f02341458d29eaa7d7494",
+    "rubricRevision": "sha256:c246e9d6b4d4f4c7247be637c1dbcb26784bcd2fbc3b5386b7372ded58745ae3",
+    "fingerprint": "sha256:f5884088116ac955f14234cfd2dcdd740cb4fbe6ef67d0e527be8114ae4f40fb",
+    "passedAt": "2026-12-25T16:40:26.211662Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 223,
+   "taskCoverage": 0.957,
+   "handedInTurn": 224,
+   "evaluatedInTurn": 224,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 224,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 224,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2f836351a4b51c8e1443db2b76917fbf26f225bb2a7f02341458d29eaa7d7494",
+    "rubricRevision": "sha256:c246e9d6b4d4f4c7247be637c1dbcb26784bcd2fbc3b5386b7372ded58745ae3",
+    "fingerprint": "sha256:f5884088116ac955f14234cfd2dcdd740cb4fbe6ef67d0e527be8114ae4f40fb",
+    "passedAt": "2026-12-25T16:40:26.211662Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d1352ce0-9502-5039-9af6-318fe385b6fd",
+   "toTitle": "Kollinearität von Vektoren prüfen",
+   "to": {
+    "block": "lines-line-segments-and-travel-time-in-3d",
+    "unitId": "d57ad7aa-719a-5d43-b8a2-d946abfd1d75"
+   },
+   "turn": 225,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 211,
+   "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 217,
+   "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 223,
+   "goalId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 225,
+   "goalId": "d1352ce0-9502-5039-9af6-318fe385b6fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:37:44.371Z",
+   "endedAt": "2026-12-25T16:39:03.017Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:39:03.729Z",
+   "endedAt": "2026-12-25T16:40:43.421Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fb7a4fa0-03b5-53b4-bd86-608480b748a1": "Betrag eines Vektors im Raum bestimmen",
+  "68d4faef-1a56-5898-9c31-80b7d5d2e430": "Abstand zweier Punkte im Raum berechnen",
+  "18718cff-14d0-55fa-8b73-9ad0c51d86fb": "Lufteinschlüsse im Glas",
+  "d1352ce0-9502-5039-9af6-318fe385b6fd": "Kollinearität von Vektoren prüfen",
+  "bd55594a-3e06-5097-8324-4f2f1349fd2a": "Lernkarten - Lineare Algebra und Analytische Geometrie",
+  "54cfe5ce-693e-5d4a-ac1b-009570fbbc11": "Kollinearität von Vektoren im Raum prüfen"
+ },
+ "cost": {
+  "coachUsd": 0.7158,
+  "learnerUsd": 0.0931,
+  "totalUsd": 0.8089
+ },
+ "startedAt": "2026-12-25T16:37:44.371Z",
+ "finishedAt": "2026-12-25T16:40:43.421Z",
+ "transcript": [
+  {
+   "index": 211,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Betrag eines Vektors im Raum bestimmen\n\nDie Länge eines Pfeils in der Ebene kannst du schon berechnen. Jetzt kommt die dritte Richtung dazu. Damit weißt du dann, wie lang eine gerade Strecke quer durch den Raum ist.\n\n**Probier es erst einmal selbst.** In einem Koordinatensystem mit zueinander senkrechten Achsen und gleichen Einheiten (Meter) ist die Verschiebung\n\n$$\\vec v=\\begin{pmatrix}2\\\\-3\\\\6\\end{pmatrix}$$\n\ngegeben.\n\n1. Wie lang ist die gerade Strecke, die diese Verschiebung zurücklegt?\n2. Warum stimmt deine Rechnung? Versuch es mit rechtwinkligen Dreiecken zu begründen.\n\nWenn du zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+      "expectedStateVersion": 134,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 135
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 135,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1352ce0-9502-5039-9af6-318fe385b6fd"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+      "expectedStateVersion": 135,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 212,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Betrag eines Vektors im Raum bestimmen\n\n**Zuerst zur Wahl:** In dieser Einheit ist **1 Lernkarte** fällig. Möchtest du damit anfangen?\n\n**Oder direkt zum neuen Thema:** Den Betrag eines Vektors in der Ebene kennst du schon. Im Raum kommt nur eine dritte Richtung dazu.\n\nStell dir vor, du gehst in einem Raum vom Startpunkt aus 2 m nach rechts und 3 m nach hinten. Dann geht es noch 6 m senkrecht nach oben. Alle drei Richtungen stehen senkrecht aufeinander.\n\n**Wie könntest du herausfinden, wie weit der Endpunkt in Luftlinie vom Start entfernt ist?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 135,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1352ce0-9502-5039-9af6-318fe385b6fd"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+      "expectedStateVersion": 135,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 213,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde zweimal den Pythagoras anwenden: erst die Diagonale am Boden mit √(2² + 3²) = √13, dann mit den 6 m nach oben √(13 + 6²) = √49 = 7 m.",
+   "coach": [
+    "**Richtig, es sind 7 m**, und dein Weg stimmt: Die Bodendiagonale √13 wird im zweiten rechtwinkligen Dreieck selbst zu einer Kathete.\n\nAls Vektor geschrieben hast du den **Betrag** berechnet:\n\n$$\\left|\\begin{pmatrix}2\\\\3\\\\6\\end{pmatrix}\\right| = \\sqrt{2^2+3^2+6^2} = 7$$\n\nJetzt eine neue Aufgabe. In einem Koordinatensystem mit senkrechten Achsen und der Einheit Meter führt eine Drohne nacheinander zwei Verschiebungen aus:\n\n$$\\vec u=\\begin{pmatrix}2\\\\-5\\\\1\\end{pmatrix},\\qquad \\vec v=\\begin{pmatrix}-6\\\\5\\\\2\\end{pmatrix}$$\n\n1. Wie weit ist die Drohne am Ende in Luftlinie vom Start entfernt?\n2. Jemand rechnet stattdessen |u⃗| + |v⃗|. Was gibt diese Zahl an, und warum beantwortet sie Frage 1 nicht? Die beiden Wurzeln musst du dafür nicht ausrechnen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 214,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zuerst addiere ich die beiden Verschiebungen, weil die Drohne sie nacheinander ausführt:\n\nu⃗ + v⃗ = (2−6 | −5+5 | 1+2) = (−4 | 0 | 3)\n\nDann der Betrag: √((−4)² + 0² + 3²) = √25 = **5**\n\nDie Drohne ist am Ende also 5 m in Luftlinie vom Start entfernt.\n\n**2.** |u⃗| + |v⃗| ist die Länge des gesamten Flugwegs, wenn die Drohne jede Verschiebung geradlinig fliegt: erst die Länge von u⃗, dann die von v⃗.\n\nDas beantwortet Frage 1 nicht, weil der Weg einen Knick macht. Start, Zwischenpunkt und Endpunkt bilden ein Dreieck, und die Luftlinie ist die dritte Seite. Sie ist kürzer als die beiden anderen zusammen. Gleich wäre beides nur, wenn u⃗ und v⃗ in dieselbe Richtung zeigen würden, und das tun sie nicht, weil v⃗ kein Vielfaches von u⃗ ist.\n\nKurze Probe: |u⃗| = √30 und |v⃗| = √65 sind jeweils schon größer als 5, die Summe ist also sicher nicht die Luftlinie.",
+   "coach": [
+    "**Beides ist richtig und gut begründet.** Du hast erst komponentenweise addiert und dann den Betrag gebildet. Außerdem hast du den Flugweg sauber von der Luftlinie unterschieden.\n\nEin Fall fehlt noch, dann ist das Ziel vollständig abgedeckt.\n\nEin Messroboter verschiebt sich geradlinig. Seine Anzeige meldet:\n\n- **erste Richtung:** −2 m\n- **zweite Richtung:** 1 m\n- **Höhe:** −4 Teilstriche, wobei ein Teilstrich 50 cm entspricht\n\nAlle drei Richtungen stehen senkrecht aufeinander.\n\n**Wie lang ist die Verschiebung?** Schreib kurz dazu, worauf du beim Rechnen achtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5
+   }
+  },
+  {
+   "index": 215,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich achte darauf, dass alle Komponenten dieselbe Einheit haben. Die Höhe ist in Teilstrichen angegeben, also rechne ich sie zuerst in Meter um:\n\n−4 · 0,5 m = −2 m\n\n$$\\vec s=\\begin{pmatrix}-2\\\\1\\\\-2\\end{pmatrix}\\text{ m}$$\n\n$$|\\vec s| = \\sqrt{(-2)^2+1^2+(-2)^2}\\text{ m} = \\sqrt{4+1+4}\\text{ m} = \\sqrt{9}\\text{ m} = 3\\text{ m}$$\n\nDie Verschiebung ist **3 m** lang.\n\nDie Minuszeichen geben nur die Richtung an und fallen beim Quadrieren weg, wenn man die negativen Zahlen in Klammern setzt. Den Satz des Pythagoras darf ich hier so anwenden, weil die drei Richtungen senkrecht aufeinander stehen.\n\nProbe: 3 m ist länger als die größte einzelne Komponente (2 m) und kürzer als 2 + 1 + 2 = 5 m. Das passt. Hätte ich einfach mit −4 gerechnet, käme fälschlich √21 heraus.",
+   "coach": [
+    "**Richtig, die Verschiebung ist 3 m lang.** Du hast vor dem Rechnen die Teilstriche in Meter umgerechnet, und auch deine Probe stimmt.\n\nDamit ist **„Betrag eines Vektors im Raum bestimmen“** geschafft und gespeichert. Du hast den Betrag aus den Komponenten berechnet, ihn als Länge gedeutet, die Luftlinie vom Flugweg unterschieden und auf einheitliche Einheiten geachtet.\n\nIn dieser Einheit sind jetzt **2 Lernkarten** fällig. Danach käme als nächstes Thema **„Abstand zweier Punkte im Raum berechnen“**.\n\n**Passt es, so weiterzumachen und mit den Karten anzufangen, oder hast du noch Fragen zum Betrag?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+      "expectedStateVersion": 135,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+      "savedMastery": 1,
+      "stateVersion": 136,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "68d4faef-1a56-5898-9c31-80b7d5d2e430"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 216,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkartenübung mit deinen **2 fälligen Karten** ist gestartet. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit **„Abstand zweier Punkte im Raum berechnen“** weiter. Falls bei dir keine Karten erscheinen, sag mir kurz Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+      "practiceScopeId": "math-e2",
+      "expectedStateVersion": 136,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 136,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 217,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Abstand zweier Punkte im Raum berechnen\n\nDie Idee dahinter: Der Abstand zweier Punkte ist die Länge des Verbindungsvektors. Wie man eine solche Länge berechnet, hast du gerade gezeigt. Probier es deshalb gleich an zwei Anwendungen.\n\n### Wie weit nach Westen? Wo liegt die Seilmarkierung?\n\n**A.** Auf senkrechten Achsen mit derselben Metereinteilung wächst $x$ nach Osten, $z$ nach oben. Die Punkte $A(8\\mid5\\mid2)$ und $P(x\\mid7\\mid6)$ liegen genau sechs Meter auseinander.\n\n- Welche ersten Koordinaten sind möglich?\n- Welche bleibt, wenn $P$ westlich von $A$ liegt?\n- Prüfe mit dem Verbindungsvektor.\n\n**B.** Im selben System läuft ein Seil gerade von $S(40\\mid10\\mid0)$ nach $E(100\\mid100\\mid180)$. Eine Markierung sitzt 140 Meter von $S$ entfernt am Seil. Bestimme ihren Ort.\n\nSchick mir deinen Rechenweg, gern auch erst nur zu A. Wenn du vorher ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 138,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "68d4faef-1a56-5898-9c31-80b7d5d2e430"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+      "expectedStateVersion": 138,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 139
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 139,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1352ce0-9502-5039-9af6-318fe385b6fd"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+      "expectedStateVersion": 139,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 218,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über **„Lernen starten“**, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis zum nächsten Mal und noch schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 219,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Abstand zweier Punkte im Raum berechnen\n\n**Worum geht's?** Ein Seil ist straff zwischen zwei Punkten in unterschiedlicher Höhe gespannt. Wie lang ist es?\n\n**Deine erste Idee:** Die Punkte sind A(1 | 3 | 2) und B(3 | 6 | 8), alle Angaben in Metern. Wie würdest du die Länge des Seils bestimmen? Probier es einfach und erkläre kurz, was deine Rechnung geometrisch bedeutet. Ein halber Ansatz reicht für den Anfang.\n\nWenn dir das neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 139,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1352ce0-9502-5039-9af6-318fe385b6fd"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+      "expectedStateVersion": 139,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 220,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde schauen, wie weit B in jeder Richtung von A entfernt ist, und dann zweimal Pythagoras anwenden.\n\n- Unterschiede: in x-Richtung 3 − 1 = 2, in y-Richtung 6 − 3 = 3, in der Höhe 8 − 2 = 6\n- Erst am Boden: Die Diagonale im Rechteck mit den Seiten 2 und 3 ist d² = 2² + 3² = 13.\n- Dann schräg nach oben: Diese Diagonale und der Höhenunterschied 6 stehen senkrecht aufeinander, also l² = 13 + 6² = 49.\n- Damit ist l = 7 m.\n\nGeometrisch ist das Seil die Raumdiagonale eines Quaders mit den Kanten 2 m, 3 m und 6 m. Zur Kontrolle: 7 m ist länger als die längste Kante (6 m) und kürzer als alle drei zusammen (11 m), das passt.",
+   "coach": [
+    "**Richtig, l = 7 m, und sauber begründet.** Du hast das Seil als Raumdiagonale eines 2 × 3 × 6-Quaders gedeutet und zweimal Pythagoras angewendet. Kurz gefasst sind deine drei Unterschiede der **Verbindungsvektor** AB = (2 | 3 | 6), und die Seillänge ist sein **Betrag** √(2² + 3² + 6²) = 7.\n\nJetzt eine Anwendung, bei der du den Gedanken umdrehen und weiterführen musst. Arbeite dabei mit dem Verbindungsvektor.\n\n**Wie weit nach Westen? Wo liegt die Seilmarkierung?**\n\n**A.** Auf senkrechten Achsen mit derselben Metereinteilung wächst x nach Osten, z nach oben. A(8 | 5 | 2) und P(x | 7 | 6) liegen genau sechs Meter auseinander.\n- Welche ersten Koordinaten sind möglich?\n- Welche bleibt, wenn P westlich von A liegt?\n- Prüfe mit dem Verbindungsvektor.\n\n**B.** Im selben System läuft ein Seil gerade von S(40 | 10 | 0) nach E(100 | 100 | 180). Eine Markierung sitzt 140 Meter von S entfernt am Seil. Bestimme ihren Ort."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 221,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Der Verbindungsvektor ist AP = (x − 8 | 7 − 5 | 6 − 2) = (x − 8 | 2 | 4), und sein Betrag soll 6 m sein:\n\n(x − 8)² + 2² + 4² = 6²\n(x − 8)² = 36 − 20 = 16\nx − 8 = ±4, also **x = 12 oder x = 4**\n\nWeil x nach Osten wächst, liegt „westlich von A“ bei einem kleineren x als 8. Also bleibt **x = 4**, das heißt P(4 | 7 | 6).\n\nProbe: AP = (−4 | 2 | 4), |AP| = √(16 + 4 + 16) = √36 = 6 ✓\n\n**B.** Der Verbindungsvektor ist SE = (60 | 90 | 180), die ganze Seillänge |SE| = √(3600 + 8100 + 32400) = √44100 = 210 m.\n\nDie Markierung liegt bei 140/210 = 2/3 des Seils. Von S aus gehe ich also 2/3 des Verbindungsvektors:\n\nM = S + ⅔ · SE = (40 | 10 | 0) + (40 | 60 | 120) = **(80 | 70 | 120)**\n\nProbe: SM = (40 | 60 | 120), |SM| = √(1600 + 3600 + 14400) = √19600 = 140 m ✓. Die 140 m sind kürzer als 210 m, der Punkt liegt also wirklich auf dem Seil zwischen S und E.",
+   "coach": [
+    "**A und B sind vollständig richtig.** Du hast beide Lösungen für x gefunden, mit der Lage „westlich“ begründet ausgewählt und die Markierung sauber von S aus abgetragen, jeweils mit Probe.\n\nBevor ich das Ziel als erreicht speichere, fehlt mir noch ein kurzer Punkt:\n\nGegeben sind **A(2 | 3 | 6)** und **B(6 | 2 | 3)**. Tom behauptet:\n\n1. „Beide Punkte sind 7 vom Ursprung entfernt. Also ist ihr Abstand 7 − 7 = 0.“\n2. „Außerdem kommt es darauf an, ob man von A nach B oder von B nach A rechnet, weil sich die Vorzeichen ändern.“\n\nWas stimmt an seinen beiden Aussagen und was nicht? Begründe kurz, auch geometrisch, und gib den richtigen Abstand an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 222,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu Toms Aussagen:\n\n**1.** Dass beide Punkte 7 vom Ursprung entfernt sind, stimmt:\n|OA| = √(4 + 9 + 36) = √49 = 7 und |OB| = √(36 + 4 + 9) = √49 = 7.\n\nFalsch ist aber, dass der Abstand deshalb 0 ist. Gleicher Abstand vom Ursprung heißt nur, dass beide Punkte auf derselben Kugel mit Radius 7 um O liegen. Sie können dort an verschiedenen Stellen sitzen. Man darf die Längen nur dann einfach abziehen, wenn A und B auf demselben Strahl vom Ursprung aus liegen.\n\nRichtig rechnet man mit dem Verbindungsvektor:\nAB = (6 − 2 | 2 − 3 | 3 − 6) = (4 | −1 | −3)\n|AB| = √(16 + 1 + 9) = **√26 ≈ 5,10**\n\n**2.** Es stimmt, dass sich die Vorzeichen ändern: BA = (−4 | 1 | 3) = −AB. Der Vektor zeigt dann in die Gegenrichtung.\n\nFalsch ist, dass das für den Abstand eine Rolle spielt. Beim Betrag werden die Komponenten quadriert, also |BA| = √(16 + 1 + 9) = √26. Geometrisch ist es dieselbe Strecke, nur in der anderen Richtung durchlaufen.\n\nKurze Kontrolle: √26 ist größer als 0, weil A ≠ B ist, und kleiner als 7 + 7 = 14, also als der Umweg über den Ursprung. Das passt.",
+   "coach": [
+    "**Alles richtig.** Du hast Toms wahren Kern jeweils vom Fehlschluss getrennt: Gleiche Entfernung vom Ursprung heißt nur, dass A und B auf derselben Kugel um O liegen. Und BA = −AB kehrt die Richtung um, lässt den Betrag √26 aber unverändert.\n\n**„Abstand zweier Punkte im Raum berechnen“ ist nach meiner Einschätzung erreicht und gespeichert.** Du kannst den Verbindungsvektor bilden, seinen Betrag berechnen und den Abstand geometrisch deuten, auch rückwärts zu einer fehlenden Koordinate und zu einem Punkt auf der Strecke.\n\nAls Nächstes ist die Prüfungsaufgabe **„Lufteinschlüsse im Glas“** vorgeschlagen. Du wertest dabei Abstände zwischen Einschlüssen in Glas aus, rekonstruierst eine fehlende Höhenangabe und arbeitest selbstständig ohne Hilfen.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+      "expectedStateVersion": 139,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+      "savedMastery": 1,
+      "stateVersion": 140,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "18718cff-14d0-55fa-8b73-9ad0c51d86fb"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 223,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lufteinschlüsse im Glas\n\nDas ist eine **Prüfungsaufgabe**. Du bearbeitest alle Teile selbstständig und gibst sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse. Maximal sind **12 Punkte** erreichbar, **3 pro Teil**.\n\n---\n\nIn einem Glasblock liegen kleine Lufteinschlüsse. Betrachte ihre Mittelpunkte als Punkte. Das Messgerät hat drei paarweise senkrechte Achsen, *z* zeigt nach oben. In A bis C sind alle Koordinaten und Verschiebungen in Millimetern angegeben.\n\n**A.** Vom Mittelpunkt des ersten Einschlusses verstellt jemand das Messgerät erst um (8; −4; 1), dann um (−6; 7; 5). Jetzt ist der zweite Mittelpunkt eingestellt. Ein Prüfblatt verlangt mehr als sechs Millimeter direkten Abstand. Ist die Bedingung erfüllt? Begründe die räumliche Länge mit den rechten Winkeln des Messsystems. Gib auch an, welchen Höhenunterschied du benutzt hast.\n\n**B.** Bei zwei anderen Einschlüssen P(11 | 2 | 6) und Q(6 | 11 | 2) zeigt das Gerät für beide denselben Abstand vom Ursprung. Jemand folgert: „Die Differenz der Anzeigen ist null. Die beiden Einschlüsse liegen am selben Ort.“ Prüfe die Folgerung durch den wirklichen Abstand. Was würde sich am Ergebnis ändern, wenn du am anderen Einschluss beginnst?\n\n**C.** Der Einschluss L liegt bei (11 | 12 | h). Von T(15 | 8 | 11) ist er genau √68 Millimeter entfernt. Welche Höhen lässt diese Messung zu? Eine zweite Messung besagt, dass L weniger als drei Millimeter von U(11 | 14 | 16) entfernt ist. Bestimme seine Höhe und gib seinen Abstand von U exakt an.\n\n**D.** Die Detailansicht des Geräts zählt waagerecht Millimeter, senkrecht jedoch halbe Millimeter pro Teilstrich. Sie meldet für ein weiteres Paar von Mittelpunkten Änderungen von neun Teilstrichen in negativer *x*-Richtung, zwölf in positiver *y*-Richtung und acht in positiver *z*-Richtung. Dürfen die Mittelpunkte als höchstens sechzehn Millimeter voneinander entfernt eingetragen werden? Begründe dein Urteil. Welchen Abstand bekäme jemand, der jede Achse wie die waagerechten liest?\n\n---\n\nBegründe deine Antworten. Du kannst alles als Text abgeben und Vektoren als Zeile mit Semikolons schreiben, zum Beispiel (3; −1; 2)."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+      "expectedStateVersion": 140,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 141
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 141,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d1352ce0-9502-5039-9af6-318fe385b6fd"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 224,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nBeide Verstellungen nacheinander ergeben den Verbindungsvektor vom ersten zum zweiten Mittelpunkt:\n(8; −4; 1) + (−6; 7; 5) = (2; 3; 6)\n\n- Die x- und y-Achse stehen senkrecht aufeinander. In der waagerechten Ebene gilt also d² = 2² + 3² = 13.\n- Die z-Achse steht senkrecht auf dieser Ebene und damit auch auf d. Deshalb gilt l² = d² + 6² = 13 + 36 = 49, also l = 7 mm.\n\nDer benutzte Höhenunterschied ist 6 mm (1 + 5, nach oben). **Die Bedingung ist erfüllt**, denn 7 mm > 6 mm.\n\n**Teil B**\n\n|OP| = √(121 + 4 + 36) = √161 und |OQ| = √(36 + 121 + 4) = √161. Die Anzeigen sind also wirklich gleich.\n\nPQ = (6 − 11; 11 − 2; 2 − 6) = (−5; 9; −4)\n|PQ| = √(25 + 81 + 16) = **√122 mm ≈ 11,05 mm**\n\n**Die Folgerung ist falsch.** Gleicher Abstand vom Ursprung heißt nur, dass beide Punkte auf derselben Kugel um O liegen, nicht am selben Ort.\n\nBeginnt man bei Q, ist QP = (5; −9; 4). Alle Vorzeichen drehen sich um, durch das Quadrieren bleibt der Abstand aber √122 mm.\n\n**Teil C**\n\nTL = (11 − 15; 12 − 8; h − 11) = (−4; 4; h − 11)\n\n16 + 16 + (h − 11)² = 68\n(h − 11)² = 36\nh − 11 = ±6, also **h = 17 oder h = 5**\n\nPrüfung mit U(11 | 14 | 16), der Abstand muss kleiner als 3 mm sein:\n- h = 17: UL = (0; −2; 1), |UL| = √5 ≈ 2,24 < 3, das passt.\n- h = 5: UL = (0; −2; −11), |UL| = √125 ≈ 11,18 > 3, das passt nicht.\n\nAlso ist **h = 17**, L(11 | 12 | 17), und der Abstand von U ist **√5 mm**.\n\n**Teil D**\n\nx und y sind waagerecht, dort ist 1 Teilstrich = 1 mm. z ist senkrecht, dort ist 1 Teilstrich = 0,5 mm, also sind 8 Teilstriche 4 mm.\n\nVerbindungsvektor in mm: (−9; 12; 4)\nAbstand: √(81 + 144 + 16) = √241 ≈ 15,52 mm\n\n**Ja, die Mittelpunkte dürfen so eingetragen werden**, denn √241 < √256 = 16.\n\nWer jede Achse wie die waagerechten liest, rechnet mit (−9; 12; 8) und bekommt √(81 + 144 + 64) = √289 = **17 mm**. Damit käme er fälschlich zum Urteil, dass die Grenze überschritten ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). Die Prüfung ist nach meiner Bewertung erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du hast beide Verstellungen zu (2; 3; 6) addiert, die 7 mm mit den rechten Winkeln begründet, „mehr als 6 mm“ bejaht und die 6 mm Höhenunterschied genannt. |\n| **B** | 3/3 | Du hast die Folgerung mit dem wirklichen Abstand √122 mm widerlegt und erklärt, warum der Tausch der Endpunkte nichts am Abstand ändert. |\n| **C** | 3/3 | Du hast beide Höhen (17 und 5) gefunden, mit der zweiten Messung eindeutig h = 17 gewählt und √5 mm exakt angegeben. |\n| **D** | 3/3 | Du hast die halben Millimeter vor dem Rechnen umgerechnet, √241 mm mit 16 mm verglichen und die 17 mm der falschen Lesart bestimmt. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Rechenwege und Ergebnisse stimmen mit ihr überein. Zwei Gedanken daraus lohnen sich zum Mitnehmen:\n- **Zu A:** Die einzelnen Verstellwege zu addieren, würde nur einen Umweg messen. Für den direkten Abstand addiert man erst die Vektoren und bildet dann den Betrag.\n- **Zu D:** Der Einheitenfehler würde hier das Urteil umkehren, denn mit 17 mm statt rund 15,52 mm wäre das Paar fälschlich abgelehnt worden.\n\nAls Nächstes ist **„Kollinearität von Vektoren prüfen“** vorgeschlagen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+      "expectedStateVersion": 141,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "18718cff-14d0-55fa-8b73-9ad0c51d86fb",
+      "savedMastery": 1,
+      "stateVersion": 142,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d1352ce0-9502-5039-9af6-318fe385b6fd"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 225,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kollinearität von Vektoren prüfen\n\n**Worum geht's?** Zwei Vektorpfeile können an verschiedenen Orten beginnen und trotzdem „auf derselben Linie“ liegen, sobald man ihre Anfänge zusammenschiebt. Dann heißen die Vektoren **kollinear**.\n\n**Deine erste Idee:** Gegeben sind\n\nu = (2; −4; 6) und v = (3; −6; 9).\n\nSind die beiden kollinear? Wie würdest du das rechnerisch prüfen, und was bedeutet dein Ergebnis für die Richtung der Pfeile?\n\nProbier es einfach. Wenn du es lieber erst erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d1352ce0-9502-5039-9af6-318fe385b6fd",
+      "expectedStateVersion": 142,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 143
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 143,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1352ce0-9502-5039-9af6-318fe385b6fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "54cfe5ce-693e-5d4a-ac1b-009570fbbc11"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d1352ce0-9502-5039-9af6-318fe385b6fd",
+      "expectedStateVersion": 143,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1352ce0-9502-5039-9af6-318fe385b6fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

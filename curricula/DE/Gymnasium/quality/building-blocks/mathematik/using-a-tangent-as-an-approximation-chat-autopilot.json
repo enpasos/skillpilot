@@ -1,0 +1,710 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "7210593e-82e7-5950-9185-bf41a41cc719",
+ "label": "using-a-tangent-as-an-approximation",
+ "title": "Die Tangente als Näherung",
+ "taskId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+ "contentSha256": "sha256:cc07ad2f0decc4c1e039c9d07d765c10e16523be0ae32138c3768520bbd74886",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendBuild": "8788f2130d0142121242e2abd9b52ceb67214014",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f441748c46909ecab1fc1ed6e4ab6eaa2ecacb7912dad80c532a79f9cf30a829"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d37faeca48f5790e1a245dc01e79f40d74f77aed4028b397187362d706378068",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  },
+  {
+   "fromConversation": 35,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 17,
+  "sequence": [
+   "reading-gradients-from-the-graph-of-the-derivative",
+   "the-power-rule-and-differentiating-polynomials",
+   "monotonicity-and-extrema-using-the-first-derivative",
+   "finding-maxima-and-minima-using-the-second-derivative",
+   "concavity-and-points-of-inflection",
+   "necessary-and-sufficient-conditions-for-features-of-curves",
+   "investigating-the-shape-of-a-polynomial-graph",
+   "differentiating-reciprocals-and-roots",
+   "the-derivatives-of-sine-and-cosine",
+   "tangents-normals-and-angles-of-intersection",
+   "using-a-tangent-as-an-approximation",
+   "locating-and-counting-points-of-intersection",
+   "optimisation-on-an-interval",
+   "reconstructing-a-polynomial-from-two-conditions",
+   "adding-and-scaling-displacements-in-3d",
+   "distance-between-two-points-in-3d",
+   "lines-line-segments-and-travel-time-in-3d"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 225,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e2/autopilot/walk-autopilot-transcript-225.json",
+   "finalSha256": "sha256:2fdcdce6432f7690b701bd18d9040d988f7e139c3cd9749859bcd5355ed85c02",
+   "sha256": "sha256:b79e794435f64fa68e0ec244b5ee03df597830b82e5c278b5a8d6b4642e8df8a",
+   "bytes": 696837,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 119,
+   "firstGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+   "chosenBy": "backend",
+   "startedInTurn": 118
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+     "completed": true,
+     "turn": 124,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 121,
+   "conversation": 21,
+   "stoppedAtGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 122,
+   "newLearningSession": true,
+   "resumedAtGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e215829805d6312b4e88b6c9d112db25bef8afc79bf495a58aa6cfa8c377b819",
+    "rubricRevision": "sha256:77a8a8b73f0a6de1fa6c0e6331d906b8090d10e9c7d17d6b11c290d0f7bdb179",
+    "fingerprint": "sha256:69672ce0da2d978066e16a768bbbb9953c1ee29a45b7bcc67f655572d0050ad5",
+    "passedAt": "2026-12-25T16:17:50.367156Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 125,
+   "taskCoverage": 1,
+   "handedInTurn": 126,
+   "evaluatedInTurn": 126,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 126,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 126,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e215829805d6312b4e88b6c9d112db25bef8afc79bf495a58aa6cfa8c377b819",
+    "rubricRevision": "sha256:77a8a8b73f0a6de1fa6c0e6331d906b8090d10e9c7d17d6b11c290d0f7bdb179",
+    "fingerprint": "sha256:69672ce0da2d978066e16a768bbbb9953c1ee29a45b7bcc67f655572d0050ad5",
+    "passedAt": "2026-12-25T16:17:50.367156Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+   "toTitle": "Anzahl von Graph-Schnittpunkten anschaulich begründen",
+   "to": {
+    "block": "locating-and-counting-points-of-intersection",
+    "unitId": "9939f0f8-86e6-560d-9d87-52f6cb672cfe"
+   },
+   "turn": 126,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 118,
+   "goalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 124,
+   "goalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 126,
+   "goalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T16:16:21.210Z",
+   "endedAt": "2026-12-25T16:16:47.273Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T16:16:47.982Z",
+   "endedAt": "2026-12-25T16:17:55.626Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "06bdbecb-53e0-5ac3-992f-d6fd20555b59": "Tangenten als lineare Approximationen nutzen",
+  "6986ca35-ff4c-5a8b-aba6-203bc4837770": "Die Höhenmarken am Papierrelief",
+  "1675fdde-cba7-5456-ae70-a846e1924a68": "Anzahl von Graph-Schnittpunkten anschaulich begründen",
+  "8cfc3ef7-256c-532f-8b39-ab33c2a259c8": "Die Kreuzung im Stickmuster"
+ },
+ "cost": {
+  "coachUsd": 0.4135,
+  "learnerUsd": 0.0725,
+  "totalUsd": 0.486
+ },
+ "startedAt": "2026-12-25T16:16:21.210Z",
+ "finishedAt": "2026-12-25T16:17:55.626Z",
+ "transcript": [
+  {
+   "index": 118,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Faden vom Anfang zum Ende**\n\nf(5) = 6 und f(9) = 16/2 + 6 = 14, also Anfang A(5 | 6) und Ende E(9 | 14).\n\n- Fadensteigung: m = (14 − 6)/(9 − 5) = 2\n- Kurvensteigung am Ende: f′(x) = x − 5, also f′(9) = 4\n\n**Die Aussage ist falsch**, weil 2 ≠ 4 ist. Der Faden gibt nur die mittlere Änderungsrate an, nicht die momentane am Ende.\n\nDie Richtungswinkel sind arctan(2) ≈ 63,43° und arctan(4) ≈ 75,96°. Der Faden müsste also um etwa **12,5° gegen den Uhrzeigersinn** (nach oben) gedreht werden.\n\nDie Normale hat die Steigung −1/4, ihr Steigungswinkel ist arctan(−¼) ≈ **−14,0°** (sie fällt nach rechts).\n\n**B. Zwei Fäden am rechten Endpunkt**\n\n- In Kurvenrichtung (Tangente): y = 4(x − 9) + 14, also **y = 4x − 22**\n- Rechtwinklig dazu (Normale): y = −¼(x − 9) + 14, also **y = −¼x + 65/4**\n\nBei x = 13:\n- Tangente: y = 52 − 22 = **30**\n- Normale: y = −13/4 + 65/4 = **13**\n\nDie **höhere Marke bei 30 cm gehört zum Tangentenfaden**, die Marke bei 13 cm zum Normalenfaden.\n\n**C. Rechtwinkliger Faden**\n\nDer Faden hat die Steigung −1/3. Der Ansatz f′(x) = −1/3 ist **falsch**: Damit würde man eine Stelle suchen, an der die Kurve parallel zum Faden läuft. Für einen rechten Winkel muss gelten:\n\nf′(x) · (−1/3) = −1, also f′(x) = 3\n\nx − 5 = 3, also x = 8. Das liegt im Ausschnitt 5 ≤ x ≤ 9.\nf(8) = 9/2 + 6 = 10,5. Der Stich muss durch **(8 | 10,5)** gehen.\n\nTangente dort: y = 3(x − 8) + 10,5, also **y = 3x − 13,5**.\nProbe: 3 · (−1/3) = −1 ✓\n\n**D. Zweite Linie**\n\nf(x) = g(x):\n(x − 5)²/2 + 6 = (x − 8)²/4 + 31/4 | · 4\n2x² − 20x + 74 = x² − 16x + 95\nx² − 4x − 21 = 0\nx = 2 ± 5, also x = 7 oder x = −3\n\n**x = −3 liegt außerhalb des Musters.** Der Kreuzungspunkt ist bei x = 7: f(7) = 8 und g(7) = 1/4 + 31/4 = 8, also K(7 | 8).\n\nSteigungen: f′(7) = 2 und g′(x) = (x − 8)/2, also g′(7) = −1/2.\n\nEs gilt 2 · (−1/2) = −1. **Die Beschriftung „rechtwinklige Kreuzung“ stimmt.**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Aufgabe ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Fadensteigung 2 und Kurvensteigung 4 verglichen, die Drehung von rund 12,5° und den Normalenwinkel von etwa −14,0° richtig bestimmt |\n| **B** | 3 / 3 | Beide Geraden durch den Endpunkt (9 \\| 14), die Marken 30 cm und 13 cm richtig zugeordnet |\n| **C** | 3 / 3 | Den Ansatz mit richtiger Begründung verworfen, den Stich (8 \\| 10,5) und die Tangente y = 3x − 13,5 bestimmt |\n| **D** | 3 / 3 | Kreuzung (7 \\| 8) gefunden, den rechten Winkel dort mit beiden Steigungen belegt und x = −3 ausgeschlossen |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Wesentlichen damit überein. Bei C ergänzt sie einen Punkt: Der falsche Ansatz f′(x) = −⅓ führt auf x = 14/3, also sogar aus dem Ausschnitt heraus. Für die Punkte war das nicht nötig.\n\nAls Nächstes käme **„Tangenten als lineare Approximationen nutzen“**: wie gut man mit einer Tangente Funktionswerte in der Nähe schätzen kann. Ist es okay, damit weiterzumachen, oder möchtest du erst noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+      "expectedStateVersion": 53,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8cfc3ef7-256c-532f-8b39-ab33c2a259c8",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tangenten als lineare Approximationen nutzen\n\n**Die Idee:** Nahe am Berührpunkt verläuft eine Kurve fast wie ihre Tangente. Statt einen Funktionswert exakt auszurechnen, kannst du ihn deshalb auf der Geraden ablesen. Du startest bei der bekannten Höhe und gehst mit der dortigen Steigung einen kleinen Schritt $h$ weiter:\n\n$$f(x_0+h)\\approx f(x_0)+f'(x_0)\\cdot h$$\n\n**Ein Beispiel:** Wie groß ist ungefähr $\\sqrt{26}$?\n\n- Wir nehmen $f(x)=\\sqrt{x}$ und starten bei $x_0=25$, weil wir dort alles kennen.\n- Die Höhe ist $f(25)=5$, die Steigung $f'(25)=\\frac{1}{2\\sqrt{25}}=0{,}1$.\n- Mit dem Schritt $h=1$ ergibt sich $\\sqrt{26}\\approx 5+0{,}1\\cdot 1=5{,}1$.\n\nDer genauere Wert ist $5{,}0990\\ldots$, wir liegen also nur knapp daneben, und zwar etwas **zu hoch**. Das liegt daran, dass die Wurzelkurve nach unten gekrümmt ist: Ihre Steigung nimmt ab, und die Tangente läuft oberhalb der Kurve.\n\n„Lokal“ heißt dabei: Die Näherung taugt nur in der Nähe von $x_0$. Weiter weg kann der Fehler groß werden.\n\n**Jetzt du:** Schätze mit derselben Methode $1{,}02^5$. Nimm dafür $f(x)=x^5$ und $x_0=1$. Was meinst du: Liegt deine Schätzung über oder unter dem wahren Wert, und warum?\n\nWenn dir ein Schritt noch unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1675fdde-cba7-5456-ae70-a846e1924a68"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "f(x) = x⁵, also f'(x) = 5x⁴. Bei x₀ = 1 ist f(1) = 1 und f'(1) = 5, der Schritt ist h = 0,02.\n\n1,02⁵ ≈ 1 + 5 · 0,02 = **1,1**\n\nIch glaube, die Schätzung liegt **unter** dem wahren Wert. x⁵ ist bei x = 1 nach oben gekrümmt (f''(x) = 20x³ > 0), die Steigung nimmt also zu, und die Tangente läuft unterhalb der Kurve.\n\nKurze Kontrolle durch Ausmultiplizieren: 1,02² = 1,0404, 1,02⁴ = 1,08243216, mal 1,02 ergibt etwa 1,10408. Das passt, 1,1 ist etwas zu klein.",
+   "coach": [
+    "**Alles richtig.** Schätzwert, Richtung und Begründung stimmen. Deine Kontrollrechnung zeigt auch, wie klein der Fehler ist: nur etwa $0{,}004$.\n\nEin kleiner Zusatz zur Begründung: Entscheidend ist, dass $f''(x)>0$ im ganzen Bereich zwischen $1$ und $1{,}02$ gilt, nicht nur genau bei $x=1$. Hier ist das erfüllt.\n\n**Nächster Schritt:** Bisher hast du geschätzt und die Seite des Fehlers bestimmt. Jetzt geht es auch darum, **wie weit** man der Näherung trauen darf.\n\nFür $p(x)=30-\\dfrac{x^2}{5}$ wird bei $x_0=10$ eine Tangente angelegt.\n\n1. Schätze mit ihr die Höhe bei $x=11$.\n2. Erkläre, ob die Schätzung über oder unter der Kurve liegt.\n3. Bestimme das ganze Intervall um den Berührpunkt, in dem der Betrag des Fehlers höchstens $\\dfrac45$ beträgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel ist noch offen. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nBis zum nächsten Mal und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tangenten als lineare Approximationen nutzen\n\n**Die Frage dahinter:** Du kennst von einer Kurve an einer Stelle x₀ nur die Höhe und die Steigung. Wie gut kannst du damit die Höhe ein Stück daneben schätzen?\n\nDie Idee ist, ein kurzes Stück auf der Tangente statt auf der Kurve zu gehen. Sie startet im selben Punkt und hat dort dieselbe Steigung.\n\n**Probier es selbst:** Eine Kurve hat bei x₀ = 4 die Höhe 9 und die Steigung 2.\n\n1. Wie hoch schätzt du sie bei x = 5, und wie kommst du darauf?\n2. Würdest du derselben Methode auch bei x = 20 trauen? Warum oder warum nicht?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag einfach „erklär mir das“, dann gehe ich es mit dir an einem Beispiel durch. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1675fdde-cba7-5456-ae70-a846e1924a68"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei x = 5 schätze ich 9 + 2 · 1 = **11**, weil die Steigung 2 bedeutet, dass es pro Schritt nach rechts um etwa 2 nach oben geht. Bei x = 20 käme 9 + 2 · 16 = 41 heraus, aber dem würde ich nicht trauen, weil die Kurve sich bis dahin krümmen und ihre Steigung stark ändern kann, die Tangente aber immer geradeaus läuft.",
+   "coach": [
+    "**Genau richtig, mit passender Begründung.** Du hast mit Höhe plus Steigung mal Schritt gerechnet und erkannt, dass das nur **lokal**, also nahe bei x₀, verlässlich ist. Allgemein geschrieben, mit dem Schritt h = x − x₀:\n\n$$f(x_0+h)\\approx f(x_0)+f'(x_0)\\cdot h$$\n\nDas ist die **lokale lineare Approximation**: Die Tangente ersetzt in der Nähe von x₀ die Kurve.\n\nJetzt kannst du prüfen, auf welcher Seite die Schätzung danebenliegt und wie weit man sich vom Berührpunkt entfernen darf.\n\n**Aufgabe: Welche Eingaben sind genau genug?**\n\nFür $p(x)=30-\\dfrac{x^2}{5}$ wird bei $x_0=10$ eine Tangente angelegt.\n\n1. Schätze mit ihr die Höhe bei $x=11$.\n2. Bestimme das ganze Intervall um den Berührpunkt, in dem der Betrag des Fehlers höchstens $\\dfrac45$ beträgt.\n3. Erkläre, auf welcher Seite der Kurve die Schätzung liegt, also ob die Tangente zu hoch oder zu niedrig schätzt, und warum.\n\nSchreib deinen Rechenweg kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schätzung bei x = 11**\n\np(10) = 30 − 100/5 = 10\np′(x) = −2x/5, also p′(10) = −4\nTangente: t(x) = 10 − 4·(x − 10)\nt(11) = 10 − 4 = **6**\n\nProbe: p(11) = 30 − 121/5 = 5,8, der Fehler ist also nur 0,2.\n\n**2. Intervall für Fehler ≤ 4/5**\n\nt(x) = 50 − 4x\nt(x) − p(x) = 50 − 4x − 30 + x²/5 = (x² − 20x + 100)/5 = (x − 10)²/5\n\n(x − 10)²/5 ≤ 4/5\n(x − 10)² ≤ 4\n|x − 10| ≤ 2\n\nAlso **x ∈ [8; 12]**.\nProbe am Rand: p(12) = 1,2 und t(12) = 2, der Unterschied ist 0,8. Passt.\n\n**3. Auf welcher Seite liegt die Schätzung?**\n\nDie Tangente schätzt **zu hoch** (außer bei x = 10, da stimmt sie genau). Denn t(x) − p(x) = (x − 10)²/5 ist nie negativ. Anschaulich ist p″(x) = −2/5 < 0, die Kurve ist also rechtsgekrümmt. Ihre Steigung nimmt ständig ab, und deshalb biegt sie auf beiden Seiten nach unten von der Tangente weg.",
+   "coach": [
+    "**Alle drei Teile sind richtig und sauber begründet.**\n\n- **Schätzung:** Die Tangentengleichung und t(11) = 6 stimmen, und deine Probe zeigt, wie nah das an 5,8 liegt.\n- **Intervall:** Stark ist, dass du den Fehler als (x − 10)²/5 geschrieben hast. Damit folgt [8; 12] direkt und für beide Seiten des Berührpunkts.\n- **Richtung:** Die Tangente schätzt zu hoch. Du hast das doppelt begründet, rechnerisch über den nie negativen Unterschied und geometrisch über die Rechtskrümmung.\n\nDas Lernziel **„Tangenten als lineare Approximationen nutzen“** ist damit gemeistert und gespeichert.\n\nAls Nächstes käme **„Die Höhenmarken am Papierrelief“**. Das ist eine Prüfungsaufgabe mit 12 Punkten, die du allein bearbeitest und einmal vollständig abgibst. Hinweise und Rückmeldung gibt es erst nach der Abgabe.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zur Tangentennäherung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "06bdbecb-53e0-5ac3-992f-d6fd20555b59",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Höhenmarken am Papierrelief\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle vier Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nFür ein Papierrelief wird eine gebogene Oberkante durch kurze Geraden angenähert. Auf dem Plan läuft die Ortskoordinate $x$ waagerecht nach rechts, die Höhe senkrecht nach oben. Beide Angaben sind in Millimetern. Das Wort Fehler bezeichnet den Betrag des Höhenunterschieds bei derselben Ortskoordinate.\n\n**A.** Auf dem ersten Blatt fehlt die Höhe der Kante bei $x=30$. Erhalten ist die Angabe, dass dort eine Gerade die Kante berührt. Auf dieser Geraden liegen die Marken $(22\\mid50)$ und $(38\\mid46)$. Stelle die lokale lineare Näherung um die Berührstelle wieder her. Welche Höhe und welche Steigung der Kante selbst sind damit gesichert? Gib auch die geschätzte Höhe bei $x=33$ an.\n\n**B.** Auf dem zweiten Blatt ist die Oberkante durchgehend nach unten gekrümmt. Eine Tangente gibt bei einer Marke links von ihrer Berührstelle die Höhe $54$ an. Die Oberkante muss dort mindestens $53$ hoch sein. Jemand rechnet $54-53=1$ und erklärt die Prüfung für bestanden. Was misst die Rechnung? Entscheide mit Begründung aus der Krümmung, ob die Angaben die geforderte Höhe sichern. Welche zusätzliche Angabe über den Fehler würde für eine Freigabe reichen?\n\n**C.** Auf dem dritten Blatt gilt für die ganze Kante $P(x)=80-x^2/25$ im Bereich $0\\le x\\le40$. Zwei Berührstellen sollen ein Stück der Kante begrenzen. Dazwischen benutzt du an jeder Stelle die Tangente der näheren Berührstelle, in der Mitte eine beliebige der beiden. Wie groß darf der waagerechte Abstand zwischen den Berührstellen in Millimetern höchstens sein, wenn der Fehler überall dazwischen höchstens $9/25$ betragen darf? Begründe, wo der größte Fehler auftritt.\n\n**D.** Auf dem dritten Blatt liegt eine Tangente bei $x=20$ an. Zwischen den Marken bei $x=10$ und $x=30$ liefert sie genau denselben Höhenunterschied wie die gebogene Kante. Daraus schließt jemand, die einzelnen Tangentenhöhen seien an beiden Marken bis auf $2$ Millimeter genau. Prüfe den Schluss. Erkläre, wie der richtige Unterschied zwischen den beiden Marken zustande kommt, und gib seinen Betrag an.\n\n---\n\nDu kannst deine Lösung tippen oder ein gut lesbares Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Erstes Blatt**\n\nDie Gerade berührt die Kante bei x = 30, ist also dort die Tangente.\n\n- Steigung: (46 − 50)/(38 − 22) = −4/16 = −1/4\n- Höhe bei 30: 50 − 1/4 · 8 = 48\n- Näherung: **t(x) = 48 − 1/4 · (x − 30)**\n\nGesichert sind damit für die Kante selbst die **Höhe P(30) = 48 mm** und die **Steigung P′(30) = −1/4**, weil Tangente und Kante im Berührpunkt darin übereinstimmen.\n\nSchätzung bei x = 33: 48 − 3/4 = **47,25 mm**. Das ist nur ein Näherungswert.\n\nProbe: t(38) = 48 − 2 = 46 ✓\n\n**B. Zweites Blatt**\n\nDie Rechnung 54 − 53 = 1 misst, wie weit die **Tangentenhöhe** über der Mindesthöhe liegt. Sie misst weder den Abstand der Kante zur Mindesthöhe noch den Fehler.\n\nDie Kante ist nach unten gekrümmt, also liegt die Tangente oberhalb der Kante (oder auf ihr). Die wahre Höhe ist daher **höchstens** 54 mm. Sie kann auch unter 53 mm liegen, zum Beispiel bei 52 mm. Die Angaben sichern die geforderte Höhe also **nicht**.\n\nFür eine Freigabe reicht die Angabe, dass der **Fehler an dieser Marke höchstens 1 mm** ist. Dann gilt: Kantenhöhe ≥ 54 − 1 = 53 mm.\n\n**C. Drittes Blatt**\n\nTangente an der Stelle a: P(a) = 80 − a²/25 und P′(a) = −2a/25.\n\nt(x) − P(x) = 80 − a²/25 − (2a/25)(x − a) − 80 + x²/25 = (x² − 2ax + a²)/25 = (x − a)²/25\n\nDer Fehler wächst also mit dem Abstand zur Berührstelle. Bei zwei Berührstellen a und b mit Abstand d = b − a nimmt man immer die nähere. Der Abstand dorthin ist höchstens d/2, und dieser Wert wird **genau in der Mitte** erreicht. Dort ist deshalb der Fehler am größten, und beide Tangenten liefern dort denselben Fehler.\n\n(d/2)²/25 ≤ 9/25, also d/2 ≤ 3 und **d ≤ 6 mm**.\n\nProbe mit a = 10 und b = 16: bei x = 13 ist der Fehler 3²/25 = 9/25 ✓\n\n**D. Tangente bei x = 20**\n\nP(20) = 64 und P′(20) = −1,6, also t(x) = 64 − 1,6 · (x − 20).\n\n| x | Kante P(x) | Tangente t(x) | Fehler |\n|---|---|---|---|\n| 10 | 76 | 80 | 4 |\n| 30 | 44 | 48 | 4 |\n\nDer Schluss ist **falsch**: Beide Tangentenhöhen liegen um **4 mm** daneben, nicht höchstens um 2 mm.\n\nDie Höhenunterschiede stimmen trotzdem überein, weil die Tangente an beiden Marken **gleich viel und in dieselbe Richtung** (zu hoch) abweicht. Beide Marken sind gleich weit (10 mm) von der Berührstelle entfernt. Beim Subtrahieren hebt sich der Fehler deshalb auf:\n\nP(10) − P(30) = (80 − 4) − (48 − 4) = 80 − 48 = **32 mm**\n\nDie Kante liegt bei x = 10 also 32 mm höher als bei x = 30. Ein richtiger Unterschied sagt somit nichts darüber, wie genau die einzelnen Höhen sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nZum Bestehen waren 10 Punkte nötig. Die Prüfung **„Die Höhenmarken am Papierrelief“** ist gespeichert und gilt als gemeistert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Die Näherung aus den zwei Marken rekonstruiert, Höhe 48 und Steigung −1/4 über die Berührung auf die Kante übertragen, 47,25 als Schätzwert angegeben. |\n| **B** | 3 / 3 | Die Differenz richtig gedeutet, mit der Krümmung die Überschätzung begründet und eine ausreichende Fehlergrenze (höchstens 1 mm) genannt. |\n| **C** | 3 / 3 | Den Fehler (x − a)²/25 allgemein hergeleitet, das Maximum in der Mitte begründet und d ≤ 6 mm bestimmt. |\n| **D** | 3 / 3 | Den Schluss mit dem Fehler von je 4 mm widerlegt, das Aufheben beim Subtrahieren erklärt und 32 mm angegeben. |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse und Begründungen stimmen mit ihr überein. In C nennt sie zusätzlich ausdrücklich, dass jede größere Lücke die Grenze in ihrer Mitte verletzt. Das folgt aus deiner Ungleichung, du kannst den Satz bei „höchstens“-Fragen aber gern dazuschreiben.\n\n**Ein Gedanke zum Mitnehmen aus D:** Die Fehler heben sich hier nur auf, weil beide Marken gleich weit von der Berührstelle entfernt sind und die Kante eine Parabel ist. Bei anderen Kurven gilt das nicht automatisch.\n\nAls Nächstes käme **„Anzahl von Graph-Schnittpunkten anschaulich begründen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+      "expectedStateVersion": 55,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6986ca35-ff4c-5a8b-aba6-203bc4837770",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1675fdde-cba7-5456-ae70-a846e1924a68",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 12.8
+   }
+  }
+ ]
+}

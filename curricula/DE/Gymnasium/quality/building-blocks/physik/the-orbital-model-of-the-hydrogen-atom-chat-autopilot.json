@@ -1,0 +1,714 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7461159d-907e-53a9-bebe-8503c4eab976",
+ "label": "the-orbital-model-of-the-hydrogen-atom",
+ "title": "Das Orbitalbild des Wasserstoffatoms",
+ "taskId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+ "contentSha256": "sha256:3ad65296540cc95f1ae3aa422e522864af519d0ce04c2551af1816ca8f2cac74",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 106,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/autopilot/walk-autopilot-transcript-106.json",
+   "finalSha256": "sha256:cd3518a103904e3014166d67b6757fe930199f3364c5ad2733eb0db7cf89bbf6",
+   "sha256": "sha256:8b8241d22ec4b45fd890c09a99d8f9f0645200eaa9ba60af5929d75f776e2bf8",
+   "bytes": 350976,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 96,
+   "firstGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+   "chosenBy": "backend",
+   "startedInTurn": 97
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+     "completed": true,
+     "turn": 103,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 100,
+   "conversation": 17,
+   "stoppedAtGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 101,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a1eac3f21c75e74246e151c9e82c3a1009cafc6c1418ca3e0fe32cc00cb8efa6",
+    "rubricRevision": "sha256:eb03708546c583422746a31c43d94ae360fd4a52d40f5c3e0a4bcaace5c47ebc",
+    "fingerprint": "sha256:122aa3b9006872f8d3599a244417213aa34b873e11794243c2d25213a7db6cc6",
+    "passedAt": "2026-12-25T19:01:23.750310Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 104,
+   "taskCoverage": 1,
+   "handedInTurn": 105,
+   "evaluatedInTurn": 105,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 105,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 105,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a1eac3f21c75e74246e151c9e82c3a1009cafc6c1418ca3e0fe32cc00cb8efa6",
+    "rubricRevision": "sha256:eb03708546c583422746a31c43d94ae360fd4a52d40f5c3e0a4bcaace5c47ebc",
+    "fingerprint": "sha256:122aa3b9006872f8d3599a244417213aa34b873e11794243c2d25213a7db6cc6",
+    "passedAt": "2026-12-25T19:01:23.750310Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+   "toTitle": "Momentane Änderungsrate qualitativ verstehen",
+   "to": {
+    "outside": true
+   },
+   "turn": 105,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 97,
+   "goalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 103,
+   "goalId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 105,
+   "goalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:59:19.278Z",
+   "endedAt": "2026-12-25T19:00:15.536Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T19:00:16.139Z",
+   "endedAt": "2026-12-25T19:01:29.810Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8": "Orbitale des Wasserstoffatoms als Nachweiswahrscheinlichkeiten interpretieren",
+  "21644eca-f427-5c7f-8102-d11aa56914b2": "Welche Fassung der Elektronenwolke stimmt?",
+  "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c": "Momentane Änderungsrate qualitativ verstehen",
+  "d0eb16e9-9a52-5237-baca-ad5a14a4c59b": "Absorptionsspektren und Fluoreszenz deuten"
+ },
+ "cost": {
+  "coachUsd": 0.389,
+  "learnerUsd": 0.0776,
+  "totalUsd": 0.4666
+ },
+ "startedAt": "2026-12-25T18:59:19.278Z",
+ "finishedAt": "2026-12-25T19:01:29.810Z",
+ "transcript": [
+  {
+   "index": 96,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Absorptionsspektren und Fluoreszenz deuten\n\nDas ist eine Prüfungsaufgabe und läuft wie eine Klausur: Du bearbeitest alle Teile selbstständig und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Erreichbar sind **30 BE**.\n\n---\n\n**Kontext:**\nEin Lecksuchsystem nutzt einen fluoreszierenden Marker. Aus Absorptions- und Emissionsdaten soll beurteilt werden, ob der Stoff mit einer violetten LED zuverlässig nachweisbar ist.\n\n**Material 1 (Absorptionslinien):**\n- starke Absorption bei \\(\\lambda_A = 407\\,\\text{nm}\\)\n- schwächere Absorption bei \\(\\lambda_B = 620\\,\\text{nm}\\)\n\n**Material 2 (vereinfachtes Energieniveauschema):**\n- Grundzustand \\(E_0 = -5{,}40\\,\\text{eV}\\)\n- erster angeregter Zustand \\(E_1 = -3{,}40\\,\\text{eV}\\)\n- zweiter angeregter Zustand \\(E_2 = -2{,}35\\,\\text{eV}\\)\n\n**Material 3 (Fluoreszenz):**\n- nach Anregung mit der violetten LED wird eine Emission bei \\(620\\,\\text{nm}\\) beobachtet\n- die LED arbeitet bei \\(405\\,\\text{nm}\\)\n- für die Sichtprüfung gilt ein klarer Abstand zwischen Anregungs- und Emissionswellenlänge als günstig\n\n**Aufgaben:**\n1. Berechnen Sie die Photonenergien der Wellenlängen aus Material 1 in \\(\\text{eV}\\) und ordnen Sie sie passenden Übergängen aus Material 2 zu. **(8 BE)**\n2. Erläutern Sie mithilfe von Material 2 den Begriff **Energiestufenmodell** für Absorption und Emission. **(7 BE)**\n3. Nach der Anregung in den Zustand \\(E_2\\) erfolgt zunächst ein strahlungsloser Übergang nach \\(E_1\\). Berechnen Sie die zugehörige Fluoreszenzwellenlänge für den Übergang \\(E_1 \\to E_0\\) und vergleichen Sie mit Material 3. **(9 BE)**\n4. Beurteilen Sie mit Material 3, ob der Marker für die Sichtprüfung mit der violetten LED geeignet ist. **(6 BE)**\n\n---\n\nSchick mir deine Lösung zu allen vier Teilen, getippt oder als gut lesbares Foto. Wenn du irgendwo nicht weiterkommst, kannst du auch den Stand abgeben, den du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nFormel: E = h·c/λ, mit h·c ≈ 1240 eV·nm\n\n- λ_A = 407 nm: E_A = 1240 eV·nm / 407 nm ≈ **3,05 eV**\n- λ_B = 620 nm: E_B = 1240 eV·nm / 620 nm = **2,00 eV**\n\nAbstände im Niveauschema:\n- E1 − E0 = −3,40 eV − (−5,40 eV) = 2,00 eV\n- E2 − E0 = −2,35 eV − (−5,40 eV) = 3,05 eV\n- E2 − E1 = 1,05 eV\n\nZuordnung: **407 nm gehört zu E0 → E2** und **620 nm zu E0 → E1**. Der Übergang E1 → E2 passt zu keiner der beiden Linien.\n\n**Aufgabe 2**\n\nIm Energiestufenmodell kann ein Elektron im Stoff nur bestimmte, diskrete Energien haben (hier E0, E1, E2), aber keine Werte dazwischen. Die Werte sind negativ, weil das Elektron gebunden ist. E0 ist der energieärmste Zustand.\n\n- **Absorption:** Ein Photon wird aufgenommen und das Elektron springt auf ein höheres Niveau. Das geht nur, wenn die Photonenenergie zum Abstand passt: h·f = ΔE. Hier absorbiert der Stoff aus E0 also Photonen mit 2,00 eV oder 3,05 eV. Deshalb gibt es im Spektrum Linien bei genau diesen Wellenlängen.\n- **Emission:** Das Elektron fällt auf ein tieferes Niveau und die Energiedifferenz wird als Photon mit h·f = ΔE abgegeben, z. B. E1 → E0 mit 2,00 eV.\n\nEin Übergang kann auch strahlungslos sein. Dann geht die Energie ohne Photon z. B. in Schwingungen der Teilchen, also in Wärme.\n\n**Aufgabe 3**\n\n- Anregung: E0 → E2 (3,05 eV)\n- Strahlungslos: E2 → E1, dabei gehen 1,05 eV ohne Licht verloren\n- Emission: E1 → E0 mit ΔE = 2,00 eV\n\nλ = h·c/ΔE = 1240 eV·nm / 2,00 eV = **620 nm**\n\nVergleich: Das stimmt mit der beobachteten Emission bei 620 nm aus Material 3 überein. Die Fluoreszenzwellenlänge ist größer als die Anregungswellenlänge, weil das emittierte Photon weniger Energie hat als das absorbierte (ein Teil ging vorher strahlungslos verloren).\n\nKontrolle: 2,00 eV + 1,05 eV = 3,05 eV ✓\n\n**Aufgabe 4**\n\n- Die LED hat E = 1240 / 405 ≈ 3,06 eV. Das passt fast genau zur Absorption bei 407 nm (3,05 eV). Der Unterschied ist nur 2 nm. Ich nehme an, dass die Absorptionslinie und die LED eine gewisse Breite haben, sodass die Anregung gut klappt.\n- Abstand zwischen Anregung und Emission: 620 nm − 405 nm = 215 nm. Das ist groß. Die orange-rote Fluoreszenz lässt sich also gut vom violetten LED-Licht unterscheiden.\n\n**Urteil:** Der Marker ist für die Sichtprüfung mit der violetten LED **geeignet**.\n\nEinschränkungen: Die Daten sagen nichts darüber, wie hell die Fluoreszenz ist. Helles Umgebungslicht könnte sie überdecken, deshalb besser abgedunkelt prüfen. Eine Filterbrille, die das violette Licht sperrt, würde den Kontrast verbessern. Das sollte man vor dem Einsatz mit einem Testleck ausprobieren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 30 von 30 BE.** Nach meiner Bewertung beherrschst du „Absorptionsspektren und Fluoreszenz deuten“, und das ist gespeichert.\n\n| Aufgabe | BE | Was überzeugt hat |\n|---|---|---|\n| 1. Photonenenergien und Zuordnung | **8/8** | Beide Energien stimmen (3,05 eV und 2,00 eV) und sind über die Niveauabstände richtig den Übergängen E0 → E2 und E0 → E1 zugeordnet. |\n| 2. Energiestufenmodell | **7/7** | Du hast die diskreten Niveaus, Absorption nach oben, Emission nach unten und die Bedingung h·f = ΔE klar erklärt. |\n| 3. Fluoreszenzwellenlänge | **9/9** | 620 nm ist richtig berechnet, mit Material 3 verglichen und über den strahlungslosen Verlust von 1,05 eV begründet. |\n| 4. Eignung des Markers | **6/6** | Dein Urteil stützt sich auf die passende Anregung (405 nm zu 407 nm) und den großen Abstand von 215 nm zur Emission. |\n\n**Zur Musterlösung:** Sie kommt auf denselben Weg und dasselbe Ergebnis: Die LED passt nahezu zum Übergang nach E2, und die rote Emission ist gut vom violetten Anregungslicht zu trennen. Deine Einschränkungen zu Helligkeit, Umgebungslicht und Test am Probeleck gehen darüber hinaus. Sie sind sinnvoll, weil die Aufgabe nach einem *zuverlässigen* Nachweis fragt und die Daten zur Helligkeit nichts sagen.\n\nAls Nächstes käme „Orbitale des Wasserstoffatoms als Nachweiswahrscheinlichkeiten interpretieren“. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+      "expectedStateVersion": 51,
+      "language": "de",
+      "earnedPoints": 30
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 11
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Orbitale des Wasserstoffatoms als Nachweiswahrscheinlichkeiten interpretieren\n\nEben hast du mit den **Energien** des Elektrons gerechnet. Jetzt geht es darum, **wo** man es in einem solchen Zustand nachweisen kann.\n\nStell dir vor, du präparierst sehr viele Wasserstoffatome im selben Zustand, im Grundzustand. Bei jedem Atom misst du genau einmal, wo sich das Elektron relativ zum Kern befindet. Jeden Nachweis trägst du als Punkt in dasselbe Bild ein. So entsteht nach und nach eine „Elektronenwolke“, dicht in manchen Bereichen und dünn in anderen.\n\n**Was meinst du:** Was sagt dir eine Stelle mit vielen dicht liegenden Punkten? Und könnte man die Punkte zu einer Bahn des Elektrons verbinden? Warum oder warum nicht?\n\nEine erste Vermutung genügt. Wenn dir das neu ist, erkläre ich es dir auch zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Eine Stelle mit vielen Punkten heißt wohl, dass man das Elektron dort bei einer Messung besonders wahrscheinlich nachweist. Zu einer Bahn verbinden kann man die Punkte nicht, weil jeder Punkt von einem anderen Atom stammt und es keine zeitliche Reihenfolge eines einzelnen Elektrons gibt.",
+   "coach": [
+    "Genau, beides trifft zu: Viele dicht liegende Punkte bedeuten eine hohe Nachweiswahrscheinlichkeit, und Punkte aus verschiedenen Atomen ergeben keine Bahn.\n\nPrüfe das jetzt an einem anderen Orbitalbild, einem **2p-Orbital**, hier in Worten beschrieben:\n\n- Oberhalb und unterhalb des Kerns liegt je ein dunkelblauer Bereich.\n- Nach außen wird die Farbe allmählich heller.\n- In der waagerechten Ebene durch den Kern ist das Bild weiß, also ohne jede Färbung.\n- Um jeden der beiden Bereiche ist eine dünne Umrisslinie gezeichnet. Sie verbindet Stellen gleicher Nachweisdichte.\n\nJemand aus deinem Kurs deutet das so:\n> „Das Elektron läuft auf der Umrisslinie, erst oben herum, dann unten herum. Außerhalb der Linie ist es nie.“\n\n**Was würdest du darauf antworten?** Erkläre auch, wo in diesem Bild ein Nachweis wahrscheinlich, unwahrscheinlich oder praktisch ausgeschlossen ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die bestandene Prüfung ist gespeichert, das Orbital-Lernziel ist noch offen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Orbitale des Wasserstoffatoms als Nachweiswahrscheinlichkeiten interpretieren\n\nDie Energieniveaus des Wasserstoffatoms hast du schon. Jetzt geht es darum, **wo** man das Elektron in einem solchen Zustand nachweist und was ein Orbitalbild darüber sagt.\n\nStell dir dazu dieses Experiment vor: Du bereitest sehr viele Wasserstoffatome im selben Zustand vor und misst **an jedem genau einmal**, wo sich das Elektron relativ zum Kern befindet. Jeden Nachweis trägst du als Punkt in ein gemeinsames Bild ein. So entsteht nach und nach eine „Elektronenwolke“, die in manchen Bereichen dicht und in anderen dünn besetzt ist.\n\n**Deine erste Idee:** Was sagt dir eine Stelle, an der die Punkte besonders dicht liegen? Und zeigt die Wolke, auf welcher Bahn sich das Elektron bewegt? Begründe kurz.\n\nEine vorläufige Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch zuerst an einem Beispiel. Falls du zu diesem Ziel schon Aufgaben gelöst hast, schreib mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wo die Punkte dicht liegen, ist die Wahrscheinlichkeit größer, das Elektron bei einer Messung nachzuweisen. Eine Bahn zeigt die Wolke aber nicht, weil jeder Punkt von einem anderen Atom stammt und nur einmal gemessen wurde, sodass man die Punkte nicht zeitlich zu einem Weg verbinden kann.",
+   "coach": [
+    "Deine Vermutung stimmt in beiden Punkten. Dichte Punkte bedeuten eine größere Nachweiswahrscheinlichkeit. Und weil die Punkte von verschiedenen Atomen stammen, gibt es keine zeitliche Verbindung zwischen ihnen und damit keine Bahn.\n\nWende das jetzt auf einen neuen Fall an:\n\n**a)** In Serie A misst du 500 Atome im Zustand A. In einem kleinen Würfel liegen 30 Punkte.\nIn Serie B misst du 2000 Atome im Zustand B. In einem Gebiet aus vier Würfeln derselben Größe liegen zusammen 80 Punkte.\nIn welchem Zustand ist ein Nachweis in *einem* solchen Würfel wahrscheinlicher (bei B im Mittel über die vier)? Rechne und begründe.\n\n**b)** Ein Orbitalbild zeigt zwei getrennte dichte Bereiche, links und rechts vom Kern, jeweils von einer Umrisslinie eingefasst. Jemand sagt dazu:\n„Das Elektron läuft auf diesen Linien, und außerhalb davon kann man es nie finden.“\nWas würdest du daran richtigstellen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich vergleiche die Anteile, nicht die reinen Punktzahlen, weil die Serien verschieden groß sind.\n\n- A: 30 / 500 = 0,06, also 6 % pro Würfel.\n- B: 80 Punkte / 4 Würfel = 20 Punkte pro Würfel, dann 20 / 2000 = 0,01, also 1 % pro Würfel.\n\nIn Zustand A ist der Nachweis in einem solchen Würfel also wahrscheinlicher, etwa 6-mal so wahrscheinlich. Das gilt, obwohl bei B insgesamt mehr Punkte im Gebiet liegen. Die Werte sind aber nur Schätzungen aus Messungen und schwanken etwas.\n\n**b)** Die Linien sind keine Bahnen. Sie umranden nur den Bereich, in dem man das Elektron mit einer festgelegten hohen Wahrscheinlichkeit nachweist, zum Beispiel 90 %. Außerhalb kann man es deshalb trotzdem finden (dann in etwa 10 % der Fälle), nur seltener. Die Linie ist also auch keine feste Wand, und wo man sie zieht, hängt davon ab, welchen Prozentwert man wählt.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Orbitale des Wasserstoffatoms als Nachweiswahrscheinlichkeiten interpretieren“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alles richtig: 6 % gegenüber 1 %. Du hast sowohl die Zahl der Würfel als auch die Größe der Serien berücksichtigt und an die statistische Schwankung gedacht.\n- **b)** Richtig: Die Linie ist weder Bahn noch Wand, und auch außerhalb sind Nachweise möglich.\n\nEine Ergänzung zu den Umrisslinien: Es gibt verschiedene Konventionen. Die von dir beschriebene umschließt einen Bereich mit z. B. 90 % Nachweiswahrscheinlichkeit, bei zwei getrennten Bereichen gilt das für beide zusammen. Eine Linie kann aber auch Orte gleicher Dichte verbinden, etwa mit 10 % der maximalen Dichte. Dann sagt die Zahl nicht, wie viele Nachweise innerhalb liegen. Deshalb lohnt sich immer ein Blick in die Legende.\n\nAls Nächstes steht die Prüfungsaufgabe **„Welche Fassung der Elektronenwolke stimmt?“** an (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Orbitalen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Fassung der Elektronenwolke stimmt?\n\n**Prüfungsaufgabe (maximal 12 Punkte)**\n\nEin Museumsfilm baut seine Elektronenwolken aus Ortsmessungen an Wasserstoff auf. Jedes Atom liefert genau einen Punkt relativ zu seinem Kern.\n\n**A.** In einer Aufnahme liegen $156$ Punkte in einem Bereich aus sechs gleich großen Würfeln. Ein anderer, davon getrennter Bereich aus neun solchen Würfeln enthält $189$ Punkte. Die Mittelwerte können um höchstens einen Punkt je Würfel abweichen. Welchen Bereich darf der Film als im Mittel dichter besetzt bezeichnen? Belege deine Entscheidung und gib an, was die Zahlen über einen einzelnen Würfel innerhalb dieses Bereichs offenlassen.\n\n**B.** Für eine neue Aufnahme eines Zustands sind zwei getrennte Gebiete markiert. Die Nachweischancen betragen dort $17\\,\\%$ und $24\\,\\%$. Nur die Punkte außerhalb beider Gebiete sollen im Film sichtbar bleiben. Welche Punktzahl erwartest du im sichtbaren Teil bei $3600$ frischen Atomen? Begründe und erläutere, ob du den nächsten Punkt sicher einblenden kannst.\n\n**C.** Zwei Zustände wurden unterschiedlich oft präpariert. Die Tabelle nennt für dieselben getrennten, gleich großen Würfel innen und außen sowie den übrigen Raum alle Zählungen. Die Anteile schätzen die Chancen auf einen Prozentpunkt genau. Wie ändert sich nach diesen Daten die erwartete Punktzahl in jedem der beiden Würfel von U nach V, wenn der Film gleich viele Atome je Zustand zeigt? Begründe anhand beider Reihen und sage, ob sich auch der Anteil im übrigen Raum ändert.\n\n| Zustand | innen | außen | übriger Raum |\n|---|---:|---:|---:|\n| U | $108$ | $36$ | $576$ |\n| V | $144$ | $288$ | $1728$ |\n\n**D.** Im Film soll es heißen: „Das Elektron kreist um den Kern. Wo die Punkte dicht liegen, fliegt es langsamer und bleibt länger.“ Prüfe beide Sätze daran, wie die Wolke entstanden ist. Formuliere dann einen zutreffenden Satz darüber, was dichte Punkte über ein einzelnes Elektron verraten.\n\n---\n\nBearbeite alle Teile allein und gib sie **zusammen in einer Abgabe** ab. Du kannst deine Lösung tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Die Bereiche sind verschieden groß, deshalb vergleiche ich die Mittelwerte je Würfel:\n\n- Bereich 1: 156 / 6 = 26 Punkte je Würfel, mit Abweichung 25 bis 27\n- Bereich 2: 189 / 9 = 21 Punkte je Würfel, mit Abweichung 20 bis 22\n\nDie Spannen überlappen nicht. Der Film darf also den **Bereich mit sechs Würfeln** als im Mittel dichter besetzt bezeichnen, obwohl der andere insgesamt mehr Punkte hat.\n\nÜber einen einzelnen Würfel sagen die Zahlen nichts Sicheres, weil sich die Punkte ungleich verteilen können. Ein bestimmter Würfel im zweiten Bereich könnte sogar mehr Punkte haben als ein bestimmter Würfel im ersten.\n\n**B.** Die Gebiete sind getrennt, ein Punkt kann also nicht in beiden liegen. Deshalb darf ich addieren:\n\n- innerhalb: 17 % + 24 % = 41 %\n- außerhalb: 100 % − 41 % = 59 %\n- erwartete sichtbare Punkte: 0,59 · 3600 = **2124**\n\nKontrolle: 0,41 · 3600 = 1476, und 1476 + 2124 = 3600.\n\n2124 ist ein Erwartungswert, die wirkliche Zahl schwankt darum. Den nächsten Punkt kann ich nicht sicher einblenden. Er ist nur mit 59 % Wahrscheinlichkeit sichtbar, und wo dieses Atom sein Ergebnis liefert, steht vor der Messung nicht fest.\n\n**C.** Die Summen sind U: 108 + 36 + 576 = 720 und V: 144 + 288 + 1728 = 2160.\n\n| Zustand | innen | außen | übriger Raum |\n|---|---:|---:|---:|\n| U | 108/720 = 15 % | 36/720 = 5 % | 576/720 = 80 % |\n| V | 144/2160 ≈ 6,7 % | 288/2160 ≈ 13,3 % | 1728/2160 = 80 % |\n\nBei gleich vielen Atomen N je Zustand:\n\n- **Innerer Würfel:** von 0,15·N auf etwa 0,067·N. Die erwartete Punktzahl sinkt auf das 4/9-Fache (etwa 0,44).\n- **Äußerer Würfel:** von 0,05·N auf etwa 0,133·N. Sie steigt auf das 8/3-Fache (etwa 2,7).\n\nDie Richtung ist trotz der Genauigkeit von einem Prozentpunkt sicher: innen 14 bis 16 % gegen 5,7 bis 7,7 %, außen 4 bis 6 % gegen 12,3 bis 14,3 %. Die Faktoren selbst sind nur ungefähre Werte.\n\nDie rohen Zahlen täuschen, denn innen steigt die Zählung von 108 auf 144, obwohl der Anteil sinkt. Das liegt daran, dass V dreimal so oft präpariert wurde.\n\nIm übrigen Raum zeigen die Daten **keine Änderung** des Anteils (beide 80 %). Wegen der Genauigkeit von einem Prozentpunkt ist ein kleiner Unterschied bis etwa 2 Prozentpunkte aber nicht ausgeschlossen.\n\n**D.** Jeder Punkt stammt von einem anderen Atom, das nur einmal gemessen wurde. Die Punkte haben also keine zeitliche Reihenfolge an einem Elektron.\n\n- „Das Elektron kreist um den Kern“: Das lässt sich aus der Wolke nicht ablesen, weil man die Punkte nicht zu einer Bahn verbinden kann.\n- „Wo die Punkte dicht liegen, fliegt es langsamer und bleibt länger“: Das folgt auch nicht. Die Aufnahme enthält weder Geschwindigkeiten noch Aufenthaltsdauern. Dichte bedeutet hier, dass viele *verschiedene* Atome dort einen Nachweis geliefert haben.\n\nZutreffend wäre: „Wird bei einem einzelnen, in diesem Zustand präparierten Atom der Ort des Elektrons gemessen, ist ein Nachweis in einem dicht besetzten Gebiet wahrscheinlicher als in einem gleich großen dünn besetzten, sicher vorhersagen lässt sich der Ort aber nicht.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Welche Fassung der Elektronenwolke stimmt?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Dichtevergleich | 3 / 3 | Du hast Mittelwerte je Würfel verglichen (26 gegen 21), den Spielraum geprüft und gesagt, dass ein einzelner Würfel davon abweichen kann. |\n| **B** Sichtbarer Rest | 3 / 3 | 59 % von 3600 ergeben 2124 als Erwartungswert. Der nächste Punkt lässt sich nicht sicher einblenden. |\n| **C** Zwei Zustände | 3 / 3 | Du hast auf die jeweilige Gesamtzahl bezogen: Innen sinkt die Chance (15 % auf etwa 6,7 %), außen steigt sie (5 % auf etwa 13,3 %). Im übrigen Raum ist keine Änderung erkennbar. |\n| **D** Filmtext | 3 / 3 | Du hast mit den vielen verschiedenen Atomen begründet, dass weder Bahn noch Geschwindigkeit oder Verweildauer belegt sind, und einen zutreffenden Satz formuliert. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt damit überein. Sie hebt bei C noch hervor, dass sich die **Rangfolge der beiden Würfel umkehrt**: Bei U ist der innere häufiger besetzt, bei V der äußere. Das steckt in deinen Zahlen und war nicht verlangt. Stark waren deine zusätzlichen Prüfungen, etwa die Fehlergrenzen in C.\n\nAls Nächstes käme **„Momentane Änderungsrate qualitativ verstehen“**: Wie schnell ändert sich etwas genau in einem Augenblick?\n\nSollen wir damit weitermachen, oder möchtest du noch eine Frage zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "21644eca-f427-5c7f-8102-d11aa56914b2",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 14.2
+   }
+  }
+ ]
+}

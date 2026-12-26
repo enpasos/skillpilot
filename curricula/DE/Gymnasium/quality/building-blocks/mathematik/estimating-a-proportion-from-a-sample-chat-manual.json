@@ -1,0 +1,951 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b18c180c-76d2-573f-a038-1c9c54ba2bab",
+ "label": "estimating-a-proportion-from-a-sample",
+ "title": "Einen Anteil aus einer Stichprobe schätzen",
+ "taskId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+ "contentSha256": "sha256:386a9cefe0ea2d0b69e28f9751cc1689ecb97f79fecae7b16a581cc57349ba03",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e437bcf168db4fde91d6ffce908d065e8df14ac27f0c086eae3233be9ef19778"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "identifying-the-shape-of-a-solid-from-its-vertices",
+   "dimensions-of-a-cylinder-and-a-sphere-from-coordinates",
+   "from-the-perpendicular-to-a-plane-to-the-reflected-point",
+   "finding-volume-from-the-base-area-and-perpendicular-height",
+   "ratios-of-edge-segments-and-volumes",
+   "sampling-without-replacement",
+   "when-comparisons-between-groups-are-misleading",
+   "comparing-observed-frequencies-with-a-model",
+   "what-a-survey-can-tell-us",
+   "estimating-a-proportion-from-a-sample",
+   "water-volume-and-its-rate-of-change-in-a-tank",
+   "testing-a-hypothesis-using-a-given-decision-rule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 155,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-gk/manual/walk-manual-transcript-155.json",
+   "finalSha256": "sha256:c144a2af8b6c7ae758a0a57b0c5aedffa0abdb72486ce707ae2b2f90a39c2641",
+   "sha256": "sha256:7a71ce7bbdb3c76743993ad7e45042be6897ee34982de42ecfe23e3763ed6786",
+   "bytes": 533131,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 183,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 119,
+   "firstGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 118
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+     "completed": true,
+     "turn": 125,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 121,
+   "conversation": 19,
+   "stoppedAtGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 122,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8345cacddb92787dabc369ba25f9d68facf3161f6a6d7da3f819a4c1297f1b3f",
+    "rubricRevision": "sha256:26d16bfb7770eb0dd968fd5bae47bab736e60586804e943b386f8ce78fa509e7",
+    "fingerprint": "sha256:f056a3cc5d9f342f9940f60d2b89c6244f85c316e665d1d0e942bb4b10261a4e",
+    "passedAt": "2026-12-25T20:44:22.963695Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 127,
+   "taskCoverage": 1,
+   "handedInTurn": 128,
+   "evaluatedInTurn": 128,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 128,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 128,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8345cacddb92787dabc369ba25f9d68facf3161f6a6d7da3f819a4c1297f1b3f",
+    "rubricRevision": "sha256:26d16bfb7770eb0dd968fd5bae47bab736e60586804e943b386f8ce78fa509e7",
+    "fingerprint": "sha256:f056a3cc5d9f342f9940f60d2b89c6244f85c316e665d1d0e942bb4b10261a4e",
+    "passedAt": "2026-12-25T20:44:22.963695Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+   "toTitle": "Differentialrechnung in Sachzusammenhängen auswählen und anwenden",
+   "to": {
+    "block": "water-volume-and-its-rate-of-change-in-a-tank",
+    "unitId": "1b8ff538-90c1-5a7e-be20-f7485d7acdd9"
+   },
+   "turn": 129,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 118,
+   "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 127,
+   "goalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 129,
+   "goalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T20:42:20.139Z",
+   "endedAt": "2026-12-25T20:42:55.723Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T20:42:56.244Z",
+   "endedAt": "2026-12-25T20:44:39.118Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e712d450-9fd7-5f99-8148-4ae27f4f777e": "Einen unbekannten Anteil aus einer Stichprobe schätzen",
+  "791584aa-f641-50bf-96fc-e886bd6af99d": "Seegras in der Bucht",
+  "dc12f281-f161-572b-a973-8405ae9b2498": "Differentialrechnung in Sachzusammenhängen auswählen und anwenden",
+  "ffbdd7a9-45c6-54f1-988c-58256ca05eeb": "Lernkarten - Stochastik-Kernbegriffe",
+  "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b": "Argumentationsmuster von Hypothesentests erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.4953,
+  "learnerUsd": 0.1016,
+  "totalUsd": 0.5969
+ },
+ "startedAt": "2026-12-25T20:42:20.139Z",
+ "finishedAt": "2026-12-25T20:44:39.118Z",
+ "transcript": [
+  {
+   "index": 118,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen unbekannten Anteil aus einer Stichprobe schätzen\n\nBisher hast du beurteilt, *ob* eine Stichprobe etwas aussagt. Jetzt geht es darum, was sie über die ganze Menge verrät und wie genau diese Schätzung ist. Dafür brauchst du die Binomialverteilung, die du schon kennst.\n\n**Aufgabe: Zwei Zählungen im Flaschenlager**\n\nIn einem Lager stehen $100000$ Pfandflaschen. Du lässt $64$ davon auslosen, $28$ sind aus Glas. Mika lässt $2500$ auslosen, $1225$ sind aus Glas.\n\n1. Rechne beide Ergebnisse auf das Lager hoch.\n2. Welche Bedingung muss dafür erfüllt sein, und welche brauchst du zusätzlich, um die Streuung mit dem Binomialmodell zu berechnen?\n3. Mika sagt: „Meine Trefferzahl schwankt stärker als deine, also schwankt auch mein Schätzwert stärker.“ Beurteile das mit dem gedachten Anteil $p=0{,}5$.\n\nProbier es mit deinen eigenen Worten und Rechnungen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc12f281-f161-572b-a973-8405ae9b2498"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen unbekannten Anteil aus einer Stichprobe schätzen\n\nEs geht darum, was eine kleine, ausgeloste Stichprobe über eine große Menge verrät und wie sehr man diesem Schätzwert trauen kann.\n\n**Zwei Zählungen im Flaschenlager**\n\nIn einem Lager stehen $100000$ Pfandflaschen. Du lässt $64$ davon auslosen, $28$ sind aus Glas. Mika lässt $2500$ auslosen, $1225$ sind aus Glas.\n\n1. Rechne beide Ergebnisse auf das Lager hoch.\n2. Welche Bedingung muss dafür erfüllt sein, und welche brauchst du zusätzlich, um die Streuung mit dem Binomialmodell zu berechnen?\n3. Mika sagt: „Meine Trefferzahl schwankt stärker als deine, also schwankt auch mein Schätzwert stärker.“ Beurteile das mit dem gedachten Anteil $p=0{,}5$.\n\nProbier es mit deinen eigenen Worten und Rechnungen. Wenn dir das Thema noch neu ist, erkläre ich es dir gern zuerst an einem Beispiel. Und falls du zu diesem Ziel früher schon etwas gelöst hast, schreib mir kurz, was: Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc12f281-f161-572b-a973-8405ae9b2498"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probier's mal.\n\n**1. Hochrechnen**\nIch nehme an, dass der Anteil im Lager ungefähr so groß ist wie in der Stichprobe.\n- Ich: 28/64 = 0,4375, also 0,4375 · 100000 = **43750 Glasflaschen**\n- Mika: 1225/2500 = 0,49, also 0,49 · 100000 = **49000 Glasflaschen**\n\nDas sind nur Schätzwerte, nicht die genaue Anzahl.\n\n**2. Bedingungen**\n- Fürs Hochrechnen muss die Stichprobe zufällig gezogen sein, damit sie das Lager gut abbildet. Jede Flasche muss also dieselbe Chance haben, ausgelost zu werden.\n- Fürs Binomialmodell braucht man zusätzlich unabhängige Züge mit immer gleichem p. Streng stimmt das nicht, weil ohne Zurücklegen gezogen wird. Die Stichproben sind aber klein gegenüber dem Lager (0,064 % und 2,5 %), deshalb ändert sich p kaum und man kann es näherungsweise benutzen.\n\n**3. Mikas Aussage (p = 0,5)**\nFür die Trefferzahl gilt σ = √(n·p·(1−p)):\n- Ich: √(64 · 0,25) = 4\n- Mika: √(2500 · 0,25) = 25\n\nFür den Schätzwert h = X/n muss ich σ noch durch n teilen:\n- Ich: 4/64 = 0,0625, also 6,25 Prozentpunkte (im Lager etwa 6250 Flaschen)\n- Mika: 25/2500 = 0,01, also 1 Prozentpunkt (etwa 1000 Flaschen)\n\nMika hat also nur beim ersten Teil recht: Die Trefferzahl streut bei Mika stärker. Der Schätzwert streut aber weniger, weil n um den Faktor 39 wächst und σ nur um den Faktor 6,25. Mikas Schluss ist deshalb falsch.\n\nKurze Probe: σ/n = √(0,25/n) ergibt 0,5/8 = 0,0625 und 0,5/50 = 0,01. Das passt.",
+   "coach": [
+    "Das ist sehr gut gelöst. Beide Hochrechnungen und Streuungen stimmen. Du hast die Bedingung für die Schätzung sauber von der zusätzlichen Voraussetzung fürs Binomialmodell getrennt. Und du hast Mikas Fehlschluss richtig erklärt: Die Trefferzahl streut bei Mika stärker, der Anteil aber weniger.\n\nDamit ist diese Aufgabe erledigt. Für das Lernziel fehlt noch, **warum** Schätzwerte überhaupt streuen und was bei vierfachem Umfang allgemein passiert. Dazu eine neue Aufgabe im selben Lager:\n\n**Linas Zählung**\n\nLina lässt ebenfalls $64$ Flaschen auslosen, aber $37$ sind aus Glas. Du hattest $28$.\n\n1. Lina sagt: „Gleiches Lager, gleicher Umfang. Also hat sich einer von uns verzählt.“ Erkläre ihr mit dem Binomialmodell, warum das nicht sein muss.\n2. Jemand möchte die Standardabweichung des Schätzwerts gegenüber $n=64$ halbieren. Welchen Umfang braucht er? Begründe mit der Formel, dass das für **jedes** $p$ gilt, nicht nur für $0{,}5$.\n3. Tom hat $30$ Glasflaschen in seiner Stichprobe und rechnet auf $60000$ Glasflaschen im Lager hoch. Wie groß war seine Stichprobe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Starte beim nächsten Mal einfach wieder über „Lernen starten“ auf skillpilot.com. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen unbekannten Anteil aus einer Stichprobe schätzen\n\nDie Frage dahinter: Wie kann man etwas über eine große Menge sagen, wenn man nur einen kleinen Teil davon prüft? Am Ende kannst du hochrechnen, sagen, wann man dem Ergebnis trauen darf, und erklären, warum größere Stichproben weniger streuen.\n\n**Zum Einstieg:** In einer Schule mit 1200 Schülerinnen und Schülern werden 50 ausgelost. 18 von ihnen kommen mit dem Fahrrad.\n\n1. Wie viele Fahrradfahrer würdest du für die ganze Schule schätzen, und wie rechnest du?\n2. Was wäre anders, wenn man einfach die ersten 50 am Fahrradständer gefragt hätte?\n\nSchreib einfach deine erste Idee. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc12f281-f161-572b-a973-8405ae9b2498"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der Anteil in der Stichprobe ist 18/50 = 0,36, also 36 %. Hochgerechnet auf die Schule sind das 0,36 · 1200 = 432 Fahrradfahrer, als Schätzung und nicht als genauer Wert.\n\nWenn man die ersten 50 am Fahrradständer fragt, trifft man dort fast nur Leute, die mit dem Rad kommen. Die Stichprobe wäre dann nicht zufällig, und der geschätzte Anteil wäre viel zu hoch.",
+   "coach": [
+    "Beides stimmt. Du rechnest sauber hoch und sagst richtig, dass 432 nur ein Schätzwert ist. Auch das Problem am Fahrradständer hast du erkannt. Allgemein formuliert: Die Schätzung ist gerechtfertigt, wenn **jede Person beim Auslosen dieselbe Chance** hat, gezogen zu werden.\n\nJetzt kommt die Streuung dazu: Eine neue Auslosung würde vielleicht 15 oder 21 Radfahrer liefern statt 18. Wie stark solche Werte schwanken, beschreibt man mit dem Binomialmodell.\n\n**Zwei Zählungen im Flaschenlager**\n\nIn einem Lager stehen 100 000 Pfandflaschen. Du lässt 64 davon auslosen, 28 sind aus Glas. Mika lässt 2500 auslosen, 1225 sind aus Glas.\n\n1. Rechne beide Ergebnisse auf das Lager hoch.\n2. Welche Bedingung muss dafür erfüllt sein, und welche brauchst du zusätzlich, um die Streuung mit dem Binomialmodell zu berechnen?\n3. Mika sagt: „Meine Trefferzahl schwankt stärker als deine, also schwankt auch mein Schätzwert stärker.“ Beurteile das mit dem gedachten Anteil p = 0,5.\n\nWenn du bei der Streuung nicht weiterkommst, erkläre ich sie dir gern erst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Hochrechnen**\n\n- Meine Zählung: 28/64 = 0,4375, also 0,4375 · 100 000 = 43 750 Glasflaschen (Schätzung).\n- Mikas Zählung: 1225/2500 = 0,49, also 0,49 · 100 000 = 49 000 Glasflaschen (Schätzung).\n\n**2. Bedingungen**\n\nFürs Hochrechnen muss die Auswahl zufällig sein, jede Flasche muss also dieselbe Chance haben, gezogen zu werden.\n\nFür das Binomialmodell darf es pro Ziehung nur \"Glas\" oder \"nicht Glas\" geben. Außerdem müssen die Ziehungen unabhängig sein und p muss gleich bleiben. Streng genommen stimmt das nicht, weil man keine Flasche zweimal zieht. Da 64 bzw. 2500 von 100 000 aber nur ein kleiner Teil sind (höchstens 2,5 %), ändert sich p kaum, und man kann es näherungsweise so rechnen.\n\n**3. Mikas Aussage (p = 0,5)**\n\nFür die Trefferzahl gilt σ = √(n · p · (1−p)):\n\n- ich: √(64 · 0,25) = √16 = 4\n- Mika: √(2500 · 0,25) = √625 = 25\n\nFür den Anteil teile ich durch n:\n\n- ich: 4/64 = 0,0625, also 6,25 Prozentpunkte\n- Mika: 25/2500 = 0,01, also 1 Prozentpunkt\n\nMika hat nur zur Hälfte recht. Seine Trefferzahl schwankt stärker (25 statt 4), sein Schätzwert aber schwächer. Das liegt daran, dass n etwa 39-mal so groß ist, σ aber nur mit √n wächst, also etwa 6,25-mal so groß wird. Beim Teilen durch n bleibt deshalb eine kleinere Streuung übrig.\n\nKontrolle aufs Lager hochgerechnet: Bei mir sind das etwa ±6250 Flaschen, bei Mika etwa ±1000.",
+   "coach": [
+    "Alles richtig, auch die Rechnungen. Besonders gut ist, dass du die Näherung bei den Ziehungen ohne Zurücklegen begründest und klar zwischen der Streuung der Trefferzahl und der des Anteils unterscheidest.\n\nZwei Punkte möchte ich noch von dir selbst hören:\n\n**Noch eine Auslosung im Lager**\n\n1. Jana lost aus demselben Lager ebenfalls 64 Flaschen aus und zählt 35 Glasflaschen, du hattest 28. Hat sich jemand verzählt? Erkläre mit dem Binomialmodell, woher der Unterschied kommen kann.\n2. Du möchtest, dass die Standardabweichung deines Schätzwerts nur noch **halb so groß** ist wie bei 64 Flaschen. Wie viele musst du auslosen? Begründe das allgemein, also für ein beliebiges p und nicht nur für p = 0,5."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Hat sich jemand verzählt?**\n\nNein, das muss nicht sein. Jede Auslosung zieht andere Flaschen, deshalb ist die Trefferzahl X eine Zufallsgröße, die man näherungsweise als binomialverteilt mit n = 64 und festem p ansehen kann.\n\nDas wahre p kenne ich nicht. Nehme ich p = 0,5 wie vorhin (Mikas große Stichprobe mit 0,49 passt dazu), dann ist der Erwartungswert 64 · 0,5 = 32 und σ = 4. Meine 28 liegt 1σ darunter, Janas 35 liegt 0,75σ darüber. Beides ist eine ganz normale Schwankung, auch wenn wir 7 Flaschen auseinander liegen.\n\n**2. Halbe Standardabweichung**\n\nDer Schätzwert ist der Anteil X/n. Seine Standardabweichung ist\n\nσ_Anteil = √(n · p · (1−p)) / n = √(p · (1−p) / n)\n\nGesucht ist eine neue Anzahl m mit\n\n√(p(1−p)/m) = ½ · √(p(1−p)/64)\n\nQuadrieren: p(1−p)/m = p(1−p)/(4 · 64)\n\nFür 0 < p < 1 ist p(1−p) nicht null, also kann ich dadurch teilen: m = 4 · 64 = **256**.\n\np fällt dabei heraus, das gilt also für jeden Anteil. Allgemein braucht man für die halbe Streuung viermal so viele Flaschen, weil n unter der Wurzel steht. 256 von 100 000 ist auch noch klein genug für die Näherung.\n\nProbe mit p = 0,5: √(0,25/256) = 0,5/16 = 0,03125. Das ist die Hälfte von 0,0625.",
+   "coach": [
+    "Auch das ist vollständig richtig. **Das Lernziel „Einen unbekannten Anteil aus einer Stichprobe schätzen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **Schwankung:** Du hast die 28 und die 35 über die zufällige Auswahl erklärt und mit σ = 4 eingeordnet. p = 0,5 hast du dabei als Annahme gekennzeichnet und nicht als bekannten Wert.\n- **Halbe Streuung:** Dein Nachweis mit m = 256 gilt für jedes p zwischen 0 und 1.\n\nIn dieser Einheit sind noch **2 Karteikarten fällig**. Danach käme als Nächstes „Seegras in der Bucht“, eine Prüfungsaufgabe zu Stichproben.\n\nMöchtest du mit den Karten weitermachen, oder hast du erst noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "791584aa-f641-50bf-96fc-e886bd6af99d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 2 fälligen Karten sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht. Falls sie bei dir nicht erscheint, sag mir Bescheid.\n\nWenn du fertig bist, schreib „weiter“, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ffbdd7a9-45c6-54f1-988c-58256ca05eeb",
+      "practiceScopeId": "math-q3",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 77,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Seegras in der Bucht\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Antwort ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n**A.** Eine Bucht ist auf der Karte in 90 000 gleich große Quadrate geteilt. Ein Team lost einige davon aus, macht unter Wasser von jedem ein Foto und rechnet hoch: 19 800 Quadrate der Bucht haben Seegras. Dann entdeckt es auf zwei weiteren dieser Fotos doch noch Seegras und verbessert die Hochrechnung auf 20 520. Wie viele Quadrate wurden ausgelost? Begründe. Wie groß ist jetzt der Schätzwert für den Anteil der Quadrate mit Seegras?\n\n**B.** Im Sommer lost das Team 150 der 18 000 Quadrate in der flachen Zone aus und 150 der 72 000 Quadrate in der tiefen Zone. Seegras ist auf 90 Fotos aus der flachen und auf 21 Fotos aus der tiefen Zone. Das Team rechnet (90 + 21) / 300 = 0,37 und schätzt, dass 33 300 Quadrate der Bucht Seegras haben. Ist diese Schätzung gerechtfertigt? Begründe. Wenn nicht, beschreibe, wie das Team 300 Quadrate auslosen müsste, damit die Rechnung gerechtfertigt ist.\n\n**C.** In derselben Herbstwoche losen zwei Gruppen unabhängig voneinander je 625 der 90 000 Quadrate aus. Die eine rechnet auf 17 280 Quadrate mit Seegras hoch, die andere auf 18 720. Jemand meint: „1440 Quadrate Unterschied, also hat eine Gruppe falsch gezählt.“ Beurteile diesen Schluss. Zeige dazu mit einer Rechnung, ob so verschiedene Ergebnisse auch bei richtigem Zählen normal sind. Lässt sich sagen, welche Gruppe näher am wahren Anteil liegt? Begründe kurz.\n\n**D.** In einer ebenso großen Nachbarbucht waren bisher Stichproben aus 280 ausgelosten Quadraten üblich. Künftig sollen die Schätzwerte für den Anteil weniger streuen: Ihre Standardabweichung soll nur noch zwei Drittel so groß sein. Wie viele Quadrate müssen dafür ausgelost werden? Erkläre auch, warum die Standardabweichung so vom Umfang abhängt. Schwankt die Anzahl der Fotos mit Seegras dann stärker oder schwächer als bisher?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "791584aa-f641-50bf-96fc-e886bd6af99d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc12f281-f161-572b-a973-8405ae9b2498"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anzahl der ausgelosten Quadrate**\n\nJedes Foto steht für 90 000/n Quadrate. Zwei zusätzliche Seegrasfotos erhöhen die Hochrechnung um 20 520 − 19 800 = 720, ein Foto steht also für 360 Quadrate.\n\nn = 90 000 / 360 = **250**\n\nNeuer Schätzwert für den Anteil: 20 520 / 90 000 = **0,228 = 22,8 %**\n\nProbe: 0,228 · 250 = 57 Fotos, vorher 19 800 / 360 = 55. Das passt.\n\n**B. Flache und tiefe Zone**\n\nDie Schätzung ist **nicht gerechtfertigt**, weil nicht jedes Quadrat dieselbe Chance hatte, ausgelost zu werden:\n\n- flach: 150/18 000 = 1/120\n- tief: 150/72 000 = 1/480\n\nDie flache Zone macht nur 20 % der Bucht aus, aber 50 % der Stichprobe. Dort gibt es viel mehr Seegras (90/150 = 60 % gegenüber 21/150 = 14 %), deshalb ist 37 % zu hoch.\n\nSo müsste man auslosen: 300 Quadrate aus allen 90 000 zusammen, jedes mit derselben Chance. Alternativ lost man anteilig 60 aus der flachen und 240 aus der tiefen Zone aus, dann hat jedes Quadrat die Chance 1/300 und (Treffer gesamt)/300 passt.\n\nZur Kontrolle mit den vorhandenen Daten, jede Zone einzeln hochgerechnet: 0,6 · 18 000 + 0,14 · 72 000 = 10 800 + 10 080 = 20 880, also 23,2 % statt 37 %.\n\n**C. Zwei Gruppen im Herbst**\n\nAnteile: 17 280/90 000 = 0,192 und 18 720/90 000 = 0,208, das sind 120 bzw. 130 Treffer von 625.\n\nModell: Die Trefferzahl ist näherungsweise binomialverteilt mit n = 625. Man zieht zwar ohne Zurücklegen, aber 625 von 90 000 sind unter 1 %. Das wahre p kenne ich nicht, ich nehme p = 0,2 an (Mitte der beiden Werte).\n\n- Erwartungswert: 625 · 0,2 = 125\n- σ = √(625 · 0,2 · 0,8) = √100 = 10\n- für den Anteil: 10/625 = 0,016, also 1440 Quadrate\n\n120 und 130 liegen jeweils nur 0,5σ vom Erwartungswert entfernt. Der ganze Unterschied ist nur so groß wie eine Standardabweichung. Das ist bei richtigem Zählen völlig normal, der Schluss auf einen Zählfehler ist also nicht berechtigt. Ausschließen kann man einen Fehler damit aber auch nicht.\n\nWelche Gruppe näher am wahren Anteil liegt, **lässt sich nicht sagen**, weil der wahre Anteil unbekannt ist. Beide haben gleich viele Quadrate und dasselbe Verfahren, keine ist also von vornherein besser. p = 0,2 war nur eine Annahme fürs Rechnen.\n\n**D. Nachbarbucht**\n\nDie Standardabweichung des Anteils X/n ist √(n·p·(1−p))/n = √(p(1−p)/n).\n\n√(p(1−p)/m) = 2/3 · √(p(1−p)/280)\n\nQuadrieren: p(1−p)/m = 4/9 · p(1−p)/280\n\nFür 0 < p < 1 kann ich durch p(1−p) teilen: m = 280 · 9/4 = **630 Quadrate**\n\nWarum das so ist: Bei unabhängigen Ziehungen addieren sich die Varianzen, die Trefferzahl hat also die Varianz n·p·(1−p) und ihre Standardabweichung wächst nur mit √n. Für den Anteil teilt man durch n, so bleibt 1/√n übrig. Für den Faktor 2/3 braucht man deshalb den (3/2)² = 2,25-fachen Umfang.\n\nDie **Anzahl** der Seegrasfotos schwankt dann **stärker** als bisher, nämlich um den Faktor √(630/280) = 1,5 (bei gleichem p). Nur der Anteil schwankt weniger.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (die Grenze liegt bei 10). **„Seegras in der Bucht“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Aus 2 Fotos ≙ 720 Quadrate hast du n = 250 hergeleitet und 22,8 % angegeben, mit Probe. |\n| **B** | 3 / 3 | Du hast die ungleichen Auswahlchancen (1/120 gegen 1/480) erkannt und ein richtiges Losverfahren beschrieben, sogar zwei. |\n| **C** | 3 / 3 | Du hast den Zählfehler-Schluss mit σ = 10 Treffern widerlegt und begründet, warum offen bleibt, wer näher liegt. |\n| **D** | 3 / 3 | m = 630 hast du allgemein für jedes p begründet und richtig gesagt, dass die Trefferzahl stärker schwankt. |\n\nDeine Lösung deckt sich mit der Musterlösung. Die Kontrollrechnung in B (20 880 Quadrate, also 23,2 %) zeigt gut, wie stark die 37 % danebenliegen.\n\nEine kleine Ergänzung zu C, ohne Einfluss auf die Punkte: Du hast den Unterschied der beiden Gruppen mit der Standardabweichung *einer* Zählung verglichen. Der Unterschied zweier unabhängiger Zählungen streut sogar stärker, mit √2 · 10 ≈ 14 Treffern. Der beobachtete Unterschied von 10 Treffern ist also noch unauffälliger.\n\nAls Nächstes würde „Differentialrechnung in Sachzusammenhängen auswählen und anwenden“ folgen. Ist das für dich okay, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+      "expectedStateVersion": 80,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "791584aa-f641-50bf-96fc-e886bd6af99d",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dc12f281-f161-572b-a973-8405ae9b2498"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Differentialrechnung in Sachzusammenhängen auswählen und anwenden\n\nHier geht es darum, zu erkennen, **was eine Sachfrage eigentlich verlangt**: die Änderungsrate in einem Augenblick, den größten Bestand oder die schnellste Zunahme. Danach wählst du die passende Methode und deutest das Ergebnis.\n\n**Wann füllt sich der Saal am schnellsten?**\n\nFür einen Ausstellungsraum beschreibt N(t) = 90 + 24t − 3t² die modellierte Besucherzahl für 0 ≤ t ≤ 5, wobei t in Stunden angegeben ist.\n\nWann sind die meisten Menschen im Raum, und wann nimmt ihre Zahl am schnellsten zu? Begründe und gib Anzahl und Rate an.\n\nVersuch es ruhig mit deiner ersten Idee. Wenn du den Unterschied zwischen „größter Bestand“ und „schnellste Zunahme“ erst an einem Beispiel sehen möchtest, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d1910e24-bd21-4b51-9f9a-d8c5c5e63e5b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc12f281-f161-572b-a973-8405ae9b2498",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

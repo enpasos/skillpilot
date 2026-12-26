@@ -1,0 +1,896 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "1a2f287d-480d-5788-8827-da0fc8b5bff4",
+ "label": "from-a-line-of-intersection-to-a-cross-section",
+ "title": "Von der Schnittgeraden zur Schnittfigur",
+ "taskId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+ "contentSha256": "sha256:625c903193ac650d08749782737124360ecec083586ce71995415da71a6d6a6b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3db2b81184a43174bd8339153644a4679be63ff8a61e6d37bbef0e299fff2345"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:417c4dd315fd928b9448c6a79bd8798a3b8cb445bf6dd30e6bed59eb373d0e00",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 16,
+  "sequence": [
+   "intersections-and-special-cases-for-a-line-and-a-plane",
+   "shortest-paths-to-lines-in-3d",
+   "distances-to-planes-using-hesse-normal-form",
+   "positions-and-angles-in-families-of-lines-and-planes",
+   "from-a-line-of-intersection-to-a-cross-section",
+   "reflecting-points-lines-and-planes-in-3d",
+   "from-a-single-measurement-to-the-normal-density-function",
+   "probabilities-under-the-bell-curve",
+   "the-empirical-rule-for-approximately-normal-data",
+   "normal-approximation-for-the-number-of-successes",
+   "fitting-a-normal-model-to-measurements",
+   "setting-the-decision-rule-for-a-hypothesis-test",
+   "the-risks-of-the-two-types-of-error-in-a-hypothesis-test",
+   "prediction-intervals-for-future-success-rates",
+   "confidence-intervals-for-an-unknown-proportion",
+   "choosing-a-sample-size"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 187,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-q3-lk/autopilot/walk-autopilot-transcript-187.json",
+   "finalSha256": "sha256:b1bba947d12cf212cde2a8e7a764ec1cd49e9df8c50f533fdc1f0e9eedd75334",
+   "sha256": "sha256:2d0c7ceef30d2b24345a680f3e08950de7fee6b8754d69b379816b53d1794da1",
+   "bytes": 582757,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 174,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 51,
+   "firstGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+   "chosenBy": "backend",
+   "startedInTurn": 50
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+     "completed": true,
+     "turn": 53,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+     "completed": true,
+     "turn": 57,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+     "completed": true,
+     "turn": 60,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 54,
+   "conversation": 9,
+   "stoppedAtGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 55,
+   "newLearningSession": true,
+   "resumedAtGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ce544366c1a5f7819f9cdbf1150da3de5699dfb136c650d9e02e6dfe561fdab4",
+    "rubricRevision": "sha256:66cb73e781a6806f2a2dd5ba95189f484d324955b780686aab9802e31d68b945",
+    "fingerprint": "sha256:422a960d13841b5032c1fcd3d994f51a54e5abb3f301fb5a0b7e09fa2c53ab70",
+    "passedAt": "2026-12-25T21:04:58.386328Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 61,
+   "taskCoverage": 1,
+   "handedInTurn": 62,
+   "evaluatedInTurn": 62,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 62,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 62,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ce544366c1a5f7819f9cdbf1150da3de5699dfb136c650d9e02e6dfe561fdab4",
+    "rubricRevision": "sha256:66cb73e781a6806f2a2dd5ba95189f484d324955b780686aab9802e31d68b945",
+    "fingerprint": "sha256:422a960d13841b5032c1fcd3d994f51a54e5abb3f301fb5a0b7e09fa2c53ab70",
+    "passedAt": "2026-12-25T21:04:58.386328Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "976def9e-c81c-5875-9d87-a1024318ce48",
+   "toTitle": "Eine Raumgerade an einem Punkt spiegeln (LK)",
+   "to": {
+    "block": "reflecting-points-lines-and-planes-in-3d",
+    "unitId": "5b032514-21cf-5597-b255-7be742e6f1d5"
+   },
+   "turn": 62,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 50,
+   "goalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 53,
+   "goalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 57,
+   "goalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 60,
+   "goalId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 62,
+   "goalId": "976def9e-c81c-5875-9d87-a1024318ce48",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T21:02:03.635Z",
+   "endedAt": "2026-12-25T21:02:49.951Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T21:02:50.620Z",
+   "endedAt": "2026-12-25T21:05:03.307Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bd3576b8-f4e5-542a-a8a2-74524d9cee21": "Sachprobleme mit Geraden und Ebenen modellieren",
+  "857c1c46-5d94-5dfb-9697-9a9fd04103c3": "Schnittgerade zweier Ebenen bestimmen (LK)",
+  "3aea4d33-4170-5ecc-82b0-3a3974cc2237": "Schnittfiguren von Ebenen mit Polyedern bestimmen (LK)",
+  "e2f9b562-7694-5ebe-9010-6e79f972f99d": "Die Schnittkante am Gaubenmodell",
+  "976def9e-c81c-5875-9d87-a1024318ce48": "Eine Raumgerade an einem Punkt spiegeln (LK)",
+  "a9787ceb-864e-52b0-bcb2-099462225653": "Sichtlinien und Zielebenen beim Regattakurs"
+ },
+ "cost": {
+  "coachUsd": 0.5729,
+  "learnerUsd": 0.1722,
+  "totalUsd": 0.7451
+ },
+ "startedAt": "2026-12-25T21:02:03.635Z",
+ "finishedAt": "2026-12-25T21:05:03.307Z",
+ "transcript": [
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sichtlinie und Markengerade**\n\nDie Gerade durch U und V ist x = (12 | 25 | 7) + s·(1 | −1 | −1). Gleichsetzen mit g_a:\n\n- z: 4 = 7 − s, also s = 3\n- x: 9 + 3t = 15, also t = 2\n- y: 12 + 2a = 22, also **a = 5**\n\na = 5 ist zulässig (a ≥ 0). Der Schnittpunkt ist **S(15 | 22 | 4)**.\nProbe: (9 | 12 | 4) + 2·(3 | 5 | 0) = (15 | 22 | 4) ✓\n\nFür a ≠ 5: Die Richtungen (3 | a | 0) und (1 | −1 | −1) sind nie parallel, weil die z-Komponenten 0 und −1 sind (k müsste 0 sein, dann wäre auch die x-Komponente 0 statt 3). Einen Schnittpunkt gibt es nur für a = 5. Also sind die Geraden für alle anderen a ≥ 0 **windschief**.\n\n**B. Gemeinsame Punkte der Zielebenen**\n\nEin gemeinsamer Punkt muss insbesondere in E₀ und E₁ liegen:\n\n- E₀: 3(y − 17) = 0, also y = 17\n- E₁: (x − 13) + 3(y − 17) = 0, mit y = 17 also x = 13\n\nWeitere gemeinsame Punkte kann es deshalb nicht geben. Umgekehrt erfüllt jeder Punkt (13 | 17 | z) die Gleichung für jedes a: a·0 + 3·0 = 0.\n\nGemeinsam ist also die ganze **Gerade h: x = (13 | 17 | 0) + r·(0 | 0 | 1)**. Die Behauptung ist **falsch**: H liegt zwar auf h, ist aber nicht der einzige gemeinsame Punkt.\n\nDeutung: Die Ebene dreht sich nicht um einen Punkt, sondern wie eine Tür um eine senkrechte Achse. Für a = 0 ist sie die Ebene y = 17. Mit wachsendem a dreht sie sich in Richtung der Ebene x = 13, erreicht diese aber nie.\n\n**C. Vergleich mit der festen Ebene**\n\nDie feste Ebene ist senkrecht und hat daher die Spannvektoren KL = (3 | −6 | 6) und (0 | 0 | 1). Ein Normalenvektor, der auf beiden senkrecht steht, ist (2 | 1 | 0). Mit K folgt F: 2x + y = 47.\nProbe mit L: 28 + 19 = 47 ✓\n\nGleiche Orientierung heißt (a | 3 | 0) = k·(2 | 1 | 0). Daraus folgt k = 3 und **a = 6**.\n\nE₆: 6(x − 13) + 3(y − 17) = 0, also 2x + y = 43.\nDa 43 ≠ 47 ist, **fallen die Ebenen nicht zusammen**, sie sind echt parallel.\n\n**D. Winkel zwischen Sichtlinie und Zielebene**\n\nRichtung u = (3 | a | 0), Normale n = (a | 3 | 0). Für den Winkel zwischen Gerade und Ebene gilt:\n\nsin α = |u · n| / (|u|·|n|) = 6a / (a² + 9)\n\n(Der Betrag kann wegfallen, weil a ≥ 0 ist.)\n\n6a / (a² + 9) = 24/25\n150a = 24a² + 216\n4a² − 25a + 36 = 0\na = (25 ± 7) / 8, also **a = 4 oder a = 9/4**\n\nBeide sind zulässig. Probe am ursprünglichen Winkel:\n\n- a = 4: u = (3 | 4 | 0), n = (4 | 3 | 0), sin α = 24/(5·5) = 24/25 ✓\n- a = 9/4: u = (3 | 9/4 | 0), n = (9/4 | 3 | 0), u · n = 27/2, |u|·|n| = 225/16, sin α = 216/225 = 24/25 ✓\n\nIn beiden Fällen ist α ≈ 73,74°.\n\nDie Winkelmessung legt die Stellung **nicht eindeutig** fest. Die zwei Werte liefern verschiedene Sichtlinien und verschiedene Zielebenen mit demselben Winkel. Sie liegen auf beiden Seiten von a = 3, wo u = n ist und die Sichtlinie senkrecht auf der Ebene steht. Um die Stellung festzulegen, bräuchte man eine zusätzliche Information, zum Beispiel ob a kleiner oder größer als 3 ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten** 🎉 (Bestehensgrenze: 10). Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Sichtlinie und Marken | 3 / 3 | Du hast in allen drei Koordinaten gerechnet, $a=5$ und $S(15\\mid22\\mid4)$ bestimmt und begründet, warum die Geraden sonst windschief sind. |\n| **B** Gemeinsame Punkte | 3 / 3 | Du hast die ganze Achse hergeleitet, in beide Richtungen begründet und als Drehachse gedeutet. |\n| **C** Gleiche Orientierung | 3 / 3 | Du hast $a=6$ sauber hergeleitet und über $43\\neq47$ gezeigt, dass die Ebenen echt parallel sind. |\n| **D** Winkel | 3 / 3 | Du hast beide Werte $a=4$ und $a=\\tfrac94$ gefunden, am Winkel geprüft und die Mehrdeutigkeit erklärt. |\n\n**Vergleich mit der Musterlösung:** Deine Lösung stimmt in allen Ergebnissen damit überein. In C gibt es zwei Wege:\n- Du hast zuerst die Gleichung der festen Ebene, $2x+y=47$, aufgestellt und dann die Normalen verglichen.\n- Die Musterlösung verlangt direkt, dass $\\overrightarrow{KL}$ senkrecht auf dem Normalenvektor $(a\\mid3\\mid0)$ steht: $3a-18=0$.\n\nDer zweite Weg ist etwas kürzer, deiner liefert dafür die Ebenengleichung für den Lagevergleich gleich mit.\n\nAls Nächstes folgt **„Sachprobleme mit Geraden und Ebenen modellieren“**, zum Beispiel mit Sichtlinien, Schattenwürfen und Bewegungen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a9787ceb-864e-52b0-bcb2-099462225653",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 16
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sachprobleme mit Geraden und Ebenen modellieren\n\nHier übersetzt du eine reale Situation wie eine Bewegung, eine Sichtlinie oder einen Schattenwurf in Geraden und Ebenen. Danach deutest du das Rechenergebnis wieder in der Situation. Du hast schon als Nachweis erfasst, wie man den Schnittpunkt von Gerade und Ebene berechnet. Probier dich deshalb gern direkt an dieser Aufgabe:\n\n**Schatten auf der geneigten Fläche**\n\nBei einer Sonnenuhr endet der Zeiger in $P(9\\mid 7\\mid 18)$. Sonnenlicht fällt in Richtung $\\begin{pmatrix}-2\\\\1\\\\-4\\end{pmatrix}$. Die unbegrenzt gedachte Fläche hat die Gleichung $y+z=16$.\n\nStelle ein Modell für den Lichtweg auf und bestimme, wo der Schatten der Spitze liegt. Begründe, ob das Licht diesen Punkt erreicht.\n\nSchreib deinen Ansatz und deine Begründung dazu, gern auch nur eine erste Idee. Wenn du lieber erst ein erklärtes Beispiel sehen oder etwas fragen möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "976def9e-c81c-5875-9d87-a1024318ce48"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Modell:** Die Zeigerspitze P ist der Startpunkt, und das Licht läuft in Sonnenrichtung weiter. Der Lichtweg ist deshalb ein Strahl:\n\n$$g:\\ \\vec{x}=\\begin{pmatrix}9\\\\7\\\\18\\end{pmatrix}+t\\begin{pmatrix}-2\\\\1\\\\-4\\end{pmatrix},\\quad t\\ge 0$$\n\nDie Fläche ist die Ebene E: y + z = 16.\n\n**Schnittpunkt:** Ich setze y = 7 + t und z = 18 − 4t in die Ebenengleichung ein:\n\n(7 + t) + (18 − 4t) = 16\n25 − 3t = 16\nt = 3\n\nEingesetzt in g ergibt das S(3 | 10 | 6).\n\n**Probe:** 10 + 6 = 16, also liegt S in der Ebene.\n\n**Deutung und Begründung:** Der Schatten der Spitze liegt bei S(3 | 10 | 6). Das Licht erreicht den Punkt, weil t = 3 > 0 ist. S liegt also von P aus in Richtung des Lichts und nicht „rückwärts“ zur Sonne hin. Weil die Fläche unbegrenzt gedacht ist, muss ich keine Ränder prüfen. Ich nehme dabei auch an, dass nichts anderes zwischen P und S im Weg steht.",
+   "coach": [
+    "Das ist vollständig richtig. Du hast den Strahl mit $t\\ge0$ angesetzt, S(3 | 10 | 6) korrekt berechnet und mit der Probe bestätigt. Auch deine Deutung passt: t = 3 liegt in Lichtrichtung, und du nennst die Annahme, dass nichts im Weg steht.\n\nBeim Schatten sitzt das Modellieren. Zum Lernziel gehören aber auch Bewegungen und Sichtlinien, deshalb noch eine Aufgabe dazu.\n\n**Zwei Drohnen und eine Mauer** (Längen in Metern, Zeit in Sekunden)\n\nZwei punktförmig gedachte Drohnen starten gleichzeitig und fliegen geradlinig mit konstanter Geschwindigkeit:\n\n- Drohne 1 startet bei $A(0\\mid 0\\mid 10)$ und bewegt sich pro Sekunde um $\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix}$.\n- Drohne 2 startet bei $C(10\\mid -2\\mid 10)$ und bewegt sich pro Sekunde um $\\begin{pmatrix}0\\\\2\\\\0\\end{pmatrix}$.\n\n**a)** Kreuzen sich die Flugbahnen, und stoßen die Drohnen zusammen?\n\n**b)** Eine Person mit den Augen bei $B(14\\mid 9\\mid 2)$ schaut 3 Sekunden nach dem Start zu Drohne 1. Zwischen beiden steht eine Mauer in der Ebene $x=10$. Sie reicht vom Boden $z=0$ bis zur Höhe $z=5$ und ist seitlich beliebig lang. Kann die Person die Drohne sehen?\n\nBegründe jeweils, was deine Parameter und Ergebnisse in der Situation bedeuten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Flugbahnen und Zusammenstoß**\n\nJede Drohne bekommt ihren eigenen Parameter für die Zeit seit dem Start (in Sekunden, ≥ 0):\n\n$$D_1(t)=\\begin{pmatrix}0\\\\0\\\\10\\end{pmatrix}+t\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix},\\qquad D_2(s)=\\begin{pmatrix}10\\\\-2\\\\10\\end{pmatrix}+s\\begin{pmatrix}0\\\\2\\\\0\\end{pmatrix}$$\n\nOb sich die **Bahnen** kreuzen, prüfe ich mit verschiedenen Parametern, weil die Drohnen nicht gleichzeitig am selben Punkt sein müssen:\n\n- x: 2t = 10, also t = 5\n- y: t = −2 + 2s, also 5 = −2 + 2s und s = 3,5\n- z: 10 = 10 passt\n\nDie Bahnen kreuzen sich also in K(10 | 5 | 10). Drohne 1 ist dort nach 5 s, Drohne 2 schon nach 3,5 s. **Sie stoßen nicht zusammen**, weil sie den Punkt zu verschiedenen Zeiten erreichen.\n\nProbe mit gleicher Zeit t = 5: D₁ ist bei (10 | 5 | 10), D₂ bei (10 | 8 | 10). In dem Moment sind sie 3 m voneinander entfernt.\n\n**b) Sichtlinie**\n\nNach 3 s ist Drohne 1 bei D(6 | 3 | 10). Die Sichtlinie ist die **Strecke** von B nach D:\n\n$$\\vec{x}=\\begin{pmatrix}14\\\\9\\\\2\\end{pmatrix}+r\\begin{pmatrix}-8\\\\-6\\\\8\\end{pmatrix},\\quad 0\\le r\\le 1$$\n\nHier ist r keine Zeit. Es gibt den Anteil des Weges vom Auge (r = 0) zur Drohne (r = 1) an.\n\nSchnitt mit der Mauerebene: 14 − 8r = 10, also r = 0,5. Der Punkt ist M(10 | 6 | 6).\n\nWegen 0 ≤ 0,5 ≤ 1 liegt die Mauerebene wirklich zwischen Person und Drohne. Die Sichtlinie ist dort aber 6 m hoch und die Mauer nur 5 m. Sie geht also 1 m über die Mauer hinweg. **Die Person kann die Drohne sehen**, vorausgesetzt, es gibt keine anderen Hindernisse. Die y-Koordinate muss ich nicht prüfen, weil die Mauer seitlich beliebig lang ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **„Sachprobleme mit Geraden und Ebenen modellieren“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Modelle:** Für Flugbahn, Sichtlinie und Lichtweg hast du jeweils passend gewählt, was der Parameter bedeutet und welche Werte er annehmen darf: eine Zeit, der Anteil einer Strecke bei $0\\le r\\le1$ oder ein Strahl mit $t\\ge0$.\n- **Zusammenstoß:** Du hast sauber getrennt zwischen „die Bahnen kreuzen sich“ und „die Drohnen sind gleichzeitig dort“.\n- **Sichtlinie:** Du hast nicht beim Schnitt mit der Mauerebene aufgehört, sondern geprüft, ob die Linie dort über der Mauerkante verläuft.\n\nEine kleine Präzisierung zu a): Die 3 m sind der Abstand genau bei t = 5 s. Daraus folgt nicht, dass das der kleinste Abstand während des Flugs ist. Für die Frage nach dem Zusammenstoß brauchst du das aber nicht.\n\nAls Nächstes käme **„Schnittgerade zweier Ebenen bestimmen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu diesen Aufgaben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd3576b8-f4e5-542a-a8a2-74524d9cee21",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, hier machen wir Schluss. Dein Erfolg bei den Sachproblemen ist gespeichert.\n\nWenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schnittgerade zweier Ebenen bestimmen (LK)\n\nDenk dir zwei schräge Dachflächen über ihre Ränder hinaus verlängert: **Welche Punkte gehören dann zu beiden Ebenen, und wie beschreibt man sie alle auf einmal?**\n\nProbier das an dieser Aufgabe aus:\n\n**Zwei Ebenen einer Gaube**\nEine Dachgaube hat eine Fläche in der Ebene mit den Punkten\n$$P(s \\mid 2+t \\mid 9+s-t),$$\ndie zweite liegt in\n$$x+y+z=17.$$\n\n1. Begründe, warum eine Schnittgerade entsteht.\n2. Gib sie in Parameterform an.\n3. Prüfe Stützpunkt und Richtung in beiden Ebenen.\n\nSchreib deinen Rechenweg mit auf. Eine erste Idee reicht auch, dann machen wir von dort aus weiter. Wenn das Thema für dich noch neu ist, erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3aea4d33-4170-5ecc-82b0-3a3974cc2237"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum es eine Schnittgerade gibt**\n\nDie erste Ebene ist\n$$E_1:\\ \\vec x=\\begin{pmatrix}0\\\\2\\\\9\\end{pmatrix}+s\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}+t\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$$\n\nIhr Normalenvektor ist das Kreuzprodukt der Spannvektoren:\n$$\\vec n_1=\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}\\times\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}=\\begin{pmatrix}-1\\\\1\\\\1\\end{pmatrix}$$\n\nDie zweite Ebene hat $\\vec n_2=(1\\mid1\\mid1)$. Die beiden Normalenvektoren sind keine Vielfachen voneinander. Also sind die Ebenen weder parallel noch identisch und schneiden sich in einer Geraden.\n\n**2. Schnittgerade**\n\nIch setze den Punkt $P$ in $x+y+z=17$ ein:\n$$s+(2+t)+(9+s-t)=17 \\;\\Rightarrow\\; 2s+11=17 \\;\\Rightarrow\\; s=3$$\n\n$t$ bleibt frei. Mit $s=3$ ist $P(3\\mid 2+t\\mid 12-t)$, also\n$$g:\\ \\vec x=\\begin{pmatrix}3\\\\2\\\\12\\end{pmatrix}+t\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$$\n\n**3. Probe**\n\n- Stützpunkt $(3\\mid2\\mid12)$: In $E_2$ gilt $3+2+12=17$ ✓. In $E_1$ ergibt er sich mit $s=3,\\ t=0$ ✓.\n- Richtung $(0\\mid1\\mid-1)$: Es ist $\\vec n_2\\cdot\\vec u=0+1-1=0$ ✓, sie liegt also in $E_2$. Sie ist selbst ein Spannvektor von $E_1$ ✓.",
+   "coach": [
+    "**Alles richtig, sehr sauber gelöst.** Die Begründung über die Normalenvektoren stimmt, das Einsetzen liefert korrekt $s=3$, und weil $t$ frei bleibt, erfasst deine Gerade wirklich alle gemeinsamen Punkte. Auch die Probe in beiden Ebenen ist vollständig.\n\nHier war eine Ebene schon in Parameterform gegeben. Offen ist noch der Fall, dass **beide Ebenen in Koordinatenform** vorliegen:\n\n$$E:\\ x+2y-z=4 \\qquad F:\\ 2x-y+3z=3$$\n\nBegründe kurz, dass sich $E$ und $F$ in einer Geraden schneiden, und bestimme diese Gerade in Parameterform."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Begründung:** Die Normalenvektoren sind $\\vec n_E=(1\\mid2\\mid-1)$ und $\\vec n_F=(2\\mid-1\\mid3)$. Sie sind keine Vielfachen voneinander, denn aus der ersten Koordinate müsste der Faktor $2$ folgen, aber $2\\cdot2=4\\neq-1$. Die Ebenen sind also weder parallel noch identisch und schneiden sich in einer Geraden.\n\n**Schnittgerade:** Ich habe zwei Gleichungen für drei Unbekannte, deshalb setze ich $z=t$ als freien Parameter:\n\n- I: $x+2y=4+t$\n- II: $2x-y=3-3t$\n\nAus II folgt $y=2x-3+3t$. Das setze ich in I ein:\n$$x+4x-6+6t=4+t \\;\\Rightarrow\\; 5x=10-5t \\;\\Rightarrow\\; x=2-t$$\n\nDamit ist $y=2(2-t)-3+3t=1+t$. Also:\n$$g:\\ \\vec x=\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix}+t\\begin{pmatrix}-1\\\\1\\\\1\\end{pmatrix}$$\n\n**Probe:**\n- Stützpunkt $(2\\mid1\\mid0)$: in $E$ gilt $2+2-0=4$ ✓, in $F$ gilt $4-1+0=3$ ✓.\n- Richtung: $\\vec n_E\\cdot\\vec u=-1+2-1=0$ ✓ und $\\vec n_F\\cdot\\vec u=-2-1+3=0$ ✓.",
+   "coach": [
+    "**Richtig, und damit ist „Schnittgerade zweier Ebenen bestimmen“ gemeistert und gespeichert.**\n\nDu hast beide Fälle selbstständig gelöst:\n- **Parameterform und Koordinatenform:** Du hast direkt eingesetzt, die Bedingung $s=3$ erhalten und $t$ frei gelassen.\n- **Zwei Koordinatenformen:** Du hast mit $z=t$ einen freien Parameter gewählt und das Gleichungssystem sauber aufgelöst.\n\nBeide Male hast du begründet, warum eine Gerade entsteht, und Stützpunkt und Richtung geprüft.\n\nAls Nächstes käme **„Schnittfiguren von Ebenen mit Polyedern bestimmen“**: Dabei schneidest du Körper wie Würfel oder Prismen mit einer Ebene und bestimmst die entstehende Figur. Wollen wir damit weitermachen, oder hast du noch Fragen zur Schnittgeraden?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "857c1c46-5d94-5dfb-9697-9a9fd04103c3",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schnittfiguren von Ebenen mit Polyedern bestimmen (LK)\n\nBisher hast du zwei unbegrenzte Ebenen geschnitten. Jetzt ist einer der Partner ein **Körper**, und damit wird aus der endlosen Geraden eine begrenzte Figur. Die Grundidee: Ihre Ecken liegen dort, wo die Ebene die **Kanten** des Körpers trifft.\n\n**Schnitt durch ein dreieckiges Prisma**\nEin Modell einer Dachgaube ist ein gerades Prisma mit den Bodenpunkten\n$$A(0\\mid0\\mid0),\\quad B(8\\mid0\\mid0),\\quad C(0\\mid6\\mid0).$$\nDer Deckel liegt bei $z=9$ senkrecht über dem Boden. Die Schnittebene ist\n$$x+2y+z=15.$$\n\n1. Bestimme alle Ecken der Schnittfigur.\n2. Gib sie in der Reihenfolge an, in der sie auf dem Rand liegen.\n3. Benenne die Figur und begründe die Form.\n\nEine kleine Skizze auf Papier hilft beim Sortieren. Probier es einfach, auch ein Anfang reicht. Wenn du lieber zuerst ein Beispiel an einem Würfel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ecken der Schnittfigur**\n\nDer Deckel hat die Punkte $D(0\\mid0\\mid9)$, $E(8\\mid0\\mid9)$ und $F(0\\mid6\\mid9)$. Ich prüfe alle 9 Kanten. Die Ebene ist $z=15-x-2y$.\n\n*Senkrechte Kanten ($0\\le z\\le 9$):*\n- $AD$: $z=15$, liegt außerhalb\n- $BE$: $z=15-8=7$, also $S_1(8\\mid0\\mid7)$\n- $CF$: $z=15-12=3$, also $S_2(0\\mid6\\mid3)$\n\n*Bodenkanten ($z=0$, also $x+2y=15$):*\n- $AB$: $x=15>8$, kein Punkt\n- $AC$: $y=7{,}5>6$, kein Punkt\n- $BC$: mit $(8-8u\\mid 6u\\mid 0)$ folgt $8+4u=15$, also $u=1{,}75>1$, kein Punkt\n\n*Deckelkanten ($z=9$, also $x+2y=6$):*\n- $DE$: $x=6$, also $S_3(6\\mid0\\mid9)$\n- $DF$: $y=3$, also $S_4(0\\mid3\\mid9)$\n- $EF$: $8+4u=6$, also $u=-0{,}5<0$, kein Punkt\n\n**2. Reihenfolge**\n\nZwei Ecken sind benachbart, wenn sie auf derselben Seitenfläche liegen:\n\n$S_3(6|0|9) \\to S_1(8|0|7)$ (Fläche $y=0$) $\\to S_2(0|6|3)$ (schräge Fläche $BCFE$) $\\to S_4(0|3|9)$ (Fläche $x=0$) $\\to S_3$ (Deckel)\n\n**3. Figur und Begründung**\n\nEs ist ein **Viereck**. Die Ebene schneidet genau vier der fünf Flächen des Prismas (den Boden nicht), und jede davon liefert eine Seite.\n\nIch prüfe noch, ob es ein besonderes Viereck ist:\n- $\\overrightarrow{S_3S_1}=(2|0|-2)$ und $\\overrightarrow{S_2S_4}=(0|-3|6)$ sind nicht parallel.\n- $\\overrightarrow{S_1S_2}=(-8|6|-4)$ und $\\overrightarrow{S_4S_3}=(6|-3|0)$ sind auch nicht parallel.\n\nEs ist also ein unregelmäßiges Viereck und nicht einmal ein Trapez.\n\n**Probe:** $6+0+9=15$, $8+0+7=15$, $0+12+3=15$, $0+6+9=15$ ✓",
+   "coach": [
+    "**Alles richtig.** Du hast alle neun Kanten geprüft, die Schnittpunkte außerhalb korrekt verworfen und die Reihenfolge sauber über gemeinsame Flächen begründet. Auch der Schluss „unregelmäßiges Viereck, kein Trapez“ stimmt.\n\nEs fehlt noch der **umgekehrte Weg** und ein Schnitt, der nicht nur mitten durch Kanten geht. Deshalb eine letzte Variante:\n\n**Schnitt durch einen Würfel**\nEin Würfel reicht in jeder Koordinate von $0$ bis $4$. Von einer Schnittebene kennst du nur drei Punkte ihrer Schnittfigur:\n$$P(0\\mid0\\mid0),\\quad Q(4\\mid0\\mid0),\\quad R(0\\mid2\\mid4).$$\n\n1. Bestimme eine Gleichung der Schnittebene.\n2. Finde alle Ecken der Schnittfigur. Begründe für die Würfelkanten, was die Ebene mit ihnen macht: kein gemeinsamer Punkt, ein Punkt oder mehr.\n3. Benenne die Figur möglichst genau und begründe, ob und warum Seiten parallel sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ebenengleichung**\n\nSpannvektoren sind $\\overrightarrow{PQ}=(4|0|0)$ und $\\overrightarrow{PR}=(0|2|4)$. Ein Normalenvektor dazu ist $\\vec n=(0|-2|1)$. Weil die Ebene durch den Ursprung geht, gilt:\n$$H:\\ -2y+z=0 \\quad\\text{also}\\quad z=2y$$\nProbe: $P: 0=0$, $Q: 0=0$, $R: 4=2\\cdot2$ ✓\n\n**2. Alle 12 Kanten**\n\n*Kanten in x-Richtung* (y und z fest, jeweils 0 oder 4):\n- $y=0, z=0$: $0=0$ für jedes $x$, also liegt die **ganze Kante** $PQ$ in der Ebene.\n- $y=0, z=4$ sowie $y=4, z=0$ und $y=4, z=4$: $z=2y$ ist falsch, also **kein Punkt**.\n\n*Kanten in y-Richtung* (x und z fest):\n- $z=0$ (bei $x=0$ und $x=4$): $y=0$, also je **ein Punkt**, nämlich $P$ bzw. $Q$.\n- $z=4$ (bei $x=0$ und $x=4$): $y=2$, also je **ein Punkt**, nämlich $R(0|2|4)$ bzw. $S(4|2|4)$.\n\n*Kanten in z-Richtung* (x und y fest):\n- $y=0$ (bei $x=0$ und $x=4$): $z=0$, also je **ein Punkt**, wieder $P$ bzw. $Q$.\n- $y=4$ (bei $x=0$ und $x=4$): $z=8>4$, also **kein Punkt**.\n\nZusammen ist das 1 ganze Kante, 6 Kanten mit einem Punkt und 5 ohne Punkt, also 12 ✓.\n\nDie Ecken der Schnittfigur sind $P(0|0|0)$, $Q(4|0|0)$, $S(4|2|4)$ und $R(0|2|4)$, in dieser Reihenfolge.\n\n**3. Figur**\n\nEs ist ein **Rechteck**.\n- $PQ$ liegt in der Bodenfläche $z=0$ und $RS$ in der Deckfläche $z=4$. Diese Flächen sind parallel, und eine dritte Ebene schneidet parallele Ebenen in parallelen Geraden. Also ist $PQ\\parallel RS$.\n- Genauso liegen $QS$ und $PR$ in den parallelen Flächen $x=4$ und $x=0$, also ist $QS\\parallel PR$.\n- Rechter Winkel: $\\overrightarrow{PQ}\\cdot\\overrightarrow{QS}=(4|0|0)\\cdot(0|2|4)=0$.\n\nDie Seitenlängen sind $4$ und $\\sqrt{2^2+4^2}=\\sqrt{20}\\approx 4{,}47$. Es ist also kein Quadrat.",
+   "coach": [
+    "**Alles richtig. „Schnittfiguren von Ebenen mit Polyedern bestimmen“ ist damit gemeistert und gespeichert.**\n\n- **Rückwärts:** Aus drei Punkten hast du die Ebene $z=2y$ sauber rekonstruiert.\n- **Kanten:** Du hast alle drei Fälle unterschieden (ganze Kante, ein Punkt, kein Punkt) und alle 12 Kanten erfasst.\n- **Form:** Das Rechteck hast du über parallele Würfelflächen und das Skalarprodukt begründet.\n\nAls Nächstes käme die **Prüfungsaufgabe „Die Schnittkante am Gaubenmodell“** (12 Punkte). Sie läuft wie eine Klassenarbeit: Du bekommst alle Teile auf einmal, arbeitest ohne Hinweise und gibst einmal ab. Halte dafür etwas Papier und Ruhe bereit.\n\nMöchtest du jetzt damit starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3aea4d33-4170-5ecc-82b0-3a3974cc2237",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Schnittkante am Gaubenmodell\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Arbeite allein und gib alle Teile zusammen einmal ab. Bis dahin prüfe oder kommentiere ich nichts.\n\n---\n\nDer Modellblock für eine Dachgaube ist ein Quader mit den Grenzen $10\\le x\\le18$, $20\\le y\\le26$, $30\\le z\\le35$ in Zentimetern, mit $x$ nach vorn, $y$ nach rechts und $z$ nach oben.\n\n**A.** Zwei punktförmig gedachte Werkzeugspitzen starten gleichzeitig bei $U(10\\mid 24\\mid 30)$ und $V(16\\mid 26\\mid 33)$. Beide bewegen sich dreieinhalb Sekunden lang gleichförmig, die erste pro Sekunde zwei Zentimeter vorwärts und einen aufwärts, die zweite einen nach links. Stimmt das Urteil „Wenn sich ihre Bahnen kreuzen, stoßen sie zusammen“ für diese Spitzen? Belege deine Entscheidung mit Bewegungsgleichungen und gib den gemeinsamen Ort an. Wann müsste die zweite Spitze relativ zur ersten starten, damit beide einander dort tatsächlich treffen?\n\n**B.** Von einem ebenen Schnitt sind drei Randecken erhalten: $A(15\\mid 20\\mid 35)$, $B(10\\mid 25\\mid 35)$ und $C(10\\mid 26\\mid 34)$. Rekonstruiere die Schnittebene in Koordinatenform und begründe, warum sie eindeutig ist.\n\n**C.** Ein zweiter Schnitt ist in der Ebene $H:\\ x-y=-8$ geplant. Für die Ausrichtung wird die unbegrenzte gemeinsame Gerade beider Schnitte benötigt. Begründe ihre Existenz und bestimme sie in Parameterform.\n\n**D.** Am ersten Schnitt soll der ganze Rand nachgezeichnet werden. Gib alle Ecken in Umlaufrichtung an, begründe den Verlauf auf dem Block und beschreibe, welche Seiten parallel sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Die Schnittkante am Gaubenmodell\n\n## A. Werkzeugspitzen\n\nMit $t$ in Sekunden seit dem gemeinsamen Start, $0\\le t\\le 3{,}5$ („vorwärts“ ist $+x$, „aufwärts“ $+z$, „links“ $-y$):\n\n$$U(t)=\\begin{pmatrix}10\\\\24\\\\30\\end{pmatrix}+t\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix},\\qquad V(t)=\\begin{pmatrix}16\\\\26\\\\33\\end{pmatrix}+t\\begin{pmatrix}0\\\\-1\\\\0\\end{pmatrix}$$\n\n**Kreuzen sich die Bahnen?** Ich verwende zwei verschiedene Parameter, $r$ für die erste und $s$ für die zweite Spitze:\n- $x$: $10+2r=16 \\Rightarrow r=3$\n- $y$: $24=26-s \\Rightarrow s=2$\n- $z$: $30+3=33$ ✓\n\nDie Bahnen kreuzen sich also in $T(16\\mid24\\mid33)$. Beide Werte liegen in $[0;\\,3{,}5]$.\n\n**Zusammenstoß?** Nein. Die erste Spitze ist nach $3\\,$s in $T$, die zweite schon nach $2\\,$s. Zur Zeit $t=2$ ist die erste erst bei $(14|24|32)$, zur Zeit $t=3$ ist die zweite schon bei $(16|23|33)$. **Das Urteil stimmt für diese Spitzen nicht.**\n\n**Startzeit:** Die zweite Spitze muss **1 s nach der ersten** starten. Dann sind beide $3\\,$s nach dem Start der ersten in $T$.\n\n## B. Erste Schnittebene\n\n$$\\overrightarrow{AB}=\\begin{pmatrix}-5\\\\5\\\\0\\end{pmatrix},\\quad \\overrightarrow{AC}=\\begin{pmatrix}-5\\\\6\\\\-1\\end{pmatrix},\\quad \\overrightarrow{AB}\\times\\overrightarrow{AC}=\\begin{pmatrix}-5\\\\-5\\\\-5\\end{pmatrix}$$\n\nAls Normalenvektor nehme ich $(1|1|1)$. Mit $A$ folgt\n$$E:\\ x+y+z=70$$\n\n**Eindeutigkeit:** Das Kreuzprodukt ist nicht der Nullvektor, also liegen $A$, $B$, $C$ nicht auf einer Geraden. Durch drei solche Punkte geht genau eine Ebene.\n\nProbe: $B$: $10+25+35=70$ ✓, $C$: $10+26+34=70$ ✓\n\n## C. Gemeinsame Gerade mit $H:\\ x-y=-8$\n\n**Existenz:** Die Normalenvektoren $(1|1|1)$ und $(1|-1|0)$ sind keine Vielfachen voneinander. Die Ebenen sind also weder parallel noch identisch und schneiden sich in einer Geraden.\n\n**Gerade:** Ich setze $y=t$. Dann ist $x=t-8$ und $z=70-x-y=78-2t$:\n$$g:\\ \\vec x=\\begin{pmatrix}-8\\\\0\\\\78\\end{pmatrix}+t\\begin{pmatrix}1\\\\1\\\\-2\\end{pmatrix}$$\n\nProbe: $(t-8)+t+(78-2t)=70$ ✓ und $(t-8)-t=-8$ ✓\n\n## D. Rand des ersten Schnitts\n\nIch prüfe alle 12 Quaderkanten mit $x+y+z=70$:\n\n| Kantenrichtung | feste Werte | fehlende Koordinate | Ecke? |\n|---|---|---|---|\n| $x$ | $y=20,z=30$ | $x=20$ | nein |\n| $x$ | $y=20,z=35$ | $x=15$ | $A(15\\mid20\\mid35)$ |\n| $x$ | $y=26,z=30$ | $x=14$ | $D(14\\mid26\\mid30)$ |\n| $x$ | $y=26,z=35$ | $x=9$ | nein |\n| $y$ | $x=10,z=30$ | $y=30$ | nein |\n| $y$ | $x=10,z=35$ | $y=25$ | $B(10\\mid25\\mid35)$ |\n| $y$ | $x=18,z=30$ | $y=22$ | $E(18\\mid22\\mid30)$ |\n| $y$ | $x=18,z=35$ | $y=17$ | nein |\n| $z$ | $x=10,y=20$ | $z=40$ | nein |\n| $z$ | $x=10,y=26$ | $z=34$ | $C(10\\mid26\\mid34)$ |\n| $z$ | $x=18,y=20$ | $z=32$ | $F(18\\mid20\\mid32)$ |\n| $z$ | $x=18,y=26$ | $z=26$ | nein |\n\n**Umlauf:** Es ist ein **Sechseck** $A\\to B\\to C\\to D\\to E\\to F\\to A$. Jede Seite liegt auf einer der sechs Quaderflächen:\n- $AB$: Deckfläche $z=35$\n- $BC$: hintere Fläche $x=10$\n- $CD$: rechte Fläche $y=26$\n- $DE$: Bodenfläche $z=30$\n- $EF$: vordere Fläche $x=18$\n- $FA$: linke Fläche $y=20$\n\n**Parallele Seiten:** Gegenüberliegende Quaderflächen sind parallel, und die Ebene $E$ schneidet sie in parallelen Geraden. Deshalb gibt es drei Paare:\n- $AB\\parallel DE$: $(-5|5|0)$ und $(4|-4|0)$\n- $BC\\parallel EF$: $(0|1|-1)$ und $(0|-2|2)$\n- $CD\\parallel FA$: $(4|0|-4)$ und $(-3|0|3)$\n\nDie parallelen Seiten sind jeweils verschieden lang, das Sechseck ist also nicht regelmäßig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Die Schnittkante am Gaubenmodell“** ist damit gemeistert und gespeichert. Bestanden ist sie ab 10 Punkten.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Werkzeugspitzen | 3 / 3 | Du hast zwei getrennte Parameter verwendet, $T(16\\mid24\\mid33)$ bestimmt, den Zusammenstoß richtig verneint und die Startverzögerung von 1 s angegeben. |\n| **B** Schnittebene | 3 / 3 | $x+y+z=70$ aus allen drei Ecken, Eindeutigkeit über das Kreuzprodukt begründet. |\n| **C** Schnittgerade | 3 / 3 | Existenz begründet und die ganze Gerade bestimmt. |\n| **D** Rand | 3 / 3 | Vollständiges Sechseck in richtiger Reihenfolge, alle drei Paare paralleler Seiten zugeordnet. |\n\n**Vergleich mit der Musterlösung**\n- **C:** Dort steht $g:\\ \\vec x=(0\\mid8\\mid62)+t\\,(1\\mid1\\mid-2)$. Das ist dieselbe Gerade wie deine, denn mit $t=8$ kommst du von deinem Stützpunkt genau auf $(0\\mid8\\mid62)$.\n- **D:** Die Musterlösung prüft Fläche für Fläche, du Kante für Kante. Beides ist vollständig. Deine Ecken $E$ und $F$ heißen dort $J$ und $K$.\n\nAls Nächstes käme **„Eine Raumgerade an einem Punkt spiegeln“**. Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+      "expectedStateVersion": 29,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e2f9b562-7694-5ebe-9010-6e79f972f99d",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "976def9e-c81c-5875-9d87-a1024318ce48",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "976def9e-c81c-5875-9d87-a1024318ce48",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 20.5
+   }
+  }
+ ]
+}

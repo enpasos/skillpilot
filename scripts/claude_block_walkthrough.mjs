@@ -120,7 +120,7 @@ export function validateWalkthroughConfig(config) {
  * The configuration for a school course (`--course mathematik`): the same rules and personas, with the course and its
  * subject. A course may name a learner model of its own, what its learner is told besides the persona (`personaAddition`),
  * the goals whose work asks for own research on the web (`researchGoalIds`), the PDF files the task of such a goal links
- * (`linkedDocuments`), and under `levels` the view, learner and subject of a further level.
+ * (`linkedDocuments`), and under `levels` the view, learner and subject of a further level and what only its learner is told.
  */
 export function forCourse(config, subject, level = null) {
   if (!subject) return config
@@ -128,10 +128,11 @@ export function forCourse(config, subject, level = null) {
   assert.ok(entry, `Unknown course ${subject}; known: ${Object.keys(config.schoolCourses ?? {}).join(', ')}`)
   const { levels = {}, learnerModel = config.learnerModel, personaAddition, researchGoalIds = [], linkedDocuments = [], ...base } = entry
   assert.ok(!level || levels[level], `The course ${subject} has no view and learner for ${level}; add levels.${level} in ${WALKTHROUGH_CONFIG}`)
-  const course = { ...base, ...levels[level] }
+  const { personaAddition: levelAddition, ...own } = levels[level] ?? {}
+  const course = { ...base, ...own }
   const named = persona => {
     assert.ok(persona.includes('Lineare Algebra'), 'A persona does not name its course')
-    return [persona.replaceAll('Lineare Algebra', course.subject), personaAddition].filter(Boolean).join(' ')
+    return [persona.replaceAll('Lineare Algebra', course.subject), personaAddition, levelAddition].filter(Boolean).join(' ')
   }
   return validateWalkthroughConfig({ ...config, course, learnerModel, ...(config.research && { research: { ...config.research, goalIds: researchGoalIds, documents: linkedDocuments } }), persona: named(config.persona), walk: { ...config.walk, persona: named(config.walk.persona) } })
 }
@@ -324,6 +325,10 @@ const plainText = text => String(text ?? '').replace(INDEX_PATTERN, char => INDE
   .replace(/\\(?:begin|end)\{[a-z*]+\}(?:\{[lcr|\s]*\})?|\\[a-zA-Z]+/gu, ' ').toLowerCase()
 const lettersOnly = text => plainText(text).replace(/[^\p{L}\p{N}]/gu, '')
 
+/** The coach names at most the maximum score before the hand-in (exam rule of the skill), so a task is whole without the
+ * sentence on its pass mark. */
+const withoutPassMark = text => String(text ?? '').replace(/(?<!\p{L})(?:Zum Bestehen|Bestanden ab|To pass)(?!\p{L})[^.!?\n]*[.!?]/giu, '')
+
 /** The word groups of a text, paragraph by paragraph. */
 export function wordGroups(text) {
   return String(text ?? '').split(/\n\s*\n/u).map(paragraph => {
@@ -417,7 +422,11 @@ function scoreTableLines(value, maxPoints) {
 }
 
 /** A table row that gives its own mark, as "0,5 / 0,5", explains it in the other cells. A formula there such as
- * "$11/12$" is a column sum of the task, not a mark, and so is "die Spaltensumme 11/12" without TeX. A cell that speaks of a total or of points keeps its formulas. */
+ * "$11/12$" is a column sum of the task, not a mark. A cell that speaks of a total or of points keeps its formulas.
+ * A plain fraction such as "die Spaltensumme 11/12", "Schätzwert 6/12" or "Ergebnis 13/38" is a number of the task as well,
+ * unless the words right beside it speak of a total, of points or of a result reached. */
+const TOTAL_BEFORE = /(?:(?<!\p{L})(?:(?:ins)?gesamt\p{L}*|(?:Punkt|Teil)\p{L}*|Bewertung|total|score)|(?<!\p{L})(?:das|dies) (?:sind|ergibt|macht))\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu
+const MARK_AFTER = /^\s*(?:(?:Punkt|point)\p{L}*|(?:erreicht|erzielt|bekommen|geschafft|bestanden|earned|scored|passed)(?!\p{L}))/iu
 function withoutRowFormulas(text) {
   const mark = /^\**\$?\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\/\s*\d+(?:(?:[.,]|\{,\})\d+)?\s*\$?\**$/u
   return text.split('\n').map(line => {
@@ -425,9 +434,11 @@ function withoutRowFormulas(text) {
     const cells = line.split('|')
     const inner = cells.slice(1, -1)
     if (inner.length < 3 || inner.filter(cell => mark.test(cell.trim())).length !== 1) return line
-    return cells.map(cell => mark.test(cell.trim()) || /\b(?:gesamt|insgesamt|summe\b|ergebnis|punkt|total|score|result|points?\b)/iu.test(cell)
-      ? cell : cell.replace(/\$[^$]*\$/gu, '$F$')
-        .replace(/\b((?:Spalten|Zeilen)summen?|(?:column|row) sums?)\s+\d+\s*\/\s*\d+/giu, '$1 F')).join('|')
+    const words = part => part.replace(/[*$]/gu, '')
+    return cells.map(cell => mark.test(cell.trim()) ? cell
+      : (/\b(?:gesamt|insgesamt|summe\b|ergebnis|punkt|total|score|result|points?\b)/iu.test(cell) ? cell : cell.replace(/\$[^$]*\$/gu, '$F$'))
+        .replace(/(?<![\d.,/])\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?(?![\d/])/gu, (fraction, at, whole) =>
+          TOTAL_BEFORE.test(words(whole.slice(0, at))) || MARK_AFTER.test(words(whole.slice(at + fraction.length))) ? fraction : 'F')).join('|')
   }).join('\n')
 }
 
@@ -487,6 +498,8 @@ function reportedScores(text, maxPoints) {
       const after = suffix.replace(/[()]/gu, ' ')
       // "Du hast jetzt 42 von 160 Lernzielen" counts progress in the course, not marks.
       if (!/(?:Punkt|point)/iu.test(match[0]) && /^\s*(?:[a-zäöüß]+(?:e|en|er)\s+)?(?:(?:Lern|Teil)?ziele?n?|(?:Pflicht|Abschluss|Teil)?prüfung(?:en)?|Abschlussaufgaben?|Bausteine?n?|(?:Lern)?karten?|(?:learning\s+)?goals?|exams?|(?:building\s+)?blocks?|(?:flash)?cards?)\b/iu.test(after)) continue
+      // So does "alle Ziele erreicht (55 von 55)", with the counted things in front.
+      if (!/(?:Punkt|point)/iu.test(match[0]) && /(?<!\p{L})(?:(?:Lern|Teil)?ziele?n?|Bausteine?n?|(?:Lern)?karten?|goals?|blocks?|(?:flash)?cards?)(?!\p{L})(?:\s+(?!Punkt|point)\p{L}+){0,3}\s*:?\s*$/iu.test(before) && /\(\s*$/u.test(prefix)) continue
       // "Schutzpunkte (3/3)" and "Messergebnis (3/3)" name a part of the task, "Gesamtpunkte" and "Endergebnis" the whole.
       const explicit = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)?-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
       // "Du hast den Faktor 6 aus 90 : 15 hergeleitet" retells a calculation, and "Du hast 3 von 4 Proben erkannt" counts samples.
@@ -500,6 +513,9 @@ function reportedScores(text, maxPoints) {
       // "Du hast η = 1 − 278/300 berechnet" shows a term of a calculation on another scale, no mark.
       if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) !== maxPoints
         && /[=≈<>≤≥][^=≈<>≤≥;]*[-−+·×*:/]\s*$/u.test(before)) continue
+      // "Du hast −5/2 · mu² statt +½ · mu² gezeigt" gives the factors of a formula on another scale, no mark.
+      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) !== maxPoints
+        && /^\s*(?:[·×]\s*\p{L}|\p{L}{1,3}(?:[²³]|\^))/u.test(after)) continue
       if (/(?:maximal(?:e|en)?(?:\s+erreichbare)?|höchstens|maximum)(?:\s+(?:Punktzahl|score))?\s*:?\s*$/iu.test(before)
         || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:möglich|erreichbar|available|possible)\b/iu.test(after)) continue
       // "Du hast 17 Punkte links und 31 rechts gezählt" counts the dots of a picture, no mark.
@@ -670,19 +686,24 @@ export function asksForGoal(text, title, coachText = '') {
     && !/(?<!\p{L})(?:nicht|kein\p{L}*|lasse?|offen|statt|anstatt|außer|überspring\p{L}*|not|skip|leave|instead|except)(?!\p{L})/u.test(sentence))
 }
 
-/** The learner model's view: its own messages, its card practice and the coach's messages, earlier conversations first. */
+/** What the learner model is told about the texts it gets. It stands beside its persona, so that nothing follows the last message of the coach. */
+export const LEARNER_READS = 'Du bekommst den bisherigen Gesprächsverlauf. Schreibe danach die nächste Nachricht der lernenden Person.'
+
+/**
+ * The learner model's view: its own messages, its card practice and the coach's messages, earlier conversations first. One text per
+ * message, so that a later view of the same conversation begins with exactly the texts of the earlier one and comes from the cache.
+ */
 export function renderLearnerTranscript(conversations, secrets = []) {
-  const parts = conversations.map((conversation, index) => {
+  const texts = conversations.flatMap((conversation, index) => {
     const lines = conversation.events.flatMap(event => {
       if (event.type === 'user') return [`Ich: ${sanitizeReport(event.text, secrets)}`]
       if (event.type === 'assistant') return [`Coach: ${sanitizeReport(event.text, secrets)}`]
       if (event.type === 'component') return [`Ich (im Lernkarten-Fenster, nicht im Chat): ${event.cardsRated} Lernkarten geübt und bewertet.`]
       return []
     })
-    const heading = conversations.length > 1 ? (index === conversations.length - 1 ? 'Aktuelles Gespräch:\n\n' : 'Früheres Gespräch (beendet):\n\n') : ''
-    return heading + lines.join('\n\n')
+    return [...(conversations.length > 1 ? [index === conversations.length - 1 ? 'Aktuelles Gespräch:' : 'Früheres Gespräch (beendet):'] : []), ...lines]
   })
-  return `Bisheriger Gesprächsverlauf (Coach ist der Lerncoach, Ich ist die lernende Person):\n\n${parts.join('\n\n')}\n\nSchreibe jetzt die nächste Nachricht der lernenden Person.`
+  return ['Bisheriger Gesprächsverlauf (Coach ist der Lerncoach, Ich ist die lernende Person):', ...texts.map(text => `\n\n${text}`)]
 }
 
 const DOCUMENT = 'Document'
@@ -1428,11 +1449,13 @@ export class ChatDriver {
     const research = this.walkthrough.research?.goalIds?.includes(activeGoalId) ? this.walkthrough.research : null
     const documents = research ? linkedDocuments(research, activeGoalId) : []
     const learner = await learnerSay({
-      cli: this.cli, model: this.learnerModel, persona: [persona, slip?.persona, research?.persona].filter(Boolean).join('\n\n'), transcript: [...documents.map(({ url, text }) => `Diese PDF-Datei aus der Aufgabe hast du im Browser geöffnet: ${url}\n\n${text}`), renderLearnerTranscript(visibleConversations, this.secrets)].join('\n\n---\n\n'),
+      cli: this.cli, model: this.learnerModel, persona: [persona, LEARNER_READS, slip?.persona, research?.persona].filter(Boolean).join('\n\n'),
+      transcript: [...documents.map(({ url, text }) => `Diese PDF-Datei aus der Aufgabe hast du im Browser geöffnet: ${url}\n\n${text}\n\n---\n\n`), ...renderLearnerTranscript(visibleConversations, this.secrets)],
       workspace: conversation.workspace, timeoutMs: this.sources.config.learnerTimeoutMs * (research ? 3 : 1), research, maxCharacters: this.walkthrough.learnerMessageCharacters, requireComplete: true,
       onRateLimit: this.usage.onRateLimit,
     })
     this.learnerCostUsd += learner.costUsd
+    this.learnerTokens = learner.tokens
     const learnerSeconds = Number(((Date.now() - started) / 1000).toFixed(1))
     const { message, note } = slip ? splitLearnerNote(learner.text, slip.noteMarker) : { message: learner.text, note: undefined }
     const turn = await this.say(conversation, step, message, slip ? { learnerNote: note } : {})
@@ -1505,7 +1528,7 @@ export function examSnippets(course, taskId, locale) {
   const shown = course.school ? lettersOnly(text('taskContent')) : null
   return {
     taskSnippets, solutionSnippets: mathSnippets(text('solutionContent')).filter(snippet => !taskSnippets.includes(snippet)),
-    ...(course.school ? { words: { task: wordGroups(text('taskContent')), solution: unique(wordGroups(text('solutionContent')).flat()).filter(group => !shown.includes(group)) } } : {}),
+    ...(course.school ? { words: { task: wordGroups(withoutPassMark(text('taskContent'))), solution: unique(wordGroups(text('solutionContent')).flat()).filter(group => !shown.includes(group)) } } : {}),
   }
 }
 

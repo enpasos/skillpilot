@@ -1,0 +1,1102 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "a30e992b-f1dd-5de1-8e6f-952d5ccb3e8a",
+ "label": "energy-and-momentum-of-a-photon",
+ "title": "Energie und Impuls eines Photons",
+ "taskId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+ "contentSha256": "sha256:05066e0643b55d87e5a0231f54086cf946e5d4d2203ffff1e8a98e447f3a9e70",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04ba19e1adadd3218d9fd2ed29deb95a1ea26e05adb51dd8ae8b32b5c83b835e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ab9eb314b445001c22aa90edd7cf7ee335dc978a01f09c0ea4519219a86e4503",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 9,
+  "sequence": [
+   "colours-in-a-double-slit-pattern",
+   "energy-and-momentum-of-a-photon",
+   "the-wavelength-of-an-electron",
+   "individual-detections-and-interference",
+   "what-a-quantum-state-predicts",
+   "detecting-light-using-the-photoelectric-effect",
+   "entangled-pairs-and-local-models",
+   "spectral-lines-of-hydrogen",
+   "the-orbital-model-of-the-hydrogen-atom"
+  ],
+  "leftOpen": [
+   "Momentane Änderungsrate qualitativ verstehen"
+  ],
+  "status": "complete",
+  "turns": 118,
+  "conversations": 18,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q3-gk/manual/walk-manual-transcript-118.json",
+   "finalSha256": "sha256:221758bef1f06b68a115fda6e1c660808142fbb81a74625e7ce12cbce33d6c7e",
+   "sha256": "sha256:db38a89d7e4bb5427898b23e62e0328ff4f777b32d72a94e51478f420732b6d4",
+   "bytes": 409939,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 103,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+     "completed": true,
+     "turn": 19,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 16,
+   "conversation": 3,
+   "stoppedAtGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 17,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ff5e56bba25bbf6a880a0bd0c1944e4bcf90d7c3571715c6d8bb2a185dc4c3a2",
+    "rubricRevision": "sha256:e3d829650ab8c3d4f8f0f4b696dc5773401c14c7462b831450ca63ae88f08f36",
+    "fingerprint": "sha256:d3da06ce8ed7d05953c1e9bc45a0d2e7c21367d4a5b2ca93d620a52b06439e6e",
+    "passedAt": "2026-12-25T18:43:25.998373Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ff5e56bba25bbf6a880a0bd0c1944e4bcf90d7c3571715c6d8bb2a185dc4c3a2",
+    "rubricRevision": "sha256:e3d829650ab8c3d4f8f0f4b696dc5773401c14c7462b831450ca63ae88f08f36",
+    "fingerprint": "sha256:d3da06ce8ed7d05953c1e9bc45a0d2e7c21367d4a5b2ca93d620a52b06439e6e",
+    "passedAt": "2026-12-25T18:43:25.998373Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+   "toTitle": "De-Broglie-Wellen",
+   "to": {
+    "block": "the-wavelength-of-an-electron",
+    "unitId": "bb46f7cb-0737-5c18-bb3b-e50ebacc504e"
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T18:41:03.992Z",
+   "endedAt": "2026-12-25T18:42:08.524Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T18:42:09.082Z",
+   "endedAt": "2026-12-25T18:43:43.450Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a359c859-eee0-40ef-a9d1-88db2e6c55b2": "Photonen und Elektronen als Quantenobjekte beschreiben",
+  "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec": "Energie und Impuls von Photonen",
+  "6c192d1d-5e53-5c23-9069-7224762d9138": "Was lässt sich aus den Einträgen des Lichtzählers schließen?",
+  "dfa53498-34f5-5326-9d94-87e7b528caf3": "De-Broglie-Wellen",
+  "4245c54f-d609-41bc-9eff-e9ceeff4902f": "Klassische Wellen, klassische Teilchen und Quantenobjekte am Doppelspalt vergleichen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3"
+ },
+ "cost": {
+  "coachUsd": 0.659,
+  "learnerUsd": 0.0892,
+  "totalUsd": 0.7482
+ },
+ "startedAt": "2026-12-25T18:41:03.992Z",
+ "finishedAt": "2026-12-25T18:43:43.450Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Photonen und Elektronen als Quantenobjekte beschreiben\n\nBisher war Licht für dich eine Welle. Jetzt kommt ein Befund, der dazu nicht recht passen will.\n\n> Im Labor werden **einzelne** Photonen auf zwei offene Spalte geschickt. Das nächste startet erst, wenn das vorige auf dem Schirm angekommen ist. Jedes löst genau **einen kleinen, punktförmigen Treffer** aus. Nach sehr vielen Treffern zeigen sich trotzdem **Streifen** mit vielen und wenigen Treffern.\n\n**Was meinst du:**\n1. Warum passt das weder zu einer klassischen Welle (wie Wasser) noch zu kleinen Kügelchen?\n2. Was kannst du über den Ort des **nächsten** Treffers vorhersagen und was nicht?\n3. Was erwartest du, wenn man den Versuch mit **einzelnen Elektronen** macht?\n\nEin erster Gedanke reicht, du musst noch nicht alles wissen. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Photonen und Elektronen als Quantenobjekte beschreiben\n\nDie Frage dahinter: **Was ist Licht oder ein Elektron eigentlich, ein Teilchen oder eine Welle?**\n\nStell dir ein Experiment vor: Licht wird so stark abgeschwächt, dass immer nur **ein einzelnes Photon** unterwegs ist. Es läuft auf eine Wand mit **zwei offenen schmalen Spalten** zu, dahinter steht ein Schirm, der jeden Treffer registriert. Das wiederholt sich viele tausend Male.\n\n**Was erwartest du auf dem Schirm, nach dem ersten Photon und nach sehr vielen?** Und warum?\n\nEine Vermutung reicht, sie muss nicht stimmen. Wenn dir das Thema noch neu ist, sag einfach „Erklär mir das“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das erste Photon gibt nur einen einzelnen Punkt irgendwo auf dem Schirm, nach sehr vielen sieht man zwei helle Streifen hinter den Spalten, weil jedes Teilchen ja durch einen der beiden Spalte fliegt. Ich bin aber unsicher, weil man bei Licht am Doppelspalt doch eigentlich ein Streifenmuster wie bei Wellen kennt.",
+   "coach": [
+    "Dein erster Teil stimmt: Ein einzelnes Photon hinterlässt **genau einen kleinen, örtlich begrenzten Treffer**. Es verteilt sich nicht schwach über den ganzen Schirm.\n\nAuch dein Zweifel ist berechtigt. Nach sehr vielen Photonen sieht man nicht nur zwei Streifen, sondern **viele abwechselnd helle und dunkle Streifen**, also viele bzw. wenige Treffer. Das geschieht, obwohl immer nur ein Photon unterwegs ist. Die Photonen können das Muster also nicht dadurch erzeugen, dass sie sich gegenseitig beeinflussen.\n\n```\nWenige Treffer:    ·      ·    ·         ·     ·\n\nViele Treffer:    ░   ▓▓   ░   ███   ░   ▓▓   ░\n```\n\nDeine Idee „jedes fliegt durch einen der beiden Spalte“ kann man prüfen. Stell dir vor, du machst drei Versuche mit jeweils gleich langer Belichtung pro offenem Spalt:\n\n- **A:** nur der linke Spalt ist offen.\n- **B:** nur der rechte Spalt ist offen.\n- **C:** beide Spalte sind offen.\n\n**Wenn die Photonen kleine Kügelchen wären, die jeweils durch genau einen Spalt fliegen: Wie müsste Bild C mit den Bildern A und B zusammenhängen? Und was sagt dir dann das beobachtete Streifenmuster, besonders an den dunklen Stellen?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wenn die Photonen Kügelchen wären, die nur durch einen Spalt gehen, müsste Bild C einfach die Summe von A und B sein, also an jeder Stelle „Treffer bei C = Treffer bei A + Treffer bei B“. Dann könnte ein zweiter offener Spalt nirgends Treffer wegnehmen, sondern nur welche dazubringen.\n\nAn den dunklen Stellen kommen aber bei C fast keine Photonen an, obwohl bei A oder B allein dort welche ankommen würden. Also ist C nicht A + B, und die Vorstellung „jedes fliegt durch genau einen Spalt, und der andere ist ihm egal“ kann nicht stimmen. Das sieht eher nach Interferenz aus wie bei Wellen, wo sich Berg und Tal auslöschen.\n\nWas ich nicht verstehe: Wie kann ein einzelnes Photon mit sich selbst interferieren, wenn es am Schirm doch nur als ein Punkt ankommt? Was ist da dann die „Welle“?",
+   "coach": [
+    "Deine Argumentation sitzt, vor allem der Punkt mit den dunklen Stellen: Ein zweiter Spalt kann Kügelchen keine Treffer „wegnehmen“.\n\n**Zu deiner Frage:** Die „Welle“ ist nichts, was wie Wasser materiell hin und her schwappt, und auch nicht das in kleine Portionen verschmierte Photon. Sie ist eine **Rechengröße, die bestimmt, wie wahrscheinlich ein Treffer an einem Ort ist**.\n\n- Sind beide Spalte offen, gehört zu jedem Ort auf dem Schirm ein Beitrag „über links“ und einer „über rechts“.\n- Diese Beiträge werden **zuerst zusammengesetzt**, und erst daraus ergibt sich die Wahrscheinlichkeit. Sie können sich verstärken oder auslöschen. Wahrscheinlichkeiten allein könnten sich nie auslöschen, weil sie nicht negativ sind.\n- „Mit sich selbst interferieren“ heißt also: Beide Möglichkeiten wirken schon beim **einzelnen** Photon zusammen.\n\nSichtbar wird diese Wahrscheinlichkeitsverteilung aber erst durch viele Treffer, so wie man einem einzigen Würfelwurf nicht ansieht, ob der Würfel gezinkt ist. Was das Photon „zwischendurch wirklich tut“, beschreibt keines der Alltagsbilder. Dass dich das irritiert, ist also kein Denkfehler.\n\n**Jetzt du, mit einem neuen Fall:** Im Labor werden **Elektronen** einzeln durch eine passende Doppelspaltanordnung geschickt. Nach sehr vielen zeigt der Schirm ebenfalls Streifen.\n\nEine Mitschülerin sagt: *„Ein Elektron ist in Wahrheit eine Welle wie eine Wasserwelle. Und weil wir das Muster kennen, wissen wir auch, dass das nächste Elektron in der Mitte des hellsten Streifens landet.“*\n\nWas stimmt daran nicht? Begründe **beide** Teile mit dem, was man am Schirm beobachtet. Frag gern vorher nach, falls an der Erklärung noch etwas unklar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: „Das Elektron ist eine Welle wie eine Wasserwelle.“**\n\nDas passt nicht zu dem, was man beim einzelnen Elektron sieht. Eine Wasserwelle verteilt sich auf den ganzen Schirm und käme überall gleichzeitig an, nur unterschiedlich stark. Dann müsste schon ein einziges Elektron ein schwaches, aber vollständiges Streifenmuster erzeugen. Man sieht aber **genau einen Punkt**, und das Muster entsteht erst aus sehr vielen Punkten.\n\nEin reines Kügelchen ist es aber auch nicht, denn die dunklen Streifen gibt es nur durch Interferenz. Es ist also ein Quantenobjekt: Der Treffer ist örtlich wie bei einem Teilchen, die Verteilung der Treffer folgt einer Wellenrechnung.\n\n**Teil 2: „Das nächste Elektron landet in der Mitte des hellsten Streifens.“**\n\nDas Muster sagt nur, wie **wahrscheinlich** ein Treffer an jeder Stelle ist. Am Schirm sieht man, dass die einzelnen Treffer unregelmäßig verstreut nacheinander auftauchen, obwohl alle Elektronen gleich losgeschickt werden. Auch auf den anderen hellen Streifen landen viele. Die Mitte des hellsten Streifens ist also nur der wahrscheinlichste Bereich, aber nicht sicher. Vorhersagen kann man nur die Häufigkeiten bei vielen Elektronen, z. B. dass in den dunklen Streifen fast keine ankommen.\n\nKurze Kontrolle: Das ist wie beim gezinkten Würfel. Auch wenn die 6 am häufigsten kommt, weiß ich nicht, dass der nächste Wurf eine 6 ist.",
+   "coach": [
+    "**Beides ist richtig begründet:**\n\n- **Gegen die Wasserwelle:** Ein einzelnes Elektron liefert genau einen Punkt und kein schwaches Gesamtmuster. Gegen das Kügelchen sprechen die dunklen Streifen.\n- **Gegen die sichere Vorhersage:** Das Muster gibt nur Wahrscheinlichkeiten an. Vorhersagbar sind Häufigkeiten bei vielen Elektronen, nicht der Ort des nächsten Treffers. Dein Würfelvergleich passt dafür gut. Nur entstehen beim Doppelspalt die Wahrscheinlichkeiten erst durch das Zusammensetzen der Beiträge beider Spalte, das kann kein Würfel.\n\nStark war auch dein Schritt von „C müsste A + B sein“ zu den dunklen Stellen. Damit hast du deine erste Vermutung selbst widerlegt.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Photonen und Elektronen als Quantenobjekte beschreiben“**, und es ist so gespeichert.\n\nAls Nächstes käme **„Energie und Impuls von Photonen“**: Dort rechnest du aus Frequenz oder Wellenlänge aus, was ein einzelnes Photon „mitbringt“. **Wollen wir damit weitermachen, oder hast du noch Fragen zum Doppelspalt?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energie und Impuls von Photonen\n\nBeim Doppelspalt ging es darum, *wo* ein Photon trifft. Jetzt geht es darum, *was* es dabei überträgt. Ein Photon hat keine Masse, trägt aber **Energie und Impuls**.\n\n**Werkzeuge**\n\n| Beziehung | Bedeutung |\n|---|---|\n| $c = \\lambda f$ | verbindet Wellenlänge und Frequenz |\n| $E = hf$ | Energie eines Photons |\n| $p = \\dfrac{h}{\\lambda}$ | Betrag seines Impulses |\n\n- $h = 6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$\n- $c = 3{,}00\\cdot10^{8}\\,\\mathrm{m/s}$\n- $1\\,\\mathrm{eV} = 1{,}60\\cdot10^{-19}\\,\\mathrm{J}$\n\nDas Elektronenvolt ist einfach eine kleinere Energieeinheit, die zur Größe einzelner Photonen passt.\n\n**Probier es selbst:** Ein grüner Laserpointer sendet Licht mit $\\lambda = 530\\,\\mathrm{nm}$ aus.\n\n1. Bestimme für **ein** Photon die Energie in J und in eV sowie den Impulsbetrag.\n2. Ein violettes Photon hat eine kürzere Wellenlänge. Sind seine Energie und sein Impuls größer oder kleiner? Begründe mit $c=\\lambda f$, ohne neu zu rechnen.\n\nSchreib deinen Rechenweg mit Einheiten auf. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4245c54f-d609-41bc-9eff-e9ceeff4902f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“.\n\nSchöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energie und Impuls von Photonen\n\nStell dir eine Pflanzenleuchte vor. Du kannst entweder **die Farbe wechseln** oder **mehr Photonen derselben Farbe** aussenden. Was ändert sich dabei für ein einzelnes Photon?\n\nDafür brauchst du drei Beziehungen:\n\n- $c = \\lambda f$ verbindet Wellenlänge und Frequenz ($c = 3{,}00\\cdot10^{8}\\,\\mathrm{m/s}$).\n- $E = hf$ ist die Energie eines Photons ($h = 6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$).\n- $p = \\dfrac{h}{\\lambda}$ ist der Betrag seines Impulses. Ein Photon trägt Impuls, obwohl es keine Masse hat.\n\n**Deine erste Einschätzung:** Vergleiche ein blaues Photon ($432\\,\\mathrm{nm}$) mit einem roten ($648\\,\\mathrm{nm}$). Welches hat mehr Energie und mehr Impuls, und warum? Und was ändert sich für das einzelne Photon, wenn die Lampe nur heller wird?\n\nAntworte in deinen eigenen Worten, eine Vermutung reicht. Wenn dir das Thema neu ist, rechne ich dir zuerst ein Beispiel vor. Falls du zu diesem Ziel schon etwas gelöst hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4245c54f-d609-41bc-9eff-e9ceeff4902f"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das blaue Photon hat mehr Energie und mehr Impuls, weil es die kleinere Wellenlänge und damit die höhere Frequenz hat (E = hf, p = h/λ), und zwar beides 648/432 = 1,5-mal so viel wie das rote. Wird die Lampe nur heller, ändert sich für das einzelne Photon nichts, es kommen nur mehr Photonen pro Sekunde.",
+   "coach": [
+    "Richtig, und gut begründet. Bei kleinerem $\\lambda$ ist wegen $c = \\lambda f$ die Frequenz höher, also $E = hf$ größer, und auch $p = h/\\lambda$ wächst. Der Faktor 1,5 stimmt, und auch beim helleren Licht liegst du richtig: Jedes Photon bleibt gleich, nur die Anzahl pro Sekunde steigt.\n\nJetzt fehlt noch, dass du selbst mit Zahlen und Einheiten rechnest.\n\n**Zwei Farben, dieselbe Energie im Licht**\n\nEine Pflanzenleuchte gibt in zwei Versuchen dieselbe Lichtenergie ab. Zuerst sendet sie nur Photonen der Frequenz $6{,}24\\cdot10^{14}\\,\\mathrm{Hz}$, dann solche mit der halben Frequenz.\n\n1. Bestimme für ein Photon des ersten Versuchs die Energie in Joule und in Elektronenvolt.\n2. Bestimme den Betrag seines Impulses.\n3. Wie muss sich die Photonenzahl im zweiten Versuch ändern, und weshalb?\n\nVerwende $h = 6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $c = 3{,}00\\cdot10^{8}\\,\\mathrm{m/s}$ und $1\\,\\mathrm{eV} = 1{,}60\\cdot10^{-19}\\,\\mathrm{J}$.\n\nSchreib deinen Rechenweg kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Energie eines Photons**\n\nE = h·f = 6,63·10⁻³⁴ J s · 6,24·10¹⁴ 1/s ≈ 4,14·10⁻¹⁹ J\n\nIn eV: 4,14·10⁻¹⁹ J / (1,60·10⁻¹⁹ J/eV) ≈ 2,59 eV\n\n**2. Impuls**\n\nλ = c/f = 3,00·10⁸ m/s / 6,24·10¹⁴ Hz ≈ 4,81·10⁻⁷ m (481 nm)\n\np = h/λ = 6,63·10⁻³⁴ J s / 4,81·10⁻⁷ m ≈ 1,38·10⁻²⁷ kg·m/s\n\nProbe: E/c = 4,14·10⁻¹⁹ J / 3,00·10⁸ m/s = 1,38·10⁻²⁷ kg·m/s, passt.\n\n**3. Photonenzahl**\n\nBei halber Frequenz hat jedes Photon wegen E = hf nur noch die halbe Energie (ca. 2,07·10⁻¹⁹ J). Die gesamte Lichtenergie ist E_ges = N·h·f und soll gleich bleiben, also muss sich die Photonenzahl N verdoppeln.",
+   "coach": [
+    "Alles richtig: $E \\approx 4{,}14\\cdot10^{-19}\\,\\mathrm{J} \\approx 2{,}59\\,\\mathrm{eV}$, $p \\approx 1{,}38\\cdot10^{-27}\\,\\mathrm{kg\\,m/s}$ und die doppelte Photonenzahl bei halber Frequenz. Deine Probe mit $p = E/c$ ist eine gute unabhängige Kontrolle, und die Verdopplung hast du sauber aus $E_\\text{ges} = N\\,h\\,f$ begründet.\n\nDamit ist **Energie und Impuls von Photonen** aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach wäre die Prüfungsaufgabe **„Was lässt sich aus den Einträgen des Lichtzählers schließen?“** dran.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du noch Fragen zu den Photonen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6c192d1d-5e53-5c23-9069-7224762d9138"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: **2 Karten** sind fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit der Prüfungsaufgabe **„Was lässt sich aus den Einträgen des Lichtzählers schließen?“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "physics-q3",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was lässt sich aus den Einträgen des Lichtzählers schließen?\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\nIm Museumslabor werden einzelne Nachweise und die Energie vollständig absorbierten Lichts aufgezeichnet. Für Licht im Vakuum gelten $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$, $h=6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}=4{,}14\\cdot10^{-15}\\,\\mathrm{eV\\,s}$ und $1\\,\\mathrm{eV}=1{,}60\\cdot10^{-19}\\,\\mathrm J$.\n\n**A.** Zu zwei Streifenbildern hinter je zwei Spalten fehlen die Beschriftungen „Photonen“ und „Elektronen“. Lassen sich die Beschriftungen anhand der folgenden Befunde zuordnen? In beiden Versuchen war immer nur ein Quantenobjekt unterwegs. Jeder Nachweis traf eine einzelne Stelle. Mit beiden Spalten blieben schmale Bereiche fast leer, in denen jeder Spalt für sich viele Treffer lieferte. Begründe dein Urteil mit dem einzelnen Treffer und mit dem Vergleich zwischen einem offenen Spalt und zwei offenen Spalten.\n\n**B.** Eine Energieanzeige für einfarbiges Licht lässt sich zwischen zwei Einheiten umschalten. Sie addiert zu jedem Messwert dieselbe unbekannte Energie. Bei $7$ absorbierten Photonen zeigt sie $24{,}7\\,\\mathrm{eV}$, bei $19$ Photonen derselben Farbe $9{,}136\\cdot10^{-18}\\,\\mathrm J$. Rekonstruiere aus diesen Anzeigen die Wellenlänge und den Impulsbetrag eines Photons. Weise die Einzelenergie in Elektronenvolt und Joule aus.\n\n**C.** Bei zwei getrennten Messungen treffen alle Photonen aus derselben Richtung auf eine vollständig absorbierende Fläche. Eine rote Quelle sendet bei $4{,}62\\cdot10^{14}\\,\\mathrm{Hz}$, eine blaue bei $6{,}60\\cdot10^{14}\\,\\mathrm{Hz}$. Die Fläche soll in beiden Versuchen insgesamt denselben Impulsbetrag aufnehmen. In welchem Verhältnis müssen die Photonenzahlen Rot zu Blau stehen? Begründe das Verhältnis aus den Einzelimpulsen. Nimmt die Fläche dann auch gleich viel Energie auf? Erkläre deine Antwort.\n\n**D.** Bei unveränderter Wellenlänge und beleuchteter Fläche nimmt dieselbe Fläche in einem zweiten Versuch in halber Zeit dieselbe Energie auf wie zuvor. „Der Strahl ist jetzt heller, weil jedes Photon mehr Energie trägt.“ Beurteile die Erklärung für die beobachtete Helligkeitsänderung. Gib an, um welchen Faktor sich die Zahl der absorbierten Photonen pro Sekunde geändert hat.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6c192d1d-5e53-5c23-9069-7224762d9138"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dfa53498-34f5-5326-9d94-87e7b528caf3"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\nNein, mit diesen Befunden lassen sich die Beschriftungen nicht zuordnen.\n\n- **Einzelner Treffer:** Jeder Nachweis trifft nur eine einzelne Stelle. Das gilt für Photonen und für Elektronen, beide werden einzeln und lokalisiert nachgewiesen.\n- **Ein Spalt gegen zwei Spalte:** Mit beiden Spalten bleiben Bereiche fast leer, die jeder Spalt allein gut trifft. Die Verteilung ist also nicht einfach die Summe der beiden Einzelverteilungen, sondern zeigt Interferenz. Da immer nur ein Quantenobjekt unterwegs war, kommt das nicht von Stößen der Objekte untereinander. Auch das zeigen Photonen und Elektronen gleichermaßen.\n\nBeide Befunde sind also beiden Sorten gemeinsam. Zum Unterscheiden bräuchte man zusätzliche Angaben, z. B. Spaltabstand, Schirmabstand und Streifenabstand zusammen mit Energie oder Impuls, oder die Art der Quelle.\n\n**Teil B**\n\nDie Anzeige ist E_Anz = N·E + E₀, mit E₀ als unbekanntem Zusatz.\n\nUmrechnen: 9,136·10⁻¹⁸ J / (1,60·10⁻¹⁹ J/eV) = 57,1 eV\n\n- 24,7 eV = 7E + E₀\n- 57,1 eV = 19E + E₀\n\nDie Differenz ergibt 12E = 32,4 eV, also **E = 2,70 eV = 4,32·10⁻¹⁹ J**.\n\nWellenlänge: λ = hc/E = (6,63·10⁻³⁴ J s · 3,00·10⁸ m/s) / 4,32·10⁻¹⁹ J ≈ **4,60·10⁻⁷ m = 460 nm**\n\nImpuls: p = E/c = 4,32·10⁻¹⁹ J / 3,00·10⁸ m/s = **1,44·10⁻²⁷ kg·m/s**\n\nProbe: E₀ = 24,7 eV − 7·2,70 eV = 5,8 eV, und 19·2,70 eV + 5,8 eV = 57,1 eV, passt. Auch h/λ ergibt 1,44·10⁻²⁷ kg·m/s.\n\n**Teil C**\n\nEinzelimpulse mit p = hf/c:\n\n- rot: p_r ≈ 1,02·10⁻²⁷ kg·m/s\n- blau: p_b ≈ 1,46·10⁻²⁷ kg·m/s\n\nAlle Photonen kommen aus derselben Richtung und werden absorbiert, deshalb addieren sich die Impulsbeträge. Aus N_r·p_r = N_b·p_b folgt\n\n**N_r / N_b = p_b / p_r = f_b / f_r = 6,60/4,62 = 10/7 ≈ 1,43**\n\nDie roten Photonen haben jeweils weniger Impuls, darum braucht man mehr davon.\n\nEnergie: Ja, die Fläche nimmt auch gleich viel Energie auf. Für jedes Photon gilt E = p·c, also ist E_ges = c·p_ges. Bei gleichem Gesamtimpuls ist auch die Gesamtenergie gleich. Anders gesagt: Rot hat 10/7-mal so viele Photonen mit je 7/10 der Energie.\n\n**Teil D**\n\nDie Erklärung ist falsch. Die Wellenlänge ist unverändert, also sind wegen E = hc/λ auch die Frequenz und die Energie jedes Photons unverändert.\n\nDieselbe Gesamtenergie bedeutet deshalb dieselbe Photonenzahl N, nur in der halben Zeit. Die Zahl der absorbierten Photonen pro Sekunde hat sich also **verdoppelt (Faktor 2)**. Der Strahl ist heller, weil pro Sekunde doppelt so viele Photonen auf dieselbe Fläche treffen, die Leistung pro Fläche ist also doppelt so groß.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Aufgabe damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Objektarten werden einzeln an einer Stelle nachgewiesen und bauen trotzdem Interferenz auf. Deshalb ist keine Zuordnung möglich. Die fast leeren Bereiche hast du mit der Summe der Einzelverteilungen verglichen. |\n| **B** | 3 / 3 | Den unbekannten Zusatz hast du durch Differenzbildung eliminiert: $E = 2{,}70\\,\\mathrm{eV} = 4{,}32\\cdot10^{-19}\\,\\mathrm J$, $\\lambda \\approx 460\\,\\mathrm{nm}$, $p \\approx 1{,}44\\cdot10^{-27}\\,\\mathrm{kg\\,m/s}$. |\n| **C** | 3 / 3 | $N_\\text{R}/N_\\text{B} = 10/7$ aus den Einzelimpulsen, und wegen $E = pc$ gleiche Gesamtenergie. |\n| **D** | 3 / 3 | Die Energie je Photon bleibt gleich, die Zahl der Photonen pro Sekunde verdoppelt sich. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt damit überein. Ein Gedanke daraus zu A: Der einzelne Treffer zeigt den Teilchenaspekt, verrät aber keine „gewellte Bahn“. Das Wellenverhalten zeigt sich erst in der Verteilung vieler Treffer.\n\nAls Nächstes käme **De-Broglie-Wellen**. Dort geht es darum, dass auch Teilchen wie Elektronen eine Wellenlänge haben.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfungsaufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+      "expectedStateVersion": 23,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c192d1d-5e53-5c23-9069-7224762d9138",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dfa53498-34f5-5326-9d94-87e7b528caf3"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: De-Broglie-Wellen\n\nIn einer Kristallsammlung liegt neben einem Kristall ein Bild vieler Elektronentreffer. **Manche Richtungen bleiben fast leer. Wie kann das sein, wenn Elektronen Teilchen sind?**\n\nDie **De-Broglie-Hypothese** ordnet jedem bewegten Teilchen mit dem Impulsbetrag $p$ eine Wellenlänge zu:\n\n$$\\lambda = \\frac{h}{p}$$\n\nFür Photonen kennst du diese Beziehung schon als $p = h/\\lambda$. Neu ist, dass sie auch für Teilchen mit Masse gilt.\n\nFür Elektronen, die aus der Ruhe mit der Spannung $U$ beschleunigt werden (verlustfrei und viel langsamer als Licht), gilt:\n\n$$eU = \\tfrac12 m_e v^2 = \\frac{p^2}{2m_e} \\quad\\Rightarrow\\quad p = \\sqrt{2 m_e e U}$$\n\n**Zum Einstieg:** Ein Elektron wird mit $U = 150\\,\\mathrm V$ beschleunigt.\n\n1. Wie groß ist seine De-Broglie-Wellenlänge?\n2. Woran könnte man an einem Kristall erkennen, dass es sich wie eine Welle verhält, obwohl jeder einzelne Treffer nur an einer Stelle erscheint?\n\nVerwende $m_e = 9{,}11\\cdot10^{-31}\\,\\mathrm{kg}$, $e = 1{,}60\\cdot10^{-19}\\,\\mathrm C$ und $h = 6{,}63\\cdot10^{-34}\\,\\mathrm{J\\,s}$.\n\nEine erste Idee reicht. Wenn du möchtest, erkläre ich dir vorher, wie Beugung und Gitter zusammenhängen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4245c54f-d609-41bc-9eff-e9ceeff4902f"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,806 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "89309a12-3379-5107-8036-38aad59dccd0",
+ "label": "conductors-and-insulators-between-charged-plates",
+ "title": "Leiter und Isolatoren zwischen geladenen Platten",
+ "taskId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+ "contentSha256": "sha256:25131339703fbed3a09c97f4331be667b8f410baa4da40707f7e3f1b8be958a9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendBuild": "1a5a82e9514c7519c83ef4feb0588ac853b56967",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3f75542b03e2aff41e8a8a3b36d7a4ad2257bf15ee2219a6b4c0abaa9d3a4906"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:1ef80958046cdd2a2dcf7458f1a54b5b6a1be7c03ca44ade261f459a37431818",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:279b6e5fe8c5d84aec56a6c0b98f39e4528b46e964dd848201bcad64d1549db5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:0f6fbe2970fc1b9c7cb1c0cfb7e3c00795dc532709b1069988e7ad06798a768d"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "gravitational-potential",
+   "the-resultant-force-due-to-several-point-charges",
+   "electric-potential-and-equipotential-lines",
+   "conductors-and-insulators-between-charged-plates",
+   "voltage-and-current-in-an-rc-circuit",
+   "deflecting-an-electron-beam",
+   "magnetic-fields-of-a-wire-and-a-coil",
+   "ions-in-a-mass-spectrometer",
+   "helical-paths-in-a-magnetic-field",
+   "measuring-magnetic-fields-using-the-hall-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-q1-lk/autopilot/walk-autopilot-transcript-107.json",
+   "finalSha256": "sha256:3ef4add5c31932646c6024f1717107ca555f4a4b0d734eda81532d0a3874e824",
+   "sha256": "sha256:c661410dec1ae8e83221815e0eec4a941443e97c8bf8190ec4a4df34d73c2481",
+   "bytes": 367672,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+   "chosenBy": "backend",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+     "completed": true,
+     "turn": 35,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+     "completed": true,
+     "turn": 40,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 36,
+   "conversation": 7,
+   "stoppedAtGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 37,
+   "newLearningSession": true,
+   "resumedAtGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:bbf7942b2c9a49ba94e08622ef05496e54a75248140a7c9fb53a92ffe49de188",
+    "rubricRevision": "sha256:07be78deb922fdb25d6be421542d28cc50d7120806e5a988e57c6c8e55551d7a",
+    "fingerprint": "sha256:2b8507a58e7062be581212475e58d27f2ab328f5ef40fbd6c2c10e2eb7d66b7b",
+    "passedAt": "2026-12-25T17:23:25.612179Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:bbf7942b2c9a49ba94e08622ef05496e54a75248140a7c9fb53a92ffe49de188",
+    "rubricRevision": "sha256:07be78deb922fdb25d6be421542d28cc50d7120806e5a988e57c6c8e55551d7a",
+    "fingerprint": "sha256:2b8507a58e7062be581212475e58d27f2ab328f5ef40fbd6c2c10e2eb7d66b7b",
+    "passedAt": "2026-12-25T17:23:25.612179Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+   "toTitle": "Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben",
+   "to": {
+    "block": "voltage-and-current-in-an-rc-circuit",
+    "unitId": "717d5e64-f9c5-5288-944d-e41628d4efc6"
+   },
+   "turn": 42,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 40,
+   "goalId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T17:21:11.877Z",
+   "endedAt": "2026-12-25T17:22:04.239Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T17:22:04.853Z",
+   "endedAt": "2026-12-25T17:23:31.360Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9fb1dd85-11b7-4a5a-b124-27fea8d1788e": "Influenz bei Leitern untersuchen",
+  "73b309ed-1aab-5778-8494-d9b65f5a352b": "Polarisation und Dielektrika deuten",
+  "f5e4fe11-fb26-5cfe-b542-0bb583137818": "Was verrät die Spannung über den Einsatz zwischen den Platten?",
+  "73d52175-f28e-5046-8193-9212da8d0ce9": "Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben",
+  "9122cc19-d19d-5672-ac44-1326180c00d0": "Was lässt sich aus dem Kontaktgitter zurückgewinnen?"
+ },
+ "cost": {
+  "coachUsd": 0.4912,
+  "learnerUsd": 0.1234,
+  "totalUsd": 0.6146
+ },
+ "startedAt": "2026-12-25T17:21:11.877Z",
+ "finishedAt": "2026-12-25T17:23:31.360Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nordostecke**\n\nNach Osten ändert sich die Anzeige pro 8 cm immer um −8 V, nach Norden um −4 V. Das passt zum homogenen Feld.\nDie Anzeige in der Nordostecke ist also 29 V − 8 V = **21 V** (Probe von unten: 25 V − 4 V = 21 V).\n\nDer Protokoll-Nullpunkt liegt zwischen 45 V und 37 V, also bei der Anzeige (45 + 37)/2 = 41 V, weil sich φ linear ändert.\nBezogen darauf ist φ_NO = 21 V − 41 V = **−20 V**.\n\n**B. Weg ohne Feldarbeit**\n\nKeine Arbeit auf jedem Teilstück heißt, der Weg liegt auf der Äquipotenziallinie mit 35 V.\n\n- Südrand: 35 V liegt zwischen 37 V und 29 V, ein Viertel des Abstands östlich der Mitte, also **10 cm vom Westrand**.\n- Nordrand: 35 V liegt zwischen 37 V und 29 V, ein Viertel des Abstands östlich der Westecke, also **2 cm vom Westrand**.\n\nDer Weg ist die **gerade Strecke** vom Südpunkt (10 cm) zum Nordpunkt (2 cm), 16 cm weiter nördlich.\nProbe in der mittleren Zeile: bei 6 cm ist φ = 41 V − 6 V = 35 V. Passt.\n\nBegründung: Im homogenen Feld sind Äquipotenziallinien gerade. Auf der Strecke ist überall Δφ = 0, also W = −q · Δφ = 0 auf jedem Teilstück. Das Feld steht senkrecht auf dem Weg.\n\n**C. Spannung von der Nordwestecke (NW) nach H**\n\nIn der Mitte des Nordrands zeigt Gerät 1 den Wert 29 V und Gerät 2 den Wert −13 V. Gerät 2 zeigt also immer 42 V weniger.\nNW auf Gerät 2: 37 V − 42 V = −5 V.\nU = φ_H − φ_NW = 2 V − (−5 V) = **+7 V**\nProbe mit Gerät 1: H hätte dort 44 V, und 44 V − 37 V = 7 V.\n\nDer Vorschlag 2 V − 37 V = −35 V ist **falsch**, weil die beiden Werte verschiedene Nullpunkte haben. Die Differenz ist nur dann eine Spannung, wenn beide Potenziale denselben Bezug haben.\n\n**D. Feldvergleich**\n\nGitter:\n- nach Osten: 8 V / 0,08 m = 100 V/m\n- nach Norden: 4 V / 0,08 m = 50 V/m\n- Betrag: √(100² + 50²) V/m ≈ **112 V/m**\n- Richtung: tan α = 50/100, also α ≈ **26,6° von Osten nach Norden**\n\nZeichnung: Der Pfeil beginnt am mittleren Kontakt und geht **4 Kästchen nach rechts und 2 Kästchen nach oben**. Er ist etwa 4,5 Kästchen lang.\n\nKreisanordnung: Im Mittel ist E = 4 V / 0,10 m = **40 V/m** auf dem radialen Weg. Das Feld zeigt radial von der 88-V-Linie zur 84-V-Linie.\n\nDie Notiz ist also **falsch**: Das Feld zwischen den Kreisen ist im Mittel schwächer als im Gitter (40 V/m gegenüber etwa 112 V/m). Die hohen Anzeigen sagen nichts über die Feldstärke, denn diese hängt davon ab, wie stark sich φ pro Strecke ändert. Die Höhe der Werte hängt außerdem vom Nullpunkt ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nBestanden hättest du ab 10 Punkten. **Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Nordostecke | 3/3 | 21 V Anzeige aus der gleichmäßigen Änderung, Protokoll-Nullpunkt bei 41 V, also **−20 V** |\n| **B** Weg ohne Feldarbeit | 3/3 | Gerade 35-V-Linie von 10 cm (Süd) nach 2 cm (Nord), mit Arbeit null auf jedem Teilstück |\n| **C** Spannung zum Kontakt H | 3/3 | **+7 V** über den gemeinsamen Kontakt; das direkte Subtrahieren hast du wegen der zwei Nullpunkte verworfen |\n| **D** Feldvergleich | 3/3 | Pfeil 4 Kästchen rechts und 2 hoch (≈ 112 V/m), im Vergleich zu 40 V/m im Mittel zwischen den Kreisen |\n\n**Zum Vergleich mit der Musterlösung**\n- In **C** addiert sie die beiden Teilspannungen: −8 V von der Nordwestecke zum gemeinsamen Kontakt und +15 V von dort nach H. Du hast stattdessen die Anzeigen auf einen gemeinsamen Bezug umgerechnet. Beides ist gleichwertig.\n- In **D** ergänzt sie, dass das Radialfeld zwischen den Kreisen nicht überall gleich stark ist. Die 40 V/m sind also nur ein Mittelwert, so wie du es auch formuliert hast.\n\nAls nächstes Thema kommt **„Influenz bei Leitern untersuchen“**: Was passiert mit den Ladungen in einem Metall, das in ein elektrisches Feld gebracht wird?\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9122cc19-d19d-5672-ac44-1326180c00d0",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Influenz bei Leitern untersuchen**\n\nDie Frage dahinter: Wie kann ein ungeladenes Stück Metall geladen werden, ohne eine Ladungsquelle zu berühren?\n\n**Der Versuch:** Zwischen zwei geladenen Platten (links die positive, rechts die negative) stehen zwei ungeladene Metallplättchen auf isolierenden Haltern. Sie stehen hintereinander in Feldrichtung und **berühren sich**, aber keine der Platten. Nun trennst du sie, **noch während sie im Feld sind**, und nimmst sie dann heraus.\n\n**Was vermutest du:** Welche Ladung trägt danach jedes Plättchen, und was passiert im Metall, damit es dazu kommt?\n\nEine erste Idee reicht, sie muss nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du schon an diesem Ziel gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "73b309ed-1aab-5778-8494-d9b65f5a352b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Im Metall verschieben sich die frei beweglichen Elektronen entgegen der Feldrichtung, also zur positiven Platte hin. Nach dem Trennen im Feld ist deshalb das Plättchen bei der positiven Platte (links) negativ geladen und das andere (rechts) gleich stark positiv.",
+   "coach": [
+    "**Richtig, und gut begründet.** Die Elektronen sind negativ und werden deshalb entgegen der Feldrichtung getrieben. Sie wandern über die Kontaktstelle ins linke Plättchen und fehlen dann rechts. Da zusammen nichts dazukommt oder verloren geht, sind beide Ladungen gleich groß.\n\nJetzt eine neue Situation, die du allein lösen kannst:\n\n**Der Kontakt bleibt geschlossen**\n\nZwei zunächst neutrale, isoliert gehaltene Metallstücke liegen in Kontakt hintereinander im Feld. Die positive Platte steht links. **Während die Stücke einander noch berühren, wird die Polung umgekehrt.** Erst nach dem neuen Gleichgewicht werden die Stücke getrennt und entfernt.\n\n1. Welche Vorzeichen bleiben links und rechts?\n2. Welchen Weg nehmen die Elektronen bei der Umkehr?\n3. Wie sehen die Feldlinien kurz vor dem Trennen aus, und zwar im Metall und an beiden Außenflächen? Beschreibe das in Worten oder schick ein Foto einer Skizze."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorzeichen:** Nach dem Umpolen steht die positive Platte rechts, das Feld zeigt also nach links. Die Elektronen werden entgegen der Feldrichtung getrieben, also nach rechts. Damit bleibt **links positiv** und **rechts negativ**, beide gleich groß (±Q), weil die Stücke zusammen neutral waren.\n\n**2. Weg der Elektronen:** Vor dem Umpolen war links −Q und rechts +Q. Beim Umpolen fließen Elektronen aus dem linken Stück durch die Kontaktstelle ins rechte. Es muss Ladung vom Betrag 2Q hinüber: Q, um den alten Zustand auszugleichen, und noch einmal Q für die neue Verteilung. Über die Platten oder durch die Luft geht nichts.\n\n**3. Feldlinien kurz vor dem Trennen:**\n- **Im Metall** (auch an der Kontaktstelle) gibt es keine Feldlinien, dort ist E = 0. Sonst würden die Elektronen noch weiter verschoben, es wäre also noch kein Gleichgewicht.\n- **Rechte Außenfläche:** Die Linien kommen von der positiven Platte rechts und enden senkrecht auf der negativ geladenen Fläche. Die Pfeile zeigen nach links.\n- **Linke Außenfläche:** Die Linien starten senkrecht auf der positiv geladenen Fläche und laufen zur negativen Platte links. Die Pfeile zeigen auch hier nach links.\n- In der Nähe der Kanten sind die Linien gebogen, treffen aber immer senkrecht auf das Metall.\n\nKurze Kontrolle: Das Feld der verschobenen Ladungen zeigt im Metall von links (+) nach rechts (−). Es ist dem äußeren Feld entgegengerichtet und kann es deshalb aufheben, das passt.",
+   "coach": [
+    "**Alles richtig.** Besonders stark sind die 2Q, die durch die Kontaktstelle fließen müssen, und deine Kontrolle mit dem Gegenfeld. Vorzeichen, Elektronenweg und Feldbild passen zusammen.\n\nDie Erklärung und das Feldbild hast du gezeigt. Offen ist noch, den **Versuch selbst** zu beschreiben, denn bisher habe ich den Aufbau vorgegeben.\n\n**Deine Aufgabe:** Du willst jemandem, der an Influenz zweifelt, experimentell zeigen, dass sich im Metall Ladungen verschieben. Beschreibe deinen Versuch:\n\n1. Was brauchst du, und in welcher Reihenfolge gehst du vor?\n2. Wie weist du nach, welches **Vorzeichen** jedes Metallstück trägt, und was beobachtest du dabei?\n3. Welchen Kontrollversuch mit anderer Reihenfolge würdest du machen, welches Ergebnis erwartest du und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Material und Ablauf**\n\nIch brauche zwei Metallplatten mit Hochspannungsquelle (in der Schule, unter Aufsicht der Lehrkraft), zwei gleiche Metallplättchen an isolierenden Griffen, ein Elektroskop, einen PVC-Stab und ein Wolltuch.\n\n1. Beide Plättchen durch Berühren mit einem geerdeten Leiter entladen und am Elektroskop prüfen: kein Ausschlag.\n2. Platten aufladen.\n3. Die Plättchen nur an den Isoliergriffen ins Feld halten, hintereinander in Feldrichtung, sodass sie sich berühren, aber keine Platte.\n4. **Im Feld** trennen.\n5. Einzeln herausnehmen, ohne die Platten zu berühren.\n\n**2. Vorzeichen nachweisen**\n\nIch reibe den PVC-Stab mit Wolle, er wird negativ. Damit lade ich das Elektroskop negativ auf, sodass es schon etwas ausschlägt. Dann berühre ich es mit einem Plättchen. Vor dem zweiten Plättchen entlade ich das Elektroskop und lade es genauso neu auf.\n\n- Plättchen von der Seite der positiven Platte: Der Ausschlag **wird größer**, also ist es negativ.\n- Plättchen von der Seite der negativen Platte: Der Ausschlag **wird kleiner** (er kann auch auf null gehen und wieder ansteigen), also ist es positiv.\n\nZusatz: In einem neuen Durchgang halte ich die beiden geladenen Plättchen außerhalb des Feldes wieder aneinander. Danach zeigt keines mehr einen Ausschlag. Die Ladungen waren also gleich groß und entgegengesetzt.\n\n**3. Kontrollversuch**\n\nAlles wie oben, aber ich nehme die Plättchen **zuerst gemeinsam, noch in Kontakt,** aus dem Feld und trenne sie **erst danach**.\n\nErwartung: Beide sind neutral, das Elektroskop ändert seinen Ausschlag praktisch nicht. Außerhalb des Feldes gibt es nichts mehr, was die Elektronen verschoben hält. Sie fließen durch die Kontaktstelle zurück, bevor ich trenne.\n\nDas zeigt dem Zweifler, dass die Ladung nicht durch die Halter oder durch Berühren der Platten auf die Stücke gekommen ist, denn das Material und die Handgriffe sind gleich. Nur die Reihenfolge ist anders. Die Ladungen waren also im Metall schon vorhanden und wurden nur verschoben.",
+   "coach": [
+    "**Sehr gut gelöst.** Nach meiner Einschätzung beherrschst du **„Influenz bei Leitern untersuchen“**, und das ist jetzt gespeichert.\n\n- **Versuch:** Dein Ablauf ist sauber, vor allem die Prüfung auf Neutralität am Anfang und das Trennen im Feld.\n- **Vorzeichennachweis:** Mit dem negativ vorgeladenen Elektroskop unterscheidest du beide Vorzeichen, denn der Ausschlag wird größer oder kleiner.\n- **Kontrollversuch:** Du änderst nur die Reihenfolge und zeigst damit, dass die Ladungen im Metall verschoben werden.\n\n**Ein Feinschliff:** Auch ein neutrales Plättchen nimmt vom vorgeladenen Elektroskop etwas Ladung auf, der Ausschlag sinkt also leicht. Im Kontrollversuch ist der Nachweis deshalb klarer, wenn du die Plättchen an ein **ungeladenes** Elektroskop hältst: Es schlägt nicht aus.\n\nAls Nächstes käme **„Polarisation und Dielektrika deuten“**: Was passiert, wenn statt Metall ein Isolator zwischen den Platten steckt, in dem die Elektronen nicht frei wandern können?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Influenz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. Die Influenz bei Leitern ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Weihnachtstage und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Polarisation und Dielektrika deuten\n\nEs geht darum, was passiert, wenn zwischen die Platten eines Kondensators ein Nichtleiter kommt, obwohl durch ihn kein Strom fließen kann.\n\n**Zum Einstieg ein Gedankenexperiment:** Ein Plattenkondensator (zwei große parallele Platten, dazwischen Vakuum) wird geladen und dann **von der Spannungsquelle getrennt**. Danach schiebst du eine Kunststoffplatte hinein, die den Spalt ganz ausfüllt.\n\nWas passiert deiner Vermutung nach mit der **Spannung** zwischen den Platten: Steigt sie, sinkt sie oder bleibt sie gleich? Und was könnte dabei in den Molekülen des Kunststoffs geschehen?\n\nEine Vermutung mit kurzer Begründung genügt, sie muss noch nicht stimmen. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es zuerst an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "73d52175-f28e-5046-8193-9212da8d0ce9"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Spannung sinkt. Die Ladung bleibt ja gleich, weil der Kondensator abgetrennt ist, und die Moleküle im Kunststoff richten sich wahrscheinlich im Feld aus (oder verschieben ihre Ladungen ein bisschen), sodass ein Gegenfeld entsteht, das das Feld zwischen den Platten schwächt.",
+   "coach": [
+    "**Deine Vermutung stimmt, und die Begründung trägt:** Die Ladung auf den Platten kann nicht abfließen, die Polarisation erzeugt ein Gegenfeld, und das Feld im Kunststoff wird schwächer. Beide Mechanismen, die du nennst, gibt es: Vorhandene Dipole richten sich aus, und in Molekülen verschieben sich die Ladungsschwerpunkte.\n\nErgänzen muss man nur den letzten Schritt: Bei gleichem Plattenabstand $d$ gilt $U = E \\cdot d$, mit dem Feld sinkt also auch die Spannung. Wie stark, hängt vom Material ab. Das beschreibt die **relative Permittivität** $\\varepsilon_r$: Ein Isolator, der den Spalt ganz ausfüllt, vergrößert die Kapazität von $C_0$ (Vakuum) auf $C = \\varepsilon_r \\cdot C_0$.\n\n**Jetzt bist du dran:**\n\n> **Die Füllung wird herausgezogen**\n> Ein linearer Isolator füllt den Spalt eines idealen Plattenkondensators vollständig. An der Quelle mit $26\\,\\mathrm V$ trägt die positive Platte $6{,}24\\,\\mathrm{nC}$. Nach dem Abtrennen der Quelle und dem vollständigen Entfernen der Füllung beträgt die Spannung $78\\,\\mathrm V$.\n>\n> 1. Ermittle die beiden Kapazitäten und die relative Permittivität.\n> 2. Wie viel Ladung verlässt die positive Platte stattdessen, wenn die Quelle beim Herausziehen angeschlossen bleibt? Begründe.\n\n**Und eine Zusatzfrage zum Bild im Inneren:** Solange der Isolator noch drinsteckt, welches Vorzeichen hat die gebundene Ladung auf seiner Seite zur positiven Platte, und warum bleibt im Inneren des Isolators keine solche Überschussladung übrig?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kapazitäten und εr**\n\nMit Füllung: C = Q/U = 6,24 nC / 26 V = 0,240 nF = 240 pF\n\nNach dem Abtrennen bleibt Q = 6,24 nC auf der Platte, auch beim Herausziehen. Also ist ohne Füllung:\nC₀ = 6,24 nC / 78 V = 0,080 nF = 80 pF\n\nεr = C/C₀ = 240 pF / 80 pF = 3\n\nProbe: Die Spannung steigt von 26 V auf 78 V, also auf das Dreifache. Das passt.\n\n**2. Quelle bleibt angeschlossen**\n\nJetzt bleibt U = 26 V fest, und die Kapazität sinkt auf C₀. Die neue Ladung ist:\nQ' = C₀ · U = 80 pF · 26 V = 2,08 nC\n\nVon der positiven Platte fließen also ΔQ = 6,24 nC − 2,08 nC = 4,16 nC ab, zurück in die Quelle.\n\nBegründung: Ohne Füllung gibt es kein Gegenfeld der Polarisation mehr. Damit bei gleichem d und gleichem U das Feld E = U/d gleich bleibt, braucht es weniger Ladung auf den Platten.\n\n**Zusatzfrage**\n\nAuf der Seite zur positiven Platte ist die gebundene Ladung **negativ**, weil die negativen Enden der Dipole dorthin gezogen werden.\n\nIm Inneren liegt neben dem positiven Ende eines Dipols immer das negative Ende des nächsten. Bei gleichmäßiger Polarisation heben sich diese im Mittel auf. Nur an den beiden Oberflächen fehlt der Nachbar, deshalb bleibt dort Ladung übrig.",
+   "coach": [
+    "**Alles richtig**, beide Rechnungen und beide Begründungen. Gut ist auch, dass du bei Teil 2 sauber getrennt hast: Beim abgetrennten Kondensator bleibt $Q$ fest, an der Quelle bleibt $U$ fest.\n\nZwei Dinge fehlen noch für dieses Lernziel: die Kapazität aus den Abmessungen berechnen und den Unterschied zwischen Isolator und Metall deuten.\n\n> **Kunststoff oder Metall?**\n> Ein Plattenkondensator im Vakuum hat die Plattenfläche $A = 0{,}050\\,\\mathrm{m^2}$ und den Plattenabstand $d = 5{,}0\\,\\mathrm{mm}$. Er wird auf $60\\,\\mathrm V$ geladen und dann von der Quelle getrennt. Es gilt $\\varepsilon_0 \\approx 8{,}85\\cdot10^{-12}\\,\\mathrm{F/m}$.\n>\n> 1. Nun füllt ein Isolator mit $\\varepsilon_r = 2{,}5$ den Spalt vollständig. Berechne die Kapazität vorher und nachher sowie die neue Spannung.\n> 2. Stattdessen wird in den ursprünglichen Vakuumkondensator eine **neutrale Metallplatte** von $2{,}0\\,\\mathrm{mm}$ Dicke geschoben. Sie ist parallel zu den Platten, überdeckt die ganze Fläche und berührt keine von beiden. Wie groß ist jetzt die Spannung? Erkläre, was im Metall und in den beiden Lücken mit dem Feld passiert und worin der Unterschied zum Isolator besteht.\n\nTeil 2 darfst du erst einmal selbst durchdenken. Wenn du an einer Stelle hängst, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Isolator**\n\nC₀ = ε₀ · A/d = 8,85·10⁻¹² F/m · 0,050 m² / 0,0050 m = 8,85·10⁻¹¹ F ≈ 89 pF\n\nC = εr · C₀ = 2,5 · 88,5 pF ≈ 221 pF\n\nDie Ladung bleibt gleich, also ist U = U₀/εr = 60 V / 2,5 = **24 V**.\n\n**2. Metallplatte**\n\nIm Metall sind Elektronen frei beweglich. Sie verschieben sich so lange, bis das Feld im Inneren **null** ist. Auf der Seite zur positiven Platte sammelt sich negative Influenzladung, auf der anderen Seite positive. Insgesamt bleibt das Metall neutral.\n\nIn den Lücken ändert sich das Feld nicht, weil die Ladung Q auf den Platten gleich bleibt:\nE = 60 V / 0,0050 m = 12 000 V/m\n\nSpannung fällt nur noch in den Lücken ab. Zusammen sind sie 5,0 mm − 2,0 mm = 3,0 mm breit:\nU = 12 000 V/m · 0,0030 m = **36 V**\n\nProbe: Die Kapazität wäre ε₀A/(3,0 mm) = 147,5 pF. Mit Q = 88,5 pF · 60 V = 5,31 nC ergibt sich U = 5,31 nC / 147,5 pF = 36 V. Das passt. Wo die Platte in den Lücken liegt, ist dafür egal, nur die Summe der Lücken zählt.\n\n**Unterschied zum Isolator:** Im Isolator sind die Ladungen gebunden und können sich nur ein wenig verschieben oder drehen. Das Gegenfeld schwächt das Feld deshalb nur teilweise, hier auf 1/2,5. Im Metall wandern die Ladungen frei, bis das Gegenfeld das äußere Feld im Inneren vollständig aufhebt.",
+   "coach": [
+    "**Sehr gut gelöst. „Polarisation und Dielektrika deuten“ ist damit gemeistert und gespeichert.**\n\n- **Kapazitäten:** Du hast $C$ aus den Abmessungen ebenso sicher berechnet wie aus Ladung und Spannung und daraus $\\varepsilon_r$ bestimmt.\n- **Randbedingungen:** Du hast richtig unterschieden, ob die Ladung (abgetrennt) oder die Spannung (angeschlossen) fest bleibt.\n- **Isolator und Metall:** Gebundene Ladungen schwächen das Feld nur teilweise, frei bewegliche heben es im Metall ganz auf. Die 36 V mit den 3,0 mm Restlücke stimmen.\n\nEine Kleinigkeit zur Schreibweise: Runde erst am Ende und bleib bei sinnvollen Stellen, etwa $C_0 \\approx 89\\,\\mathrm{pF}$ und $C \\approx 2{,}2\\cdot10^2\\,\\mathrm{pF}$.\n\nAls Nächstes steht die Prüfungsaufgabe **„Was verrät die Spannung über den Einsatz zwischen den Platten?“** an (15 Punkte). Du bearbeitest sie ohne Hilfen und gibst alle Teile zusammen ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73b309ed-1aab-5778-8494-d9b65f5a352b",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was verrät die Spannung über den Einsatz zwischen den Platten?\n\nDas ist eine Prüfungsaufgabe mit maximal **15 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Rückmeldung gibt es erst danach.\n\n---\n\nFür eine Unterrichtssammlung werden Einsätze zwischen großen parallelen Platten (links positiv, rechts negativ) im elektrostatischen Gleichgewicht verglichen, mit Vakuum in den Lücken und ohne Randfelder oder Ladungsverluste.\n\n**A.** Zwei anfangs neutrale Aluminiumstücke berühren einander hintereinander in Feldrichtung auf isolierenden Haltern. Nach dem Versuch, fern vom Plattenfeld, stößt das Stück mit der Kerbe ein negativ geladenes Vergleichskügelchen ab. Wo lag das gekerbte Stück, und in welcher Reihenfolge wurden die Stücke getrennt und aus dem Feld genommen? Begründe mit dem Elektronenweg. Beim Herausnehmen blieb die Polung unverändert, und kein Stück berührte eine Platte.\n\n**B.** Jetzt steht ein einziger neutraler Metallblock parallel zu den Platten. Er überdeckt die ganze Fläche, ohne eine Platte zu berühren. Die linke Vakuumlücke ist schmaler als die rechte. Beschreibe das Feldlinienbild quer durch beide Lücken und den Block, einschließlich Richtung und relativer Liniendichte. Prüfe mit einer Begründung aus der Ladungsverteilung die Behauptung, die Linien drängten sich in der schmalen Lücke stärker.\n\n**C.** Statt des Metalls füllt ein neutraler, homogener linearer Isolator den ganzen Spalt des zuvor geladenen und abgetrennten Kondensators. Seine markierte Fläche berührt zuerst die Plusplatte. In einem zweiten Durchgang setzt man den Isolator umgedreht ein. Ein Schüler erwartet vom neutralen Einsatz in beiden Fällen keinen Feldbeitrag. Prüfe das anhand des Vorzeichens auf der markierten Fläche in beiden Durchgängen und vergleiche das innere Feld mit dem im Metall.\n\n**D.** Für einen Vergleich hält man die freie Plattenladung fest. Beim Abstand $6{,}6\\,\\mathrm{mm}$ liest man leer $99\\,\\mathrm V$, mit vollständig füllendem Isolator $33\\,\\mathrm V$. Dann entfernt man den Isolator und vergrößert den Abstand auf $9{,}4\\,\\mathrm{mm}$. Wie dick muss ein neutraler Metallblock sein, damit wieder die Spannung des gefüllten Spalts entsteht? Begründe, welche Strecken zur Spannung beitragen. Der Block überdeckt die Fläche und berührt keine Platte.\n\n**E.** Im letzten Versuch bleibt der zunächst leere Kondensator an einer idealen Quelle mit konstanter Spannung. Der Abstand wird verdoppelt, und derselbe Isolator aus D füllt den neuen Spalt vollständig. Anfangs betrug die freie Ladung der Plusplatte $18\\,\\mathrm{nC}$. Welche Ladung kommt über den Anschluss hinzu oder fließt ab? Jemand will das Endfeld dadurch finden, dass er das Anfangsfeld durch die relative Permittivität teilt. Prüfe den Ansatz für diesen Versuch und gib an, wie groß das Endfeld im Verhältnis zum Anfangsfeld ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Aluminiumstücke**\n\nDas Feld zeigt von links (+) nach rechts (−). Die Elektronen sind negativ und wandern deshalb **gegen die Feldrichtung nach links**, über die Berührstelle vom rechten ins linke Stück. Das linke Stück wird dadurch negativ, das rechte positiv.\n\nDas gekerbte Stück stößt ein negatives Kügelchen ab, ist also negativ. Es **lag links, auf der Seite der Plusplatte**.\n\nReihenfolge: **zuerst im Feld trennen, dann herausnehmen.** Nach dem Trennen können die Elektronen nicht mehr zurück. Würde man beide Stücke noch in Berührung herausnehmen, flössen die Elektronen ohne äußeres Feld zurück, und beide wären neutral.\n\n**B. Metallblock**\n\n- Linke Lücke: Die Linien starten auf der Plusplatte, verlaufen parallel und gleichmäßig nach rechts und enden auf der negativen Influenzladung der linken Blockfläche.\n- Im Block: keine Feldlinien, E = 0.\n- Rechte Lücke: Die Linien starten auf der positiven Influenzladung der rechten Blockfläche und verlaufen nach rechts zur Minusplatte.\n- Die Liniendichte ist **in beiden Lücken gleich**.\n\nDie Behauptung ist also falsch. Damit das Feld im Block null ist, trägt die linke Blockfläche −Q und, weil der Block neutral ist, die rechte +Q. Beide Lücken liegen damit zwischen Ladungen vom Betrag Q auf gleicher Fläche A, also gilt in beiden E = Q/(ε₀·A). Die Breite kommt darin nicht vor. Nur die Spannung U = E·s ist in der schmalen Lücke kleiner.\n\n**C. Isolator**\n\n- 1. Durchgang: Die markierte Fläche liegt an der Plusplatte und trägt **negative** gebundene Ladung.\n- 2. Durchgang (umgedreht): Die markierte Fläche liegt an der Minusplatte und trägt **positive** gebundene Ladung.\n\nDas Vorzeichen hängt also von der Lage im Feld ab und nicht von der Fläche selbst. Der Schüler liegt falsch: Der Einsatz ist zwar insgesamt neutral, aber die positiven und negativen Oberflächenladungen sitzen räumlich getrennt. Sie erzeugen in beiden Durchgängen ein Gegenfeld, das dem Plattenfeld entgegengerichtet ist.\n\nIm Isolator wird das Feld dadurch nur geschwächt (E = E₀/εᵣ, gleiche Richtung wie vorher), weil die Ladungen gebunden sind. Im Metall sind die Elektronen frei, und das Feld wird genau null.\n\n**D. Dicke des Metallblocks**\n\nDie freie Ladung ist fest, also ist das Feld in Vakuum immer\nE₀ = 99 V / 6,6 mm = 15 V/mm.\n\nIm Metall ist E = 0, deshalb tragen nur die Vakuumlücken zur Spannung bei. Ihre Gesamtbreite ist d − t:\n\n15 V/mm · (9,4 mm − t) = 33 V\n9,4 mm − t = 2,2 mm\n**t = 7,2 mm**\n\nProbe: Ohne Block wären es 15 · 9,4 = 141 V, mit Block 15 · 2,2 = 33 V. Das passt.\n\n**E. An der Quelle**\n\nAus D: εᵣ = 99 V / 33 V = 3.\n\nC_neu = εᵣ·ε₀·A/(2d) = 3/2 · C₀\n\nDa U fest ist: Q_neu = 1,5 · 18 nC = 27 nC.\nEs **fließen 9 nC zusätzlich auf die Plusplatte**.\n\nFeld: E_neu = U/(2d) = **E₀/2**\n\nDer Ansatz E₀/εᵣ = E₀/3 ist hier falsch. Er gilt, wenn die freie Ladung und damit das Feld der Plattenladungen fest bleibt. Hier hält die Quelle die Spannung fest und liefert Ladung nach. Das Feld folgt allein aus U und dem Abstand.\n\nKontrolle: Die Ladung steigt auf das 1,5-Fache, und 1,5 · E₀/3 = E₀/2. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**15 von 15 Punkten, bestanden.** In meiner Bewertung ist die Prüfung damit gemeistert, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Aluminiumstücke | 3/3 | Elektronenweg, Lage an der Plusplatte und Trennen *im* Feld, samt Begründung, warum die andere Reihenfolge scheitert |\n| **B** Metallblock | 3/3 | Richtiges Feldlinienbild und Widerlegung der Behauptung: ±Q auf den Blockflächen, die Breite geht in E nicht ein |\n| **C** Isolator | 3/3 | Vorzeichenwechsel beim Umdrehen, Gegenfeld trotz Neutralität, sauberer Vergleich mit dem Metall |\n| **D** Metalldicke | 3/3 | Nur die Vakuumstrecken tragen zur Spannung bei, t = 7,2 mm |\n| **E** An der Quelle | 3/3 | 9 nC fließen zu, E_neu = E₀/2, und du hast erklärt, warum E₀/εᵣ hier nicht gilt |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt in allen Teilen mit ihr überein. Zwei Feinheiten daraus:\n\n- **Zu B:** Die Gleichheit der Felder kann man auch so begründen: Außerhalb des Blocks heben sich die Feldbeiträge von −Q und +Q auf seinen beiden Flächen auf. Es bleibt überall nur das Feld der Plattenladungen.\n- **Zu E:** „9 nC fließen auf die Plusplatte“ meint die Nettoladung +9 nC. Tatsächlich bewegen sich Elektronen, und zwar von der Plusplatte weg.\n\nAls Nächstes folgt **„Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+      "expectedStateVersion": 29,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f5e4fe11-fb26-5cfe-b542-0bb583137818",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73d52175-f28e-5046-8193-9212da8d0ce9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 15.7
+   }
+  }
+ ]
+}
