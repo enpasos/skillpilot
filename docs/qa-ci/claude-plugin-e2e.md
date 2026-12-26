@@ -392,7 +392,9 @@ Every evidence file states that layer and
     of the first term, also what the course assumes from earlier grades and
     other subjects, and set no learning focus. The chat plays that closing
     task, its grading, the way on and the first goal of the next term. In the
-    advanced course the extensions follow Q3, so `Q3-frei` is a seam too.
+    advanced course the extensions follow Q3, so `Q3-frei` is a seam too. The
+    papers of Q4 stand between them on the map, so the learner of this seam
+    has already passed them.
   - *The complete paper at the end* (`--part exam`). The learner has passed the
     whole course and chooses the tasks as the paper of the course file allows
     (`papers`). It hands in each task once and complete.

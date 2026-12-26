@@ -254,8 +254,9 @@ export function choosePart(file, { part, level }) {
   const known = [...terms.slice(1).map((term, index) => `${terms[index]}-${term}`), EXAM_PART]
   assert.ok(known.includes(part), `Unknown part ${part}; known: ${known.join(', ')}`)
   const [from, to = null] = part === EXAM_PART ? [terms.at(-1)] : part.split('-')
-  // Q4 holds the papers themselves; the extensions without a fixed half-year (`frei`) come before it.
-  const passed = term => term !== 'Q4' && TERMS.indexOf(term) <= TERMS.indexOf(from)
+  // Q4 holds the papers themselves, so they are open before the paper. On the map the extensions without a fixed half-year (`frei`)
+  // follow them: whoever goes on into the extensions has passed them too, otherwise the way leads into the papers first.
+  const passed = term => term === 'Q4' ? to === 'frei' : TERMS.indexOf(term) <= TERMS.indexOf(from)
   const before = blocks.filter(block => passed(block.term))
   return {
     name: `${whole.key}-${part.toLowerCase()}`, variant: whole.variant, part, whole: whole.key, from, to,
