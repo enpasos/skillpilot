@@ -41,7 +41,7 @@ type MapProps = {
   headingMode?: 'standard' | 'context'
   rootLabel?: string
   /** A sentence above the top level that says what the visitor sees there. */
-  rootNote?: string
+  rootNote?: { text: string; others: readonly { title: string; path: string }[] }
   learnerProgress?: Record<string, LearningEntryProgress>
   activeGoalId?: string | null
   /** The learner's focus region of an entry (goal-marks.md, section 5); absent, the map shows no region. */
@@ -576,7 +576,8 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         {headingMode === 'standard' && <div className="lum-map-summary"><h1>{scopeTitle}</h1>
           <span>{visibleIds.length} Bereiche · {activeLayout?.edges.length ?? '…'} Verbindungen</span>
         </div>}
-        {nav.scopeId === fixture.rootId && rootNote && <p className="lum-question" data-testid="learning-map-root-note">{rootNote}</p>}
+        {nav.scopeId === fixture.rootId && rootNote && <p className="lum-question" data-testid="learning-map-root-note">{rootNote.text}
+          {rootNote.others.length > 0 && <span className="lum-other-maps">{rootNote.others.map(({ title, path }) => <a key={path} href={path}>{title}</a>)}</span>}</p>}
         {questionShown && scope.question && <p className={`lum-question${belowTop ? ' lum-question--below-top' : ''}`} data-testid="learning-map-question">
           <strong>{label('Die große Frage:', 'The big question:')}</strong> <MathText text={scope.question} /></p>}
         <div ref={mapSurface} tabIndex={-1} className={`lum-flow lum-flow--${nav.phase}`}

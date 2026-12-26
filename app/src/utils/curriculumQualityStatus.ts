@@ -13,6 +13,15 @@ export interface BuildingBlockProgress {
   blocks: number
   awardedBlocks: number
 }
+/** The courses of a school subject: the lower stage, the basic and the advanced course. */
+export const schoolCourses = ['seki', 'gk', 'lk'] as const
+export type SchoolCourse = typeof schoolCourses[number]
+/** A course starts from the level of its subject and reaches M8 and M9 on its own. */
+export interface SchoolCourseQuality {
+  course: SchoolCourse
+  level: 'M0' | CourseQualityMaturityLevel
+  buildingBlocks: BuildingBlockProgress | null
+}
 export interface CourseQualityProfile {
   profileId: 'unit-course-v1'
   scope: 'full' | 'partial'
@@ -79,6 +88,17 @@ export const getBuildingBlockProgress = (value: unknown): BuildingBlockProgress 
     && typeof awardedBlocks === 'number' && Number.isSafeInteger(awardedBlocks) && awardedBlocks >= 0
     && awardedBlocks <= blocks ? { blocks, awardedBlocks } : null
 }
+/** The courses the server reports for a school subject; an unknown course or level leaves all of them out. */
+export const getSchoolCourseQualities = (value: unknown): SchoolCourseQuality[] => {
+  if (!Array.isArray(value)) return []
+  const rows = value.map(({ course, level, buildingBlocks }: Record<string, unknown>) => ({
+    course: course as SchoolCourse, level: level as SchoolCourseQuality['level'], buildingBlocks: getBuildingBlockProgress(buildingBlocks) }))
+  return rows.every(({ course, level }) => schoolCourses.includes(course) && (level === 'M0' || courseQualityMaturityLevels.includes(level)))
+    && new Set(rows.map(({ course }) => course)).size === rows.length ? rows : []
+}
+/** A subject stands at the lowest level of its courses. */
+export const getSubjectLevel = (maturity: string | null | undefined, courses: readonly SchoolCourseQuality[]) =>
+  courses.length ? courses.map(({ level }) => level).sort()[0] : maturity
 /** Only an explicit, complete server profile selects the course ladder. */
 export const getCourseQualityProfile = (
   candidate: { curriculumId?: string; courseQualityProfile?: unknown } | null | undefined,

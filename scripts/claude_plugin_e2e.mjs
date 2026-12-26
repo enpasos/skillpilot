@@ -66,6 +66,12 @@ export function validateConfig(config) {
   return config
 }
 
+/** Several working copies on one computer each run their own test backend: SKILLPILOT_E2E_PORT replaces the configured port. */
+export function withChosenPort(config, environment = process.env) {
+  const port = environment.SKILLPILOT_E2E_PORT
+  return port ? { ...config, backend: { ...config.backend, port: Number(port) } } : config
+}
+
 export function compareVersions(left, right) {
   const a = left.split('.').map(Number)
   const b = right.split('.').map(Number)
@@ -702,7 +708,7 @@ function gitOutput(args) {
 }
 
 export function checkedSources() {
-  const config = validateConfig(readJson(resolve(root, CONFIG)))
+  const config = validateConfig(withChosenPort(readJson(resolve(root, CONFIG))))
   const suite = readJson(resolve(root, SUITE))
   const problems = validateSuite(suite)
   assert.deepEqual(problems, [], `Scenario suite is invalid: ${problems.join(' ')}`)
@@ -759,6 +765,8 @@ async function backendStart(config) {
     [`${prefix}.signing-secret`]: token(),
     [`${prefix}.capability-secret`]: token(),
     [`${prefix}.max-oauth-requests-per-caller-per-minute`]: 300,
+    // The way through a whole course (scripts/claude_course_route.mjs) asks for a few hundred calls per minute without a model.
+    [`${prefix}.max-tool-calls-per-connection-per-minute`]: 600,
     [`${prefix}.oauth.client-authentication-mode`]: 'claude-custom-confidential',
     [`${prefix}.oauth.client-id`]: state.clientId,
     [`${prefix}.oauth.client-secret`]: state.clientSecret,
@@ -788,12 +796,19 @@ async function backendStart(config) {
   console.log(`Test backend ready: ${connector.serverInfo?.name} ${connector.serverInfo?.version}, ${connector.modelTools.length} model tools; recorded tool inputs ${differing.length ? `DIFFER for ${differing.join(', ')}` : 'equal the connector'}.`)
 }
 
+/** The port to stop: only a backend this working copy started, on the port it was started with. */
+export function portToStop(state, config, listening) {
+  assert.ok(state || !listening(config.backend.port), `Port ${config.backend.port} belongs to a program this working copy did not start`)
+  return state?.port ?? config.backend.port
+}
+
 async function backendStop(config) {
   const state = existsSync(statePath()) ? readJson(statePath()) : null
-  const pids = [listenerPid(config.backend.port), state?.gradlePid].filter(pid => Number.isSafeInteger(pid) && pid > 1)
+  const port = portToStop(state, config, listenerPid)
+  const pids = [listenerPid(port), state?.gradlePid].filter(pid => Number.isSafeInteger(pid) && pid > 1)
   for (const pid of pids) { try { process.kill(pid, 'SIGTERM') } catch { /* already gone */ } }
-  for (let attempt = 0; attempt < 30 && listenerPid(config.backend.port); attempt++) await sleep(1000)
-  assert.ok(!listenerPid(config.backend.port), `A process still listens on port ${config.backend.port}`)
+  for (let attempt = 0; attempt < 30 && listenerPid(port); attempt++) await sleep(1000)
+  assert.ok(!listenerPid(port), `A process still listens on port ${port}`)
   rmSync(statePath(), { force: true })
   console.log(`Test backend stopped. Schema ${config.backend.schema} is kept; drop it with psql when no longer needed.`)
 }

@@ -2084,6 +2084,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
     }
   },
   {
+    "goalId": "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Drei Zahlen, drei Rollen? Orts-, Verschiebungs- und Richtungsvektor unterscheiden",
+        "path": "/comics/mathematik/q1-vektoren-geraden/ortsvektor-und-verbindungsvektor",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-01-verbindungsvektor.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-01-verbindungsvektor.de.thumb.webp"
+      },
+      "en": {
+        "title": "Three Numbers, Three Roles? Position, Displacement, and Direction Vectors",
+        "path": "/comics/mathematik/q1-vektoren-geraden/ortsvektor-und-verbindungsvektor/en",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-01-verbindungsvektor.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-01-verbindungsvektor.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zweimal Pythagoras im Quader: Wie misst man Abstände im Raum?",
+        "path": "/comics/mathematik/q1-vektoren-geraden/betrag-und-punktabstand-im-raum",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-02-abstand-im-raum.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-02-abstand-im-raum.de.thumb.webp"
+      },
+      "en": {
+        "title": "Pythagoras Twice in a Box: How Do You Measure Distance in 3D Space?",
+        "path": "/comics/mathematik/q1-vektoren-geraden/betrag-und-punktabstand-im-raum/en",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-02-abstand-im-raum.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-02-abstand-im-raum.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "525b1da9-7fdd-4a70-9f30-ff01d7511b04",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gerade oder Strecke? Was der Parameter $r$ auf dem Weg von $A$ nach $B$ verrät",
+        "path": "/comics/mathematik/q1-vektoren-geraden/gerade-und-strecke-in-parameterform",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-03-gerade-strecke-parameter.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-03-gerade-strecke-parameter.de.thumb.webp"
+      },
+      "en": {
+        "title": "Full Line or Line Segment? What the Parameter $r$ Tells You Along the Way",
+        "path": "/comics/mathematik/q1-vektoren-geraden/gerade-und-strecke-in-parameterform/en",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-03-gerade-strecke-parameter.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-03-gerade-strecke-parameter.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "7aa1abee-d6ec-528a-b110-f2260b0cda51",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Zwei Zeilen passen – Treffer? Punktprobe und Kollinearität im Raum",
+        "path": "/comics/mathematik/q1-vektoren-geraden/kollinearitaet-und-punktprobe",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-04-kollinearitaet-punktprobe.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-04-kollinearitaet-punktprobe.de.thumb.webp"
+      },
+      "en": {
+        "title": "Two Rows Match—Is It on the Line? Point Tests and Collinearity in 3D",
+        "path": "/comics/mathematik/q1-vektoren-geraden/kollinearitaet-und-punktprobe/en",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-04-kollinearitaet-punktprobe.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-04-kollinearitaet-punktprobe.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "a9fde754-51b4-58d7-85e5-5e36160581e6",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Wo durchstößt die Gerade Boden und Wände? Spurpunkte in den Koordinatenebenen",
+        "path": "/comics/mathematik/q1-vektoren-geraden/spurpunkte-in-koordinatenebenen",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-05-spurpunkte.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-05-spurpunkte.de.thumb.webp"
+      },
+      "en": {
+        "title": "Where Does a Line Pierce Floor and Walls? Trace Points in Coordinate Planes",
+        "path": "/comics/mathematik/q1-vektoren-geraden/spurpunkte-in-koordinatenebenen/en",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-05-spurpunkte.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-05-spurpunkte.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "69beb31d-5d02-4505-9500-3ec81af86f1e",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kreuzung von oben, aber kein Treffer im Raum? Windschiefe Geraden und Lagebeziehungen",
+        "path": "/comics/mathematik/q1-vektoren-geraden/lagebeziehungen-zweier-geraden",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-06-lage-zweier-geraden.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-06-lage-zweier-geraden.de.thumb.webp"
+      },
+      "en": {
+        "title": "Crossing from Above, Yet Missing in 3D? Skew Lines and Relative Positions",
+        "path": "/comics/mathematik/q1-vektoren-geraden/lagebeziehungen-zweier-geraden/en",
+        "pdfPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-06-lage-zweier-geraden.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/q1-vektoren-geraden/q1-geo-06-lage-zweier-geraden.en.thumb.webp"
+      }
+    }
+  },
+  {
     "goalId": "21676dae-8619-59d1-89e3-a35bb2297e2c",
     "firstLanguage": "de",
     "pages": {
@@ -2440,6 +2548,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/mathematik/e2-kurvenverlauf",
       "en": "/comics/mathematik/e2-kurvenverlauf/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
+    }
+  },
+  {
+    "unitId": "ffe33fef-f594-5f56-8e71-406f6fce16fe",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/q1-vektoren-geraden",
+      "en": "/comics/mathematik/q1-vektoren-geraden/en"
     },
     "coursePaths": {
       "de": "/comics/mathematik",

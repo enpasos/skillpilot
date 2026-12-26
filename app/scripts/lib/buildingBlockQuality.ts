@@ -23,7 +23,9 @@ export const buildingBlockRulesVersion = 'building-block-quality-v2'
 /** The five criteria of a building block, in the order of the concept. */
 export const buildingBlockCriteria = ['path', 'closing', 'level', 'chat', 'acceptance'] as const
 export type BuildingBlockCriterion = typeof buildingBlockCriteria[number]
-type RecordedCriterion = Exclude<BuildingBlockCriterion, 'closing'> | 'walk'
+/** What is read of a whole school course beside its blocks (schoolCourseQuality.ts). */
+export const wholeCourseReadings = ['requirements', 'readable', 'whole', 'paper'] as const
+type RecordedCriterion = Exclude<BuildingBlockCriterion, 'closing'> | 'walk' | typeof wholeCourseReadings[number]
 /** The highest pass mark as a share of the points. */
 export const maximumPassShare = 0.85
 
@@ -47,9 +49,11 @@ export interface IndispensablePerformances {
 }
 
 export interface EvidenceRecord {
-  /** The building block, or the course's root unit for the whole walk. */
+  /** The building block, or the course's root unit for the whole walk; `seki`, `gk` or `lk` for a whole school course. */
   unitId: string
   criterion: RecordedCriterion
+  /** Of a whole school course: the paper that was read, or the part of the way that was walked. */
+  part?: string
   /** Chat runs and the whole walk: one record without and one with AutoPilot. */
   autoPilot?: boolean
   /** The recorded reading or run, beside the register. */
@@ -196,7 +200,7 @@ export function evaluateClosingTask(task: BlockGoal | undefined, named: Indispen
 }
 
 /** The recorded criteria: a confirmed record of the current block, read from an unchanged file. */
-function recorded(records: EvidenceRecord[],
+export function recorded(records: EvidenceRecord[],
   wanted: { contentSha256: string; priorKnowledgeSha256?: string; comicsSha256?: string | null },
   readEvidence: (file: string) => Buffer | null, modes: (boolean | undefined)[]): CriterionResult {
   const findings: Finding[] = []

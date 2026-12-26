@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
   BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, contextOffer, createEventCollector,
-  PLAN_BLOCK_LAST_DAY, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
+  PLAN_BLOCK_LAST_DAY, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, portToStop, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig, withChosenPort,
 } from './claude_plugin_e2e.mjs'
 import {
   APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilReached, validateSuite,
@@ -78,6 +78,23 @@ test('the committed suite and configuration are valid and bound to the candidate
   // 2026-12-06T08-19-44.996Z with the persona strong).
   assert.equal(scenario('plan-subject-switch').turns.find(turn => turn.id === 'opening').persona, 'orientation')
   assert.match(suite.personas.orientation, /Sage nicht, dass du weitermachen/u)
+})
+
+test('SKILLPILOT_E2E_PORT chooses the port, and only an own backend is stopped', () => {
+  assert.equal(withChosenPort(config, {}), config, 'without the variable the configured port counts')
+  assert.equal(withChosenPort(config, { SKILLPILOT_E2E_PORT: '' }).backend.port, 18080)
+  const chosen = validateConfig(withChosenPort(config, { SKILLPILOT_E2E_PORT: '18082' }))
+  assert.deepEqual(chosen, { ...config, backend: { ...config.backend, port: 18082 } })
+  assert.equal(new BackendClient({ config: chosen, state: {} }).origin, 'http://127.0.0.1:18082')
+  assert.equal(config.backend.port, 18080, 'the configuration itself stays as it is')
+  for (const port of ['8080', '80', '70000', '18082.5', 'x']) {
+    assert.throws(() => validateConfig(withChosenPort(config, { SKILLPILOT_E2E_PORT: port })), /backend\.port/u, port)
+  }
+  // The state file of a working copy names the backend it started, also when the variable is missing at the end.
+  const listens = port => port === 18080 ? 4711 : null
+  assert.equal(portToStop({ port: 18082 }, config, listens), 18082)
+  assert.throws(() => portToStop(null, config, listens), /did not start/u)
+  assert.equal(portToStop(null, chosen, listens), 18082, 'nothing listens there, so nothing is stopped')
 })
 
 test('malformed suites are rejected', () => {
