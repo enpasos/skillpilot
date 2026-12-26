@@ -10,7 +10,7 @@
  * closing task as the learner reads it. Part B gives the grader the catalog description of the task, the model solution,
  * the scoring steps, the pass mark, the named indispensable performances and the block's cards. A third file holds
  * the full texts of the prior goals indexed by title in part A. The label of a block is the short key of
- * its closing task as scripts/progress_linear_algebra.py derives it.
+ * its closing task without the name of the course and `-closing-task`.
  *
  * The digests printed for each block are those of the central report (generateBuildingBlockQualityStatus), so a
  * reading made from a packet binds to exactly what the report evaluates. The prior knowledge listed in part A is

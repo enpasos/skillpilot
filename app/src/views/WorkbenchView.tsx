@@ -130,8 +130,8 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
     {
       title: 'Fortschritts-Dashboard',
       path: '/__progress-dashboard/',
-      description: 'Zeigt den Fortschritt im Gymnasium, die voraussichtlichen Termine und den Stand der Wochenziele.',
-      scope: 'Produktstrukturplan, Sprints und Lernfluss in Mathematik und Physik',
+      description: 'Zeigt für jedes Fach die Stufe M0 bis M9 und den Stand jedes Bausteins.',
+      scope: 'zentrale QA-Berichte auf main',
       group: 'maintenance',
       serverPage: true,
       icon: TrendingUp,
@@ -210,8 +210,8 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
     {
       title: 'Progress Dashboard',
       path: '/__progress-dashboard/',
-      description: 'Tracks progress across Gymnasium subjects, estimated completion dates and weekly goals.',
-      scope: 'Product breakdown, sprints and the learning flow in mathematics and physics',
+      description: 'Shows the level M0 to M9 of every subject and the state of every building block.',
+      scope: 'central QA reports on main',
       group: 'maintenance',
       serverPage: true,
       icon: TrendingUp,

@@ -8,7 +8,7 @@ Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen f
 
 Von Klasse 5 bis Q3 ist alles gebaut: 394 Bausteine, 237 in Mathematik und 157 in Physik. Jedes Ziel hat eine Lektion und eine Übung, jeder Baustein eine Abschlussaufgabe. Weg, Niveau und Aufgabe haben unabhängige Leser bestätigt. Alle 210 Bausteine der Oberstufe von E1 bis Q3 haben M9, 126 in Mathematik und 84 in Physik (25. Dezember 2026). In den Klassen 5 bis 7 sind es 71 der 73 Bausteine (26. Dezember 2026). **Den übrigen 113 der Klassen 5 bis 10 fehlt nur der Durchgang im Chat.** Danach bleiben die 107 Erweiterungen. Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
 
-Das lokale Dashboard zeigt auf der Startseite, was bis M9 fehlt, woran wir gerade arbeiten und wann ein Ziel bei gleichbleibendem Tempo erreicht wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`. Die Reihenfolge der Pakete steht in `scripts/config/school-m9-packages.json`. Ein Datum erscheint erst, wenn mindestens fünf Bausteine an mindestens drei Tagen geprüft sind. Es reicht höchstens zehnmal so weit wie das bisher Geschaffte.
+Das lokale Dashboard zeigt für jedes Fach die Stufe und für jeden Baustein, ob er M9 hat und was ihm sonst fehlt. Gestartet wird es mit `python3 scripts/progress_dashboard.py`, die Seiten stehen dann unter `http://127.0.0.1:8770/?kurs=mathematik` und `http://127.0.0.1:8770/?kurs=physik`. Ein Datum rechnet mit dem Tempo der letzten sieben Tage. Es erscheint erst ab fünf Bausteinen und reicht höchstens zehnmal so weit wie das in dieser Zeit Geschaffte.
 
 | Kursteil | Bausteine | Lernziele | mit eigener Abschlussaufgabe |
 | --- | ---: | ---: | ---: |
@@ -113,7 +113,7 @@ Diese Werkzeuge erneuern nur, was die geänderten Ziele betrifft. Vorher müssen
 ```bash
 (cd app && npx tsx scripts/schoolBuildingBlockPacket.ts --out <Ordner> --lang de --block <id>)   # Lesepaket eines Bausteins
 (cd app && npx tsx scripts/renewMathCourseBindings.ts --goal <id> --write)
-python3 scripts/renew_course_block_review.py                         # welche Bausteine sind neu zu lesen?
+npm --prefix app run report:building-block-quality                   # der Bericht nennt, was je Baustein neu zu prüfen ist
 python3 scripts/renew_sprint_evidence.py --file <Ansicht> --write
 scripts/renew_math_package_digest.sh                                 # etwa fünf Minuten
 ```

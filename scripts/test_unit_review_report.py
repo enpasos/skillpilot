@@ -6,14 +6,13 @@ from argparse import Namespace
 import json
 import unittest
 
-import progress_dashboard as dashboard
 import unit_review_report as review
+import view_sections as views
 
-CATALOG = dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json"
-VIEW = dashboard.GYMNASIUM + "composition-views/x/one.view.json"
-REVIEW = (dashboard.GYMNASIUM
+CATALOG = views.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json"
+VIEW = views.GYMNASIUM + "composition-views/x/one.view.json"
+REVIEW = (views.GYMNASIUM
           + "mapping/DE-XX/upper-secondary/xx_x_upper_secondary_source_extraction_to_canonical_x.review.json")
-PLAN = {"subjects": {"x": {"catalog": "X", "views": "x"}}, "taskRule": {"marker": "tasks.ts"}}
 
 
 def goal(goal_id, requires=(), contains=(), **fields):
@@ -220,13 +219,13 @@ class WholeReport(unittest.TestCase):
 
     def assemble(self, store, **fields):
         arguments = Namespace(**{"view": "v-one", "section": None, "bound": 8, "ref": "HEAD", **fields})
-        return review.assemble(store.files, store, PLAN, arguments, "c0ffee")
+        return review.assemble(store.files, store, arguments, "c0ffee")
 
     def test_a_land_without_a_source_mapping_is_named_once_and_everything_else_is_reported(self):
         store = self.store()
         store.add(REVIEW.replace("DE-XX", "DE-YY"), decisions(("T1", ["g1"])))  # another Land
         store.add(REVIEW.replace("upper", "lower"), {**decisions(("T1", ["g1"])), "targetLandscapeId": "other"})
-        store.add(dashboard.GYMNASIUM + "mapping/DE-XX/xx-material.review.json", decisions(("T1", ["g1"])))
+        store.add(views.GYMNASIUM + "mapping/DE-XX/xx-material.review.json", decisions(("T1", ["g1"])))
         report = self.assemble(store)
         self.assertEqual((report["sourceMapping"], report["notes"]), (None, ["no source mapping for DE-XX"]))
         text = review.markdown(report)
@@ -245,15 +244,14 @@ class WholeReport(unittest.TestCase):
         store.documents[VIEW]["scope"] = {"schoolForm": "Gymnasium", "stage": "SekII", "courseProfile": "GK"}
         store.documents[CATALOG]["goals"][0]["tags"] = ["LK"]
         self.assertEqual(by_id(self.assemble(store))["unit"]["counts"]["goals"], 1)
-        store.add(dashboard.NATIONAL_TARGETS, [{"landscapeId": "L", "courseProfile": "GK", "views": {"SekII": "v-one"},
+        store.add(views.NATIONAL_TARGETS, [{"landscapeId": "L", "courseProfile": "GK", "views": {"SekII": "v-one"},
                                                 "blockByGoal": {"g1": "unit"}}])
-        self.assertIn(dashboard.NATIONAL_TARGETS, dashboard.inputs(PLAN["subjects"]["x"], store.files))
         self.assertEqual(by_id(self.assemble(store))["unit"]["counts"]["goals"], 2)
 
     def test_tasks_follow_their_goals_only_where_the_commit_carries_the_rule(self):
         store = self.store()
         self.assertEqual(by_id(self.assemble(store))["unit"]["counts"]["tasks"], 0)
-        store.add("tasks.ts", None)
+        store.add(views.TASK_RULE, None)
         report = self.assemble(store)
         self.assertTrue(report["tasksFollowTheirGoals"])
         self.assertEqual(by_id(report)["unit"]["goals"][1]["tasks"], ["t1"])
@@ -269,8 +267,8 @@ class WholeReport(unittest.TestCase):
 
 class Output(unittest.TestCase):
     def test_a_report_goes_outside_the_repository_or_under_tmp(self):
-        self.assertFalse(review.output_allowed(dashboard.ROOT / "scripts" / "report.md"))
-        self.assertTrue(review.output_allowed(dashboard.ROOT / "tmp" / "unit-review" / "report.md"))
+        self.assertFalse(review.output_allowed(views.ROOT / "scripts" / "report.md"))
+        self.assertTrue(review.output_allowed(views.ROOT / "tmp" / "unit-review" / "report.md"))
         self.assertTrue(review.output_allowed("/tmp/unit-review-report.md"))
 
 

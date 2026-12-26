@@ -1,6 +1,6 @@
 # Management Summary zu Lernfluss und Stufenplänen
 
-**Stand vom 25. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Der [Sprint](http://127.0.0.1:8770/#sprint) zeigt die Ergebnisse auf `main`. Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
+**Stand vom 26. Dezember 2026.** Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt die Gliederung fest. [Fassung 3](kern-vertiefung-erweiterung.md) beschreibt den Bau der Wege. Das [Dashboard](http://127.0.0.1:8770/) zeigt die Stufe jedes Fachs und den Stand jedes Bausteins auf `main` (Start mit `python3 scripts/progress_dashboard.py`). Im [Dossier](canonical-math-physics-learning-flow-dossier-2026-12-11.md#steuerung) stehen die Prüfkriterien. Die [frühere Planung](stage-plan-units-handover-2026-11-15.md) und die [bisherigen Abnahmen](https://github.com/enpasos/skillpilot/pull/156) bleiben nachvollziehbar.
 
 Wir unterscheiden fachliche Abnahme, automatisierte Prüfung der Angebote, Erprobung mit einer erwachsenen Person und Lieferung. Maßgeblich für die Lieferung ist der erfolgreiche CI-Lauf des integrierten Commits.
 
@@ -222,7 +222,7 @@ Der [fachliche Vergleich](https://github.com/enpasos/skillpilot/blob/160723818e2
 
 ## 13. Dezember 2026, 21:58 MEZ – Wie kommen Lernende bis zur Aufgabe?
 
-Der [bestätigte Sprint](http://127.0.0.1:8770/#sprint) beginnt am Tag des vorigen Abschlusses. Die zwei Aufgaben sind auf main. Für die folgenden Lernwege stehen die Nachweise noch aus.
+Der [bestätigte Sprint](https://github.com/enpasos/skillpilot/blob/main/scripts/config/progress-dashboard-sprints.json) beginnt am Tag des vorigen Abschlusses. Die zwei Aufgaben sind auf main. Für die folgenden Lernwege stehen die Nachweise noch aus.
 
 - **Physik.** Können Lernende in Sachsen (Klasse 6) und im Saarland (Klasse 7) eine Fahrt messen und erklären, bevor sie mit Flächen rechnen? Im Saarland müssen vier Rückwärtspfeile entfallen, ohne dass nötiges Vorwissen verloren geht.
 - **Mathematik.** Können Lernende in Bayern von der ersten Bilanz bis zur Zisternenaufgabe auch nach einer Pause im Chat weiterlernen? Das prüfen wir in Grund- und Leistungskurs mit und ohne AutoPilot.
@@ -243,7 +243,7 @@ Fehlt ein Schritt, schließen wir die Lücke vor dem ersten Einsatz. Die [Sprint
 
 ## 13. Dezember 2026, 15:14 MEZ – Welche Lernwege sind durchgängig geprüft?
 
-Der [Fortschritt auf main](http://127.0.0.1:8770/) zeigt den abgeschlossenen ersten Sprint vom 12. bis 13. Dezember. Der bestätigte Folgesprint begann bereits am 13. Dezember. Sobald alle Ziele auf main belegt sind, kann der nächste bestätigte Sprint sofort beginnen. Für die 89 Mathematik- und 85 Physikeinheiten gibt es bisher keinen vollständigen Nachweis. Die Liste der Abiturleistungen ist offen. Einen Termin schätzen wir erst aus abgeschlossenen Einheiten.
+Der [erste Sprint](https://github.com/enpasos/skillpilot/blob/main/scripts/config/progress-dashboard-sprints.json) vom 12. bis 13. Dezember ist auf main abgeschlossen. Der bestätigte Folgesprint begann bereits am 13. Dezember. Sobald alle Ziele auf main belegt sind, kann der nächste bestätigte Sprint sofort beginnen. Für die 89 Mathematik- und 85 Physikeinheiten gibt es bisher keinen vollständigen Nachweis. Die Liste der Abiturleistungen ist offen. Einen Termin schätzen wir erst aus abgeschlossenen Einheiten.
 
 **Kontrollfall Bewegungslehre.** Wer aus der Geschwindigkeit eines Wagens den Endort und die gefahrene Strecke bestimmt, zeigt eine Anwendung der Bestandsrechnung. Der [Vergleich der Kursangebote](https://github.com/enpasos/skillpilot/blob/main/app/scripts/testLearningFlowInventory.ts) findet den Messversuch im hessischen Grundkurs. In den bisherigen Ansichten für Sachsen und Sachsen-Anhalt zählt die Ortsmessung in der Sek I nur als Vorbereitung. Wir prüfen diese Zuordnung am Lehrplan. Braucht ein Kurs nur einen Teil der Leistungen, teilen wir die Aufgabe im Fachkatalog auf.
 
@@ -339,11 +339,7 @@ Die [Leitlinie für alle Fächer](../concept/skill-graph/general-goal-system-and
 
 **Prüfstand.** Die 16 Übungsfragen und die unabhängigen KI-Fachprüfungen sind getrennt von den [33 automatisierten Chat-Fällen](https://github.com/enpasos/skillpilot/blob/521b1b79ca77f893cdf86795b4c42360e2cbaa61/backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/mcp/MathPhysicsChatIntegrationTest.java) dokumentiert. Die Tests der Übergänge setzen den Vorlauf und einen Fokus auf zwei Ziele. Sie prüfen Pause und Fortsetzung mit AutoPilot an und aus. Ob Lernende die Übergänge im offenen Kurs finden, bleibt zu prüfen. Die 16 Übungsfragen stehen bisher nur in den Pilotunterlagen. Eine Erprobung mit Lernenden und Aussagen über die Lernwirkung stehen aus.
 
-**Fortschritt lokal verfolgen.** Die [Startseite auf Port 8770](http://127.0.0.1:8770/) und der Eintrag „Fortschritts-Dashboard“ in der Workbench zeigen den Produktstrukturplan, den Stand auf `main`, Termine und Wochenziele. Der Gesamtwert gewichtet Hessen, weitere Länder und die drei weiteren Fächer nach Lerneinheiten. Der gemeinsame Lernfluss und die Gliederung der übrigen 15 Fächer haben eigene Maßstäbe. Unter [Lernfluss](http://127.0.0.1:8770/lernfluss/) bleiben die sechs Phasen und die Vergleichsstände sichtbar.
-
-`python3 scripts/progress_dashboard.py --working-tree` startet den lokalen Server. Während der Hintergrundmessung bleibt der letzte Stand mit Zeitstempel lesbar. Die Option `--github-cli` nutzt für die CI-Daten die lokale GitHub-Anmeldung. Der [Sprintplan](https://github.com/enpasos/skillpilot/blob/main/scripts/config/progress-dashboard-sprints.json) enthält den Beitrag zum Projektziel und höchstens fünf messbare Ergebnisse. Der Product Owner bestätigt sie mit Datum. Der Auftakt läuft vom 12. bis einschließlich 14. Dezember. Der Rückblick vergleicht den letzten Stand von `main` vor Beginn und am Ende des Sprints. Unter „Werte prüfen“ sind beim Auftakt die betroffenen Kursansichten und Aufgaben einzeln einsehbar. Das Dashboard zählt diese Belege getrennt von vollständig geprüften Einheiten.
-
-Die Detailseite folgt dem Dossier. Phase 3 zeigt die Rückpfeile je Land. Phase 4 zählt die im Prüfplan registrierten Fälle für Chat, Prüfungen und Importe sowie gespeicherte Pläne. Phase 5 zeigt die Ergebnisse der CI. Für eine neue Lieferung stehen PR, Vergleichszweig und Belegpfad unter `learningFlow` in `scripts/config/progress-dashboard-plan.json`.
+**Fortschritt lokal verfolgen.** Das Dashboard dieses Tages mit Produktstrukturplan, Terminen und Wochenzielen ist seit dem 26. Dezember 2026 durch die Anzeige ersetzt, die oben beschrieben ist.
 
 **Lieferstand.** PR #463 ist mit [`ec33701b47` auf `main`](https://github.com/enpasos/skillpilot/commit/ec33701b47582df3f00fc1412bb91c18d4f98ec6) abgeschlossen. Im [CI-Lauf nach der Integration](https://github.com/enpasos/skillpilot/actions/runs/48911379636) waren 41 Jobs erfolgreich, fünf wurden übersprungen. Die Gegenproben zu den Anhängen C und D folgen in [PR #464](https://github.com/enpasos/skillpilot/pull/464).
 

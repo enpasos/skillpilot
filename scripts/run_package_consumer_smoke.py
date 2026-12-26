@@ -78,7 +78,7 @@ SHA256_PATTERN = re.compile(r"^[a-f0-9]{64}$")
 # Update them intentionally whenever one of the named helpers changes.
 PINNED_HELPER_SHA256 = {
     "app/scripts/buildPackageConsumerFrontend.ts": "376b6f26df3a502c7b702f8a30761123e9a911862fb49f08cf89109c9e3f630c",
-    "app/vite.config.ts": "25a0df23682b856d85cbc212c9e74b7f73fe8274ada9fb4be472c9fa6ce7d752",
+    "app/vite.config.ts": "d1229d341011557cc683cc9473c9a7ffd13fa08784608822e8e800f65415ad25",
     "app/src/utils/legacyCurriculumFormats.ts": "ff4a87643a38fc3a36bfe86cd4e0efb2fc3038a28eba4bf525ca4ed691a6519b",
     "app/scripts/lib/unitLearningMaterialCatalog.ts": "f8e97028a07f7a14eaf73e4e22d397db953799099a89779ba97df8e4b9ec467c",
     "backend/src/main/resources/action-regression-openapi.yaml": "17f9f7283c13148d3d19fa7c041e56c67938cc3b4ffe3b621a0918d43d805f87",

@@ -610,11 +610,12 @@ jobs:
         with:
           name: goal-book-publication-${{ github.sha }}
           path: app/public/lernzielbuch/
-      - name: Check product progress, sprint boundaries and the dashboard in Chromium
+      - name: Check the dashboard in Chromium, the sprint evidence and the reading of views
         working-directory: scripts
         run: |
           python3 -B -m unittest discover -p 'test_progress*.py'
-          node test_progress_home.mjs
+          python3 -B -m unittest test_view_sections test_unit_review_report
+          node test_progress_dashboard.mjs
       - name: Test deterministic ZIP32 writer
         run: npm run test:deterministic-zip32
       - name: Test package landscape model parity

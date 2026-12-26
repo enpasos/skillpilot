@@ -3,443 +3,265 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SkillPilot · Lernfluss Mathematik und Physik</title>
+<title>SkillPilot · Stand der Fächer</title>
+<!-- Formulas are set by the local KaTeX of the app; without it the TeX source stays as written. -->
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
 <style>
-:root{color-scheme:light;--bg:#f4f6f7;--card:#fff;--ink:#172b3b;--muted:#526478;--line:#dce4e8;--main:#006759;--main-bg:#e1f4ee;--pr:#4d48a4;--pr-bg:#edecff;--note:#794300;--warn:#fff3d8;--soft:#f4f7f9}
-@media(prefers-color-scheme:dark){
-:root{color-scheme:dark;--bg:#101821;--card:#192532;--ink:#edf5fc;--muted:#b3c5d5;--line:#304256;--main:#83e5c7;--main-bg:#143d39;--pr:#bcb9ff;--pr-bg:#322f58;--note:#ffd796;--warn:#453114;--soft:#202f40}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{width:min(1080px,93%);margin:0 auto;padding:30px 0 42px}
-header,.row,.refs,.refs span,nav,summary,.stats,.case,footer{display:flex;align-items:center;gap:12px}
-header,.row,footer{justify-content:space-between;flex-wrap:wrap}
-header{margin-bottom:24px}
-.logo{font-size:17px;font-weight:780;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
-.logo:before{content:"";width:23px;height:23px;border-radius:7px;background:linear-gradient(135deg,#0d9180 0 43%,transparent 43% 55%,#6667d6 55%)}
-nav,.refs{flex-wrap:wrap}
-a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--muted)}
-a:hover{color:var(--pr);text-decoration-color:currentColor}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--pr);outline-offset:3px}
-h1,h2,p{margin:0}
-h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.1px;line-height:1.2}
-h2{font-size:19px;letter-spacing:-.45px}
-p{margin-top:7px}
-small,.small,nav,footer{font-size:13px;color:var(--muted)}
-.eyebrow{color:var(--main);font-size:12px;letter-spacing:1.5px;font-weight:760;text-transform:uppercase;margin-bottom:6px}
-.refs span,.badge{padding:5px 10px;border-radius:7px;font-size:13px;font-weight:640;gap:7px;background:var(--soft);color:var(--muted)}
-.main,.refs .main{background:var(--main-bg);color:var(--main)}
-.pr,.refs .pr{background:var(--pr-bg);color:var(--pr)}
-#when{margin-top:10px}
-#ci{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-weight:600}
-#ci [data-state=failure]{color:var(--note);overflow-wrap:anywhere}
-#ci [data-state=success]{color:var(--main)}
-#error:not(:empty),.caution{color:var(--note);background:var(--warn);padding:11px 15px;border-radius:9px;margin-top:16px;overflow-wrap:anywhere}
-.stats{align-items:stretch;gap:12px;margin:22px 0 28px}
-.metric,details{border:1px solid var(--line);border-radius:14px;background:var(--card)}
-.metric{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:7px}
-.metric b{font-size:32px;line-height:1.3;letter-spacing:-.9px;color:var(--main)}
-.metric b small{font-size:18px;font-weight:500;letter-spacing:0}
-.metric .badge{align-self:start;padding:3px 7px}
-.metric .small{font-weight:550;min-height:2lh}
-#jump{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 16px}
-#jump a{text-decoration:none;border-top:4px solid var(--line);padding:6px 0;font-size:13px;font-weight:600;color:var(--muted)}
-#jump a[aria-current],#jump a:hover{color:var(--main);border-color:var(--main)}
-details{scroll-margin:20px}
-@media(max-width:720px){#jump{grid-template-columns:repeat(3,1fr)}}
-#phases{margin-top:12px}
-details{margin-top:9px}
-summary{cursor:pointer;list-style:none;padding:17px 20px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"";border-bottom:2px solid var(--muted);border-right:2px solid var(--muted);width:7px;height:7px;transform:rotate(45deg);margin:0 3px 3px 5px}
-details[open] summary:after{transform:rotate(225deg);margin:4px 3px 0 5px}
-.summary{flex:1}
-.summary strong{font-size:16px}
-.summary small,.case small{display:block;margin-top:2px}
-.num{display:grid;place-items:center;align-self:start;min-width:36px;height:36px;background:var(--soft);font-size:16px;font-weight:730;border-radius:11px}
-details[open] .num{background:var(--main-bg);color:var(--main)}
-.body{border-top:1px solid var(--line);padding:15px 20px 19px}
-.body p{max-width:90ch}
-.case{padding:10px 0;border-bottom:1px solid var(--line)}
-.case:first-child{padding-top:0}
-.case>div{flex:1}
-.case>strong{font-size:15px;min-width:22px;color:var(--muted)}
-.case a{font-weight:600}
-.case .badge{white-space:nowrap}
-.caution{font-size:14px}
-.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:13px}
-footer{margin-top:20px;align-items:start}
-footer p{max-width:83ch}
-.picker{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-weight:600;margin-top:12px}
-select{max-width:100%;font:inherit;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px}
-.table-wrap{max-height:300px;overflow:auto}
-.table-wrap th{position:sticky;top:0;background:var(--card)}
-.table-wrap td,.table-wrap th{text-align:left;overflow-wrap:anywhere;vertical-align:top}
-#phase-2 td:first-child{width:18%}
-#phase-2 td+td{width:41%}
-#regions td:first-child{width:40%;hyphens:auto}
-#regions td+td,#regions th+th{text-align:right;white-space:nowrap}
-#regions .short{display:none}
-.table-wrap td small{display:block;color:var(--ink);hyphens:auto}
-#arrow-table td p{margin:0}
-#arrow-table td p+p{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
-#arrow-table th:first-child{width:10%;white-space:nowrap}
-#arrow-table td span{display:block}
-code{font-size:.92em;color:var(--muted)}
-table{width:100%;margin-top:12px;border-collapse:collapse;font-size:14px}
-th,td{text-align:right;border-bottom:1px solid var(--line);padding:6px}
-th:first-child,td:first-child{text-align:left}
-@media(max-width:800px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:13px}.refs{gap:7px}.stats{gap:8px}.refs span{font-size:12px}}
-@media(max-width:620px){
-body{font-size:14px}main{padding-top:16px}header{margin-bottom:17px}nav{gap:12px}.stats{margin:16px 0 20px}.metric b{font-size:26px}
-summary{display:grid;grid-template-columns:30px 1fr 10px;gap:7px 10px;padding:13px}.num{min-width:30px;height:30px}.summary strong{font-size:15px}
-summary:after{grid-column:3;grid-row:1;margin-left:0}summary .badge{grid-column:2;justify-self:start}
-.body{padding:12px}.case{display:grid;grid-template-columns:20px 1fr 1fr;gap:7px}.case>div{grid-column:2/4}.case>.main{grid-column:2}.case .badge{padding:4px 6px;font-size:12px;text-align:center}.badge{font-size:12px}
-th,td{font-size:12px;padding:5px 3px}
-#regions .long{display:none}
-#regions .short{display:inline}
+:root {
+  color-scheme:light;
+  --bg:#f4f6f9; --paper:#fff; --subtle:#f7f9fc; --line:#dce2eb; --track:#e5eaf1;
+  --ink:#14243b; --body:#31435a; --muted:#55677f; --blue:#335dbe; --amber:#875007; --sand:#fff1cf;
+  --s0:#d3dae4; --s1:#6fbd8b; --s2:#21804b; --s3:#042818;
+}
+/* The levels have the same colours as in the application (app/src/utils/curriculumQualityPresentation.ts). */
+.m0 {--edge:#cbd5d0; --fill:#f1f4f2; --text:#33413a}
+.m1 {--edge:#a7d7b6; --fill:#e2f6e8; --text:#123d27}
+.m2 {--edge:#89c99e; --fill:#c4edcf; --text:#123d27}
+.m3 {--edge:#6fbd8b; --fill:#a1dfb5; --text:#103620}
+.m4 {--edge:#51a972; --fill:#79cd97; --text:#0b301c}
+.m5 {--edge:#338854; --fill:#50b478; --text:#082819}
+.m6 {--edge:#16683b; --fill:#21804b; --text:#ffffff}
+.m7 {--edge:#0f5132; --fill:#16633c; --text:#ffffff}
+.m8 {--edge:#083923; --fill:#0b442b; --text:#ffffff}
+.m9 {--edge:#02150c; --fill:#042818; --text:#ffffff}
+@media (prefers-color-scheme:dark) {
+  :root {
+    color-scheme:dark;
+    --bg:#0e1623; --paper:#172334; --subtle:#1d2b3f; --line:#344256; --track:#36495d;
+    --ink:#f2f6ff; --body:#d1ddee; --muted:#adbed6; --blue:#a6c1ff; --amber:#ffcf77; --sand:#49361d;
+    --s0:#36495d; --s1:#33724f; --s2:#55b17e; --s3:#b4ecca;
+  }
+  .m0 {--edge:#57635d; --fill:#242b27; --text:#e2e9e5}
+  .m6 {--edge:#70be8e}
+  .m7 {--edge:#60ac7e}
+  .m8 {--edge:#52966e}
+  .m9 {--edge:#8fd0a8}
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--bg); color:var(--body); font:15px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+h1,h2,p,ol,dl,dd {margin:0; padding:0}
+h1,h2,strong,th[scope=row] {color:var(--ink)}
+h1 {font-size:clamp(24px,3vw,31px); line-height:1.2; letter-spacing:-.8px}
+h2 {font-size:18px; line-height:1.3}
+a {color:var(--blue); text-underline-offset:3px}
+button {padding:0; border:0; font:inherit; color:inherit; background:none; cursor:pointer}
+summary {cursor:pointer; color:var(--blue)}
+:focus-visible {outline:3px solid var(--blue); outline-offset:2px; border-radius:3px}
+small,.small,footer {font-size:13px; color:var(--muted)}
+header {background:var(--paper); border-bottom:1px solid var(--line)}
+main,.top {width:min(1080px,94%); margin:auto}
+.top {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 24px; padding:10px 0}
+.brand {display:flex; align-items:center; gap:9px; color:var(--ink); font-size:18px; font-weight:750; text-decoration:none}
+.brand svg {width:31px; height:31px; padding:6px; border-radius:9px; background:#162945; fill:none; stroke:#ffbc46; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+nav {display:flex; flex-wrap:wrap; gap:4px}
+nav a {padding:4px 9px; border-radius:7px; color:var(--muted); font-size:14px; font-weight:600; text-decoration:none}
+nav a:hover {color:var(--ink); background:var(--subtle)}
+nav a[aria-current] {color:var(--ink); background:var(--track)}
+#note:not(:empty) {margin-top:16px; padding:10px 14px; border-radius:10px; color:var(--amber); background:var(--sand)}
+.title {display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; margin:22px 0 14px}
+.panel {margin-bottom:16px; padding:16px 18px; background:var(--paper); border:1px solid var(--line); border-radius:14px}
+.panel>*+* {margin-top:10px}
+.level {display:inline-block; min-width:2.7em; padding:1px 7px; border:1px solid var(--edge); border-radius:7px; background:var(--fill); color:var(--text); font-size:14px; font-weight:700; text-align:center}
+h1+.level {font-size:20px}
+.ladder {display:flex; flex-wrap:wrap; gap:5px; list-style:none}
+.ladder .level {min-width:0; padding:1px 6px}
+.ladder .open {--fill:transparent; --text:var(--muted); --edge:var(--line); font-weight:500}
+.ladder [aria-current] {outline:2px solid var(--ink); outline-offset:2px}
+.bar {display:flex; gap:2px; height:12px; overflow:hidden; border-radius:4px}
+.s0 {background:var(--s0)} .s1 {background:var(--s1)} .s2 {background:var(--s2)} .s3 {background:var(--s3)}
+.count strong {font-size:27px; letter-spacing:-.8px}
+.legend {display:flex; flex-wrap:wrap; gap:4px 20px; font-size:14px}
+.legend i {display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:3px}
+table {width:100%; border-collapse:collapse}
+th,td {padding:9px 12px 9px 0; text-align:left; vertical-align:middle; font-weight:400}
+thead th {color:var(--muted); font-size:13px}
+tbody tr {border-top:1px solid var(--line)}
+th[scope=row] {font-weight:650}
+th[scope=row] a {color:inherit}
+td .bar {margin-bottom:3px}
+td small {display:block}
+.phone {display:none}
+dl {display:grid; grid-template-columns:auto 1fr; gap:9px 12px; margin-top:12px}
+#block {position:sticky; top:0; z-index:1; min-height:92px; max-height:40vh; overflow:auto; padding:10px 14px; background:var(--subtle); border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:4px; font-size:14px}
+.part {display:grid; grid-template-columns:11em 5.5em 1fr; gap:4px 12px; align-items:start; padding-top:10px; border-top:1px solid var(--line)}
+.part strong {display:block; font-weight:600}
+.tiles {display:flex; flex-wrap:wrap; gap:4px}
+.tiles button {width:20px; height:20px; border-radius:4px}
+.tiles button:is(:hover,[aria-pressed=true]) {outline:2px solid var(--ink); outline-offset:1px}
+footer {padding:4px 0 28px}
+@media (max-width:720px) {
+  .panel {padding:14px}
+  thead {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  tbody tr {display:grid; grid-template-columns:1fr auto; gap:3px 12px; padding:11px 0}
+  th,td {padding:0}
+  td:nth-child(n+3) {grid-column:1/-1}
+  .wide {display:none}
+  td small {display:inline-block; margin-left:8px}
+  td a {hyphens:auto}
+  .phone {display:inline}
+  .ladder {flex-wrap:nowrap; gap:3px}
+  .ladder .level {flex:1; padding:1px 0; font-size:12px}
+  .part {grid-template-columns:1fr auto}
+  .tiles {grid-column:1/-1}
 }
 </style>
 </head>
 <body>
+<header><div class="top">
+  <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13m11-11-7 20-4-9-9-4Z"/></svg>SkillPilot</a>
+  <nav aria-label="Fächer" id="nav"></nav>
+</div></header>
 <main>
-<header><div class="logo">SkillPilot</div><nav id="sources"></nav></header>
-<div class="eyebrow">Gymnasium · Lernfluss</div>
-<div class="row"><h1>Mathematik und Physik</h1><div id="refs" class="refs"></div></div>
-<p class="small" id="when" role="status">Die Git-Stände werden eingelesen …</p>
-<div class="small" id="ci" aria-label="CI für die angezeigten Commits"></div>
-<p id="error" role="alert"></p>
-<section id="content" hidden>
-<div id="stats" class="stats"></div>
-<div class="row"><h2>Die sechs Phasen</h2></div>
-<nav id="jump" aria-label="Direkt zur Phase"></nav>
-<div id="phases"></div>
-<footer>
-<p>Die Messung liest Dateien aus Git. Der Entwurf bestimmt den Umfang. Eine Prüfung kann auch ergeben, dass der bisherige Lernweg bleibt. Eine belastbare Gesamtquote oder ein Endtermin lässt sich daraus noch nicht ableiten.</p>
-<p id="refresh"></p>
-</footer>
-</section>
+  <div id="note" role="status">Der Stand wird gemessen …</div>
+  <div id="view"></div>
+  <footer id="foot"></footer>
 </main>
 <script>
-let data = /*DATA*/null
+// Titles and questions as in the application (app/src/utils/curriculumQualityPresentation.ts).
+const LEVELS = [
+  ['Noch kein Prüfstand', 'Ein verlässlicher Prüfstand liegt noch nicht vor.'],
+  ['Umfang und Quellen', 'Ist der Umfang festgelegt und sind die Quellen nachvollziehbar?'],
+  ['Ziele und Quellen', 'Decken die Lernziele den Stoff ab und sind sie ihren Quellen zugeordnet?'],
+  ['Vorwissen', 'Können Lernende das nötige Vorwissen vor der ersten Anwendung erwerben?'],
+  ['Üben und Prüfen', 'Sind alle Lernwege bis zu den Übungen und Abschlussaufgaben geprüft?'],
+  ['Fachlicher Kern', 'Sind alle fachlichen Kernprüfungen bestanden?'],
+  ['Lernkarten', 'Ist je Lernziel klar, welche Karten nötig sind und wo sie erscheinen?'],
+  ['Vertiefte Zielprüfung', 'Ist jedes fachliche Lernziel klar abgegrenzt? Passen Erklärung, Verständnisnachweis, Karten und Bilder dazu?'],
+  ['Die Karte steht', 'Steht die Karte des ganzen Kurses, mit einer Aufgabe für jeden Baustein und allem Nötigen davor?'],
+  ['Das Lernen trägt', 'Führt jeder Baustein vom Vorwissen bis zur allein gelösten Abschlussaufgabe? Ist der Weg im Chat durchgespielt?'],
+]
+const STATES = ['noch nicht gebaut', 'teilweise gebaut', 'nur Chat offen', 'M9']
+const PIECES = {goal:'Lernziele im Katalog', lesson:'Lerntext', exercise:'Übung', closingTask:'Abschlussaufgabe'}
+const CRITERIA = {path:'Lernweg', closing:'Abschlussaufgabe', level:'Niveau', chat:'Durchlauf im Chat', acceptance:'unabhängige Abnahme'}
+const wanted = new URLSearchParams(location.search).get('kurs')
 const $ = id => document.getElementById(id)
-const repo = 'https://github.com/enpasos/skillpilot'
-const link = (path, title) => `<a target="_blank" rel="noopener noreferrer" href="${repo}/${path}">${title}</a>`
-const commit = s => link('commit/' + s.sha, s.sha.slice(0,8))
-const size = items => Object.values(items).reduce((a,b) => a+b, 0)
-const tasks = s => Object.values(s.cases).flat().length
-const cases = s => Object.values(s.cases).filter(list => list.length).length
-const stamp = t => new Date(t*1000).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})
-const lands = {bw:'Baden-Württemberg',by:'Bayern',be:'Berlin',bb:'Brandenburg',hb:'Bremen',hh:'Hamburg',he:'Hessen',mv:'Mecklenburg-Vorpommern',ni:'Niedersachsen',nw:'Nordrhein-Westfalen',rp:'Rheinland-Pfalz',sl:'Saarland',sn:'Sachsen',st:'Sachsen-Anhalt',sh:'Schleswig-Holstein',th:'Thüringen'}
-function render() {
-  const {main:m, preview:p, scope:s, plan, generated, fetched} = data
-  const latest = p || m
-  const stageNames = ['Lernwege','Ziele','Einheiten','Kurse','Lernstände','Einführung']
-  $('jump').innerHTML = stageNames.map((name,i)=>`<a href="#phase-${i}">${i} · ${name}</a>`).join('')
-  const pr = '#' + plan.pull
-  const prName = 'PR ' + pr
-  const states = {success:'bestanden',failure:'fehlgeschlagen',pending:'läuft',queued:'wartet auf Jobs',incomplete:'unvollständig',
-    unavailable:'Abruf nicht möglich',missing:'kein zugehöriger Lauf',offline:'nicht abgerufen'}
-  const runs = [[m,'main'],...(p ? [[p,prName]] : [])]
-  function runStatus([snapshot,label],detail=false) {
-    const ci = snapshot.ci || {status:'offline'}
-    const text = 'CI ' + label + ' · ' + states[ci.status]
-    const title = ci.run ? link('actions/runs/'+ci.run,text) : text
-    const counts = [[ci.passed,'erfolgreich'],[ci.failed,'fehlgeschlagen'],[ci.pending,'offen'],
-      [ci.skipped,'übersprungen'],[ci.other,'sonstige']].filter(([n])=>n).map(row=>row.join(' ')).join(' · ')
-    const failures = (ci.failures || []).map(job=>{
-      const name = document.createElement('span')
-      name.textContent = job.name
-      return link('actions/runs/'+ci.run+'/job/'+job.id,name.innerHTML)
-    })
-    if (detail) return `<p><b>${title}</b>${counts ? '<br>Jobs · ' + counts : ''}${failures.map(a=>'<br>'+a).join('')}</p>`
-    return `<span data-state="${ci.status}">${[title,...failures.slice(0,1)].join(' · ')}</span>`
-  }
-  const additional = p?.ci?.additional || []
-  function extraStatus(item) {
-    const text = document.createElement('span')
-    text.textContent = item.name + ' · ' + states[item.status]
-    return `<span data-state="${item.status}">${link('actions/runs/'+item.run,text.innerHTML)}</span>`
-  }
-  $('ci').innerHTML = runs.map(pair=>runStatus(pair)).join('') +
-    additional.filter(item=>item.status==='failure').map(extraStatus).join('')
-  const doc = 'blob/' + plan.dossierCommit + '/' + plan.dossier
-  const report = 'blob/' + latest.sha + '/' + plan.pilot
-  const summary = 'blob/' + latest.sha + '/docs/dev/stage-plan-management-summary.md'
-  const {mathematik:math, physik:physics} = s.subjects
-  $('sources').innerHTML = [link(doc,'Dossier 1.6'),link(summary,'Lieferstand'),link('pull/'+plan.pull+'/checks',prName+' · CI ↗')].join('')
-  $('refs').innerHTML = `<span class="main">main ${commit(m)}</span>` +
-    (p ? `<span class="pr">Vorschau ${pr} ${commit(p)}</span>` : '')
-  $('when').textContent = (fetched ? 'main abgerufen am ' + stamp(fetched) : 'Lokaler Stand von main · Messung vom ' + stamp(generated)) +
-    (p ? (data.previewFetched ? ' · PR gleichzeitig abgerufen' : ' · Lokale PR-Vorschau') + ' · Die Vorschau zählt separat.' : ' · Keine abweichende PR-Vorschau verfügbar.')
-  function metric(label, count, total='') {
-    const local = data.working?.cases && data.working
-    return `<div class="metric"><div class="small">${label}</div><b>${count(m)}${total ? ' <small>/ '+total+'</small>' : ''} <small>main</small></b>
-      ${p ? `<span class="badge pr">${prName} · ${count(p)}</span>` : ''}
-      ${local && count(local)!==count(latest) ? `<span class="badge">Lokal · ${count(local)}</span>` : ''}</div>`
-  }
-  const taskIds = a => new Set([...a.physics, ...a.physicsReview.tasks])
-  $('stats').innerHTML = metric('Lernwege mit Material',cases,plan.cases.length) + metric('Pilotaufgaben mit Auswertung',tasks) +
-    metric('Änderungen im Katalog',a=>Number(a.math)+taskIds(a).size+new Set([...a.mathChanges,...(a.complex || [])]).size) +
-    metric('Testfälle für Chat, Import und Pläne',a=>a.chat+a.physicsReview.tests+(a.planTests ?? 0))
-  const open = new Set([...document.querySelectorAll('details[open]')].map(e=>e.id))
-  const first = !$('phases').children.length
-  function phase(index, title, caption, status, body, style='') {
-    const id = 'phase-'+index
-    return `<details id="${id}" ${open.has(id) || first && index === (data.working || latest.review.transitions || latest.review.retained ? 1 : 0) ? 'open' : ''}>
-      <summary><span class="num">${index}</span><div class="summary"><strong>${title}</strong><small>${caption}</small></div>
-      <span class="badge ${style}">${status}</span></summary><div class="body">${body}</div></details>`
-  }
-  const caseList = plan.cases.map(({id,label,units}) => {
-    const title = latest.cases[id].length ? link(report+'/fall-'+id.toLowerCase()+'.md',label) : label
-    return `<div class="case"><strong>${id}</strong><div>${title}<small>${units.join(' · ')}</small></div>
-      <span class="badge main">main · ${m.cases[id].length}</span>${p?`<span class="badge pr">${pr} · ${p.cases[id].length}</span>`:''}</div>`
-  }).join('')
-  const v = m.views
-  const reachable = m.paths
-  const scope = plan.cases.flatMap(item=>item.units).length
-  const boards = data.working?.boards || latest.boards
-  const basis = data.working?.boards ? 'Arbeitskopie' : p ? prName : 'main'
-  const cards = boards?.cards
-  const cardInfo = cards ? `<p id="course-cards"><strong>Lernkarten · ${basis}</strong> · In ${cards.profiles} simulierten Kursprofilen waren zunächst ${cards.before.cards} verschiedene Karten sofort frei, obwohl alle ihre Lernziele dem anderen Kurs zugeordnet waren. Jetzt sind es ${cards.after.cards}.</p>
-    <p>Eine Karte kann in mehreren Profilen vorkommen. Die Zahl der Kombinationen aus Karte und Profil sank von ${cards.before.total} auf ${cards.after.total}. Zu prüfen sind ${cards.after.mathematik || 0} in Mathematik und ${cards.after.physik || 0} in Physik. Je nach Lernweg braucht es eine Vorbereitung oder eine andere Kurszuordnung.</p>` : ''
-  const moves = boards?.representations
-  const entry = boards?.entry
-  const intro = entry ? `<p id="complex-entry"><strong>Hessen · Mathematik Q4.3 · ${basis}</strong><br>
-    „Von eins zu minus eins in zwei Zügen“ eröffnet die Einheit zu komplexen Zahlen in ${entry.single} Einzelansichten. Zusätzlich wurden ${entry.combined} kombinierte Ansichten (GK+LK) geprüft.
-    Die Aufgabe zur Verschiebung bleibt in beiden Kursen. Matrizen und die LK-Klausur erscheinen nur mit LK.</p>` : ''
-  const measured = [[m.boards || data.mainComparison,'main'],[p?.boards,prName],[data.working?.boards,'Arbeitskopie']].filter(([b])=>b && Boolean(b.entry)===Boolean(entry))
-  const boardInfo = boards ? `<p><strong>Lernkarte · ${basis}</strong> · ${boards.combinations} Kurskombinationen mit ${boards.boards.toLocaleString('de-DE')} Teilansichten. ${boards.diagnostics} weitere Hinweise sind gesondert zu prüfen.</p>
-    ${entry ? `<p>Über alle ${boards.combinations} Kurskombinationen sind vor und nach dem Einbau des Einstiegs jeweils ${boards.backflows} Rückpfeile sichtbar.
-      Die frühere Messung mit ${entry.historical} Rückpfeilen erfasste auch ausgeblendete Aufgaben. Die Differenz entsteht allein durch die korrigierte Messung.</p>`
-      : `<p>Rückpfeile in den verfügbaren Messungen · ${measured.map(([b,name])=>name+' '+b.backflows).join(' · ')}</p>`}
-    ${!entry && data.mainComparison ? `<p class="small">Der Wert für main stammt aus der ${link('blob/'+p.sha+'/'+plan.phase1+'/boards.actual.json','Vergleichsmessung im PR')}. Die Kataloge, Kursansichten und der App-Quellcode auf main stimmen mit der damaligen Ausgangsfassung überein.</p>` : ''}
-    ${boards.locationChanges ? `<p>Einzelspalt · In ${boards.locationChanges} Kurskombinationen ändert sich, wo die Lernenden das Vorwissen erwerben. In Baden-Württemberg und Bayern entfallen einzelne Vorbereitungen. In Hessen und den bundesweiten Kursen stehen die Vektoren jetzt beim Quanteninterferometer. Alle Teilansichten und Rückpfeile bleiben erhalten.</p>` : ''}
-    ${moves ? `<p>Jahrgang 8 und 10 · Der Darstellungswechsel kommt vor dem Kostenvergleich, das Zählen vor der Simulation. ${moves.placements} Vorbereitungen rücken in ${moves.single} Mathematiksichten nach vorn. Mit ${moves.combined} weiteren Fächerkombinationen entfallen ${moves.arrows} Rückpfeile (${moves.prior} → ${boards.backflows}).</p>` : ''}
-    ${!moves && boards.prior!==boards.backflows ? `<p>Im letzten Vergleich ändert sich die Zahl der Rückpfeile von ${boards.prior} auf ${boards.backflows}.</p>` : ''}
-    ${boards.removed ? `<p>Die Vorbereitung zum Lesen und Erstellen von Tabellen steht früher im Lernweg. Das beseitigt je einen Rückpfeil in ${boards.removed.single} Mathematiksichten und ${boards.removed.combined} weiteren Kombinationen mit Physik. Die fachliche Voraussetzung bleibt erhalten.</p>` : ''}
-    <p class="small">Derselbe Pfeil kann in mehreren Kursen vorkommen. Gezählt wird jedes Vorkommen in der Lernkarte. Phase 2 untersucht dagegen die vorgeschlagene Reihenfolge im Dossier.</p>` : ''
-  const places = Object.entries({...lands, de:'Bundesweit'})
-  const priorRegion = $('region')?.value || ''
-  const arrowInfo = boards?.groups?.length ? `<label class="picker">Rückpfeile untersuchen
-    <select id="region"><option value="">Alle Sichten · ${boards.backflows}</option>
-    ${places.map(([id,name])=>`<option value="${id}">${name} · ${boards.byRegion[id] ?? 0}</option>`).join('')}</select></label>
-    <p id="region-comparison" class="small" hidden></p>
-    <p id="arrow-total" aria-live="polite"></p>
-    <div class="table-wrap" tabindex="0" aria-label="Rückpfeile nach Häufigkeit">
-    <table id="arrow-table"><thead><tr><th>Anzahl</th><th>Welches Ziel braucht eine später eingeordnete Voraussetzung?</th></tr></thead>
-    <tbody id="arrow-list"></tbody></table></div>
-    <p class="small">Ein Pfeil kann mehrere Zielpaare verbinden. Identische Kombinationen werden zusammengefasst. Ein Rückpfeil ist ein Anlass zur Prüfung. Er zeigt für sich allein keinen fachlichen Fehler.</p>` : ''
-  const viewTable = places.map(([id,name])=>
-    `<tr><td>${name}</td><td>${v.mathematik[id]||0}</td><td>${v.physik[id]||0}</td>${boards ? `<td>${boards.byRegion[id] ?? '–'}</td>` : ''}</tr>`
-  ).join('')
+const html = text => String(text ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
+const num = n => n.toLocaleString('de-DE')
+const day = (value, options={day:'numeric', month:'long', year:'numeric'}) => new Date(value).toLocaleString('de-DE', options)
+const list = names => names.length < 2 ? names.join('') : names.slice(0,-1).join(', ') + ' und ' + names.at(-1)
+const badge = level => `<span class="level m${level[1]}">${level}</span>`
+const address = subject => '?kurs=' + encodeURIComponent(subject.key)
+let shown, selected
 
-  function conflicts(snapshot) {
-    return Object.entries(snapshot.later || {}).flatMap(([subject,items]) =>
-      items.map(([unit,goal,other,need])=>[subject==='mathematik'?'Mathematik':'Physik',unit,goal,other,need]))
+function mathText(text) {
+  return String(text ?? '').split(/(\$[^$]+\$)/).map(part => {
+    if (!/^\$[^$]+\$$/.test(part)) return html(part)
+    try { return window.katex ? katex.renderToString(part.slice(1,-1), {throwOnError:true}) : html(part) }
+    catch { return html(part) }
+  }).join('')
+}
+const counts = blocks => [3,2,1,0].map(i => [i, blocks.filter(b => b.state === i).length]).filter(([,n]) => n)
+const bar = blocks => `<div class="bar" aria-hidden="true">${counts(blocks).map(([i,n]) => `<i class="s${i}" style="flex:${n}"></i>`).join('')}</div>`
+const legend = blocks => `<div class="legend">${counts(blocks).map(([i,n]) => `<span><i class="s${i}"></i><strong>${num(n)}</strong> ${STATES[i]}</span>`).join('')}</div>`
+const m9 = blocks => blocks.filter(b => b.state === 3).length
+const summary = blocks => `<h2 class="count"><strong>${num(m9(blocks))} von ${num(blocks.length)}</strong> Bausteinen auf M9</h2>${bar(blocks)}${legend(blocks)}`
+
+function overview(data) {
+  const finish = s => m9(s.blocks) === s.blocks.length ? '<td class="wide">erreicht</td>'
+    : `<td>${s.eta ? `<span class="phone">fertig</span> etwa ${day(s.eta, {day:'numeric', month:'long'})}` : 'noch nicht abschätzbar'}
+        <small>+${num(s.recent)} in ${data.days} Tagen</small></td>`
+  return `<div class="title"><h1>Stand der Fächer</h1></div>
+    <section class="panel">${summary(data.subjects.flatMap(s => s.blocks))}</section>
+    <section class="panel"><table>
+      <thead><tr><th>Fach</th><th>Stufe</th><th>Bausteine auf M9</th><th>Fertig bei diesem Tempo</th></tr></thead>
+      <tbody>${data.subjects.map(s => `<tr><th scope="row"><a href="${address(s)}">${html(s.name)}</a></th>
+        <td>${badge(s.level)} <span class="small wide">${LEVELS[s.level[1]][0]}</span></td>
+        ${s.blocks.length ? `<td>${bar(s.blocks)}${num(m9(s.blocks))} von ${num(s.blocks.length)}
+          <span class="phone">Bausteinen auf M9</span></td>${finish(s)}`
+          : '<td class="wide">–</td><td class="wide"></td>'}</tr>`).join('')}</tbody></table>
+      <p class="small">Fächer ohne Zahl sind noch nicht in Bausteine geteilt.</p>
+      <details><summary>Was bedeuten M0–M9?</summary><dl>${LEVELS.map(([title,question],i) =>
+        `<dt>${badge('M'+i)}</dt><dd><strong>${title}</strong><br>${question}</dd>`).join('')}</dl></details></section>`
+}
+
+function pace(s, days) {
+  if (m9(s.blocks) === s.blocks.length) return 'Alle Bausteine haben M9.'
+  const came = s.recent === 1 ? 'kam ein Baustein' : `kamen ${s.recent ? num(s.recent) : 'keine'} Bausteine`
+  return `In den letzten ${days} Tagen ${came} dazu. ` + (s.eta ? `Bei diesem Tempo sind alle etwa am ${day(s.eta)} fertig.`
+    : 'Das reicht noch nicht, um ein Datum zu nennen.')
+}
+function subject(s, days) {
+  const level = +s.level[1], [title,question] = LEVELS[Math.min(level + 1, 9)]
+  const parts = [...new Set(s.blocks.map(b => b.part))].map(part => [part, s.blocks.filter(b => b.part === part)])
+  return `<div class="title"><h1>${html(s.name)}</h1>${badge(s.level)}<span>${LEVELS[level][0]}</span></div>
+    <section class="panel"><ol class="ladder" aria-label="Stufen">${LEVELS.map(([name],i) =>
+      `<li class="level ${i > level ? 'open' : 'm'+i}" title="${name}"${i === level ? ' aria-current="step"' : ''}>M${i}</li>`).join('')}</ol>
+      <p>${level === 9 ? 'Die höchste Stufe ist erreicht. Mehr lässt sich ohne echte Lernende nicht prüfen.'
+        : `<strong>Nächste Stufe: M${level+1} · ${title}.</strong> ${question}`}</p>
+      ${level === 7 && s.school ? '<p class="small">M8 wird bisher nur für Lineare Algebra geprüft.'
+        + (s.blocks.length ? ' Deshalb steht das Fach bei M7, auch wenn einzelne Bausteine schon M9 haben.' : '') + '</p>' : ''}</section>
+    ${s.blocks.length ? `<section class="panel">${summary(s.blocks)}<p>${pace(s,days)}</p>
+      <details><summary>Wann hat ein Baustein M9?</summary><p>Wenn fünf Punkte belegt sind: ${list(Object.values(CRITERIA))}.
+        Ändert sich der Baustein, müssen die betroffenen Punkte neu belegt werden.</p></details></section>
+    <section class="panel" id="blocks"><h2>Alle Bausteine</h2>
+      <div id="block" role="status">Ein Feld steht für einen Baustein. Antippen zeigt seine Leitfrage und was noch fehlt.</div>
+      ${parts.map(([part,blocks]) => `<div class="part"><div><strong>${html(part.split(' · ')[0])}</strong>
+        <small>${html(part.split(' · ')[1])}</small></div><span>${num(m9(blocks))} von ${num(blocks.length)}</span>
+        <div class="tiles">${blocks.map(b => `<button type="button" class="s${b.state}" data-id="${html(b.id)}" tabindex="-1" aria-pressed="false"
+          aria-label="${html(b.part)}: ${html(b.name)}, ${STATES[b.state]}"></button>`).join('')}</div></div>`).join('')}</section>`
+    : '<section class="panel"><p>Dieses Fach ist noch nicht in Bausteine geteilt.</p></section>'}`
+}
+function openPoints(b) {
+  if (b.state === 3) return 'Alle fünf Punkte sind belegt.'
+  if (b.missing.length) return 'Es fehlt noch: ' + list(Object.keys(PIECES).filter(key => b.missing.includes(key)).map(key => PIECES[key])) + '.'
+  return 'Noch nicht belegt: ' + list(b.open.map(key => CRITERIA[key])) + '.'
+}
+function choose(blocks, tile) {
+  const b = blocks.find(entry => entry.id === tile?.dataset.id)
+  if (!b) return
+  for (const other of $('blocks').querySelectorAll('[aria-pressed=true],[tabindex="0"]')) {
+    other.setAttribute('aria-pressed','false')
+    other.tabIndex = -1
   }
-  const mainCases = conflicts(m), prCases = p ? conflicts(p) : []
-  const difference = (a,b) => a.filter(row=>!b.some(other=>row.join()===other.join()))
-  const trial = data.working?.methodTrial || latest.methodTrial
-  const analysis = trial?.analysis
-  const delivery = trial?.delivery
-  const lists = {'main':mainCases}
-  if (p) {
-    lists[prName] = prCases
-    lists['Im PR entfallen'] = difference(mainCases,prCases)
-    lists['Im PR hinzugekommen'] = difference(prCases,mainCases)
-  }
-  if (analysis) {
-    const original = conflicts({later:analysis.original}), after = conflicts(delivery || analysis)
-    const changed = (a,b) => a.filter(row=>!b.some(other=>row[2]===other[2] && row[4]===other[4]))
-    lists['Im Entwurf noch offen'] = after
-    lists['Im Entwurf entfallen'] = changed(original, after)
-    lists['Im Entwurf hinzugekommen'] = changed(after, original)
-  }
-  const byBatch = rows => rows.map(([start,unit,goal,end,other,need])=>[start+' → '+end,unit,goal,other,need])
-  if (delivery) {
-    lists['Lieferfolge im Dossier'] = byBatch(delivery.before)
-    lists['Lieferfolge im Entwurf'] = byBatch(delivery.after)
-    for (let i=1;i<=5;i++) lists['Lieferung '+i+' im Entwurf'] = byBatch(delivery.after.filter(row=>row[0]===i))
-  }
-  const scheduling = delivery ? `<p><strong>In welcher Lieferung fehlt noch Vorwissen?</strong>
-    Im Dossier kommen ${delivery.start.length} benötigte Module zu spät. Im Entwurf rückt PM03 in die zweite und PM04 in die dritte Lieferung. ${delivery.end.length ? 'Offene Modulkonflikte · '+delivery.end.length : 'Damit sind alle Module rechtzeitig eingeplant.'}</p>
-    <p>Auch bei passender Modulfolge können einzelne Ziele eine spätere Lieferung brauchen. Über beide Fächer hinweg sind es ${delivery.before.length} direkte Verweise im Dossier, ${delivery.intermediate} nach den Methodenänderungen und ${delivery.after.length} mit der neuen Lieferfolge und dem früheren Feldlinienbild. ${delivery.outside} Verweise auf Ziele außerhalb der vorgeschlagenen Einheiten zählen separat.</p>
-    <p class="small">Bei der Lieferfolge bedeutet „1 → 3“, dass eine Voraussetzung für Lieferung 1 erst in Lieferung 3 kommt. Ein Ziel kann in beiden Prüfungen auffallen. Die Fallzahlen lassen sich daher nicht addieren.</p>` : ''
-  const previousList = $('comparison')?.value
-  const options = Object.keys(lists).map(name=>`<option value="${name}">${name} · ${lists[name].length}</option>`).join('')
-  const orderTable = `<p>Ein Prüffall entsteht, wenn ein Ziel direkt ein anderes Ziel desselben Fachs voraussetzt, das im Entwurf erst später kommt. Maßgeblich ist die angegebene Folge der Einheiten und ihrer Module. Parallel angelegte Einheiten bleiben frei.</p>
-    <p>${m.later?.mathematik.length} Fälle in Mathematik und ${m.later?.physik.length} in Physik auf main. Je Fall prüfen wir, ob sich die Reihenfolge oder die Voraussetzung ändern muss.</p>
-    ${scheduling}
-    <label class="picker">Prüffälle anzeigen <select id="comparison">${options}</select></label>
-    <div class="table-wrap" tabindex="0" aria-label="Prüffälle zur Reihenfolge">
-    <table><thead><tr><th id="case-kind">Fach</th><th>Ziel</th><th>Spätere Voraussetzung</th></tr></thead><tbody id="conflicts"></tbody></table></div>`
-  const evidence = 'blob/' + latest.sha + '/' + plan.phase1
-  const reviewed = latest.review
-  const records = reviewed.transitions + reviewed.retained
-  const work = data.working
-  function complexInfo(snapshot) {
-    if (!snapshot.complex?.length) return ''
-    const source = snapshot.sha ? link('blob/'+snapshot.sha+'/'+plan.complex+'/README.md','Komplexe Zahlen') : 'Komplexe Zahlen'
-    return `<p><strong>${source}</strong> · ${snapshot.complex.length} weitere Änderungen in Mathematik. Koordinaten und Verschiebungen haben eigene Ziele. Für die überarbeitete Klausur sind 17 von 20 Punkten nötig. Alte Prüfungsbelege behalten ihre Fassung.</p>`
-  }
-  const testSources = [...runs, ...(work ? [[work,'Lokal']] : [])]
-  const testTable = `<table id="test-scope" aria-label="Registrierte Testfälle pro Stand">
-    <thead><tr><th>Stand</th><th>Chat</th><th>Prüfungen<br>und Import</th><th>Alte<br>Pläne</th></tr></thead>
-    <tbody>${testSources.map(([snapshot,label]) => `<tr><th scope="row">${label}</th>
-      <td>${snapshot.chat}</td><td>${snapshot.physicsReview.tests}</td><td>${snapshot.planTests ?? '–'}</td></tr>`).join('')}</tbody></table>`
-  function revisionInfo(review) {
-    const names = {'8a1d4093':'Planetenbahnen','2c195204':'Farben','2c3f9ee1':'Quantenphysik','3791c574':'Modellrechnung','d9d0fc38':'Leiterkraft',
-      '1659e056':'Pendel','82feb329':'Induktion','7e2017d0':'Optik','11c964ff':'Motor und Transformator',
-      'e1abfda1':'Beugung am Einzelspalt'}
-    const topics = review.tasks.map(id => names[id] || id).join(', ')
-    return (topics ? `<p>Physik · ${review.tasks.length} überarbeitete Prüfungen mit passendem Nachweis (${topics}).</p>` : '') +
-      (review.placements.length ? `<p>In ${review.placements.length} Kursansichten stehen die Maßeinheiten jetzt direkt vor dem Messen der Masse. Die Wirkung auf die Lernkarte zeigt Phase 3.</p>` : '') +
-      (review.currentBeforeForce?.length ? `<p>In ${review.currentBeforeForce.length} Kursansichten kommt die Stromstärke jetzt vor der Kraft auf einen stromdurchflossenen Leiter. Beide Lernziele bleiben einzeln zugänglich.</p>` : '') +
-      (review.tests ? `<p>${review.tests} Fälle für geänderte Prüfungen und Importe stehen im Prüfplan.</p>` : '')
-  }
-  const trialInfo = (trial ?
-    `<p><strong>B10 · Probe am Entwurf (${work?.methodTrial ? 'Arbeitskopie' : p ? prName : 'main'})</strong> · Die Messreihe bleibt in M0.04. Die Tabellenmethode wechselt zur Bewegungsmodellierung in S1.12. Damit verändert sich die Zahl der Prüffälle von ${trial.before} auf ${trial.after}. Die Kurskarten bleiben bei dieser Probe unverändert.</p>` :
-    '<p>Für die Simulation in S1.12 ist zu klären, wo man das Rechnen in Zeitschritten lernt. Die Zuordnung zu MA5.02 ist ein Vorschlag.</p>') +
-    (analysis ? `<p><strong>B3 und B4 · Ableiten und Integrieren</strong> · ${analysis.moves} Ziele wechseln im selben Entwurf die Einheit. Danach bleiben ${conflicts(analysis).length} Fälle offen, davon ${analysis.later.mathematik.length} in Mathematik und ${analysis.later.physik.length} in Physik.</p>` : '') +
-    (delivery ? `<p><strong>C13 · Feldlinien vor dem Elektromotor</strong> · Das qualitative Feldlinienbild rückt aus S3.11 in S3.06 vor den Motor. Die Berechnung der magnetischen Flussdichte bleibt in S3.11. Im Entwurf bleiben ${conflicts(delivery).length} Fälle offen.</p>` : '')
-  const revisionLinks = Object.entries(latest.physicsReview.sources || {}).map(([step, ids]) =>
-    link('blob/'+latest.sha+'/'+plan[step]+'/tasks/task-correction.successor.actual.json','Nachweise für '+ids.join(', '))
-  ).join('')
-  const workNote = data.workingError ? '<p class="caution">Lokale Entwürfe derzeit nicht lesbar.</p>' : work ?
-    `<div class="caution"><strong>Lokaler Entwurf · separat gezählt</strong>
-      <p>Physik · Gegenproben für ${work.transitions} von ${s.transitions} Übergängen. Bei ${work.candidates} Paaren kam eine direkte Voraussetzung in Betracht.</p>
-      <p>Mathematik · ${work.retained} von ${s.candidates.length} Zielpaaren bleiben getrennt. ${work.mathChanges.length} Änderungen stimmen mit dem lokalen Katalog überein.</p>
-      ${work.chat!==latest.chat ? `<p>Für Lernwege und Lernorte sind lokal ${work.chat} Chat-Fälle eingetragen. Auf ${p ? prName : 'main'} sind es ${latest.chat}.</p>` : ''}
-      ${revisionInfo(work.physicsReview)}
-      ${complexInfo(work)}
-      <p class="small">Arbeitskopie vom ${stamp(generated)} · Die Werte für main und PR bleiben davon getrennt.</p></div>` : ''
-  function reviewedRow(title, key, total, path) {
-    return `<div class="case"><div>${reviewed[key] ? link(evidence + path, title) : title}<small>${total} im Dossier</small></div>
-      <span class="badge main">main · ${m.review[key]}</span>${p ? `<span class="badge pr">${pr} · ${p.review[key]}</span>` : ''}</div>`
-  }
-  const findings = reviewedRow('Physik · Übergänge mit Gegenprobe','transitions',s.transitions,'/annex-c/README.md') +
-    reviewedRow('Mathematik · Zielpaare getrennt beibehalten','retained',s.candidates.length,'/annex-d/README.md') +
-    (reviewed.transitions ? `<p>Bei ${reviewed.candidates} der ${s.pairs.length} vorgeschlagenen Zielpaare kam nach der Gegenprobe eine direkte Voraussetzung in Betracht. Eine Gegenprobe allein ändert den Lernweg nicht.</p>` : '') +
-    revisionInfo(latest.physicsReview) + complexInfo(latest) +
-    (latest.mathChanges.length ? `<p>${latest.mathChanges.length} Änderungen in Mathematik stimmen mit dem Katalog überein.</p>
-      <div class="links">${latest.mathChanges.includes('2143e9e8') ? link(evidence+'/math/README.md','Tangentensteigung') : ''}
-      ${latest.mathChanges.some(id=>id!=='2143e9e8') ? link(evidence+'/math/tasks/README.md','Wachstum und Gondel') : ''}</div>` : '')
-  $('phases').innerHTML =
-    phase(0,'Drei Lernwege erproben',`${scope} Einheiten · Anzahl der Aufgaben mit passender Auswertung je Lernweg`,
-      cases(latest) > cases(m) ? 'Material im PR' : cases(m) ? 'Material auf main' : 'Material offen',
-      caseList + `<p>${latest.math ? 'Die Änderung zur Ableitungsfunktion stimmt mit dem Katalog überein.' : 'Für die Ableitungsfunktion fehlt ein passender Änderungsbeleg.'} Bei ${latest.physics.length} Physikprüfungen gilt noch die Fassung aus der ersten Erprobung${p?' im PR':' auf main'}.</p>
-      <p class="small">Der Prüfplan zählt registrierte automatisierte Chat-Fälle. Den Lauf mit Pause, Wiedereinstieg und beiden AutoPilot-Einstellungen prüft die CI.</p>
-      <div class="caution"><strong>Erprobung mit Lernenden offen.</strong> Können sie das Gelernte nach der Pause ohne Hilfe auf eine neue Aufgabe übertragen?</div>
-      <div class="links">${latest.hasReport ? link(report+'/README.md','Befunde und Gegenproben') : ''}${link(doc+'#phase-0','Prüfauftrag')}</div>`,
-      cases(latest)>cases(m)?'pr':cases(m)?'main':'') +
-    phase(1,'Ziele und Voraussetzungen prüfen',`${s.transitions} Übergänge in Physik · ${s.merges} Vorschläge für ${s.candidates.length} Zielpaare in Mathematik`,work ? 'Lokale Prüfung' : records ? 'Gegenproben' : 'Fachprüfung offen',
-      workNote + findings + `<p>Für ${s.pairs.length} Übergänge nennt Anhang C ein konkretes Zielpaar. Auf main sind ${reachable.direct||0} direkt und ${reachable.indirect||0} indirekt verbunden. Bei ${reachable.absent||0} fehlt ein Pfad.${reachable.unknown?' Bei '+reachable.unknown+' Paaren fehlt eine ID.':''}</p>
-      <p>Jedes Paar braucht eine fachliche Entscheidung. Eine neue Kante kann den Lernweg unnötig einschränken. Bei den übrigen ${s.transitions-s.pairs.length} Übergängen geht es um Reihenfolge oder Hilfen.</p>
-      <p>Für jedes Paar nennt Anhang D ein Ziel, das bei einer Zusammenführung entfallen könnte. Auf main stehen noch ${m.existing} von ${s.candidates.length} dieser Ziele im Katalog. Die Prüfung vergleicht Aufgaben, Quellen und die Rolle im jeweiligen Kurs.</p>`) +
-    phase(2,'Einheiten und Methoden ordnen',`${math.units} Mathematik- und ${physics.units} Physikeinheiten · ${s.bridges} fachübergreifende Brücken`,
-      `Prüffälle · main ${mainCases.length}${p ? ' / '+pr+' '+prCases.length : ''}`,
-      `<p>Der Vorschlag verteilt die Einheiten auf ${math.modules} Mathematik- und ${physics.modules} Physikmodule. Für ${s.process} weitere Ziele ist zu klären, welche Prozesskompetenz eigenständig geprüft werden muss.</p>
-      ${trialInfo}${orderTable}`) +
-    phase(3,'Länder und Kurse abgleichen',`${Object.keys(lands).length} Länder · ${size(v.mathematik)} Mathematik- und ${size(v.physik)} Physiksichten auf main`,boards ? `${basis} · ${boards.backflows} Rückpfeile` : 'Bestand',
-      `<p>Die Tabelle zählt die vorhandenen Sichten nach Land, Stufe und Kurs. Für die Abnahme muss jede Einheit auch mit den persönlichen Kursfiltern und Vorbereitungen erreichbar sein.</p>
-      ${work && !work.boards ? '<p class="caution">Für die lokalen Kataloge und Kursansichten fehlt eine passende Messung der Rückpfeile.</p>' : ''}
-      ${intro}${cardInfo}
-      ${boardInfo}${arrowInfo}<div class="table-wrap" tabindex="0" aria-label="Kursangebote und Lernkarte">
-      <table id="regions"><thead><tr><th>Land</th><th>Mathe<span class="long">matik</span></th><th>Physik</th>${boards ? '<th aria-label="Rückpfeile"><span class="long">Rückpfeile</span><span class="short">Pfeile</span></th>' : ''}</tr></thead>
-      <tbody>${viewTable}</tbody></table></div>`) +
-    phase(4,'Lernstände und Belege schützen',`Physikprüfungen mit passendem W1-Nachweis auf main · ${taskIds(m).size}${p?'  /  '+prName+' · '+taskIds(p).size:''}`,taskIds(latest).size?'Teilprüfung':'Offen',
-      `<p>Der Abgleich prüft die Vorgängerversion, die aktuelle Prüfungsfassung und den Fingerabdruck des Nachweises. Frühere Ergebnisse gelten für die damals bearbeitete Fassung.</p>
-      <p>Jede Zeile zeigt die im jeweiligen Stand eingetragenen Testfälle. Die Zeilen überschneiden sich. Die Ergebnisse der CI stehen in Phase 5.</p>
-      ${testTable}
-      ${testSources.some(([snapshot]) => snapshot.planTests) ? '<p>Die Tests für alte Pläne prüfen, was nach einem Wechsel des Lernorts erhalten bleibt. In Sachsen setzen Lernende die Arbeit am Thema Stromstärke fort. In Berlin behalten sie bereits erreichte Mathematikziele der Klassen 8 und 10.</p>' : ''}
-      <p>Offen bleibt die vollständige Gegenprobe für gespeicherte Erfolge, offene Ziele, Pläne, Prüfungsbelege und Kurswechsel.</p>
-      ${latest.physics.length ? '<div class="links">'+link(report+'/lc/task-correction.successor.actual.json','Nachweise für '+latest.physics.join(', '))+'</div>' : ''}
-      ${revisionLinks ? '<div class="links">'+revisionLinks+'</div>' : ''}`) +
-    phase(5,'Schrittweise einführen','Lieferung, CI und tatsächlicher Einsatz werden getrennt geprüft.',m.hasDelivery ? 'Eintrag auf main' : p?.hasDelivery ? 'Eintrag im PR' : 'Lieferung offen',
-      `${runs.map(pair=>runStatus(pair,true)).join('')}
-      <p class="small">Gezählt werden die Jobs im jeweiligen Workflow „CI“ für den Push auf main oder den Pull Request. Der Prüfumfang kann sich unterscheiden.</p>
-      ${additional.length ? `<p><b>Weitere Prüfungen für ${prName}</b></p><div class="links" id="additional">${additional.map(extraStatus).join('')}</div>` : ''}
-      ${p?.ci?.partial ? '<p class="caution">Die Liste zusätzlicher Prüfungen ist unvollständig.</p>' : ''}
-      <p>${m.hasDelivery ? 'Der Lieferstand auf main nennt '+prName+'.' : 'Auf main fehlt der Liefervermerk für '+prName+'.'} Für jede Lieferung sind der integrierte Commit, die zugehörigen CI-Läufe und die geprüften Kurswege maßgeblich. Eine Bereitstellung im Produkt wird hier nicht gemessen.</p>
-      <div class="links">${link(summary,'Lieferstand')}${link('actions?query=branch%3Amain+sha%3A'+m.sha,'CI auf main')}${link('pull/'+plan.pull,prName)}</div>`)
-  const select = $('comparison')
-  const defaultList = p && lists['Im PR entfallen'].length ? 'Im PR entfallen' : 'main'
-  select.value = Object.hasOwn(lists,previousList) ? previousList : defaultList
-  select.onchange = () => {
-    const snapshot = ['main','Im PR entfallen'].includes(select.value) ? m : latest
-    const batch = select.value.startsWith('Liefer')
-    $('case-kind').textContent = batch ? 'Nr.' : 'Fach'
-    $('case-kind').setAttribute('aria-label',batch ? 'Lieferung und spätere Lieferung' : 'Fach')
-    function title(id) {
-      const el = document.createElement('small')
-      el.textContent = (batch ? delivery.titles : snapshot.titles)?.[id] || ''
-      return el.outerHTML
-    }
-    $('conflicts').innerHTML = lists[select.value].map(([subject,unit,goal,other,need])=>
-      `<tr><td>${subject}</td><td>${unit} <code>${goal}</code>${title(goal)}</td><td>${other} <code>${need}</code>${title(need)}</td></tr>`
-    ).join('') || '<tr><td colspan="3">Keine Fälle in dieser Auswahl.</td></tr>'
-  }
-  select.onchange()
-  const region = $('region')
-  if (region) {
-    region.value = priorRegion
-    region.onchange = () => {
-      const count = item => region.value ? item.counts[region.value] || 0 : item.total
-      const items = boards.groups.filter(count).sort((a,b)=>count(b)-count(a))
-      const total = items.reduce((sum,item)=>sum+count(item),0)
-      const comparison = $('region-comparison')
-      comparison.hidden = !region.value || measured.length < 2
-      comparison.textContent = comparison.hidden ? '' : measured.map(([b,name])=>
-        name + ' ' + (b.byRegion[region.value] ?? '–')).join(' · ')
-      $('arrow-total').textContent = basis + ' · ' + total + ' Rückpfeile · ' + items.length + ' verschiedene Kombinationen von Zielpaaren'
-      const list = $('arrow-list')
-      list.replaceChildren()
-      for (const item of items) {
-        const row = list.insertRow()
-        row.insertCell().textContent = count(item)
-        const cell = row.insertCell()
-        for (const [title,need,id,needId] of item.examples) {
-          const pair = document.createElement('p')
-          const label = document.createElement('b')
-          label.textContent = title + ' (' + id + ')'
-          const description = document.createElement('span')
-          description.textContent = 'braucht „' + need + '“ (' + needId + ')'
-          pair.append(label,description)
-          cell.append(pair)
-        }
-      }
-    }
-    region.onchange()
-  }
-  const stages = [...document.querySelectorAll('details')]
-  const links = [...$('jump').children]
-  const mark = index => links.forEach((a,i)=> {
-    if (i===index) a.setAttribute('aria-current','location')
-    else a.removeAttribute('aria-current')
+  tile.setAttribute('aria-pressed','true')
+  tile.tabIndex = 0
+  selected = b.id
+  $('block').innerHTML = `<strong>${mathText(b.name)}</strong> · ${STATES[b.state]}<br>${mathText(b.question)}<br>
+    <span class="small">${html(b.part.split(' · ')[0])}${b.course ? ' · ' + b.course : ''} · ${openPoints(b)}</span>`
+}
+function wire(blocks) {
+  const tiles = [...$('blocks').querySelectorAll('.tiles button')]
+  const tile = event => event.target.closest('.tiles button')
+  for (const kind of ['click', 'focusin', 'pointerover']) $('blocks').addEventListener(kind, event => choose(blocks, tile(event)))
+  $('blocks').addEventListener('keydown', event => {
+    const step = {ArrowRight:1, ArrowLeft:-1}[event.key], at = tiles.indexOf(tile(event))
+    if (step && at >= 0) tiles[at + step]?.focus()
   })
-  links.forEach((a,i)=>a.onclick = ()=>{ stages[i].open = true; mark(i) })
-  stages.forEach((el,i)=>el.ontoggle = ()=>{ if (el.open) mark(i) })
-  if (first) {
-    const target = stages.find(el=>'#'+el.id===location.hash)
-    if (target) { target.open=true; requestAnimationFrame(()=>target.scrollIntoView()) }
-  }
-  $('content').hidden = false
-  $('refresh').textContent = location.protocol === 'file:' ? 'Gespeicherte Messung' : 'Automatische Aktualisierung'
+  tiles[0].tabIndex = 0
+  choose(blocks, tiles.find(entry => entry.dataset.id === selected))
+}
+function render(data) {
+  const s = data.subjects.find(entry => entry.key === wanted)
+  document.title = 'SkillPilot · ' + (s ? s.name : 'Stand der Fächer')
+  $('nav').innerHTML = [{name:'Überblick'}, ...data.subjects.filter(entry => entry.blocks.length)].map(entry =>
+    `<a href="${entry.key ? address(entry) : './'}"${entry.key === s?.key ? ' aria-current="page"' : ''}>${html(entry.name)}</a>`).join('')
+  $('view').innerHTML = s ? subject(s, data.days) : overview(data)
+  if (s?.blocks.length) wire(s.blocks)
+  $('foot').innerHTML = `Stand von main vom ${day(data.committedAt, {dateStyle:'long', timeStyle:'short'})} Uhr ·
+    <a href="https://github.com/enpasos/skillpilot/actions/workflows/ci.yml?query=branch%3Amain">Prüfläufe von main auf GitHub</a>`
 }
 async function refresh() {
+  let note = ''
   try {
-    const response = await fetch('data.json',{cache:'no-store'})
-    if (!response.ok) throw new Error('HTTP '+response.status)
-    const result = await response.json()
-    $('error').textContent = result.error || ''
-    if (result.data && result.data.generated !== data?.generated) { data = result.data; render() }
+    const response = await fetch('./data.json', {cache:'no-store'})
+    if (!response.ok) throw new Error(response.status)
+    const data = await response.json()
+    if (data.subjects) {
+      const state = JSON.stringify([data.commit, data.subjects])
+      if (shown !== state) render(data)
+      shown = state
+    }
+    if (data.error) note = 'Die Messung ist fehlgeschlagen. Der Grund steht im Terminal, in dem das Dashboard läuft.'
+    else if (!data.current) note = 'GitHub war nicht erreichbar. Zu sehen ist der zuletzt geholte Stand von main.'
   } catch {
-    $('error').textContent = 'Aktualisierung fehlgeschlagen. Bitte den lokalen Dashboard-Server prüfen.'
+    note = 'Das Dashboard antwortet nicht.'
   }
-  setTimeout(refresh, data ? 30000 : 2500)
+  if (note && shown && !note.includes('Zu sehen')) note += ' Zu sehen ist der letzte Stand.'
+  $('note').textContent = note
+  setTimeout(refresh, 60000)
 }
-if (data) render()
-if (location.protocol !== 'file:') refresh()
+refresh()
 </script>
 </body>
 </html>

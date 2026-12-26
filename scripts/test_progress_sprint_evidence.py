@@ -6,10 +6,11 @@ from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
 
-from progress_sprint_evidence import (ACCELERATION, BLOCK_ASSESSMENT, CAMERA, CAMERA_CHAT, CAMERA_PLANS,
+from progress_sprint_evidence import (ACCELERATION, APPLICATIONS, BLOCK_ASSESSMENT, CAMERA, CAMERA_CHAT, CAMERA_PLANS,
                                       CAMERA_TASK, CAMERA_TRACE, MOTION_CHAT, acceleration_checks,
                                       CART, CATALOG, GYM, INSTANT, MOTION, REVIEWS, ROUTES, STATUS, SUBJECTS, TANGENT, UNITS,
-                                      application_cases, exam_digest, film_role_label, first_measurement_checks, motion_checks,
+                                      QUESTION, RUBRIC, UNIT, needs_every_part, opening,
+                                      application_cases, check_physics, exam_digest, film_role_label, first_measurement_checks, motion_checks,
                                       PATH_A, PATH_A_CHAT, TACHO, path_a_checks, path_a_receipts,
                                       review_digest, route_checks, shared_motion_checks)
 
@@ -519,3 +520,137 @@ class SprintEvidenceTest(TestCase):
                 receipt["offers"][views[0]] = hashlib.sha256(b"changed").hexdigest()
                 files[base + ".actual.json"] = json.dumps(receipt)
                 self.assertEqual(results(), [False] * len(profiles))
+
+
+class AcceptanceTest(TestCase):
+    def test_application_needs_both_course_profiles_and_the_exact_reviewed_inputs(self):
+        for _, _, subject, key in APPLICATIONS:
+            def results():
+                return [result for _, result, _ in application_cases(files.get, subject, key)]
+            material = f"{GYM}/assessments/{subject}/material.md"
+            task = {"id": key, "requires": ["a"], "examData": {"reviewStatus": "released", "sourceArtifactPath": material,
+                    "scoring": {"steps": [{"points": 4}] * 5, "maxPoints": 20, "passingPoints": 17}}}
+            goals = [task, {"id": "a", "requires": ["m"] if subject == "physik" else []}, {"id": "unrelated"}]
+            catalog = CATALOG + subject.upper() + ".de.json"
+            files = {catalog: json.dumps({"goals": goals})}
+            self.assertEqual(results(), [False] * 3)
+            proof = f"{UNITS}/applications/{key}"
+            files[proof + ".md"] = b"review"
+            files[material] = b"task"
+            foreign = {}
+            if subject == "physik":
+                math = {"id": "m", "title": "Geradensteigung"}
+                files[CATALOG + "MATHEMATIK.de.json"] = json.dumps({"goals": [math]})
+                foreign = {"mathematik": {"m": exam_digest(math)}}
+            views = ["de-he-sekii-gk", "de-he-sekii-lk", "de-by-seki", "de-be-sekii-gk"]
+            for view in views:
+                files[f"{GYM}/composition-views/{subject}/{view}.view.json"] = view.encode()
+            files[proof + ".actual.json"] = json.dumps({
+                "review": hashlib.sha256(b"review").hexdigest(),
+                "files": {material: hashlib.sha256(b"task").hexdigest()}, "foreignGoals": foreign,
+                "goals": {g["id"]: exam_digest(g) for g in goals[:2]},
+                "offers": {v: hashlib.sha256(v.encode()).hexdigest() for v in views}})
+            receipt = json.loads(files[proof + ".actual.json"])
+            files[REVIEWS] = json.dumps({key: review_digest(exam_digest(task), receipt["review"], receipt["files"])})
+            self.assertEqual(results(), [True, subject == "physik", False])
+            # Re-hashing a negative review or a different material cannot confer approval.
+            invalid = b"NO APPROVAL"
+            for change in ({"review": hashlib.sha256(invalid).hexdigest()},
+                           {"files": {material: hashlib.sha256(invalid).hexdigest()}}):
+                with patch.dict(files, {proof + ".actual.json": json.dumps({**receipt, **change}),
+                                        (material if "files" in change else proof + ".md"): invalid}):
+                    self.assertFalse(any(results()))
+            if foreign:
+                decoy = {"id": "decoy"}
+                wrong = {"mathematik": {"decoy": exam_digest(decoy)}}
+                with patch.dict(files, {CATALOG + "MATHEMATIK.de.json": json.dumps({"goals": [math, decoy]}),
+                                        proof + ".actual.json": json.dumps({**receipt, "foreignGoals": wrong})}):
+                    self.assertFalse(any(results()))
+            goals[-1]["title"] = "Unrelated change"
+            files[catalog] = json.dumps({"goals": goals})
+            self.assertTrue(results()[0])
+            if foreign:
+                with patch.dict(files, {CATALOG + "MATHEMATIK.de.json": b"{}"}):
+                    self.assertFalse(any(results()))
+            for path in (proof + ".md", material, f"{GYM}/composition-views/{subject}/de-he-sekii-lk.view.json"):
+                with patch.dict(files, {path: b"changed"}):
+                    self.assertFalse(results()[0])
+            goals[1]["title"] = "Changed prerequisite"
+            files[catalog] = json.dumps({"goals": goals})
+            self.assertEqual(results(), [False] * 3)
+
+    def test_skip_a_whole_part_or_ignore_a_misconception_prevents_credit(self):
+        points = {"maxPoints": 10, "passingPoints": 8,
+                  "steps": [{"points": n, "description": RUBRIC} for n in (4, 3, 3)]}
+        self.assertTrue(needs_every_part(points))
+        self.assertFalse(needs_every_part({**points, "passingPoints": 7}))
+        self.assertFalse(needs_every_part({**points, "passingPoints": 11}))
+        points["steps"][1]["description"] = "Die Rechnung genügt."
+        self.assertFalse(needs_every_part(points))
+
+    def test_only_the_reviewed_opening_in_its_actual_position_counts(self):
+        goal = {"id": "start", "semanticKind": "orientation"}
+        material = {"unit": {"orientationGoalId": "start", "compositionNodeId": UNIT, "viewIds": ["GK"]},
+                    "intro": {"de": {"question": QUESTION, "promise": "Eine neue Zahl verstehen."}}}
+        first = {"kind": "goalEntry", "goalId": "start"}
+        entries = [first, {"kind": "goalEntry", "goalId": "add"}]
+        view = {"viewId": "GK", "rootNodes": [{"id": UNIT, "children": entries}]}
+        self.assertTrue(opening(view, material, goal))
+        self.assertFalse(opening({**view, "viewId": "LK"}, material, goal))
+        self.assertFalse(opening(view, material, {**goal, "semanticKind": "understanding"}))
+        entries.reverse()
+        self.assertFalse(opening(view, material, goal))
+        entries.insert(0, first)
+        self.assertFalse(opening(view, material, goal))
+        entries.pop()
+        material["intro"]["de"]["question"] = "Wie addiert man?"
+        self.assertFalse(opening(view, material, goal))
+
+
+class ScoredExamTest(TestCase):
+    """A changed exam counts only with the receipt that the W1 registry binds and with its live payload."""
+
+    def setUp(self):
+        self.goal = "aaaaaaaa-0000-0000-0000-000000000001"
+        exam = '{"taskContent":"Prüfe die Änderung","points":30}'.encode()
+        self.path = "pilot/lc/task-correction.successor.actual.json"
+        self.row = {"goalId": self.goal, "previousExamDataSha256": "1" * 64,
+                    "currentExamDataSha256": hashlib.sha256(exam).hexdigest()}
+        self.receipt = json.dumps({"rows": [self.row]}).encode()
+        self.binding = {"goalId": self.goal, "frozenExamDataSha256": self.row["previousExamDataSha256"],
+                        "currentExamDataSha256": self.row["currentExamDataSha256"],
+                        "successorRecord": {"path": self.path, "sha256": hashlib.sha256(self.receipt).hexdigest()}}
+        self.physics = {"id": self.goal, "examData": json.loads(exam)}
+
+    def test_w1_requires_the_bound_receipt_and_the_current_payload(self):
+        def verified(binding, receipt=self.receipt, exam=self.physics["examData"]):
+            return check_physics(receipt, self.path, {"successors": [binding]}, {self.goal: {"examData": exam}})
+
+        self.assertEqual(verified(self.binding), ["aaaaaaaa"])
+        self.assertEqual(verified(self.binding, receipt=self.receipt + b"\n"), [])
+        self.assertEqual(verified(self.binding, exam={**self.physics["examData"], "points": 31}), [])
+        for key in ("frozenExamDataSha256", "currentExamDataSha256"):
+            with self.subTest(field=key):
+                self.assertEqual(verified({**self.binding, key: "0" * 64}), [])
+        for key, value in (("sha256", "0" * 64), ("path", "elsewhere.json")):
+            with self.subTest(field=key):
+                successor = {**self.binding["successorRecord"], key: value}
+                self.assertEqual(verified({**self.binding, "successorRecord": successor}), [])
+        # A fresh hash of the receipt cannot repair a false hash of the exam inside it.
+        bad = json.dumps({"rows": [{**self.row, "currentExamDataSha256": "0" * 64}]}).encode()
+        rebound = {"path": self.path, "sha256": hashlib.sha256(bad).hexdigest()}
+        self.assertEqual(verified({**self.binding, "successorRecord": rebound}, receipt=bad), [])
+
+    def test_w1_checks_the_previous_hash_even_if_receipt_and_registry_agree(self):
+        def verify(previous, frozen=None):
+            raw = json.dumps({"rows": [{**self.row, "previousExamDataSha256": previous}]}).encode()
+            receipt = {"path": self.path, "sha256": hashlib.sha256(raw).hexdigest()}
+            binding = {**self.binding, "successorRecord": receipt, "frozenExamDataSha256": previous}
+            return check_physics(raw, self.path, {"successors": [binding]}, {self.goal: self.physics}, frozen=frozen)
+
+        old = self.row["previousExamDataSha256"]
+        self.assertEqual(verify(old, {self.goal: old}), ["aaaaaaaa"])
+        self.assertEqual(verify("wrong"), [])
+        self.assertEqual(verify("2" * 64, {self.goal: old}), [])
+        self.assertEqual(verify(old, {}), [])
+        self.assertEqual(verify(self.row["currentExamDataSha256"]), [])

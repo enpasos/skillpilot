@@ -7,7 +7,7 @@
                                           [--json] [--out <file outside the repository, or under tmp/>]
 
 Read-only. For every section of the view, or of the subtree of `--section`, that owns an understanding goal (kind
-`goal` as scripts/progress_dashboard.py classifies it) the report lists:
+`goal` as scripts/view_sections.py classifies it) the report lists:
 
 1. the path of labels, the section ID, its understanding goals, tasks, openings and decks, and whether it is above
    the bound;
@@ -24,7 +24,7 @@ Read-only. For every section of the view, or of the subtree of `--section`, that
 
 Source rows are the decisions of the mapping reviews
 `curricula/DE/Gymnasium/mapping/<Land>/**/*source_extraction_to_canonical_*.review.json` whose `targetLandscapeId` is
-the `landscapeId` of the view's catalog. Sections, targets and the place of tasks follow the dashboard's readers
+the `landscapeId` of the view's catalog. Sections, targets and the place of tasks follow scripts/view_sections.py
 (`sections_of`, `place_tasks`, `kind_of`); every file is read from the git objects of `--ref`, so a sparse checkout
 without `curricula/` works. Only the standard library is needed; nothing is written but the file of `--out`.
 """
@@ -38,9 +38,9 @@ from pathlib import Path
 import subprocess
 import sys
 
-import progress_dashboard as dashboard
+import view_sections as views
 
-GYMNASIUM = dashboard.GYMNASIUM
+GYMNASIUM = views.GYMNASIUM
 VIEWS = GYMNASIUM + "composition-views/"
 CANONICAL = GYMNASIUM + "canonical/"
 MAPPING = GYMNASIUM + "mapping/"
@@ -91,16 +91,11 @@ def find_view(files, objects, view_id):
     return found[0]
 
 
-def find_catalog(files, objects, plan, view_path, view):
-    """Return (path, document) of the catalog of the view: its subject's catalog first, else the one with its ID."""
-    folder = view_path[len(VIEWS):].split("/", 1)[0]
-    config = next((c for c in plan["subjects"].values() if c.get("views") == folder), None)
-    first = [CANONICAL + f"DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json"] if config else []
-    others = sorted(p for p in files if p.startswith(CANONICAL) and p.endswith(".json") and p not in first)
-    for path in [p for p in first if p in files] + others:
+def find_catalog(files, objects, view):
+    """Return (path, document) of the catalog with the landscapeId of the view."""
+    for path in sorted(p for p in files if p.startswith(CANONICAL) and p.endswith(".json")):
         document = objects.json(files[path])
-        if isinstance(document, dict) and (document.get("landscapeId") == view.get("landscapeId")
-                                           or not view.get("landscapeId") and path in first):
+        if isinstance(document, dict) and document.get("landscapeId") == view.get("landscapeId"):
             return path, document
     raise SystemExit(f"no catalog under {CANONICAL} has the landscapeId {view.get('landscapeId')!r} of the view")
 
@@ -151,8 +146,8 @@ def reach(starts, edges, inside=None):
 
 def coverage(goal, goals):
     """Expand clusters in the coverage list to their atomic goals."""
-    named = dashboard.task_coverage_ids(goal)
-    return {atom for goal_id in named for atom in (dashboard.atoms_below(goal_id, goals) if goal_id in goals
+    named = views.task_coverage_ids(goal)
+    return {atom for goal_id in named for atom in (views.atoms_below(goal_id, goals) if goal_id in goals
                                                     else [goal_id])}
 
 
@@ -165,7 +160,7 @@ def layout(view, goals):
             here = node["id"] if node.get("kind") == "structure" else section
             goal_id = node.get("goalId")
             if node.get("kind") != "structure" and goal_id:
-                for atom in dashboard.atoms_below(goal_id, goals) if goal_id in goals else [goal_id]:
+                for atom in views.atoms_below(goal_id, goals) if goal_id in goals else [goal_id]:
                     order.setdefault(atom, len(order))
                     place.setdefault(atom, section)
             visit(node.get("children") or [], here)
@@ -252,13 +247,13 @@ def first_cut(members, graph, order, bound, tasks, covers):
 
 # The report
 
-def build(view, goals, rows, bound=dashboard.UNIT_SIZE, section=None, units_bound=frozenset(), tasks_follow=True,
+def build(view, goals, rows, bound=views.UNIT_SIZE, section=None, units_bound=frozenset(), tasks_follow=True,
           national_targets=()):
     """Return the report of one view as data; `rows` is None when the Land has no source mapping."""
     graph = Graph(goals)
-    sections = dashboard.sections_of(view, goals, national_targets=national_targets)
+    sections = views.sections_of(view, goals, national_targets=national_targets)
     if tasks_follow:
-        dashboard.place_tasks(sections, goals, units_bound)
+        views.place_tasks(sections, goals, units_bound)
     order, place = layout(view, goals)
     by_id = {s.id: s for s in sections}
 
@@ -291,7 +286,7 @@ def build(view, goals, rows, bound=dashboard.UNIT_SIZE, section=None, units_boun
         for goal_id in s.own:
             owner.setdefault(goal_id, s)
     targets = set(owner)
-    kind = {g: dashboard.kind_of(goals[g]) for g in targets}
+    kind = {g: views.kind_of(goals[g]) for g in targets}
     covers = {t: coverage(goals[t], goals) for t in targets if kind[t] == "task"}
     covered = set().union(*covers.values())
 
@@ -505,26 +500,26 @@ def markdown(report):
 def output_allowed(target):
     """A report may go outside the repository or under its tmp/ (the checkout's and the main checkout's)."""
     target = Path(target).expanduser().resolve()
-    roots = {dashboard.ROOT.resolve()}
+    roots = {views.ROOT.resolve()}
     try:
-        common = dashboard.git("rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip()
+        common = views.git("rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip()
         roots.add(Path(common).resolve().parent)
     except (subprocess.CalledProcessError, OSError):
         pass
     return all(not target.is_relative_to(root) or target.is_relative_to(root / "tmp") for root in roots)
 
 
-def assemble(files, objects, plan, arguments, commit):
+def assemble(files, objects, arguments, commit):
     """Return the whole report from the files of one commit (path -> blob) and a reader of their contents."""
     view_path, view = find_view(files, objects, arguments.view)
-    catalog_path, document = find_catalog(files, objects, plan, view_path, view)
+    catalog_path, document = find_catalog(files, objects, view)
     goals = {goal["id"]: goal for goal in document["goals"]}
     land = (view.get("scope") or {}).get("jurisdiction") or "DE"
     rows, reviews = source_rows(files, objects, land, document.get("landscapeId"))
-    tasks_follow = (plan.get("taskRule") or {}).get("marker") in files
-    units_bound = dashboard.bound_units(files, objects).get(view.get("viewId"), ()) if tasks_follow else ()
+    tasks_follow = views.TASK_RULE in files
+    units_bound = views.bound_units(files, objects).get(view.get("viewId"), ()) if tasks_follow else ()
     report = build(view, goals, rows, arguments.bound, arguments.section, frozenset(units_bound), tasks_follow,
-                   dashboard.national_course_targets(files, objects))
+                   views.national_course_targets(files, objects))
     return {"ref": arguments.ref, "commit": commit, "section": arguments.section,
             "view": {"viewId": view.get("viewId"), "path": view_path, "land": land, "catalog": catalog_path,
                      "landscapeId": document.get("landscapeId")},
@@ -533,15 +528,13 @@ def assemble(files, objects, plan, arguments, commit):
 
 
 def report_for(arguments):
-    plan = json.loads(dashboard.PLAN.read_text(encoding="utf-8"))
-    markers = tuple(filter(None, ((plan.get(rule) or {}).get("marker") for rule in dashboard.RULES)))
     try:
-        commit = dashboard.git("rev-parse", "--verify", "--quiet", f"{arguments.ref}^{{commit}}").decode().strip()
+        commit = views.git("rev-parse", "--verify", "--quiet", f"{arguments.ref}^{{commit}}").decode().strip()
     except subprocess.CalledProcessError:
         raise SystemExit(f"unknown ref {arguments.ref!r}") from None
-    objects = dashboard.Objects()
+    objects = views.Objects()
     try:
-        return assemble(dashboard.tree(commit, markers), objects, plan, arguments, commit)
+        return assemble(views.tree(commit), objects, arguments, commit)
     finally:
         objects.close()
 
@@ -552,7 +545,7 @@ def main(argv=None):
     parser.add_argument("--view", required=True, help="viewId of the composition view")
     parser.add_argument("--section", help="ID of a section or the start of its label; its subtree is reported")
     parser.add_argument("--ref", default="HEAD", help="git ref whose files are read (default HEAD)")
-    parser.add_argument("--bound", type=int, default=dashboard.UNIT_SIZE, help="understanding goals of one unit")
+    parser.add_argument("--bound", type=int, default=views.UNIT_SIZE, help="understanding goals of one unit")
     parser.add_argument("--json", action="store_true", help="print the data as one JSON document")
     parser.add_argument("--out", help="write to this file (outside the repository, or under tmp/)")
     arguments = parser.parse_args(argv)

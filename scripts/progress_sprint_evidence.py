@@ -1,15 +1,21 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Sprint checks for specific learning outcomes. Read only the same main revision as the product tree."""
+"""Checks of the learning outcomes that the confirmed sprint goals name. Read every file at one revision."""
 
 import ast
 import hashlib
 import json
+import re
 
-from learning_flow_progress import FROZEN, GYM, W1, check_physics, exam_digest
-from progress_learning_goals import COUNTRIES, STATUS, SUBJECTS
-from progress_products import walk
-
+GYM = "curricula/DE/Gymnasium"
+STATUS = "docs/qa-ci/status/curriculum-quality-status.json"
+SUBJECTS = {
+    "Mathematik": ("MM", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced"),
+    "Physik": ("PM", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a"),
+}
+COUNTRIES = ("DE", *("DE-" + code for code in "BW BY BE BB HB HH HE MV NI NW RP SL SN ST SH TH".split()))
 UNITS = f"{GYM}/quality/learning-units"
+W1 = "scripts/config/w1-scored-payload-successors.json"
+FROZEN = f"{UNITS}/w1-goal-scoped-reading-20261130-v1/frozen-goal-index.actual.json"
 PILOTS = f"{UNITS}/math-physics-learning-flow-20261212-pilot-exams-v1"
 SLIT = f"{UNITS}/math-physics-single-slit-232-20261212-v1"
 EXAMS = {"1659e056": "Fadenpendel", "82feb329": "Induktion", "7e2017d0": "Polarisation",
@@ -21,6 +27,32 @@ CATALOG = f"{GYM}/canonical/DE_DEU_S_GYM_CANONICAL_"
 QUESTION = "Kannst du aus eins die Zahl minus eins machen, indem du zweimal mit derselben Zahl multiplizierst?"
 RUBRIC = ("Ohne den Kernnachweis oder bei einer ausdrücklich aufrechterhaltenen Fehlvorstellung "
           "dazu erhält dieser Teil 0 BE.")
+
+
+def exam_digest(exam):
+    return hashlib.sha256(json.dumps(exam, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def check_physics(raw, path, registry, goals, frozen=None):
+    """A changed exam counts only with a matching W1 entry, record and live payload."""
+    if not raw:
+        return []
+    receipt = {"path": path, "sha256": hashlib.sha256(raw).hexdigest()}
+    bindings = {(row["goalId"], row["frozenExamDataSha256"], row["currentExamDataSha256"])
+                for row in registry.get("successors", []) if row.get("successorRecord") == receipt}
+    verified = set()
+    for row in json.loads(raw)["rows"]:
+        goal = row["goalId"]
+        exam = goals.get(goal, {}).get("examData")
+        if not exam:
+            continue
+        digest = exam_digest(exam)
+        previous = row["previousExamDataSha256"]
+        if not re.fullmatch(r"[a-f0-9]{64}", previous) or frozen is not None and frozen.get(goal) != previous:
+            continue
+        if (goal, previous, digest) in bindings and previous != digest and row["currentExamDataSha256"] == digest:
+            verified.add(goal[:8])
+    return sorted(verified)
 
 
 def opening(view, material, goal):
@@ -875,21 +907,3 @@ def evidence(read):
             *routes, *first_measurement_checks(read, document, routes),
             *shared_motion_checks(read, document), *acceleration_checks(read, document, camera=True),
             *path_a_checks(read, document)]
-
-
-def attach_checks(history, evidenced, extra=None):
-    """Keep these observations separate from forecasts, unit completion and M8 credit."""
-    for point in history:
-        sha = point["sha"]
-        by_id = {n["id"]: n for n in walk(point["root"])}
-        for key, kind, label, cases in [*evidenced[sha], *(extra or {}).get(sha, [])]:
-            if key not in by_id:
-                continue
-            done = sum(ok for _, ok, _ in cases)
-            details = [{"label": title, "passed": ok,
-                        "url": f"https://github.com/enpasos/skillpilot/blob/{sha}/{path}" if ok else None}
-                       for title, ok, path in cases]
-            by_id[key].setdefault("checks", []).append({
-                "kind": kind, "label": label, "group": "proof", "criteria": details,
-                "done": done, "total": len(cases), "open": len(cases) - done,
-            })

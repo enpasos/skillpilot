@@ -159,11 +159,11 @@ named performances, cards; the path reading also to the stated prior
 knowledge, the path reading and the approval also to the idea comics). CI
 keeps only the report current and never stops a change because a block loses
 M9. Linear Algebra, the lead course, is the first course with M9
-(22 December 2026): all 38 blocks and both walks of the whole path in chat; the dashboard
-(`?kurs=lineare-algebra`, for Chemistry `?kurs=chemie`, for Biology `?kurs=biologie`) shows per block what is there and what is missing,
-and the home page and its measure stay (18 December 2026). Read an earlier decision
+(22 December 2026): all 38 blocks and both walks of the whole path in chat. The
+dashboard shows the state of every block in the same way for each subject whose
+course is cut into blocks (26 December 2026). Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals
-and the dashboard keep their measure until the Product Owner changes it.
+keep their measure until the Product Owner changes it.
 
 ## Product decision of 17 December 2026 · Folders above blocks, in every course
 
@@ -880,18 +880,6 @@ or devalues stored state because a task is not offered in the current course.
   Science GK view, 6 in the Chinese GK catalog. With the card rule of the
   review 13 decks lose cards in 75 scopes (153 pairs), at most half of a
   deck, none without a counted card.
-- **Dashboard.** From the commit that carries the shared fixture (the plan's
-  `courseRule.marker`), the count of goals and tasks in the scope of their
-  course no longer counts such a task as open, since its course does not
-  offer it; a goal still counts, and so does a task whose prerequisite of the
-  other course lies in another subject. It takes the same fixpoint as the
-  backend (`tasks_outside_course`). The pace of that count starts at the
-  same commit (`"sinceRule": "courseRule"`), because the tasks the rule takes
-  out at once are no work. Hessian upper stage on main `02cdf837ca` against
-  this change: Physics 32 to 18 open (all 18 goals), Mathematics 19 to 1; the
-  14 and 18 tasks that leave the count are the ones the backend takes out of
-  the Grundkurs. The national Computer Science GK view: 16 tasks leave the
-  count, the same 16 the backend takes out.
 
 ## Decision of 4 December 2026: the Cockpit follows the stored course
 
@@ -1093,11 +1081,7 @@ built:
   outside every unit with goals, a Land family that places a shared goal or
   section differently, merged views that disagree. Level 3 (the course level,
   phase 3): no opening, `LU-R1`, no English label, no promise, `LU-R3`. No
-  reader refuses a view for a level 2 or 3 finding. The progress dashboard
-  cuts its phases 2 and 3 a little differently since 5 December 2026 (a unit
-  without a task of its own counts in phase 3, a goal or task beyond its course
-  in phase 2; see the dashboard in the decision on progress below); the levels
-  of the findings report are unchanged.
+  reader refuses a view for a level 2 or 3 finding.
 - **Readers.** `validate:composition-views` and `validate:learning-units` stay
   hard for level 1 and, unchanged, for the linear algebra course. For views,
   only `validate:learning-units` writes every level 2 and 3 finding to
@@ -1380,7 +1364,7 @@ combinations, finding 4b of the review of 3 December 2026; see the decision
 of 4 December 2026 above). App and backend assert one
 fixture, `contracts/composition-view/v1.4/examples/catalog-units`.
 
-## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
+## Product decision of 3 December 2026: three more subjects, and progress is measured
 
 On **3 December 2026** the Product Owner decided two things on the way to the
 new form (the level of the linear algebra course).
@@ -1391,32 +1375,28 @@ new form (the level of the linear algebra course).
   27 November, which kept it without new work; the order of the strategy stays.
 - **Phase 1 for every subject of the Gymnasium (the same day, about 17:10
   CET).** Phase 1, the conversion to units, covers all 20 subjects of the
-  Gymnasium catalog, not only these five. The dashboard lists every subject in
-  phase 1 and counts, per subject, the combinations of Land and stage (lower
-  stage, upper stage, both) in which a learner gets learning units. A view
-  serves a learner only when it names exactly the learner's stage, for the
-  Land or for all Länder. Measured that day: 367 of 960 combinations have an
-  authored view, whatever its course or duration. Ten subjects have none at all (Chinesisch, Englisch, Französisch,
-  Griechisch, Italienisch, Musik, Polnisch, Russisch, Spanisch, Tschechisch),
-  and seven more lack one in single stages, mostly the upper stage (Biologie,
-  Deutsch, Geschichte, Informatik, Latein, Politik und Wirtschaft,
-  Wirtschaftswissenschaften). There a learner gets the catalog of the subject,
-  whose clusters are units by the rule of the decision above; the dashboard
-  counts such a combination from the commit that carries both halves of the
-  rule (`catalogRule.marker` of the plan and the backend's
-  `CatalogUnitsByRule.java`). It counts only the combinations that hold the
-  subject (a view is offered there, or a current atom of the catalog names the
-  Land): 528 of 960; the 432 others, a subject not offered in a Land (Chinese
-  in Baden-Württemberg, for example), are not applicable and are counted
-  apart. Phases 2 and 3
-  keep their order.
-- **A local dashboard instead of estimates in days.** On 12 December 2026 the
-  Product Owner decided that the home page is a product breakdown. Each node
-  shows completion and an estimated finish or explains why it has no date.
-  Add new work to that tree. Replacing the home page requires his approval.
-  The local server (`python3 scripts/progress_dashboard.py`, port 8770) and
-  the Workbench (`/__progress-dashboard/`) share the same saved measurement.
-  The six learning-flow phases, comparisons and CI remain under `lernfluss/`.
+  Gymnasium catalog, not only these five. A view serves a learner only when it
+  names exactly the learner's stage, for the Land or for all Länder. Measured
+  that day: 367 of 960 combinations of Land and stage (lower stage, upper stage,
+  both) have an authored view, whatever its course or duration. Ten subjects
+  have none at all (Chinesisch, Englisch, Französisch, Griechisch, Italienisch,
+  Musik, Polnisch, Russisch, Spanisch, Tschechisch), and seven more lack one in
+  single stages, mostly the upper stage (Biologie, Deutsch, Geschichte,
+  Informatik, Latein, Politik und Wirtschaft, Wirtschaftswissenschaften). There
+  a learner gets the catalog of the subject, whose clusters are units by the
+  rule of the decision above. 528 of the 960 combinations hold the subject (a
+  view is offered there, or a current atom of the catalog names the Land); the
+  432 others, a subject not offered in a Land (Chinese in Baden-Württemberg, for
+  example), are not applicable. Phases 2 and 3 keep their order.
+- **One dashboard, the same for every subject (Product Owner, 26 December
+  2026).** It shows the current level M0 to M9 of every subject and, where the
+  course is cut into blocks, which blocks have M9 and what the others lack. It
+  reads the central reports on `main` and judges nothing itself. Outdated parts
+  are taken out. `python3 scripts/progress_dashboard.py` serves it on port 8770,
+  the Workbench under `/__progress-dashboard/`. It replaces the product breakdown
+  that had been the home page since 12 December 2026, the learning-flow pages,
+  the work queue and the display of the sprints. A new subject appears as soon as
+  the reports know it; give no subject a page or a measure of its own.
 - **Read the current sprint before starting work** (Product Owner, 12 December
   2026). Check `scripts/config/progress-dashboard-sprints.json`. Prioritize its
   confirmed goals. A direct Product Owner request and a production incident
@@ -1436,82 +1416,35 @@ new form (the level of the linear algebra course).
   outgoing result. The successor starts from this baseline or the latest
   measurement before its confirmation if confirmed later. Otherwise use the
   last measurements before the scheduled start and end. Later work cannot
-  change a closed result. Never tick off a goal by hand. The counting plan
-  in `scripts/config/progress-dashboard-plan.json` retains its three phases
-  for forecasting. Phase 1 ends with one package for all views and has no
-  pace. Phase 2 uses only movement after phase 1 finished. A kind without
-  measured progress has no ETA. Human acceptance is separate. The dashboard
-  is a report and proves no quality level.
+  change a closed result. Never tick off a goal by hand. Human acceptance is
+  separate. Since 26 December 2026 the dashboard shows and measures no sprint:
+  read the state of a goal from the reports on `main`. The goals of all 15
+  sprints confirmed until 18 December 2026 are reached there.
 - **The cut between phases 2 and 3 (5 December 2026, changed by Claude at the
   Product Owner's request to improve it, and reported to him).** A blunder of
-  phase 2 is what harms a learner today and what a package can remove. Per
-  Land and stage the dashboard measures whether tasks sit in the unit of what
-  they examine. It uses the non-G8 view with the most regular targets in its
-  sections (first by filename on a tie). The dashboard follows the backend's
-  precedence for target and preparation entries and filters targets by Land,
-  including provenance and source mappings, and by stated duration. Across
-  all non-G8 views of that Land and stage it also measures course scope.
-  A Grundkurs goal or task is open if it directly requires a goal exclusive
-  to the Leistungskurs, and vice versa, also when that goal belongs to
-  another subject's catalog. The prerequisite's own catalog gives its course,
-  except in Bavaria, where the Mathematics view decides it for Mathematics
-  goals, including those required by another subject. Each affected target
-  counts once, however many of these prerequisites it has.
-  Targets directly at the root of a view count too. A view without a course
-  has no such finding. The measure began counting goals after a trial found 20
-  Hessian goals with such a prerequisite. Phase 2 also counts units with at
-  most 8 understanding goals, an order without a circle, and goals and
-  tasks with one place in the views of the Land. A unit without a task of its
-  own moved to phase 3: a task of the unit above usually examines its goals,
-  every cut of a unit above 8 goals adds such units and so made the number
-  worse, and in the linear algebra course every unit has its task. One place
-  is asked among the views of one Land and one stage (Grundkurs and
-  Leistungskurs, G9 and no stated duration; G8 stays out) and of the place
-  the view wrote: such views are merged for a learner of both courses and a
-  plan stores the section. Views of different stages are compared no longer,
-  because the view of the upper stage alone has no lower-stage sections and
-  gives the lower-stage content it needs places of its own; where the task
-  rule puts a task depends on the course and is no difference either.
-  The earlier task-only measurement on main `83a6879132` found 15 of 142 tasks
-  beyond their course in Hessian upper-stage Physics (14 of the Grundkurs,
-  one of the Leistungskurs) and 18 of 110 in Mathematics, the same catalog tasks again
-  in every other Land (210 of 2,600 and 249 of 2,674), 8 of 400 in Chemistry,
-  12 of 21 in Biology and none in Economics. Without one place per stage are
-  2 of 640 goals and tasks of the Hessian upper stage in Mathematics and none
-  in Hessian Physics (54 and 41 by the earlier count), 995 of 13,652 in the
-  other Länder in Mathematics, 3 of 9,183 in Physics, 2,950 of 4,487 in
-  Chemistry, whose views of the two courses use section IDs of their own, and
-  2,899 of 5,182 in Economics.
-  The validator's findings report is unchanged: it lists a unit without a
-  task under level 2 and has no finding for a task beyond its course; moving
-  both needs the shared fixtures of
-  `contracts/composition-view/v1.4/examples/` and is a separate step.
+  phase 2 is what harms a learner today and what a package can remove: a task
+  outside the unit of what it examines; a goal or task that directly requires a
+  goal exclusive to the other course, also when that goal belongs to another
+  subject's catalog (the prerequisite's own catalog gives its course, except in
+  Bavaria, where the Mathematics view decides it for Mathematics goals); a unit
+  with more than 8 understanding goals; an order with a circle; a goal or task
+  with more than one place in the views of one Land and one stage (Grundkurs and
+  Leistungskurs, G9 and no stated duration; G8 stays out), because such views
+  are merged for a learner of both courses and a plan stores the section. A unit
+  without a task of its own belongs to phase 3: a task of the unit above usually
+  examines its goals, and every cut of a unit above 8 goals adds such units. The
+  validator's findings report is unchanged: it lists a unit without a task under
+  level 2 and has no finding for a task beyond its course. Nothing counts the
+  phases any longer since 26 December 2026.
 - **A forecast carries only as far as its measurement (5 December 2026).**
   The Product Owner called the date the dashboard showed for phase 3, 2031 to
-  2045, nonsense, and it was: a pace measured on 30 openings and 20 source
-  decisions written by hand was multiplied by the 3,085 openings and 15,168
-  source decisions open in the other Länder and subjects, for which no method
-  exists yet. Three rules since then. A pace forecasts at most ten times the amount it was measured
-  on (`REACH` in the script), in the order of the plan; a step beyond that
-  says "noch nicht abschätzbar", and the forecast reaches further as more is
-  measured. A kind of work that a rule of phase 1 moved (`sinceRules` in the
-  plan: units with a task of their own, goals with a closing task) gets its
-  pace only from what moved after those rules stood. A kind of work that
-  replaces one faulty item by several good ones (`byOpen`: units with at most
-  8 goals, an order without a circle) takes as progress how much less is
-  open; before, one cut counted as four units done and phase 2 seemed to end
-  the next day. A date that leaves part of the open work out is shown as a
-  lower bound ("frühestens"), and a phase behind one without a date shows
-  none. The plan lists phases 2 and 3 twice, first for the focus, Mathematics
-  and Physics in Hesse, then for the other Länder and subjects: the Hessian
-  course level is forecast after the Hessian blunders and before the work on
-  the others, as the strategy of 27 November 2026 orders it. The three phases
-  and their content are unchanged, and reversing the order of the four blocks
-  is one change in the plan. Measured that day: phase 3 for the Hessian focus
-  at the earliest between 31 January and 22 February 2027, without six kinds
-  of work that have no pace yet (closing tasks, formulas, English labels,
-  pass marks, promises, source decisions); the other Länder and subjects
-  cannot be estimated yet.
+  2045, nonsense, and it was: a pace measured on a few items written by hand was
+  multiplied by thousands for which no method existed yet. Since then a pace
+  forecasts at most ten times the amount it was measured on (`REACH` in
+  `scripts/progress_subjects.py`). The dashboard gives a date only as what the
+  pace of the last seven days would mean, and only from five blocks on.
+  Otherwise it says why there is none. Answer a question about the remaining
+  effort with the measured pace, never with a date the dashboard does not carry.
 
 ## Product decision of 3 December 2026: the learning focus replaces exam preparation
 
