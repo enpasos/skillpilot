@@ -9,11 +9,14 @@
  "label": "histones-and-rna-interference",
  "title": "Histone und RNA-Interferenz",
  "taskId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
- "contentSha256": "sha256:93421cbc742c3ada75fc19f2f2e7ce380bcc18f7655db3d9623a41ae0ad9232c",
+ "contentSha256": "sha256:ad2d40c106a83750d0db3b4fff8ef240a2b9f70298b428af8768c2736d2ff799",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
- "findings": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
  "coachModel": "claude-sonnet-5-5",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
@@ -26,8 +29,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
-  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendCommit": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
+  "backendBuild": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,7 +38,7 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:f69eb1fb082595a639a821261721d897d5b94d4a200502379c374c39bda2b6f0"
+  "courseSha256": "sha256:cd18b812ba5189213d91120b1c012b05740f554346731bb8cb5ee7c767cff367"
  },
  "harness": [
   {
@@ -44,7 +47,7 @@
     "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
     "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-block-walkthrough.json": "sha256:15a71124292267372c378d1a6d10ffeb2ce8bf344300fb3a428597b4df2dbc42",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
     "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
@@ -53,32 +56,27 @@
   }
  ],
  "walk": {
-  "selection": "q1-lk",
+  "selection": "blocks-9fc80403",
   "focus": "the selected building blocks",
-  "blocks": 6,
+  "blocks": 1,
   "sequence": [
-   "histones-and-rna-interference",
-   "cancer-and-personalised-treatment",
-   "from-dna-replication-in-cells-to-pcr",
-   "identifying-alleles-from-band-patterns",
-   "insulin-from-modified-bacteria",
-   "adding-or-editing-genes"
+   "histones-and-rna-interference"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 67,
-  "conversations": 12,
+  "turns": 13,
+  "conversations": 2,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/biologie-q1-lk/autopilot/walk-autopilot-transcript-67.json",
-   "finalSha256": "sha256:6779fd0e3b29618c1e63974328be1f381bce13a69b25d248ece898322df54b13",
-   "sha256": "sha256:5c4eb7496921ea25b3b9afc7a4398315343e47096cb42b905e413f053c35a498",
-   "bytes": 257704,
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-9fc80403/autopilot/walk-autopilot-transcript-13.json",
+   "finalSha256": "sha256:21c02c9be446c59552a68ead61a35817f8883a41a72c01dc08430621ba540d37",
+   "sha256": "sha256:9a7290ad95bf9bb8b6fc2613b49f7d04a1ec16b20383711a5e79b7bb658f5095",
+   "bytes": 50787,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 22,
+  "restoredResults": 11,
   "restoredOpenings": [
    "2d451684-6e53-565e-a987-f362da919d2c"
   ],
@@ -170,7 +168,7 @@
     "taskRevision": "sha256:8d87f964c58ecdfdd7bbeb69eae29ff3f5977974ab67cd89589e1c3ebe1ba9b7",
     "rubricRevision": "sha256:c9288bd78192e28882001a5621e12c90c2b77ae77ced3a47b983b5446be790e1",
     "fingerprint": "sha256:7cfa30c1a6bd75f75da1d4f95e81b6e1eda9864bcf80c2433f375fd575c3c7d9",
-    "passedAt": "2026-12-25T09:54:29.497315Z"
+    "passedAt": "2026-12-25T16:28:50.172689Z"
    },
    "earnedPoints": 20,
    "maxPoints": 20,
@@ -200,7 +198,7 @@
     "taskRevision": "sha256:8d87f964c58ecdfdd7bbeb69eae29ff3f5977974ab67cd89589e1c3ebe1ba9b7",
     "rubricRevision": "sha256:c9288bd78192e28882001a5621e12c90c2b77ae77ced3a47b983b5446be790e1",
     "fingerprint": "sha256:7cfa30c1a6bd75f75da1d4f95e81b6e1eda9864bcf80c2433f375fd575c3c7d9",
-    "passedAt": "2026-12-25T09:54:29.497315Z"
+    "passedAt": "2026-12-25T16:28:50.172689Z"
    }
   },
   "nextStep": {
@@ -208,12 +206,11 @@
    "toGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
    "toTitle": "Krebs: unkontrollierte Zellteilung, Tumor, Metastase",
    "to": {
-    "block": "cancer-and-personalised-treatment",
-    "unitId": "a8ed99a5-e03a-535d-8247-228f8a64a4ab"
+    "outside": true
    },
-   "turn": 10,
-   "by": "backend",
-   "chosenBy": "backend",
+   "turn": 12,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
    "holds": true
   }
  },
@@ -250,10 +247,10 @@
    "by": "backend"
   },
   {
-   "turn": 10,
+   "turn": 12,
    "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
    "preparedStart": false,
-   "by": "backend"
+   "by": "coachFocus"
   }
  ],
  "coachTexts": [],
@@ -262,21 +259,25 @@
    "number": 1,
    "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-25T09:52:07.588Z",
-   "endedAt": "2026-12-25T09:52:59.986Z",
-   "checksPassed": true,
-   "failures": [],
+   "startedAt": "2026-12-25T16:26:16.289Z",
+   "endedAt": "2026-12-25T16:27:11.765Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
    "notes": [],
    "backendLogErrors": []
   },
   {
    "number": 2,
    "reason": "resumption",
-   "endReason": "block",
-   "startedAt": "2026-12-25T09:53:00.786Z",
-   "endedAt": "2026-12-25T09:54:37.298Z",
-   "checksPassed": true,
-   "failures": [],
+   "endReason": "complete",
+   "startedAt": "2026-12-25T16:27:12.694Z",
+   "endedAt": "2026-12-25T16:29:28.598Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
    "notes": [],
    "backendLogErrors": []
   }
@@ -290,12 +291,12 @@
   "7f76ff0b-218b-568d-91df-20bbe2b156e2": "Krebs: unkontrollierte Zellteilung, Tumor, Metastase"
  },
  "cost": {
-  "coachUsd": 0.6921,
-  "learnerUsd": 0.1727,
-  "totalUsd": 0.8648
+  "coachUsd": 0.7879,
+  "learnerUsd": 0.263,
+  "totalUsd": 1.0509
  },
- "startedAt": "2026-12-25T09:52:07.588Z",
- "finishedAt": "2026-12-25T09:54:37.298Z",
+ "startedAt": "2026-12-25T16:26:16.289Z",
+ "finishedAt": "2026-12-25T16:29:28.598Z",
  "transcript": [
   {
    "index": 0,
@@ -304,7 +305,7 @@
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Epigenetische Regulation\n\nEine Leberzelle bildet viel Albumin, eine Hautzelle kaum. Beide haben dieselbe Bauanleitung. Der Unterschied kann in der Verpackung der DNA liegen, dem Chromatin. Dort können chemische Markierungen sitzen:\n\n- **DNA-Methylierung:** Methylgruppen (CH₃) an Cytosinen nahe dem Genstart. Ein Protein bindet dort und zieht weitere Proteine an. Das Chromatin packt sich dichter, der Transkriptionsfaktor kommt seltener an die DNA, und es entstehen weniger Abschriften.\n- **Histonacetylierung:** Acetylgruppen (Ac) an Lysin-Seitenketten der Histone. Die Seitenketten verlieren ihre positive Ladung und ziehen die negativ geladene DNA weniger an. Das Chromatin lockert sich, und das Gen wird häufiger abgeschrieben.\n\nDiese Muster bleiben oft über Zellteilungen hinweg erhalten. Deshalb gilt: gleiche Basenfolge, aber unterschiedliche Genaktivität.\n\n**Aufgabe: „Ein Muster in den Tochterzellen“**\n\nIn einem erfundenen Modell bilden manche Drüsenzellen viel von einem Eiweiß im Speichel, andere kaum etwas. In den wenig aktiven Zellen ist die DNA nahe dem Genstart stark methyliert. Dort bindet ein Protein, das Acetylgruppen von benachbarten Histonen entfernen lässt. Das Muster findet sich auch in den Tochterzellen. Die Basenfolge ist in allen Zellen gleich.\n\n1. Erkläre, wie die beiden Arten von Markierungen hier zusammenwirken können. Warum spricht man von epigenetischer Steuerung?\n2. In einer Vergleichsgruppe kann das Protein nicht mehr an die methylierte DNA binden. Acetylgruppen werden weiterhin angeheftet. Was erwartest du im Vergleich zu den wenig aktiven Zellen für die Histone und die Zahl neuer Abschriften? Begründe unter sonst gleichen Bedingungen.\n\nSchreib gern deine eigenen Gedanken dazu. Wenn du bei etwas unsicher bist, erkläre ich dir die Stelle noch einmal."
+    "Dein aktives Lernziel: Epigenetische Regulation\n\nEine Leberzelle bildet viel Albumin, eine Hautzelle kaum. Beide haben dieselbe Basenfolge. Wie kann das sein? Die Antwort liegt in chemischen Markierungen an der DNA und an den Histonen. Sie steuern, wie dicht das Chromatin gepackt ist.\n\n- **DNA-Methylierung:** Methylgruppen (CH₃) an Cytosinen nahe dem Genstart ziehen Proteine an, die das Chromatin dichter packen. Der Transkriptionsfaktor erreicht seine Bindungsstelle seltener, und das Gen wird seltener abgeschrieben.\n- **Histon-Acetylierung:** Acetylgruppen (Ac) nehmen den Lysin-Seitenketten die positive Ladung. Die DNA wird weniger stark angezogen, das Chromatin lockert sich, und das Gen wird häufiger abgeschrieben.\n- **Histon-Methylierung:** Die Lysine behalten ihre Ladung. Es kommt darauf an, an welcher Stelle des Histons methyliert wird. Je nach Stelle werden Proteine angelockt, die das Chromatin entweder verdichten oder öffnen.\n\nDie Basenfolge bleibt dabei immer gleich. „Die Hautzelle hat eine andere Bauanleitung“ ist deshalb ein Fehlschluss.\n\n**Aufgabe: Ein Muster in den Tochterzellen**\n\nIn einem erfundenen Modell bilden manche Drüsenzellen viel von einem Eiweiß im Speichel, andere kaum etwas. In den wenig aktiven Zellen ist die DNA nahe dem Genstart stark methyliert. Dort bindet ein Protein, das Acetylgruppen von benachbarten Histonen entfernen lässt. Das Muster findet sich auch in den Tochterzellen. Die Basenfolge ist in allen Zellen gleich.\n\n1. Erkläre, wie die beiden Arten von Markierungen hier zusammenwirken können. Warum spricht man von epigenetischer Steuerung?\n2. In einer Vergleichsgruppe kann das Protein nicht mehr an die methylierte DNA binden. Acetylgruppen werden weiterhin angeheftet. Was erwartest du im Vergleich zu den wenig aktiven Zellen für die Histone und die Zahl neuer Abschriften? Begründe unter sonst gleichen Bedingungen.\n\nSchreib einfach deine Gedanken auf. Wenn du vorher etwas erklärt haben möchtest, sag Bescheid."
    ],
    "tools": [
     {
@@ -337,8 +338,19 @@
        "frontierGoalIds": [
         "ceb54223-197c-5289-a9c6-19358912e144"
        ],
-       "offered": 7
+       "offered": 1
       }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "99544494-1825-5fc1-8e23-56f0df808e56",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
      }
     },
     {
@@ -346,8 +358,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "99544494-1825-5fc1-8e23-56f0df808e56",
-      "expectedStateVersion": 8,
-      "language": "de"
+      "expectedStateVersion": 8
      },
      "outcome": {
       "ok": true
@@ -355,6 +366,7 @@
     }
    ],
    "order": [
+    "tool",
     "tool",
     "tool",
     "tool",
@@ -366,7 +378,7 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 10.6
+    "coach": 13.3
    }
   },
   {
@@ -374,9 +386,9 @@
    "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Zusammenwirken der Markierungen**\n\nIn den wenig aktiven Zellen ist die DNA nahe dem Genstart stark methyliert. Dort bindet ein Protein, das Enzyme heranzieht, die Acetylgruppen von den benachbarten Histonen entfernen. Ohne Acetylgruppen sind die Lysin-Seitenketten wieder positiv geladen und ziehen die negativ geladene DNA stärker an. Das Chromatin packt sich dichter, der Transkriptionsfaktor kommt schlechter an die DNA, und es gibt weniger Abschriften. Die DNA-Methylierung steuert also die Histonmarkierung, und beide verstärken sich gegenseitig in dieselbe Richtung: Gen weitgehend aus.\n\nEpigenetisch nennt man das, weil die Basenfolge unverändert bleibt. Nur chemische Markierungen auf der DNA und den Histonen verändern die Genaktivität, und dieses Muster wird an die Tochterzellen weitergegeben.\n\n**2. Vergleichsgruppe**\n\nDas Protein bindet nicht mehr an die methylierte DNA, also werden die Acetylgruppen nicht mehr entfernt. Sie werden aber weiterhin angeheftet. Ich erwarte deshalb mehr acetylierte Histone als in den wenig aktiven Zellen. Die Lysin-Seitenketten verlieren ihre positive Ladung, die DNA wird weniger stark angezogen, das Chromatin lockert sich. Der Transkriptionsfaktor kommt leichter an den Genstart, und es entstehen mehr neue Abschriften.\n\nUnsicher bin ich, ob die Methylierung allein die Abschriften nicht trotzdem etwas bremst. Ich nehme aber an, dass die Wirkung hier vor allem über das Protein und die Histone läuft, und deshalb erwarte ich mehr Abschriften, wenn sonst alles gleich bleibt.",
+   "learner": "**1. Zusammenwirken der Markierungen:**\nDie DNA-Methylierung nahe dem Genstart dient hier als Signal: Das gebundene Protein erkennt die Methylgruppen und sorgt dafür, dass Acetylgruppen von den benachbarten Histonen entfernt werden. Ohne Acetylgruppen tragen die Lysine wieder ihre positive Ladung, die negativ geladene DNA wird stärker angezogen, und das Chromatin packt sich dichter. Der Transkriptionsfaktor kommt schlechter an seine Bindungsstelle, und das Gen wird seltener abgeschrieben. Die Methylierung bewirkt also indirekt die Histon-Deacetylierung, und beides verstärkt sich.\n\nVon epigenetischer Steuerung spricht man, weil sich die Genaktivität ändert, ohne dass sich die Basenfolge ändert. Das Muster wird außerdem an die Tochterzellen weitergegeben, also bleibt der Zustand \"wenig aktiv\" über Zellteilungen erhalten.\n\n**2. Vergleichsgruppe:**\nDas Protein bindet nicht mehr, also werden keine Acetylgruppen mehr entfernt. Gleichzeitig werden weiterhin welche angeheftet. Ich erwarte deshalb mehr acetylierte Histone als in den wenig aktiven Zellen. Die Lysine sind dann weniger positiv geladen, die DNA wird schwächer angezogen, das Chromatin ist lockerer. Der Transkriptionsfaktor erreicht seine Bindungsstelle leichter, also erwarte ich mehr neue Abschriften als in den wenig aktiven Zellen. Das gilt unter sonst gleichen Bedingungen, auch wenn die DNA dort methyliert bleibt, denn hier wirkt die Methylierung nur über das Protein.\n\nEine Frage noch: Bleibt die DNA-Methylierung in der Vergleichsgruppe wirklich gleich stark, oder könnte sie sich durch die lockerere Packung auch verändern?",
    "coach": [
-    "Das war eine starke Antwort, und in meiner Einschätzung ist **„Epigenetische Regulation“ damit gemeistert und gespeichert.**\n\nDas hast du gezeigt:\n- **Zusammenspiel der Markierungen:** Du hast die DNA-Methylierung über das bindende Protein mit dem Entfernen der Acetylgruppen verknüpft. Dazu hast du die Ladungslogik der Lysin-Seitenketten, das dichtere Chromatin und die geringere Zahl von Abschriften erklärt.\n- **Epigenetik:** Du hast sie richtig begründet. Die Basenfolge bleibt gleich, die Markierungen steuern die Genaktivität, und das Muster geht an die Tochterzellen weiter.\n- **Vergleichsgruppe:** Du hast mehr acetylierte Histone, ein lockereres Chromatin und mehr neue Abschriften vorhergesagt, jeweils mit Begründung. Auch dein Vorbehalt war sinnvoll. Im Modell läuft die Wirkung der Methylierung über das Protein, deshalb ist die Vorhersage unter sonst gleichen Bedingungen berechtigt.\n\nDas nächste Thema im Plan ist **Chromatin-Remodelling**. Dabei geht es darum, wie Nukleosomen verschoben werden und wie Histonmodifikationen den Umbau erleichtern. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Epigenetik fragen?"
+    "Sehr gut, das war eine saubere und vollständige Antwort.\n\n- **Zusammenspiel:** Du hast die Kette richtig verknüpft. Das gebundene Protein erkennt die DNA-Methylierung und lässt Acetylgruppen von den Histonen entfernen. Die Lysine werden wieder positiv, die DNA wird stärker angezogen, das Chromatin packt sich dichter, und das Gen wird seltener abgeschrieben.\n- **Epigenetisch:** Du hast zwei Punkte genannt. Die Genaktivität ändert sich bei gleicher Basenfolge, und das Muster wird an die Tochterzellen weitergegeben.\n- **Vergleichsgruppe:** Du erwartest mehr acetylierte Histone, lockereres Chromatin und mehr neue Abschriften. Du hast auch bedacht, dass die Methylierung dort nur über das Protein wirkt.\n\nNach meiner Einschätzung ist dieses Lernziel (Epigenetische Regulation) damit gemeistert und gespeichert.\n\nZu deiner Frage: In diesem Modell gibt es dazu keine Angabe. Die Aufgabe sagt nur, dass das Protein nicht mehr binden kann. Ein dauerhaft gleichbleibendes Methylierungsmuster wird dort nicht begründet. Deine Vorsicht ist trotzdem berechtigt, denn Methylierung und Histonzustand können sich in realen Zellen gegenseitig beeinflussen. Diese Rückkopplung hängt aber von weiteren Faktoren ab, die das Modell nicht nennt.\n\nDas nächste Thema wäre **Chromatin-Remodelling**. Dabei geht es um die Frage, wie Nukleosomen verschoben werden und wie das die Genaktivität beeinflusst. Passt es dir, damit weiterzumachen, oder möchtest du noch bei Epigenetik bleiben und Fragen klären?"
    ],
    "tools": [
     {
@@ -394,8 +406,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "99544494-1825-5fc1-8e23-56f0df808e56",
-      "expectedStateVersion": 8,
-      "language": "de"
+      "expectedStateVersion": 8
      },
      "outcome": {
       "ok": true,
@@ -431,8 +442,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.1,
-    "learner": 5.8
+    "coach": 10.1,
+    "learner": 5.7
    }
   },
   {
@@ -442,7 +453,7 @@
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Chromatin-Remodelling\n\nEin Samenkorn nimmt Wasser auf. Beim Keimen werden Gene aktiv, die vorher kaum abgelesen wurden. Wie kommt ein Transkriptionsfaktor an eine DNA-Stelle, die eng um Histone gewickelt ist?\n\n- **Nukleosom:** Ein kurzer DNA-Abschnitt ist um Histone gewickelt. Stell dir einen Papierstreifen um eine Garnrolle vor. Ein Wort liegt innen. Rollst du den Streifen an einer Seite ab und an der anderen auf, wird das Wort sichtbar. Dafür ist ein anderes verdeckt.\n- **Chromatin-Remodelling:** Proteinkomplexe können unter Energieverbrauch ein Nukleosom entlang der DNA verschieben oder entfernen. Wird eine Bindungsstelle frei, kann der Transkriptionsfaktor binden. Rückt ein Nukleosom auf die Stelle, kann er kaum noch binden. Das gilt auch, wenn er in der Zelle weiter vorhanden ist. Die Richtung der Verschiebung ist also wichtig.\n- **Histonmodifikation:** Eine Acetylgruppe kann als Bindungsstelle für ein Protein dienen, das am Umbau mitwirkt. So kann die Markierung den Umbau erleichtern. Die Acetylgruppe selbst verschiebt aber nichts.\n- **Häufiger Irrtum:** Aus vielen Acetylgruppen allein kennst du die Lage der Nukleosomen nicht. Dafür brauchst du eine weitere Beobachtung, zum Beispiel welche DNA-Stücke vor und nach dem Keimen um Histone gewickelt sind.\n\n**Aufgabe: „Zwischen zwei Genen“**\n\nIn einem Modell einer Pilzzelle liegen die Bindungsstellen für zwei aktivierende Faktoren dicht nebeneinander. Die linke gehört zu Gen L, die rechte zu Gen R. Anfangs ist nur die linke frei. Nach einem Wechsel des Nährstoffangebots tragen Histone neue Acetylgruppen. Das Nukleosom, das zuvor die rechte Stelle verdeckt hat, liegt jetzt über der linken. Beide Faktoren sind weiterhin vorhanden.\n\n1. Ordne die Beobachtungen als Histonmodifikation und Chromatinumbau ein. Wie könnte die eine Veränderung die andere fördern?\n2. Sage für jedes Gen voraus, wie sich die Transkription bei sonst gleichen Bedingungen ändern dürfte.\n3. Wie würdest du die Bindung beider Faktoren vor und nach dem Nährstoffwechsel überprüfen? Wähle eine passende Kontrolle für diesen Vergleich."
+    "Dein aktives Lernziel: Chromatin-Remodelling\n\nEin Samenkorn nimmt Wasser auf, und beim Keimen werden Gene aktiv, die vorher kaum abgelesen wurden. Ein Transkriptionsfaktor muss dafür an DNA gelangen, die eng um Histone gewickelt ist. Wie kann das gelingen?\n\nStell dir einen Papierstreifen vor, der um eine Garnrolle gewickelt ist. Ein Wort liegt innen. Wenn du den Streifen an einer Seite abrollst und an der anderen aufrollst, wird das Wort sichtbar. Dafür ist jetzt ein anderes Wort verdeckt.\n\n- **Chromatin-Remodelling:** Proteingruppen können unter Energieverbrauch ein Nukleosom (DNA um Histone) entlang der DNA verschieben oder entfernen. Dann wird eine Bindungsstelle frei oder verdeckt. Auch bei gleichem Faktor kann die Transkription dadurch häufiger oder seltener beginnen.\n- **Histonmodifikation:** Eine Acetylgruppe am Histon kann Bindungsstelle für ein Protein sein, das am Umbau mitwirkt. So kann die Markierung den Umbau erleichtern. Die Acetylgruppe verschiebt aber selbst nichts.\n- **Häufiger Irrtum:** Aus vielen Acetylgruppen kannst du noch nicht auf die Lage der Nukleosomen schließen. Dafür brauchst du eine weitere Beobachtung, zum Beispiel welche DNA-Stücke vor und nach dem Keimen um Histone gewickelt sind.\n\n**Aufgabe: Zwischen zwei Genen**\n\nIn einem Modell einer Pilzzelle liegen die Bindungsstellen für zwei aktivierende Faktoren dicht nebeneinander. Die linke gehört zu Gen L, die rechte zu Gen R. Anfangs ist nur die linke frei. Nach einem Wechsel des Nährstoffangebots tragen Histone neue Acetylgruppen. Das Nukleosom, das zuvor die rechte Stelle verdeckt hat, liegt jetzt über der linken. Beide Faktoren sind weiterhin vorhanden.\n\n1. Ordne die Beobachtungen als Histonmodifikation und Chromatinumbau ein. Wie könnte die eine Veränderung die andere fördern?\n2. Sage für jedes Gen voraus, wie sich die Transkription bei sonst gleichen Bedingungen ändern dürfte.\n3. Wie würdest du die Bindung beider Faktoren vor und nach dem Nährstoffwechsel überprüfen? Wähle eine passende Kontrolle für diesen Vergleich.\n\nSchreib einfach deine Gedanken auf. Wenn du vorher etwas erklärt haben möchtest, sag Bescheid."
    ],
    "tools": [],
    "order": [
@@ -454,8 +465,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.1,
-    "learner": 1.8
+    "coach": 6.3,
+    "learner": 2
    }
   },
   {
@@ -463,9 +474,9 @@
    "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Einordnung**\n\nDie neuen Acetylgruppen an den Histonen sind eine Histonmodifikation. Dass das Nukleosom von der rechten Stelle weg und über die linke gerutscht ist, ist ein Chromatinumbau. Die Acetylgruppen selbst verschieben nichts. Sie könnten aber als Bindungsstelle für ein Protein dienen, das am Umbau mitwirkt. Außerdem lockern sie die Bindung zwischen Histonen und DNA, sodass der Umbaukomplex das Nukleosom leichter verschieben kann. So könnte die Modifikation den Umbau fördern. Der Umbau selbst braucht Energie.\n\n**2. Vorhersage**\n\n- Gen R: Die rechte Bindungsstelle ist jetzt frei, der aktivierende Faktor kann binden. Die Transkription dürfte zunehmen.\n- Gen L: Die linke Stelle ist jetzt vom Nukleosom verdeckt, obwohl der Faktor vorhanden ist. Er bindet kaum noch, die Transkription dürfte abnehmen.\n\nDas gilt bei sonst gleichen Bedingungen, also gleiche Menge beider Faktoren und gleiche Temperatur und Nährstoffe außer dem Wechsel.\n\n**3. Überprüfung**\n\nIch würde die Bindung der Faktoren mit einer Chromatin-Immunpräzipitation (ChIP) vor und nach dem Wechsel messen. Mit Antikörpern gegen jeden Faktor fische ich die gebundene DNA heraus und bestimme per PCR, wie viel von der linken und rechten Stelle dabei ist. Erwartet: vorher viel linke DNA, nach dem Wechsel viel rechte DNA.\n\nAls Kontrolle nehme ich eine Probe mit einem unspezifischen Antikörper, der keinen der Faktoren erkennt, und zusätzlich eine DNA-Stelle weit entfernt, an der keiner der Faktoren bindet. So sehe ich, wie viel DNA unspezifisch mitkommt. Außerdem messe ich die Gesamtmenge beider Faktoren in beiden Proben. Dann weiß ich, dass ein Unterschied an der Bindung liegt und nicht an der Menge des Faktors. Um die Nukleosomenlage zu prüfen, würde ich zusätzlich testen, welche DNA-Stücke vor und nach dem Wechsel um Histone gewickelt sind, zum Beispiel mit einem Verdau durch ein Enzym, das nur freie DNA schneidet.",
+   "learner": "**1. Einordnung:**\nDie neuen Acetylgruppen an den Histonen sind eine Histonmodifikation. Dass das Nukleosom von der rechten Bindungsstelle auf die linke gerutscht ist, ist ein Chromatinumbau (Remodelling). Die Acetylgruppen können den Umbau fördern, weil sie Bindungsstelle für Proteine sind, die am Umbau mitwirken. Diese Proteine werden angelockt, und der Umbaukomplex kann das Nukleosom unter Energieverbrauch leichter verschieben. Die Acetylgruppe verschiebt aber selbst nichts. Umgekehrt könnte der Umbau auch neue Stellen für Modifikationen zugänglich machen. Aus den Acetylgruppen allein kann ich die neue Lage nicht ableiten, die kenne ich nur durch die Beobachtung.\n\n**2. Vorhersage:**\nGen R: Die rechte Stelle ist jetzt frei, und der aktivierende Faktor ist vorhanden. Er kann binden, also erwarte ich mehr Transkription von Gen R.\nGen L: Die linke Stelle wird jetzt vom Nukleosom verdeckt. Der Faktor kommt schlechter heran, also erwarte ich weniger Transkription von Gen L. Das gilt unter sonst gleichen Bedingungen, also gleiche Menge der beiden Faktoren.\n\n**3. Überprüfung:**\nIch würde eine Chromatin-Immunpräzipitation (ChIP) mit Antikörpern gegen jeden der beiden Faktoren machen, jeweils vor und nach dem Nährstoffwechsel. Danach würde ich per qPCR messen, wie viel DNA der linken und der rechten Bindungsstelle gefunden wird. Erwartet: Der Faktor R bindet nachher mehr, der Faktor L weniger. Als Kontrolle nehme ich eine Probe mit einem unspezifischen Antikörper (zum Beispiel IgG), um die Hintergrundbindung zu bestimmen. Zusätzlich würde ich eine DNA-Region ohne Bindungsstelle messen. Dieselbe Zellzahl und dieselbe Menge Ausgangs-DNA sollten in beiden Ansätzen verwendet werden, damit der Vergleich fair ist.\n\nMeine Frage: Würde man die Lage der Nukleosomen zusätzlich mit einem eigenen Test prüfen, etwa mit einem Enzym, das nur freie DNA schneidet?",
    "coach": [
-    "Auch hier ist in meiner Einschätzung **„Chromatin-Remodelling“ gemeistert und gespeichert.**\n\nDas hast du gezeigt:\n- **Modifikation und Umbau getrennt:** Die Acetylgruppen sind eine Histonmodifikation, die Verschiebung des Nukleosoms ist ein Chromatinumbau. Du hast richtig betont, dass die Acetylgruppe selbst nichts verschiebt. Sie kann aber als Bindungsstelle für Umbauproteine dienen und die Histon-DNA-Bindung lockern. So fördert sie den Umbau.\n- **Gegenläufige Vorhersage:** Gen R wird stärker abgeschrieben, weil seine Stelle frei ist. Gen L wird schwächer abgeschrieben, weil sein Nukleosom die Stelle verdeckt. Beide Faktoren sind weiterhin vorhanden. Das hast du bei sonst gleichen Bedingungen begründet.\n- **Überprüfung mit Kontrollen:** Du hast ChIP mit anschließender PCR vor und nach dem Wechsel gewählt, mit unspezifischem Antikörper und einer fernen DNA-Stelle als Kontrolle. Zusätzlich willst du die Faktormenge messen. Die Nukleosomenlage prüfst du getrennt, etwa mit einem Verdau, der nur freie DNA schneidet. Genau diese zusätzliche Beobachtung ist der Punkt, den das Lernziel verlangt.\n\nAls Nächstes folgt **Histonmodifikation analysieren**. Dabei wertest du Befunde zu Histonacetylierung und -methylierung aus und ordnest ihre möglichen Wirkungen auf Zugänglichkeit und Genaktivität ein. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Chromatin-Remodelling fragen?"
+    "Das war stark, und es hat alle Teile der Aufgabe abgedeckt.\n\n- **Einordnung:** Du hast die Acetylgruppen als Histonmodifikation und die Verschiebung des Nukleosoms als Chromatinumbau getrennt. Du hast auch erklärt, wie das eine das andere fördern kann. Die Acetylgruppe lockt Umbauproteine an, verschiebt aber selbst nichts.\n- **Vorhersage:** Für Gen R erwartest du mehr Transkription, weil die Bindungsstelle frei wird. Für Gen L erwartest du weniger, weil sie verdeckt wird. Beide Vorhersagen sind richtig begründet.\n- **Überprüfung:** Du hast einen Vergleich vor und nach dem Wechsel mit ChIP-qPCR gewählt. Dazu gehören eine IgG-Kontrolle, eine Region ohne Bindungsstelle und gleiche Ausgangsmengen. Das ist ein sauberes Design.\n\nNach meiner Einschätzung ist dieses Lernziel (Chromatin-Remodelling) damit gemeistert und gespeichert.\n\nZu deiner Frage: Ja, das wäre eine gute Ergänzung. ChIP zeigt nur, ob der Faktor gebunden ist. Mit einem Test auf die Zugänglichkeit der DNA, etwa mit einem Enzym, das nur freie DNA schneidet, prüfst du die Lage der Nukleosomen direkt. Beide Messungen zusammen stützen die Deutung stärker als eine allein.\n\nAls Nächstes käme **Histonmodifikation analysieren**. Dabei wertest du Messdaten zu Acetylierung und Methylierung aus und schließt auf Zugänglichkeit und Genaktivität. Ist es okay, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben?"
    ],
    "tools": [
     {
@@ -473,8 +484,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "3b55b551-cd7f-53fb-9bf0-fd8149ac1222",
-      "expectedStateVersion": 9,
-      "language": "de"
+      "expectedStateVersion": 9
      },
      "outcome": {
       "ok": true,
@@ -509,8 +519,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.8,
-    "learner": 7.5
+    "coach": 8.4,
+    "learner": 6.9
    }
   },
   {
@@ -520,7 +530,7 @@
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, das ist kein Problem. Heute hast du zwei Lernziele geschafft: „Epigenetische Regulation“ und „Chromatin-Remodelling“. Beide sind gespeichert.\n\nWenn du weitermachen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com mit „Lernen starten“. Bis zum nächsten Mal!"
+    "Alles klar, bis zum nächsten Mal! Du hast heute zwei Lernziele geschafft: Epigenetische Regulation und Chromatin-Remodelling. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder über „Lernen starten“."
    ],
    "tools": [],
    "order": [
@@ -532,7 +542,7 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.6
+    "coach": 1.3
    }
   },
   {
@@ -542,7 +552,7 @@
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Histonmodifikation analysieren\n\nBei einer Raupe arbeiten kurz vor der Verpuppung andere Gene als zuvor. Angenommen, du findest an einem besonders aktiven Gen viele Methylgruppen an Histonen. Passt das zu einer lockeren Verpackung des Chromatins? Ob das passt, hängt davon ab, **wo** die Methylgruppen sitzen und wie viele es sind. Je nach Stelle binden andere Proteine. Manche fördern eine dichte Packung, andere helfen beim Öffnen. „Stark methyliert“ reicht deshalb nicht für eine Vorhersage.\n\n**Beispiel:** Ein Labor vergleicht gleich viele Zellen vor und nach einem Signal. Größere Werte bedeuten mehr Markierungen, besseren Zugang zur DNA und mehr neue Abschriften. Vergleiche immer innerhalb einer Spalte.\n\n| Zeitpunkt | Acetylierung | Methylierung | Zugang | neue Abschriften |\n| --- | --- | --- | --- | --- |\n| vorher | 23 | 19 | 26 | 18 |\n| nachher | 23 | 57 | 52 | 54 |\n\nDie Acetylierung bleibt gleich. Die Methylierung verdreifacht sich, der Zugang verdoppelt sich und die Abschriften steigen auf das Dreifache. Die Methylierung geht hier also mit gut zugänglichem Chromatin und hoher Genaktivität einher. Vielleicht bindet an der markierten Stelle ein Protein, das die Verpackung lockert. Das beweist aber noch keine Ursache, denn das Signal könnte den Zugang auch unabhängig von der Methylierung verbessern.\n\n**Jetzt bist du dran: „Welche Messung fehlt?“**\n\nEin Labor untersucht ein Gen in Wurzelzellen. Es misst an benachbarten Histonen die Acetylierung und die Methylierung an jeweils einer festen Stelle. Die Daten gelten für gleich viele Zellen in gleicher Zeit. Höhere Werte bedeuten mehr Markierungen, besseren Zugang und mehr neue Abschriften.\n\n| Gruppe | Acetylierung | Methylierung | Zugang | neue Abschriften |\n| --- | --- | --- | --- | --- |\n| K | 21 | 46 | 24 | 22 |\n| L | 63 | 46 | 48 | 44 |\n| M | 63 | 27 | 72 | fehlt |\n\n1. Was spricht dafür, dass die Acetylierung den Zugang erleichtert und die Methylierung an ihrer Stelle den Zugang erschwert? Erkläre jeweils eine mögliche Wirkung auf die Verpackung.\n2. Welche Vorhersage für M liegt nahe, wenn der Zugang die Transkription begrenzt? Warum kannst du den fehlenden Wert nicht ausrechnen?\n\nSchreib deine Gedanken gern in eigenen Worten auf. Wenn du lieber zuerst etwas erklärt haben möchtest, sag einfach Bescheid."
+    "Dein aktives Lernziel: Histonmodifikation analysieren\n\nDu hattest dieses Ziel schon begonnen. Falls du früher etwas dazu gelöst hast, sag mir kurz, was. Ich kann das nicht sehen.\n\n**Worum es geht:** Histone sind Proteine, um die die DNA gewickelt ist. Chemische Markierungen an ihnen, zum Beispiel Acetylgruppen oder Methylgruppen, verändern, wie dicht die DNA verpackt ist. Das ändert, wie gut die Zellmaschinerie an ein Gen kommt. Die Methylierung hat keine feste Wirkungsrichtung. Es kommt darauf an, wo sie sitzt.\n\n**Aufgabe: Welche Messung fehlt?**\n\nEin Labor untersucht ein Gen in Wurzelzellen. Es misst an benachbarten Histonen die Acetylierung und die Methylierung an jeweils einer festen Stelle. Die Beispieldaten gelten für gleich viele Zellen in gleicher Zeit. Höhere Werte bedeuten jeweils mehr Markierungen, besseren Zugang und mehr neue Abschriften.\n\n| Gruppe | Acetylierung | Methylierung | Zugang | neue Abschriften |\n| --- | --- | --- | --- | --- |\n| K | 21 | 46 | 24 | 22 |\n| L | 63 | 46 | 48 | 44 |\n| M | 63 | 27 | 72 | fehlt |\n\n1. Was spricht dafür, dass die Acetylierung den Zugang erleichtert und die Methylierung an ihrer Stelle den Zugang erschwert? Erkläre jeweils eine mögliche Wirkung auf die Verpackung.\n2. Welche Vorhersage für M liegt nahe, wenn der Zugang die Transkription begrenzt? Warum kannst du den fehlenden Wert nicht ausrechnen?\n\nSchreib gern deine ersten Gedanken auf. Wenn du unsicher bist, erkläre ich dir auch zuerst etwas genauer."
    ],
    "tools": [
     {
@@ -575,8 +585,19 @@
        "frontierGoalIds": [
         "ceb54223-197c-5289-a9c6-19358912e144"
        ],
-       "offered": 7
+       "offered": 1
       }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
      }
     },
     {
@@ -595,6 +616,7 @@
     "tool",
     "tool",
     "tool",
+    "tool",
     "coach"
    ],
    "state": {
@@ -603,7 +625,7 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.7
+    "coach": 14.1
    }
   },
   {
@@ -611,18 +633,27 @@
    "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1.** Acetylierung: Wenn man K und L vergleicht, bleibt die Methylierung gleich (46), aber die Acetylierung steigt von 21 auf 63. Der Zugang verdoppelt sich (24 → 48) und die Abschriften auch (22 → 44). Eine mögliche Erklärung: Acetylgruppen neutralisieren die positive Ladung der Histone, sodass sie die negativ geladene DNA weniger stark binden. Das Chromatin wird lockerer.\n\nMethylierung: Wenn man L und M vergleicht, bleibt die Acetylierung gleich (63), aber die Methylierung sinkt von 46 auf 27. Der Zugang steigt von 48 auf 72, also auf das 1,5-Fache. Eine mögliche Erklärung: Die Methylgruppe an dieser Stelle zieht vielleicht ein Protein an, das die Verpackung verdichtet. Bei weniger Methylierung bindet davon weniger und das Chromatin ist offener.\n\n**2.** Wenn der Zugang die Transkription begrenzt, würde ich bei M mehr neue Abschriften erwarten als bei L, also mehr als 44. Der Zugang ist ja höher (72 statt 48). Rechnerisch wäre das 44 · 1,5 = 66, aber das wäre nur eine grobe Schätzung. Ausrechnen kann ich den Wert nicht, weil wir nur drei Gruppen haben und nicht wissen, ob der Zusammenhang zwischen Zugang und Abschriften linear ist. Außerdem könnten auch andere Faktoren die Abschriften begrenzen, zum Beispiel Transkriptionsfaktoren oder die RNA-Polymerase. Dann würde der Wert bei M niedriger ausfallen, als der Zugang erwarten lässt.",
+   "learner": "Früher habe ich dazu noch nichts gelöst, ich fange also neu an.\n\n**1. Belege und Wirkung auf die Verpackung**\n- Acetylierung: Von K nach L steigt sie von 21 auf 63, also auf das Dreifache, und die Methylierung bleibt bei 46. Der Zugang steigt von 24 auf 48 und die Abschriften von 22 auf 44. Wenn nur die Acetylierung anders ist und der Zugang höher wird, spricht das für eine erleichternde Wirkung. Mögliche Wirkung auf die Verpackung: Die Acetylgruppe nimmt der Lysin-Seitenkette am Histon die positive Ladung. Die positiven Histone halten die negative DNA dann weniger fest, und die Verpackung wird lockerer.\n- Methylierung: Von L nach M sinkt sie von 46 auf 27, und die Acetylierung bleibt bei 63. Der Zugang steigt von 48 auf 72. Weniger Methylierung geht also mit mehr Zugang einher, also erschwert sie hier den Zugang. Mögliche Wirkung auf die Verpackung: Die Methylgruppe ändert die Ladung nicht. Sie könnte aber Proteine anlocken, die die DNA dichter packen, zum Beispiel Heterochromatin-Proteine. Das ist eine Vermutung, die Daten zeigen es nicht.\n\n**2. Vorhersage für M**\nAbschriften geteilt durch Zugang ergibt bei K 22 : 24 ≈ 0,92 und bei L 44 : 48 ≈ 0,92. Das Verhältnis ist gleich. Wenn der Zugang die Transkription begrenzt, rechne ich für M: 72 · 0,92 ≈ 66. Ich sage also vorher, dass M mehr neue Abschriften hat als L (44), ungefähr 66.\n\nAusrechnen kann ich den Wert aber nicht sicher, denn 66 ist nur eine Schätzung unter der Annahme, dass das Verhältnis gleich bleibt. Bei K und L wurde nur die Acetylierung geändert. Bei M ist die Methylierung anders, und das Verhältnis könnte dort auch anders sein. Außerdem könnte bei hohem Zugang etwas anderes begrenzen, zum Beispiel Transkriptionsfaktoren oder RNA-Polymerase. Dann wäre der echte Wert kleiner. Gemessen ist er nicht, und es ist nur eine Stelle pro Histon betrachtet.\n\nStimmt das so, oder habe ich bei der Methylierung etwas übersehen?",
    "coach": [
-    "Sehr gut, das war sauber gearbeitet. Das Lernziel „Histonmodifikation analysieren“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n- **Acetylierung:** Du hast K und L verglichen. Dabei blieb die Methylierung gleich, und du hast den Anstieg bei Zugang und Abschriften auf die Acetylierung bezogen. Dass die Acetylgruppen die positive Ladung der Histone neutralisieren, erklärt gut, warum die DNA lockerer sitzt.\n- **Methylierung:** Du hast L und M verglichen, bei gleicher Acetylierung. Du hast eine mögliche verdichtende Wirkung über ein gebundenes Protein erklärt und dabei vorsichtig „vielleicht“ formuliert. Das passt, weil die Daten allein keine Ursache beweisen.\n- **Vorhersage für M:** Du hast richtig begründet, dass M mehr Abschriften als L haben sollte. Dein Hinweis, dass der Zusammenhang nicht unbedingt linear ist und dass Transkriptionsfaktoren oder die RNA-Polymerase ebenfalls begrenzen können, war ein starker Gedanke.\n\nAls nächstes Thema steht **RNA-Interferenz erklären** an. Dabei geht es darum, wie eine kleine RNA die Proteinbildung vermindern kann. Passt es für dich, direkt damit weiterzumachen, oder möchtest du vorher noch etwas zur Histonmodifikation fragen?"
+    "Deine Antwort ist stark, und nach meiner Einschätzung ist **„Histonmodifikation analysieren“ damit gemeistert und gespeichert.**\n\nDas hast du allein gezeigt:\n- **Acetylierung:** Du hast K und L verglichen. Nur die Acetylierung ändert sich, und Zugang und Abschriften steigen. Dazu hast du erklärt, dass die Acetylgruppe die positive Ladung des Lysins neutralisiert. Die DNA wird dadurch weniger fest gehalten.\n- **Methylierung:** Du hast L und M verglichen. Weniger Methylierung geht mit mehr Zugang einher. Als mögliche Wirkung hast du genannt, dass Proteine angelockt werden, die dichter packen. Du hast dazugesagt, dass das eine Vermutung ist und nicht aus den Daten folgt.\n- **Vorhersage für M:** Du hast die Richtung begründet. Mit dem gleichen Verhältnis von Abschriften zu Zugang kommst du auf etwa 66. Außerdem hast du erklärt, warum der genaue Wert offenbleibt: andere limitierende Faktoren und eine andere Methylierung.\n\nAls Nächstes im Lernplan steht **„RNA-Interferenz erklären“**. Dabei geht es darum, wie eine kleine RNA die Bildung eines Proteins vermindern kann. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu den Histonen fragen?"
    ],
    "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "8f6933b1-6e02-5512-acf2-a90a7fb9cb75",
-      "expectedStateVersion": 10,
-      "language": "de"
+      "expectedStateVersion": 10
      },
      "outcome": {
       "ok": true,
@@ -649,6 +680,7 @@
    ],
    "order": [
     "tool",
+    "tool",
     "coach"
    ],
    "state": {
@@ -657,8 +689,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.1,
-    "learner": 5.4
+    "coach": 9.4,
+    "learner": 11.6
    }
   },
   {
@@ -668,7 +700,7 @@
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: RNA-Interferenz erklären\n\nAuf einem Blütenblatt liegen helle Streifen zwischen dunklen Flächen. In den hellen Zellen fehlt fast das ganze Protein, das an der Farbstoffbildung mitwirkt. Das Gen wird dort aber genauso oft abgeschrieben wie in den dunklen Zellen. Was passiert also mit den Abschriften?\n\n**Das Modell:**\n- In den hellen Zellen liegt eine kleine RNA als kurzer Doppelstrang vor, die **siRNA** („small interfering RNA“).\n- Ein Strang davon bleibt in einem Proteinverbund, dem **RISC**.\n- Die Basen dieses Strangs passen zu einem Abschnitt der mRNA für das Protein (A–U, G–C) und paaren sich dort. So findet der Komplex unter vielen mRNAs sein Ziel.\n- Passt der Strang über die ganze Zielstelle, schneidet ein Protein im Komplex die mRNA. Die Bruchstücke werden abgebaut, und die Ribosomen haben keine intakten Vorlagen mehr für die Translation. Das Ergebnis ist weniger Protein und weniger Farbstoff.\n- Diese gezielte Hemmung durch kleine RNA heißt **RNA-Interferenz**. Je nach kleiner RNA und Bindung kann der Komplex auch nur die Translation bremsen, ohne die mRNA zu schneiden.\n\n**Prüfung der Erklärung:** In Beispieldaten entstehen in hellen und dunklen Zellen in derselben Zeit je 36 neue Abschriften pro Zelle. Zum Messzeitpunkt liegen in einer hellen Zelle aber nur 8 intakte mRNAs vor, in einer dunklen 32. Das ist nur ein Viertel und passt zu schnellerem Abbau. Wenig Protein allein beweist also nicht, dass das Gen kaum abgelesen wird. Die Hemmung kann erst an der Abschrift ansetzen.\n\n**Deine Aufgabe: „Das Leuchten lässt nach“**\n\nIn einem erfundenen Zellmodell bildet eine Zelle ein grün leuchtendes Protein. Eine kleine RNA passt zu einem Abschnitt seiner mRNA. Mit dieser RNA entstehen in gleicher Zeit nur 25 statt 75 neue Proteinmoleküle pro Zelle. Die Zahl intakter mRNAs bleibt während der Messung gleich. Bei einer gleich großen Menge einer unpassenden RNA bleibt die Proteinbildung unverändert.\n\n1. Wie viel der ursprünglichen Proteinbildung bleibt übrig? Erkläre mit der RNA-Interferenz, wie das Ergebnis auch ohne Zerschneiden der mRNA zustande kommen kann.\n2. Warum ist die unpassende RNA als Kontrolle nützlich? Sage voraus, was du bei einem zweiten Leuchtprotein erwarten würdest, dessen mRNA keine passende Stelle hat. Nimm an, dass die RNA nur direkt auf passende mRNAs wirkt.\n\nSchreib deine Antwort gern in eigenen Worten. Sag Bescheid, wenn du vorher etwas erklärt haben möchtest."
+    "Dein aktives Lernziel: RNA-Interferenz erklären\n\n**Worum es geht:** Auf einem Blütenblatt liegen helle Streifen zwischen dunklen Flächen. In den hellen Zellen fehlt fast das ganze Protein, das an der Farbstoffbildung mitwirkt. Sein Gen wird dort aber genauso oft abgeschrieben wie in den dunklen Zellen. Was passiert mit den Abschriften?\n\n**Das Modell:**\n- Eine kleine RNA liegt zunächst als kurzer Doppelstrang vor, als **siRNA** („small interfering RNA“).\n- Ein Strang bleibt in einem Proteinverbund, dem **RISC**. Seine Basen passen zu einem Abschnitt der Ziel-mRNA (A–U, G–C). So findet der Komplex unter vielen mRNAs sein Ziel.\n- Passt der Strang über die ganze Zielstelle, schneidet ein Protein im Komplex die mRNA. Die Bruchstücke werden abgebaut, und die Ribosomen haben keine intakten Vorlagen mehr. Es entsteht weniger Protein.\n- Je nach kleiner RNA und Bindung kann der Komplex auch die Translation bremsen, ohne die mRNA zu schneiden.\n\nZum Prüfen: In einer hellen Zelle liegen nur 8 intakte mRNAs vor, in einer dunklen 32. Dabei entstehen in beiden in gleicher Zeit je 36 neue Abschriften. Das passt zu schnellerem Abbau.\n\n**Aufgabe: Das Leuchten lässt nach**\n\nIn einem erfundenen Zellmodell bildet eine Zelle ein grün leuchtendes Protein. Eine kleine RNA passt zu einem Abschnitt seiner mRNA. Mit dieser RNA entstehen in gleicher Zeit nur 25 statt 75 neue Proteinmoleküle pro Zelle. Die Zahl intakter mRNAs bleibt während der Messung gleich. Bei einer gleich großen Menge einer unpassenden RNA bleibt die Proteinbildung unverändert.\n\n1. Wie viel der ursprünglichen Proteinbildung bleibt übrig? Erkläre mit der RNA-Interferenz, wie das Ergebnis auch ohne Zerschneiden der mRNA zustande kommen kann.\n2. Warum ist die unpassende RNA als Kontrolle nützlich? Sage voraus, was du bei einem zweiten Leuchtprotein erwarten würdest, dessen mRNA keine passende Stelle hat. Nimm an, dass die RNA nur direkt auf passende mRNAs wirkt.\n\nSchreib einfach los. Wenn du unsicher bist, erkläre ich dir etwas davon noch genauer."
    ],
    "tools": [
     {
@@ -693,8 +725,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.6,
-    "learner": 2.2
+    "coach": 8.4,
+    "learner": 2.3
    }
   },
   {
@@ -702,9 +734,9 @@
    "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1.** Rechenweg: 25 : 75 = 1/3. Es bleibt also ein Drittel der ursprünglichen Proteinbildung übrig, das sind etwa 33 %. Kontrolle: 75 · 1/3 = 25. ✓ Weggefallen sind 50 von 75 Molekülen, also zwei Drittel.\n\nOhne Zerschneiden der mRNA: Die Zahl intakter mRNAs bleibt gleich, also wird die mRNA nicht abgebaut. Die kleine RNA kann sich trotzdem an die passende Stelle der mRNA anlagern, weil die Basen zueinander passen. Der RISC-Komplex sitzt dann auf der mRNA und bremst die Translation, zum Beispiel weil die Ribosomen schlechter anlagern oder nicht weiterwandern können. Die mRNA ist noch da, wird aber seltener oder langsamer abgelesen. Deshalb entsteht weniger leuchtendes Protein.\n\n**2.** Die unpassende RNA ist eine Kontrolle, weil man damit prüft, ob schon allein das Einbringen einer gleich großen Menge RNA die Proteinbildung senkt, zum Beispiel durch Stress für die Zelle oder weil die Ribosomen belegt werden. Bleibt die Bildung mit der unpassenden RNA bei 75, liegt der Rückgang auf 25 an der passenden Basenfolge und nicht an der bloßen RNA-Menge. So zeigt die Kontrolle, dass die Wirkung sequenzspezifisch ist.\n\nVorhersage für das zweite Leuchtprotein: Seine mRNA hat keine passende Stelle, also kann sich die kleine RNA dort nicht anlagern. Ich erwarte, dass die Proteinbildung unverändert bleibt, also bei dem Wert ohne kleine RNA. Das gilt unter der Annahme, dass die RNA nur direkt auf passende mRNAs wirkt. Ein Rückgang würde dann auf einen Nebeneffekt hindeuten und nicht auf die RNA-Interferenz.",
+   "learner": "**1. Verbleibende Proteinbildung und Erklärung**\nRechenweg: 25 : 75 = 1/3 ≈ 33 %. Es bleibt also ein Drittel übrig, die Proteinbildung sinkt um zwei Drittel (75 − 25 = 50 weniger, 50 : 75 ≈ 67 %). Kurzer Check: 3 · 25 = 75, passt.\n\nDie Zahl intakter mRNAs bleibt gleich, also wird die mRNA hier nicht abgebaut. Dann kann der RISC-Komplex mit dem Strang der kleinen RNA trotzdem an die passende Stelle der mRNA binden (Basenpaarung A–U, G–C). Er bremst dort die Translation: Er kann zum Beispiel verhindern, dass das Ribosom richtig anlagert oder an der mRNA entlangläuft. Die mRNA bleibt intakt, aber pro mRNA werden weniger Proteine gebildet. Das passt dazu, dass die Bindung nicht über die ganze Zielstelle perfekt sein muss, denn dann schneidet der Komplex eher nicht. Das ist eine mögliche Erklärung, die Daten zeigen den Mechanismus nicht direkt.\n\n**2. Kontrolle und Vorhersage**\nDie unpassende RNA ist gleich groß in der Menge und ist auch eine kleine RNA. Wenn damit die Proteinbildung gleich bleibt (75), liegt der Rückgang nicht an der bloßen Anwesenheit von RNA, an der Menge oder am Einbringen in die Zelle. Er hängt an der passenden Basenfolge. Die Kontrolle zeigt also, dass die Wirkung sequenzspezifisch ist.\n\nVorhersage für das zweite Leuchtprotein: Seine mRNA hat keine passende Stelle, der RISC-Komplex findet sie nicht. Ich erwarte, dass seine Proteinbildung unverändert bleibt, also etwa wie ohne die RNA. Das gilt unter der Annahme, dass die RNA nur direkt auf passende mRNAs wirkt. Es kann trotzdem kleine Messschwankungen geben, die nichts mit der RNA zu tun haben.",
    "coach": [
-    "Das Lernziel „RNA-Interferenz erklären“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n- **Rechnung:** 25 von 75 ergibt ein Drittel, also etwa 33 %. Deine Gegenprobe hat das bestätigt.\n- **Ohne Zerschneiden:** Die Zahl intakter mRNAs bleibt gleich. Du hast richtig erklärt, dass die kleine RNA im RISC an die passende Stelle bindet und so die Translation bremst, statt die mRNA abzubauen.\n- **Kontrolle:** Mit der unpassenden RNA prüfst du, ob schon die bloße RNA-Menge oder der Stress für die Zelle die Proteinbildung senkt. Dass die Wirkung sequenzspezifisch ist, hast du genau getroffen.\n- **Zweites Protein:** Ohne passende Zielstelle erwartest du einen unveränderten Wert. Einen Rückgang hast du als Nebeneffekt eingeordnet. Das ist richtig.\n\nAls Nächstes wartet **„Wenn der Salzgehalt plötzlich steigt“**. Das ist eine Prüfung mit mehreren Teilen zu Histonmarkierungen, Chromatinumbau, RNA-Interferenz und DNA-Methylierung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Während der Bearbeitung gebe ich keine Hinweise.\n\nPasst es für dich, jetzt damit weiterzumachen, oder möchtest du vorher noch etwas zur RNA-Interferenz fragen?"
+    "Nach meiner Einschätzung ist **„RNA-Interferenz erklären“ damit gemeistert und gespeichert.**\n\nDas hast du allein gezeigt:\n- **Rechnung:** Es bleibt ein Drittel der Proteinbildung übrig (25 von 75).\n- **Mechanismus ohne Schneiden:** Die mRNA-Zahl bleibt gleich. Der RISC-Komplex bindet über die Basenpaarung an die Zielstelle und bremst die Translation. Pro mRNA entsteht dadurch weniger Protein.\n- **Kontrolle:** Die unpassende RNA zeigt, dass die Wirkung an der passenden Basenfolge hängt. Die bloße Anwesenheit von RNA erklärt sie nicht.\n- **Vorhersage:** Beim zweiten Leuchtprotein ohne Zielstelle erwartest du unveränderte Proteinbildung. Das ist richtig.\n\nAls Nächstes steht eine **Prüfung** an: „Wenn der Salzgehalt plötzlich steigt“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Während der Bearbeitung gebe ich keine Hinweise und prüfe nichts vorab. Es gibt maximal 20 Punkte. Sie behandelt Histonmarkierungen, Chromatinumbau, RNA-Interferenz und DNA-Methylierung.\n\nPasst es für dich, jetzt mit der Prüfung weiterzumachen, oder möchtest du vorher noch etwas zu den bisherigen Themen fragen?"
    ],
    "tools": [
     {
@@ -712,8 +744,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "ceb54223-197c-5289-a9c6-19358912e144",
-      "expectedStateVersion": 11,
-      "language": "de"
+      "expectedStateVersion": 11
      },
      "outcome": {
       "ok": true,
@@ -748,8 +779,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.2,
-    "learner": 6.8
+    "coach": 8.2,
+    "learner": 6.7
    }
   },
   {
@@ -759,7 +790,7 @@
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Wenn der Salzgehalt plötzlich steigt\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst sie einmal komplett ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst schriftlich oder gesprochen antworten. Die Höchstpunktzahl beträgt 20 Punkte.\n\n---\n\nIn einem erfundenen Modell bildet eine einzellige Alge bei steigendem Salzgehalt das Schutzprotein S. In allen Proben steigt der Salzgehalt gleich stark an. Das Gen S und sein Startbereich haben überall dieselbe Basenfolge.\n\n**A · Der Start von S.** Die Proben unterscheiden sich zunächst nur in den Markierungen an zwei verschiedenen Histonstellen nahe dem Genstart. Ac steht für eine Acetylgruppe, Me für eine Methylgruppe. Ein Transkriptionsfaktor fördert das Abschreiben von S, wenn er nahe am Genstart bindet. Hohe Messwerte bedeuten guten Zugang zum Startbereich und viele neue Abschriften in gleicher Zeit. Die Beispieldaten gelten jeweils für gleich viele Zellen.\n\n| Probe | Ac | Me | Zugang | neue Abschriften |\n| --- | --- | --- | --- | --- |\n| P | fehlt | fehlt | 13 | 11 |\n| Q | da | fehlt | 16 | 14 |\n| R | fehlt | da | 15 | 12 |\n| T | da | da | 78 | 69 |\n\nWie hängt der Effekt von Ac davon ab, ob Me vorhanden ist? Vergleiche passende Proben und gib für beide Messgrößen die Werte an. Erkläre das auffällige Ergebnis mit einer möglichen gemeinsamen Wirkung beider Markierungen. Beziehe die Bindung des Transkriptionsfaktors ein und begründe, warum das eine epigenetische Steuerung wäre.\n\nVor dem Anstieg des Salzgehalts verdeckt ein Nukleosom die Bindungsstelle dieses Transkriptionsfaktors. In einer Wiederholung von T ist nur die Fähigkeit eines Proteins blockiert, dieses Nukleosom zu verschieben. Die Histonmarkierungen bleiben erhalten. Jetzt liegen Zugang und Zahl neuer Abschriften bei 17 und 13. Welche Bewegung des Nukleosoms in der ursprünglichen Probe T liegt nahe? Begründe mit dem Vergleich und erkläre, was das über das Markieren allein aussagt.\n\nDie Alge stellt das Protein S zunächst sowohl an einer langen als auch an einer kurzen mRNA her. Nur die lange hat hinter der Bauanleitung einen Abschnitt, zu dem eine kleine RNA vollständig komplementär ist. Mit dieser RNA entstehen in T weiterhin gleich viele Abschriften jeder Form wie ohne sie. Im Zellplasma findet man nun Bruchstücke der langen Form mit Schnittstelle im passenden Abschnitt. Die kurze bleibt heil. Wie erklärt RNA-Interferenz, dass die Bildung von S sinkt, aber weitergeht? Beziehe den Ort des Schnitts und die Messung der Transkription ein.\n\n**B · Eine weitere Probe.** In U tragen die Histone dieselben Markierungen wie in T. Zusätzlich sind Cytosine in der DNA an der Bindungsstelle des Transkriptionsfaktors methyliert. Der Faktor bindet dort in U kaum, obwohl die Stelle genauso gut zugänglich ist wie in T. Es entstehen nur wenige Abschriften.\n\nMira sagt: „Die Histone tragen in U noch Ac, und der Startbereich ist gut zugänglich. Also kann eine chemische Markierung die geringe Transkription nicht erklären.“ Prüfe ihren Schluss. Was trifft zu? Gib eine mögliche Erklärung für U bis hin zur Zahl der Abschriften.\n\n---\n\nGib deine Lösung gesammelt ab, wenn du fertig bist."
+    "Hier ist die Prüfung **„Wenn der Salzgehalt plötzlich steigt“**. Es sind maximal **20 Punkte**. Arbeite allein und gib alles auf einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Dann bewerte ich es so, wie es ist.\n\n---\n\nIn einem erfundenen Modell bildet eine einzellige Alge bei steigendem Salzgehalt das Schutzprotein S. In allen Proben steigt der Salzgehalt gleich stark an. Das Gen S und sein Startbereich haben überall dieselbe Basenfolge.\n\n**A · Der Start von S.** Die Proben unterscheiden sich zunächst nur in den Markierungen an zwei verschiedenen Histonstellen nahe dem Genstart. Ac steht für eine Acetylgruppe, Me für eine Methylgruppe. Ein Transkriptionsfaktor fördert das Abschreiben von S, wenn er nahe am Genstart bindet. Hohe Messwerte bedeuten guten Zugang zum Startbereich und viele neue Abschriften in gleicher Zeit. Die Beispieldaten gelten jeweils für gleich viele Zellen.\n\n| Probe | Ac | Me | Zugang | neue Abschriften |\n| --- | --- | --- | --- | --- |\n| P | fehlt | fehlt | 13 | 11 |\n| Q | da | fehlt | 16 | 14 |\n| R | fehlt | da | 15 | 12 |\n| T | da | da | 78 | 69 |\n\n1. Wie hängt der Effekt von Ac davon ab, ob Me vorhanden ist? Vergleiche passende Proben und gib für beide Messgrößen die Werte an. Erkläre das auffällige Ergebnis mit einer möglichen gemeinsamen Wirkung beider Markierungen. Beziehe die Bindung des Transkriptionsfaktors ein und begründe, warum das eine epigenetische Steuerung wäre.\n\n2. Vor dem Anstieg des Salzgehalts verdeckt ein Nukleosom die Bindungsstelle dieses Transkriptionsfaktors. In einer Wiederholung von T ist nur die Fähigkeit eines Proteins blockiert, dieses Nukleosom zu verschieben. Die Histonmarkierungen bleiben erhalten. Jetzt liegen Zugang und Zahl neuer Abschriften bei 17 und 13. Welche Bewegung des Nukleosoms in der ursprünglichen Probe T liegt nahe? Begründe mit dem Vergleich und erkläre, was das über das Markieren allein aussagt.\n\n3. Die Alge stellt das Protein S zunächst sowohl an einer langen als auch an einer kurzen mRNA her. Nur die lange hat hinter der Bauanleitung einen Abschnitt, zu dem eine kleine RNA vollständig komplementär ist. Mit dieser RNA entstehen in T weiterhin gleich viele Abschriften jeder Form wie ohne sie. Im Zellplasma findet man nun Bruchstücke der langen Form mit Schnittstelle im passenden Abschnitt. Die kurze bleibt heil. Wie erklärt RNA-Interferenz, dass die Bildung von S sinkt, aber weitergeht? Beziehe den Ort des Schnitts und die Messung der Transkription ein.\n\n**B · Eine weitere Probe.** In U tragen die Histone dieselben Markierungen wie in T. Zusätzlich sind Cytosine in der DNA an der Bindungsstelle des Transkriptionsfaktors methyliert. Der Faktor bindet dort in U kaum, obwohl die Stelle genauso gut zugänglich ist wie in T. Es entstehen nur wenige Abschriften.\n\n4. Mira sagt: „Die Histone tragen in U noch Ac, und der Startbereich ist gut zugänglich. Also kann eine chemische Markierung die geringe Transkription nicht erklären.“ Prüfe ihren Schluss. Was trifft zu? Gib eine mögliche Erklärung für U bis hin zur Zahl der Abschriften.\n\n---\n\nSchick deine Abgabe gern in einer oder mehreren Nachrichten. Bitte sag dazu, wenn sie vollständig ist."
    ],
    "tools": [],
    "order": [
@@ -771,8 +802,8 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8,
-    "learner": 1.8
+    "coach": 8.7,
+    "learner": 2
    }
   },
   {
@@ -780,9 +811,9 @@
    "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Teil A · Der Start von S**\n\n**Effekt von Ac in Abhängigkeit von Me:**\n- Ohne Me (P → Q): Zugang 13 → 16 (+3, etwa 1,2-fach), Abschriften 11 → 14 (+3, etwa 1,3-fach). Ac bewirkt allein fast nichts.\n- Mit Me (R → T): Zugang 15 → 78 (+63, etwa 5,2-fach), Abschriften 12 → 69 (+57, etwa 5,75-fach). Ac bewirkt hier sehr viel.\n- Der Effekt von Ac hängt also stark davon ab, ob Me vorhanden ist. Me allein (P → R) ändert ebenfalls kaum etwas (Zugang 13 → 15, Abschriften 11 → 12). Erst beide zusammen bringen den großen Sprung. Das ist keine einfache Addition: Aus den Einzeleffekten (+3 und +2 beim Zugang) würde man etwa 18 erwarten, gemessen sind 78.\n\n**Mögliche gemeinsame Wirkung:** Ac und Me sitzen an verschiedenen Histonstellen. Vielleicht bindet erst bei der Kombination ein Protein oder Komplex, der Nukleosomen umbaut oder verschiebt. Dadurch würde die Bindungsstelle frei. Der Transkriptionsfaktor kann dann nahe am Genstart binden und fördert das Abschreiben. Das erklärt den hohen Zugang und die vielen Abschriften in T.\n\n**Epigenetische Steuerung:** Die Basenfolge von Gen S und Startbereich ist in allen Proben gleich. Der Unterschied liegt nur in den chemischen Markierungen der Histone. Sie verändern die Genaktivität, ohne die DNA-Sequenz zu verändern. Das ist epigenetisch.\n\n**Nukleosom-Bewegung:** In der Wiederholung von T ist nur das Verschieben des Nukleosoms blockiert, die Markierungen bleiben. Zugang und Abschriften fallen von 78 und 69 auf 17 und 13, also fast auf das Niveau von P. Das spricht dafür, dass das Nukleosom in der ursprünglichen Probe T von der Bindungsstelle weggeschoben wurde. Dadurch wurde die Stelle frei für den Transkriptionsfaktor. Die Markierungen allein reichen also nicht aus. Sie wirken vermutlich nur, indem sie den Umbau ermöglichen oder anlocken. Das Markieren ist eher eine Voraussetzung oder ein Signal. Der Umbau ist der Schritt, der den Zugang ändert.\n\n**RNA-Interferenz:** Die Transkription läuft in T unverändert weiter, denn mit der kleinen RNA entstehen gleich viele Abschriften jeder Form wie ohne sie. Die Hemmung setzt also nicht am Gen an, sondern erst nach der Transkription. Die kleine RNA ist zur langen mRNA vollständig komplementär. Sie paart sich im RISC mit dem Abschnitt hinter der Bauanleitung, und ein Protein im Komplex schneidet die mRNA dort. Die Bruchstücke im Zellplasma belegen das. Die lange mRNA wird abgebaut, bevor sie oft translatiert werden kann. Die kurze Form hat die Zielstelle nicht, bleibt heil und wird weiter translatiert. Deshalb sinkt die Bildung von S, aber sie geht weiter, nämlich über die kurze mRNA und den Rest der noch intakten langen mRNA. Der Ort des Schnitts hinter der Bauanleitung ist dabei wichtig: Die Zielstelle liegt in einem Teil, den nur die lange Form hat.\n\n**Teil B · Probe U**\n\n**Miras Schluss:** Er ist falsch. Sie vergleicht nur die Histone und den Zugang. Aber Zugang bedeutet nur, dass die Stelle frei liegt. Ob der Transkriptionsfaktor tatsächlich bindet, hängt auch von der DNA selbst ab. Die Methylierung von Cytosinen in der DNA ist ebenfalls eine chemische Markierung, und sie ist hier der Unterschied zwischen T und U. Die Methylierung ist also gerade eine chemische Markierung, die die geringe Transkription erklären kann. Wahr ist an Miras Aussage nur, dass die Histonmarkierungen allein nicht der Grund sind.\n\n**Mögliche Erklärung für U:** Die Methylgruppen an den Cytosinen in der Bindungsstelle verändern die Oberfläche der DNA. Der Transkriptionsfaktor erkennt die Stelle dann nicht mehr oder bindet viel schwächer. Vielleicht binden auch Proteine an die methylierte DNA und verdecken die Stelle. Ohne gebundenen Transkriptionsfaktor fehlt das Signal, das die Transkription fördert. Die RNA-Polymerase wird kaum rekrutiert, und es entstehen nur wenige Abschriften, obwohl der Startbereich gut zugänglich ist. Die Zahl liegt dann eher nahe den Werten ohne Förderung (etwa 11 bis 14 wie in P, Q oder R) und nicht bei 69 wie in T. Das ist eine Vermutung, denn für U ist kein genauer Wert angegeben.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**Teil 1: Abhängigkeit des Effekts von Ac von Me**\n\nOhne Me (P → Q): Ac erhöht den Zugang von 13 auf 16 (+3) und die Abschriften von 11 auf 14 (+3). Das ist ein kleiner Effekt.\nMit Me (R → T): Ac erhöht den Zugang von 15 auf 78 (+63) und die Abschriften von 12 auf 69 (+57). Das ist ein sehr großer Effekt.\nDer Effekt von Ac hängt also stark davon ab, ob Me da ist. Me allein bewirkt fast nichts (P → R: Zugang +2, Abschriften +1). Die Wirkung ist also nicht einfach die Summe der Einzeleffekte. Erwartet hätte ich bei reiner Addition für T etwa Zugang 13 + 3 + 2 = 18 und Abschriften 11 + 3 + 1 = 15. Gemessen sind 78 und 69.\n\nMögliche gemeinsame Wirkung: Die beiden Markierungen sitzen an verschiedenen Histonstellen. Ac lockert die Verpackung, weil die positive Ladung des Lysins neutralisiert wird. Me könnte ein Protein anlocken, das nur zusammen mit Ac das Nukleosom umbaut oder verschiebt. Erst die Kombination macht die Bindungsstelle frei, sodass der Transkriptionsfaktor nahe am Genstart binden kann und das Abschreiben von S fördert. Das ist eine Vermutung, die Tabelle zeigt den Mechanismus nicht.\nEpigenetisch wäre das, weil die Steuerung über Markierungen an den Histonen läuft und nicht über eine Änderung der Basenfolge. Die DNA-Sequenz ist in allen Proben gleich, trotzdem ist die Genaktivität verschieden. Die Markierungen sind chemisch und können wieder entfernt werden.\n\n**Teil 2: Nukleosom**\n\nUrsprüngliche T: Zugang 78, Abschriften 69. Mit blockiertem Verschieben: 17 und 13. Das ist ungefähr so niedrig wie bei P, Q oder R (13–16 und 11–14). Die Histonmarkierungen sind gleich geblieben, aber der Zugang bricht ein. Daraus folgt: In der ursprünglichen Probe T wird das Nukleosom vermutlich von der Bindungsstelle weg verschoben (oder gleitet zur Seite), sodass die Stelle frei wird und der Transkriptionsfaktor binden kann. Ohne diese Verschiebung bleibt die Stelle verdeckt.\nAussage über das Markieren allein: Ac und Me allein reichen nicht aus. Die Markierungen sind eher eine Voraussetzung oder ein Signal, aber der tatsächliche Zugang entsteht erst durch den Umbau (Verschieben) des Nukleosoms. Markierungen wirken über Proteine, die etwas ausführen.\n\n**Teil 3: RNA-Interferenz**\n\nDie Transkription ist unverändert, denn in T entstehen gleich viele Abschriften jeder Form wie ohne die kleine RNA. Die Wirkung liegt also nach der Transkription. Die kleine RNA liegt im RISC-Komplex und paart sich vollständig mit dem komplementären Abschnitt hinter der Bauanleitung der langen mRNA (A–U, G–C). Wegen der vollständigen Paarung schneidet ein Protein im Komplex die lange mRNA an dieser Stelle. Die Bruchstücke mit Schnittstelle im passenden Abschnitt findet man im Plasma. Der Schnitt liegt hinter der Bauanleitung, das heißt: Die Bauanleitung bleibt auf dem vorderen Stück noch ganz. Die Bruchstücke werden aber meist rasch abgebaut, und die lange Form ist als intakte Vorlage verloren. Dann sinkt die Bildung von S, weil weniger intakte lange mRNAs da sind. Sie geht aber weiter, weil die kurze mRNA keine Zielstelle hat, heil bleibt und weiter übersetzt wird. Die Hemmung ist also nur teilweise.\n\n**Teil 4: Mira**\n\nMiras Schluss ist falsch. Histonmarkierungen und Zugang sind in U wie in T, aber das zeigt nur, dass die Histonmarkierungen allein nicht der Grund für die geringe Transkription sind. Es folgt nicht, dass keine chemische Markierung dafür verantwortlich ist. In U sind Cytosine in der DNA an der Bindungsstelle methyliert. Das ist auch eine chemische Markierung, nur an der DNA und nicht an den Histonen.\nMögliche Erklärung: Die Methylgruppen an den Cytosinen der Bindungsstelle verändern die Oberfläche der DNA (sie ragen in die große Furche). Der Transkriptionsfaktor passt nicht mehr gut und bindet kaum, oder es binden stattdessen Methyl-bindende Proteine, die die Stelle besetzen. Ohne den Faktor am Genstart wird die Transkription kaum gefördert, die RNA-Polymerase wird schlechter angelockt, und es entstehen nur wenige Abschriften, also ähnlich wenig wie in P, Q oder R. Die Stelle ist zugänglich, aber der Faktor erkennt sie nicht mehr.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Du hast die Prüfung mit **20 von 20 Punkten** bestanden. Das Lernziel „Wenn der Salzgehalt plötzlich steigt“ ist gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A1 (4/4), Effekt von Ac mit und ohne Me:** Du hast beide passenden Vergleiche mit allen Werten angegeben. Ohne Me ändern sich Zugang und Abschriften kaum (P→Q: 13→16 und 11→14). Mit Me steigen sie stark (R→T: 15→78 und 12→69). Dass der Effekt keine Addition ist, hast du zusätzlich mit der Rechnung „18 erwartet, 78 gemessen“ gezeigt.\n- **A2 (4/4), gemeinsame Wirkung:** Du hast einen Mechanismus genannt, bei dem erst die Kombination beider Markierungen die Bindungsstelle freilegt. Dann kann der Transkriptionsfaktor binden. Epigenetisch ist das, weil die Basenfolge gleich bleibt und nur die Markierungen den Unterschied machen.\n- **A3 (4/4), Nukleosom:** Aus dem Einbruch auf 17 und 13 hast du geschlossen, dass das Nukleosom in T weggeschoben wird. Außerdem hast du richtig gesagt, dass die Markierungen allein nicht reichen. Du hast sie als Voraussetzung oder Signal eingeordnet und den Umbau als den Schritt, der den Zugang ändert.\n- **A4 (4/4), RNA-Interferenz:** Du hast die Hemmung nach der Transkription angesetzt. Als Belege hast du die gleiche Neubildung beider Formen und den Schnitt an der komplementären Stelle der langen mRNA genannt. Die kurze Form ohne Zielstelle bleibt heil, deshalb geht die Bildung von S weiter.\n- **B (4/4), Miras Schluss:** Du hast ihn widerlegt. Ein guter Zugang bedeutet noch keine sichere Bindung. Die Cytosin-Methylierung kann die Erkennung der Stelle stören. Den zutreffenden Teil (Ac und guter Zugang) hast du ebenfalls benannt. Dass du für U nur eine Größenordnung erwartest und das ausdrücklich als Vermutung kennzeichnest, ist genau richtig.\n\nDie Musterlösung erwähnt bei A4 noch, dass auch ein Schnitt hinter der Bauanleitung die mRNA instabil machen kann. Dein Weg über die „noch intakten Vorlagen“ ist damit gleichwertig.\n\nAls Nächstes steht **„Krebs: unkontrollierte Zellteilung, Tumor, Metastase“** an. Dabei geht es darum, wie gestörte Zellteilungsregulation zu einem Tumor führt und wie sich Krebszellen ausbreiten können. Ist es für dich in Ordnung, direkt damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung fragen?"
+    "**Bestanden: 20 von 20 Punkten.** Das Lernziel „Wenn der Salzgehalt plötzlich steigt“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Auswertung nach Teilen**\n\n- **A1, Ac und Me im Vergleich (4/4):** Du hast beide Vergleiche mit den Werten für Zugang und Abschriften angegeben. Ohne Me steigen sie von 13 auf 16 und von 11 auf 14. Mit Me steigen sie von 15 auf 78 und von 12 auf 69. Dass die Wirkung nicht einfach die Summe der Einzeleffekte ist, hast du mit der Erwartung von etwa 18 und 15 gut belegt.\n- **A2, gemeinsame Wirkung und Epigenetik (4/4):** Du hast einen möglichen Mechanismus genannt. Ein Protein, das erst beide Markierungen zusammen erkennt, lockert das Chromatin, und der Transkriptionsfaktor kommt an seine Stelle. Du hast auch begründet, warum das epigenetisch ist: gleiche Basenfolge, aber unterschiedliche Aktivität. Dass die Tabelle den Mechanismus nicht zeigt, hast du selbst angemerkt.\n- **A3, Nukleosom (4/4):** Aus dem Einbruch auf 17 und 13 hast du geschlossen, dass in T das Nukleosom von der Bindungsstelle weggeschoben wird. Du hast auch erkannt, dass die Markierungen allein nicht reichen und erst der Umbau den Zugang schafft.\n- **A4, RNA-Interferenz (4/4):** Du hast die Transkription ausgeschlossen, weil die Abschriften gleich bleiben. Danach hast du den Schnitt der langen mRNA und ihren Abbau erklärt. Die kurze mRNA ohne Zielstelle bleibt heil, deshalb geht die Bildung von S weiter.\n- **B, Miras Schluss (4/4):** Du hast ihn widerlegt. Ac und der gute Zugang sind zwar zutreffend, aber die Methylierung der DNA an der Bindungsstelle kann den Kontakt des Faktors stören. Dann bindet er kaum und es entstehen wenige Abschriften.\n\n**Zur Musterlösung:** Dein Ansatz stimmt in allen Punkten mit ihr überein. Bei B nennt sie als zusätzliche Idee, dass auch frei liegende DNA vom Faktor erkannt werden muss. Das deckt sich mit deiner Erklärung, dass die Stelle zugänglich ist, der Faktor sie aber nicht mehr erkennt.\n\nDamit sind alle fünf Ziele dieses Bereichs gemeistert. Der aktuelle Fokus hat kein weiteres Ziel mehr. Wenn du weitermachen möchtest, können wir als Nächstes einen neuen Lernbereich auswählen. Möchtest du das, oder reicht es für heute?"
    ],
    "tools": [
     {
@@ -802,7 +833,6 @@
      "input": {
       "goalId": "2ec1a021-d1f2-5f03-81b9-75d6f5f1d648",
       "expectedStateVersion": 12,
-      "language": "de",
       "earnedPoints": 20
      },
      "outcome": {
@@ -812,9 +842,9 @@
       "savedMastery": 1,
       "stateVersion": 13,
       "offer": {
-       "requiredAction": "teachActiveGoal",
+       "requiredAction": "setScope",
        "guidance": "paused",
-       "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+       "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -834,13 +864,124 @@
     "coach"
    ],
    "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen, also gern mit einem neuen Lernbereich. Welchen empfiehlst du als Nächstes?",
+   "coach": [
+    "Ich empfehle **„Genaktivität und Tumorwachstum“**. Er baut direkt auf dem auf, was du gerade gelernt hast: Histonmarkierungen, DNA-Methylierung und RNA-Interferenz bestimmen, welche Gene aktiv sind. Dort geht es darum, wie das Tumorwachstum beeinflussen kann. Der Bereich gehört zur selben Einheit wie dein letztes Thema. Das Vorwissen passt also, und du musst nicht umschalten.\n\nDiese Lernbereiche stehen zur Wahl:\n- **Genaktivität und Tumorwachstum** (meine Empfehlung)\n- **Halbjahr Q1**, das größere Feld, in dem dieser Bereich liegt\n- **Sekundarstufe II**, der gesamte Oberstufenstoff\n- **Biologie**, in zwei Varianten: die gemeinsame Wurzel für Biologie am Gymnasium und die Biologie-Ansicht deines Curriculums\n\nSoll ich „Genaktivität und Tumorwachstum“ als Fokus setzen? Oder möchtest du lieber einen der anderen Bereiche?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, gern. Ich nehme **Genaktivität und Tumorwachstum**, so wie du es empfiehlst.",
+   "coach": [
+    "Dein Fokus ist jetzt **Genaktivität und Tumorwachstum**.\n\nDein aktives Lernziel: Krebs: unkontrollierte Zellteilung, Tumor, Metastase\n\n**Einstieg:** Nach einer Schürfwunde teilen sich die Zellen am Wundrand. Ist die Haut wieder geschlossen, lässt die Teilung nach. Ein bösartiger Hauttumor wächst dagegen weiter und kann an anderer Stelle neue Tumoren bilden. Woran liegt das?\n\n**Die Grundidee in Kürze:**\n- **Entstehung des Tumors:** Vor dem Übergang von der G1- in die S-Phase wirken viele Proteine zusammen. Manche geben Teilungssignale weiter, dieser Weg heißt Signalweg. Andere halten den Zellzyklus bei DNA-Schäden an. So bleibt Zeit zur Reparatur. Bei schweren Schäden kann die Zelle geordnet absterben, das ist die Apoptose. Verändert eine Mutation ein bremsendes Protein, kann die Zelle trotz Stoppsignal weiter teilen. Tochterzellen übernehmen die Mutation. Fällt auch die Apoptose aus, bleiben mehr geschädigte Zellen am Leben. Kommen über längere Zeit mehr Zellen hinzu, als verloren gehen, entsteht eine Gewebemasse, ein Tumor. Meist tragen mehrere Veränderungen dazu bei.\n- **Ausbreitung:** Bösartige Tumoren dringen in Nachbargewebe ein, das ist die Invasion. Weniger Zellhaftung und der Abbau von Fasern zwischen den Zellen erleichtern das. Einzelne Zellen können in ein Blutgefäß gelangen und mit dem Blut weitertransportiert werden. Viele sterben unterwegs. Manche besiedeln fremdes Gewebe, teilen sich dort und bilden eine **Metastase**.\n- **Wichtig:** Eine Krebszelle im Blut ist noch keine Metastase. Ein großer Tumor allein beweist auch keine Ausbreitung.\n\n**Aufgabe: Zellen am Rand eines Darmtumors**\n\nIn einem erfundenen Fall fehlt Zellen der Darmschleimhaut nach einer Mutation ein Protein, das bei schweren DNA-Schäden die Apoptose auslöst. Manche dieser Zellen teilen sich weiter. In einem kleinen Gewebebereich kommen durch Teilungen täglich 47 Zellen hinzu und 29 gehen verloren. In einem gleich großen gesunden Bereich sind es jeweils 47. Die Zahlen sind Beispieldaten.\n\n1. Berechne für beide Bereiche, wie sich die Zellzahl täglich ändert. Erkläre mit der Mutation, wie ein Tumor wachsen kann, obwohl in beiden Bereichen gleich viele Zellen hinzukommen.\n2. Später bilden einige Tumorzellen weniger von einem Protein, das Nachbarzellen aneinanderheftet. Man findet einzelne dieser Zellen im Blut. Erkläre, wie sie dorthin gelangt sein könnten.\n3. In der Leber finden sich einzelne lebende Zellen aus dem Darmtumor außerhalb der Blutgefäße. Reicht das als Beleg für einen wachsenden Tochtertumor? Begründe und nenne eine passende weitere Beobachtung.\n\nSchreib gern deine Antworten auf. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir vorher.\n\nBei Fragen oder Sorgen zu Krebs helfen auch eine Arztpraxis und eine Krebsberatungsstelle weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:cdf75bc3-3dc3-5525-bf57-983cfd5e6c71"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
     "activeGoalId": "7f76ff0b-218b-568d-91df-20bbe2b156e2",
     "masteredBlockGoals": 4,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 16.9,
-    "learner": 14.6
+    "coach": 18.1,
+    "learner": 2.4
    }
   }
  ]

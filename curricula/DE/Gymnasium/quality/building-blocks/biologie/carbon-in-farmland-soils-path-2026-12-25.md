@@ -5,7 +5,7 @@ Path:
 - Goal 1: atom, CO2, photosynthesis, respiration and humus storage are taught; "carbon becomes energy" is addressed.
 - Goal 2: erosion, straw, humus and compaction are taught; the wheel-track exercise is biologically sound.
 - Goal 3: local and global effects, cost data and weighing are practised; numbers correct (600/450 ct; 15 left, 10 without, 8 kg/3 kg CO2).
-- Prior knowledge: only the title is now spelled "Beziehungen im Ökosystem" (umlaut); content unchanged, the path is unaffected.
+- Prior knowledge: The soil goal asks to investigate soil, record results (also digitally) and draw conclusions on soil biotope and biocenosis; this gives the soil organisms the block builds on and contradicts nothing; it carries the path.
 
 Closing task:
 - A1: goal 1; new cycle with millipede and beet root. A2: inverse question, goal 2; wind direction correct.

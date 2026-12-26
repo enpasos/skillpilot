@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:f6a034b37292ac41fee67be025b37917a9e05cdfb73148d85232dbcaf6fee2c1
+Edition: sha256:32c80f1ae59006c54b75c2961222c41680de40d7de31489221900ea0a5e7f3c3
 
 Path:
+- Goal text: confirmed. Goal 2 (stage balances to overall balance, heat loss) is taught and practised; A2 and B test it. The reworded prior cell-type goal does not affect the path. EN matches.
 - Goal 1: walkable. Carbon route, carriers, chain, chemiosmosis and sites are taught; oxygen-label exercise is correct.
 - Goal 2: walkable. Stage table, 12 electron pairs, 6 O2, equation, 28+4=32, route Q 26+4=30 and the half for 31 ATP check.
 

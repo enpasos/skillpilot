@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:e82fc2b97f40d9a6caa86f1bf08d13d7cab6dba41de4a3f054c4aa690d0f6d11
+Edition: sha256:a440408041b9d2f9c769b1f41b45f9b0cf11c62726ebaa0201d999aaad86430a
 
 Task and rubric: ask for the same | yes; five steps, core 3.5 and detail 0.5, total 20, pass 17.
 

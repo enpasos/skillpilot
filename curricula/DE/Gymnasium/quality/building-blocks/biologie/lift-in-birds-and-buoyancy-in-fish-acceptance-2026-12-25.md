@@ -1,7 +1,7 @@
 Verdict: confirmed
-Edition: sha256:6615e8d007edc1100fefe01c420fc8fb109dfff1e39be15f1299c4bab4f86017
+Edition: sha256:b647f489d2de45befc23f0b2039494c579d0bb7c99cfb90a56380d1ca99f08db
 
-Task and rubric: ask for the same.
+Task and rubric: ask for the same
 
 Omission scripts:
 - `justify-a-model-wing-bone-repair`: 9 of 12, pass mark 10, fails.
@@ -9,8 +9,11 @@ Omission scripts:
 - `infer-the-role-of-gills-from`: 9 of 12, pass mark 10, fails.
 - `compare-buoyancy-from-a-swim-bladder`: 9 of 12, pass mark 10, fails.
 
-Typical misconception: "Hollow bones or spread wings hold a bird up like a swim bladder" costs B (9 of 12).
+Typical misconception: hollow bones lift like balloons (fails at A1), or spread wings carry in still air (fails at B); 9 of 12.
 
-Fair pass: everything understood, a small slip in every step (half a mark each): 10 of 12, passes. Other sound reasons count.
+Fair pass: everything understood, a small slip in every step (half a mark each): 10 of 12, passes.
+
+Should improve (not blocking):
+- The A1 core joins the repair reason and the lift argument; it is one causal chain but could be split in wording.
 
 Remaining must fix: none.

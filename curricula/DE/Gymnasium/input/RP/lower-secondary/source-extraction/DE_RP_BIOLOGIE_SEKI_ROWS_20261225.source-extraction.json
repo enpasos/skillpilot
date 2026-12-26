@@ -1,0 +1,3486 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-RP-BIOLOGIE-SEKI-ROWS-20261225",
+ "title": "DE-RP - Biologie Sekundarstufe I (Rheinland-Pfalz, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "1e1f8fc9-564a-56f6-9861-8b6147f87379",
+ "jurisdiction": "DE-RP",
+ "subject": "Biologie",
+ "stage": "SekI",
+ "sourceDocument": {
+  "key": "RP-BIO-SEKI-2014",
+  "title": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014",
+  "path": "curricula/DE/Gymnasium/input/RP/Chemie_Sekundarstufe_I_Biologie_Physik_Chemie_2014.pdf",
+  "url": "https://bildung.rlp.de/lehrplaene/?tx_rlpbase_download%5Bitem%5D=56515&type=432522",
+  "official": true
+ },
+ "sourceDocuments": [
+  {
+   "key": "RP-BIO-SEKI-2014",
+   "title": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014",
+   "path": "curricula/DE/Gymnasium/input/RP/Chemie_Sekundarstufe_I_Biologie_Physik_Chemie_2014.pdf",
+   "url": "https://bildung.rlp.de/lehrplaene/?tx_rlpbase_download%5Bitem%5D=56515&type=432522",
+   "official": true
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "TF 1",
+  "TF 2",
+  "TF 3",
+  "TF 4",
+  "TF 5",
+  "TF 6",
+  "TF 7",
+  "TF 8",
+  "TF 9",
+  "TF 10",
+  "TF 11",
+  "TF 12",
+  "5.2.2"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "173 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "13/13 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "173 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-RP/lower-secondary/rp_biology_seki_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "173/173; davon 37 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "rp-bio-seki-p001",
+   "topicCode": "TF 1",
+   "title": "Vielfalt – Intention",
+   "text": "Der Vergleich zwischen belebter und unbelebter Natur führt zu den Kennzeichen des Lebendigen und macht mit der Methode des kriteriengeleiteten Vergleichens vertraut.\nDas Kennenlernen ausgewählter Vertreter verschiedener Taxonomieebenen, deren fachgerechte Beschreibung und Ordnung in das System der Lebewesen sind charakteristische Elemente des Unterrichts."
+  },
+  {
+   "id": "rp-bio-seki-p002",
+   "topicCode": "TF 1",
+   "title": "Vielfalt – Kompetenzen",
+   "text": "entwickeln die Kennzeichen des Lebendigen durch kriteriengeleitetes Vergleichen,\nbeschreiben anatomische Merkmale von ausgewählten Vertretern fachgerecht,\nrecherchieren und präsentieren zu Organismen oder Organismengruppen,\nordnen Lebewesen an Hand anatomischer oder physiologischer Merkmale taxonomisch ein."
+  },
+  {
+   "id": "rp-bio-seki-p003",
+   "topicCode": "TF 1",
+   "title": "Vielfalt – Beitrag zur Entwicklung der Basiskonzepte",
+   "text": "Lebewesen haben charakteristische Kennzeichen.\nLebewesen unterscheiden sich in anatomischen und physiologischen Merkmalen, die zur taxonomischen Einordnung herangezogen werden können."
+  },
+  {
+   "id": "rp-bio-seki-p004",
+   "topicCode": "TF 1",
+   "title": "Vielfalt – Fachbegriffe",
+   "text": "Kennzeichen des Lebendigen, Artenvielfalt (Biodiversität), Systematik: Bakterien, Einzeller, Pilze, Pflanzen, Tiere; Tierstämme; Wirbellose, Wirbeltiere; Insekten; Wirbeltierklassen: Fische, Amphibien, Reptilien, Vögel, Säugetiere"
+  },
+  {
+   "id": "rp-bio-seki-p005",
+   "topicCode": "TF 2",
+   "title": "Vielfalt und Veränderung – Intention",
+   "text": "Merkmalskombinationen und Mutation sind zufällig. Deren Wirkung über große Zeiträume hinweg führt zur Vielfalt der Arten.\nDer Evolutionsprozess ist unumkehrbar, ausgestorbene Arten sind unwiderruflich verloren. Evolution ist ein permanenter und nicht abgeschlossener Prozess."
+  },
+  {
+   "id": "rp-bio-seki-p006",
+   "topicCode": "TF 2",
+   "title": "Vielfalt und Veränderung – Kompetenzen",
+   "text": "vergleichen ausgesuchte anatomische Merkmale (z. B. Pferdehuf, Atmungssysteme), um Entwicklungsreihen zu erkennen,\nerschließen die Chronologie evolutiver Ereignisse durch Anschauungsmodelle, z. B. in Form einer Zeitleine, Uhrmodell, Kalendermodell der Evolutionsgeschichte.\nbeschreiben Entwicklung mit Hilfe von Stammbäumen,\nwenden die Evolutionstheorie auf verschiedene Problemstellungen, z. B. Aussterben oder Entwicklung von Arten, an."
+  },
+  {
+   "id": "rp-bio-seki-p007",
+   "topicCode": "TF 2",
+   "title": "Vielfalt und Veränderung – Beitrag zur Entwicklung der Basiskonzepte",
+   "text": "Mutation, Variabilität und Selektion sind Ursachen der Evolution.\nDurch Mutation und Selektion entwickelten sich aus einfachen Formen im Laufe der Evolution komplexe, hoch spezialisierte Organismen.\nDurch sexuelle Fortpflanzung wird die Variabilität erhöht.\nAngepasste Organismen haben einen größeren Fortpflanzungserfolg."
+  },
+  {
+   "id": "rp-bio-seki-p008",
+   "topicCode": "TF 2",
+   "title": "Vielfalt und Veränderung – Fachbegriffe",
+   "text": "Mutation (Veränderbarkeit), Variabilität (Unterschiedlichkeit), Selektion (natürliche Auslese), Evolutionstheorie nach Darwin, Stammbaum, Verwandtschaft, Angepasstheit"
+  },
+  {
+   "id": "rp-bio-seki-p009",
+   "topicCode": "TF 3",
+   "title": "Organismus, Organe, Zellen – Versorgung mit Stoffen und Energie – Intention",
+   "text": "Die Zellen beziehen Energie durch Verbrennung der Nährstoffe, dazu wird Sauerstoff aufgenommen."
+  },
+  {
+   "id": "rp-bio-seki-p010",
+   "topicCode": "TF 3",
+   "title": "Organismus, Organe, Zellen – Kompetenzen",
+   "text": "führen exemplarisch Versuche oder Untersuchungen zu physiologischen Fragestellungen durch, z. B. dem Zusammenhang von Kohlenstoffdioxidproduktion und Bewegung,\nerschließen den Zusammenhang von Struktur und Funktion, z. B. durch Modelle, Auswertung von Daten, Experimente,\nbeschreiben das Herz-Kreislauf- und ein ausgewähltes Organsystem mit Hilfe von Schemazeichnungen,\nstellen Stoffaustausch oder Stoffumwandlung unter Verwendung von Teilchensymbolen oder Formelsprache schematisch dar,\nwenden den Zusammenhang von Struktur und Funktion in verschiedenen Problemstellungen an."
+  },
+  {
+   "id": "rp-bio-seki-p011",
+   "topicCode": "TF 3",
+   "title": "Organismus, Organe, Zellen – Energie",
+   "text": "Glucose ist ein Energieträger. Bei der Zellatmung wird Energie frei, die für den Erhalt der Lebensvorgänge genutzt wird, unter anderem zum Aufbau von Speicherstoffen, z. B. Fett."
+  },
+  {
+   "id": "rp-bio-seki-p012",
+   "topicCode": "TF 3",
+   "title": "Organismus, Organe, Zellen – System und Systemebenen",
+   "text": "Ein Organismus tauscht mit der Außenwelt Materie und Energie aus.\nOrganismen bestehen aus Organen und Zellen.\nOrgane sind Funktionseinheiten von Organismen.\nZellen sind kleinste Einheiten von Organen.\nOrganismen und Organe sind so gebaut, dass Zellen versorgt werden."
+  },
+  {
+   "id": "rp-bio-seki-p013",
+   "topicCode": "TF 3",
+   "title": "Organismus, Organe, Zellen – Struktur-Eigenschaft-Funktion",
+   "text": "Der Aufbau der Atmungsorgane, des Herz-Kreislauf-Systems und der Verdauungsorgane ist an die jeweiligen Funktionen angepasst.\nDie große Oberfläche (von Lunge, Dünndarm, Kapillarsystem) ermöglicht die schnelle Aufnahme und Abgabe von Stoffen."
+  },
+  {
+   "id": "rp-bio-seki-p014",
+   "topicCode": "TF 3",
+   "title": "Organismus, Organe, Zellen – Fachbegriffe",
+   "text": "Organismus und Zelle, Verdauungs- und Atmungsorgane, Atmung, Blutgefäße (Arterien, Venen, Kapillaren), Herz, Zellatmung, rotes Blutkörperchen (Erythrozyt), Blutserum, Kohlenstoffdioxid, Sauerstoff, Glucose (Traubenzucker), Stofftransport"
+  },
+  {
+   "id": "rp-bio-seki-p015",
+   "topicCode": "TF 4",
+   "title": "Pflanze, Pflanzenorgane, Pflanzenzellen – Licht ermöglicht Stoffaufbau – Intention",
+   "text": "Naturstoffe sind als nachwachsende Rohstoffe eine Alternative zu fossilen Rohstoffen.\nDie Energie der Sonne wird genutzt, um aus energiearmen (anorganischen) Stoffen energiereiche (organische) und komplexere Stoffe aufzubauen. Die Fotosynthese findet in den grünen Pflanzenzellen statt.\nDie Pflanze mit ihren Organen ist optimal an ihre Aufgabe angepasst, die fotosynthetisch aktiven Zellen mit Kohlenstoffdioxid, Wasser, Mineralsalzen und Licht zu versorgen."
+  },
+  {
+   "id": "rp-bio-seki-p016",
+   "topicCode": "TF 4",
+   "title": "Pflanze – Kompetenzen",
+   "text": "mikroskopieren pflanzliche Zellen/Gewebe,\nerschließen den Zusammenhang von Fotosynthese und Energiespeicherung mit Hilfe von Energiediagrammen,\nexperimentieren hypothesengeleitet, werten Versuche aus und stellen Versuchsergebnisse in Protokollen dar,\nbeschreiben die Fotosynthesereaktion mit Teilchensymbolen,\nwenden den Zusammenhang von Struktur und Funktion in Problemstellungen an."
+  },
+  {
+   "id": "rp-bio-seki-p017",
+   "topicCode": "TF 4",
+   "title": "Pflanze – Energie",
+   "text": "Pflanzen bauen aus energiearmen, niedermolekularen Stoffen energiereiche und komplexere Stoffe auf. Die Energie für diese endothermen Reaktionen stammt aus dem Licht."
+  },
+  {
+   "id": "rp-bio-seki-p018",
+   "topicCode": "TF 4",
+   "title": "Pflanze – System",
+   "text": "Die Pflanze tauscht mit ihrer Außenwelt Materie aus.\nDas Laubblatt ist eine Funktionseinheit für die Fotosynthese.\nDie Pflanzenzelle ist die kleinste Einheit für den Stoffaufbau."
+  },
+  {
+   "id": "rp-bio-seki-p019",
+   "topicCode": "TF 4",
+   "title": "Pflanze – Struktur-Eigenschaft-Funktion",
+   "text": "Pflanzen und ihre Organe sind an die Wasser- und Lichtverhältnisse angepasst, um größtmögliche Fotosyntheseleistung zu erbringen.\nGroße Oberflächen ermöglichen die schnelle Aufnahme von Kohlenstoffdioxid, Wasser und Licht."
+  },
+  {
+   "id": "rp-bio-seki-p020",
+   "topicCode": "TF 4",
+   "title": "Pflanze – Teilchen – Materie/Stoff",
+   "text": "Die Stoffe Kohlenstoffdioxid, Wasser, Glucose sind Verbindungen der Elemente C, H, O. Die Summenformel zeigt das Atomanzahlverhältnis im Molekül."
+  },
+  {
+   "id": "rp-bio-seki-p021",
+   "topicCode": "TF 4",
+   "title": "Pflanze – Fachbegriffe",
+   "text": "Ökosystem, Organismus und Zelle, Fotosynthese, Chloroplast, Chlorophyll, Produzent, Fotosynthesereaktion (Kohlenstoffdioxid, Wasser, Glucose, Sauerstoff), nachwachsender Rohstoff, Energieträger"
+  },
+  {
+   "id": "rp-bio-seki-p022",
+   "topicCode": "TF 4",
+   "title": "Pflanze – Differenzierungsmöglichkeiten",
+   "text": "Grundlegend ist das Verständnis darüber, dass in der Fotosynthese keine Energie verloren geht. Bei der Fotosynthese werden mit Hilfe von Licht energiereiche Stoffe aufgebaut."
+  },
+  {
+   "id": "rp-bio-seki-p023",
+   "topicCode": "TF 5",
+   "title": "Ökosysteme im Wandel – Intention",
+   "text": "Die Kenntnis über Wechselwirkungen in natürlichen Systemen befähigt die Schülerinnen und Schüler, die Folgen menschlichen Handelns für die Umwelt an einem aktuellen Beispiel abzuschätzen.\nBiodiversität fördert die Stabilität von Ökosystemen und ist ein zentrales Anliegen von Naturschutz."
+  },
+  {
+   "id": "rp-bio-seki-p024",
+   "topicCode": "TF 5",
+   "title": "Ökosysteme im Wandel – Kompetenzen",
+   "text": "erschließen die Komplexität von Ökosystemen mit Hilfe von Modellen,\nstellen Wechselwirkungen im Ökosystem schematisch dar,\nbilanzieren Stoff- und Energieflüsse, um Auswirkungen des eigenen Handelns abzuschätzen, z. B. CO2-Fußabdruck, ökologischer Rucksack, virtuelles Wasser,\nwenden Dimensionen der Nachhaltigkeit (z. B. Drei-Säulen-Modell) an, um (anthropogene) Einflüsse auf Ökosysteme zu bewerten."
+  },
+  {
+   "id": "rp-bio-seki-p025",
+   "topicCode": "TF 5",
+   "title": "Ökosysteme im Wandel – Energie",
+   "text": "Durch die Fotosynthese wird Energie für das Ökosystem nutzbar und in Form von Biomasse von Trophiestufe zu Trophiestufe übertragen. Dabei geht Energie als Wärme für den Organismus/das Ökosystem verloren."
+  },
+  {
+   "id": "rp-bio-seki-p026",
+   "topicCode": "TF 5",
+   "title": "Ökosysteme im Wandel – System",
+   "text": "Ökosysteme sind offene Systeme, in denen Organismen untereinander und mit abiotischen Faktoren in Wechselwirkung stehen.\nÖkosysteme reagieren auf Störung mit Selbstregulation. Dadurch verändert sich das System.\nEin Ökosystem ist gegenüber Störungen umso stabiler, je mehr Arten in Wechselwirkung stehen."
+  },
+  {
+   "id": "rp-bio-seki-p027",
+   "topicCode": "TF 5",
+   "title": "Ökosysteme im Wandel – Entwicklung",
+   "text": "Lebensräume sind sich entwickelnde Systeme.\nMenschliche Einflüsse können zu unumkehrbaren Veränderungen von Ökosystemen führen."
+  },
+  {
+   "id": "rp-bio-seki-p028",
+   "topicCode": "TF 5",
+   "title": "Ökosysteme im Wandel – Fachbegriffe",
+   "text": "Umweltfaktoren, Produzenten/Konsumenten/Destruenten, Stoffkreislauf, Energiefluss, Nachhaltigkeit, Ökosystem, Artenvielfalt"
+  },
+  {
+   "id": "rp-bio-seki-p029",
+   "topicCode": "TF 6",
+   "title": "Erwachsen werden – Intention",
+   "text": "Ein weiteres zentrales Anliegen ist die wachsende Verantwortlichkeit der Jugendlichen gegenüber sich selbst und anderen, dazu gehören Toleranz und sexuelle Selbstbestimmtheit.\nDas Verständnis von Gehirnentwicklung, hormoneller Regulation und körperlichen Veränderungen erklärt die Pubertät als wichtige Übergangsphase zum Erwachsen werden."
+  },
+  {
+   "id": "rp-bio-seki-p030",
+   "topicCode": "TF 6",
+   "title": "Erwachsen werden – Kompetenzen",
+   "text": "recherchieren fragengeleitet in verschiedenen Quellen über hormonelle Einflüsse auf verschiedene Organe,\nwenden beim Sprechen über Sexualität Fachsprache (statt der Alltagssprache) an,\nwenden biologisches Wissen an, um verantwortliches Handeln abzuleiten (z. B. zur Körperpflege, Verhütungsmethoden, Verhalten in der Schwangerschaft)."
+  },
+  {
+   "id": "rp-bio-seki-p031",
+   "topicCode": "TF 6",
+   "title": "Erwachsen werden – System: Information und Kommunikation",
+   "text": "Innerhalb des Organismus werden Informationen zwischen den Organen ausgetauscht.\nVerhalten und Körpervorgänge werden durch Hypophysen- und Geschlechtshormone bewirkt."
+  },
+  {
+   "id": "rp-bio-seki-p032",
+   "topicCode": "TF 6",
+   "title": "Erwachsen werden – Entwicklung",
+   "text": "Höhere Organismen durchlaufen eine Entwicklung (Ontogenese), die mit der Befruchtung der Eizelle beginnt.\nDie Entwicklung wird über endogene und exogene Faktoren gesteuert."
+  },
+  {
+   "id": "rp-bio-seki-p033",
+   "topicCode": "TF 6",
+   "title": "Erwachsen werden – Fachbegriffe",
+   "text": "Geschlechtsmerkmale, Hypophyse, Sexualhormone, Keimdrüsen, Keimzellen, Ovulation, Spermienbildung, Befruchtung und Einnistung, menstrualer Zyklus, Pubertät, Geschlechtsverkehr, Homosexualität"
+  },
+  {
+   "id": "rp-bio-seki-p034",
+   "topicCode": "TF 7",
+   "title": "Informationen empfangen, verarbeiten, speichern – Intention",
+   "text": "Sinneserfahrungen sind subjektiv und manipulierbar.\nIn der exemplarischen Auseinandersetzung mit einem Sinnesorgan wird der Informationsweg von der Reizaufnahme im Sinnesorgan, der Codierung und Erregungsleitung bis zur Verrechnung und Speicherung im Gehirn verfolgt.\nDrogen wirken an Synapsen und beeinflussen Körperfunktionen oder verändern Sinneseindrücke."
+  },
+  {
+   "id": "rp-bio-seki-p035",
+   "topicCode": "TF 7",
+   "title": "Informationen – Kompetenzen",
+   "text": "führen Versuche zur Funktion eines Sinnesorgans durch und werten sie aus,\nerschließen den Zusammenhang von Struktur und Funktion eines Sinnesorgans und des Neurons durch Modelle oder Modellexperimente,\nwenden das Schlüssel-Schloss-Prinzip zur Erklärung der Informationsübertragung an Synapsen in verschiedenen Problemstellungen (z. B. Synapsengifte, Drogen) an."
+  },
+  {
+   "id": "rp-bio-seki-p036",
+   "topicCode": "TF 7",
+   "title": "Informationen – System",
+   "text": "Informationen werden aufgenommen, verarbeitet und bewirken eine Reaktion des Organismus, z. B. Reflex.\nDie biologische Informationsverarbeitung ist dem EVA-Prinzip der Informationstechnik analog.\nDrogen greifen in das System (Organismus, Zelle) als Störung ein, das System reagiert mit Gegenmaßnahmen."
+  },
+  {
+   "id": "rp-bio-seki-p037",
+   "topicCode": "TF 7",
+   "title": "Informationen – Struktur-Eigenschaft-Funktion",
+   "text": "Reizaufnehmende Strukturen haben Eigenschaften, um mit einem spezifischen Reiz in Wechselwirkung zu treten, z. B. Farbstoff in Lichtsinneszellen, Membran in Hörorganen, Rezeptoren auf Riechsinneszellen (...).\nNeuronen sind an die Informationsaufnahme, Codierung und Informationsweiterleitung angepasst.\nEin Modell für die Informationsweiterleitung an chemischen Synapsen ist das Schlüssel-Schloss-Prinzip."
+  },
+  {
+   "id": "rp-bio-seki-p038",
+   "topicCode": "TF 7",
+   "title": "Informationen – Fachbegriffe",
+   "text": "Reiz, Erregungsleitung, Sinneszelle, Nervenzelle, chemische Synapse, Zentrales Nervensystem, Gehirn, neuronales Netz, Schlüssel-Schloss-Prinzip, Drogen"
+  },
+  {
+   "id": "rp-bio-seki-p039",
+   "topicCode": "TF 8",
+   "title": "Sport und Ernährung – Energiebilanz des Körpers – Intention",
+   "text": "Ein Ungleichgewicht von Bewegung und Ernährung kann Ursache von Erkrankungen sein.\nDer Einfluss von Training und Ernährung auf Ausdauer, Kraft, Schnelligkeit und Beweglichkeit wird über strukturelle Veränderungen des Muskels erklärt."
+  },
+  {
+   "id": "rp-bio-seki-p040",
+   "topicCode": "TF 8",
+   "title": "Sport und Ernährung – Kompetenzen",
+   "text": "stellen Energiefluss in der Muskelzelle schematisch/modellhaft dar,\nerstellen Energiebilanzen, z. B. in Zusammenhang mit dem Körpergewicht,\nwenden Wissen über Muskelaufbau und Zellatmung an, um Leistungssteigerung durch Ernährung und Training zu erklären,\nbewerten Bewegungs- und Ernährungsgewohnheiten mit Blick auf die Gesunderhaltung des eigenen Körpers."
+  },
+  {
+   "id": "rp-bio-seki-p041",
+   "topicCode": "TF 8",
+   "title": "Sport und Ernährung – Energie",
+   "text": "Die Zellen verfügen über einen mobilen und regenerierbaren Energiespeicher, das ATP.\nDie Energie für die Herstellung von ATP stammt aus der Zellatmung.\nWird mehr Energie durch Nahrung zugeführt als für die Lebensprozesse benötigt wird, werden Fettdepots als Energiespeicher angelegt."
+  },
+  {
+   "id": "rp-bio-seki-p042",
+   "topicCode": "TF 8",
+   "title": "Sport und Ernährung – Struktur-Eigenschaft-Funktion",
+   "text": "Die Muskelzelle (Muskelfaser) ist die kleinste Funktionseinheit für die Bewegung.\nDer Aufbau des Muskels wird durch die Kontraktionsfunktion und die Notwendigkeit der Versorgung mit Nährstoffen und Sauerstoff bedingt."
+  },
+  {
+   "id": "rp-bio-seki-p043",
+   "topicCode": "TF 8",
+   "title": "Sport und Ernährung – Fachbegriffe",
+   "text": "Energieträger, Energieerhaltung, Energiebilanz, Zellatmung, ATP (im Sinne eines „aufladbaren, mobilen Energieträgers“), Muskel, Muskelkontraktion"
+  },
+  {
+   "id": "rp-bio-seki-p044",
+   "topicCode": "TF 9",
+   "title": "Krankheitserreger erkennen und abwehren – Intention",
+   "text": "Leitfragen des Themenfeldes sind: Wie man sich und andere vor Infektionskrankheiten schützen kann, wie die Selbstheilung des Körpers funktioniert und wie Infektionskrankheiten erkannt und behandelt werden.\nWeiterhin ist der Zusammenhang von Sexualverhalten und sexuell übertragbaren Infektionen (STI, z. B. HIV) geeignet, um Sexualität als Querschnittsthema wieder aufzugreifen.\nDer Zusammenhang von Stress und Infektionsrisiko zeigt erneut die Regulationsfähigkeit des Organismus und seine Anpassungsleistung."
+  },
+  {
+   "id": "rp-bio-seki-p045",
+   "topicCode": "TF 9",
+   "title": "Krankheitserreger – Kompetenzen",
+   "text": "verwenden Modelle zur Erklärung der Immunantwort als Ergebnis interzellulärer Kommunikation,\nrecherchieren fragengeleitet oder hypothesengeleitet zu verschiedenen Erregertypen,\nbeurteilen Maßnahmen gegen Infektionskrankheiten unter Anwendung von Fachwissen,\nbewerten Standpunkte zur Impfung gegen Infektionskrankheiten."
+  },
+  {
+   "id": "rp-bio-seki-p046",
+   "topicCode": "TF 9",
+   "title": "Krankheitserreger – System",
+   "text": "Krankheitserreger überwinden die Systemgrenze des Organismus. Dies verursacht Störungen und veranlasst das Immunsystem, Regulationsmaßnahmen einzuleiten. Dazu werden Informationen zwischen den Zellen ausgetauscht."
+  },
+  {
+   "id": "rp-bio-seki-p047",
+   "topicCode": "TF 9",
+   "title": "Krankheitserreger – Struktur-Eigenschaft-Funktion",
+   "text": "Immunzellen erkennen Krankheitserreger, senden Botschaften und wehren Erreger ab.\nDas Schlüssel-Schloss-Prinzip erklärt modellhaft die Kommunikation auf molekularer Ebene und die Wirkungsweise der Antikörper."
+  },
+  {
+   "id": "rp-bio-seki-p048",
+   "topicCode": "TF 9",
+   "title": "Krankheitserreger – Fachbegriffe",
+   "text": "Erreger (Virus, Bakterium, Parasit), Knochenmark, Immunzellen, Immunreaktion, Antigen, Antikörper, Antibiotikum und Resistenz, aktive und passive Immunisierung, Immunität"
+  },
+  {
+   "id": "rp-bio-seki-p049",
+   "topicCode": "TF 10",
+   "title": "Individualität und Entwicklung – Intention",
+   "text": "Individualität entsteht in der wechselseitigen Beeinflussung von Genen und Umwelt.\nDas pädagogische Anliegen des Themenfeldes ist es, die eigene Individualität zu reflektieren und Akzeptanz für die eigene und die Individualität anderer zu schaffen."
+  },
+  {
+   "id": "rp-bio-seki-p050",
+   "topicCode": "TF 10",
+   "title": "Individualität und Entwicklung – Kompetenzen",
+   "text": "wenden einfache Modelle an, um den Weg vom Gen zum Merkmal zu erklären,\nerschließen die Ursachen der Individualität durch modellhafte Darstellung von Meiose und Befruchtung,\nbeschreiben Individualität auf verschiedenen Organisationsebenen,\nnutzen kombinatorische Methoden (Kreuzungsschemata), um Wahrscheinlichkeit für Geno- und Phänotypen vorauszusagen."
+  },
+  {
+   "id": "rp-bio-seki-p051",
+   "topicCode": "TF 10",
+   "title": "Individualität und Entwicklung – Entwicklung",
+   "text": "Das Individuum entsteht aus der Zygote durch Zellteilung. Die Ontogenese verläuft in definierten Phasen.\nIndividualität entsteht durch Sexualität (Meiose und Befruchtung). Die Neukombination von Genen führt zu neuen Eigenschaften."
+  },
+  {
+   "id": "rp-bio-seki-p052",
+   "topicCode": "TF 10",
+   "title": "Individualität und Entwicklung – Zelluläre Ebene",
+   "text": "Das Chromosom ist die Transportform der DNA. Bei der Verteilung der mütterlichen und väterlichen Chromosomen während der Meiose entstehen neue Kombinationen."
+  },
+  {
+   "id": "rp-bio-seki-p053",
+   "topicCode": "TF 10",
+   "title": "Individualität und Entwicklung – Molekulare Ebene",
+   "text": "Komplementäre Basenpaare bilden die molekularen Funktionseinheiten, sowohl für die Replikationsfunktion als auch für die Übersetzungsfunktion (Transkription und Translation) der DNA."
+  },
+  {
+   "id": "rp-bio-seki-p054",
+   "topicCode": "TF 10",
+   "title": "Individualität und Entwicklung – Fachbegriffe",
+   "text": "Keimzelle, Zygote (befruchtete Eizelle), Befruchtung, Meiose (Keimzellbildung), Genotyp, Phänotyp, DNA, Gen-Protein-Merkmal, genetische Vielfalt"
+  },
+  {
+   "id": "rp-bio-seki-p055",
+   "topicCode": "TF 10",
+   "title": "Individualität und Entwicklung – Differenzierungsmöglichkeiten",
+   "text": "Genetische Untersuchungen (Schwangerschaftsvorsorgeuntersuchung, Vaterschaftstest, ...) sind Teil des Alltags oder öffentlicher Diskussion. Das Themenfeld soll mindestens dazu befähigen, der Diskussion fachlich korrekt zu folgen."
+  },
+  {
+   "id": "rp-bio-seki-p056",
+   "topicCode": "TF 11",
+   "title": "Biowissenschaften und Gesellschaft – Intention",
+   "text": "In Abgrenzung zum Oberstufenunterricht liegt der Schwerpunkt auf einem Grundverständnis und dem Überblick über biotechnologische Methoden, z. B. Isolierung und Vervielfältigung von DNA, nicht aber auf der Vertiefung molekularbiologischer Einzelheiten.\nDer Unterricht bietet Raum, einen Überblick über die Forschungsbereiche der Biowissenschaften zu schaffen und Berufsfelder kennenzulernen, in denen Biowissenschaften eine Rolle spielen."
+  },
+  {
+   "id": "rp-bio-seki-p057",
+   "topicCode": "TF 11",
+   "title": "Biowissenschaften und Gesellschaft – Kompetenzen",
+   "text": "nutzen einschlägige Fachbegriffe zur gezielten Recherche,\nstellen Rechercheergebnisse einem Publikum adressatengerecht und in strukturierter sprachlicher Darstellung vor,\nargumentieren zu Chancen und Risiken biotechnologischer Anwendungen, z. B. Reproduktionsmedizin, Gentechnik, Gendiagnostik,\nwenden biologisches Fachwissen an, um Technologien zu erklären oder zu beurteilen."
+  },
+  {
+   "id": "rp-bio-seki-p058",
+   "topicCode": "TF 11",
+   "title": "Biowissenschaften und Gesellschaft – Entwicklung",
+   "text": "Gentechnik lässt sich als gesteuerte Mutation interpretieren.\nBiotechnologische Verfahren greifen in die Evolution ein."
+  },
+  {
+   "id": "rp-bio-seki-p059",
+   "topicCode": "TF 11",
+   "title": "Biowissenschaften und Gesellschaft – Struktur-Eigenschaft-Funktion",
+   "text": "Die DNA ist Träger der genetischen Information, die durch die Basenfolge codiert ist. Wird die Basenfolge verändert, verändern sich bestimmte Eigenschaften im Organismus.\nDer genetische Code ist universell.\nGene lassen sich durch Marker identifizieren, die sich gemäß dem Schlüssel-Schloss-Prinzip an die DNA binden."
+  },
+  {
+   "id": "rp-bio-seki-p060",
+   "topicCode": "TF 12",
+   "title": "Biologische Anthropologie – Intention",
+   "text": "Mit Hilfe der Evolutionsgeschichte können menschliche Verhaltensweisen erklärt werden.\nDer Einsatz von Technik und Technologie verändert die Umwelt des Menschen, somit wird der Mensch selbst zum Evolutionsfaktor für sich und andere Lebewesen.\nZiel ist es, menschliches Handeln auf mögliche Folgen für die Zukunft zu bedenken und daraus Konsequenzen abzuleiten."
+  },
+  {
+   "id": "rp-bio-seki-p061",
+   "topicCode": "TF 12",
+   "title": "Biologische Anthropologie – Kompetenzen",
+   "text": "werten Daten zur Anatomie, Genetik oder Immunbiologie aus, um Verwandtschaftsbeziehungen zu erkennen,\nwenden Wissen über die Abstammung des Menschen an, um ausgewählte Verhaltensweisen des Menschen, z. B. Stressreaktion, zu erklären,\nbeschreiben Einflüsse der kulturellen Evolution (technische und medizinische Errungenschaften) auf die Entwicklung der Menschheit und der Biosphäre."
+  },
+  {
+   "id": "rp-bio-seki-p062",
+   "topicCode": "TF 12",
+   "title": "Biologische Anthropologie – Entwicklung",
+   "text": "Verhalten und Anatomie des Menschen sind das Ergebnis von Evolution.\nDas Evolutionsprinzip lässt sich auf die kulturelle Evolution des Menschen übertragen.\nKulturelle und biologische Evolution beeinflussen sich."
+  },
+  {
+   "id": "rp-bio-seki-p063",
+   "topicCode": "TF 12",
+   "title": "Biologische Anthropologie – System",
+   "text": "Menschliches Handeln wirkt auf die Biosphäre, dadurch werden komplexe Veränderungen in Gang gesetzt."
+  },
+  {
+   "id": "rp-bio-seki-p064",
+   "topicCode": "5.2.2",
+   "title": "Basiskonzept Energie",
+   "text": "Lebende Systeme nehmen Energie aus ihrer Umgebung auf, speichern sie und geben sie wieder ab. Energie kann nicht neu entstehen oder vernichtet werden.\nEnergieträger sind Nährstoffe und Licht.\nIn der Fotosynthese wird Energie von Licht auf Materie übertragen, dabei entsteht Glucose. Bei Stoffwechselprozessen in lebenden Systemen findet eine permanente Energieübertragung statt. Lebende Systeme geben Energie an die Umgebung ab, dies wird als Erwärmung deutlich.\nInnerhalb der Trophiestufen geht ein Teil der Energie als Wärme für das System verloren.\nEnergiebilanzen für die Herstellung und Bereitstellung von Nahrungsmitteln oder Werkstoffen sind je nach Verfahren verschieden."
+  },
+  {
+   "id": "rp-bio-seki-p065",
+   "topicCode": "5.2.2",
+   "title": "Basiskonzept System",
+   "text": "Leben ist auf verschiedenen Systemebenen (Organismen, Organe, Zellen und Ökosysteme) organisiert.\nLebewesen besitzen Funktionseinheiten, zwischen denen Materie, Energie und Informationen ausgetauscht werden. Das kleinste Kompartiment, das alle Kennzeichen des Lebendigen trägt, ist die Zelle.\nÖkosysteme, Organismen oder Zellen befinden sich in einem dynamischen Gleichgewicht, wenn von außen keine Veränderung wahrnehmbar ist.\nLebende Systeme haben die Fähigkeit zur Regulation. Der Organismus besitzt Kompartimente zum Messen, Regeln und Steuern.\nKonzentrationsgefälle sind Antrieb für Stoffaustausch.\nLebewesen verfügen über Mechanismen, um Stoffströme oder Energieströme zu beeinflussen."
+  },
+  {
+   "id": "rp-bio-seki-p066",
+   "topicCode": "5.2.2",
+   "title": "Basiskonzept Teilchen – Materie/Stoff",
+   "text": "Die Eigenschaften der lebenswichtigen Stoffe (Wasser, Atemgase, Mineralstoffe, Nährstoffe, Fette, ...) schaffen Lebensbedingungen, an die Lebewesen angepasst sind.\nDie Bewegung von Teilchen ist Voraussetzung für Diffusion und Osmose und somit von zentraler Bedeutung für die Aufnahme und Abgabe von Stoffen.\nStoffwechselreaktionen werden durch Wechselwirkung zwischen Eiweißen und deren Substraten gesteuert.\nLebewesen bestehen aus verschiedenen Stoffen, die das Element Kohlenstoff enthalten. Aus den Elementen COHNSP wird Biomasse aufgebaut. Die Anordnung von Molekülbausteinen in Proteinen oder Nukleinsäuren bestimmt deren Funktionen."
+  },
+  {
+   "id": "rp-bio-seki-p067",
+   "topicCode": "5.2.2",
+   "title": "Basiskonzept Chemische Reaktion",
+   "text": "In Ökosystemen, Organismen und Zellen findet Stoffumwandlung statt. Die Stoffumwandlung basiert auf einzelnen Stoffwechselreaktionen.\nKohlenstoffverbindungen lassen sich durch verschiedene Formeln und Symbole beschreiben. Die Symbolik dient der Erklärung von Stoffwechselreaktionen.\nIn Ökosystemen, Organismen oder Zellen finden je nach Umweltfaktoren andere Stoffwechselreaktionen statt.\nFließgleichgewichte in Ökosystemen sind das Ergebnis umkehrbarer Prozesse.\nBeim Aufbau von Biomasse wird genauso viel Masse gebraucht wie beim Abbau wieder frei gesetzt wird.\nDie Übertragung von Phosphatresten verändert den Energieinhalt von Biomolekülen.\nNeue Stoffe, die bei Stoffwechselreaktionen entstehen, enthalten die Atome der Edukte in einer veränderten Zusammensetzung."
+  },
+  {
+   "id": "rp-bio-seki-p068",
+   "topicCode": "5.2.2",
+   "title": "Basiskonzept Struktur-Eigenschaft-Funktion",
+   "text": "An eine Funktion angepasste Strukturen finden sich auf der Ebene von Organen, Zellen und Molekülen. Lebenswichtige Funktionen sind unter anderem der Austausch von Stoffen, Energie und Informationen mit der Umgebung."
+  },
+  {
+   "id": "rp-bio-seki-p069",
+   "topicCode": "5.2.2",
+   "title": "Basiskonzept Entwicklung",
+   "text": "Lebende Systeme entwickeln und verändern sich in einem fortwährenden Prozess. Die stammesgeschichtliche Entwicklung von Lebewesen nennt man Evolution, die Individualentwicklung Ontogenese.\nDie Evolution von Lebewesen oder die Entwicklung von Ökosystemen ist unumkehrbar.\nVoraussetzung für die Evolution ist die Variabilität von Lebewesen. Selektionsfaktoren beeinflussen die Fitness von Lebewesen. Die besser angepassten Lebewesen haben den größeren Fortpflanzungserfolg.\nVeränderung entsteht durch Mutation oder Neukombination von Erbanlagen. Dies ist Voraussetzung für Individualität und Vielfalt innerhalb von Populationen.\nIm Laufe der Evolution treten neue Formen scheinbar übergangslos und sprunghaft auf.\nÖkosysteme können auf Veränderungen sprunghaft mit neuen Systemeigenschaften reagieren. Umweltfaktoren, die diese Veränderungen hervorrufen, sind z. B. Klimafaktoren."
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "rp-seki-tf-1-001",
+   "passageId": "rp-bio-seki-p001",
+   "topicCode": "TF 1",
+   "title": "Der Vergleich zwischen belebter und unbelebter Natur führt zu den Kennzeichen des Lebendigen und macht mit …",
+   "description": "Der Vergleich zwischen belebter und unbelebter Natur führt zu den Kennzeichen des Lebendigen und macht mit der Methode des kriteriengeleiteten Vergleichens vertraut.",
+   "sourceText": "Der Vergleich zwischen belebter und unbelebter Natur führt zu den Kennzeichen des Lebendigen und macht mit der Methode des kriteriengeleiteten Vergleichens vertraut.",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-1-002",
+   "passageId": "rp-bio-seki-p001",
+   "topicCode": "TF 1",
+   "title": "Das Kennenlernen ausgewählter Vertreter verschiedener Taxonomieebenen, deren fachgerechte Beschreibung und …",
+   "description": "Das Kennenlernen ausgewählter Vertreter verschiedener Taxonomieebenen, deren fachgerechte Beschreibung und Ordnung in das System der Lebewesen sind charakteristische Elemente des Unterrichts.",
+   "sourceText": "Das Kennenlernen ausgewählter Vertreter verschiedener Taxonomieebenen, deren fachgerechte Beschreibung und Ordnung in das System der Lebewesen sind charakteristische Elemente des Unterrichts.",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-1-003",
+   "passageId": "rp-bio-seki-p002",
+   "topicCode": "TF 1",
+   "title": "entwickeln die Kennzeichen des Lebendigen durch kriteriengeleitetes Vergleichen,",
+   "description": "entwickeln die Kennzeichen des Lebendigen durch kriteriengeleitetes Vergleichen,",
+   "sourceText": "entwickeln die Kennzeichen des Lebendigen durch kriteriengeleitetes Vergleichen,",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-1-004",
+   "passageId": "rp-bio-seki-p002",
+   "topicCode": "TF 1",
+   "title": "beschreiben anatomische Merkmale von ausgewählten Vertretern fachgerecht,",
+   "description": "beschreiben anatomische Merkmale von ausgewählten Vertretern fachgerecht,",
+   "sourceText": "beschreiben anatomische Merkmale von ausgewählten Vertretern fachgerecht,",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-1-005",
+   "passageId": "rp-bio-seki-p002",
+   "topicCode": "TF 1",
+   "title": "recherchieren und präsentieren zu Organismen oder Organismengruppen,",
+   "description": "recherchieren und präsentieren zu Organismen oder Organismengruppen,",
+   "sourceText": "recherchieren und präsentieren zu Organismen oder Organismengruppen,",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-1-006",
+   "passageId": "rp-bio-seki-p002",
+   "topicCode": "TF 1",
+   "title": "ordnen Lebewesen an Hand anatomischer oder physiologischer Merkmale taxonomisch ein.",
+   "description": "ordnen Lebewesen an Hand anatomischer oder physiologischer Merkmale taxonomisch ein.",
+   "sourceText": "ordnen Lebewesen an Hand anatomischer oder physiologischer Merkmale taxonomisch ein.",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-1-007",
+   "passageId": "rp-bio-seki-p003",
+   "topicCode": "TF 1",
+   "title": "Lebewesen haben charakteristische Kennzeichen.",
+   "description": "Lebewesen haben charakteristische Kennzeichen.",
+   "sourceText": "Lebewesen haben charakteristische Kennzeichen.",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-1-008",
+   "passageId": "rp-bio-seki-p003",
+   "topicCode": "TF 1",
+   "title": "Lebewesen unterscheiden sich in anatomischen und physiologischen Merkmalen, die zur taxonomischen …",
+   "description": "Lebewesen unterscheiden sich in anatomischen und physiologischen Merkmalen, die zur taxonomischen Einordnung herangezogen werden können.",
+   "sourceText": "Lebewesen unterscheiden sich in anatomischen und physiologischen Merkmalen, die zur taxonomischen Einordnung herangezogen werden können.",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-1-009",
+   "passageId": "rp-bio-seki-p004",
+   "topicCode": "TF 1",
+   "title": "Kennzeichen des Lebendigen, Artenvielfalt (Biodiversität), Systematik: Bakterien, Einzeller, Pilze, …",
+   "description": "Kennzeichen des Lebendigen, Artenvielfalt (Biodiversität), Systematik: Bakterien, Einzeller, Pilze, Pflanzen, Tiere; Tierstämme; Wirbellose, Wirbeltiere; Insekten; Wirbeltierklassen: Fische, Amphibien, Reptilien, Vögel, Säugetiere",
+   "sourceText": "Kennzeichen des Lebendigen, Artenvielfalt (Biodiversität), Systematik: Bakterien, Einzeller, Pilze, Pflanzen, Tiere; Tierstämme; Wirbellose, Wirbeltiere; Insekten; Wirbeltierklassen: Fische, Amphibien, Reptilien, Vögel, Säugetiere",
+   "sourceSpan": "S. 26, TF 1",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 26, TF 1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-001",
+   "passageId": "rp-bio-seki-p005",
+   "topicCode": "TF 2",
+   "title": "Merkmalskombinationen und Mutation sind zufällig. Deren Wirkung über große Zeiträume hinweg führt zur …",
+   "description": "Merkmalskombinationen und Mutation sind zufällig. Deren Wirkung über große Zeiträume hinweg führt zur Vielfalt der Arten.",
+   "sourceText": "Merkmalskombinationen und Mutation sind zufällig. Deren Wirkung über große Zeiträume hinweg führt zur Vielfalt der Arten.",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-002",
+   "passageId": "rp-bio-seki-p005",
+   "topicCode": "TF 2",
+   "title": "Der Evolutionsprozess ist unumkehrbar, ausgestorbene Arten sind unwiderruflich verloren. Evolution ist ein …",
+   "description": "Der Evolutionsprozess ist unumkehrbar, ausgestorbene Arten sind unwiderruflich verloren. Evolution ist ein permanenter und nicht abgeschlossener Prozess.",
+   "sourceText": "Der Evolutionsprozess ist unumkehrbar, ausgestorbene Arten sind unwiderruflich verloren. Evolution ist ein permanenter und nicht abgeschlossener Prozess.",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-003",
+   "passageId": "rp-bio-seki-p006",
+   "topicCode": "TF 2",
+   "title": "vergleichen ausgesuchte anatomische Merkmale (z. B. Pferdehuf, Atmungssysteme), um Entwicklungsreihen zu …",
+   "description": "vergleichen ausgesuchte anatomische Merkmale (z. B. Pferdehuf, Atmungssysteme), um Entwicklungsreihen zu erkennen,",
+   "sourceText": "vergleichen ausgesuchte anatomische Merkmale (z. B. Pferdehuf, Atmungssysteme), um Entwicklungsreihen zu erkennen,",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-004",
+   "passageId": "rp-bio-seki-p006",
+   "topicCode": "TF 2",
+   "title": "erschließen die Chronologie evolutiver Ereignisse durch Anschauungsmodelle, z. B. in Form einer Zeitleine, …",
+   "description": "erschließen die Chronologie evolutiver Ereignisse durch Anschauungsmodelle, z. B. in Form einer Zeitleine, Uhrmodell, Kalendermodell der Evolutionsgeschichte.",
+   "sourceText": "erschließen die Chronologie evolutiver Ereignisse durch Anschauungsmodelle, z. B. in Form einer Zeitleine, Uhrmodell, Kalendermodell der Evolutionsgeschichte.",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-005",
+   "passageId": "rp-bio-seki-p006",
+   "topicCode": "TF 2",
+   "title": "beschreiben Entwicklung mit Hilfe von Stammbäumen,",
+   "description": "beschreiben Entwicklung mit Hilfe von Stammbäumen,",
+   "sourceText": "beschreiben Entwicklung mit Hilfe von Stammbäumen,",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-006",
+   "passageId": "rp-bio-seki-p006",
+   "topicCode": "TF 2",
+   "title": "wenden die Evolutionstheorie auf verschiedene Problemstellungen, z. B. Aussterben oder Entwicklung von …",
+   "description": "wenden die Evolutionstheorie auf verschiedene Problemstellungen, z. B. Aussterben oder Entwicklung von Arten, an.",
+   "sourceText": "wenden die Evolutionstheorie auf verschiedene Problemstellungen, z. B. Aussterben oder Entwicklung von Arten, an.",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-007",
+   "passageId": "rp-bio-seki-p007",
+   "topicCode": "TF 2",
+   "title": "Mutation, Variabilität und Selektion sind Ursachen der Evolution.",
+   "description": "Mutation, Variabilität und Selektion sind Ursachen der Evolution.",
+   "sourceText": "Mutation, Variabilität und Selektion sind Ursachen der Evolution.",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-008",
+   "passageId": "rp-bio-seki-p007",
+   "topicCode": "TF 2",
+   "title": "Durch Mutation und Selektion entwickelten sich aus einfachen Formen im Laufe der Evolution komplexe, hoch …",
+   "description": "Durch Mutation und Selektion entwickelten sich aus einfachen Formen im Laufe der Evolution komplexe, hoch spezialisierte Organismen.",
+   "sourceText": "Durch Mutation und Selektion entwickelten sich aus einfachen Formen im Laufe der Evolution komplexe, hoch spezialisierte Organismen.",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-009",
+   "passageId": "rp-bio-seki-p007",
+   "topicCode": "TF 2",
+   "title": "Durch sexuelle Fortpflanzung wird die Variabilität erhöht.",
+   "description": "Durch sexuelle Fortpflanzung wird die Variabilität erhöht.",
+   "sourceText": "Durch sexuelle Fortpflanzung wird die Variabilität erhöht.",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-010",
+   "passageId": "rp-bio-seki-p007",
+   "topicCode": "TF 2",
+   "title": "Angepasste Organismen haben einen größeren Fortpflanzungserfolg.",
+   "description": "Angepasste Organismen haben einen größeren Fortpflanzungserfolg.",
+   "sourceText": "Angepasste Organismen haben einen größeren Fortpflanzungserfolg.",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-2-011",
+   "passageId": "rp-bio-seki-p008",
+   "topicCode": "TF 2",
+   "title": "Mutation (Veränderbarkeit), Variabilität (Unterschiedlichkeit), Selektion (natürliche Auslese), …",
+   "description": "Mutation (Veränderbarkeit), Variabilität (Unterschiedlichkeit), Selektion (natürliche Auslese), Evolutionstheorie nach Darwin, Stammbaum, Verwandtschaft, Angepasstheit",
+   "sourceText": "Mutation (Veränderbarkeit), Variabilität (Unterschiedlichkeit), Selektion (natürliche Auslese), Evolutionstheorie nach Darwin, Stammbaum, Verwandtschaft, Angepasstheit",
+   "sourceSpan": "S. 28, TF 2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 28, TF 2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-001",
+   "passageId": "rp-bio-seki-p009",
+   "topicCode": "TF 3",
+   "title": "Die Zellen beziehen Energie durch Verbrennung der Nährstoffe, dazu wird Sauerstoff aufgenommen.",
+   "description": "Die Zellen beziehen Energie durch Verbrennung der Nährstoffe, dazu wird Sauerstoff aufgenommen.",
+   "sourceText": "Die Zellen beziehen Energie durch Verbrennung der Nährstoffe, dazu wird Sauerstoff aufgenommen.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-002",
+   "passageId": "rp-bio-seki-p010",
+   "topicCode": "TF 3",
+   "title": "führen exemplarisch Versuche oder Untersuchungen zu physiologischen Fragestellungen durch, z. B. dem …",
+   "description": "führen exemplarisch Versuche oder Untersuchungen zu physiologischen Fragestellungen durch, z. B. dem Zusammenhang von Kohlenstoffdioxidproduktion und Bewegung,",
+   "sourceText": "führen exemplarisch Versuche oder Untersuchungen zu physiologischen Fragestellungen durch, z. B. dem Zusammenhang von Kohlenstoffdioxidproduktion und Bewegung,",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-003",
+   "passageId": "rp-bio-seki-p010",
+   "topicCode": "TF 3",
+   "title": "erschließen den Zusammenhang von Struktur und Funktion, z. B. durch Modelle, Auswertung von Daten, …",
+   "description": "erschließen den Zusammenhang von Struktur und Funktion, z. B. durch Modelle, Auswertung von Daten, Experimente,",
+   "sourceText": "erschließen den Zusammenhang von Struktur und Funktion, z. B. durch Modelle, Auswertung von Daten, Experimente,",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-004",
+   "passageId": "rp-bio-seki-p010",
+   "topicCode": "TF 3",
+   "title": "beschreiben das Herz-Kreislauf- und ein ausgewähltes Organsystem mit Hilfe von Schemazeichnungen,",
+   "description": "beschreiben das Herz-Kreislauf- und ein ausgewähltes Organsystem mit Hilfe von Schemazeichnungen,",
+   "sourceText": "beschreiben das Herz-Kreislauf- und ein ausgewähltes Organsystem mit Hilfe von Schemazeichnungen,",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-005",
+   "passageId": "rp-bio-seki-p010",
+   "topicCode": "TF 3",
+   "title": "stellen Stoffaustausch oder Stoffumwandlung unter Verwendung von Teilchensymbolen oder Formelsprache …",
+   "description": "stellen Stoffaustausch oder Stoffumwandlung unter Verwendung von Teilchensymbolen oder Formelsprache schematisch dar,",
+   "sourceText": "stellen Stoffaustausch oder Stoffumwandlung unter Verwendung von Teilchensymbolen oder Formelsprache schematisch dar,",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-006",
+   "passageId": "rp-bio-seki-p010",
+   "topicCode": "TF 3",
+   "title": "wenden den Zusammenhang von Struktur und Funktion in verschiedenen Problemstellungen an.",
+   "description": "wenden den Zusammenhang von Struktur und Funktion in verschiedenen Problemstellungen an.",
+   "sourceText": "wenden den Zusammenhang von Struktur und Funktion in verschiedenen Problemstellungen an.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-007",
+   "passageId": "rp-bio-seki-p011",
+   "topicCode": "TF 3",
+   "title": "Glucose ist ein Energieträger. Bei der Zellatmung wird Energie frei, die für den Erhalt der Lebensvorgänge …",
+   "description": "Glucose ist ein Energieträger. Bei der Zellatmung wird Energie frei, die für den Erhalt der Lebensvorgänge genutzt wird, unter anderem zum Aufbau von Speicherstoffen, z. B. Fett.",
+   "sourceText": "Glucose ist ein Energieträger. Bei der Zellatmung wird Energie frei, die für den Erhalt der Lebensvorgänge genutzt wird, unter anderem zum Aufbau von Speicherstoffen, z. B. Fett.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-008",
+   "passageId": "rp-bio-seki-p012",
+   "topicCode": "TF 3",
+   "title": "Ein Organismus tauscht mit der Außenwelt Materie und Energie aus.",
+   "description": "Ein Organismus tauscht mit der Außenwelt Materie und Energie aus.",
+   "sourceText": "Ein Organismus tauscht mit der Außenwelt Materie und Energie aus.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-009",
+   "passageId": "rp-bio-seki-p012",
+   "topicCode": "TF 3",
+   "title": "Organismen bestehen aus Organen und Zellen.",
+   "description": "Organismen bestehen aus Organen und Zellen.",
+   "sourceText": "Organismen bestehen aus Organen und Zellen.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-010",
+   "passageId": "rp-bio-seki-p012",
+   "topicCode": "TF 3",
+   "title": "Organe sind Funktionseinheiten von Organismen.",
+   "description": "Organe sind Funktionseinheiten von Organismen.",
+   "sourceText": "Organe sind Funktionseinheiten von Organismen.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-011",
+   "passageId": "rp-bio-seki-p012",
+   "topicCode": "TF 3",
+   "title": "Zellen sind kleinste Einheiten von Organen.",
+   "description": "Zellen sind kleinste Einheiten von Organen.",
+   "sourceText": "Zellen sind kleinste Einheiten von Organen.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-012",
+   "passageId": "rp-bio-seki-p012",
+   "topicCode": "TF 3",
+   "title": "Organismen und Organe sind so gebaut, dass Zellen versorgt werden.",
+   "description": "Organismen und Organe sind so gebaut, dass Zellen versorgt werden.",
+   "sourceText": "Organismen und Organe sind so gebaut, dass Zellen versorgt werden.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-013",
+   "passageId": "rp-bio-seki-p013",
+   "topicCode": "TF 3",
+   "title": "Der Aufbau der Atmungsorgane, des Herz-Kreislauf-Systems und der Verdauungsorgane ist an die jeweiligen …",
+   "description": "Der Aufbau der Atmungsorgane, des Herz-Kreislauf-Systems und der Verdauungsorgane ist an die jeweiligen Funktionen angepasst.",
+   "sourceText": "Der Aufbau der Atmungsorgane, des Herz-Kreislauf-Systems und der Verdauungsorgane ist an die jeweiligen Funktionen angepasst.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-014",
+   "passageId": "rp-bio-seki-p013",
+   "topicCode": "TF 3",
+   "title": "Die große Oberfläche (von Lunge, Dünndarm, Kapillarsystem) ermöglicht die schnelle Aufnahme und Abgabe von …",
+   "description": "Die große Oberfläche (von Lunge, Dünndarm, Kapillarsystem) ermöglicht die schnelle Aufnahme und Abgabe von Stoffen.",
+   "sourceText": "Die große Oberfläche (von Lunge, Dünndarm, Kapillarsystem) ermöglicht die schnelle Aufnahme und Abgabe von Stoffen.",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-3-015",
+   "passageId": "rp-bio-seki-p014",
+   "topicCode": "TF 3",
+   "title": "Organismus und Zelle, Verdauungs- und Atmungsorgane, Atmung, Blutgefäße (Arterien, Venen, Kapillaren), …",
+   "description": "Organismus und Zelle, Verdauungs- und Atmungsorgane, Atmung, Blutgefäße (Arterien, Venen, Kapillaren), Herz, Zellatmung, rotes Blutkörperchen (Erythrozyt), Blutserum, Kohlenstoffdioxid, Sauerstoff, Glucose (Traubenzucker), Stofftransport",
+   "sourceText": "Organismus und Zelle, Verdauungs- und Atmungsorgane, Atmung, Blutgefäße (Arterien, Venen, Kapillaren), Herz, Zellatmung, rotes Blutkörperchen (Erythrozyt), Blutserum, Kohlenstoffdioxid, Sauerstoff, Glucose (Traubenzucker), Stofftransport",
+   "sourceSpan": "S. 30, TF 3",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 30, TF 3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-001",
+   "passageId": "rp-bio-seki-p015",
+   "topicCode": "TF 4",
+   "title": "Naturstoffe sind als nachwachsende Rohstoffe eine Alternative zu fossilen Rohstoffen.",
+   "description": "Naturstoffe sind als nachwachsende Rohstoffe eine Alternative zu fossilen Rohstoffen.",
+   "sourceText": "Naturstoffe sind als nachwachsende Rohstoffe eine Alternative zu fossilen Rohstoffen.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-002",
+   "passageId": "rp-bio-seki-p015",
+   "topicCode": "TF 4",
+   "title": "Die Energie der Sonne wird genutzt, um aus energiearmen (anorganischen) Stoffen energiereiche (organische) …",
+   "description": "Die Energie der Sonne wird genutzt, um aus energiearmen (anorganischen) Stoffen energiereiche (organische) und komplexere Stoffe aufzubauen. Die Fotosynthese findet in den grünen Pflanzenzellen statt.",
+   "sourceText": "Die Energie der Sonne wird genutzt, um aus energiearmen (anorganischen) Stoffen energiereiche (organische) und komplexere Stoffe aufzubauen. Die Fotosynthese findet in den grünen Pflanzenzellen statt.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-003",
+   "passageId": "rp-bio-seki-p015",
+   "topicCode": "TF 4",
+   "title": "Die Pflanze mit ihren Organen ist optimal an ihre Aufgabe angepasst, die fotosynthetisch aktiven Zellen …",
+   "description": "Die Pflanze mit ihren Organen ist optimal an ihre Aufgabe angepasst, die fotosynthetisch aktiven Zellen mit Kohlenstoffdioxid, Wasser, Mineralsalzen und Licht zu versorgen.",
+   "sourceText": "Die Pflanze mit ihren Organen ist optimal an ihre Aufgabe angepasst, die fotosynthetisch aktiven Zellen mit Kohlenstoffdioxid, Wasser, Mineralsalzen und Licht zu versorgen.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-004",
+   "passageId": "rp-bio-seki-p016",
+   "topicCode": "TF 4",
+   "title": "mikroskopieren pflanzliche Zellen/Gewebe,",
+   "description": "mikroskopieren pflanzliche Zellen/Gewebe,",
+   "sourceText": "mikroskopieren pflanzliche Zellen/Gewebe,",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-005",
+   "passageId": "rp-bio-seki-p016",
+   "topicCode": "TF 4",
+   "title": "erschließen den Zusammenhang von Fotosynthese und Energiespeicherung mit Hilfe von Energiediagrammen,",
+   "description": "erschließen den Zusammenhang von Fotosynthese und Energiespeicherung mit Hilfe von Energiediagrammen,",
+   "sourceText": "erschließen den Zusammenhang von Fotosynthese und Energiespeicherung mit Hilfe von Energiediagrammen,",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-006",
+   "passageId": "rp-bio-seki-p016",
+   "topicCode": "TF 4",
+   "title": "experimentieren hypothesengeleitet, werten Versuche aus und stellen Versuchsergebnisse in Protokollen dar,",
+   "description": "experimentieren hypothesengeleitet, werten Versuche aus und stellen Versuchsergebnisse in Protokollen dar,",
+   "sourceText": "experimentieren hypothesengeleitet, werten Versuche aus und stellen Versuchsergebnisse in Protokollen dar,",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-007",
+   "passageId": "rp-bio-seki-p016",
+   "topicCode": "TF 4",
+   "title": "beschreiben die Fotosynthesereaktion mit Teilchensymbolen,",
+   "description": "beschreiben die Fotosynthesereaktion mit Teilchensymbolen,",
+   "sourceText": "beschreiben die Fotosynthesereaktion mit Teilchensymbolen,",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-008",
+   "passageId": "rp-bio-seki-p016",
+   "topicCode": "TF 4",
+   "title": "wenden den Zusammenhang von Struktur und Funktion in Problemstellungen an.",
+   "description": "wenden den Zusammenhang von Struktur und Funktion in Problemstellungen an.",
+   "sourceText": "wenden den Zusammenhang von Struktur und Funktion in Problemstellungen an.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-009",
+   "passageId": "rp-bio-seki-p017",
+   "topicCode": "TF 4",
+   "title": "Pflanzen bauen aus energiearmen, niedermolekularen Stoffen energiereiche und komplexere Stoffe auf. Die …",
+   "description": "Pflanzen bauen aus energiearmen, niedermolekularen Stoffen energiereiche und komplexere Stoffe auf. Die Energie für diese endothermen Reaktionen stammt aus dem Licht.",
+   "sourceText": "Pflanzen bauen aus energiearmen, niedermolekularen Stoffen energiereiche und komplexere Stoffe auf. Die Energie für diese endothermen Reaktionen stammt aus dem Licht.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-010",
+   "passageId": "rp-bio-seki-p018",
+   "topicCode": "TF 4",
+   "title": "Die Pflanze tauscht mit ihrer Außenwelt Materie aus.",
+   "description": "Die Pflanze tauscht mit ihrer Außenwelt Materie aus.",
+   "sourceText": "Die Pflanze tauscht mit ihrer Außenwelt Materie aus.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-011",
+   "passageId": "rp-bio-seki-p018",
+   "topicCode": "TF 4",
+   "title": "Das Laubblatt ist eine Funktionseinheit für die Fotosynthese.",
+   "description": "Das Laubblatt ist eine Funktionseinheit für die Fotosynthese.",
+   "sourceText": "Das Laubblatt ist eine Funktionseinheit für die Fotosynthese.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-012",
+   "passageId": "rp-bio-seki-p018",
+   "topicCode": "TF 4",
+   "title": "Die Pflanzenzelle ist die kleinste Einheit für den Stoffaufbau.",
+   "description": "Die Pflanzenzelle ist die kleinste Einheit für den Stoffaufbau.",
+   "sourceText": "Die Pflanzenzelle ist die kleinste Einheit für den Stoffaufbau.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-013",
+   "passageId": "rp-bio-seki-p019",
+   "topicCode": "TF 4",
+   "title": "Pflanzen und ihre Organe sind an die Wasser- und Lichtverhältnisse angepasst, um größtmögliche …",
+   "description": "Pflanzen und ihre Organe sind an die Wasser- und Lichtverhältnisse angepasst, um größtmögliche Fotosyntheseleistung zu erbringen.",
+   "sourceText": "Pflanzen und ihre Organe sind an die Wasser- und Lichtverhältnisse angepasst, um größtmögliche Fotosyntheseleistung zu erbringen.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-014",
+   "passageId": "rp-bio-seki-p019",
+   "topicCode": "TF 4",
+   "title": "Große Oberflächen ermöglichen die schnelle Aufnahme von Kohlenstoffdioxid, Wasser und Licht.",
+   "description": "Große Oberflächen ermöglichen die schnelle Aufnahme von Kohlenstoffdioxid, Wasser und Licht.",
+   "sourceText": "Große Oberflächen ermöglichen die schnelle Aufnahme von Kohlenstoffdioxid, Wasser und Licht.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-015",
+   "passageId": "rp-bio-seki-p020",
+   "topicCode": "TF 4",
+   "title": "Die Stoffe Kohlenstoffdioxid, Wasser, Glucose sind Verbindungen der Elemente C, H, O. Die Summenformel …",
+   "description": "Die Stoffe Kohlenstoffdioxid, Wasser, Glucose sind Verbindungen der Elemente C, H, O. Die Summenformel zeigt das Atomanzahlverhältnis im Molekül.",
+   "sourceText": "Die Stoffe Kohlenstoffdioxid, Wasser, Glucose sind Verbindungen der Elemente C, H, O. Die Summenformel zeigt das Atomanzahlverhältnis im Molekül.",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-016",
+   "passageId": "rp-bio-seki-p021",
+   "topicCode": "TF 4",
+   "title": "Ökosystem, Organismus und Zelle, Fotosynthese, Chloroplast, Chlorophyll, Produzent, Fotosynthesereaktion …",
+   "description": "Ökosystem, Organismus und Zelle, Fotosynthese, Chloroplast, Chlorophyll, Produzent, Fotosynthesereaktion (Kohlenstoffdioxid, Wasser, Glucose, Sauerstoff), nachwachsender Rohstoff, Energieträger",
+   "sourceText": "Ökosystem, Organismus und Zelle, Fotosynthese, Chloroplast, Chlorophyll, Produzent, Fotosynthesereaktion (Kohlenstoffdioxid, Wasser, Glucose, Sauerstoff), nachwachsender Rohstoff, Energieträger",
+   "sourceSpan": "S. 32, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 32, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-4-017",
+   "passageId": "rp-bio-seki-p022",
+   "topicCode": "TF 4",
+   "title": "Grundlegend ist das Verständnis darüber, dass in der Fotosynthese keine Energie verloren geht. Bei der …",
+   "description": "Grundlegend ist das Verständnis darüber, dass in der Fotosynthese keine Energie verloren geht. Bei der Fotosynthese werden mit Hilfe von Licht energiereiche Stoffe aufgebaut.",
+   "sourceText": "Grundlegend ist das Verständnis darüber, dass in der Fotosynthese keine Energie verloren geht. Bei der Fotosynthese werden mit Hilfe von Licht energiereiche Stoffe aufgebaut.",
+   "sourceSpan": "S. 33, TF 4",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 33, TF 4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-001",
+   "passageId": "rp-bio-seki-p023",
+   "topicCode": "TF 5",
+   "title": "Die Kenntnis über Wechselwirkungen in natürlichen Systemen befähigt die Schülerinnen und Schüler, die …",
+   "description": "Die Kenntnis über Wechselwirkungen in natürlichen Systemen befähigt die Schülerinnen und Schüler, die Folgen menschlichen Handelns für die Umwelt an einem aktuellen Beispiel abzuschätzen.",
+   "sourceText": "Die Kenntnis über Wechselwirkungen in natürlichen Systemen befähigt die Schülerinnen und Schüler, die Folgen menschlichen Handelns für die Umwelt an einem aktuellen Beispiel abzuschätzen.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-003",
+   "passageId": "rp-bio-seki-p023",
+   "topicCode": "TF 5",
+   "title": "Biodiversität fördert die Stabilität von Ökosystemen und ist ein zentrales Anliegen von Naturschutz.",
+   "description": "Biodiversität fördert die Stabilität von Ökosystemen und ist ein zentrales Anliegen von Naturschutz.",
+   "sourceText": "Biodiversität fördert die Stabilität von Ökosystemen und ist ein zentrales Anliegen von Naturschutz.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-004",
+   "passageId": "rp-bio-seki-p024",
+   "topicCode": "TF 5",
+   "title": "erschließen die Komplexität von Ökosystemen mit Hilfe von Modellen,",
+   "description": "erschließen die Komplexität von Ökosystemen mit Hilfe von Modellen,",
+   "sourceText": "erschließen die Komplexität von Ökosystemen mit Hilfe von Modellen,",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-005",
+   "passageId": "rp-bio-seki-p024",
+   "topicCode": "TF 5",
+   "title": "stellen Wechselwirkungen im Ökosystem schematisch dar,",
+   "description": "stellen Wechselwirkungen im Ökosystem schematisch dar,",
+   "sourceText": "stellen Wechselwirkungen im Ökosystem schematisch dar,",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-006",
+   "passageId": "rp-bio-seki-p024",
+   "topicCode": "TF 5",
+   "title": "bilanzieren Stoff- und Energieflüsse, um Auswirkungen des eigenen Handelns abzuschätzen, z. B. …",
+   "description": "bilanzieren Stoff- und Energieflüsse, um Auswirkungen des eigenen Handelns abzuschätzen, z. B. CO2-Fußabdruck, ökologischer Rucksack, virtuelles Wasser,",
+   "sourceText": "bilanzieren Stoff- und Energieflüsse, um Auswirkungen des eigenen Handelns abzuschätzen, z. B. CO2-Fußabdruck, ökologischer Rucksack, virtuelles Wasser,",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-007",
+   "passageId": "rp-bio-seki-p024",
+   "topicCode": "TF 5",
+   "title": "wenden Dimensionen der Nachhaltigkeit (z. B. Drei-Säulen-Modell) an, um (anthropogene) Einflüsse auf …",
+   "description": "wenden Dimensionen der Nachhaltigkeit (z. B. Drei-Säulen-Modell) an, um (anthropogene) Einflüsse auf Ökosysteme zu bewerten.",
+   "sourceText": "wenden Dimensionen der Nachhaltigkeit (z. B. Drei-Säulen-Modell) an, um (anthropogene) Einflüsse auf Ökosysteme zu bewerten.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-008",
+   "passageId": "rp-bio-seki-p025",
+   "topicCode": "TF 5",
+   "title": "Durch die Fotosynthese wird Energie für das Ökosystem nutzbar und in Form von Biomasse von Trophiestufe zu …",
+   "description": "Durch die Fotosynthese wird Energie für das Ökosystem nutzbar und in Form von Biomasse von Trophiestufe zu Trophiestufe übertragen. Dabei geht Energie als Wärme für den Organismus/das Ökosystem verloren.",
+   "sourceText": "Durch die Fotosynthese wird Energie für das Ökosystem nutzbar und in Form von Biomasse von Trophiestufe zu Trophiestufe übertragen. Dabei geht Energie als Wärme für den Organismus/das Ökosystem verloren.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-009",
+   "passageId": "rp-bio-seki-p026",
+   "topicCode": "TF 5",
+   "title": "Ökosysteme sind offene Systeme, in denen Organismen untereinander und mit abiotischen Faktoren in …",
+   "description": "Ökosysteme sind offene Systeme, in denen Organismen untereinander und mit abiotischen Faktoren in Wechselwirkung stehen.",
+   "sourceText": "Ökosysteme sind offene Systeme, in denen Organismen untereinander und mit abiotischen Faktoren in Wechselwirkung stehen.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-010",
+   "passageId": "rp-bio-seki-p026",
+   "topicCode": "TF 5",
+   "title": "Ökosysteme reagieren auf Störung mit Selbstregulation. Dadurch verändert sich das System.",
+   "description": "Ökosysteme reagieren auf Störung mit Selbstregulation. Dadurch verändert sich das System.",
+   "sourceText": "Ökosysteme reagieren auf Störung mit Selbstregulation. Dadurch verändert sich das System.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-011",
+   "passageId": "rp-bio-seki-p026",
+   "topicCode": "TF 5",
+   "title": "Ein Ökosystem ist gegenüber Störungen umso stabiler, je mehr Arten in Wechselwirkung stehen.",
+   "description": "Ein Ökosystem ist gegenüber Störungen umso stabiler, je mehr Arten in Wechselwirkung stehen.",
+   "sourceText": "Ein Ökosystem ist gegenüber Störungen umso stabiler, je mehr Arten in Wechselwirkung stehen.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-012",
+   "passageId": "rp-bio-seki-p027",
+   "topicCode": "TF 5",
+   "title": "Lebensräume sind sich entwickelnde Systeme.",
+   "description": "Lebensräume sind sich entwickelnde Systeme.",
+   "sourceText": "Lebensräume sind sich entwickelnde Systeme.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-013",
+   "passageId": "rp-bio-seki-p027",
+   "topicCode": "TF 5",
+   "title": "Menschliche Einflüsse können zu unumkehrbaren Veränderungen von Ökosystemen führen.",
+   "description": "Menschliche Einflüsse können zu unumkehrbaren Veränderungen von Ökosystemen führen.",
+   "sourceText": "Menschliche Einflüsse können zu unumkehrbaren Veränderungen von Ökosystemen führen.",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-5-014",
+   "passageId": "rp-bio-seki-p028",
+   "topicCode": "TF 5",
+   "title": "Umweltfaktoren, Produzenten/Konsumenten/Destruenten, Stoffkreislauf, Energiefluss, Nachhaltigkeit, …",
+   "description": "Umweltfaktoren, Produzenten/Konsumenten/Destruenten, Stoffkreislauf, Energiefluss, Nachhaltigkeit, Ökosystem, Artenvielfalt",
+   "sourceText": "Umweltfaktoren, Produzenten/Konsumenten/Destruenten, Stoffkreislauf, Energiefluss, Nachhaltigkeit, Ökosystem, Artenvielfalt",
+   "sourceSpan": "S. 34, TF 5",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 34, TF 5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-001",
+   "passageId": "rp-bio-seki-p029",
+   "topicCode": "TF 6",
+   "title": "Ein weiteres zentrales Anliegen ist die wachsende Verantwortlichkeit der Jugendlichen gegenüber sich …",
+   "description": "Ein weiteres zentrales Anliegen ist die wachsende Verantwortlichkeit der Jugendlichen gegenüber sich selbst und anderen, dazu gehören Toleranz und sexuelle Selbstbestimmtheit.",
+   "sourceText": "Ein weiteres zentrales Anliegen ist die wachsende Verantwortlichkeit der Jugendlichen gegenüber sich selbst und anderen, dazu gehören Toleranz und sexuelle Selbstbestimmtheit.",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-002",
+   "passageId": "rp-bio-seki-p029",
+   "topicCode": "TF 6",
+   "title": "Das Verständnis von Gehirnentwicklung, hormoneller Regulation und körperlichen Veränderungen erklärt die …",
+   "description": "Das Verständnis von Gehirnentwicklung, hormoneller Regulation und körperlichen Veränderungen erklärt die Pubertät als wichtige Übergangsphase zum Erwachsen werden.",
+   "sourceText": "Das Verständnis von Gehirnentwicklung, hormoneller Regulation und körperlichen Veränderungen erklärt die Pubertät als wichtige Übergangsphase zum Erwachsen werden.",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-003",
+   "passageId": "rp-bio-seki-p030",
+   "topicCode": "TF 6",
+   "title": "recherchieren fragengeleitet in verschiedenen Quellen über hormonelle Einflüsse auf verschiedene Organe,",
+   "description": "recherchieren fragengeleitet in verschiedenen Quellen über hormonelle Einflüsse auf verschiedene Organe,",
+   "sourceText": "recherchieren fragengeleitet in verschiedenen Quellen über hormonelle Einflüsse auf verschiedene Organe,",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-004",
+   "passageId": "rp-bio-seki-p030",
+   "topicCode": "TF 6",
+   "title": "wenden beim Sprechen über Sexualität Fachsprache (statt der Alltagssprache) an,",
+   "description": "wenden beim Sprechen über Sexualität Fachsprache (statt der Alltagssprache) an,",
+   "sourceText": "wenden beim Sprechen über Sexualität Fachsprache (statt der Alltagssprache) an,",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-005",
+   "passageId": "rp-bio-seki-p030",
+   "topicCode": "TF 6",
+   "title": "wenden biologisches Wissen an, um verantwortliches Handeln abzuleiten (z. B. zur Körperpflege, …",
+   "description": "wenden biologisches Wissen an, um verantwortliches Handeln abzuleiten (z. B. zur Körperpflege, Verhütungsmethoden, Verhalten in der Schwangerschaft).",
+   "sourceText": "wenden biologisches Wissen an, um verantwortliches Handeln abzuleiten (z. B. zur Körperpflege, Verhütungsmethoden, Verhalten in der Schwangerschaft).",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-006",
+   "passageId": "rp-bio-seki-p031",
+   "topicCode": "TF 6",
+   "title": "Innerhalb des Organismus werden Informationen zwischen den Organen ausgetauscht.",
+   "description": "Innerhalb des Organismus werden Informationen zwischen den Organen ausgetauscht.",
+   "sourceText": "Innerhalb des Organismus werden Informationen zwischen den Organen ausgetauscht.",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-007",
+   "passageId": "rp-bio-seki-p031",
+   "topicCode": "TF 6",
+   "title": "Verhalten und Körpervorgänge werden durch Hypophysen- und Geschlechtshormone bewirkt.",
+   "description": "Verhalten und Körpervorgänge werden durch Hypophysen- und Geschlechtshormone bewirkt.",
+   "sourceText": "Verhalten und Körpervorgänge werden durch Hypophysen- und Geschlechtshormone bewirkt.",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-008",
+   "passageId": "rp-bio-seki-p032",
+   "topicCode": "TF 6",
+   "title": "Höhere Organismen durchlaufen eine Entwicklung (Ontogenese), die mit der Befruchtung der Eizelle beginnt.",
+   "description": "Höhere Organismen durchlaufen eine Entwicklung (Ontogenese), die mit der Befruchtung der Eizelle beginnt.",
+   "sourceText": "Höhere Organismen durchlaufen eine Entwicklung (Ontogenese), die mit der Befruchtung der Eizelle beginnt.",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-009",
+   "passageId": "rp-bio-seki-p032",
+   "topicCode": "TF 6",
+   "title": "Die Entwicklung wird über endogene und exogene Faktoren gesteuert.",
+   "description": "Die Entwicklung wird über endogene und exogene Faktoren gesteuert.",
+   "sourceText": "Die Entwicklung wird über endogene und exogene Faktoren gesteuert.",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-6-010",
+   "passageId": "rp-bio-seki-p033",
+   "topicCode": "TF 6",
+   "title": "Geschlechtsmerkmale, Hypophyse, Sexualhormone, Keimdrüsen, Keimzellen, Ovulation, Spermienbildung, …",
+   "description": "Geschlechtsmerkmale, Hypophyse, Sexualhormone, Keimdrüsen, Keimzellen, Ovulation, Spermienbildung, Befruchtung und Einnistung, menstrualer Zyklus, Pubertät, Geschlechtsverkehr, Homosexualität",
+   "sourceText": "Geschlechtsmerkmale, Hypophyse, Sexualhormone, Keimdrüsen, Keimzellen, Ovulation, Spermienbildung, Befruchtung und Einnistung, menstrualer Zyklus, Pubertät, Geschlechtsverkehr, Homosexualität",
+   "sourceSpan": "S. 36, TF 6",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 36, TF 6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-001",
+   "passageId": "rp-bio-seki-p034",
+   "topicCode": "TF 7",
+   "title": "Sinneserfahrungen sind subjektiv und manipulierbar.",
+   "description": "Sinneserfahrungen sind subjektiv und manipulierbar.",
+   "sourceText": "Sinneserfahrungen sind subjektiv und manipulierbar.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-002",
+   "passageId": "rp-bio-seki-p034",
+   "topicCode": "TF 7",
+   "title": "In der exemplarischen Auseinandersetzung mit einem Sinnesorgan wird der Informationsweg von der …",
+   "description": "In der exemplarischen Auseinandersetzung mit einem Sinnesorgan wird der Informationsweg von der Reizaufnahme im Sinnesorgan, der Codierung und Erregungsleitung bis zur Verrechnung und Speicherung im Gehirn verfolgt.",
+   "sourceText": "In der exemplarischen Auseinandersetzung mit einem Sinnesorgan wird der Informationsweg von der Reizaufnahme im Sinnesorgan, der Codierung und Erregungsleitung bis zur Verrechnung und Speicherung im Gehirn verfolgt.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-003",
+   "passageId": "rp-bio-seki-p034",
+   "topicCode": "TF 7",
+   "title": "Drogen wirken an Synapsen und beeinflussen Körperfunktionen oder verändern Sinneseindrücke.",
+   "description": "Drogen wirken an Synapsen und beeinflussen Körperfunktionen oder verändern Sinneseindrücke.",
+   "sourceText": "Drogen wirken an Synapsen und beeinflussen Körperfunktionen oder verändern Sinneseindrücke.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-004",
+   "passageId": "rp-bio-seki-p035",
+   "topicCode": "TF 7",
+   "title": "führen Versuche zur Funktion eines Sinnesorgans durch und werten sie aus,",
+   "description": "führen Versuche zur Funktion eines Sinnesorgans durch und werten sie aus,",
+   "sourceText": "führen Versuche zur Funktion eines Sinnesorgans durch und werten sie aus,",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-005",
+   "passageId": "rp-bio-seki-p035",
+   "topicCode": "TF 7",
+   "title": "erschließen den Zusammenhang von Struktur und Funktion eines Sinnesorgans und des Neurons durch Modelle …",
+   "description": "erschließen den Zusammenhang von Struktur und Funktion eines Sinnesorgans und des Neurons durch Modelle oder Modellexperimente,",
+   "sourceText": "erschließen den Zusammenhang von Struktur und Funktion eines Sinnesorgans und des Neurons durch Modelle oder Modellexperimente,",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-006",
+   "passageId": "rp-bio-seki-p035",
+   "topicCode": "TF 7",
+   "title": "wenden das Schlüssel-Schloss-Prinzip zur Erklärung der Informationsübertragung an Synapsen in …",
+   "description": "wenden das Schlüssel-Schloss-Prinzip zur Erklärung der Informationsübertragung an Synapsen in verschiedenen Problemstellungen (z. B. Synapsengifte, Drogen) an.",
+   "sourceText": "wenden das Schlüssel-Schloss-Prinzip zur Erklärung der Informationsübertragung an Synapsen in verschiedenen Problemstellungen (z. B. Synapsengifte, Drogen) an.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-007",
+   "passageId": "rp-bio-seki-p036",
+   "topicCode": "TF 7",
+   "title": "Informationen werden aufgenommen, verarbeitet und bewirken eine Reaktion des Organismus, z. B. Reflex.",
+   "description": "Informationen werden aufgenommen, verarbeitet und bewirken eine Reaktion des Organismus, z. B. Reflex.",
+   "sourceText": "Informationen werden aufgenommen, verarbeitet und bewirken eine Reaktion des Organismus, z. B. Reflex.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-008",
+   "passageId": "rp-bio-seki-p036",
+   "topicCode": "TF 7",
+   "title": "Die biologische Informationsverarbeitung ist dem EVA-Prinzip der Informationstechnik analog.",
+   "description": "Die biologische Informationsverarbeitung ist dem EVA-Prinzip der Informationstechnik analog.",
+   "sourceText": "Die biologische Informationsverarbeitung ist dem EVA-Prinzip der Informationstechnik analog.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-009",
+   "passageId": "rp-bio-seki-p036",
+   "topicCode": "TF 7",
+   "title": "Drogen greifen in das System (Organismus, Zelle) als Störung ein, das System reagiert mit Gegenmaßnahmen.",
+   "description": "Drogen greifen in das System (Organismus, Zelle) als Störung ein, das System reagiert mit Gegenmaßnahmen.",
+   "sourceText": "Drogen greifen in das System (Organismus, Zelle) als Störung ein, das System reagiert mit Gegenmaßnahmen.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-010",
+   "passageId": "rp-bio-seki-p037",
+   "topicCode": "TF 7",
+   "title": "Reizaufnehmende Strukturen haben Eigenschaften, um mit einem spezifischen Reiz in Wechselwirkung zu …",
+   "description": "Reizaufnehmende Strukturen haben Eigenschaften, um mit einem spezifischen Reiz in Wechselwirkung zu treten, z. B. Farbstoff in Lichtsinneszellen, Membran in Hörorganen, Rezeptoren auf Riechsinneszellen (...).",
+   "sourceText": "Reizaufnehmende Strukturen haben Eigenschaften, um mit einem spezifischen Reiz in Wechselwirkung zu treten, z. B. Farbstoff in Lichtsinneszellen, Membran in Hörorganen, Rezeptoren auf Riechsinneszellen (...).",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-011",
+   "passageId": "rp-bio-seki-p037",
+   "topicCode": "TF 7",
+   "title": "Neuronen sind an die Informationsaufnahme, Codierung und Informationsweiterleitung angepasst.",
+   "description": "Neuronen sind an die Informationsaufnahme, Codierung und Informationsweiterleitung angepasst.",
+   "sourceText": "Neuronen sind an die Informationsaufnahme, Codierung und Informationsweiterleitung angepasst.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-012",
+   "passageId": "rp-bio-seki-p037",
+   "topicCode": "TF 7",
+   "title": "Ein Modell für die Informationsweiterleitung an chemischen Synapsen ist das Schlüssel-Schloss-Prinzip.",
+   "description": "Ein Modell für die Informationsweiterleitung an chemischen Synapsen ist das Schlüssel-Schloss-Prinzip.",
+   "sourceText": "Ein Modell für die Informationsweiterleitung an chemischen Synapsen ist das Schlüssel-Schloss-Prinzip.",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-7-013",
+   "passageId": "rp-bio-seki-p038",
+   "topicCode": "TF 7",
+   "title": "Reiz, Erregungsleitung, Sinneszelle, Nervenzelle, chemische Synapse, Zentrales Nervensystem, Gehirn, …",
+   "description": "Reiz, Erregungsleitung, Sinneszelle, Nervenzelle, chemische Synapse, Zentrales Nervensystem, Gehirn, neuronales Netz, Schlüssel-Schloss-Prinzip, Drogen",
+   "sourceText": "Reiz, Erregungsleitung, Sinneszelle, Nervenzelle, chemische Synapse, Zentrales Nervensystem, Gehirn, neuronales Netz, Schlüssel-Schloss-Prinzip, Drogen",
+   "sourceSpan": "S. 38, TF 7",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 38, TF 7",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-001",
+   "passageId": "rp-bio-seki-p039",
+   "topicCode": "TF 8",
+   "title": "Ein Ungleichgewicht von Bewegung und Ernährung kann Ursache von Erkrankungen sein.",
+   "description": "Ein Ungleichgewicht von Bewegung und Ernährung kann Ursache von Erkrankungen sein.",
+   "sourceText": "Ein Ungleichgewicht von Bewegung und Ernährung kann Ursache von Erkrankungen sein.",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-002",
+   "passageId": "rp-bio-seki-p039",
+   "topicCode": "TF 8",
+   "title": "Der Einfluss von Training und Ernährung auf Ausdauer, Kraft, Schnelligkeit und Beweglichkeit wird über …",
+   "description": "Der Einfluss von Training und Ernährung auf Ausdauer, Kraft, Schnelligkeit und Beweglichkeit wird über strukturelle Veränderungen des Muskels erklärt.",
+   "sourceText": "Der Einfluss von Training und Ernährung auf Ausdauer, Kraft, Schnelligkeit und Beweglichkeit wird über strukturelle Veränderungen des Muskels erklärt.",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-003",
+   "passageId": "rp-bio-seki-p040",
+   "topicCode": "TF 8",
+   "title": "stellen Energiefluss in der Muskelzelle schematisch/modellhaft dar,",
+   "description": "stellen Energiefluss in der Muskelzelle schematisch/modellhaft dar,",
+   "sourceText": "stellen Energiefluss in der Muskelzelle schematisch/modellhaft dar,",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-004",
+   "passageId": "rp-bio-seki-p040",
+   "topicCode": "TF 8",
+   "title": "erstellen Energiebilanzen, z. B. in Zusammenhang mit dem Körpergewicht,",
+   "description": "erstellen Energiebilanzen, z. B. in Zusammenhang mit dem Körpergewicht,",
+   "sourceText": "erstellen Energiebilanzen, z. B. in Zusammenhang mit dem Körpergewicht,",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-005",
+   "passageId": "rp-bio-seki-p040",
+   "topicCode": "TF 8",
+   "title": "wenden Wissen über Muskelaufbau und Zellatmung an, um Leistungssteigerung durch Ernährung und Training zu …",
+   "description": "wenden Wissen über Muskelaufbau und Zellatmung an, um Leistungssteigerung durch Ernährung und Training zu erklären,",
+   "sourceText": "wenden Wissen über Muskelaufbau und Zellatmung an, um Leistungssteigerung durch Ernährung und Training zu erklären,",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-006",
+   "passageId": "rp-bio-seki-p040",
+   "topicCode": "TF 8",
+   "title": "bewerten Bewegungs- und Ernährungsgewohnheiten mit Blick auf die Gesunderhaltung des eigenen Körpers.",
+   "description": "bewerten Bewegungs- und Ernährungsgewohnheiten mit Blick auf die Gesunderhaltung des eigenen Körpers.",
+   "sourceText": "bewerten Bewegungs- und Ernährungsgewohnheiten mit Blick auf die Gesunderhaltung des eigenen Körpers.",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-007",
+   "passageId": "rp-bio-seki-p041",
+   "topicCode": "TF 8",
+   "title": "Die Zellen verfügen über einen mobilen und regenerierbaren Energiespeicher, das ATP.",
+   "description": "Die Zellen verfügen über einen mobilen und regenerierbaren Energiespeicher, das ATP.",
+   "sourceText": "Die Zellen verfügen über einen mobilen und regenerierbaren Energiespeicher, das ATP.",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-008",
+   "passageId": "rp-bio-seki-p041",
+   "topicCode": "TF 8",
+   "title": "Die Energie für die Herstellung von ATP stammt aus der Zellatmung.",
+   "description": "Die Energie für die Herstellung von ATP stammt aus der Zellatmung.",
+   "sourceText": "Die Energie für die Herstellung von ATP stammt aus der Zellatmung.",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-009",
+   "passageId": "rp-bio-seki-p041",
+   "topicCode": "TF 8",
+   "title": "Wird mehr Energie durch Nahrung zugeführt als für die Lebensprozesse benötigt wird, werden Fettdepots als …",
+   "description": "Wird mehr Energie durch Nahrung zugeführt als für die Lebensprozesse benötigt wird, werden Fettdepots als Energiespeicher angelegt.",
+   "sourceText": "Wird mehr Energie durch Nahrung zugeführt als für die Lebensprozesse benötigt wird, werden Fettdepots als Energiespeicher angelegt.",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-010",
+   "passageId": "rp-bio-seki-p042",
+   "topicCode": "TF 8",
+   "title": "Die Muskelzelle (Muskelfaser) ist die kleinste Funktionseinheit für die Bewegung.",
+   "description": "Die Muskelzelle (Muskelfaser) ist die kleinste Funktionseinheit für die Bewegung.",
+   "sourceText": "Die Muskelzelle (Muskelfaser) ist die kleinste Funktionseinheit für die Bewegung.",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-011",
+   "passageId": "rp-bio-seki-p042",
+   "topicCode": "TF 8",
+   "title": "Der Aufbau des Muskels wird durch die Kontraktionsfunktion und die Notwendigkeit der Versorgung mit …",
+   "description": "Der Aufbau des Muskels wird durch die Kontraktionsfunktion und die Notwendigkeit der Versorgung mit Nährstoffen und Sauerstoff bedingt.",
+   "sourceText": "Der Aufbau des Muskels wird durch die Kontraktionsfunktion und die Notwendigkeit der Versorgung mit Nährstoffen und Sauerstoff bedingt.",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-8-012",
+   "passageId": "rp-bio-seki-p043",
+   "topicCode": "TF 8",
+   "title": "Energieträger, Energieerhaltung, Energiebilanz, Zellatmung, ATP (im Sinne eines „aufladbaren, mobilen …",
+   "description": "Energieträger, Energieerhaltung, Energiebilanz, Zellatmung, ATP (im Sinne eines „aufladbaren, mobilen Energieträgers“), Muskel, Muskelkontraktion",
+   "sourceText": "Energieträger, Energieerhaltung, Energiebilanz, Zellatmung, ATP (im Sinne eines „aufladbaren, mobilen Energieträgers“), Muskel, Muskelkontraktion",
+   "sourceSpan": "S. 40, TF 8",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 40, TF 8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-001",
+   "passageId": "rp-bio-seki-p044",
+   "topicCode": "TF 9",
+   "title": "Leitfragen des Themenfeldes sind: Wie man sich und andere vor Infektionskrankheiten schützen kann, wie die …",
+   "description": "Leitfragen des Themenfeldes sind: Wie man sich und andere vor Infektionskrankheiten schützen kann, wie die Selbstheilung des Körpers funktioniert und wie Infektionskrankheiten erkannt und behandelt werden.",
+   "sourceText": "Leitfragen des Themenfeldes sind: Wie man sich und andere vor Infektionskrankheiten schützen kann, wie die Selbstheilung des Körpers funktioniert und wie Infektionskrankheiten erkannt und behandelt werden.",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-002",
+   "passageId": "rp-bio-seki-p044",
+   "topicCode": "TF 9",
+   "title": "Weiterhin ist der Zusammenhang von Sexualverhalten und sexuell übertragbaren Infektionen (STI, z. B. HIV) …",
+   "description": "Weiterhin ist der Zusammenhang von Sexualverhalten und sexuell übertragbaren Infektionen (STI, z. B. HIV) geeignet, um Sexualität als Querschnittsthema wieder aufzugreifen.",
+   "sourceText": "Weiterhin ist der Zusammenhang von Sexualverhalten und sexuell übertragbaren Infektionen (STI, z. B. HIV) geeignet, um Sexualität als Querschnittsthema wieder aufzugreifen.",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-003",
+   "passageId": "rp-bio-seki-p044",
+   "topicCode": "TF 9",
+   "title": "Der Zusammenhang von Stress und Infektionsrisiko zeigt erneut die Regulationsfähigkeit des Organismus und …",
+   "description": "Der Zusammenhang von Stress und Infektionsrisiko zeigt erneut die Regulationsfähigkeit des Organismus und seine Anpassungsleistung.",
+   "sourceText": "Der Zusammenhang von Stress und Infektionsrisiko zeigt erneut die Regulationsfähigkeit des Organismus und seine Anpassungsleistung.",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-004",
+   "passageId": "rp-bio-seki-p045",
+   "topicCode": "TF 9",
+   "title": "verwenden Modelle zur Erklärung der Immunantwort als Ergebnis interzellulärer Kommunikation,",
+   "description": "verwenden Modelle zur Erklärung der Immunantwort als Ergebnis interzellulärer Kommunikation,",
+   "sourceText": "verwenden Modelle zur Erklärung der Immunantwort als Ergebnis interzellulärer Kommunikation,",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-005",
+   "passageId": "rp-bio-seki-p045",
+   "topicCode": "TF 9",
+   "title": "recherchieren fragengeleitet oder hypothesengeleitet zu verschiedenen Erregertypen,",
+   "description": "recherchieren fragengeleitet oder hypothesengeleitet zu verschiedenen Erregertypen,",
+   "sourceText": "recherchieren fragengeleitet oder hypothesengeleitet zu verschiedenen Erregertypen,",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-006",
+   "passageId": "rp-bio-seki-p045",
+   "topicCode": "TF 9",
+   "title": "beurteilen Maßnahmen gegen Infektionskrankheiten unter Anwendung von Fachwissen,",
+   "description": "beurteilen Maßnahmen gegen Infektionskrankheiten unter Anwendung von Fachwissen,",
+   "sourceText": "beurteilen Maßnahmen gegen Infektionskrankheiten unter Anwendung von Fachwissen,",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-007",
+   "passageId": "rp-bio-seki-p045",
+   "topicCode": "TF 9",
+   "title": "bewerten Standpunkte zur Impfung gegen Infektionskrankheiten.",
+   "description": "bewerten Standpunkte zur Impfung gegen Infektionskrankheiten.",
+   "sourceText": "bewerten Standpunkte zur Impfung gegen Infektionskrankheiten.",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-008",
+   "passageId": "rp-bio-seki-p046",
+   "topicCode": "TF 9",
+   "title": "Krankheitserreger überwinden die Systemgrenze des Organismus. Dies verursacht Störungen und veranlasst das …",
+   "description": "Krankheitserreger überwinden die Systemgrenze des Organismus. Dies verursacht Störungen und veranlasst das Immunsystem, Regulationsmaßnahmen einzuleiten. Dazu werden Informationen zwischen den Zellen ausgetauscht.",
+   "sourceText": "Krankheitserreger überwinden die Systemgrenze des Organismus. Dies verursacht Störungen und veranlasst das Immunsystem, Regulationsmaßnahmen einzuleiten. Dazu werden Informationen zwischen den Zellen ausgetauscht.",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-009",
+   "passageId": "rp-bio-seki-p047",
+   "topicCode": "TF 9",
+   "title": "Immunzellen erkennen Krankheitserreger, senden Botschaften und wehren Erreger ab.",
+   "description": "Immunzellen erkennen Krankheitserreger, senden Botschaften und wehren Erreger ab.",
+   "sourceText": "Immunzellen erkennen Krankheitserreger, senden Botschaften und wehren Erreger ab.",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-010",
+   "passageId": "rp-bio-seki-p047",
+   "topicCode": "TF 9",
+   "title": "Das Schlüssel-Schloss-Prinzip erklärt modellhaft die Kommunikation auf molekularer Ebene und die …",
+   "description": "Das Schlüssel-Schloss-Prinzip erklärt modellhaft die Kommunikation auf molekularer Ebene und die Wirkungsweise der Antikörper.",
+   "sourceText": "Das Schlüssel-Schloss-Prinzip erklärt modellhaft die Kommunikation auf molekularer Ebene und die Wirkungsweise der Antikörper.",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-9-011",
+   "passageId": "rp-bio-seki-p048",
+   "topicCode": "TF 9",
+   "title": "Erreger (Virus, Bakterium, Parasit), Knochenmark, Immunzellen, Immunreaktion, Antigen, Antikörper, …",
+   "description": "Erreger (Virus, Bakterium, Parasit), Knochenmark, Immunzellen, Immunreaktion, Antigen, Antikörper, Antibiotikum und Resistenz, aktive und passive Immunisierung, Immunität",
+   "sourceText": "Erreger (Virus, Bakterium, Parasit), Knochenmark, Immunzellen, Immunreaktion, Antigen, Antikörper, Antibiotikum und Resistenz, aktive und passive Immunisierung, Immunität",
+   "sourceSpan": "S. 42, TF 9",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 42, TF 9",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-001",
+   "passageId": "rp-bio-seki-p049",
+   "topicCode": "TF 10",
+   "title": "Individualität entsteht in der wechselseitigen Beeinflussung von Genen und Umwelt.",
+   "description": "Individualität entsteht in der wechselseitigen Beeinflussung von Genen und Umwelt.",
+   "sourceText": "Individualität entsteht in der wechselseitigen Beeinflussung von Genen und Umwelt.",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-002",
+   "passageId": "rp-bio-seki-p049",
+   "topicCode": "TF 10",
+   "title": "Das pädagogische Anliegen des Themenfeldes ist es, die eigene Individualität zu reflektieren und Akzeptanz …",
+   "description": "Das pädagogische Anliegen des Themenfeldes ist es, die eigene Individualität zu reflektieren und Akzeptanz für die eigene und die Individualität anderer zu schaffen.",
+   "sourceText": "Das pädagogische Anliegen des Themenfeldes ist es, die eigene Individualität zu reflektieren und Akzeptanz für die eigene und die Individualität anderer zu schaffen.",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-003",
+   "passageId": "rp-bio-seki-p050",
+   "topicCode": "TF 10",
+   "title": "wenden einfache Modelle an, um den Weg vom Gen zum Merkmal zu erklären,",
+   "description": "wenden einfache Modelle an, um den Weg vom Gen zum Merkmal zu erklären,",
+   "sourceText": "wenden einfache Modelle an, um den Weg vom Gen zum Merkmal zu erklären,",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-004",
+   "passageId": "rp-bio-seki-p050",
+   "topicCode": "TF 10",
+   "title": "erschließen die Ursachen der Individualität durch modellhafte Darstellung von Meiose und Befruchtung,",
+   "description": "erschließen die Ursachen der Individualität durch modellhafte Darstellung von Meiose und Befruchtung,",
+   "sourceText": "erschließen die Ursachen der Individualität durch modellhafte Darstellung von Meiose und Befruchtung,",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-005",
+   "passageId": "rp-bio-seki-p050",
+   "topicCode": "TF 10",
+   "title": "beschreiben Individualität auf verschiedenen Organisationsebenen,",
+   "description": "beschreiben Individualität auf verschiedenen Organisationsebenen,",
+   "sourceText": "beschreiben Individualität auf verschiedenen Organisationsebenen,",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-006",
+   "passageId": "rp-bio-seki-p050",
+   "topicCode": "TF 10",
+   "title": "nutzen kombinatorische Methoden (Kreuzungsschemata), um Wahrscheinlichkeit für Geno- und Phänotypen …",
+   "description": "nutzen kombinatorische Methoden (Kreuzungsschemata), um Wahrscheinlichkeit für Geno- und Phänotypen vorauszusagen.",
+   "sourceText": "nutzen kombinatorische Methoden (Kreuzungsschemata), um Wahrscheinlichkeit für Geno- und Phänotypen vorauszusagen.",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-007",
+   "passageId": "rp-bio-seki-p051",
+   "topicCode": "TF 10",
+   "title": "Das Individuum entsteht aus der Zygote durch Zellteilung. Die Ontogenese verläuft in definierten Phasen.",
+   "description": "Das Individuum entsteht aus der Zygote durch Zellteilung. Die Ontogenese verläuft in definierten Phasen.",
+   "sourceText": "Das Individuum entsteht aus der Zygote durch Zellteilung. Die Ontogenese verläuft in definierten Phasen.",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-008",
+   "passageId": "rp-bio-seki-p051",
+   "topicCode": "TF 10",
+   "title": "Individualität entsteht durch Sexualität (Meiose und Befruchtung). Die Neukombination von Genen führt zu …",
+   "description": "Individualität entsteht durch Sexualität (Meiose und Befruchtung). Die Neukombination von Genen führt zu neuen Eigenschaften.",
+   "sourceText": "Individualität entsteht durch Sexualität (Meiose und Befruchtung). Die Neukombination von Genen führt zu neuen Eigenschaften.",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-009",
+   "passageId": "rp-bio-seki-p052",
+   "topicCode": "TF 10",
+   "title": "Das Chromosom ist die Transportform der DNA. Bei der Verteilung der mütterlichen und väterlichen …",
+   "description": "Das Chromosom ist die Transportform der DNA. Bei der Verteilung der mütterlichen und väterlichen Chromosomen während der Meiose entstehen neue Kombinationen.",
+   "sourceText": "Das Chromosom ist die Transportform der DNA. Bei der Verteilung der mütterlichen und väterlichen Chromosomen während der Meiose entstehen neue Kombinationen.",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-010",
+   "passageId": "rp-bio-seki-p053",
+   "topicCode": "TF 10",
+   "title": "Komplementäre Basenpaare bilden die molekularen Funktionseinheiten, sowohl für die Replikationsfunktion …",
+   "description": "Komplementäre Basenpaare bilden die molekularen Funktionseinheiten, sowohl für die Replikationsfunktion als auch für die Übersetzungsfunktion (Transkription und Translation) der DNA.",
+   "sourceText": "Komplementäre Basenpaare bilden die molekularen Funktionseinheiten, sowohl für die Replikationsfunktion als auch für die Übersetzungsfunktion (Transkription und Translation) der DNA.",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-011",
+   "passageId": "rp-bio-seki-p054",
+   "topicCode": "TF 10",
+   "title": "Keimzelle, Zygote (befruchtete Eizelle), Befruchtung, Meiose (Keimzellbildung), Genotyp, Phänotyp, DNA, …",
+   "description": "Keimzelle, Zygote (befruchtete Eizelle), Befruchtung, Meiose (Keimzellbildung), Genotyp, Phänotyp, DNA, Gen-Protein-Merkmal, genetische Vielfalt",
+   "sourceText": "Keimzelle, Zygote (befruchtete Eizelle), Befruchtung, Meiose (Keimzellbildung), Genotyp, Phänotyp, DNA, Gen-Protein-Merkmal, genetische Vielfalt",
+   "sourceSpan": "S. 44, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 44, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-10-012",
+   "passageId": "rp-bio-seki-p055",
+   "topicCode": "TF 10",
+   "title": "Genetische Untersuchungen (Schwangerschaftsvorsorgeuntersuchung, Vaterschaftstest, ...) sind Teil des …",
+   "description": "Genetische Untersuchungen (Schwangerschaftsvorsorgeuntersuchung, Vaterschaftstest, ...) sind Teil des Alltags oder öffentlicher Diskussion. Das Themenfeld soll mindestens dazu befähigen, der Diskussion fachlich korrekt zu folgen.",
+   "sourceText": "Genetische Untersuchungen (Schwangerschaftsvorsorgeuntersuchung, Vaterschaftstest, ...) sind Teil des Alltags oder öffentlicher Diskussion. Das Themenfeld soll mindestens dazu befähigen, der Diskussion fachlich korrekt zu folgen.",
+   "sourceSpan": "S. 45, TF 10",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 45, TF 10",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-001",
+   "passageId": "rp-bio-seki-p056",
+   "topicCode": "TF 11",
+   "title": "In Abgrenzung zum Oberstufenunterricht liegt der Schwerpunkt auf einem Grundverständnis und dem Überblick …",
+   "description": "In Abgrenzung zum Oberstufenunterricht liegt der Schwerpunkt auf einem Grundverständnis und dem Überblick über biotechnologische Methoden, z. B. Isolierung und Vervielfältigung von DNA, nicht aber auf der Vertiefung molekularbiologischer Einzelheiten.",
+   "sourceText": "In Abgrenzung zum Oberstufenunterricht liegt der Schwerpunkt auf einem Grundverständnis und dem Überblick über biotechnologische Methoden, z. B. Isolierung und Vervielfältigung von DNA, nicht aber auf der Vertiefung molekularbiologischer Einzelheiten.",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-002",
+   "passageId": "rp-bio-seki-p056",
+   "topicCode": "TF 11",
+   "title": "Der Unterricht bietet Raum, einen Überblick über die Forschungsbereiche der Biowissenschaften zu schaffen …",
+   "description": "Der Unterricht bietet Raum, einen Überblick über die Forschungsbereiche der Biowissenschaften zu schaffen und Berufsfelder kennenzulernen, in denen Biowissenschaften eine Rolle spielen.",
+   "sourceText": "Der Unterricht bietet Raum, einen Überblick über die Forschungsbereiche der Biowissenschaften zu schaffen und Berufsfelder kennenzulernen, in denen Biowissenschaften eine Rolle spielen.",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-003",
+   "passageId": "rp-bio-seki-p057",
+   "topicCode": "TF 11",
+   "title": "nutzen einschlägige Fachbegriffe zur gezielten Recherche,",
+   "description": "nutzen einschlägige Fachbegriffe zur gezielten Recherche,",
+   "sourceText": "nutzen einschlägige Fachbegriffe zur gezielten Recherche,",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-004",
+   "passageId": "rp-bio-seki-p057",
+   "topicCode": "TF 11",
+   "title": "stellen Rechercheergebnisse einem Publikum adressatengerecht und in strukturierter sprachlicher …",
+   "description": "stellen Rechercheergebnisse einem Publikum adressatengerecht und in strukturierter sprachlicher Darstellung vor,",
+   "sourceText": "stellen Rechercheergebnisse einem Publikum adressatengerecht und in strukturierter sprachlicher Darstellung vor,",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-005",
+   "passageId": "rp-bio-seki-p057",
+   "topicCode": "TF 11",
+   "title": "argumentieren zu Chancen und Risiken biotechnologischer Anwendungen, z. B. Reproduktionsmedizin, …",
+   "description": "argumentieren zu Chancen und Risiken biotechnologischer Anwendungen, z. B. Reproduktionsmedizin, Gentechnik, Gendiagnostik,",
+   "sourceText": "argumentieren zu Chancen und Risiken biotechnologischer Anwendungen, z. B. Reproduktionsmedizin, Gentechnik, Gendiagnostik,",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-006",
+   "passageId": "rp-bio-seki-p057",
+   "topicCode": "TF 11",
+   "title": "wenden biologisches Fachwissen an, um Technologien zu erklären oder zu beurteilen.",
+   "description": "wenden biologisches Fachwissen an, um Technologien zu erklären oder zu beurteilen.",
+   "sourceText": "wenden biologisches Fachwissen an, um Technologien zu erklären oder zu beurteilen.",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-007",
+   "passageId": "rp-bio-seki-p058",
+   "topicCode": "TF 11",
+   "title": "Gentechnik lässt sich als gesteuerte Mutation interpretieren.",
+   "description": "Gentechnik lässt sich als gesteuerte Mutation interpretieren.",
+   "sourceText": "Gentechnik lässt sich als gesteuerte Mutation interpretieren.",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-008",
+   "passageId": "rp-bio-seki-p058",
+   "topicCode": "TF 11",
+   "title": "Biotechnologische Verfahren greifen in die Evolution ein.",
+   "description": "Biotechnologische Verfahren greifen in die Evolution ein.",
+   "sourceText": "Biotechnologische Verfahren greifen in die Evolution ein.",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-009",
+   "passageId": "rp-bio-seki-p059",
+   "topicCode": "TF 11",
+   "title": "Die DNA ist Träger der genetischen Information, die durch die Basenfolge codiert ist. Wird die Basenfolge …",
+   "description": "Die DNA ist Träger der genetischen Information, die durch die Basenfolge codiert ist. Wird die Basenfolge verändert, verändern sich bestimmte Eigenschaften im Organismus.",
+   "sourceText": "Die DNA ist Träger der genetischen Information, die durch die Basenfolge codiert ist. Wird die Basenfolge verändert, verändern sich bestimmte Eigenschaften im Organismus.",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-010",
+   "passageId": "rp-bio-seki-p059",
+   "topicCode": "TF 11",
+   "title": "Der genetische Code ist universell.",
+   "description": "Der genetische Code ist universell.",
+   "sourceText": "Der genetische Code ist universell.",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-11-011",
+   "passageId": "rp-bio-seki-p059",
+   "topicCode": "TF 11",
+   "title": "Gene lassen sich durch Marker identifizieren, die sich gemäß dem Schlüssel-Schloss-Prinzip an die DNA binden.",
+   "description": "Gene lassen sich durch Marker identifizieren, die sich gemäß dem Schlüssel-Schloss-Prinzip an die DNA binden.",
+   "sourceText": "Gene lassen sich durch Marker identifizieren, die sich gemäß dem Schlüssel-Schloss-Prinzip an die DNA binden.",
+   "sourceSpan": "S. 46, TF 11",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 46, TF 11",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-001",
+   "passageId": "rp-bio-seki-p060",
+   "topicCode": "TF 12",
+   "title": "Mit Hilfe der Evolutionsgeschichte können menschliche Verhaltensweisen erklärt werden.",
+   "description": "Mit Hilfe der Evolutionsgeschichte können menschliche Verhaltensweisen erklärt werden.",
+   "sourceText": "Mit Hilfe der Evolutionsgeschichte können menschliche Verhaltensweisen erklärt werden.",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-002",
+   "passageId": "rp-bio-seki-p060",
+   "topicCode": "TF 12",
+   "title": "Der Einsatz von Technik und Technologie verändert die Umwelt des Menschen, somit wird der Mensch selbst …",
+   "description": "Der Einsatz von Technik und Technologie verändert die Umwelt des Menschen, somit wird der Mensch selbst zum Evolutionsfaktor für sich und andere Lebewesen.",
+   "sourceText": "Der Einsatz von Technik und Technologie verändert die Umwelt des Menschen, somit wird der Mensch selbst zum Evolutionsfaktor für sich und andere Lebewesen.",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-003",
+   "passageId": "rp-bio-seki-p060",
+   "topicCode": "TF 12",
+   "title": "Ziel ist es, menschliches Handeln auf mögliche Folgen für die Zukunft zu bedenken und daraus Konsequenzen …",
+   "description": "Ziel ist es, menschliches Handeln auf mögliche Folgen für die Zukunft zu bedenken und daraus Konsequenzen abzuleiten.",
+   "sourceText": "Ziel ist es, menschliches Handeln auf mögliche Folgen für die Zukunft zu bedenken und daraus Konsequenzen abzuleiten.",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-004",
+   "passageId": "rp-bio-seki-p061",
+   "topicCode": "TF 12",
+   "title": "werten Daten zur Anatomie, Genetik oder Immunbiologie aus, um Verwandtschaftsbeziehungen zu erkennen,",
+   "description": "werten Daten zur Anatomie, Genetik oder Immunbiologie aus, um Verwandtschaftsbeziehungen zu erkennen,",
+   "sourceText": "werten Daten zur Anatomie, Genetik oder Immunbiologie aus, um Verwandtschaftsbeziehungen zu erkennen,",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-005",
+   "passageId": "rp-bio-seki-p061",
+   "topicCode": "TF 12",
+   "title": "wenden Wissen über die Abstammung des Menschen an, um ausgewählte Verhaltensweisen des Menschen, z. B. …",
+   "description": "wenden Wissen über die Abstammung des Menschen an, um ausgewählte Verhaltensweisen des Menschen, z. B. Stressreaktion, zu erklären,",
+   "sourceText": "wenden Wissen über die Abstammung des Menschen an, um ausgewählte Verhaltensweisen des Menschen, z. B. Stressreaktion, zu erklären,",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-006",
+   "passageId": "rp-bio-seki-p061",
+   "topicCode": "TF 12",
+   "title": "beschreiben Einflüsse der kulturellen Evolution (technische und medizinische Errungenschaften) auf die …",
+   "description": "beschreiben Einflüsse der kulturellen Evolution (technische und medizinische Errungenschaften) auf die Entwicklung der Menschheit und der Biosphäre.",
+   "sourceText": "beschreiben Einflüsse der kulturellen Evolution (technische und medizinische Errungenschaften) auf die Entwicklung der Menschheit und der Biosphäre.",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-007",
+   "passageId": "rp-bio-seki-p062",
+   "topicCode": "TF 12",
+   "title": "Verhalten und Anatomie des Menschen sind das Ergebnis von Evolution.",
+   "description": "Verhalten und Anatomie des Menschen sind das Ergebnis von Evolution.",
+   "sourceText": "Verhalten und Anatomie des Menschen sind das Ergebnis von Evolution.",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-008",
+   "passageId": "rp-bio-seki-p062",
+   "topicCode": "TF 12",
+   "title": "Das Evolutionsprinzip lässt sich auf die kulturelle Evolution des Menschen übertragen.",
+   "description": "Das Evolutionsprinzip lässt sich auf die kulturelle Evolution des Menschen übertragen.",
+   "sourceText": "Das Evolutionsprinzip lässt sich auf die kulturelle Evolution des Menschen übertragen.",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-009",
+   "passageId": "rp-bio-seki-p062",
+   "topicCode": "TF 12",
+   "title": "Kulturelle und biologische Evolution beeinflussen sich.",
+   "description": "Kulturelle und biologische Evolution beeinflussen sich.",
+   "sourceText": "Kulturelle und biologische Evolution beeinflussen sich.",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-tf-12-010",
+   "passageId": "rp-bio-seki-p063",
+   "topicCode": "TF 12",
+   "title": "Menschliches Handeln wirkt auf die Biosphäre, dadurch werden komplexe Veränderungen in Gang gesetzt.",
+   "description": "Menschliches Handeln wirkt auf die Biosphäre, dadurch werden komplexe Veränderungen in Gang gesetzt.",
+   "sourceText": "Menschliches Handeln wirkt auf die Biosphäre, dadurch werden komplexe Veränderungen in Gang gesetzt.",
+   "sourceSpan": "S. 48, TF 12",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 48, TF 12",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-005",
+   "passageId": "rp-bio-seki-p064",
+   "topicCode": "5.2.2",
+   "title": "Lebende Systeme nehmen Energie aus ihrer Umgebung auf, speichern sie und geben sie wieder ab. Energie kann …",
+   "description": "Lebende Systeme nehmen Energie aus ihrer Umgebung auf, speichern sie und geben sie wieder ab. Energie kann nicht neu entstehen oder vernichtet werden.",
+   "sourceText": "Lebende Systeme nehmen Energie aus ihrer Umgebung auf, speichern sie und geben sie wieder ab. Energie kann nicht neu entstehen oder vernichtet werden.",
+   "sourceSpan": "S. 155, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 155, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-006",
+   "passageId": "rp-bio-seki-p064",
+   "topicCode": "5.2.2",
+   "title": "Energieträger sind Nährstoffe und Licht.",
+   "description": "Energieträger sind Nährstoffe und Licht.",
+   "sourceText": "Energieträger sind Nährstoffe und Licht.",
+   "sourceSpan": "S. 155, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 155, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-007",
+   "passageId": "rp-bio-seki-p064",
+   "topicCode": "5.2.2",
+   "title": "In der Fotosynthese wird Energie von Licht auf Materie übertragen, dabei entsteht Glucose. Bei …",
+   "description": "In der Fotosynthese wird Energie von Licht auf Materie übertragen, dabei entsteht Glucose. Bei Stoffwechselprozessen in lebenden Systemen findet eine permanente Energieübertragung statt. Lebende Systeme geben Energie an die Umgebung ab, dies wird als Erwärmung deutlich.",
+   "sourceText": "In der Fotosynthese wird Energie von Licht auf Materie übertragen, dabei entsteht Glucose. Bei Stoffwechselprozessen in lebenden Systemen findet eine permanente Energieübertragung statt. Lebende Systeme geben Energie an die Umgebung ab, dies wird als Erwärmung deutlich.",
+   "sourceSpan": "S. 155, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 155, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-008",
+   "passageId": "rp-bio-seki-p064",
+   "topicCode": "5.2.2",
+   "title": "Innerhalb der Trophiestufen geht ein Teil der Energie als Wärme für das System verloren.",
+   "description": "Innerhalb der Trophiestufen geht ein Teil der Energie als Wärme für das System verloren.",
+   "sourceText": "Innerhalb der Trophiestufen geht ein Teil der Energie als Wärme für das System verloren.",
+   "sourceSpan": "S. 155, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 155, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-009",
+   "passageId": "rp-bio-seki-p064",
+   "topicCode": "5.2.2",
+   "title": "Energiebilanzen für die Herstellung und Bereitstellung von Nahrungsmitteln oder Werkstoffen sind je nach …",
+   "description": "Energiebilanzen für die Herstellung und Bereitstellung von Nahrungsmitteln oder Werkstoffen sind je nach Verfahren verschieden.",
+   "sourceText": "Energiebilanzen für die Herstellung und Bereitstellung von Nahrungsmitteln oder Werkstoffen sind je nach Verfahren verschieden.",
+   "sourceSpan": "S. 155, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 155, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-013",
+   "passageId": "rp-bio-seki-p065",
+   "topicCode": "5.2.2",
+   "title": "Leben ist auf verschiedenen Systemebenen (Organismen, Organe, Zellen und Ökosysteme) organisiert.",
+   "description": "Leben ist auf verschiedenen Systemebenen (Organismen, Organe, Zellen und Ökosysteme) organisiert.",
+   "sourceText": "Leben ist auf verschiedenen Systemebenen (Organismen, Organe, Zellen und Ökosysteme) organisiert.",
+   "sourceSpan": "S. 156, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 156, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-014",
+   "passageId": "rp-bio-seki-p065",
+   "topicCode": "5.2.2",
+   "title": "Lebewesen besitzen Funktionseinheiten, zwischen denen Materie, Energie und Informationen ausgetauscht …",
+   "description": "Lebewesen besitzen Funktionseinheiten, zwischen denen Materie, Energie und Informationen ausgetauscht werden. Das kleinste Kompartiment, das alle Kennzeichen des Lebendigen trägt, ist die Zelle.",
+   "sourceText": "Lebewesen besitzen Funktionseinheiten, zwischen denen Materie, Energie und Informationen ausgetauscht werden. Das kleinste Kompartiment, das alle Kennzeichen des Lebendigen trägt, ist die Zelle.",
+   "sourceSpan": "S. 156, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 156, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-015",
+   "passageId": "rp-bio-seki-p065",
+   "topicCode": "5.2.2",
+   "title": "Ökosysteme, Organismen oder Zellen befinden sich in einem dynamischen Gleichgewicht, wenn von außen keine …",
+   "description": "Ökosysteme, Organismen oder Zellen befinden sich in einem dynamischen Gleichgewicht, wenn von außen keine Veränderung wahrnehmbar ist.",
+   "sourceText": "Ökosysteme, Organismen oder Zellen befinden sich in einem dynamischen Gleichgewicht, wenn von außen keine Veränderung wahrnehmbar ist.",
+   "sourceSpan": "S. 156, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 156, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-016",
+   "passageId": "rp-bio-seki-p065",
+   "topicCode": "5.2.2",
+   "title": "Lebende Systeme haben die Fähigkeit zur Regulation. Der Organismus besitzt Kompartimente zum Messen, …",
+   "description": "Lebende Systeme haben die Fähigkeit zur Regulation. Der Organismus besitzt Kompartimente zum Messen, Regeln und Steuern.",
+   "sourceText": "Lebende Systeme haben die Fähigkeit zur Regulation. Der Organismus besitzt Kompartimente zum Messen, Regeln und Steuern.",
+   "sourceSpan": "S. 156, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 156, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-020",
+   "passageId": "rp-bio-seki-p065",
+   "topicCode": "5.2.2",
+   "title": "Konzentrationsgefälle sind Antrieb für Stoffaustausch.",
+   "description": "Konzentrationsgefälle sind Antrieb für Stoffaustausch.",
+   "sourceText": "Konzentrationsgefälle sind Antrieb für Stoffaustausch.",
+   "sourceSpan": "S. 157, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 157, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-021",
+   "passageId": "rp-bio-seki-p065",
+   "topicCode": "5.2.2",
+   "title": "Lebewesen verfügen über Mechanismen, um Stoffströme oder Energieströme zu beeinflussen.",
+   "description": "Lebewesen verfügen über Mechanismen, um Stoffströme oder Energieströme zu beeinflussen.",
+   "sourceText": "Lebewesen verfügen über Mechanismen, um Stoffströme oder Energieströme zu beeinflussen.",
+   "sourceSpan": "S. 157, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 157, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-025",
+   "passageId": "rp-bio-seki-p066",
+   "topicCode": "5.2.2",
+   "title": "Die Eigenschaften der lebenswichtigen Stoffe (Wasser, Atemgase, Mineralstoffe, Nährstoffe, Fette, ...) …",
+   "description": "Die Eigenschaften der lebenswichtigen Stoffe (Wasser, Atemgase, Mineralstoffe, Nährstoffe, Fette, ...) schaffen Lebensbedingungen, an die Lebewesen angepasst sind.",
+   "sourceText": "Die Eigenschaften der lebenswichtigen Stoffe (Wasser, Atemgase, Mineralstoffe, Nährstoffe, Fette, ...) schaffen Lebensbedingungen, an die Lebewesen angepasst sind.",
+   "sourceSpan": "S. 157, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 157, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-026",
+   "passageId": "rp-bio-seki-p066",
+   "topicCode": "5.2.2",
+   "title": "Die Bewegung von Teilchen ist Voraussetzung für Diffusion und Osmose und somit von zentraler Bedeutung für …",
+   "description": "Die Bewegung von Teilchen ist Voraussetzung für Diffusion und Osmose und somit von zentraler Bedeutung für die Aufnahme und Abgabe von Stoffen.",
+   "sourceText": "Die Bewegung von Teilchen ist Voraussetzung für Diffusion und Osmose und somit von zentraler Bedeutung für die Aufnahme und Abgabe von Stoffen.",
+   "sourceSpan": "S. 157, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 157, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-027",
+   "passageId": "rp-bio-seki-p066",
+   "topicCode": "5.2.2",
+   "title": "Stoffwechselreaktionen werden durch Wechselwirkung zwischen Eiweißen und deren Substraten gesteuert.",
+   "description": "Stoffwechselreaktionen werden durch Wechselwirkung zwischen Eiweißen und deren Substraten gesteuert.",
+   "sourceText": "Stoffwechselreaktionen werden durch Wechselwirkung zwischen Eiweißen und deren Substraten gesteuert.",
+   "sourceSpan": "S. 157, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 157, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-030",
+   "passageId": "rp-bio-seki-p066",
+   "topicCode": "5.2.2",
+   "title": "Lebewesen bestehen aus verschiedenen Stoffen, die das Element Kohlenstoff enthalten. Aus den Elementen …",
+   "description": "Lebewesen bestehen aus verschiedenen Stoffen, die das Element Kohlenstoff enthalten. Aus den Elementen COHNSP wird Biomasse aufgebaut. Die Anordnung von Molekülbausteinen in Proteinen oder Nukleinsäuren bestimmt deren Funktionen.",
+   "sourceText": "Lebewesen bestehen aus verschiedenen Stoffen, die das Element Kohlenstoff enthalten. Aus den Elementen COHNSP wird Biomasse aufgebaut. Die Anordnung von Molekülbausteinen in Proteinen oder Nukleinsäuren bestimmt deren Funktionen.",
+   "sourceSpan": "S. 157, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 157, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-033",
+   "passageId": "rp-bio-seki-p067",
+   "topicCode": "5.2.2",
+   "title": "In Ökosystemen, Organismen und Zellen findet Stoffumwandlung statt. Die Stoffumwandlung basiert auf …",
+   "description": "In Ökosystemen, Organismen und Zellen findet Stoffumwandlung statt. Die Stoffumwandlung basiert auf einzelnen Stoffwechselreaktionen.",
+   "sourceText": "In Ökosystemen, Organismen und Zellen findet Stoffumwandlung statt. Die Stoffumwandlung basiert auf einzelnen Stoffwechselreaktionen.",
+   "sourceSpan": "S. 158, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 158, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-034",
+   "passageId": "rp-bio-seki-p067",
+   "topicCode": "5.2.2",
+   "title": "Kohlenstoffverbindungen lassen sich durch verschiedene Formeln und Symbole beschreiben. Die Symbolik dient …",
+   "description": "Kohlenstoffverbindungen lassen sich durch verschiedene Formeln und Symbole beschreiben. Die Symbolik dient der Erklärung von Stoffwechselreaktionen.",
+   "sourceText": "Kohlenstoffverbindungen lassen sich durch verschiedene Formeln und Symbole beschreiben. Die Symbolik dient der Erklärung von Stoffwechselreaktionen.",
+   "sourceSpan": "S. 158, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 158, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-036",
+   "passageId": "rp-bio-seki-p067",
+   "topicCode": "5.2.2",
+   "title": "In Ökosystemen, Organismen oder Zellen finden je nach Umweltfaktoren andere Stoffwechselreaktionen statt.",
+   "description": "In Ökosystemen, Organismen oder Zellen finden je nach Umweltfaktoren andere Stoffwechselreaktionen statt.",
+   "sourceText": "In Ökosystemen, Organismen oder Zellen finden je nach Umweltfaktoren andere Stoffwechselreaktionen statt.",
+   "sourceSpan": "S. 159, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 159, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-037",
+   "passageId": "rp-bio-seki-p067",
+   "topicCode": "5.2.2",
+   "title": "Fließgleichgewichte in Ökosystemen sind das Ergebnis umkehrbarer Prozesse.",
+   "description": "Fließgleichgewichte in Ökosystemen sind das Ergebnis umkehrbarer Prozesse.",
+   "sourceText": "Fließgleichgewichte in Ökosystemen sind das Ergebnis umkehrbarer Prozesse.",
+   "sourceSpan": "S. 159, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 159, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-038",
+   "passageId": "rp-bio-seki-p067",
+   "topicCode": "5.2.2",
+   "title": "Beim Aufbau von Biomasse wird genauso viel Masse gebraucht wie beim Abbau wieder frei gesetzt wird.",
+   "description": "Beim Aufbau von Biomasse wird genauso viel Masse gebraucht wie beim Abbau wieder frei gesetzt wird.",
+   "sourceText": "Beim Aufbau von Biomasse wird genauso viel Masse gebraucht wie beim Abbau wieder frei gesetzt wird.",
+   "sourceSpan": "S. 159, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 159, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-039",
+   "passageId": "rp-bio-seki-p067",
+   "topicCode": "5.2.2",
+   "title": "Die Übertragung von Phosphatresten verändert den Energieinhalt von Biomolekülen.",
+   "description": "Die Übertragung von Phosphatresten verändert den Energieinhalt von Biomolekülen.",
+   "sourceText": "Die Übertragung von Phosphatresten verändert den Energieinhalt von Biomolekülen.",
+   "sourceSpan": "S. 159, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 159, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-040",
+   "passageId": "rp-bio-seki-p067",
+   "topicCode": "5.2.2",
+   "title": "Neue Stoffe, die bei Stoffwechselreaktionen entstehen, enthalten die Atome der Edukte in einer veränderten …",
+   "description": "Neue Stoffe, die bei Stoffwechselreaktionen entstehen, enthalten die Atome der Edukte in einer veränderten Zusammensetzung.",
+   "sourceText": "Neue Stoffe, die bei Stoffwechselreaktionen entstehen, enthalten die Atome der Edukte in einer veränderten Zusammensetzung.",
+   "sourceSpan": "S. 159, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 159, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-046",
+   "passageId": "rp-bio-seki-p068",
+   "topicCode": "5.2.2",
+   "title": "An eine Funktion angepasste Strukturen finden sich auf der Ebene von Organen, Zellen und Molekülen. …",
+   "description": "An eine Funktion angepasste Strukturen finden sich auf der Ebene von Organen, Zellen und Molekülen. Lebenswichtige Funktionen sind unter anderem der Austausch von Stoffen, Energie und Informationen mit der Umgebung.",
+   "sourceText": "An eine Funktion angepasste Strukturen finden sich auf der Ebene von Organen, Zellen und Molekülen. Lebenswichtige Funktionen sind unter anderem der Austausch von Stoffen, Energie und Informationen mit der Umgebung.",
+   "sourceSpan": "S. 160, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 160, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-049",
+   "passageId": "rp-bio-seki-p069",
+   "topicCode": "5.2.2",
+   "title": "Lebende Systeme entwickeln und verändern sich in einem fortwährenden Prozess. Die stammesgeschichtliche …",
+   "description": "Lebende Systeme entwickeln und verändern sich in einem fortwährenden Prozess. Die stammesgeschichtliche Entwicklung von Lebewesen nennt man Evolution, die Individualentwicklung Ontogenese.",
+   "sourceText": "Lebende Systeme entwickeln und verändern sich in einem fortwährenden Prozess. Die stammesgeschichtliche Entwicklung von Lebewesen nennt man Evolution, die Individualentwicklung Ontogenese.",
+   "sourceSpan": "S. 161, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 161, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-050",
+   "passageId": "rp-bio-seki-p069",
+   "topicCode": "5.2.2",
+   "title": "Die Evolution von Lebewesen oder die Entwicklung von Ökosystemen ist unumkehrbar.",
+   "description": "Die Evolution von Lebewesen oder die Entwicklung von Ökosystemen ist unumkehrbar.",
+   "sourceText": "Die Evolution von Lebewesen oder die Entwicklung von Ökosystemen ist unumkehrbar.",
+   "sourceSpan": "S. 161, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 161, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-051",
+   "passageId": "rp-bio-seki-p069",
+   "topicCode": "5.2.2",
+   "title": "Voraussetzung für die Evolution ist die Variabilität von Lebewesen. Selektionsfaktoren beeinflussen die …",
+   "description": "Voraussetzung für die Evolution ist die Variabilität von Lebewesen. Selektionsfaktoren beeinflussen die Fitness von Lebewesen. Die besser angepassten Lebewesen haben den größeren Fortpflanzungserfolg.",
+   "sourceText": "Voraussetzung für die Evolution ist die Variabilität von Lebewesen. Selektionsfaktoren beeinflussen die Fitness von Lebewesen. Die besser angepassten Lebewesen haben den größeren Fortpflanzungserfolg.",
+   "sourceSpan": "S. 161, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 161, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-052",
+   "passageId": "rp-bio-seki-p069",
+   "topicCode": "5.2.2",
+   "title": "Veränderung entsteht durch Mutation oder Neukombination von Erbanlagen. Dies ist Voraussetzung für …",
+   "description": "Veränderung entsteht durch Mutation oder Neukombination von Erbanlagen. Dies ist Voraussetzung für Individualität und Vielfalt innerhalb von Populationen.",
+   "sourceText": "Veränderung entsteht durch Mutation oder Neukombination von Erbanlagen. Dies ist Voraussetzung für Individualität und Vielfalt innerhalb von Populationen.",
+   "sourceSpan": "S. 161, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 161, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-055",
+   "passageId": "rp-bio-seki-p069",
+   "topicCode": "5.2.2",
+   "title": "Im Laufe der Evolution treten neue Formen scheinbar übergangslos und sprunghaft auf.",
+   "description": "Im Laufe der Evolution treten neue Formen scheinbar übergangslos und sprunghaft auf.",
+   "sourceText": "Im Laufe der Evolution treten neue Formen scheinbar übergangslos und sprunghaft auf.",
+   "sourceSpan": "S. 162, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 162, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "rp-seki-5-2-2-056",
+   "passageId": "rp-bio-seki-p069",
+   "topicCode": "5.2.2",
+   "title": "Ökosysteme können auf Veränderungen sprunghaft mit neuen Systemeigenschaften reagieren. Umweltfaktoren, …",
+   "description": "Ökosysteme können auf Veränderungen sprunghaft mit neuen Systemeigenschaften reagieren. Umweltfaktoren, die diese Veränderungen hervorrufen, sind z. B. Klimafaktoren.",
+   "sourceText": "Ökosysteme können auf Veränderungen sprunghaft mit neuen Systemeigenschaften reagieren. Umweltfaktoren, die diese Veränderungen hervorrufen, sind z. B. Klimafaktoren.",
+   "sourceSpan": "S. 162, 5.2.2",
+   "sourceRef": "Lehrplan Naturwissenschaftliche Fächer Biologie, Chemie, Physik Klassenstufen 7-10 Rheinland-Pfalz 2014, S. 162, 5.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  }
+ ]
+}

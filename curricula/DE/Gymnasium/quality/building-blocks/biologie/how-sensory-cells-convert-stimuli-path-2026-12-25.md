@@ -5,6 +5,7 @@ Path:
 - Goal 1: walkable. TRPV1 and capsaicin, graded receptor potential, primary and secondary cells are taught before use. +6 and +17 mV are correct.
 - Goal 2: walkable. Transduction, frequency coding, time windows and sensory adaptation are prepared. 30, 60, 40 and 80 Hz and 800 and 400 ms are correct.
 - Models only, no experiment. German and English agree. Both images fit and give away no result of the task.
+- Prior knowledge: The action-potential goal asks to explain how an action potential arises at the axon membrane and why information is coded by the frequency of equal-sized action potentials; equal peak height and shorter intervals under a stronger stimulus match the block's step from graded receptor potential to frequency; it carries the path.
 
 Closing task:
 - A1: goal 1; transfer to lateral-line hair cell and olfactory cell (+7 and +13 mV correct).

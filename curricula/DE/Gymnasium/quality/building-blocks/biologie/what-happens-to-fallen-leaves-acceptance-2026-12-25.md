@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:6ac008bf3a489893dc799d8965d92fd776dd64185168859c68ff9dcd4be01207
+Edition: sha256:7aaaa785d37cea16ab0ff1018e973c100227584e92a960a1c15c874b93f2310d
 
 Task and rubric: ask for the same. Model solution and indispensable performances match both; German and English agree in content, numbers and scoring.
 

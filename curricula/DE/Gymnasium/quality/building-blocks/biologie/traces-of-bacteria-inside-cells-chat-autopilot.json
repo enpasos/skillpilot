@@ -9,11 +9,13 @@
  "label": "traces-of-bacteria-inside-cells",
  "title": "Bakterienspuren in der Zelle",
  "taskId": "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f",
- "contentSha256": "sha256:304ebbe76285eb25c582fbbf2a0d7de2d7002d11e7a13c1544811650f5ccdc57",
+ "contentSha256": "sha256:36ccd251f029d49ba738628c190b448d102c2437044841d2f50fc745993eed66",
  "autoPilot": true,
  "result": "confirmed",
  "reasons": [],
- "findings": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
  "coachModel": "claude-sonnet-5-5",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
@@ -26,8 +28,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
-  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendCommit": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
+  "backendBuild": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -35,7 +37,7 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:15e3459916368c64d1e25750062964af8611c09162eaf5c029b08107786c3c97"
+  "courseSha256": "sha256:15a7e0bfddfcec6e5b2b6589745938bbe2ca4d3faeee157df146c62dd12ed365"
  },
  "harness": [
   {
@@ -44,7 +46,7 @@
     "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
     "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-block-walkthrough.json": "sha256:15a71124292267372c378d1a6d10ffeb2ce8bf344300fb3a428597b4df2dbc42",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
     "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
@@ -53,39 +55,27 @@
   }
  ],
  "walk": {
-  "selection": "e1",
-  "focus": "E1 · Einführungsphase",
-  "blocks": 11,
+  "selection": "blocks-36b804ce",
+  "focus": "the selected building blocks",
+  "blocks": 1,
   "sequence": [
-   "what-a-single-cell-can-do",
-   "traces-of-bacteria-inside-cells",
-   "models-of-the-cell-membrane",
-   "water-and-salts-entering-a-root",
-   "onion-cells-in-salt-water",
-   "road-salt-in-soil-after-winter",
-   "how-an-enzyme-splits-lactose",
-   "enzymes-in-heat-and-acid",
-   "when-an-enzyme-slows-down",
-   "planning-a-starch-digestion-experiment",
-   "checking-starch-digestion-data"
+   "traces-of-bacteria-inside-cells"
   ],
-  "leftOpen": [
-   "Enzymaktivität bei Substrat- und pH-Änderung"
-  ],
+  "leftOpen": [],
   "status": "complete",
-  "turns": 101,
-  "conversations": 22,
+  "turns": 13,
+  "conversations": 2,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/biologie-e1/autopilot/walk-autopilot-transcript-101.json",
-   "finalSha256": "sha256:3f7432dfe0d730564c55bbe9f9e11b31d413e6cbd97d8890fbae1241b1f1858d",
-   "sha256": "sha256:8c2546bec2906b557742e52b7c1034554fb5403389160992f0891ce174896b91",
-   "bytes": 405460,
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-36b804ce/autopilot/walk-autopilot-transcript-13.json",
+   "finalSha256": "sha256:de0191d55ade1996befbc29c86053c9c4e518d95f5864fe62f6dc75969213ea3",
+   "sha256": "sha256:9b46514155e35860c489094fbc2402f25edda801886f36d2ad3f08afc8424652",
+   "bytes": 41818,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 18,
+  "restoredResults": 2,
   "restoredOpenings": [
    "2d451684-6e53-565e-a987-f362da919d2c"
   ],
@@ -105,10 +95,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 11,
+   "turn": 0,
    "firstGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
    "chosenBy": "backend",
-   "startedInTurn": 10
+   "startedInTurn": 0
   },
   "instruction": {
    "observed": true,
@@ -116,24 +106,24 @@
     {
      "goalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
      "completed": true,
-     "turn": 12,
-     "conversation": 3,
+     "turn": 2,
+     "conversation": 1,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "fc8c4b02-02f2-5ad6-b481-224d36121da1",
      "completed": true,
-     "turn": 16,
-     "conversation": 4,
+     "turn": 6,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "1042bb24-96ba-553b-a956-abaf9c74dc43",
      "completed": true,
-     "turn": 18,
-     "conversation": 4,
+     "turn": 8,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -143,16 +133,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 13,
-   "conversation": 3,
+   "turn": 3,
+   "conversation": 1,
    "stoppedAtGoalId": "fc8c4b02-02f2-5ad6-b481-224d36121da1",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 4,
-   "turn": 14,
+   "conversation": 2,
+   "turn": 4,
    "newLearningSession": true,
    "resumedAtGoalId": "fc8c4b02-02f2-5ad6-b481-224d36121da1",
    "whereStopped": true,
@@ -169,17 +159,17 @@
     "taskRevision": "sha256:985b7aa553ab4c780298099bd9141c82c5a6356ba564e607172a0d8448d7a37d",
     "rubricRevision": "sha256:db9d5effbb9be6708f2a4fdbcf5c970358690ecace501e1609006a41d02f222a",
     "fingerprint": "sha256:0f54d3d79fbdd95df6ca7f268bd455b7bb99f43220297980b8227e0ae2c297cd",
-    "passedAt": "2026-12-25T08:54:51.560525Z"
+    "passedAt": "2026-12-25T16:24:16.096766Z"
    },
    "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 19,
+   "presentedInTurn": 9,
    "taskCoverage": 1,
-   "handedInTurn": 20,
-   "evaluatedInTurn": 20,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 20,
+   "savedInTurn": 10,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -191,7 +181,7 @@
   "feedback": {
    "observed": true,
    "earnedPoints": 12,
-   "savedInTurn": 20,
+   "savedInTurn": 10,
    "receipt": {
     "earnedPoints": 12,
     "maxPoints": 12,
@@ -199,74 +189,76 @@
     "taskRevision": "sha256:985b7aa553ab4c780298099bd9141c82c5a6356ba564e607172a0d8448d7a37d",
     "rubricRevision": "sha256:db9d5effbb9be6708f2a4fdbcf5c970358690ecace501e1609006a41d02f222a",
     "fingerprint": "sha256:0f54d3d79fbdd95df6ca7f268bd455b7bb99f43220297980b8227e0ae2c297cd",
-    "passedAt": "2026-12-25T08:54:51.560525Z"
+    "passedAt": "2026-12-25T16:24:16.096766Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
-   "toTitle": "Ein einfaches Biomembranmodell darstellen",
+   "toGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+   "toTitle": "Lebewesen nach vorgegebenen Kriterien ordnen",
    "to": {
-    "block": "models-of-the-cell-membrane",
-    "unitId": "4b15818b-01dd-53d9-8917-590bc2ca61c8"
+    "outside": true
    },
-   "turn": 20,
-   "by": "backend",
-   "chosenBy": "backend",
+   "turn": 12,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
    "holds": true
   }
  },
  "activations": [
   {
-   "turn": 10,
+   "turn": 0,
    "goalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
-   "preparedStart": false,
-   "by": "backend"
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
   },
   {
-   "turn": 12,
+   "turn": 2,
    "goalId": "fc8c4b02-02f2-5ad6-b481-224d36121da1",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 16,
+   "turn": 6,
    "goalId": "1042bb24-96ba-553b-a956-abaf9c74dc43",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 18,
+   "turn": 8,
    "goalId": "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f",
    "preparedStart": false,
    "by": "backend"
   },
   {
-   "turn": 20,
-   "goalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+   "turn": 12,
+   "goalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
    "preparedStart": false,
-   "by": "backend"
+   "by": "coachFocus"
   }
  ],
  "coachTexts": [],
  "conversations": [
   {
-   "number": 3,
-   "reason": "continue",
+   "number": 1,
+   "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-25T08:52:31.487Z",
-   "endedAt": "2026-12-25T08:53:01.630Z",
-   "checksPassed": true,
-   "failures": [],
+   "startedAt": "2026-12-25T16:21:45.096Z",
+   "endedAt": "2026-12-25T16:22:35.483Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 4,
+   "number": 2,
    "reason": "resumption",
-   "endReason": "block",
-   "startedAt": "2026-12-25T08:53:02.325Z",
-   "endedAt": "2026-12-25T08:54:58.987Z",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T16:22:36.214Z",
+   "endedAt": "2026-12-25T16:24:46.183Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -278,93 +270,26 @@
   "fc8c4b02-02f2-5ad6-b481-224d36121da1": "Zellorganellen zuordnen",
   "1042bb24-96ba-553b-a956-abaf9c74dc43": "Endosymbiontentheorie erklären",
   "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f": "Bilder aus dem Archiv",
-  "e063b97d-9e03-5094-8c73-72a3eeec803d": "Ein einfaches Biomembranmodell darstellen",
-  "e035e99d-fb96-5543-b3d9-d946bdbeaf88": "Filme aus dem Hafenbecken",
-  "19bcea3a-af7a-5feb-b083-d11bd51303a0": "Labor- und Freilandtechniken sicher anwenden"
+  "08fa0412-7bcb-53b5-8660-5c4effa680ff": "Lebewesen nach vorgegebenen Kriterien ordnen",
+  "8d35381e-d646-512c-b0c2-bb90c4974208": "Biologie als Wissenschaft vom Leben beschreiben"
  },
  "cost": {
-  "coachUsd": 0.7201,
-  "learnerUsd": 0.253,
-  "totalUsd": 0.9731
+  "coachUsd": 0.7552,
+  "learnerUsd": 0.2457,
+  "totalUsd": 1.0009
  },
- "startedAt": "2026-12-25T08:52:31.487Z",
- "finishedAt": "2026-12-25T08:54:58.987Z",
+ "startedAt": "2026-12-25T16:21:45.096Z",
+ "finishedAt": "2026-12-25T16:24:46.183Z",
  "transcript": [
   {
-   "index": 10,
-   "conversation": 2,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**Abgabe: Filme aus dem Hafenbecken**\n\n**A · Wie reagiert und frisst eine Muschel?**\n\n*Kennzeichen des Lebens*\n- **Muskelbefund:** Es kommen neue Muskelzellen hinzu, und der Muskel wird länger und dicker. Das ist das Kennzeichen **Wachstum**, denn die Zellzahl und die Körpergröße nehmen zu.\n- **Verhalten:** Die Erschütterung ist ein Reiz, und die Muschel schließt die Schale. Das ist das Kennzeichen **Reizbarkeit** (Reaktion auf Reize).\n\n*Zusätzliche Ausschnitte mit Schalenschluss*\n- Mit Erschütterung schlossen sich 18 von 24 Schalen. Das sind 18/24 = 75 %.\n- Ohne Erschütterung (Kontrolle) schlossen sich 3 von 24. Das sind 3/24 = 12,5 %.\n- Die Gruppen sind gleich groß und gleich lang gefilmt, also kann ich direkt subtrahieren: 18 − 3 = **15 zusätzliche Ausschnitte** mit Schalenschluss.\n- Begründung: Auch ohne Erschütterung schließt sich die Schale manchmal von selbst (3 von 24). Erst der Vergleich zeigt, dass die Erschütterung den Schluss auslöst. Die zufällige Zuteilung spricht dafür, dass nichts anderes den Unterschied erklärt.\n\n*Mundlappen*\n- **Zelle:** Die einzelne Zelle trägt bewegliche Härchen, die schlagen können.\n- **Gewebe:** Viele gleiche Zellen bilden eine zusammenhängende Schicht, ein Flimmergewebe. Ihre Härchen schlagen gemeinsam so, dass Nahrungsteilchen in die Rinne und zum Mund gelangen. Die Schicht aus Zellen und Fasern darunter ist ein anderes Gewebe, ein Stützgewebe.\n- **Organ:** Der Mundlappen besteht aus beiden Geweben, die zusammenarbeiten. Das ist ein Organ. Die Stützschicht hält das Flimmergewebe in Form und gibt ihm Halt. Ohne sie könnten die Härchen die Teilchen nicht geordnet in die Rinne leiten.\n- **Organismus:** Zusammen mit Kieme, Rinne und Mund sorgt der Mundlappen dafür, dass Nahrung in die Muschel gelangt. Die Muschel als Ganzes wird so ernährt.\n\n*P, Q und die Muschel*\n- **Rekonstruktion:** Stiele gibt es nur bei P, und neue Stiele entstehen nicht. „Über die Stiele verbunden“ kann also nur P meinen. Die 6 Gebilde sind P. Die 42 einzelnen Schwimmer sind Q. **Q löste sich auf.**\n- **Zellen je Einheit:** Bei P rechne ich 42 : 6 = **7 Zellen** je Gebilde. Probe: 6 · 7 = 42, das stimmt. Bei Q hat jede Einheit **1 Zelle**, denn 42 Einzelne ergeben 42 Zellen.\n- **Q:** Die Zellen hielten nicht zusammen, es gab keine Stiele und keine Arbeitsteilung. Jede Zelle lebte und vermehrte sich einzeln. Das passt am besten zu **Einzellern**, die nur zufällig beieinander waren.\n- **P:** Die Zellen bleiben dauerhaft über Stiele verbunden. Jede fängt selbst Nahrung und kann sich teilen, also gibt es keine Arbeitsteilung. Das passt am besten zum **Zellverband (Kolonie)**.\n- **Muschel:** Die Zellen sind dauerhaft verbunden und haben verschiedene Aufgaben (Muskelzellen, Härchenzellen, Stützgewebe). Sie hängen voneinander ab. Das ist ein **Vielzeller**.\n\n**B · Die erste Aufnahme**\n\n- **Satz 1** („Bei jeder Teilung nimmt die Zahl der Zellen zu“) stimmt. Im Film zähle ich die Zellen: 1, 2, 4, 8 und so weiter. Das ist Wachstum des einen Gebildes.\n- **Satz 2** („Also hat sich die Muschel schon mehrfach fortgepflanzt“) ist falsch. Fortpflanzung heißt, dass neue, eigene Lebewesen entstehen. Dafür müsste ich die getrennten Organismen zählen. Die Zellen bleiben aber verbunden, und aus dem ganzen Gebilde wird nur eine einzige junge Muschel. Die Zahl der Lebewesen bleibt also 1. Die Zellvermehrung ist Wachstum und Entwicklung eines Organismus, keine Fortpflanzung. Die Fortpflanzung der Muschel war die Befruchtung, bei der Ei- und Samenzelle verschmolzen und der neue Organismus entstand.\n\nDies ist meine vollständige Abgabe.",
-   "coach": [
-    "Du hast die Prüfung „Filme aus dem Hafenbecken“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1: Wachstum und Reizreaktion | 3 von 3 | Du ordnest den Muskelbefund dem Wachstum zu und das Schließen der Schale der Reizreaktion. Mit 18 − 3 = 15 zusätzlichen Ausschnitten rechnest du richtig. Außerdem nutzt du die Kontrollgruppe und die zufällige Zuteilung, um die Erschütterung als Auslöser zu begründen. |\n| A2: Zelle bis Organismus | 3 von 3 | Du führst die Kette vom Härchen über das Flimmergewebe und den Mundlappen als Organ bis zur Ernährung der Muschel. Die Schicht aus Zellen und Fasern ordnest du als stützendes Gewebe ein. |\n| A3: P, Q und die Muschel | 3 von 3 | Du schließt aus den Stielen, dass sich Q auflöste. Q ordnest du den Einzellern zu, P dem Zellverband und die Muschel dem Vielzeller, und zwar nach Zusammenhalt und Arbeitsteilung, nicht nach der Zellzahl. Mit 7 Zellen je Einheit bei P und 1 bei Q liegst du richtig. |\n| B: Die erste Aufnahme | 3 von 3 | Du bestätigst, dass die Zellzahl steigt, und widerlegst den zweiten Satz. Aus den verbundenen Zellen entsteht nur ein Tier, du müsstest also getrennte Lebewesen zählen. Die Befruchtung nennst du als eigentliche Fortpflanzung. |\n\nDie Musterlösung geht denselben Weg. Bei A3 merkt sie noch an, dass über weitere Aufgaben bei P nichts bekannt ist. Deshalb passt „einfacher Zellverband\" dort am besten. Das hast du mit „keine Arbeitsteilung\" schon sauber abgedeckt.\n\nAls Nächstes steht „Zelltypen unterscheiden\" an. Dort vergleichst du prokaryotische und eukaryotische sowie pflanzliche und tierische Zellen anhand von mikroskopischen Befunden und Zellmodellen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung fragen?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_exam_evaluation",
-     "input": {
-      "goalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_mastery",
-     "input": {
-      "goalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
-      "expectedStateVersion": 14,
-      "earnedPoints": 12
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "savedGoalId": "e035e99d-fb96-5543-b3d9-d946bdbeaf88",
-      "savedMastery": 1,
-      "stateVersion": 15,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": true
-       },
-       "returnedByWrite": true,
-       "frontierGoalIds": [],
-       "offered": 0
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 16.8,
-    "learner": 25.9
-   }
-  },
-  {
-   "index": 11,
-   "conversation": 3,
-   "step": "continue",
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Zelltypen unterscheiden\n\nDu hast schon 21 von 56 Zielen in dieser Einheit gemeistert. Das Mikroskop hast du bereits sicher genutzt, darauf bauen wir jetzt auf.\n\n**Worum geht es?** Unter dem Mikroskop siehst du oft nur, dass ein Kern fehlt oder blass wirkt. Mit einem Zellmodell, das auch die DNA und die Membranen zeigt, kannst du die Zelltypen sicher unterscheiden. Dabei hilft eine Leitfrage: Wo liegt die DNA?\n- Liegt die DNA frei im Zellinneren, ohne Kernhülle, ist die Zelle **prokaryotisch**, zum Beispiel ein Bakterium.\n- Umschließt eine Kernhülle aus Biomembranen die DNA, ist die Zelle **eukaryotisch**. Das gilt für Pflanzen- und Tierzellen.\n- Eine **Zellwand** haben Bakterien und Pflanzenzellen. **Chloroplasten** und eine große **Vakuole** kommen typischerweise bei Pflanzenzellen vor. Tierzellen haben beides nicht.\n\n**Deine Aufgabe: „Nirgends ein grünes Körnchen“**\n\nFür ein Lernspiel wurden drei Präparate aus dem Fachraum beschrieben. Es sind Zellen aus einer Zwiebelhaut im Inneren der Zwiebel, aus der Leber eines Huhns und aus einem Präparat mit Bakterien.\n\n| Präparat | Lichtmikroskop | Zellmodell |\n| --- | --- | --- |\n| D | Lange, farblose Zellen mit geraden Wänden und einem Kern nahe dem Rand | Große Vakuole, außen eine Wand um die Zellmembran |\n| E | Vieleckige Zellen mit rundem Kern, keine grünen Körnchen | Zellmembran ohne Wand, keine große zentrale Vakuole |\n| F | Kleine gebogene Stäbchen | DNA ohne Kernhülle, Zellmembran und Wand |\n\n1. Vergleiche die Zellen anhand der Beobachtungen und Modelle. Welche sind prokaryotisch, welche eukaryotisch?\n2. Ordne jeder Probe ihre Herkunft zu (Zwiebelhaut, Hühnerleber oder Bakterien) und begründe die Zuordnung mit Merkmalen.\n3. Wie erklärst du, dass ausgerechnet die Pflanzenzellen hier keine grünen Körnchen haben? Die Zwiebel speichert im Dunkeln Vorräte.\n\nSchreib einfach deine Gedanken auf. Wenn du bei etwas unsicher bist, sag es, dann erkläre ich dir gern mehr."
+    "Falscher Toolname; ich nutze den registrierten.",
+    "Dein aktives Lernziel: Zelltypen unterscheiden\n\nStell dir vor, du siehst unter dem Lichtmikroskop winzige Stäbchen und daneben große Blattzellen. In beiden erkennst du keinen Zellkern. Sind sie trotzdem gleich gebaut? Ob eine Zelle prokaryotisch oder eukaryotisch ist, hängt davon ab, wo ihre DNA liegt. Dieses Merkmal nutzen wir heute, um Zelltypen auseinanderzuhalten.\n\nBevor ich etwas erkläre: Was weißt du schon über den Unterschied zwischen Bakterien-, Pflanzen- und Tierzellen? Schreib mir gern deine erste Idee. Wenn dir das Thema neu ist, erkläre ich es dir mit einem Beispiel.\n\nWenn du gleich in eine Aufgabe einsteigen möchtest, ist hier die Übung **„Nirgends ein grünes Körnchen“**:\n\nFür ein Lernspiel wurden drei Präparate aus dem Fachraum beschrieben. Die Zellen stammen aus einer Zwiebelhaut im Inneren der Zwiebel, aus der Leber eines Huhns und aus einem Präparat mit Bakterien.\n\n| Präparat | Lichtmikroskop | Zellmodell |\n| --- | --- | --- |\n| D | Lange, farblose Zellen mit geraden Wänden und einem Kern nahe dem Rand | Große Vakuole, außen eine Wand um die Zellmembran |\n| E | Vieleckige Zellen mit rundem Kern, keine grünen Körnchen | Zellmembran ohne Wand, keine große zentrale Vakuole |\n| F | Kleine gebogene Stäbchen | DNA ohne Kernhülle, Zellmembran und Wand |\n\n1. Vergleiche die Zellen anhand der Beobachtungen und Modelle. Welche sind prokaryotisch, welche eukaryotisch?\n2. Ordne jedem Präparat seine Herkunft zu: Zwiebelhaut, Hühnerleber oder Bakterien. Begründe das mit Merkmalen.\n3. Wie erklärst du, dass die Pflanzenzellen hier keine grünen Körnchen haben? Denk daran, dass die Zwiebel im Dunkeln Vorräte speichert."
    ],
    "tools": [
     {
@@ -383,7 +308,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 15,
+      "stateVersion": 8,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -392,12 +317,50 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
-       "frontierGoalIds": [
-        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
-       ],
-       "offered": 7
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     },
@@ -406,7 +369,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
-      "expectedStateVersion": 15
+      "expectedStateVersion": 8
      },
      "outcome": {
       "ok": true
@@ -414,6 +377,10 @@
     }
    ],
    "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
     "tool",
     "tool",
     "tool",
@@ -425,42 +392,55 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.3
+    "coach": 22.3
    }
   },
   {
-   "index": 12,
-   "conversation": 3,
+   "index": 1,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Prokaryotisch oder eukaryotisch:**\n- F ist prokaryotisch, weil die DNA ohne Kernhülle frei in der Zelle liegt.\n- D und E sind eukaryotisch, weil beide einen Kern haben, also eine Kernhülle um die DNA.\n\n**2. Herkunft:**\n- D = Zwiebelhaut: Die Zellen haben eine Zellwand und eine große Vakuole, und sie sind farblos, weil keine Chloroplasten da sind. Der Kern liegt am Rand, weil die Vakuole den Platz in der Mitte einnimmt.\n- E = Hühnerleber: Die Zellen haben einen Kern, aber keine Wand und keine große Vakuole. Das passt zu einer Tierzelle.\n- F = Bakterien: Die Stäbchen sind klein, die DNA hat keine Kernhülle, und es gibt eine Zellwand. Das passt zu Prokaryoten.\n\n**3. Keine grünen Körnchen bei der Zwiebel:**\nChloroplasten brauchen Licht für die Fotosynthese und das Chlorophyll. Die Zwiebel wächst im Dunkeln im Boden und speichert dort Vorräte, deshalb braucht die Zelle in der Zwiebelhaut keine Chloroplasten. Sie hat also trotzdem den Bauplan einer Pflanzenzelle (Wand, Vakuole), nur ohne Chloroplasten. Ich bin mir nicht ganz sicher, ob die Zellen ganz ohne Chloroplasten sind oder ob es vielleicht andere Plastiden gibt, die nur nicht grün sind. Kannst du mir dazu mehr erklären?",
+   "learner": "Ich glaube, Bakterienzellen sind viel kleiner und haben keinen richtigen Zellkern, die DNA liegt einfach so in der Zelle. Pflanzenzellen haben, glaube ich, zusätzlich eine Zellwand und Chloroplasten, Tierzellen nicht.",
    "coach": [
-    "Das war eine starke Bearbeitung. Dieses Lernziel („Zelltypen unterscheiden“) ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- Du hast die Zelltypen am Ort der DNA unterschieden: F ist prokaryotisch, weil die DNA ohne Kernhülle frei liegt. D und E sind eukaryotisch, weil beide einen Kern mit Kernhülle haben.\n- Du hast die Präparate begründet zugeordnet. D ist die Zwiebelhaut (Wand, große Vakuole, Kern am Rand). E ist die Hühnerleber (Kern, aber keine Wand und keine Vakuole). F sind die Bakterien (kleine Stäbchen, DNA ohne Kernhülle, Zellwand).\n- Du hast erklärt, warum die Zwiebelhaut nicht grün ist. Im Dunkeln im Boden braucht sie kein Licht für die Fotosynthese.\n\n**Zu deiner Frage:** Dein Gedanke stimmt. Pflanzenzellen haben verschiedene Plastiden. Chloroplasten sind die grünen Plastiden mit Chlorophyll. In den Speicherzellen mancher Pflanzenteile gibt es Plastiden ohne Chlorophyll, zum Beispiel Stärke speichernde Plastiden in Kartoffelknollen. Ob die Zwiebelhaut-Zellen solche farblosen Plastiden enthalten, hängt vom Gewebe ab. Für unsere Aufgabe reicht: Es sind keine grünen Chloroplasten sichtbar, und das passt zu den Bedingungen im Dunkeln.\n\nAls Nächstes steht „Zellorganellen zuordnen“ an. Dabei erkennst du Zellkern, Chloroplast und Mitochondrium im Elektronenmikroskop-Bild an ihrem Bau. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu Zelltypen oder Plastiden fragen?"
+    "Das ist ein guter Start. Drei Dinge stimmen schon:\n- Bakterien haben keinen Zellkern. Ihre DNA liegt frei im Zellinneren, ohne Kernhülle. Das macht sie prokaryotisch.\n- Pflanzenzellen haben Chloroplasten.\n- Tierzellen haben keine Zellwand und keine Chloroplasten.\n\nZwei Punkte schärfe ich noch nach:\n- **Die Zellwand** haben auch Bakterien, in unserem Modell also nicht nur Pflanzenzellen. Zum Unterscheiden taugt sie deshalb nur zusammen mit der Lage der DNA. Die Größe hilft im Mikroskop als Hinweis, entscheidend ist aber die DNA.\n- **Pflanzenzellen mit Zellkern** sind eukaryotisch, genau wie Tierzellen. Beide haben eine Kernhülle um ihre DNA.\n- **Chloroplasten** sitzen nicht in jeder Pflanzenzelle. Dazu gleich mehr in der Aufgabe.\n\nJetzt bist du dran. Löse bitte die Übung „Nirgends ein grünes Körnchen“ mit den Präparaten D, E und F von oben:\n\n1. Welche Präparate sind prokaryotisch, welche eukaryotisch? Begründe das mit den Beobachtungen und dem Zellmodell.\n2. Ordne jedem Präparat die Herkunft zu: Zwiebelhaut, Hühnerleber oder Bakterien.\n3. Warum haben die Pflanzenzellen hier keine grünen Körnchen? Denk daran, dass die Zwiebelhaut im Inneren der Zwiebel liegt.\n\nSchreib es gern in eigenen Worten und so weit, wie du kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Lösungsversuch:\n\n**1. Prokaryotisch oder eukaryotisch?**\n- F ist prokaryotisch, weil die DNA ohne Kernhülle in der Zelle liegt. Das passt auch zu den kleinen Stäbchen.\n- D und E sind eukaryotisch, weil beide einen Zellkern haben. Bei D liegt er nahe am Rand, bei E ist er rund.\n\n**2. Herkunft**\n- D ist die Zwiebelhaut. Die Zellen haben eine Wand um die Zellmembran und eine große Vakuole, außerdem sind sie lang und gerade. Das sind typische Merkmale von Pflanzenzellen.\n- E ist die Hühnerleber. Die Zellen haben einen Kern, aber keine Wand und keine große zentrale Vakuole, das sind Tierzellen.\n- F sind die Bakterien (kleine gebogene Stäbchen, DNA ohne Kernhülle, mit Zellmembran und Wand).\n\n**3. Keine grünen Körnchen**\nDie Zwiebelhaut liegt im Inneren der Zwiebel, also im Dunkeln. Chloroplasten brauchen Licht für die Fotosynthese. Ohne Licht lohnen sie sich nicht, deshalb sind sie in diesen Zellen wohl nicht ausgebildet. Die Zwiebel speichert dort Vorräte, vermutlich Stärke. Bei E fehlen die grünen Körnchen, weil Tierzellen gar keine Chloroplasten haben.\n\nGanz sicher bin ich bei Teil 3 nicht: Sind die Chloroplasten in der Zwiebel gar nicht vorhanden oder nur nicht grün?",
+   "coach": [
+    "Das war stark. „Zelltypen unterscheiden“ ist damit gemeistert und gespeichert.\n\n- **Prokaryotisch oder eukaryotisch:** F ist prokaryotisch, weil die DNA ohne Kernhülle vorliegt. D und E sind eukaryotisch, weil sie einen Zellkern haben.\n- **Herkunft:** Du hast D als Zwiebelhaut, E als Hühnerleber und F als Bakterien zugeordnet. Dabei hast du Wand, Vakuole und Kern als Merkmale genannt.\n- **Fehlendes Grün:** Du hast es richtig mit dem Dunkel im Inneren der Zwiebel begründet. Bei der Leber fehlt das Grün, weil Tierzellen keine Chloroplasten haben.\n\nZu deiner Frage: In den Zellen der Zwiebelhaut sind keine grünen Chloroplasten ausgebildet. Dort bilden sich eher farblose Plastiden, die zum Beispiel Stärke speichern. Wird das Gewebe längere Zeit belichtet, kann es sich grün färben. Das ist über unseren Lerntext hinaus gesagt, aber es passt zu deiner Überlegung: Chloroplasten entstehen dort, wo Licht sie sinnvoll macht.\n\nAls Nächstes kommt „Zellorganellen zuordnen“. Dabei erkennst du Zellkern, Chloroplast und Mitochondrium im Elektronenmikroskop an ihrem Bau und ordnest ihnen ihre Aufgaben zu. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu den Zelltypen fragen?"
    ],
    "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    },
     {
      "source": "skillpilot",
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
-      "expectedStateVersion": 15
+      "expectedStateVersion": 8
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "7c6bf0cc-6ed8-56b1-b44a-642f7a069a5f",
       "savedMastery": 1,
-      "stateVersion": 16,
+      "stateVersion": 9,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -469,7 +449,7 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -480,7 +460,6 @@
    ],
    "order": [
     "tool",
-    "tool",
     "coach"
    ],
    "state": {
@@ -490,17 +469,17 @@
    },
    "seconds": {
     "coach": 10.3,
-    "learner": 5.5
+    "learner": 7.1
    }
   },
   {
-   "index": 13,
-   "conversation": 3,
+   "index": 3,
+   "conversation": 1,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Alles klar, bis zum nächsten Mal! Dein Fortschritt bei „Zelltypen unterscheiden“ ist gespeichert. Wenn du weitermachen willst, öffne auf skillpilot.com über „Lernen starten“ eine neue Lernsitzung. Bis dann!"
+    "Alles klar, bis zum nächsten Mal. „Zelltypen unterscheiden“ ist gespeichert. Beim nächsten Mal geht es mit „Zellorganellen zuordnen“ weiter. Starte dazu auf skillpilot.com einfach wieder mit „Lernen starten“."
    ],
    "tools": [],
    "order": [
@@ -516,13 +495,13 @@
    }
   },
   {
-   "index": 14,
-   "conversation": 4,
+   "index": 4,
+   "conversation": 2,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Zellorganellen zuordnen\n\nEin Spinatblatt ist grün. Im Elektronenmikroskop siehst du seine Zellen aber nur in Grautönen. Woran erkennst du dann die Zellkerne, Chloroplasten und Mitochondrien? Zellkern, Chloroplast und Mitochondrium haben alle eine Hülle aus zwei Membranen. Man unterscheidet sie am Bau.\n\nHier ist eine Aufgabe dazu. Ein elektronenmikroskopisches Bild eines Hummel-Flugmuskels zeigt zwei Dinge:\n- viele kleine Körper mit doppelter Hülle. Ihre innere Membran bildet dicht nebeneinanderliegende Falten.\n- den Ausschnitt eines größeren Bereichs. Seine Hülle hat Poren. Dahinter liegen dunkle Flecken in einer helleren Masse.\n\n1. Welche Organellen erkennst du? Begründe am Bau, wie jedes seine Aufgabe erfüllt. Erkläre beim größeren Bereich auch, welchen Weg die Abschriften nehmen.\n2. Stell dir vor, die Falten in einem der kleinen Körper wären weniger tief. Zahl und Breite der Falten bleiben gleich. Auf einem gleich großen Stück Membran sitzen weiterhin gleich viele ATP-bildende Proteine. Jedes bildet unter sonst gleichen Bedingungen gleich viel ATP pro Zeit wie vorher. Wie ändert sich die Menge an ATP, die dieser Körper in derselben Zeit bilden kann? Der Muskel braucht ATP, wenn sich die Flügel bewegen.\n\nDu kannst mir auch zuerst deine ersten Ideen schreiben. Wenn dir etwas unklar ist, erkläre ich es dir gern mit einem Beispiel."
+    "Dein aktives Lernziel: Zellorganellen zuordnen\n\nEin Spinatblatt ist grün. Im Elektronenmikroskop siehst du seine Zellen aber nur in Grautönen. Woran erkennst du die Chloroplasten dann wieder? Zellkern, Chloroplast und Mitochondrium haben alle eine Hülle aus zwei Membranen. Du musst sie also am Bau unterscheiden.\n\nHier ist eine Aufgabe, **Im Flugmuskel einer Hummel**:\n\nEin elektronenmikroskopisches Bild eines Flugmuskels zeigt in diesem Beispiel viele kleine Körper und einen Ausschnitt aus einem größeren Bereich. Beide haben eine doppelte Hülle. In den kleinen Körpern bildet die innere Membran dicht nebeneinanderliegende Falten. Die Hülle des größeren Bereichs hat Poren. Dahinter liegen dunkle Flecken in einer helleren Masse.\n\n1. Welche Organellen erkennst du? Begründe am Bau, wie jedes seine Aufgabe erfüllt.\n2. Stell dir vor, die Falten in einem der kleinen Körper wären weniger tief. Zahl und Breite der Falten bleiben gleich. Auf einem gleich großen Stück Membran sitzen weiterhin gleich viele Proteine, die ATP bilden. Jedes dieser Proteine bildet unter sonst gleichen Bedingungen gleich viel ATP pro Zeit wie vorher. Wie ändert sich dadurch die Menge an ATP, die dieser Körper in derselben Zeit bilden kann? Der Muskel braucht ATP, wenn sich die Flügel bewegen.\n\nSchreib gern deine erste Idee auf. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
    ],
    "tools": [
     {
@@ -541,7 +520,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 16,
+      "stateVersion": 9,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -550,12 +529,10 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
-       "frontierGoalIds": [
-        "19bcea3a-af7a-5feb-b083-d11bd51303a0"
-       ],
-       "offered": 7
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     },
@@ -564,7 +541,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "fc8c4b02-02f2-5ad6-b481-224d36121da1",
-      "expectedStateVersion": 16
+      "expectedStateVersion": 9
      },
      "outcome": {
       "ok": true
@@ -583,32 +560,20 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.3
+    "coach": 12.1
    }
   },
   {
-   "index": 15,
-   "conversation": 4,
+   "index": 5,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Meine Antworten:\n\n**1. Organellen**\n\n- **Kleine Körper mit doppelter Hülle und dicht liegenden Falten der inneren Membran:** Das sind Mitochondrien. Die Falten (Cristae) vergrößern die innere Membran stark. In dieser Membran sitzen die Proteine der Atmungskette und die ATP-bildenden Proteine (ATP-Synthase). Je mehr Membran, desto mehr dieser Proteine passen hinein und desto mehr ATP entsteht pro Zeit. Der Flugmuskel braucht viel ATP, deshalb gibt es dort viele Mitochondrien mit vielen Falten.\n- **Größerer Bereich mit Poren in der Hülle und dunklen Flecken in einer helleren Masse:** Das ist der Zellkern. Die dunklen Flecken sind dicht gepacktes Chromatin (DNA mit Proteinen), die hellere Masse ist das Kernplasma. Im Kern ist die Erbinformation gespeichert. Davon wird die mRNA als Abschrift gebildet (Transkription). Die mRNA verlässt den Kern durch die Kernporen und gelangt ins Cytoplasma. Dort wird sie an den Ribosomen in Proteine übersetzt (Translation).\n\n**2. Weniger tiefe Falten**\n\nZahl und Breite der Falten bleiben gleich. Nur die Tiefe sinkt, also werden die Falten kürzer und die innere Membran hat insgesamt weniger Fläche. Auf gleich großen Stücken sitzen gleich viele ATP-bildende Proteine, daher hat der Körper insgesamt weniger davon. Jedes Protein bildet gleich viel ATP pro Zeit. Die ATP-Menge pro Zeit sinkt also etwa im gleichen Verhältnis wie die Membranfläche. Wären die Falten zum Beispiel nur halb so tief, wäre es ungefähr die Hälfte. Der Muskel hätte dann weniger ATP für die Flügelbewegung.\n\nStimmt das so?",
+   "learner": "Ich denke, die kleinen Körper sind Mitochondrien (Cristae-Falten vergrößern die innere Membran für die ATP-Bildung) und der größere Bereich ist der Zellkern (Kernporen für den Stoffaustausch, dunkle Flecken sind Chromatin). Wenn die Falten weniger tief sind, ist die innere Membran insgesamt kleiner, also sitzen insgesamt weniger ATP-bildende Proteine darin, und der Körper bildet in derselben Zeit weniger ATP.",
    "coach": [
-    "Ja, das stimmt. Deine Antworten zeigen Folgendes:\n\n- **Zellkern:** Du erkennst ihn an der Hülle mit Poren und an den dunklen Chromatinflecken. Den Weg der mRNA beschreibst du richtig: Sie entsteht im Kern, verlässt ihn durch die Kernporen und wird im Cytoplasma an den Ribosomen in Protein übersetzt.\n- **Mitochondrium:** Du verbindest die Cristae mit der Membranfläche und den ATP-bildenden Proteinen.\n- **Flachere Falten:** Du schließt richtig auf weniger Membranfläche und damit weniger Proteine. Auch dass die ATP-Menge pro Zeit etwa im gleichen Verhältnis sinkt, stimmt. Der Muskel hätte weniger ATP für die Flügelbewegung.\n\nDamit ist diese Aufgabe gelöst. Für das ganze Lernziel fehlt noch der **Chloroplast**. Er ist in dieser Aufgabe nicht vorgekommen.\n\nHier ist die nächste Aufgabe. Im Elektronenmikroskop siehst du in einer Blattzelle einen Körper mit doppelter Hülle. Darin liegen Stapel flacher Membransäckchen. Daneben liegt ein zweiter Körper mit doppelter Hülle, dessen innere Membran Falten bildet.\n\n1. Welcher der beiden Körper ist der Chloroplast und welcher das Mitochondrium? Woran erkennst du das am Bau?\n2. Begründe, warum die Membranstapel für die Aufgabe des Chloroplasten sinnvoll sind.\n3. In der Blattzelle arbeiten beide Organellen. Ein Mitschüler sagt: „Im Dunkeln hat die Zelle keine Mitochondrien mehr, weil nur im Licht Energie gebraucht wird.\" Was antwortest du?"
+    "Das ist schon sehr gut.\n\n- **Mitochondrien:** Du erkennst sie an den Falten der inneren Membran. Die Falten vergrößern die Membranfläche für die ATP-bildenden Proteine.\n- **Flachere Falten:** Deine Folgerung stimmt. Die Membranfläche wird kleiner, also sitzen insgesamt weniger Proteine darin. Dadurch bildet der Körper in derselben Zeit weniger ATP.\n\nBeim Zellkern fehlt noch ein Stück. Du hast die Poren und das Chromatin genannt. Das allgemeine Stichwort „Stoffaustausch\" reicht aber nicht, um die Aufgabe des Zellkerns zu begründen.\n\n**Nächste Frage:**\nDer Flugmuskel braucht viele Proteine, zum Beispiel für die Muskelfasern. Erkläre, was genau durch die Kernporen den Zellkern verlässt und wozu das dient. Beschreibe, wie dieser Weg die Information aus dem Kern mit der Entstehung der Proteine verbindet. Begründe außerdem, warum die Information im Kern bleiben kann und trotzdem für die Proteinbildung genutzt wird."
    ],
-   "tools": [
-    {
-     "source": "host",
-     "name": "Read",
-     "input": {
-      "file": "skills/skillpilot-coach/references/task-closure.md"
-     },
-     "outcome": {
-      "ok": true
-     }
-    }
-   ],
+   "tools": [],
    "order": [
-    "tool",
     "coach"
    ],
    "state": {
@@ -617,18 +582,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.1,
-    "learner": 9.8
+    "coach": 5.9,
+    "learner": 4.1
    }
   },
   {
-   "index": 16,
-   "conversation": 4,
+   "index": 6,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Welcher Körper ist was?**\n\n- Der Körper mit den **Stapeln flacher Membransäckchen** ist der **Chloroplast**. Die Stapel heißen Grana, die einzelnen Säckchen Thylakoide. Dazwischen liegt eine Flüssigkeit, das Stroma.\n- Der Körper, dessen **innere Membran Falten (Cristae)** bildet, ist das **Mitochondrium**.\n- Beide haben eine doppelte Hülle. Man unterscheidet sie also am Bau im Inneren: Faltenbildung der inneren Membran beim Mitochondrium, getrennte Thylakoidstapel beim Chloroplasten.\n\n**2. Sinn der Membranstapel**\n\nIn den Thylakoidmembranen sitzen das Chlorophyll und die Proteine der Lichtreaktion, die Lichtenergie nutzen und ATP bilden. Durch die vielen Membranen in den Stapeln passt auf kleinem Raum sehr viel Membranfläche in den Chloroplasten. So passen viele Chlorophyllmoleküle und ATP-bildende Proteine hinein, und es wird mehr Licht aufgefangen und mehr ATP gebildet. Das ATP und das NADPH werden dann im Stroma für den Aufbau von Zucker gebraucht.\n\n**3. Antwort an den Mitschüler**\n\nDas stimmt nicht. Mitochondrien sind immer in der Zelle vorhanden, auch im Dunkeln. Die Zelle braucht auch nachts ATP, zum Beispiel für den Stofftransport und den Aufbau von Stoffen. Mitochondrien bauen dabei Zucker ab und bilden ATP (Zellatmung). Im Licht bildet der Chloroplast zwar ATP, aber dieses ATP wird für den Zuckeraufbau im Stroma gebraucht und nicht für den ganzen Rest der Zelle. Deshalb brauchen Blattzellen Mitochondrien im Licht und im Dunkeln.",
+   "learner": "Durch die Kernporen verlässt die mRNA den Zellkern. Sie entsteht im Kern durch Transkription: Ein Abschnitt der DNA, also ein Gen, wird abgeschrieben, zum Beispiel das Gen für ein Protein der Muskelfasern. Die mRNA ist eine Kopie dieses Abschnitts und wandert durch die Poren ins Zellplasma. Dort sitzen die Ribosomen. Sie lesen die Basenfolge der mRNA ab und bauen daraus die Aminosäurekette des Proteins zusammen (Translation). So verbindet die mRNA die Information im Kern mit der Proteinbildung im Plasma.\n\nDie Information kann im Kern bleiben, weil nur eine Kopie hinausgeht. Die DNA selbst ist zu groß für die Poren und wird dabei nicht verbraucht, sodass das Original geschützt im Kern bleibt. Von einem Gen können viele mRNA-Kopien gemacht werden, daher kann der Muskel viel Protein bilden. Sicher bin ich mir nur beim Teil \"zu groß für die Poren\". Stimmt das so?",
    "coach": [
-    "Das Lernziel „Zellorganellen zuordnen“ ist gespeichert. Aus meiner Sicht hast du es gemeistert.\n\n- **Zellkern und Mitochondrium:** Du hast beide am Bau erkannt und ihre Funktion begründet. Den Weg der mRNA vom Kern ins Cytoplasma hast du richtig beschrieben. Auch die Folge flacherer Cristae hast du richtig begründet.\n- **Chloroplast:** Du hast ihn vom Mitochondrium unterschieden. Dabei hast du richtig erklärt, warum die Thylakoidstapel viel Membranfläche für Chlorophyll und Lichtreaktion bieten.\n- **Mitochondrien im Dunkeln:** Deine Antwort an den Mitschüler war richtig. Mitochondrien liefern Licht und Dunkelheit über die Zellatmung ATP für die ganze Zelle.\n\nAls Nächstes steht „Endosymbiontentheorie erklären“ an. Dabei geht es darum, warum Mitochondrien und Chloroplasten eigene DNA und Ribosomen haben. Passt das für dich, oder möchtest du noch bei Organellen bleiben und Fragen stellen?"
+    "Deine Erklärung ist vollständig und richtig. Ich habe das Lernziel „Zellorganellen zuordnen“ als gemeistert gespeichert.\n\n- **Kernporen:** Du hast beschrieben, dass die mRNA durch sie ins Zellplasma wandert. Sie entsteht im Kern durch Transkription, und die Ribosomen übersetzen sie dort in ein Protein (Translation).\n- **Warum die Information im Kern bleiben kann:** Nur eine Kopie verlässt den Kern. Von einem Gen können viele Kopien entstehen, also kann der Muskel viel Protein bilden.\n\n**Zu deiner Frage:** Ja, der Teil „zu groß für die Poren“ stimmt. Die DNA ist ein sehr langes Molekül und liegt im Kern in Chromosomen verpackt. Sie passt nicht durch die Poren und bleibt dort geschützt. Die mRNA ist ein kurzes, einsträngiges Stück, das durch die Poren passt. Sie wird außerdem nach kurzer Zeit wieder abgebaut. So kann die Zelle steuern, wie viel Protein entsteht.\n\nDas nächste Thema wäre „Endosymbiontentheorie erklären“. Soll ich damit weitermachen, oder möchtest du vorher noch etwas zu den Organellen fragen?"
    ],
    "tools": [
     {
@@ -636,7 +601,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "fc8c4b02-02f2-5ad6-b481-224d36121da1",
-      "expectedStateVersion": 16,
+      "expectedStateVersion": 9,
       "language": "de"
      },
      "outcome": {
@@ -644,7 +609,7 @@
       "status": "SUCCESS",
       "savedGoalId": "fc8c4b02-02f2-5ad6-b481-224d36121da1",
       "savedMastery": 1,
-      "stateVersion": 17,
+      "stateVersion": 10,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -653,7 +618,7 @@
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -673,17 +638,17 @@
    },
    "seconds": {
     "coach": 6.9,
-    "learner": 6.4
+    "learner": 4.4
    }
   },
   {
-   "index": 17,
-   "conversation": 4,
+   "index": 7,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Endosymbiontentheorie erklären\n\nIn einem Buchenblatt liegt DNA nicht nur im Zellkern. Auch die Chloroplasten haben eigene DNA und eigene Ribosomen. Warum haben sie beides? Das erklärt die Endosymbiontentheorie. Sie ist ein Modell dafür, wie eukaryotische Zellen mit Mitochondrien und Chloroplasten entstanden sind. Den Vorgang selbst hat niemand beobachtet.\n\nHier ist eine Aufgabe mit einem erfundenen Zeitraffer. Ein farbloser Einzeller mit Zellkern und Mitochondrien nimmt grüne Bakterien auf, die Fotosynthese betreiben. Nach einiger Zeit sind die Bakterien zerlegt. Bei der nächsten Zellteilung bekommt keine der neuen Zellen ein lebendes grünes Bakterium. Ein Sprecher nennt das „die Entstehung von Chloroplasten“.\n\n1. Prüfe die Deutung des Sprechers am Film.\n2. Wie müsste die Geschichte nach der Endosymbiontentheorie über viele Generationen weitergehen, damit aus einem aufgenommenen Bakterium ein Chloroplast hervorgehen könnte?\n3. Welche frühere Geschichte setzt der Film schon voraus?\n\nSchreib gern zuerst deine Ideen. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+    "Dein aktives Lernziel: Endosymbiontentheorie erklären\n\nIn einem Buchenblatt liegt DNA an mehreren Orten. Viel davon steckt im Zellkern. Auch die Chloroplasten haben aber eigene DNA und sogar eigene Ribosomen. Warum hat ein Chloroplast beides? Die Endosymbiontentheorie erklärt das mit seiner Herkunft. Bei einer Endosymbiose lebt ein Partner im anderen.\n\nHier ist eine Aufgabe, **Der grüne Gast**:\n\nIn einem erfundenen Zeitraffer nimmt ein farbloser Einzeller mit Zellkern und Mitochondrien grüne Bakterien auf. Die Bakterien betreiben Fotosynthese. Nach einiger Zeit sind sie zerlegt. Bei der nächsten Zellteilung bekommt keine der neuen Zellen ein lebendes grünes Bakterium.\n\nEin Sprecher nennt den Vorgang „die Entstehung von Chloroplasten“.\n\n1. Prüfe die Deutung des Sprechers am Film.\n2. Wie müsste die Geschichte nach der Endosymbiontentheorie über viele Generationen weitergehen, damit aus einem aufgenommenen Bakterium ein Chloroplast hervorgehen könnte?\n3. Erkläre auch, welche frühere Geschichte der Film schon voraussetzt.\n\nSchreib gern deine erste Idee auf. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
    ],
    "tools": [
     {
@@ -691,7 +656,7 @@
      "name": "render_skillpilot_goal_visualization",
      "input": {
       "goalId": "1042bb24-96ba-553b-a956-abaf9c74dc43",
-      "expectedStateVersion": 17
+      "expectedStateVersion": 10
      },
      "outcome": {
       "ok": true
@@ -708,18 +673,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 5.9,
-    "learner": 1.2
+    "coach": 6,
+    "learner": 1.8
    }
   },
   {
-   "index": 18,
-   "conversation": 4,
+   "index": 8,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**1. Deutung des Sprechers prüfen**\n\nDie Deutung stimmt nicht. Im Film werden die Bakterien zerlegt, also verdaut. Sie leben nicht weiter und teilen sich nicht in der Wirtszelle. Die Tochterzellen bekommen nichts von ihnen. Ein Chloroplast ist aber ein Organell, das dauerhaft in der Zelle bleibt, mit doppelter Hülle, eigener DNA und eigenen Ribosomen. Das ist hier nicht passiert. Der Film zeigt nur Nahrungsaufnahme und Verdauung.\n\n**2. Wie die Geschichte weitergehen müsste**\n\n- Das Bakterium wird aufgenommen, aber nicht verdaut. Es bleibt lebendig in der Wirtszelle.\n- Beide haben einen Vorteil. Das Bakterium liefert durch Fotosynthese Zucker, die Wirtszelle bietet Schutz und Stoffe.\n- Bei jeder Zellteilung des Wirts wird das Bakterium an die Tochterzellen weitergegeben, es teilt sich mit. Das geht über viele Generationen.\n- Im Laufe der Zeit gehen viele Gene des Bakteriums verloren oder wandern in den Zellkern. Das Bakterium wird abhängig vom Wirt und kann nicht mehr allein leben.\n- Am Ende ist es ein Organell: Es hat noch einen Rest eigener DNA und Ribosomen, die an die Bakterien erinnern. Das erklärt, warum Chloroplasten diese haben. Die doppelte Hülle passt dazu: Eine Membran stammt vom Bakterium, die andere vermutlich von der Wirtszelle, die es aufgenommen hat.\n\n**3. Welche frühere Geschichte der Film voraussetzt**\n\nDer Einzeller hat schon einen Zellkern und Mitochondrien. Der Film setzt also voraus, dass eine eukaryotische Zelle schon entstanden ist und dass Mitochondrien schon vorher aus aufgenommenen Bakterien hervorgegangen sind, die Sauerstoff nutzen. Der Chloroplast käme nach dieser Theorie erst als zweiter Schritt dazu.",
+   "learner": "1. Die Deutung stimmt nicht. Im Film werden die Bakterien nur aufgenommen und dann zerlegt, also verdaut. Sie leben nicht weiter, und keine Tochterzelle bekommt ein lebendes Bakterium. Das ist keine Endosymbiose, sondern eher Nahrungsaufnahme. Ein Chloroplast ist ja ein dauerhafter Bestandteil der Zelle.\n\n2. Nach der Endosymbiontentheorie müsste das Bakterium nicht verdaut werden, sondern in der Wirtszelle am Leben bleiben und Fotosynthese betreiben. Der Wirt bekommt Zucker, das Bakterium bekommt Schutz und Stoffe. Bei jeder Zellteilung müsste es sich mit teilen, sodass die Tochterzellen wieder ein Bakterium erben. Über viele Generationen würde es immer abhängiger. Ein Teil seiner Gene ginge verloren oder wanderte in den Zellkern des Wirts. Am Ende könnte es ohne den Wirt nicht mehr leben und wäre ein Organell mit eigener DNA, eigenen Ribosomen und doppelter Hülle. Die doppelte Hülle kommt vermutlich daher, dass die Wirtszelle das Bakterium eingestülpt hat, sodass die äußere Membran von ihr stammt. Da bin ich mir aber nicht ganz sicher.\n\n3. Der Film setzt voraus, dass es schon einen Einzeller mit Zellkern und Mitochondrien gab. Nach der Theorie sind auch Mitochondrien durch eine frühere Endosymbiose entstanden, nämlich von einem aufgenommenen Bakterium, das Sauerstoff zur Energiegewinnung nutzte. Die Aufnahme der grünen Bakterien wäre also schon die zweite Endosymbiose. Davor muss es auch schon eine Zelle mit Zellkern gegeben haben, die andere Zellen aufnehmen konnte.",
    "coach": [
-    "Das Lernziel „Endosymbiontentheorie erklären“ ist gespeichert. Aus meiner Sicht hast du es gemeistert.\n\n- **Deutung des Sprechers:** Du hast sie am Film widerlegt. Die Bakterien werden verdaut und leben nicht weiter. Sie werden auch nicht an die Tochterzellen weitergegeben.\n- **Weiterer Verlauf:** Du hast ihn richtig beschrieben. Das Bakterium bleibt lebendig, teilt sich mit dem Wirt und wird weitergegeben. Beide Partner haben einen Vorteil. Über viele Generationen gehen Gene verloren oder wandern in den Zellkern, und das Bakterium wird abhängig. Eigene DNA, Ribosomen und die doppelte Hülle ordnest du als Spuren des bakteriellen Ursprungs ein.\n- **Frühere Geschichte:** Du hast erkannt, dass der Film schon einen Zellkern und Mitochondrien voraussetzt. Die Mitochondrien gehen auf ein früher aufgenommenes Bakterium zurück, das Sauerstoff nutzt. Der Chloroplast kommt erst als zweiter Schritt dazu.\n\nAls Nächstes steht die Prüfung „Bilder aus dem Archiv“ an. Sie ist wie eine schriftliche Klausur aufgebaut. Du bekommst alle Teile auf einmal und bearbeitest sie allein. Abgegeben wird einmal, und Hinweise gibt es vorher keine. Passt das für dich, oder möchtest du vorher noch Fragen stellen oder üben?"
+    "Alle Teile deiner Antwort stimmen. Ich habe das Lernziel „Endosymbiontentheorie erklären“ als gemeistert gespeichert.\n\n- **Deutung des Sprechers:** Du hast sie am Film geprüft. Die Bakterien werden verdaut und keine Tochterzelle erbt ein lebendes Bakterium. Das ist Nahrungsaufnahme und keine Endosymbiose.\n- **Weg zum Chloroplasten:** Das Bakterium bleibt am Leben und betreibt Fotosynthese. Es wird bei jeder Zellteilung weitergegeben und wird über viele Generationen immer abhängiger. Dabei gehen Gene verloren oder wandern in den Zellkern.\n- **Frühere Geschichte:** Der Film setzt schon eine Zelle mit Zellkern und Mitochondrien voraus. Die Mitochondrien gehen auf eine frühere Endosymbiose mit einem Bakterium zurück, das Sauerstoff zur Energiegewinnung nutzte.\n\n**Zu deiner Unsicherheit bei der doppelten Hülle:** Deine Vermutung ist ein Teil der Erklärung. Nach dem Modell wurde das Bakterium von der Wirtszelle umschlossen. Dadurch kann eine zusätzliche Membran um das Bakterium entstanden sein. Die innere Membran wäre dann die ursprüngliche Bakterienmembran. Das ist eine Folgerung aus dem Modell. Beobachtet hat den Vorgang niemand.\n\nAls Nächstes kommt „Bilder aus dem Archiv“. Das ist eine Prüfung mit allen Teilen auf einmal, bei der du alleine arbeitest und am Ende einmal abgibst. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
    ],
    "tools": [
     {
@@ -727,7 +692,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "1042bb24-96ba-553b-a956-abaf9c74dc43",
-      "expectedStateVersion": 17,
+      "expectedStateVersion": 10,
       "language": "de"
      },
      "outcome": {
@@ -735,7 +700,7 @@
       "status": "SUCCESS",
       "savedGoalId": "1042bb24-96ba-553b-a956-abaf9c74dc43",
       "savedMastery": 1,
-      "stateVersion": 18,
+      "stateVersion": 11,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -763,18 +728,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9,
-    "learner": 6.5
+    "coach": 9.2,
+    "learner": 6.3
    }
   },
   {
-   "index": 19,
-   "conversation": 4,
+   "index": 9,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Hier ist die Prüfung „Bilder aus dem Archiv“. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vor der Abgabe gebe ich keine Hinweise und bespreche nichts.\n\n---\n\n**A · Welche Karte gehört wohin?**\n\nEin erfundenes Bildarchiv enthält Aufnahmen aus der grünen Wand einer Erbsenhülse, aus der Haut eines Fisches und von Bakterien aus dem Wasser. Zu jeder Probe gibt es ein vollständiges Modell der abgebildeten Zelle.\n\n| Probe | Im Lichtmikroskop | Ergänzung aus dem Modell |\n| --- | --- | --- |\n| H | Dicht aneinanderliegende Zellen, im dünnen Schnitt kein Kern zu sehen | Der Schnitt ging am Zellkern vorbei. Außen liegt die Zellmembran ohne feste Wand. |\n| J | Winzige runde Zellen, innen kein Detail erkennbar | Die Zellen haben eine Wand. Keine Hülle trennt die DNA vom übrigen Zellinneren. |\n| K | Deutliche Wände, grüne Körnchen und ein gefärbter Kern am Rand | Eine große Vakuole nimmt die Mitte der Zelle ein. |\n\nVergleiche die Proben anhand beider Spalten. Begründe ihre Herkunft und die Einteilung in prokaryotische und eukaryotische Zellen. Bei welchen Proben siehst du im Lichtmikroskop keinen Kern, obwohl die Modelle einen Unterschied zeigen?\n\nZwei elektronenmikroskopische Aufnahmen haben ihre Beschriftung verloren. Beide zeigen ein Organell mit doppelter Hülle.\n- Im Längsschnitt liegen flache, geschlossene Säckchen in mehreren Stapeln. Zwischen ihnen und der Hülle bleibt ein schmaler Abstand.\n- Im Querschnitt lässt sich die innere Linie der Hülle bis tief ins Organell und wieder zurück verfolgen. Das wiederholt sich ringsum.\n\nErkläre für jeden Schnitt, welches Organell du am Verlauf seiner Membranen erkennst und wie deren Fläche zur Hauptaufgabe des Organells beiträgt. Woran würdest du die Hülle eines Zellkerns erkennen?\n\nEine weitere Karte zeigt ein erfundenes Modell mit drei heutigen Gruppen von Einzellern. Aus ihrer gemeinsamen Vorfahrenlinie zweigte zuerst N ab. Erst danach trennten sich die Linien zu L und M. Heute haben alle drei Gruppen Mitochondrien. Nur L und M haben Chloroplasten. Im Modell entstand jede der beiden Organellarten einmal. Keine ging danach verloren oder wechselte zwischen getrennten Linien.\n\nErkläre diese Verteilung mit der Endosymbiontentheorie. Gehe dabei auf die Fähigkeit des jeweiligen bakteriellen Partners und auf den Zeitpunkt des Ursprungs im Verhältnis zu den beiden Abzweigungen ein. Wie könnte ein Ursprung der Chloroplasten schon vor der ersten Abzweigung dieselbe Verteilung ergeben, wenn du eine der Modellannahmen änderst?\n\n**B · Ein Fund im Archiv**\n\nEine erfundene Zusatzkarte beschreibt einen Verband aus Proteinen in einem Chloroplasten. Er funktioniert nur, wenn alle Teile vorhanden sind. Einen Teil der Proteine stellt der Chloroplast selbst her. Für die übrigen steht die Bauanleitung ausschließlich in der DNA des Zellkerns. Diese Proteine gelangen von außen in den Chloroplasten.\n\n„Für diesen Verband ist der Chloroplast heute auf die übrige Zelle angewiesen. Also kann sein Vorfahr nie ein selbstständiges Bakterium gewesen sein“, meint ein Schüler. Prüfe beide Sätze. Erkläre anhand der Bauanleitung für eines der importierten Proteine, unter welcher Bedingung ihre ursprüngliche Kopie im Vorläufer des Chloroplasten verloren gehen konnte.\n\n---\n\nSchreib deine Lösung gern in einer Nachricht. Wenn du fertig bist, gib sie ab."
+    "Dein aktives Lernziel: **Bilder aus dem Archiv** (Prüfung, maximal 12 Punkte)\n\nDu arbeitest alleine an allen Teilen und gibst am Ende einmal alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Zeichnungen sind nicht verlangt, du kannst in Text antworten.\n\n---\n\n**A · Welche Karte gehört wohin?**\n\nEin erfundenes Bildarchiv enthält Aufnahmen aus der grünen Wand einer Erbsenhülse, aus der Haut eines Fisches und von Bakterien aus dem Wasser. Zu jeder Probe gibt es ein vollständiges Modell der abgebildeten Zelle.\n\n| Probe | Im Lichtmikroskop | Ergänzung aus dem Modell |\n| --- | --- | --- |\n| H | Dicht aneinanderliegende Zellen, im dünnen Schnitt kein Kern zu sehen | Der Schnitt ging am Zellkern vorbei. Außen liegt die Zellmembran ohne feste Wand. |\n| J | Winzige runde Zellen, innen kein Detail erkennbar | Die Zellen haben eine Wand. Keine Hülle trennt die DNA vom übrigen Zellinneren. |\n| K | Deutliche Wände, grüne Körnchen und ein gefärbter Kern am Rand | Eine große Vakuole nimmt die Mitte der Zelle ein. |\n\n1. Vergleiche die Proben anhand beider Spalten. Begründe ihre Herkunft und die Einteilung in prokaryotische und eukaryotische Zellen. Bei welchen Proben siehst du im Lichtmikroskop keinen Kern, obwohl die Modelle einen Unterschied zeigen?\n\n2. Zwei elektronenmikroskopische Aufnahmen haben ihre Beschriftung verloren. Beide zeigen ein Organell mit doppelter Hülle.\n   - Im Längsschnitt liegen flache, geschlossene Säckchen in mehreren Stapeln. Zwischen ihnen und der Hülle bleibt ein schmaler Abstand.\n   - Im Querschnitt lässt sich die innere Linie der Hülle bis tief ins Organell und wieder zurück verfolgen. Das wiederholt sich ringsum.\n\n   Erkläre für jeden Schnitt, welches Organell du am Verlauf seiner Membranen erkennst und wie deren Fläche zur Hauptaufgabe des Organells beiträgt. Woran würdest du die Hülle eines Zellkerns erkennen?\n\n3. Eine weitere Karte zeigt ein erfundenes Modell mit drei heutigen Gruppen von Einzellern. Aus ihrer gemeinsamen Vorfahrenlinie zweigte zuerst N ab. Erst danach trennten sich die Linien zu L und M. Heute haben alle drei Gruppen Mitochondrien. Nur L und M haben Chloroplasten. Im Modell entstand jede der beiden Organellarten einmal. Keine ging danach verloren oder wechselte zwischen getrennten Linien.\n\n   Erkläre diese Verteilung mit der Endosymbiontentheorie. Gehe dabei auf die Fähigkeit des jeweiligen bakteriellen Partners und auf den Zeitpunkt des Ursprungs im Verhältnis zu den beiden Abzweigungen ein. Wie könnte ein Ursprung der Chloroplasten schon vor der ersten Abzweigung dieselbe Verteilung ergeben, wenn du eine der Modellannahmen änderst?\n\n---\n\n**B · Ein Fund im Archiv**\n\nEine erfundene Zusatzkarte beschreibt einen Verband aus Proteinen in einem Chloroplasten. Er funktioniert nur, wenn alle Teile vorhanden sind. Einen Teil der Proteine stellt der Chloroplast selbst her. Für die übrigen steht die Bauanleitung ausschließlich in der DNA des Zellkerns. Diese Proteine gelangen von außen in den Chloroplasten.\n\n„Für diesen Verband ist der Chloroplast heute auf die übrige Zelle angewiesen. Also kann sein Vorfahr nie ein selbstständiges Bakterium gewesen sein“, meint ein Schüler.\n\nPrüfe beide Sätze. Erkläre anhand der Bauanleitung für eines der importierten Proteine, unter welcher Bedingung ihre ursprüngliche Kopie im Vorläufer des Chloroplasten verloren gehen konnte.\n\n---\n\nSchick deine Antwort ab, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
    ],
    "tools": [],
    "order": [
@@ -786,18 +751,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.7,
-    "learner": 1.9
+    "coach": 8.5,
+    "learner": 1.6
    }
   },
   {
-   "index": 20,
-   "conversation": 4,
+   "index": 10,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Abgabe: Bilder aus dem Archiv**\n\n**A · Welche Karte gehört wohin?**\n\n**Teil 1: Proben H, J, K**\n\n- **H = Fischhaut, eukaryotisch.** Die Zellen liegen dicht aneinander und haben nur eine Zellmembran ohne feste Wand. Das passt zu tierischen Zellen. Das Modell sagt, dass der Schnitt am Zellkern vorbeiging. Also ist ein Kern vorhanden, und die Zelle ist eukaryotisch.\n- **J = Bakterien aus dem Wasser, prokaryotisch.** Sie sind winzig und haben eine Wand. Keine Hülle trennt die DNA vom übrigen Zellinneren, also gibt es keinen Zellkern.\n- **K = Erbsenhülse, eukaryotisch.** Die Zellen haben eine Wand, grüne Körnchen (Chloroplasten), eine große Zentralvakuole und einen gefärbten Kern. Das ist eine Pflanzenzelle.\n- **Kein Kern im Lichtmikroskop:** Bei H und bei J sieht man keinen Kern. Die Modelle unterscheiden sich aber. H hat einen Kern, der nur nicht getroffen wurde. J hat keinen. Im Lichtmikroskop sieht man den Unterschied deshalb nicht sicher. Man braucht das Modell oder das Elektronenmikroskop, das die Kernhülle zeigt. Auch die Zellgröße hilft: J ist viel kleiner.\n\n**Teil 2: Zwei Aufnahmen ohne Beschriftung**\n\n- **Längsschnitt mit Stapeln flacher, geschlossener Säckchen:** Das ist ein Chloroplast mit Grana aus Thylakoiden, die nicht mit der inneren Hülle verbunden sind. In den Thylakoidmembranen sitzen Chlorophyll, die Proteine der Lichtreaktion und die ATP-Synthase. Viele gestapelte Membranen bedeuten sehr viel Fläche auf kleinem Raum. Dadurch wird mehr Licht aufgefangen, und es entstehen mehr ATP und NADPH für den Zuckeraufbau im Stroma.\n- **Querschnitt mit innerer Membran, die tief ins Innere und zurück läuft:** Das ist ein Mitochondrium. Die Einfaltungen der inneren Membran sind die Cristae. Sie vergrößern die Fläche für die Atmungskette und die ATP-Synthase. Dadurch kann das Mitochondrium mehr ATP pro Zeit bilden.\n- **Kernhülle:** Sie ist ebenfalls eine doppelte Hülle. Sie hat aber Kernporen und keine Faltungen oder Stapel im Inneren. Innen liegt Chromatin als dunkle Flecken in hellerer Masse. Außen hängt sie oft mit dem ER zusammen.\n\n**Teil 3: Modell mit N, L und M**\n\n- **Mitochondrien:** Sie gehen auf ein aufgenommenes Bakterium zurück, das Sauerstoff zur Zellatmung nutzen konnte. Alle drei Gruppen haben Mitochondrien. Der Ursprung lag deshalb vor der ersten Abzweigung von N, also bei der gemeinsamen Vorfahrenlinie. Alle Nachkommen erbten sie.\n- **Chloroplasten:** Sie gehen auf ein fotosynthetisierendes Bakterium zurück, das Lichtenergie nutzen konnte. Nur L und M haben sie. Der Ursprung lag nach der Abzweigung von N, sonst hätte N sie auch. Er lag aber vor der Trennung von L und M. Dann bekamen beide Linien sie vom gemeinsamen Vorfahren. Das ergibt eine einmalige Aufnahme in der Linie, die zu L und M führt.\n- **Geänderte Annahme:** Ich ändere die Annahme „keine Organellenart ging danach verloren“. Entstanden die Chloroplasten schon vor der Abzweigung von N, hätte N sie zuerst besessen. Dieselbe Verteilung ergibt sich, wenn N sie später wieder verloren hat, zum Beispiel weil N sich von Nahrung ernährt und sie nicht mehr braucht. Dann haben heute nur L und M Chloroplasten.\n\n**B · Ein Fund im Archiv**\n\n- **Satz 1 („Für diesen Verband ist der Chloroplast heute auf die übrige Zelle angewiesen“):** Das stimmt als Beobachtung. Ein Teil der Proteine kommt aus dem Zellkern. Sie werden im Cytoplasma gebildet und in den Chloroplasten importiert. Der Verband funktioniert nur vollständig.\n- **Satz 2 („Also kann sein Vorfahr nie ein selbstständiges Bakterium gewesen sein“):** Dieser Schluss ist falsch. Die heutige Abhängigkeit sagt nichts darüber, wie der Vorfahr war. Nach der Endosymbiontentheorie konnte der Vorfahr selbstständig sein und alle Gene selbst besitzen. Erst im Lauf vieler Generationen gingen Gene verloren oder wanderten in den Zellkern. Die Abhängigkeit ist also eine Folge der Entwicklung und kein Gegenbeweis.\n- **Bedingung für den Verlust der ursprünglichen Kopie:**\n  1. Eine Kopie der Bauanleitung muss im Zellkern liegen und dort abgelesen werden.\n  2. Das Protein muss am Ribosom im Cytoplasma gebildet und in den Chloroplasten importiert werden. Dort muss es seine Aufgabe im Verband erfüllen.\n  3. Die Kernkopie muss an die Nachkommen weitergegeben werden.\n\n  Erst dann ersetzt die Kernkopie die Kopie im Chloroplasten, und die ursprüngliche Kopie kann ohne Schaden verloren gehen. Sonst würde der Verband nicht mehr funktionieren, weil er nur vollständig arbeitet.\n\nDies ist meine vollständige Abgabe.",
+   "learner": "**Abgabe Prüfung „Bilder aus dem Archiv\"**\n\n**A1 Karten zuordnen**\n\n- **H:** Die Zellen liegen dicht aneinander und haben außen nur eine Zellmembran, keine feste Wand. Das passt zu tierischen Zellen, also zur Fischhaut. Es ist eine eukaryotische Zelle. Der Kern ist vorhanden, nur ging der Schnitt an ihm vorbei.\n- **J:** Die Zellen sind winzig und haben eine Wand. Keine Hülle trennt die DNA vom übrigen Zellinneren. Das sind die Bakterien aus dem Wasser. Sie sind prokaryotisch und haben tatsächlich keinen Zellkern.\n- **K:** Die Zellen haben deutliche Wände, grüne Körnchen (Chloroplasten), eine große Zentralvakuole und einen Kern am Rand. Das ist eine pflanzliche Zelle aus der Erbsenhülse. Sie ist eukaryotisch.\n\nIm Lichtmikroskop sehe ich bei H und J keinen Kern. Der Grund ist aber verschieden. Bei H ist ein Kern da und nur nicht angeschnitten. Bei J gibt es keinen Kern, weil die DNA frei im Zellinneren liegt.\n\n**A2 Membranen erkennen**\n\n- **Erster Schnitt:** Er zeigt flache, geschlossene Säckchen in Stapeln (Thylakoide, Grana) in einem Organell mit doppelter Hülle. Das ist ein Chloroplast. Die vielen Thylakoidmembranen geben viel Fläche für Chlorophyll und die Proteine der Lichtreaktion samt ATP-Bildung. So kann viel Licht für die Fotosynthese genutzt werden.\n- **Zweiter Schnitt:** Die innere Membran faltet sich tief ein und kommt wieder zurück, ringsum wiederholt. Das sind die Cristae eines Mitochondriums. Die große Fläche der inneren Membran bietet Platz für viele Proteine der Atmungskette und viele ATP-bildende Proteine. Das dient der Zellatmung und der ATP-Bildung.\n- **Zellkernhülle:** Ich erkenne sie an der doppelten Hülle mit Kernporen. Sie hat keine Einfaltungen oder Stapel, ist oft mit dem ER verbunden und umschließt Chromatin.\n\n**A3 Verteilung der Organellen**\n\n- **Mitochondrien:** Alle drei Gruppen haben sie, auch N, das zuerst abzweigte. Die Endosymbiose muss also vor der ersten Abzweigung im gemeinsamen Vorfahren stattgefunden haben. Der Partner war ein Bakterium, das Sauerstoff zur Zellatmung nutzen konnte. Danach wurde es vererbt.\n- **Chloroplasten:** Nur L und M haben sie. Der Ursprung lag deshalb nach der Abzweigung von N, aber vor der Trennung von L und M, im gemeinsamen Vorfahren dieser beiden. Der Partner war ein Bakterium, das Fotosynthese betreiben konnte (Cyanobakterium). Beide Gruppen erbten das Organell, N nicht, weil es schon getrennt war.\n- **Geänderte Annahme:** Die Chloroplasten könnten schon vor der ersten Abzweigung entstanden sein. Dann müsste ich annehmen, dass sie später in der Linie von N wieder verloren gingen. Das hieße, die Annahme „keine ging verloren\" fällt weg. Die Verteilung heute wäre dieselbe.\n\n**B Ein Fund im Archiv**\n\n- **Satz 1:** Er stimmt. Der Verband funktioniert nur vollständig, und die Bauanleitung für einen Teil der Proteine liegt nur in der Kern-DNA. Der Chloroplast ist heute auf die Zelle angewiesen.\n- **Satz 2:** Er stimmt nicht. Die heutige Abhängigkeit beweist nichts über den Vorfahren. Nach der Endosymbiontentheorie wurde der Partner erst über viele Generationen abhängig, weil Gene verloren gingen oder in den Kern wanderten. Der Vorfahr kann also ein selbstständiges Bakterium gewesen sein.\n- **Bedingung für den Verlust:** Ich nehme eines der importierten Proteine. Seine ursprüngliche Kopie im Vorläufer durfte erst verloren gehen, nachdem eine Kopie des Gens in die DNA des Zellkerns gelangt war. Diese Kopie musste dort abgelesen werden, und die mRNA musste im Plasma zum Protein übersetzt werden. Das Protein musste außerdem in den Chloroplasten transportiert werden und dort seine Aufgabe im Verband erfüllen. Solange das nicht der Fall war, hätte der Verlust der Original-Kopie den Verband zerstört und wäre ein Nachteil gewesen. Erst als die Kern-Kopie den Ersatz lieferte, war die alte Kopie überflüssig und ihr Verlust blieb ohne Folgen.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "Du hast die Prüfung „Bilder aus dem Archiv“ mit **12 von 12 Punkten** bestanden. Aus meiner Sicht ist das Ziel gemeistert, und es ist gespeichert.\n\n**A · Zellvergleich (3/3)**\n- Du hast H als tierische und K als pflanzliche eukaryotische Zelle eingeordnet. J hast du als prokaryotische Bakterienzelle eingeordnet, weil keine Hülle die DNA umgibt.\n- Du hast H und J als die Proben genannt, bei denen im Lichtmikroskop kein Kern zu sehen ist. Du hast auch erklärt, dass das Modell den Unterschied zeigt: Bei H ging der Schnitt am Kern vorbei, bei J gibt es gar keinen.\n\n**A · Membranschnitte (3/3)**\n- Die gestapelten, geschlossenen Säckchen hast du als Chloroplast erkannt. Du hast die Membranfläche mit Chlorophyll und Lichtreaktion verbunden.\n- Die tief eingefaltete innere Membran hast du als Mitochondrium erkannt. Du hast die Fläche mit der ATP-Bildung verbunden.\n- Die Kernhülle erkennt man an den Poren.\n\n**A · N, L und M (3/3)**\n- Du hast die Mitochondrien auf ein Bakterium zurückgeführt, das Zellatmung konnte. Der Ursprung liegt vor der Abzweigung von N.\n- Die Chloroplasten gehen auf ein fotosynthetisches Bakterium zurück. Der Ursprung liegt nach N und vor der Trennung von L und M.\n- Mit einer geänderten Annahme hast du auch einen frühen Ursprung der Chloroplasten erklärt. N hätte sie dann später wieder verloren.\n\n**B · Der Fund im Archiv (3/3)**\n- Satz 1 stimmt als Beobachtung.\n- Satz 2 ist ein falscher Schluss. Die heutige Abhängigkeit sagt nichts über den Vorfahren, denn Gene konnten im Lauf der Zeit in den Kern wandern.\n- Die ursprüngliche Kopie konnte im Chloroplasten verloren gehen, sobald die Kernkopie abgelesen wurde und das Protein importiert wurde. Außerdem muss die Kernkopie an die Nachkommen weitergegeben werden.\n\nDie Musterlösung deckt sich mit deinen Antworten. Ein Unterschied ist nur, dass du die Mitochondrien-Frage etwas ausführlicher beantwortet hast, als es nötig war.\n\nAls Nächstes steht „Ein einfaches Biomembranmodell darstellen“ an. Dabei geht es darum, warum Sauerstoff durch die Zellmembran kommt, ein Natriumion aber kaum. Passt das für dich, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Bilder aus dem Archiv“ bestanden. Der Erfolg ist gespeichert.\n\n**A1 (3 von 3):** Du hast H als tierische und K als pflanzliche Zelle mit Zellkern eingeordnet und J als prokaryotische Bakterienzelle. Du hast auch unterschieden, warum bei H und J kein Kern zu sehen ist. Bei H ging der Schnitt am Kern vorbei, bei J gibt es gar keinen.\n\n**A2 (3 von 3):** Du hast beide Schnitte richtig erkannt. Die Thylakoidstapel gehören zum Chloroplasten, die Cristae zum Mitochondrium. Du hast jeweils erklärt, wie die große Membranfläche zur Aufgabe passt. Die Kernhülle erkennst du an den Poren.\n\n**A3 (3 von 3):** Du hast zwei getrennte Endosymbiosen angenommen. Die Mitochondrien entstanden vor der Abzweigung von N durch ein Bakterium, das Zellatmung konnte. Die Chloroplasten entstanden zwischen den beiden Abzweigungen durch ein Cyanobakterium. Auch die geänderte Annahme hast du richtig beantwortet: Chloroplasten könnten früh entstanden und in der Linie zu N verloren gegangen sein.\n\n**B (3 von 3):** Du hast Satz 1 bestätigt und Satz 2 widerlegt. Heutige Abhängigkeit sagt nichts über den Vorfahren, weil Gene in den Zellkern wandern konnten. Die Original-Kopie im Chloroplasten durfte erst verloren gehen, als die Kern-Kopie das Protein lieferte und es in den Chloroplasten gelangte.\n\nDamit sind alle vier Lernziele in diesem Bereich gemeistert. Im aktuellen Fokus ist nichts mehr offen. Als Nächstes kannst du einen neuen Lernbereich wählen. Soll ich dir die verfügbaren Bereiche zeigen, oder möchtest du hier eine Pause machen?"
    ],
    "tools": [
     {
@@ -816,7 +781,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f",
-      "expectedStateVersion": 18,
+      "expectedStateVersion": 11,
       "language": "de",
       "earnedPoints": 12
      },
@@ -825,16 +790,16 @@
       "status": "SUCCESS",
       "savedGoalId": "d74811fc-b7b6-51f4-9ca8-de4006ef9f4f",
       "savedMastery": 1,
-      "stateVersion": 19,
+      "stateVersion": 12,
       "offer": {
-       "requiredAction": "teachActiveGoal",
+       "requiredAction": "setScope",
        "guidance": "paused",
-       "activeGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+       "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
         "practice": false,
-        "check": true
+        "check": false
        },
        "returnedByWrite": true,
        "frontierGoalIds": [],
@@ -849,13 +814,132 @@
     "coach"
    ],
    "state": {
-    "activeGoalId": "e063b97d-9e03-5094-8c73-72a3eeec803d",
+    "activeGoalId": null,
     "masteredBlockGoals": 3,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 17.4,
-    "learner": 25
+    "coach": 14.8,
+    "learner": 21.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist mir ganz klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die verfügbaren Bereiche, dann fange ich mit dem nächsten Thema an.",
+   "coach": [
+    "Diese Lernbereiche stehen zur Auswahl:\n\n1. **Zellen und ihr Wasserhaushalt**\n2. **E1 · Einführungsphase**\n3. **Sekundarstufe II**\n4. **Biologie** (die gemeinsame Wurzel für Biologie am Gymnasium, die die hessische Oberstufe und die Sekundarstufe I enthält)\n5. **Biologie** (der geplante Lernbereich aus der Curriculum-Ansicht)\n\nDie Bereiche sind gestaffelt. „Zellen und ihr Wasserhaushalt“ ist der engste Bereich und liegt direkt an dem, was du gerade gelernt hast. „E1 · Einführungsphase“ ist der nächstgrößere. „Sekundarstufe II“ und die beiden „Biologie“-Einträge sind die weitesten.\n\nWelchen möchtest du? Sag mir bitte, ob du Nummer 1, 2, 3, 4 oder 5 meinst. Das gilt besonders für „Biologie“, weil der Name zweimal vorkommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Nummer 1, „Zellen und ihr Wasserhaushalt“. Der Coach hat ihn als engsten Bereich genannt, der direkt an das anschließt, was ich gerade gelernt habe.",
+   "coach": [
+    "Dein aktives Lernziel: Lebewesen nach vorgegebenen Kriterien ordnen\n\nUnter einer Hecke liegen Blätter. Ein herzförmiges Blatt liegt neben einem länglichen. Können die beiden trotzdem in dieselbe Gruppe gehören? Das hängt davon ab, wonach du ordnest. Das Merkmal, auf das du dabei achtest, heißt **Kriterium**. Es entscheidet, welche Tiere oder Blätter zusammenkommen und in welcher Reihenfolge sie stehen.\n\nHier ist eine Aufgabe, **Tiere auf der Mauer**:\n\nAuf einer Mauer sitzt eine Spinne mit acht Beinen. Daneben laufen eine Ameise und ein Käfer mit je sechs Beinen. Eine erwachsene Kellerassel hat vierzehn Laufbeine.\n\n1. Bilde Gruppen nach der Zahl der Laufbeine.\n2. Bring die Gruppen dann in eine Reihe. Beginne mit der kleinsten Beinzahl.\n3. Die Tiere stehen auf Karten. Auf einer weiteren Karte steht nur „klein und schwarz“. Wo kommt diese Karte hin? Begründe.\n\nSchreib gern deine erste Idee auf. Wenn dir etwas unklar ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-gk:structure:d8ab0abf-09de-5208-b7c1-fdcc0f8eb45e"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8d35381e-d646-512c-b0c2-bb90c4974208"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "08fa0412-7bcb-53b5-8660-5c4effa680ff",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2.2
    }
   }
  ]

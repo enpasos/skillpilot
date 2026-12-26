@@ -1,0 +1,877 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-MV-BIOLOGIE-SEKII-10_ROWS-20261225",
+ "title": "DE-MV - Biologie Oberstufe (Mecklenburg-Vorpommern, Klasse 10, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "111ec26d-6e0d-505c-b8eb-a43da6ece861",
+ "jurisdiction": "DE-MV",
+ "subject": "Biologie",
+ "stage": "SekII",
+ "sourceDocument": {
+  "key": "MV-SekI-2026",
+  "title": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10",
+  "official": true,
+  "url": "https://www.bildung-mv.de/export/sites/bildungsserver/.galleries/dokumente/unterricht/rahmenplaene/RP-Biologie-Sekundarbereich-I-Gym-2026.pdf",
+  "role": "binding-core",
+  "path": "curricula/DE/Gymnasium/input/MV/biologie-20261225/RP-Biologie-Sekundarbereich-I-Gym-2026.pdf",
+  "sha256": "0d8580746dfce82561c4eb4c0d9721b689efd90676e61188aa9d0e7d7fdedd07",
+  "edition": "2026 (Stand Juli 2026)"
+ },
+ "sourceDocuments": [
+  {
+   "key": "MV-SekI-2026",
+   "title": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10",
+   "official": true,
+   "url": "https://www.bildung-mv.de/export/sites/bildungsserver/.galleries/dokumente/unterricht/rahmenplaene/RP-Biologie-Sekundarbereich-I-Gym-2026.pdf",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/MV/biologie-20261225/RP-Biologie-Sekundarbereich-I-Gym-2026.pdf",
+   "sha256": "0d8580746dfce82561c4eb4c0d9721b689efd90676e61188aa9d0e7d7fdedd07",
+   "edition": "2026 (Stand Juli 2026)"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "2.3"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "40 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "1/1 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "40 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-MV/upper-secondary/mv_biology_sekii_10_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "40/40; davon 9 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "mv-bio-sekii-10_p001",
+   "topicCode": "2.3",
+   "title": "Genetische Variabilität: Zellkern und Erbinformation",
+   "text": "Aufbau und Funktion des Zellkerns\nAufbau und Funktion von Chromosomen\nChromosomenverteilung beim Menschen und anderen Lebewesen\nAufbau der DNA/RNA\ngenetischer Code\nProteinbiosynthese"
+  },
+  {
+   "id": "mv-bio-sekii-10_p002",
+   "topicCode": "2.3",
+   "title": "Genetische Variabilität: Zellzyklus",
+   "text": "Replikation\nMitose"
+  },
+  {
+   "id": "mv-bio-sekii-10_p003",
+   "topicCode": "2.3",
+   "title": "Genetische Variabilität: Meiose",
+   "text": "Meiose\nVergleich von Mitose und Meiose"
+  },
+  {
+   "id": "mv-bio-sekii-10_p004",
+   "topicCode": "2.3",
+   "title": "Genetische Variabilität: fachsprachliche Mittel",
+   "text": "Genotyp, Phänotyp, sich ähnlichsehen, Kompartiment, Zellorganell, Chromatin, Erbinformation, Gen, Karyogramm, Transkription, Translation, Ribosomen, codieren für, Aminosäuren, Codon-Sonne, Autosomen, Gonosomen, diploid, haploid, Reifeteilung, Spermatogenese, Oogenese, Rekombination, crossing over\nDer genetische Code verschlüsselt die Reihenfolge der Aminosäuren in einem Protein."
+  },
+  {
+   "id": "mv-bio-sekii-10_p005",
+   "topicCode": "2.3",
+   "title": "Vererbung",
+   "text": "Uniformitäts-, Spaltungs- und Unabhängigkeitsregel\nRückkreuzung\nChromosomenmutation, Genommutation und Genmutation\nVergleich Mutation und Modifikation\nVererbung beim Menschen\nStammbäume"
+  },
+  {
+   "id": "mv-bio-sekii-10_p006",
+   "topicCode": "2.3",
+   "title": "Vererbung: fachsprachliche Mittel",
+   "text": "Gen, Allel, dominant, rezessiv, Erbgang, intermediär, homozygot, heterozygot, monohybrid, dihybrid, Parentalgeneration, Filialgeneration, Kreuzungsschema, Reaktionsnorm, autosomal, gonosomal, Konduktor/in, Kodominanz\nDas Allel für die Ausbildung der „Rot-Grün-Sehschwäche“ wird X-chromosomal rezessiv vererbt."
+  },
+  {
+   "id": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "Vielfalt und Veränderungen von Lebewesen",
+   "text": "Biodiversität heutiger Lebewesen\nsynthetische Evolutionstheorie\nhistorische Genese\ngenetische Variabilität: Mutation und Rekombination\nSelektion und Selektionstypen\nIsolation\nbiologischer Artbegriff\nFormen der Artbildung\nArtenvielfalt und Bedeutung von Biodiversität\nBiodiversitätsverlust und Klimafolgen"
+  },
+  {
+   "id": "mv-bio-sekii-10_p008",
+   "topicCode": "2.3",
+   "title": "Vielfalt und Veränderungen von Lebewesen: fachsprachliche Mittel",
+   "text": "Variabilität, Angepasstheit, reproduktive Fitness, Überproduktion, Konkurrenz, sympatrisch, allopatrisch, Population, Radiation, proximat, ultimat\nBesser an ihre Umwelt angepasste Lebewesen sind konkurrenzstärker und weisen daher eine höhere reproduktive Fitness auf."
+  },
+  {
+   "id": "mv-bio-sekii-10_p009",
+   "topicCode": "2.3",
+   "title": "Stammesgeschichte und Verwandtschaft: Belege für Verwandtschaft",
+   "text": "Homologie und Konvergenz\nFossilien: Stammgruppenvertreter"
+  },
+  {
+   "id": "mv-bio-sekii-10_p010",
+   "topicCode": "2.3",
+   "title": "Stammesgeschichte und Verwandtschaft: Stammbäume",
+   "text": "Verwandtschaft mithilfe von Stammbäumen nachvollziehen"
+  },
+  {
+   "id": "mv-bio-sekii-10_p011",
+   "topicCode": "2.3",
+   "title": "Stammesgeschichte und Verwandtschaft: Anthropogenese",
+   "text": "stammesgeschichtliche Entwicklung des Menschen\nkulturelle Evolution\nWiderlegung eines biologisch begründeten Rassenkonzepts"
+  },
+  {
+   "id": "mv-bio-sekii-10_p012",
+   "topicCode": "2.3",
+   "title": "Stammesgeschichte und Verwandtschaft: fachsprachliche Mittel",
+   "text": "homologe Entwicklung, konvergente Entwicklung, ursprüngliches Merkmal, abgeleitetes Merkmal, gemeinsamer Vorfahr, aufspalten, Homo sapiens\nAbstammung und Verwandtschaft lassen sich in Stammbäumen darstellen."
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "mv-seki-2-3-192",
+   "passageId": "mv-bio-sekii-10_p001",
+   "topicCode": "2.3",
+   "title": "Aufbau und Funktion des Zellkerns",
+   "description": "Aufbau und Funktion des Zellkerns",
+   "sourceText": "Aufbau und Funktion des Zellkerns",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-194",
+   "passageId": "mv-bio-sekii-10_p001",
+   "topicCode": "2.3",
+   "title": "Aufbau und Funktion von Chromosomen",
+   "description": "Aufbau und Funktion von Chromosomen",
+   "sourceText": "Aufbau und Funktion von Chromosomen",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-195",
+   "passageId": "mv-bio-sekii-10_p001",
+   "topicCode": "2.3",
+   "title": "Chromosomenverteilung beim Menschen und anderen Lebewesen",
+   "description": "Chromosomenverteilung beim Menschen und anderen Lebewesen",
+   "sourceText": "Chromosomenverteilung beim Menschen und anderen Lebewesen",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-197",
+   "passageId": "mv-bio-sekii-10_p001",
+   "topicCode": "2.3",
+   "title": "Aufbau der DNA/RNA",
+   "description": "Aufbau der DNA/RNA",
+   "sourceText": "Aufbau der DNA/RNA",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-200",
+   "passageId": "mv-bio-sekii-10_p001",
+   "topicCode": "2.3",
+   "title": "genetischer Code",
+   "description": "genetischer Code",
+   "sourceText": "genetischer Code",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-202",
+   "passageId": "mv-bio-sekii-10_p001",
+   "topicCode": "2.3",
+   "title": "Proteinbiosynthese",
+   "description": "Proteinbiosynthese",
+   "sourceText": "Proteinbiosynthese",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-205",
+   "passageId": "mv-bio-sekii-10_p002",
+   "topicCode": "2.3",
+   "title": "Replikation",
+   "description": "Replikation",
+   "sourceText": "Replikation",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-207",
+   "passageId": "mv-bio-sekii-10_p002",
+   "topicCode": "2.3",
+   "title": "Mitose",
+   "description": "Mitose",
+   "sourceText": "Mitose",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-209",
+   "passageId": "mv-bio-sekii-10_p003",
+   "topicCode": "2.3",
+   "title": "Meiose",
+   "description": "Meiose",
+   "sourceText": "Meiose",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-210",
+   "passageId": "mv-bio-sekii-10_p003",
+   "topicCode": "2.3",
+   "title": "Vergleich von Mitose und Meiose",
+   "description": "Vergleich von Mitose und Meiose",
+   "sourceText": "Vergleich von Mitose und Meiose",
+   "sourceSpan": "S. 30, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 30, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-212",
+   "passageId": "mv-bio-sekii-10_p004",
+   "topicCode": "2.3",
+   "title": "Genotyp, Phänotyp, sich ähnlichsehen, Kompartiment, Zellorganell, Chromatin, Erbinformation, Gen, …",
+   "description": "Genotyp, Phänotyp, sich ähnlichsehen, Kompartiment, Zellorganell, Chromatin, Erbinformation, Gen, Karyogramm, Transkription, Translation, Ribosomen, codieren für, Aminosäuren, Codon-Sonne, Autosomen, Gonosomen, diploid, haploid, Reifeteilung, Spermatogenese, Oogenese, Rekombination, crossing over",
+   "sourceText": "Genotyp, Phänotyp, sich ähnlichsehen, Kompartiment, Zellorganell, Chromatin, Erbinformation, Gen, Karyogramm, Transkription, Translation, Ribosomen, codieren für, Aminosäuren, Codon-Sonne, Autosomen, Gonosomen, diploid, haploid, Reifeteilung, Spermatogenese, Oogenese, Rekombination, crossing over",
+   "sourceSpan": "S. 31, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 31, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-213",
+   "passageId": "mv-bio-sekii-10_p004",
+   "topicCode": "2.3",
+   "title": "Der genetische Code verschlüsselt die Reihenfolge der Aminosäuren in einem Protein.",
+   "description": "Der genetische Code verschlüsselt die Reihenfolge der Aminosäuren in einem Protein.",
+   "sourceText": "Der genetische Code verschlüsselt die Reihenfolge der Aminosäuren in einem Protein.",
+   "sourceSpan": "S. 31, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 31, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-217",
+   "passageId": "mv-bio-sekii-10_p005",
+   "topicCode": "2.3",
+   "title": "Uniformitäts-, Spaltungs- und Unabhängigkeitsregel",
+   "description": "Uniformitäts-, Spaltungs- und Unabhängigkeitsregel",
+   "sourceText": "Uniformitäts-, Spaltungs- und Unabhängigkeitsregel",
+   "sourceSpan": "S. 32, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 32, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-220",
+   "passageId": "mv-bio-sekii-10_p005",
+   "topicCode": "2.3",
+   "title": "Rückkreuzung",
+   "description": "Rückkreuzung",
+   "sourceText": "Rückkreuzung",
+   "sourceSpan": "S. 32, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 32, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-222",
+   "passageId": "mv-bio-sekii-10_p005",
+   "topicCode": "2.3",
+   "title": "Chromosomenmutation, Genommutation und Genmutation",
+   "description": "Chromosomenmutation, Genommutation und Genmutation",
+   "sourceText": "Chromosomenmutation, Genommutation und Genmutation",
+   "sourceSpan": "S. 32, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 32, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-223",
+   "passageId": "mv-bio-sekii-10_p005",
+   "topicCode": "2.3",
+   "title": "Vergleich Mutation und Modifikation",
+   "description": "Vergleich Mutation und Modifikation",
+   "sourceText": "Vergleich Mutation und Modifikation",
+   "sourceSpan": "S. 32, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 32, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-225",
+   "passageId": "mv-bio-sekii-10_p005",
+   "topicCode": "2.3",
+   "title": "Vererbung beim Menschen",
+   "description": "Vererbung beim Menschen",
+   "sourceText": "Vererbung beim Menschen",
+   "sourceSpan": "S. 32, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 32, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-226",
+   "passageId": "mv-bio-sekii-10_p005",
+   "topicCode": "2.3",
+   "title": "Stammbäume",
+   "description": "Stammbäume",
+   "sourceText": "Stammbäume",
+   "sourceSpan": "S. 32, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 32, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-230",
+   "passageId": "mv-bio-sekii-10_p006",
+   "topicCode": "2.3",
+   "title": "Gen, Allel, dominant, rezessiv, Erbgang, intermediär, homozygot, heterozygot, monohybrid, dihybrid, …",
+   "description": "Gen, Allel, dominant, rezessiv, Erbgang, intermediär, homozygot, heterozygot, monohybrid, dihybrid, Parentalgeneration, Filialgeneration, Kreuzungsschema, Reaktionsnorm, autosomal, gonosomal, Konduktor/in, Kodominanz",
+   "sourceText": "Gen, Allel, dominant, rezessiv, Erbgang, intermediär, homozygot, heterozygot, monohybrid, dihybrid, Parentalgeneration, Filialgeneration, Kreuzungsschema, Reaktionsnorm, autosomal, gonosomal, Konduktor/in, Kodominanz",
+   "sourceSpan": "S. 32, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 32, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-231",
+   "passageId": "mv-bio-sekii-10_p006",
+   "topicCode": "2.3",
+   "title": "Das Allel für die Ausbildung der „Rot-Grün-Sehschwäche“ wird X-chromosomal rezessiv vererbt.",
+   "description": "Das Allel für die Ausbildung der „Rot-Grün-Sehschwäche“ wird X-chromosomal rezessiv vererbt.",
+   "sourceText": "Das Allel für die Ausbildung der „Rot-Grün-Sehschwäche“ wird X-chromosomal rezessiv vererbt.",
+   "sourceSpan": "S. 32, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 32, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-236",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "Biodiversität heutiger Lebewesen",
+   "description": "Biodiversität heutiger Lebewesen",
+   "sourceText": "Biodiversität heutiger Lebewesen",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-238",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "synthetische Evolutionstheorie",
+   "description": "synthetische Evolutionstheorie",
+   "sourceText": "synthetische Evolutionstheorie",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-239",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "historische Genese",
+   "description": "historische Genese",
+   "sourceText": "historische Genese",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-241",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "genetische Variabilität: Mutation und Rekombination",
+   "description": "genetische Variabilität: Mutation und Rekombination",
+   "sourceText": "genetische Variabilität: Mutation und Rekombination",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-242",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "Selektion und Selektionstypen",
+   "description": "Selektion und Selektionstypen",
+   "sourceText": "Selektion und Selektionstypen",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-244",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "Isolation",
+   "description": "Isolation",
+   "sourceText": "Isolation",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-246",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "biologischer Artbegriff",
+   "description": "biologischer Artbegriff",
+   "sourceText": "biologischer Artbegriff",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-247",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "Formen der Artbildung",
+   "description": "Formen der Artbildung",
+   "sourceText": "Formen der Artbildung",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-249",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "Artenvielfalt und Bedeutung von Biodiversität",
+   "description": "Artenvielfalt und Bedeutung von Biodiversität",
+   "sourceText": "Artenvielfalt und Bedeutung von Biodiversität",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-250",
+   "passageId": "mv-bio-sekii-10_p007",
+   "topicCode": "2.3",
+   "title": "Biodiversitätsverlust und Klimafolgen",
+   "description": "Biodiversitätsverlust und Klimafolgen",
+   "sourceText": "Biodiversitätsverlust und Klimafolgen",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-252",
+   "passageId": "mv-bio-sekii-10_p008",
+   "topicCode": "2.3",
+   "title": "Variabilität, Angepasstheit, reproduktive Fitness, Überproduktion, Konkurrenz, sympatrisch, allopatrisch, …",
+   "description": "Variabilität, Angepasstheit, reproduktive Fitness, Überproduktion, Konkurrenz, sympatrisch, allopatrisch, Population, Radiation, proximat, ultimat",
+   "sourceText": "Variabilität, Angepasstheit, reproduktive Fitness, Überproduktion, Konkurrenz, sympatrisch, allopatrisch, Population, Radiation, proximat, ultimat",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-253",
+   "passageId": "mv-bio-sekii-10_p008",
+   "topicCode": "2.3",
+   "title": "Besser an ihre Umwelt angepasste Lebewesen sind konkurrenzstärker und weisen daher eine höhere …",
+   "description": "Besser an ihre Umwelt angepasste Lebewesen sind konkurrenzstärker und weisen daher eine höhere reproduktive Fitness auf.",
+   "sourceText": "Besser an ihre Umwelt angepasste Lebewesen sind konkurrenzstärker und weisen daher eine höhere reproduktive Fitness auf.",
+   "sourceSpan": "S. 33, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 33, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-258",
+   "passageId": "mv-bio-sekii-10_p009",
+   "topicCode": "2.3",
+   "title": "Homologie und Konvergenz",
+   "description": "Homologie und Konvergenz",
+   "sourceText": "Homologie und Konvergenz",
+   "sourceSpan": "S. 34, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 34, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-259",
+   "passageId": "mv-bio-sekii-10_p009",
+   "topicCode": "2.3",
+   "title": "Fossilien: Stammgruppenvertreter",
+   "description": "Fossilien: Stammgruppenvertreter",
+   "sourceText": "Fossilien: Stammgruppenvertreter",
+   "sourceSpan": "S. 34, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 34, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-263",
+   "passageId": "mv-bio-sekii-10_p010",
+   "topicCode": "2.3",
+   "title": "Verwandtschaft mithilfe von Stammbäumen nachvollziehen",
+   "description": "Verwandtschaft mithilfe von Stammbäumen nachvollziehen",
+   "sourceText": "Verwandtschaft mithilfe von Stammbäumen nachvollziehen",
+   "sourceSpan": "S. 34, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 34, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-264",
+   "passageId": "mv-bio-sekii-10_p011",
+   "topicCode": "2.3",
+   "title": "stammesgeschichtliche Entwicklung des Menschen",
+   "description": "stammesgeschichtliche Entwicklung des Menschen",
+   "sourceText": "stammesgeschichtliche Entwicklung des Menschen",
+   "sourceSpan": "S. 34, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 34, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-265",
+   "passageId": "mv-bio-sekii-10_p011",
+   "topicCode": "2.3",
+   "title": "kulturelle Evolution",
+   "description": "kulturelle Evolution",
+   "sourceText": "kulturelle Evolution",
+   "sourceSpan": "S. 34, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 34, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-266",
+   "passageId": "mv-bio-sekii-10_p011",
+   "topicCode": "2.3",
+   "title": "Widerlegung eines biologisch begründeten Rassenkonzepts",
+   "description": "Widerlegung eines biologisch begründeten Rassenkonzepts",
+   "sourceText": "Widerlegung eines biologisch begründeten Rassenkonzepts",
+   "sourceSpan": "S. 34, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 34, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-269",
+   "passageId": "mv-bio-sekii-10_p012",
+   "topicCode": "2.3",
+   "title": "homologe Entwicklung, konvergente Entwicklung, ursprüngliches Merkmal, abgeleitetes Merkmal, gemeinsamer …",
+   "description": "homologe Entwicklung, konvergente Entwicklung, ursprüngliches Merkmal, abgeleitetes Merkmal, gemeinsamer Vorfahr, aufspalten, Homo sapiens",
+   "sourceText": "homologe Entwicklung, konvergente Entwicklung, ursprüngliches Merkmal, abgeleitetes Merkmal, gemeinsamer Vorfahr, aufspalten, Homo sapiens",
+   "sourceSpan": "S. 34, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 34, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  },
+  {
+   "id": "mv-seki-2-3-270",
+   "passageId": "mv-bio-sekii-10_p012",
+   "topicCode": "2.3",
+   "title": "Abstammung und Verwandtschaft lassen sich in Stammbäumen darstellen.",
+   "description": "Abstammung und Verwandtschaft lassen sich in Stammbäumen darstellen.",
+   "sourceText": "Abstammung und Verwandtschaft lassen sich in Stammbäumen darstellen.",
+   "sourceSpan": "S. 34, 2.3",
+   "sourceRef": "Rahmenplan Biologie Gymnasium Jahrgangsstufe 7 bis 10, S. 34, 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-MV",
+    "stage:SekII",
+    "grade:10"
+   ]
+  }
+ ]
+}

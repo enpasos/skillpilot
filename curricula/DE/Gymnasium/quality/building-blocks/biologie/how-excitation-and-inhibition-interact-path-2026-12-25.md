@@ -4,6 +4,7 @@ Edition: sha256:144351d783342cb4274818112016a17805f9e92f9b8ab0eaa84449187cbb0ca9
 Path:
 - Goal 1: walkable. Threshold arithmetic and table checked (9/14/8 without, 9/8/7 with inhibition, limit -1 mV).
 - Goal 2: walkable. Convergence, descending inhibition and lateral inhibition are consistent (11 and 5 mV).
+- Prior knowledge: The action-potential goal asks to explain how an action potential arises at the axon membrane and why information is coded by the frequency of equal-sized action potentials; threshold and all-or-none are what the summation of graded postsynaptic potentials needs; it carries the path.
 
 Closing task:
 - A1: goals 1 and 2; temporal plus spatial summation in two cells (17.5 mV; fall of 3 mV).

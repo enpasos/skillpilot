@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:f6a034b37292ac41fee67be025b37917a9e05cdfb73148d85232dbcaf6fee2c1
+Edition: sha256:32c80f1ae59006c54b75c2961222c41680de40d7de31489221900ea0a5e7f3c3
 
 Task and rubric: ask for the same. Proton direction, equation, check and available energy are all asked.
 

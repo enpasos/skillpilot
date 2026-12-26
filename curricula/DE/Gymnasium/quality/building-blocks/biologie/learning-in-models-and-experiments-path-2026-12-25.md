@@ -5,6 +5,7 @@ Path:
 - Goal 1: LTP and LTD with control, duration and limits are correct; exercise recomputed (0.3 mV).
 - Goal 2: supplied Hebbian rule, backwards reasoning and limits; recomputed 0.4/0.3 and 0.9/0.7, capped rule 0.7.
 - Images fit and give no solution. German and English agree.
+- Prior knowledge: The action-potential goal asks to explain how an action potential arises at the axon membrane and why information is coded by the frequency of equal-sized action potentials; the block needs single impulses and the threshold of the receiving cell; it carries the path.
 
 Closing task:
 - A1: goal 1; the stronger input switches at an unchanged sum. A2 (reverse): goal 2; 39/37 against 31/45.

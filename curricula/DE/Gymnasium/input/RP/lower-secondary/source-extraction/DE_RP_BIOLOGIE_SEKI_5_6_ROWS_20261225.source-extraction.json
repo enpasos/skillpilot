@@ -1,0 +1,2302 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-RP-BIOLOGIE-SEKI-5_6_ROWS-20261225",
+ "title": "DE-RP - Biologie Sekundarstufe I (Rheinland-Pfalz, Klassen 5 und 6, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "44337ff7-74ca-5324-82b2-74f95e92c425",
+ "jurisdiction": "DE-RP",
+ "subject": "Biologie",
+ "stage": "SekI",
+ "sourceDocument": {
+  "key": "RP-5-6",
+  "title": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6",
+  "official": true,
+  "url": "https://bildung.rlp.de/lehrplaene/?tx_rlppl_download%5Baction%5D=download&tx_rlppl_download%5Bcontroller%5D=Download&tx_rlppl_download%5Bitem%5D=56532&type=432522&cHash=6b22dc6c54ee3a0d051a33979e6445a4",
+  "role": "binding-core",
+  "path": "curricula/DE/Gymnasium/input/RP/biologie-20261225/Rahmenlehrplan_Naturwissenschaften_5-6.pdf",
+  "sha256": "baa4094f9e2119953e103a9fc64977ef4dff8bf73d5789cfa558a650e5e704bc",
+  "edition": "2010"
+ },
+ "sourceDocuments": [
+  {
+   "key": "RP-5-6",
+   "title": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6",
+   "official": true,
+   "url": "https://bildung.rlp.de/lehrplaene/?tx_rlppl_download%5Baction%5D=download&tx_rlppl_download%5Bcontroller%5D=Download&tx_rlppl_download%5Bitem%5D=56532&type=432522&cHash=6b22dc6c54ee3a0d051a33979e6445a4",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/RP/biologie-20261225/Rahmenlehrplan_Naturwissenschaften_5-6.pdf",
+   "sha256": "baa4094f9e2119953e103a9fc64977ef4dff8bf73d5789cfa558a650e5e704bc",
+   "edition": "2010"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "TF1",
+  "TF2",
+  "TF3",
+  "TF4",
+  "TF5",
+  "TF8",
+  "4.2"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "115 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "7/7 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "115 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-RP/lower-secondary/rp_biology_seki_5_6_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "115/115; davon 23 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "rp-bio-seki-5_6_p001",
+   "topicCode": "TF1",
+   "title": "Von den Sinnen zum Messen – Erkenntnisgewinnung",
+   "text": "führen einfache Versuche zur Leistung der Sinnesorgane durch und protokollieren fachgerecht,\nführen einfache Experimente zur Unterscheidung von subjektiven Eindrücken und objektiv messbaren Daten durch (z. B. Temperatursinn, Drucksinn),"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p002",
+   "topicCode": "TF1",
+   "title": "Von den Sinnen zum Messen – Bewertung",
+   "text": "beurteilen Maßnahmen zur Gesunderhaltung der Sinnesorgane (z. B. Schutz der Augen, Hautschutz, Gehörschutz)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p003",
+   "topicCode": "TF1",
+   "title": "Von den Sinnen zum Messen – Anschlussfähiges Fachwissen",
+   "text": "Sinneseindrücke ermöglichen die Orientierung in der Umwelt. Sie liefern Informationen, die als Reize auf Sinnesorgane wirken und Sinneseindrücke im Gehirn hervorrufen.\nIm Gehirn findet Informationsverarbeitung statt, die sich auch als Sinnestäuschung äußert. Wahrnehmungen sind also stets subjektiv. Dies wird am Beispiel der Wärmeempfindung deutlich.\nDie Sinnesorgane sind reizspezifisch und haben charakteristische Grenzen (z. B. Tastschwelle, Temperaturdifferenzschwelle, Hörschwelle).\nDurch Messgeräte können Sinneseindrücke objektiviert (z. B. Thermometer, Waage) und das Sinnenspektrum erweitert werden (z. B. Ultraschall, IR-, UV-Licht)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p004",
+   "topicCode": "TF1",
+   "title": "Von den Sinnen zum Messen – Fachbegriffe",
+   "text": "Reiz – Erregung – Wahrnehmung\nSinnesorgan, Nerv, Gehirn\nSubjektivität / Objektivität\nTast-, Temperatur-, Hör-, Seh-, Geschmacks-, Geruchssinn"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p005",
+   "topicCode": "TF2",
+   "title": "Vom ganz Kleinen und ganz Großen – Erkenntnisgewinnung",
+   "text": "erschließen sich Größenverhältnisse mit Hilfe von Anschauungsmodellen (z. B. Planetenweg, Zellmodell) oder Skalen,\nerkennen Zellstrukturen mit Hilfe eines Mikroskops und stellen sie zeichnerisch dar,"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p006",
+   "topicCode": "TF2",
+   "title": "Vom ganz Kleinen und ganz Großen – Wissen nutzen",
+   "text": "veranschaulichen durch Modelle den räumlichen Bau von Zellen und den Aufbau unseres Planetensystems,\narbeiten sachgerecht, sorgsam und sicherheitsbewusst mit Mikroskop und anderen optischen Geräten."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p007",
+   "topicCode": "TF2",
+   "title": "Vom ganz Kleinen und ganz Großen – Bewertung",
+   "text": "reflektieren die Grenzen menschlicher Erkenntnis bei der Untersuchung des Makro- und Mikrokosmos (z. B. Beschreibung des Weltalls, Science Fiction)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p008",
+   "topicCode": "TF2",
+   "title": "Vom ganz Kleinen und ganz Großen – Anschlussfähiges Fachwissen",
+   "text": "Die unterschiedlichen Größenordnungen im Makro- und Mikrokosmos werden mit angepassten Maßeinheiten beschrieben. Die Größenverhältnisse werden in linearen Skalen und räumlichen Modellen veranschaulicht.\nZellen sind Grundbausteine der Lebewesen und kleinste lebende Einheiten. Im lichtmikroskopischen Bild der Zellen werden Organellen sichtbar."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p009",
+   "topicCode": "TF2",
+   "title": "Vom ganz Kleinen und ganz Großen – Fachbegriffe",
+   "text": "Zelle und Organelle (Zellwand, Zellkern, Vakuole, Chloroplasten)"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p010",
+   "topicCode": "TF3",
+   "title": "Bewegung zu Wasser, zu Lande und in der Luft – Erkenntnisgewinnung",
+   "text": "vergleichen Bewegungen zu Lande, zu Wasser oder in der Luft, z. B. im Hinblick auf Antriebsart, Energiebedarf, erreichbare Geschwindigkeit,\nbauen Modelle, um Zusammenhänge zwischen Struktur und Funktion zu erforschen (z. B. Papierflieger, Schwimmkörper, Beuger – Strecker, …)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p011",
+   "topicCode": "TF3",
+   "title": "Bewegung – Kommunikation",
+   "text": "argumentieren folgerichtig den Zusammenhang zwischen typischen Körpermerkmalen von Lebewesen und ihrer Fortbewegungsart,\nstellen Analogien (z. B. Fisch – U-Boot, Treibstoff – Nährstoff, Modell – Realität, …) in geeigneter Weise dar (z. B. durch vergleichende Tabellen)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p012",
+   "topicCode": "TF3",
+   "title": "Bewegung – Wissen nutzen",
+   "text": "entwickeln, bauen und optimieren Modelle, um Zusammenhänge zwischen Struktur und Funktion darzustellen (z. B. Gelenkmodelle, Seifenkistenoptimierung)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p013",
+   "topicCode": "TF3",
+   "title": "Bewegung – Bewertung",
+   "text": "reflektieren eigene Bewegungsgewohnheiten (z. B. mit Blick auf Sicherheit, Gesunderhaltung und nachhaltige Mobilität)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p014",
+   "topicCode": "TF3",
+   "title": "Bewegung – Anschlussfähiges Fachwissen",
+   "text": "Die Energie der Nährstoffe und Treibstoffe wird in Bewegungsenergie und Wärme umgewandelt.\nDer Energieinhalt von Stoffen kann z. B. in Form des Brennwerts angegeben werden.\nBewegung entsteht im Zusammenspiel von Skelett, Gelenken und Muskeln. Muskeln arbeiten nach dem Gegenspielerprinzip.\nIn den Körperzellen werden Nährstoffe verbrannt, erhöhter Nährstoffbedarf der Körperzellen bei Belastung zeigt sich durch erhöhte Atem- und Pulsfrequenz.\nWerden von Lebewesen mehr Nährstoffe aufgenommen als z. B. für Bewegung notwendig sind, werden Nährstoffspeicher angelegt.\nLebewesen sind in Körperbau und Bewegung an ihren Lebensraum angepasst, was an Vögeln oder Fischen verdeutlicht werden kann, u.a. durch Modelle."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p015",
+   "topicCode": "TF3",
+   "title": "Bewegung – Fachbegriffe",
+   "text": "Nährstoff\nSkelett\nMuskeln\nGelenke"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p016",
+   "topicCode": "TF4",
+   "title": "Pflanzen – Tiere – Lebensräume – Erkenntnisgewinnung",
+   "text": "entwickeln eigene Kriterien zur Ordnung der Vielfalt von Lebewesen,\nbestimmen Lebewesen mit Hilfe von Bestimmungsschlüsseln, z. B. Mikroorganismen im Gewässer, Pflanzen auf dem Schulgelände."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p017",
+   "topicCode": "TF4",
+   "title": "Pflanzen – Tiere – Lebensräume – Kommunikation",
+   "text": "stellen Nahrungsbeziehungen zwischen Lebewesen in Lebensräumen als Pfeildiagramme dar,\npräsentieren Ergebnisse eigener Erkundungen und Recherchen in geeigneter Form."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p018",
+   "topicCode": "TF4",
+   "title": "Pflanzen – Tiere – Lebensräume – Wissen nutzen",
+   "text": "beschreiben anhand äußerer Merkmale die Angepasstheit eines Tieres an seinen Lebensraum,\nleiten Bedingungen für die artgerechte Haltung von Nutz- oder Haustieren ab."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p019",
+   "topicCode": "TF4",
+   "title": "Pflanzen – Tiere – Lebensräume – Bewertung",
+   "text": "reflektieren den eigenen Umgang mit Pflanzen und Tieren,\nargumentieren das Für und Wider, z. B. bei der Anschaffung eines Haustieres,\nbeurteilen die Notwendigkeit des Schutzes bedrohter Arten,\ndiskutieren und vergleichen verschiedene Standpunkte und Interessenkonflikte bei Erhaltung und Gestaltung naturnaher Lebensräume mit dem Blick auf nachhaltige Entwicklung ( z. B. Jagd, Landwirtschaft, Naturschutz)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "Pflanzen – Tiere – Lebensräume – Anschlussfähiges Fachwissen",
+   "text": "Bauernhof, Acker, Wald, Wiese, Bach oder See sind Beispiele für abgegrenzte Lebensräume („Ökosysteme“). In ihnen sind Pflanzen und Tiere voneinander abhängig (z. B. durch Nahrungsbeziehungen).\nEin Ökosystem ist umso stabiler, je mehr Lebewesen in ihm vernetzt sind.\nIn allen Lebensräumen bilden die grünen Pflanzen die Ernährungsgrundlage aller Lebewesen. Sie liefern Baustoffe und sind Energiespender.\nLebensräume sind durch Umweltfaktoren (z. B. Licht, Beutegreifer) charakterisiert. An ausgewählten Tier- und Pflanzenbeispielen wird deutlich, dass Lebewesen an ihren Lebensraum angepasst sind (z. B. Maulwurf). Körperbau und Verhalten lassen Aussagen zur Lebensweise zu.\nMenschen leben in Ökosystemen und nutzen sie vielfältig (z. B. zur Ernährung und Rohstoffgewinnung).\nNutzbringende Eigenschaften von Pflanzen und Tieren werden durch Zuchtwahl verstärkt. Exemplarisch wird der Entwicklungsprozess vom Wildtier zum Haustier nachvollzogen (z. B. vom Wolf zum Hund).\nBedingungen für die artgerechte Haltung von Haustieren werden aus der Kenntnis der Lebensweise des Wildtier-Ahnen abgeleitet (z. B. Haushuhn).\nDie Folgen der Nutzung und die daraus resultierende Verantwortung des Menschen werden an ausgewählten Beispielen deutlich. Umweltschutzmaßnahmen werden verständlich."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Pflanzen – Tiere – Lebensräume – Fachbegriffe",
+   "text": "Ökosystem\nNahrungskette, Nahrungsnetz\nRäuber-Beute-Beziehung\nArtenvielfalt\nAngepasstheit bei Pflanzen und Tieren\nZuchtwahl und Züchtung\nartgerechte Tierhaltung, Tierschutzgesetz\nUmweltschutz\nArtenschutz"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p022",
+   "topicCode": "TF5",
+   "title": "Sonne – Wetter – Jahreszeiten – Erkenntnisgewinnung",
+   "text": "planen hypothesengeleitet Versuche zum Pflanzenwachstum und führen sie durch (z. B. Keimung von Samen)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p023",
+   "topicCode": "TF5",
+   "title": "Sonne – Wetter – Jahreszeiten – Kommunikation",
+   "text": "stellen die über einen längeren Zeitraum erhobenen Messdaten sach- und adressatengerecht dar."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p024",
+   "topicCode": "TF5",
+   "title": "Sonne – Wetter – Jahreszeiten – Wissen nutzen",
+   "text": "beschreiben den Zusammenhang zwischen typischen Körpermerkmalen von Lebewesen und den Veränderungen der Umweltfaktoren im Jahreslauf,"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p025",
+   "topicCode": "TF5",
+   "title": "Sonne – Wetter – Jahreszeiten – Bewertung",
+   "text": "reflektieren positive und negative Auswirkungen der Sonnenstrahlung unter gesundheitlichem Aspekt."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p026",
+   "topicCode": "TF5",
+   "title": "Sonne – Wetter – Jahreszeiten – Anschlussfähiges Fachwissen",
+   "text": "Die veränderten Umweltfaktoren im Jahreslauf haben Einfluss auf Pflanzen (z. B. Keimen, Blühen, Fruchtbildung) und Tiere (z. B. Vogelzug).\nLicht, Wasser und Wärme haben Einfluss auf das Pflanzenwachstum.\nDie Organe der Pflanze ermöglichen die Fotosynthese durch Aufnahme von Lichtenergie sowie Aufnahme und Transport von Rohstoffen (Mineralsalze, Wasser, Kohlenstoffdioxid).\nAn ausgewählten Beispielen werden Anpassungsstrategien erarbeitet: Temperaturänderung (z. B. Winterruhe) oder Nahrungsmangel (z. B. Speicherorgane).\nLichtenergie wird in Pflanzen für den Stoffaufbau genutzt."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p027",
+   "topicCode": "TF5",
+   "title": "Sonne – Wetter – Jahreszeiten – Fachbegriffe",
+   "text": "Fotosynthese\nIndividualentwicklung\nGrundbauplan der Blütenpflanze: Blatt, Spross, Wurzel\nAngepasstheit an Umweltfaktoren"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p028",
+   "topicCode": "TF8",
+   "title": "Körper und Gesundheit – Erkenntnisgewinnung",
+   "text": "erheben Messdaten zu Körperfunktionen (z. B. Atemfrequenz, Puls) und stellen sie sachgerecht dar,\nschließen von Schemazeichnungen auf die Lage oder den räumlichen Bau der Organe (z. B. Sexualorgane, innere Organe)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p029",
+   "topicCode": "TF8",
+   "title": "Körper und Gesundheit – Kommunikation",
+   "text": "unterscheiden beim Sprechen über Körperteile und -vorgänge zwischen der Alltagssprache und der biologischen/medizinischen Fachsprache."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p030",
+   "topicCode": "TF8",
+   "title": "Körper und Gesundheit – Wissen nutzen",
+   "text": "nutzen ihr Wissen über Ernährung, um eine gesunde Mahlzeit zusammenzustellen."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p031",
+   "topicCode": "TF8",
+   "title": "Körper und Gesundheit – Bewertung",
+   "text": "schätzen Folgen von Fehlernährung ab,\ndiskutieren und vergleichen verschiedene Einstellungen (z. B. zu Sport, Ernährung, Hygiene, Sexualität)."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Körper und Gesundheit – Anschlussfähiges Fachwissen",
+   "text": "Die inneren Organe des Menschen sind Funktionseinheiten: Lunge, Verdauungsorgane, Blut- und Blutgefäßsystem versorgen den Körper mit Nährstoffen und Sauerstoff.\nAbfallstoffe wie Kohlenstoffdioxid und Harnstoff werden über Lunge und Niere ausgeschieden.\nDas Herz ist der Motor des Blutkreislaufs.\nAtem- und Pulsfrequenz sind Messgrößen für die Beanspruchung von Herz und Kreislauf. Ihre Anpassung an den höheren Energiebedarf bei körperlicher Belastung ist ein Beispiel für Regulation.\nRegelmäßiger Sport führt zur Vergrößerung des Lungenvolumens und des Herzschlagvolumens. Mangelnde Bewegung verringert die Leistungsfähigkeit des Herz-Kreislauf-Systems.\nEine gesunde Ernährung stellt die Versorgung des Körpers mit Nährstoffen (als Energieträger und zum Aufbau des Körpers) und mit Vitaminen und Mineralstoffen sicher.\nGesunde Nahrung enthält Fett, Eiweiß, Kohlenhydrate und Vitamine und Mineralstoffe in ausgewogenen Mengen.\nEinseitige Ernährung (z. B. zu zuckerhaltig, zu fetthaltig) kann krank machen (z. B. Diabetes und Gefäßkrankheiten).\nIn der Pubertät wächst das Kind zum geschlechtsreifen Erwachsenen heran. Die damit einhergehenden Reifungen der primären und sekundären Geschlechtsmerkmale und Verhaltensänderungen werden durch Hormone ausgelöst.\nPeriodische Veränderungen in Ovar und Uterus erklären Menstruation und Eisprung.\nDie Keimzellbildung des Mannes erfolgt kontinuierlich.\nDie biologische Funktion der Sexualität ist die Fortpflanzung des Menschen und Stärkung der Bindung in der Partnerschaft.\nEs gibt verschiedene Formen der Sexualität.\nAus den Kenntnissen der Sexualorgane können Maßnahmen zur Gesundherhaltung des Körpers und zur Schwangerschaftsverhütung abgeleitet werden.\nAus der befruchteten Eizelle entwickelt sich in den Phasen der Schwangerschaft ein neuer Mensch.\nKenntnisse zum Sexualverhalten und die Fähigkeit zur Selbstbestimmung helfen beim Schutz vor sexuellem Missbrauch."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Körper und Gesundheit – Fachbegriffe",
+   "text": "Verdauungsorgane\nAtemorgane\nHerz-Kreislaufsystem\nPulsfrequenz\nAtemfrequenz\nNährstoffe (Kohlenhydrate, Fette, Eiweiße)\nVitamine\nMineralstoffe\nPubertät\nprimäre, sekundäre Geschlechtsmerkmale\nOvar, Hoden\nEizelle, Spermium\nBefruchtung\nEmbryonalentwicklung"
+  },
+  {
+   "id": "rp-bio-seki-5_6_p034",
+   "topicCode": "4.2",
+   "title": "Basiskonzept System – Konkretisierung für die Orientierungsstufe",
+   "text": "Besonderes Kennzeichen biologischer und technischer Systeme ist die Fähigkeit, Störungen durch Regulation und Steuerung entgegenzuwirken. Um dies zu verstehen, müssen die Schülerinnen und Schüler Kausalketten und Wirkungsgefüge innerhalb von Systemen beschreiben."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p035",
+   "topicCode": "4.2",
+   "title": "Basiskonzept Struktur – Eigenschaft – Funktion – Konkretisierung für die Orientierungsstufe",
+   "text": "In Klasse 5 / 6 erfolgt die Beschreibung der Angepasstheit und die Erklärung von Eigenschaften am konkreten Beispiel unter Betrachtung der makroskopischen Ebene."
+  },
+  {
+   "id": "rp-bio-seki-5_6_p036",
+   "topicCode": "4.2",
+   "title": "Basiskonzept Entwicklung – Konkretisierung für die Orientierungsstufe",
+   "text": "Am Ende der Orientierungsstufe verstehen die Schülerinnen und Schüler die Individualentwicklung von der Keimzelle an.\nDie Entwicklung von Nutzpflanzen oder Haustieren aus Wildtypen erklären die Schülerinnen und Schüler am Ende der Orientierungsstufe durch Zuchtwahl. Sie zeigen damit ein erstes Verständnis über Mutation und Selektion."
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "rp-5-6-tf1-001",
+   "passageId": "rp-bio-seki-5_6_p001",
+   "topicCode": "TF1",
+   "title": "führen einfache Versuche zur Leistung der Sinnesorgane durch und protokollieren fachgerecht,",
+   "description": "führen einfache Versuche zur Leistung der Sinnesorgane durch und protokollieren fachgerecht,",
+   "sourceText": "führen einfache Versuche zur Leistung der Sinnesorgane durch und protokollieren fachgerecht,",
+   "sourceSpan": "S. 20, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 20, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-002",
+   "passageId": "rp-bio-seki-5_6_p001",
+   "topicCode": "TF1",
+   "title": "führen einfache Experimente zur Unterscheidung von subjektiven Eindrücken und objektiv messbaren Daten …",
+   "description": "führen einfache Experimente zur Unterscheidung von subjektiven Eindrücken und objektiv messbaren Daten durch (z. B. Temperatursinn, Drucksinn),",
+   "sourceText": "führen einfache Experimente zur Unterscheidung von subjektiven Eindrücken und objektiv messbaren Daten durch (z. B. Temperatursinn, Drucksinn),",
+   "sourceSpan": "S. 20, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 20, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-003",
+   "passageId": "rp-bio-seki-5_6_p002",
+   "topicCode": "TF1",
+   "title": "beurteilen Maßnahmen zur Gesunderhaltung der Sinnesorgane (z. B. Schutz der Augen, Hautschutz, Gehörschutz).",
+   "description": "beurteilen Maßnahmen zur Gesunderhaltung der Sinnesorgane (z. B. Schutz der Augen, Hautschutz, Gehörschutz).",
+   "sourceText": "beurteilen Maßnahmen zur Gesunderhaltung der Sinnesorgane (z. B. Schutz der Augen, Hautschutz, Gehörschutz).",
+   "sourceSpan": "S. 20, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 20, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-004",
+   "passageId": "rp-bio-seki-5_6_p003",
+   "topicCode": "TF1",
+   "title": "Sinneseindrücke ermöglichen die Orientierung in der Umwelt. Sie liefern Informationen, die als Reize auf …",
+   "description": "Sinneseindrücke ermöglichen die Orientierung in der Umwelt. Sie liefern Informationen, die als Reize auf Sinnesorgane wirken und Sinneseindrücke im Gehirn hervorrufen.",
+   "sourceText": "Sinneseindrücke ermöglichen die Orientierung in der Umwelt. Sie liefern Informationen, die als Reize auf Sinnesorgane wirken und Sinneseindrücke im Gehirn hervorrufen.",
+   "sourceSpan": "S. 21, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 21, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-005",
+   "passageId": "rp-bio-seki-5_6_p003",
+   "topicCode": "TF1",
+   "title": "Im Gehirn findet Informationsverarbeitung statt, die sich auch als Sinnestäuschung äußert. Wahrnehmungen …",
+   "description": "Im Gehirn findet Informationsverarbeitung statt, die sich auch als Sinnestäuschung äußert. Wahrnehmungen sind also stets subjektiv. Dies wird am Beispiel der Wärmeempfindung deutlich.",
+   "sourceText": "Im Gehirn findet Informationsverarbeitung statt, die sich auch als Sinnestäuschung äußert. Wahrnehmungen sind also stets subjektiv. Dies wird am Beispiel der Wärmeempfindung deutlich.",
+   "sourceSpan": "S. 21, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 21, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-006",
+   "passageId": "rp-bio-seki-5_6_p003",
+   "topicCode": "TF1",
+   "title": "Die Sinnesorgane sind reizspezifisch und haben charakteristische Grenzen (z. B. Tastschwelle, …",
+   "description": "Die Sinnesorgane sind reizspezifisch und haben charakteristische Grenzen (z. B. Tastschwelle, Temperaturdifferenzschwelle, Hörschwelle).",
+   "sourceText": "Die Sinnesorgane sind reizspezifisch und haben charakteristische Grenzen (z. B. Tastschwelle, Temperaturdifferenzschwelle, Hörschwelle).",
+   "sourceSpan": "S. 21, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 21, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-007",
+   "passageId": "rp-bio-seki-5_6_p003",
+   "topicCode": "TF1",
+   "title": "Durch Messgeräte können Sinneseindrücke objektiviert (z. B. Thermometer, Waage) und das Sinnenspektrum …",
+   "description": "Durch Messgeräte können Sinneseindrücke objektiviert (z. B. Thermometer, Waage) und das Sinnenspektrum erweitert werden (z. B. Ultraschall, IR-, UV-Licht).",
+   "sourceText": "Durch Messgeräte können Sinneseindrücke objektiviert (z. B. Thermometer, Waage) und das Sinnenspektrum erweitert werden (z. B. Ultraschall, IR-, UV-Licht).",
+   "sourceSpan": "S. 21, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 21, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-008",
+   "passageId": "rp-bio-seki-5_6_p004",
+   "topicCode": "TF1",
+   "title": "Reiz – Erregung – Wahrnehmung",
+   "description": "Reiz – Erregung – Wahrnehmung",
+   "sourceText": "Reiz – Erregung – Wahrnehmung",
+   "sourceSpan": "S. 21, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 21, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-009",
+   "passageId": "rp-bio-seki-5_6_p004",
+   "topicCode": "TF1",
+   "title": "Sinnesorgan, Nerv, Gehirn",
+   "description": "Sinnesorgan, Nerv, Gehirn",
+   "sourceText": "Sinnesorgan, Nerv, Gehirn",
+   "sourceSpan": "S. 21, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 21, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-010",
+   "passageId": "rp-bio-seki-5_6_p004",
+   "topicCode": "TF1",
+   "title": "Subjektivität / Objektivität",
+   "description": "Subjektivität / Objektivität",
+   "sourceText": "Subjektivität / Objektivität",
+   "sourceSpan": "S. 21, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 21, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf1-011",
+   "passageId": "rp-bio-seki-5_6_p004",
+   "topicCode": "TF1",
+   "title": "Tast-, Temperatur-, Hör-, Seh-, Geschmacks-, Geruchssinn",
+   "description": "Tast-, Temperatur-, Hör-, Seh-, Geschmacks-, Geruchssinn",
+   "sourceText": "Tast-, Temperatur-, Hör-, Seh-, Geschmacks-, Geruchssinn",
+   "sourceSpan": "S. 21, TF1",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 21, TF1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf2-001",
+   "passageId": "rp-bio-seki-5_6_p005",
+   "topicCode": "TF2",
+   "title": "erschließen sich Größenverhältnisse mit Hilfe von Anschauungsmodellen (z. B. Planetenweg, Zellmodell) oder …",
+   "description": "erschließen sich Größenverhältnisse mit Hilfe von Anschauungsmodellen (z. B. Planetenweg, Zellmodell) oder Skalen,",
+   "sourceText": "erschließen sich Größenverhältnisse mit Hilfe von Anschauungsmodellen (z. B. Planetenweg, Zellmodell) oder Skalen,",
+   "sourceSpan": "S. 24, TF2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 24, TF2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf2-002",
+   "passageId": "rp-bio-seki-5_6_p005",
+   "topicCode": "TF2",
+   "title": "erkennen Zellstrukturen mit Hilfe eines Mikroskops und stellen sie zeichnerisch dar,",
+   "description": "erkennen Zellstrukturen mit Hilfe eines Mikroskops und stellen sie zeichnerisch dar,",
+   "sourceText": "erkennen Zellstrukturen mit Hilfe eines Mikroskops und stellen sie zeichnerisch dar,",
+   "sourceSpan": "S. 24, TF2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 24, TF2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf2-003",
+   "passageId": "rp-bio-seki-5_6_p006",
+   "topicCode": "TF2",
+   "title": "veranschaulichen durch Modelle den räumlichen Bau von Zellen und den Aufbau unseres Planetensystems,",
+   "description": "veranschaulichen durch Modelle den räumlichen Bau von Zellen und den Aufbau unseres Planetensystems,",
+   "sourceText": "veranschaulichen durch Modelle den räumlichen Bau von Zellen und den Aufbau unseres Planetensystems,",
+   "sourceSpan": "S. 24, TF2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 24, TF2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf2-004",
+   "passageId": "rp-bio-seki-5_6_p006",
+   "topicCode": "TF2",
+   "title": "arbeiten sachgerecht, sorgsam und sicherheitsbewusst mit Mikroskop und anderen optischen Geräten.",
+   "description": "arbeiten sachgerecht, sorgsam und sicherheitsbewusst mit Mikroskop und anderen optischen Geräten.",
+   "sourceText": "arbeiten sachgerecht, sorgsam und sicherheitsbewusst mit Mikroskop und anderen optischen Geräten.",
+   "sourceSpan": "S. 24, TF2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 24, TF2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf2-005",
+   "passageId": "rp-bio-seki-5_6_p007",
+   "topicCode": "TF2",
+   "title": "reflektieren die Grenzen menschlicher Erkenntnis bei der Untersuchung des Makro- und Mikrokosmos (z. B. …",
+   "description": "reflektieren die Grenzen menschlicher Erkenntnis bei der Untersuchung des Makro- und Mikrokosmos (z. B. Beschreibung des Weltalls, Science Fiction).",
+   "sourceText": "reflektieren die Grenzen menschlicher Erkenntnis bei der Untersuchung des Makro- und Mikrokosmos (z. B. Beschreibung des Weltalls, Science Fiction).",
+   "sourceSpan": "S. 24, TF2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 24, TF2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf2-006",
+   "passageId": "rp-bio-seki-5_6_p008",
+   "topicCode": "TF2",
+   "title": "Die unterschiedlichen Größenordnungen im Makro- und Mikrokosmos werden mit angepassten Maßeinheiten …",
+   "description": "Die unterschiedlichen Größenordnungen im Makro- und Mikrokosmos werden mit angepassten Maßeinheiten beschrieben. Die Größenverhältnisse werden in linearen Skalen und räumlichen Modellen veranschaulicht.",
+   "sourceText": "Die unterschiedlichen Größenordnungen im Makro- und Mikrokosmos werden mit angepassten Maßeinheiten beschrieben. Die Größenverhältnisse werden in linearen Skalen und räumlichen Modellen veranschaulicht.",
+   "sourceSpan": "S. 25, TF2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 25, TF2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf2-007",
+   "passageId": "rp-bio-seki-5_6_p008",
+   "topicCode": "TF2",
+   "title": "Zellen sind Grundbausteine der Lebewesen und kleinste lebende Einheiten. Im lichtmikroskopischen Bild der …",
+   "description": "Zellen sind Grundbausteine der Lebewesen und kleinste lebende Einheiten. Im lichtmikroskopischen Bild der Zellen werden Organellen sichtbar.",
+   "sourceText": "Zellen sind Grundbausteine der Lebewesen und kleinste lebende Einheiten. Im lichtmikroskopischen Bild der Zellen werden Organellen sichtbar.",
+   "sourceSpan": "S. 25, TF2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 25, TF2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf2-008",
+   "passageId": "rp-bio-seki-5_6_p009",
+   "topicCode": "TF2",
+   "title": "Zelle und Organelle (Zellwand, Zellkern, Vakuole, Chloroplasten)",
+   "description": "Zelle und Organelle (Zellwand, Zellkern, Vakuole, Chloroplasten)",
+   "sourceText": "Zelle und Organelle (Zellwand, Zellkern, Vakuole, Chloroplasten)",
+   "sourceSpan": "S. 25, TF2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 25, TF2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-001",
+   "passageId": "rp-bio-seki-5_6_p010",
+   "topicCode": "TF3",
+   "title": "vergleichen Bewegungen zu Lande, zu Wasser oder in der Luft, z. B. im Hinblick auf Antriebsart, …",
+   "description": "vergleichen Bewegungen zu Lande, zu Wasser oder in der Luft, z. B. im Hinblick auf Antriebsart, Energiebedarf, erreichbare Geschwindigkeit,",
+   "sourceText": "vergleichen Bewegungen zu Lande, zu Wasser oder in der Luft, z. B. im Hinblick auf Antriebsart, Energiebedarf, erreichbare Geschwindigkeit,",
+   "sourceSpan": "S. 28, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 28, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-002",
+   "passageId": "rp-bio-seki-5_6_p010",
+   "topicCode": "TF3",
+   "title": "bauen Modelle, um Zusammenhänge zwischen Struktur und Funktion zu erforschen (z. B. Papierflieger, …",
+   "description": "bauen Modelle, um Zusammenhänge zwischen Struktur und Funktion zu erforschen (z. B. Papierflieger, Schwimmkörper, Beuger – Strecker, …).",
+   "sourceText": "bauen Modelle, um Zusammenhänge zwischen Struktur und Funktion zu erforschen (z. B. Papierflieger, Schwimmkörper, Beuger – Strecker, …).",
+   "sourceSpan": "S. 28, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 28, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-003",
+   "passageId": "rp-bio-seki-5_6_p011",
+   "topicCode": "TF3",
+   "title": "argumentieren folgerichtig den Zusammenhang zwischen typischen Körpermerkmalen von Lebewesen und ihrer …",
+   "description": "argumentieren folgerichtig den Zusammenhang zwischen typischen Körpermerkmalen von Lebewesen und ihrer Fortbewegungsart,",
+   "sourceText": "argumentieren folgerichtig den Zusammenhang zwischen typischen Körpermerkmalen von Lebewesen und ihrer Fortbewegungsart,",
+   "sourceSpan": "S. 28, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 28, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-004",
+   "passageId": "rp-bio-seki-5_6_p011",
+   "topicCode": "TF3",
+   "title": "stellen Analogien (z. B. Fisch – U-Boot, Treibstoff – Nährstoff, Modell – Realität, …) in geeigneter Weise …",
+   "description": "stellen Analogien (z. B. Fisch – U-Boot, Treibstoff – Nährstoff, Modell – Realität, …) in geeigneter Weise dar (z. B. durch vergleichende Tabellen).",
+   "sourceText": "stellen Analogien (z. B. Fisch – U-Boot, Treibstoff – Nährstoff, Modell – Realität, …) in geeigneter Weise dar (z. B. durch vergleichende Tabellen).",
+   "sourceSpan": "S. 28, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 28, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-005",
+   "passageId": "rp-bio-seki-5_6_p012",
+   "topicCode": "TF3",
+   "title": "entwickeln, bauen und optimieren Modelle, um Zusammenhänge zwischen Struktur und Funktion darzustellen (z. …",
+   "description": "entwickeln, bauen und optimieren Modelle, um Zusammenhänge zwischen Struktur und Funktion darzustellen (z. B. Gelenkmodelle, Seifenkistenoptimierung).",
+   "sourceText": "entwickeln, bauen und optimieren Modelle, um Zusammenhänge zwischen Struktur und Funktion darzustellen (z. B. Gelenkmodelle, Seifenkistenoptimierung).",
+   "sourceSpan": "S. 28, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 28, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-006",
+   "passageId": "rp-bio-seki-5_6_p013",
+   "topicCode": "TF3",
+   "title": "reflektieren eigene Bewegungsgewohnheiten (z. B. mit Blick auf Sicherheit, Gesunderhaltung und nachhaltige …",
+   "description": "reflektieren eigene Bewegungsgewohnheiten (z. B. mit Blick auf Sicherheit, Gesunderhaltung und nachhaltige Mobilität).",
+   "sourceText": "reflektieren eigene Bewegungsgewohnheiten (z. B. mit Blick auf Sicherheit, Gesunderhaltung und nachhaltige Mobilität).",
+   "sourceSpan": "S. 28, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 28, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-007",
+   "passageId": "rp-bio-seki-5_6_p014",
+   "topicCode": "TF3",
+   "title": "Die Energie der Nährstoffe und Treibstoffe wird in Bewegungsenergie und Wärme umgewandelt.",
+   "description": "Die Energie der Nährstoffe und Treibstoffe wird in Bewegungsenergie und Wärme umgewandelt.",
+   "sourceText": "Die Energie der Nährstoffe und Treibstoffe wird in Bewegungsenergie und Wärme umgewandelt.",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-008",
+   "passageId": "rp-bio-seki-5_6_p014",
+   "topicCode": "TF3",
+   "title": "Der Energieinhalt von Stoffen kann z. B. in Form des Brennwerts angegeben werden.",
+   "description": "Der Energieinhalt von Stoffen kann z. B. in Form des Brennwerts angegeben werden.",
+   "sourceText": "Der Energieinhalt von Stoffen kann z. B. in Form des Brennwerts angegeben werden.",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-009",
+   "passageId": "rp-bio-seki-5_6_p014",
+   "topicCode": "TF3",
+   "title": "Bewegung entsteht im Zusammenspiel von Skelett, Gelenken und Muskeln. Muskeln arbeiten nach dem …",
+   "description": "Bewegung entsteht im Zusammenspiel von Skelett, Gelenken und Muskeln. Muskeln arbeiten nach dem Gegenspielerprinzip.",
+   "sourceText": "Bewegung entsteht im Zusammenspiel von Skelett, Gelenken und Muskeln. Muskeln arbeiten nach dem Gegenspielerprinzip.",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-010",
+   "passageId": "rp-bio-seki-5_6_p014",
+   "topicCode": "TF3",
+   "title": "In den Körperzellen werden Nährstoffe verbrannt, erhöhter Nährstoffbedarf der Körperzellen bei Belastung …",
+   "description": "In den Körperzellen werden Nährstoffe verbrannt, erhöhter Nährstoffbedarf der Körperzellen bei Belastung zeigt sich durch erhöhte Atem- und Pulsfrequenz.",
+   "sourceText": "In den Körperzellen werden Nährstoffe verbrannt, erhöhter Nährstoffbedarf der Körperzellen bei Belastung zeigt sich durch erhöhte Atem- und Pulsfrequenz.",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-011",
+   "passageId": "rp-bio-seki-5_6_p014",
+   "topicCode": "TF3",
+   "title": "Werden von Lebewesen mehr Nährstoffe aufgenommen als z. B. für Bewegung notwendig sind, werden …",
+   "description": "Werden von Lebewesen mehr Nährstoffe aufgenommen als z. B. für Bewegung notwendig sind, werden Nährstoffspeicher angelegt.",
+   "sourceText": "Werden von Lebewesen mehr Nährstoffe aufgenommen als z. B. für Bewegung notwendig sind, werden Nährstoffspeicher angelegt.",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-012",
+   "passageId": "rp-bio-seki-5_6_p014",
+   "topicCode": "TF3",
+   "title": "Lebewesen sind in Körperbau und Bewegung an ihren Lebensraum angepasst, was an Vögeln oder Fischen …",
+   "description": "Lebewesen sind in Körperbau und Bewegung an ihren Lebensraum angepasst, was an Vögeln oder Fischen verdeutlicht werden kann, u.a. durch Modelle.",
+   "sourceText": "Lebewesen sind in Körperbau und Bewegung an ihren Lebensraum angepasst, was an Vögeln oder Fischen verdeutlicht werden kann, u.a. durch Modelle.",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-013",
+   "passageId": "rp-bio-seki-5_6_p015",
+   "topicCode": "TF3",
+   "title": "Nährstoff",
+   "description": "Nährstoff",
+   "sourceText": "Nährstoff",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-014",
+   "passageId": "rp-bio-seki-5_6_p015",
+   "topicCode": "TF3",
+   "title": "Skelett",
+   "description": "Skelett",
+   "sourceText": "Skelett",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-015",
+   "passageId": "rp-bio-seki-5_6_p015",
+   "topicCode": "TF3",
+   "title": "Muskeln",
+   "description": "Muskeln",
+   "sourceText": "Muskeln",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf3-016",
+   "passageId": "rp-bio-seki-5_6_p015",
+   "topicCode": "TF3",
+   "title": "Gelenke",
+   "description": "Gelenke",
+   "sourceText": "Gelenke",
+   "sourceSpan": "S. 29, TF3",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 29, TF3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-001",
+   "passageId": "rp-bio-seki-5_6_p016",
+   "topicCode": "TF4",
+   "title": "entwickeln eigene Kriterien zur Ordnung der Vielfalt von Lebewesen,",
+   "description": "entwickeln eigene Kriterien zur Ordnung der Vielfalt von Lebewesen,",
+   "sourceText": "entwickeln eigene Kriterien zur Ordnung der Vielfalt von Lebewesen,",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-002",
+   "passageId": "rp-bio-seki-5_6_p016",
+   "topicCode": "TF4",
+   "title": "bestimmen Lebewesen mit Hilfe von Bestimmungsschlüsseln, z. B. Mikroorganismen im Gewässer, Pflanzen auf …",
+   "description": "bestimmen Lebewesen mit Hilfe von Bestimmungsschlüsseln, z. B. Mikroorganismen im Gewässer, Pflanzen auf dem Schulgelände.",
+   "sourceText": "bestimmen Lebewesen mit Hilfe von Bestimmungsschlüsseln, z. B. Mikroorganismen im Gewässer, Pflanzen auf dem Schulgelände.",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-003",
+   "passageId": "rp-bio-seki-5_6_p017",
+   "topicCode": "TF4",
+   "title": "stellen Nahrungsbeziehungen zwischen Lebewesen in Lebensräumen als Pfeildiagramme dar,",
+   "description": "stellen Nahrungsbeziehungen zwischen Lebewesen in Lebensräumen als Pfeildiagramme dar,",
+   "sourceText": "stellen Nahrungsbeziehungen zwischen Lebewesen in Lebensräumen als Pfeildiagramme dar,",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-004",
+   "passageId": "rp-bio-seki-5_6_p017",
+   "topicCode": "TF4",
+   "title": "präsentieren Ergebnisse eigener Erkundungen und Recherchen in geeigneter Form.",
+   "description": "präsentieren Ergebnisse eigener Erkundungen und Recherchen in geeigneter Form.",
+   "sourceText": "präsentieren Ergebnisse eigener Erkundungen und Recherchen in geeigneter Form.",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-005",
+   "passageId": "rp-bio-seki-5_6_p018",
+   "topicCode": "TF4",
+   "title": "beschreiben anhand äußerer Merkmale die Angepasstheit eines Tieres an seinen Lebensraum,",
+   "description": "beschreiben anhand äußerer Merkmale die Angepasstheit eines Tieres an seinen Lebensraum,",
+   "sourceText": "beschreiben anhand äußerer Merkmale die Angepasstheit eines Tieres an seinen Lebensraum,",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-006",
+   "passageId": "rp-bio-seki-5_6_p018",
+   "topicCode": "TF4",
+   "title": "leiten Bedingungen für die artgerechte Haltung von Nutz- oder Haustieren ab.",
+   "description": "leiten Bedingungen für die artgerechte Haltung von Nutz- oder Haustieren ab.",
+   "sourceText": "leiten Bedingungen für die artgerechte Haltung von Nutz- oder Haustieren ab.",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-007",
+   "passageId": "rp-bio-seki-5_6_p019",
+   "topicCode": "TF4",
+   "title": "reflektieren den eigenen Umgang mit Pflanzen und Tieren,",
+   "description": "reflektieren den eigenen Umgang mit Pflanzen und Tieren,",
+   "sourceText": "reflektieren den eigenen Umgang mit Pflanzen und Tieren,",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-008",
+   "passageId": "rp-bio-seki-5_6_p019",
+   "topicCode": "TF4",
+   "title": "argumentieren das Für und Wider, z. B. bei der Anschaffung eines Haustieres,",
+   "description": "argumentieren das Für und Wider, z. B. bei der Anschaffung eines Haustieres,",
+   "sourceText": "argumentieren das Für und Wider, z. B. bei der Anschaffung eines Haustieres,",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-009",
+   "passageId": "rp-bio-seki-5_6_p019",
+   "topicCode": "TF4",
+   "title": "beurteilen die Notwendigkeit des Schutzes bedrohter Arten,",
+   "description": "beurteilen die Notwendigkeit des Schutzes bedrohter Arten,",
+   "sourceText": "beurteilen die Notwendigkeit des Schutzes bedrohter Arten,",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-010",
+   "passageId": "rp-bio-seki-5_6_p019",
+   "topicCode": "TF4",
+   "title": "diskutieren und vergleichen verschiedene Standpunkte und Interessenkonflikte bei Erhaltung und Gestaltung …",
+   "description": "diskutieren und vergleichen verschiedene Standpunkte und Interessenkonflikte bei Erhaltung und Gestaltung naturnaher Lebensräume mit dem Blick auf nachhaltige Entwicklung ( z. B. Jagd, Landwirtschaft, Naturschutz).",
+   "sourceText": "diskutieren und vergleichen verschiedene Standpunkte und Interessenkonflikte bei Erhaltung und Gestaltung naturnaher Lebensräume mit dem Blick auf nachhaltige Entwicklung ( z. B. Jagd, Landwirtschaft, Naturschutz).",
+   "sourceSpan": "S. 32, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 32, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-011",
+   "passageId": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "Bauernhof, Acker, Wald, Wiese, Bach oder See sind Beispiele für abgegrenzte Lebensräume („Ökosysteme“). In …",
+   "description": "Bauernhof, Acker, Wald, Wiese, Bach oder See sind Beispiele für abgegrenzte Lebensräume („Ökosysteme“). In ihnen sind Pflanzen und Tiere voneinander abhängig (z. B. durch Nahrungsbeziehungen).",
+   "sourceText": "Bauernhof, Acker, Wald, Wiese, Bach oder See sind Beispiele für abgegrenzte Lebensräume („Ökosysteme“). In ihnen sind Pflanzen und Tiere voneinander abhängig (z. B. durch Nahrungsbeziehungen).",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-012",
+   "passageId": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "Ein Ökosystem ist umso stabiler, je mehr Lebewesen in ihm vernetzt sind.",
+   "description": "Ein Ökosystem ist umso stabiler, je mehr Lebewesen in ihm vernetzt sind.",
+   "sourceText": "Ein Ökosystem ist umso stabiler, je mehr Lebewesen in ihm vernetzt sind.",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-013",
+   "passageId": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "In allen Lebensräumen bilden die grünen Pflanzen die Ernährungsgrundlage aller Lebewesen. Sie liefern …",
+   "description": "In allen Lebensräumen bilden die grünen Pflanzen die Ernährungsgrundlage aller Lebewesen. Sie liefern Baustoffe und sind Energiespender.",
+   "sourceText": "In allen Lebensräumen bilden die grünen Pflanzen die Ernährungsgrundlage aller Lebewesen. Sie liefern Baustoffe und sind Energiespender.",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-014",
+   "passageId": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "Lebensräume sind durch Umweltfaktoren (z. B. Licht, Beutegreifer) charakterisiert. An ausgewählten Tier- …",
+   "description": "Lebensräume sind durch Umweltfaktoren (z. B. Licht, Beutegreifer) charakterisiert. An ausgewählten Tier- und Pflanzenbeispielen wird deutlich, dass Lebewesen an ihren Lebensraum angepasst sind (z. B. Maulwurf). Körperbau und Verhalten lassen Aussagen zur Lebensweise zu.",
+   "sourceText": "Lebensräume sind durch Umweltfaktoren (z. B. Licht, Beutegreifer) charakterisiert. An ausgewählten Tier- und Pflanzenbeispielen wird deutlich, dass Lebewesen an ihren Lebensraum angepasst sind (z. B. Maulwurf). Körperbau und Verhalten lassen Aussagen zur Lebensweise zu.",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-015",
+   "passageId": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "Menschen leben in Ökosystemen und nutzen sie vielfältig (z. B. zur Ernährung und Rohstoffgewinnung).",
+   "description": "Menschen leben in Ökosystemen und nutzen sie vielfältig (z. B. zur Ernährung und Rohstoffgewinnung).",
+   "sourceText": "Menschen leben in Ökosystemen und nutzen sie vielfältig (z. B. zur Ernährung und Rohstoffgewinnung).",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-016",
+   "passageId": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "Nutzbringende Eigenschaften von Pflanzen und Tieren werden durch Zuchtwahl verstärkt. Exemplarisch wird …",
+   "description": "Nutzbringende Eigenschaften von Pflanzen und Tieren werden durch Zuchtwahl verstärkt. Exemplarisch wird der Entwicklungsprozess vom Wildtier zum Haustier nachvollzogen (z. B. vom Wolf zum Hund).",
+   "sourceText": "Nutzbringende Eigenschaften von Pflanzen und Tieren werden durch Zuchtwahl verstärkt. Exemplarisch wird der Entwicklungsprozess vom Wildtier zum Haustier nachvollzogen (z. B. vom Wolf zum Hund).",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-017",
+   "passageId": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "Bedingungen für die artgerechte Haltung von Haustieren werden aus der Kenntnis der Lebensweise des …",
+   "description": "Bedingungen für die artgerechte Haltung von Haustieren werden aus der Kenntnis der Lebensweise des Wildtier-Ahnen abgeleitet (z. B. Haushuhn).",
+   "sourceText": "Bedingungen für die artgerechte Haltung von Haustieren werden aus der Kenntnis der Lebensweise des Wildtier-Ahnen abgeleitet (z. B. Haushuhn).",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-018",
+   "passageId": "rp-bio-seki-5_6_p020",
+   "topicCode": "TF4",
+   "title": "Die Folgen der Nutzung und die daraus resultierende Verantwortung des Menschen werden an ausgewählten …",
+   "description": "Die Folgen der Nutzung und die daraus resultierende Verantwortung des Menschen werden an ausgewählten Beispielen deutlich. Umweltschutzmaßnahmen werden verständlich.",
+   "sourceText": "Die Folgen der Nutzung und die daraus resultierende Verantwortung des Menschen werden an ausgewählten Beispielen deutlich. Umweltschutzmaßnahmen werden verständlich.",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-019",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Ökosystem",
+   "description": "Ökosystem",
+   "sourceText": "Ökosystem",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-020",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Nahrungskette, Nahrungsnetz",
+   "description": "Nahrungskette, Nahrungsnetz",
+   "sourceText": "Nahrungskette, Nahrungsnetz",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-021",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Räuber-Beute-Beziehung",
+   "description": "Räuber-Beute-Beziehung",
+   "sourceText": "Räuber-Beute-Beziehung",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-022",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Artenvielfalt",
+   "description": "Artenvielfalt",
+   "sourceText": "Artenvielfalt",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-023",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Angepasstheit bei Pflanzen und Tieren",
+   "description": "Angepasstheit bei Pflanzen und Tieren",
+   "sourceText": "Angepasstheit bei Pflanzen und Tieren",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-024",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Zuchtwahl und Züchtung",
+   "description": "Zuchtwahl und Züchtung",
+   "sourceText": "Zuchtwahl und Züchtung",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-025",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "artgerechte Tierhaltung, Tierschutzgesetz",
+   "description": "artgerechte Tierhaltung, Tierschutzgesetz",
+   "sourceText": "artgerechte Tierhaltung, Tierschutzgesetz",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-026",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Umweltschutz",
+   "description": "Umweltschutz",
+   "sourceText": "Umweltschutz",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf4-027",
+   "passageId": "rp-bio-seki-5_6_p021",
+   "topicCode": "TF4",
+   "title": "Artenschutz",
+   "description": "Artenschutz",
+   "sourceText": "Artenschutz",
+   "sourceSpan": "S. 33, TF4",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 33, TF4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-001",
+   "passageId": "rp-bio-seki-5_6_p022",
+   "topicCode": "TF5",
+   "title": "planen hypothesengeleitet Versuche zum Pflanzenwachstum und führen sie durch (z. B. Keimung von Samen).",
+   "description": "planen hypothesengeleitet Versuche zum Pflanzenwachstum und führen sie durch (z. B. Keimung von Samen).",
+   "sourceText": "planen hypothesengeleitet Versuche zum Pflanzenwachstum und führen sie durch (z. B. Keimung von Samen).",
+   "sourceSpan": "S. 36, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 36, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-002",
+   "passageId": "rp-bio-seki-5_6_p023",
+   "topicCode": "TF5",
+   "title": "stellen die über einen längeren Zeitraum erhobenen Messdaten sach- und adressatengerecht dar.",
+   "description": "stellen die über einen längeren Zeitraum erhobenen Messdaten sach- und adressatengerecht dar.",
+   "sourceText": "stellen die über einen längeren Zeitraum erhobenen Messdaten sach- und adressatengerecht dar.",
+   "sourceSpan": "S. 36, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 36, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-003",
+   "passageId": "rp-bio-seki-5_6_p024",
+   "topicCode": "TF5",
+   "title": "beschreiben den Zusammenhang zwischen typischen Körpermerkmalen von Lebewesen und den Veränderungen der …",
+   "description": "beschreiben den Zusammenhang zwischen typischen Körpermerkmalen von Lebewesen und den Veränderungen der Umweltfaktoren im Jahreslauf,",
+   "sourceText": "beschreiben den Zusammenhang zwischen typischen Körpermerkmalen von Lebewesen und den Veränderungen der Umweltfaktoren im Jahreslauf,",
+   "sourceSpan": "S. 36, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 36, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-004",
+   "passageId": "rp-bio-seki-5_6_p025",
+   "topicCode": "TF5",
+   "title": "reflektieren positive und negative Auswirkungen der Sonnenstrahlung unter gesundheitlichem Aspekt.",
+   "description": "reflektieren positive und negative Auswirkungen der Sonnenstrahlung unter gesundheitlichem Aspekt.",
+   "sourceText": "reflektieren positive und negative Auswirkungen der Sonnenstrahlung unter gesundheitlichem Aspekt.",
+   "sourceSpan": "S. 36, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 36, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-005",
+   "passageId": "rp-bio-seki-5_6_p026",
+   "topicCode": "TF5",
+   "title": "Die veränderten Umweltfaktoren im Jahreslauf haben Einfluss auf Pflanzen (z. B. Keimen, Blühen, …",
+   "description": "Die veränderten Umweltfaktoren im Jahreslauf haben Einfluss auf Pflanzen (z. B. Keimen, Blühen, Fruchtbildung) und Tiere (z. B. Vogelzug).",
+   "sourceText": "Die veränderten Umweltfaktoren im Jahreslauf haben Einfluss auf Pflanzen (z. B. Keimen, Blühen, Fruchtbildung) und Tiere (z. B. Vogelzug).",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-006",
+   "passageId": "rp-bio-seki-5_6_p026",
+   "topicCode": "TF5",
+   "title": "Licht, Wasser und Wärme haben Einfluss auf das Pflanzenwachstum.",
+   "description": "Licht, Wasser und Wärme haben Einfluss auf das Pflanzenwachstum.",
+   "sourceText": "Licht, Wasser und Wärme haben Einfluss auf das Pflanzenwachstum.",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-007",
+   "passageId": "rp-bio-seki-5_6_p026",
+   "topicCode": "TF5",
+   "title": "Die Organe der Pflanze ermöglichen die Fotosynthese durch Aufnahme von Lichtenergie sowie Aufnahme und …",
+   "description": "Die Organe der Pflanze ermöglichen die Fotosynthese durch Aufnahme von Lichtenergie sowie Aufnahme und Transport von Rohstoffen (Mineralsalze, Wasser, Kohlenstoffdioxid).",
+   "sourceText": "Die Organe der Pflanze ermöglichen die Fotosynthese durch Aufnahme von Lichtenergie sowie Aufnahme und Transport von Rohstoffen (Mineralsalze, Wasser, Kohlenstoffdioxid).",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-008",
+   "passageId": "rp-bio-seki-5_6_p026",
+   "topicCode": "TF5",
+   "title": "An ausgewählten Beispielen werden Anpassungsstrategien erarbeitet: Temperaturänderung (z. B. Winterruhe) …",
+   "description": "An ausgewählten Beispielen werden Anpassungsstrategien erarbeitet: Temperaturänderung (z. B. Winterruhe) oder Nahrungsmangel (z. B. Speicherorgane).",
+   "sourceText": "An ausgewählten Beispielen werden Anpassungsstrategien erarbeitet: Temperaturänderung (z. B. Winterruhe) oder Nahrungsmangel (z. B. Speicherorgane).",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-009",
+   "passageId": "rp-bio-seki-5_6_p026",
+   "topicCode": "TF5",
+   "title": "Lichtenergie wird in Pflanzen für den Stoffaufbau genutzt.",
+   "description": "Lichtenergie wird in Pflanzen für den Stoffaufbau genutzt.",
+   "sourceText": "Lichtenergie wird in Pflanzen für den Stoffaufbau genutzt.",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-010",
+   "passageId": "rp-bio-seki-5_6_p027",
+   "topicCode": "TF5",
+   "title": "Fotosynthese",
+   "description": "Fotosynthese",
+   "sourceText": "Fotosynthese",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-011",
+   "passageId": "rp-bio-seki-5_6_p027",
+   "topicCode": "TF5",
+   "title": "Individualentwicklung",
+   "description": "Individualentwicklung",
+   "sourceText": "Individualentwicklung",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-012",
+   "passageId": "rp-bio-seki-5_6_p027",
+   "topicCode": "TF5",
+   "title": "Grundbauplan der Blütenpflanze: Blatt, Spross, Wurzel",
+   "description": "Grundbauplan der Blütenpflanze: Blatt, Spross, Wurzel",
+   "sourceText": "Grundbauplan der Blütenpflanze: Blatt, Spross, Wurzel",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf5-013",
+   "passageId": "rp-bio-seki-5_6_p027",
+   "topicCode": "TF5",
+   "title": "Angepasstheit an Umweltfaktoren",
+   "description": "Angepasstheit an Umweltfaktoren",
+   "sourceText": "Angepasstheit an Umweltfaktoren",
+   "sourceSpan": "S. 37, TF5",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 37, TF5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-001",
+   "passageId": "rp-bio-seki-5_6_p028",
+   "topicCode": "TF8",
+   "title": "erheben Messdaten zu Körperfunktionen (z. B. Atemfrequenz, Puls) und stellen sie sachgerecht dar,",
+   "description": "erheben Messdaten zu Körperfunktionen (z. B. Atemfrequenz, Puls) und stellen sie sachgerecht dar,",
+   "sourceText": "erheben Messdaten zu Körperfunktionen (z. B. Atemfrequenz, Puls) und stellen sie sachgerecht dar,",
+   "sourceSpan": "S. 48, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 48, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-002",
+   "passageId": "rp-bio-seki-5_6_p028",
+   "topicCode": "TF8",
+   "title": "schließen von Schemazeichnungen auf die Lage oder den räumlichen Bau der Organe (z. B. Sexualorgane, …",
+   "description": "schließen von Schemazeichnungen auf die Lage oder den räumlichen Bau der Organe (z. B. Sexualorgane, innere Organe).",
+   "sourceText": "schließen von Schemazeichnungen auf die Lage oder den räumlichen Bau der Organe (z. B. Sexualorgane, innere Organe).",
+   "sourceSpan": "S. 48, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 48, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-003",
+   "passageId": "rp-bio-seki-5_6_p029",
+   "topicCode": "TF8",
+   "title": "unterscheiden beim Sprechen über Körperteile und -vorgänge zwischen der Alltagssprache und der …",
+   "description": "unterscheiden beim Sprechen über Körperteile und -vorgänge zwischen der Alltagssprache und der biologischen/medizinischen Fachsprache.",
+   "sourceText": "unterscheiden beim Sprechen über Körperteile und -vorgänge zwischen der Alltagssprache und der biologischen/medizinischen Fachsprache.",
+   "sourceSpan": "S. 48, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 48, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-004",
+   "passageId": "rp-bio-seki-5_6_p030",
+   "topicCode": "TF8",
+   "title": "nutzen ihr Wissen über Ernährung, um eine gesunde Mahlzeit zusammenzustellen.",
+   "description": "nutzen ihr Wissen über Ernährung, um eine gesunde Mahlzeit zusammenzustellen.",
+   "sourceText": "nutzen ihr Wissen über Ernährung, um eine gesunde Mahlzeit zusammenzustellen.",
+   "sourceSpan": "S. 48, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 48, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-005",
+   "passageId": "rp-bio-seki-5_6_p031",
+   "topicCode": "TF8",
+   "title": "schätzen Folgen von Fehlernährung ab,",
+   "description": "schätzen Folgen von Fehlernährung ab,",
+   "sourceText": "schätzen Folgen von Fehlernährung ab,",
+   "sourceSpan": "S. 48, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 48, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-006",
+   "passageId": "rp-bio-seki-5_6_p031",
+   "topicCode": "TF8",
+   "title": "diskutieren und vergleichen verschiedene Einstellungen (z. B. zu Sport, Ernährung, Hygiene, Sexualität).",
+   "description": "diskutieren und vergleichen verschiedene Einstellungen (z. B. zu Sport, Ernährung, Hygiene, Sexualität).",
+   "sourceText": "diskutieren und vergleichen verschiedene Einstellungen (z. B. zu Sport, Ernährung, Hygiene, Sexualität).",
+   "sourceSpan": "S. 48, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 48, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-007",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Die inneren Organe des Menschen sind Funktionseinheiten: Lunge, Verdauungsorgane, Blut- und …",
+   "description": "Die inneren Organe des Menschen sind Funktionseinheiten: Lunge, Verdauungsorgane, Blut- und Blutgefäßsystem versorgen den Körper mit Nährstoffen und Sauerstoff.",
+   "sourceText": "Die inneren Organe des Menschen sind Funktionseinheiten: Lunge, Verdauungsorgane, Blut- und Blutgefäßsystem versorgen den Körper mit Nährstoffen und Sauerstoff.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-008",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Abfallstoffe wie Kohlenstoffdioxid und Harnstoff werden über Lunge und Niere ausgeschieden.",
+   "description": "Abfallstoffe wie Kohlenstoffdioxid und Harnstoff werden über Lunge und Niere ausgeschieden.",
+   "sourceText": "Abfallstoffe wie Kohlenstoffdioxid und Harnstoff werden über Lunge und Niere ausgeschieden.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-009",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Das Herz ist der Motor des Blutkreislaufs.",
+   "description": "Das Herz ist der Motor des Blutkreislaufs.",
+   "sourceText": "Das Herz ist der Motor des Blutkreislaufs.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-010",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Atem- und Pulsfrequenz sind Messgrößen für die Beanspruchung von Herz und Kreislauf. Ihre Anpassung an den …",
+   "description": "Atem- und Pulsfrequenz sind Messgrößen für die Beanspruchung von Herz und Kreislauf. Ihre Anpassung an den höheren Energiebedarf bei körperlicher Belastung ist ein Beispiel für Regulation.",
+   "sourceText": "Atem- und Pulsfrequenz sind Messgrößen für die Beanspruchung von Herz und Kreislauf. Ihre Anpassung an den höheren Energiebedarf bei körperlicher Belastung ist ein Beispiel für Regulation.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-011",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Regelmäßiger Sport führt zur Vergrößerung des Lungenvolumens und des Herzschlagvolumens. Mangelnde …",
+   "description": "Regelmäßiger Sport führt zur Vergrößerung des Lungenvolumens und des Herzschlagvolumens. Mangelnde Bewegung verringert die Leistungsfähigkeit des Herz-Kreislauf-Systems.",
+   "sourceText": "Regelmäßiger Sport führt zur Vergrößerung des Lungenvolumens und des Herzschlagvolumens. Mangelnde Bewegung verringert die Leistungsfähigkeit des Herz-Kreislauf-Systems.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-012",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Eine gesunde Ernährung stellt die Versorgung des Körpers mit Nährstoffen (als Energieträger und zum Aufbau …",
+   "description": "Eine gesunde Ernährung stellt die Versorgung des Körpers mit Nährstoffen (als Energieträger und zum Aufbau des Körpers) und mit Vitaminen und Mineralstoffen sicher.",
+   "sourceText": "Eine gesunde Ernährung stellt die Versorgung des Körpers mit Nährstoffen (als Energieträger und zum Aufbau des Körpers) und mit Vitaminen und Mineralstoffen sicher.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-013",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Gesunde Nahrung enthält Fett, Eiweiß, Kohlenhydrate und Vitamine und Mineralstoffe in ausgewogenen Mengen.",
+   "description": "Gesunde Nahrung enthält Fett, Eiweiß, Kohlenhydrate und Vitamine und Mineralstoffe in ausgewogenen Mengen.",
+   "sourceText": "Gesunde Nahrung enthält Fett, Eiweiß, Kohlenhydrate und Vitamine und Mineralstoffe in ausgewogenen Mengen.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-014",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Einseitige Ernährung (z. B. zu zuckerhaltig, zu fetthaltig) kann krank machen (z. B. Diabetes und …",
+   "description": "Einseitige Ernährung (z. B. zu zuckerhaltig, zu fetthaltig) kann krank machen (z. B. Diabetes und Gefäßkrankheiten).",
+   "sourceText": "Einseitige Ernährung (z. B. zu zuckerhaltig, zu fetthaltig) kann krank machen (z. B. Diabetes und Gefäßkrankheiten).",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-015",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "In der Pubertät wächst das Kind zum geschlechtsreifen Erwachsenen heran. Die damit einhergehenden …",
+   "description": "In der Pubertät wächst das Kind zum geschlechtsreifen Erwachsenen heran. Die damit einhergehenden Reifungen der primären und sekundären Geschlechtsmerkmale und Verhaltensänderungen werden durch Hormone ausgelöst.",
+   "sourceText": "In der Pubertät wächst das Kind zum geschlechtsreifen Erwachsenen heran. Die damit einhergehenden Reifungen der primären und sekundären Geschlechtsmerkmale und Verhaltensänderungen werden durch Hormone ausgelöst.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-016",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Periodische Veränderungen in Ovar und Uterus erklären Menstruation und Eisprung.",
+   "description": "Periodische Veränderungen in Ovar und Uterus erklären Menstruation und Eisprung.",
+   "sourceText": "Periodische Veränderungen in Ovar und Uterus erklären Menstruation und Eisprung.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-017",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Die Keimzellbildung des Mannes erfolgt kontinuierlich.",
+   "description": "Die Keimzellbildung des Mannes erfolgt kontinuierlich.",
+   "sourceText": "Die Keimzellbildung des Mannes erfolgt kontinuierlich.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-018",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Die biologische Funktion der Sexualität ist die Fortpflanzung des Menschen und Stärkung der Bindung in der …",
+   "description": "Die biologische Funktion der Sexualität ist die Fortpflanzung des Menschen und Stärkung der Bindung in der Partnerschaft.",
+   "sourceText": "Die biologische Funktion der Sexualität ist die Fortpflanzung des Menschen und Stärkung der Bindung in der Partnerschaft.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-019",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Es gibt verschiedene Formen der Sexualität.",
+   "description": "Es gibt verschiedene Formen der Sexualität.",
+   "sourceText": "Es gibt verschiedene Formen der Sexualität.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-020",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Aus den Kenntnissen der Sexualorgane können Maßnahmen zur Gesundherhaltung des Körpers und zur …",
+   "description": "Aus den Kenntnissen der Sexualorgane können Maßnahmen zur Gesundherhaltung des Körpers und zur Schwangerschaftsverhütung abgeleitet werden.",
+   "sourceText": "Aus den Kenntnissen der Sexualorgane können Maßnahmen zur Gesundherhaltung des Körpers und zur Schwangerschaftsverhütung abgeleitet werden.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-021",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Aus der befruchteten Eizelle entwickelt sich in den Phasen der Schwangerschaft ein neuer Mensch.",
+   "description": "Aus der befruchteten Eizelle entwickelt sich in den Phasen der Schwangerschaft ein neuer Mensch.",
+   "sourceText": "Aus der befruchteten Eizelle entwickelt sich in den Phasen der Schwangerschaft ein neuer Mensch.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-022",
+   "passageId": "rp-bio-seki-5_6_p032",
+   "topicCode": "TF8",
+   "title": "Kenntnisse zum Sexualverhalten und die Fähigkeit zur Selbstbestimmung helfen beim Schutz vor sexuellem …",
+   "description": "Kenntnisse zum Sexualverhalten und die Fähigkeit zur Selbstbestimmung helfen beim Schutz vor sexuellem Missbrauch.",
+   "sourceText": "Kenntnisse zum Sexualverhalten und die Fähigkeit zur Selbstbestimmung helfen beim Schutz vor sexuellem Missbrauch.",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-023",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Verdauungsorgane",
+   "description": "Verdauungsorgane",
+   "sourceText": "Verdauungsorgane",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-024",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Atemorgane",
+   "description": "Atemorgane",
+   "sourceText": "Atemorgane",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-025",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Herz-Kreislaufsystem",
+   "description": "Herz-Kreislaufsystem",
+   "sourceText": "Herz-Kreislaufsystem",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-026",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Pulsfrequenz",
+   "description": "Pulsfrequenz",
+   "sourceText": "Pulsfrequenz",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-027",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Atemfrequenz",
+   "description": "Atemfrequenz",
+   "sourceText": "Atemfrequenz",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-028",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Nährstoffe (Kohlenhydrate, Fette, Eiweiße)",
+   "description": "Nährstoffe (Kohlenhydrate, Fette, Eiweiße)",
+   "sourceText": "Nährstoffe (Kohlenhydrate, Fette, Eiweiße)",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-029",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Vitamine",
+   "description": "Vitamine",
+   "sourceText": "Vitamine",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-030",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Mineralstoffe",
+   "description": "Mineralstoffe",
+   "sourceText": "Mineralstoffe",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-031",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Pubertät",
+   "description": "Pubertät",
+   "sourceText": "Pubertät",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-032",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "primäre, sekundäre Geschlechtsmerkmale",
+   "description": "primäre, sekundäre Geschlechtsmerkmale",
+   "sourceText": "primäre, sekundäre Geschlechtsmerkmale",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-033",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Ovar, Hoden",
+   "description": "Ovar, Hoden",
+   "sourceText": "Ovar, Hoden",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-034",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Eizelle, Spermium",
+   "description": "Eizelle, Spermium",
+   "sourceText": "Eizelle, Spermium",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-035",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Befruchtung",
+   "description": "Befruchtung",
+   "sourceText": "Befruchtung",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-tf8-036",
+   "passageId": "rp-bio-seki-5_6_p033",
+   "topicCode": "TF8",
+   "title": "Embryonalentwicklung",
+   "description": "Embryonalentwicklung",
+   "sourceText": "Embryonalentwicklung",
+   "sourceSpan": "S. 49, TF8",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 49, TF8",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-4-2-001",
+   "passageId": "rp-bio-seki-5_6_p034",
+   "topicCode": "4.2",
+   "title": "Besonderes Kennzeichen biologischer und technischer Systeme ist die Fähigkeit, Störungen durch Regulation …",
+   "description": "Besonderes Kennzeichen biologischer und technischer Systeme ist die Fähigkeit, Störungen durch Regulation und Steuerung entgegenzuwirken. Um dies zu verstehen, müssen die Schülerinnen und Schüler Kausalketten und Wirkungsgefüge innerhalb von Systemen beschreiben.",
+   "sourceText": "Besonderes Kennzeichen biologischer und technischer Systeme ist die Fähigkeit, Störungen durch Regulation und Steuerung entgegenzuwirken. Um dies zu verstehen, müssen die Schülerinnen und Schüler Kausalketten und Wirkungsgefüge innerhalb von Systemen beschreiben.",
+   "sourceSpan": "S. 55, 4.2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 55, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-4-2-002",
+   "passageId": "rp-bio-seki-5_6_p035",
+   "topicCode": "4.2",
+   "title": "In Klasse 5 / 6 erfolgt die Beschreibung der Angepasstheit und die Erklärung von Eigenschaften am …",
+   "description": "In Klasse 5 / 6 erfolgt die Beschreibung der Angepasstheit und die Erklärung von Eigenschaften am konkreten Beispiel unter Betrachtung der makroskopischen Ebene.",
+   "sourceText": "In Klasse 5 / 6 erfolgt die Beschreibung der Angepasstheit und die Erklärung von Eigenschaften am konkreten Beispiel unter Betrachtung der makroskopischen Ebene.",
+   "sourceSpan": "S. 56, 4.2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 56, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-4-2-003",
+   "passageId": "rp-bio-seki-5_6_p036",
+   "topicCode": "4.2",
+   "title": "Am Ende der Orientierungsstufe verstehen die Schülerinnen und Schüler die Individualentwicklung von der …",
+   "description": "Am Ende der Orientierungsstufe verstehen die Schülerinnen und Schüler die Individualentwicklung von der Keimzelle an.",
+   "sourceText": "Am Ende der Orientierungsstufe verstehen die Schülerinnen und Schüler die Individualentwicklung von der Keimzelle an.",
+   "sourceSpan": "S. 60, 4.2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 60, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "rp-5-6-4-2-004",
+   "passageId": "rp-bio-seki-5_6_p036",
+   "topicCode": "4.2",
+   "title": "Die Entwicklung von Nutzpflanzen oder Haustieren aus Wildtypen erklären die Schülerinnen und Schüler am …",
+   "description": "Die Entwicklung von Nutzpflanzen oder Haustieren aus Wildtypen erklären die Schülerinnen und Schüler am Ende der Orientierungsstufe durch Zuchtwahl. Sie zeigen damit ein erstes Verständnis über Mutation und Selektion.",
+   "sourceText": "Die Entwicklung von Nutzpflanzen oder Haustieren aus Wildtypen erklären die Schülerinnen und Schüler am Ende der Orientierungsstufe durch Zuchtwahl. Sie zeigen damit ein erstes Verständnis über Mutation und Selektion.",
+   "sourceSpan": "S. 60, 4.2",
+   "sourceRef": "Rahmenlehrplan Naturwissenschaften, Klassenstufen 5 und 6, S. 60, 4.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-RP",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  }
+ ]
+}
