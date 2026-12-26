@@ -4606,7 +4606,8 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             canonicalGoalSources,
             visibleGoalIds: visibleGoals,
             visibleChildrenByParent: learnerVisibleChildrenByParent,
-            selectedGoalId: navigationSelectedId,
+            // A visitor who has chosen nothing yet starts above the courses.
+            selectedGoalId: guest && !routeGoalId ? '' : navigationSelectedId,
             activeGoalId: effectiveActiveGoalId ?? null,
             focusRegions,
             getMastery: getEffectiveMastery,
