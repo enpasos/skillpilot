@@ -1,0 +1,2262 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-BW-BIOLOGIE-SEKI-ROWS-20261225",
+ "title": "DE-BW - Biologie Sekundarstufe I (Baden-Württemberg, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "6dbeae37-781b-5888-ae1f-2c24f14a8166",
+ "jurisdiction": "DE-BW",
+ "subject": "Biologie",
+ "stage": "SekI",
+ "sourceDocument": {
+  "key": "BW",
+  "title": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie",
+  "official": true,
+  "url": "https://www.bildungsplaene-bw.de/site/bildungsplan-rebrush2024/get/documents/lsbw/export-pdf/depot-pdf/ALLG/BP2016BW_ALLG_GYM_BIO.V2%20(2022-03-08).pdf",
+  "role": "binding-core",
+  "path": "curricula/DE/Gymnasium/input/BW/biologie-20261225/BP2016BW_ALLG_GYM_BIO.V2.pdf",
+  "sha256": "5da86e9fd32f198df4980c819ff7f4c1bf368cd1bd4dceeef22d406739f78653",
+  "edition": "Überarbeitete Fassung vom 08.03.2022"
+ },
+ "sourceDocuments": [
+  {
+   "key": "BW",
+   "title": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie",
+   "official": true,
+   "url": "https://www.bildungsplaene-bw.de/site/bildungsplan-rebrush2024/get/documents/lsbw/export-pdf/depot-pdf/ALLG/BP2016BW_ALLG_GYM_BIO.V2%20(2022-03-08).pdf",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/BW/biologie-20261225/BP2016BW_ALLG_GYM_BIO.V2.pdf",
+   "sha256": "5da86e9fd32f198df4980c819ff7f4c1bf368cd1bd4dceeef22d406739f78653",
+   "edition": "Überarbeitete Fassung vom 08.03.2022"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "2.1",
+  "2.2",
+  "2.3",
+  "3.2.1",
+  "3.2.2.1",
+  "3.2.2.2",
+  "3.2.2.3",
+  "3.2.2.4",
+  "3.2.3",
+  "3.3.1",
+  "3.3.2",
+  "3.3.3",
+  "3.3.4"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "119 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "13/13 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "119 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-BW/lower-secondary/bw_biology_seki_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "119/119; davon 29 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "bw-bio-seki-p001",
+   "topicCode": "2.1",
+   "title": "Erkenntnisgewinnung – biologische Arbeitstechniken anwenden",
+   "text": "ein Mikroskop bedienen, mikroskopische Präparate herstellen und darstellen\nMorphologie und Anatomie von Lebewesen und Organen untersuchen\nLebewesen kriteriengeleitet vergleichen und klassifizieren\nmit Bestimmungshilfen häufig vorkommende Arten bestimmen"
+  },
+  {
+   "id": "bw-bio-seki-p002",
+   "topicCode": "2.1",
+   "title": "Erkenntnisgewinnung – Experimente planen, durchführen und auswerten",
+   "text": "Fragestellungen und begründete Vermutungen zu biologischen Phänomenen formulieren\nBeobachtungen und Versuche durchführen und auswerten\nArbeitsgeräte benennen und sachgerecht damit umgehen\nHypothesen formulieren und zur Überprüfung geeignete Experimente planen\nqualitative und einfache quantitative Experimente durchführen, protokollieren und auswerten\naus Versuchsergebnissen allgemeine Aussagen ableiten"
+  },
+  {
+   "id": "bw-bio-seki-p003",
+   "topicCode": "2.1",
+   "title": "Erkenntnisgewinnung – mit Modellen arbeiten",
+   "text": "Struktur- und Funktionsmodelle zur Veranschaulichung anwenden\nein Modell zur Erklärung eines Sachverhalts entwickeln und gegebenenfalls modifizieren\nWechselwirkungen mithilfe von Modellen oder Simulationen erklären\ndie Speicherung und Weitergabe von Information mithilfe geeigneter Modelle beschreiben\ndie Aussagekraft von Modellen beurteilen"
+  },
+  {
+   "id": "bw-bio-seki-p004",
+   "topicCode": "2.2",
+   "title": "Kommunikation – Informationen beschaffen und aufarbeiten",
+   "text": "zu biologischen Themen in unterschiedlichen analogen und digitalen Quellen recherchieren\nInformationen zu biologischen Fragestellungen zielgerichtet auswerten und verarbeiten, hierzu nutzen sie auch außerschulische Lernorte\nInformationen aus Texten, Bildern, Tabellen, Diagrammen oder Grafiken entnehmen\nbiologische Sachverhalte unter Verwendung der Fachsprache beschreiben oder erklären (ultimat und proximat)\nZusammenhänge zwischen Alltagssituationen und biologischen Sachverhalten herstellen und dabei bewusst die Fachsprache verwenden\nden Verlauf und die Ergebnisse ihrer Arbeit dokumentieren\nkomplexe biologische Sachverhalte mithilfe von Schemata, Grafiken, Modellen oder Diagrammen anschaulich darstellen"
+  },
+  {
+   "id": "bw-bio-seki-p005",
+   "topicCode": "2.2",
+   "title": "Kommunikation – Informationen austauschen",
+   "text": "adressatengerecht präsentieren\nsich selbst und andere in ihrer Individualität wahrnehmen und respektieren\nihren Standpunkt zu biologischen Sachverhalten fachlich begründet vertreten\nfür die Arbeit im Team Verantwortung übernehmen, gemeinsam planen, strukturieren und reflektieren"
+  },
+  {
+   "id": "bw-bio-seki-p006",
+   "topicCode": "2.3",
+   "title": "Bewertung – biologische Sachverhalte einordnen",
+   "text": "in ihrer Lebenswelt biologische Sachverhalte erkennen\nBezüge zu anderen Unterrichtsfächern herstellen\ndie Aussagekraft von Darstellungen in Medien bewerten\nzwischen naturwissenschaftlichen und ethischen Aussagen unterscheiden\nAussagen zu naturwissenschaftlichen Themen kritisch prüfen\ndie Wirksamkeit von Lösungsstrategien bewerten"
+  },
+  {
+   "id": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "Bewertung – Anwendungen und Folgen biologischer Forschungsergebnisse ethisch bewerten",
+   "text": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt des Perspektivenwechsels beschreiben\nAnwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt einer nachhaltigen Entwicklung beschreiben und beurteilen\nAnwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt der Würde des Menschen bewerten\nAnwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt der Verantwortung für die Natur beurteilen\nden eigenen und auch andere Standpunkte begründen\nden Einfluss des Menschen auf Ökosysteme im Hinblick auf eine nachhaltige Entwicklung bewerten\nihr eigenes Handeln unter dem Aspekt der Nachhaltigkeit bewerten\nihr eigenes Handeln unter dem Aspekt einer gesunden Lebensführung bewerten"
+  },
+  {
+   "id": "bw-bio-seki-p008",
+   "topicCode": "3.2.1",
+   "title": "Zelle und Stoffwechsel",
+   "text": "den Bau tierischer und pflanzlicher Zellen anhand mikroskopischer Betrachtungen zeichnen, beschreiben und vergleichen\nZellteilung als Grundlage für das Wachstum von Organismen beschreiben\ndie Funktionen von Zellbestandteilen beschreiben (Zellkern, Zellwand, Zellmembran, Chloroplast, Vakuole, Mitochondrium)\nden Bau eines Organs (zum Beispiel Laubblatt) aus verschiedenen Geweben beschreiben\nerklären, wie das Zusammenwirken verschiedener Gewebe die Funktion eines Organs bewirkt\nExperimente zur Fotosynthese planen, durchführen und auswerten\ndie Prozesse Fotosynthese und Zellatmung beschreiben (Wortgleichungen) und ihre Bedeutung für Organismen erläutern"
+  },
+  {
+   "id": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "Ernährung und Verdauung",
+   "text": "die Bestandteile der Nahrung (Kohlenhydrate, Fette, Eiweiße, Vitamine, Mineralstoffe, Ballaststoffe, Wasser) nennen\nden Bau der Kohlenhydrate, Fette und Eiweiße aus Grundbausteinen (Einfachzucker, Glycerin und Fettsäuren, Aminosäuren) mit einfachen Modellen beschreiben und deren Funktion erläutern (Bau- und Betriebsstoffe)\ndie Bedeutung von Vitaminen, Mineralstoffen, Ballaststoffen und Wasser beschreiben\nden Energiebedarf (Grund- und Leistungsumsatz, Gesamtumsatz) erläutern und rechnerisch ermitteln\nInformationen über den Brennwert von Lebensmitteln (zum Beispiel Produktverpackungen, Nährwerttabellen) in Bezug auf den Energiebedarf auswerten\nKriterien für eine gesunderhaltende Ernährung erläutern\ngeeignete Mahlzeiten planen\nQualitätsmerkmale von Lebensmitteln (zum Beispiel Gehalt an Vitaminen, Mineralstoffen und Zusatzstoffen, Herkunft, Produktionsverfahren) im Hinblick auf Gesunderhaltung und globale Verantwortung bewerten\nEssstörungen als Suchtverhalten beschreiben und mögliche Ursachen und Folgen erläutern\nden Weg der Nahrung und die Funktion der an der Verdauung beteiligten Organe beschreiben\nan geeigneten Beispielen den Zusammenhang zwischen Struktur und Funktion (unter anderem Prinzip der Oberflächenvergrößerung) bei der Verdauung erläutern\ndie Wirkungsweise von Verdauungsenzymen experimentell untersuchen und mit einfachen Modellen beschreiben"
+  },
+  {
+   "id": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "Atmung, Blut und Kreislaufsystem",
+   "text": "den Weg der Atemluft beschreiben und am Beispiel der Lunge erklären\ndie Zusammensetzung des Blutes beschreiben und die Funktion der zellulären Bestandteile nennen\nden Kreislauf des Blutes beschreiben\nStruktur und Funktion von Herz und Blutgefäßen erläutern\nden Bau des Herzens untersuchen (zum Beispiel Präparation Schweineherz)\nAtmung und Kreislauffunktionen (zum Beispiel Atemfrequenz, Atemvolumen, Herzfrequenz, Blutdruck) in Abhängigkeit von verschiedenen Parametern untersuchen\ngesundheitliche Gefahren des Rauchens beschreiben\nNichtrauchen als zentrale Maßnahme für eine gesunde Lebensführung begründen"
+  },
+  {
+   "id": "bw-bio-seki-p011",
+   "topicCode": "3.2.2.3",
+   "title": "Fortpflanzung und Entwicklung",
+   "text": "die Befruchtung und die Entstehung eines Embryos aus einer befruchteten Eizelle durch Zellteilung und Zelldifferenzierung beschreiben\ndie wichtigsten Entwicklungsschritte der Schwangerschaft (Einnistung, Embryo, Fetus, Geburt) und Folgen äußerer Einflüsse beschreiben\nverschiedene Methoden der Empfängnisverhütung vergleichen und beurteilen\ndie Bedeutung der Verwendung von Kondomen für den Schutz vor sexuell übertragbaren Infektionskrankheiten (HIV) beschreiben\nunterschiedliche Formen der sexuellen Orientierung und geschlechtlichen Identität wertfrei beschreiben\ndie Bedeutung der Sexualität für die Partnerschaft (auch gleichgeschlechtliche) beschreiben"
+  },
+  {
+   "id": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "Informationssysteme",
+   "text": "das Reiz-Reaktions-Schema an einem Beispiel erläutern\nSinnesorgane ihren adäquaten Reizen zuordnen und die Sinneszelle als Signalwandler beschreiben\nGefahren für Sinnesorgane erläutern und Schutzmaßnahmen nennen\nden Bau des Auges beschreiben und die Funktion der Bestandteile erläutern (unter anderem Akkommodation)\nanatomische Ursachen für Fehlsichtigkeit beschreiben und Möglichkeiten der Korrektur begründen\ndie Wirkungsweise von Hormonen als Botenstoffe beschreiben\ndie hormonelle Regelung des Blutzuckerspiegels an einem einfachen Funktionsmodell (Gegenspielerprinzip) beschreiben\nUrsachen von Diabetes mellitus nennen und Therapiemaßnahmen beschreiben\ndie biologische Bedeutung der Stressreaktion an einem Beispiel beschreiben\nStressoren nennen und bewerten\ndie körperlichen Auswirkungen bei langanhaltendem Stress nennen\nMöglichkeiten der Stressbewältigung beschreiben"
+  },
+  {
+   "id": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "Ökologie",
+   "text": "ein schulnahes Ökosystem untersuchen und ausgewählte Arten bestimmen (zum Beispiel Zeigerarten)\ndie Angepasstheit von Arten an einen Umweltfaktor erläutern (zum Beispiel Licht, Temperatur, Feuchtigkeit)\nNahrungskette und Nahrungsnetz vergleichend beschreiben\ndie Beziehung zwischen Produzenten, Konsumenten und Destruenten darstellen\nBeziehungen zwischen Lebewesen darstellen (zum Beispiel Symbiose, Parasitismus, Konkurrenz)\ndie Abnahme der Biomasse entlang einer Nahrungskette erläutern\nden Kohlenstoffkreislauf beschreiben\nEinflüsse des Menschen auf den Kohlenstoffkreislauf beurteilen (zum Beispiel fossile Brennstoffe)\nden Wert von Artenvielfalt an einem Beispiel darstellen\nnachhaltige Maßnahmen zu deren Erhalt entwickeln (konkrete Natur- und Artenschutzmaßnahmen, zum Beispiel Blühstreifen, Naturgarten, Nisthilfen)"
+  },
+  {
+   "id": "bw-bio-seki-p014",
+   "topicCode": "3.3.1",
+   "title": "Evolution",
+   "text": "die Entstehung von Angepasstheiten bei Arten im Sinne der Evolutionstheorie Darwins erläutern (Variabilität, Vererbbarkeit, Überproduktion, Konkurrenz, Selektion)\ndie stammesgeschichtliche Entwicklung anhand eines Beispiels erläutern (zum Beispiel Entwicklung der ersten Landwirbeltiere, der Vögel, der Wale, der Blütenpflanzen)\nBelege der stammesgeschichtlichen Verwandtschaft erläutern (Fossilien, Homologie)\ndie Evolution zum modernen Menschen anhand ausgewählter Fossilfunde darstellen"
+  },
+  {
+   "id": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "Genetik",
+   "text": "die Chromosomen als Träger der Erbinformation beschreiben\nerklären, wie innerhalb des Zellzyklus durch Mitose und Zellteilung Tochterzellen mit identischem Chromosomensatz entstehen\ndie Struktur der DNA anhand eines einfachen Modells beschreiben und daran Eigenschaften der DNA (Informationsspeicherung, Verdopplungsfähigkeit) erläutern\nden Vorgang der Meiose beschreiben und deren Bedeutung erklären\nerklären, wie das Geschlecht beim Menschen durch die Geschlechtschromosomen bestimmt wird\nan einfachen Erbgängen die Ausprägung des Phänotyps und dessen Vererbung über den Genotyp erklären (dominant-rezessiv, autosomal, gonosomal) und auf einfache Familienstammbäume anwenden\nMutationen als Veränderungen der genetischen Information beschreiben und die Folgen an Beispielen erläutern (zum Beispiel Trisomie 21, Mukoviszidose, Sichelzellenanämie)\nden möglichen Einsatz der Gentechnik (zum Beispiel Landwirtschaft, Medikamentenherstellung, Tierzucht) beschreiben und bewerten"
+  },
+  {
+   "id": "bw-bio-seki-p016",
+   "topicCode": "3.3.3",
+   "title": "Immunbiologie",
+   "text": "den Bau und die Vermehrung von Bakterien und Viren beschreiben\nden Verlauf einer Infektionskrankheit beschreiben\nInfektionsbarrieren und Mechanismen der angeborenen Immunabwehr beschreiben\nMaßnahmen zur Vermeidung von Infektionskrankheiten erläutern\ndie erworbene Immunantwort (Antikörper, Killerzellen) als Wechselwirkung auf zellulärer Ebene beschreiben\ndie Entstehung von Immunität (Gedächtniszellen) erklären\ndie Immunisierung durch Impfung erklären und hinsichtlich ihrer individuellen und gesellschaftlichen Bedeutung bewerten"
+  },
+  {
+   "id": "bw-bio-seki-p017",
+   "topicCode": "3.3.4",
+   "title": "Zellbiologie",
+   "text": "pflanzliche und tierische Zellen im licht- und elektronenmikroskopischen Bild beschreiben und vergleichen\ndas Zusammenwirken von Zellorganellen an einem Beispiel beschreiben (zum Beispiel Zellkern, ER, Dictyosom, Lysosom, Ribosom bei Sekretion oder intrazellulärer Verdauung)\nden Zusammenhang von Struktur und Funktion am Beispiel von Zellorganellen (Chloroplast, Mitochondrium) und verschiedenartig differenzierten Zellen (zum Beispiel sekretorische Zellen) darstellen\nPlasmolyse und Deplasmolyse anhand lichtmikroskopischer Untersuchungen beschreiben und durch osmotische Vorgänge erklären\nprokaryotische und eukaryotische Zellen vergleichen"
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "bw-2-1-001",
+   "passageId": "bw-bio-seki-p001",
+   "topicCode": "2.1",
+   "title": "ein Mikroskop bedienen, mikroskopische Präparate herstellen und darstellen",
+   "description": "ein Mikroskop bedienen, mikroskopische Präparate herstellen und darstellen",
+   "sourceText": "ein Mikroskop bedienen, mikroskopische Präparate herstellen und darstellen",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-002",
+   "passageId": "bw-bio-seki-p001",
+   "topicCode": "2.1",
+   "title": "Morphologie und Anatomie von Lebewesen und Organen untersuchen",
+   "description": "Morphologie und Anatomie von Lebewesen und Organen untersuchen",
+   "sourceText": "Morphologie und Anatomie von Lebewesen und Organen untersuchen",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-003",
+   "passageId": "bw-bio-seki-p001",
+   "topicCode": "2.1",
+   "title": "Lebewesen kriteriengeleitet vergleichen und klassifizieren",
+   "description": "Lebewesen kriteriengeleitet vergleichen und klassifizieren",
+   "sourceText": "Lebewesen kriteriengeleitet vergleichen und klassifizieren",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-004",
+   "passageId": "bw-bio-seki-p001",
+   "topicCode": "2.1",
+   "title": "mit Bestimmungshilfen häufig vorkommende Arten bestimmen",
+   "description": "mit Bestimmungshilfen häufig vorkommende Arten bestimmen",
+   "sourceText": "mit Bestimmungshilfen häufig vorkommende Arten bestimmen",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-005",
+   "passageId": "bw-bio-seki-p002",
+   "topicCode": "2.1",
+   "title": "Fragestellungen und begründete Vermutungen zu biologischen Phänomenen formulieren",
+   "description": "Fragestellungen und begründete Vermutungen zu biologischen Phänomenen formulieren",
+   "sourceText": "Fragestellungen und begründete Vermutungen zu biologischen Phänomenen formulieren",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-006",
+   "passageId": "bw-bio-seki-p002",
+   "topicCode": "2.1",
+   "title": "Beobachtungen und Versuche durchführen und auswerten",
+   "description": "Beobachtungen und Versuche durchführen und auswerten",
+   "sourceText": "Beobachtungen und Versuche durchführen und auswerten",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-007",
+   "passageId": "bw-bio-seki-p002",
+   "topicCode": "2.1",
+   "title": "Arbeitsgeräte benennen und sachgerecht damit umgehen",
+   "description": "Arbeitsgeräte benennen und sachgerecht damit umgehen",
+   "sourceText": "Arbeitsgeräte benennen und sachgerecht damit umgehen",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-008",
+   "passageId": "bw-bio-seki-p002",
+   "topicCode": "2.1",
+   "title": "Hypothesen formulieren und zur Überprüfung geeignete Experimente planen",
+   "description": "Hypothesen formulieren und zur Überprüfung geeignete Experimente planen",
+   "sourceText": "Hypothesen formulieren und zur Überprüfung geeignete Experimente planen",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-009",
+   "passageId": "bw-bio-seki-p002",
+   "topicCode": "2.1",
+   "title": "qualitative und einfache quantitative Experimente durchführen, protokollieren und auswerten",
+   "description": "qualitative und einfache quantitative Experimente durchführen, protokollieren und auswerten",
+   "sourceText": "qualitative und einfache quantitative Experimente durchführen, protokollieren und auswerten",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-010",
+   "passageId": "bw-bio-seki-p002",
+   "topicCode": "2.1",
+   "title": "aus Versuchsergebnissen allgemeine Aussagen ableiten",
+   "description": "aus Versuchsergebnissen allgemeine Aussagen ableiten",
+   "sourceText": "aus Versuchsergebnissen allgemeine Aussagen ableiten",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-011",
+   "passageId": "bw-bio-seki-p003",
+   "topicCode": "2.1",
+   "title": "Struktur- und Funktionsmodelle zur Veranschaulichung anwenden",
+   "description": "Struktur- und Funktionsmodelle zur Veranschaulichung anwenden",
+   "sourceText": "Struktur- und Funktionsmodelle zur Veranschaulichung anwenden",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-012",
+   "passageId": "bw-bio-seki-p003",
+   "topicCode": "2.1",
+   "title": "ein Modell zur Erklärung eines Sachverhalts entwickeln und gegebenenfalls modifizieren",
+   "description": "ein Modell zur Erklärung eines Sachverhalts entwickeln und gegebenenfalls modifizieren",
+   "sourceText": "ein Modell zur Erklärung eines Sachverhalts entwickeln und gegebenenfalls modifizieren",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-013",
+   "passageId": "bw-bio-seki-p003",
+   "topicCode": "2.1",
+   "title": "Wechselwirkungen mithilfe von Modellen oder Simulationen erklären",
+   "description": "Wechselwirkungen mithilfe von Modellen oder Simulationen erklären",
+   "sourceText": "Wechselwirkungen mithilfe von Modellen oder Simulationen erklären",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-014",
+   "passageId": "bw-bio-seki-p003",
+   "topicCode": "2.1",
+   "title": "die Speicherung und Weitergabe von Information mithilfe geeigneter Modelle beschreiben",
+   "description": "die Speicherung und Weitergabe von Information mithilfe geeigneter Modelle beschreiben",
+   "sourceText": "die Speicherung und Weitergabe von Information mithilfe geeigneter Modelle beschreiben",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-1-015",
+   "passageId": "bw-bio-seki-p003",
+   "topicCode": "2.1",
+   "title": "die Aussagekraft von Modellen beurteilen",
+   "description": "die Aussagekraft von Modellen beurteilen",
+   "sourceText": "die Aussagekraft von Modellen beurteilen",
+   "sourceSpan": "S. 12, 2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 12, 2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-001",
+   "passageId": "bw-bio-seki-p004",
+   "topicCode": "2.2",
+   "title": "zu biologischen Themen in unterschiedlichen analogen und digitalen Quellen recherchieren",
+   "description": "zu biologischen Themen in unterschiedlichen analogen und digitalen Quellen recherchieren",
+   "sourceText": "zu biologischen Themen in unterschiedlichen analogen und digitalen Quellen recherchieren",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-002",
+   "passageId": "bw-bio-seki-p004",
+   "topicCode": "2.2",
+   "title": "Informationen zu biologischen Fragestellungen zielgerichtet auswerten und verarbeiten, hierzu nutzen sie …",
+   "description": "Informationen zu biologischen Fragestellungen zielgerichtet auswerten und verarbeiten, hierzu nutzen sie auch außerschulische Lernorte",
+   "sourceText": "Informationen zu biologischen Fragestellungen zielgerichtet auswerten und verarbeiten, hierzu nutzen sie auch außerschulische Lernorte",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-003",
+   "passageId": "bw-bio-seki-p004",
+   "topicCode": "2.2",
+   "title": "Informationen aus Texten, Bildern, Tabellen, Diagrammen oder Grafiken entnehmen",
+   "description": "Informationen aus Texten, Bildern, Tabellen, Diagrammen oder Grafiken entnehmen",
+   "sourceText": "Informationen aus Texten, Bildern, Tabellen, Diagrammen oder Grafiken entnehmen",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-004",
+   "passageId": "bw-bio-seki-p004",
+   "topicCode": "2.2",
+   "title": "biologische Sachverhalte unter Verwendung der Fachsprache beschreiben oder erklären (ultimat und proximat)",
+   "description": "biologische Sachverhalte unter Verwendung der Fachsprache beschreiben oder erklären (ultimat und proximat)",
+   "sourceText": "biologische Sachverhalte unter Verwendung der Fachsprache beschreiben oder erklären (ultimat und proximat)",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-005",
+   "passageId": "bw-bio-seki-p004",
+   "topicCode": "2.2",
+   "title": "Zusammenhänge zwischen Alltagssituationen und biologischen Sachverhalten herstellen und dabei bewusst die …",
+   "description": "Zusammenhänge zwischen Alltagssituationen und biologischen Sachverhalten herstellen und dabei bewusst die Fachsprache verwenden",
+   "sourceText": "Zusammenhänge zwischen Alltagssituationen und biologischen Sachverhalten herstellen und dabei bewusst die Fachsprache verwenden",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-006",
+   "passageId": "bw-bio-seki-p004",
+   "topicCode": "2.2",
+   "title": "den Verlauf und die Ergebnisse ihrer Arbeit dokumentieren",
+   "description": "den Verlauf und die Ergebnisse ihrer Arbeit dokumentieren",
+   "sourceText": "den Verlauf und die Ergebnisse ihrer Arbeit dokumentieren",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-007",
+   "passageId": "bw-bio-seki-p004",
+   "topicCode": "2.2",
+   "title": "komplexe biologische Sachverhalte mithilfe von Schemata, Grafiken, Modellen oder Diagrammen anschaulich …",
+   "description": "komplexe biologische Sachverhalte mithilfe von Schemata, Grafiken, Modellen oder Diagrammen anschaulich darstellen",
+   "sourceText": "komplexe biologische Sachverhalte mithilfe von Schemata, Grafiken, Modellen oder Diagrammen anschaulich darstellen",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-008",
+   "passageId": "bw-bio-seki-p005",
+   "topicCode": "2.2",
+   "title": "adressatengerecht präsentieren",
+   "description": "adressatengerecht präsentieren",
+   "sourceText": "adressatengerecht präsentieren",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-009",
+   "passageId": "bw-bio-seki-p005",
+   "topicCode": "2.2",
+   "title": "sich selbst und andere in ihrer Individualität wahrnehmen und respektieren",
+   "description": "sich selbst und andere in ihrer Individualität wahrnehmen und respektieren",
+   "sourceText": "sich selbst und andere in ihrer Individualität wahrnehmen und respektieren",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-010",
+   "passageId": "bw-bio-seki-p005",
+   "topicCode": "2.2",
+   "title": "ihren Standpunkt zu biologischen Sachverhalten fachlich begründet vertreten",
+   "description": "ihren Standpunkt zu biologischen Sachverhalten fachlich begründet vertreten",
+   "sourceText": "ihren Standpunkt zu biologischen Sachverhalten fachlich begründet vertreten",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-2-011",
+   "passageId": "bw-bio-seki-p005",
+   "topicCode": "2.2",
+   "title": "für die Arbeit im Team Verantwortung übernehmen, gemeinsam planen, strukturieren und reflektieren",
+   "description": "für die Arbeit im Team Verantwortung übernehmen, gemeinsam planen, strukturieren und reflektieren",
+   "sourceText": "für die Arbeit im Team Verantwortung übernehmen, gemeinsam planen, strukturieren und reflektieren",
+   "sourceSpan": "S. 13, 2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 13, 2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-001",
+   "passageId": "bw-bio-seki-p006",
+   "topicCode": "2.3",
+   "title": "in ihrer Lebenswelt biologische Sachverhalte erkennen",
+   "description": "in ihrer Lebenswelt biologische Sachverhalte erkennen",
+   "sourceText": "in ihrer Lebenswelt biologische Sachverhalte erkennen",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-002",
+   "passageId": "bw-bio-seki-p006",
+   "topicCode": "2.3",
+   "title": "Bezüge zu anderen Unterrichtsfächern herstellen",
+   "description": "Bezüge zu anderen Unterrichtsfächern herstellen",
+   "sourceText": "Bezüge zu anderen Unterrichtsfächern herstellen",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-003",
+   "passageId": "bw-bio-seki-p006",
+   "topicCode": "2.3",
+   "title": "die Aussagekraft von Darstellungen in Medien bewerten",
+   "description": "die Aussagekraft von Darstellungen in Medien bewerten",
+   "sourceText": "die Aussagekraft von Darstellungen in Medien bewerten",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-004",
+   "passageId": "bw-bio-seki-p006",
+   "topicCode": "2.3",
+   "title": "zwischen naturwissenschaftlichen und ethischen Aussagen unterscheiden",
+   "description": "zwischen naturwissenschaftlichen und ethischen Aussagen unterscheiden",
+   "sourceText": "zwischen naturwissenschaftlichen und ethischen Aussagen unterscheiden",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-005",
+   "passageId": "bw-bio-seki-p006",
+   "topicCode": "2.3",
+   "title": "Aussagen zu naturwissenschaftlichen Themen kritisch prüfen",
+   "description": "Aussagen zu naturwissenschaftlichen Themen kritisch prüfen",
+   "sourceText": "Aussagen zu naturwissenschaftlichen Themen kritisch prüfen",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-006",
+   "passageId": "bw-bio-seki-p006",
+   "topicCode": "2.3",
+   "title": "die Wirksamkeit von Lösungsstrategien bewerten",
+   "description": "die Wirksamkeit von Lösungsstrategien bewerten",
+   "sourceText": "die Wirksamkeit von Lösungsstrategien bewerten",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-007",
+   "passageId": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt des Perspektivenwechsels beschreiben",
+   "description": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt des Perspektivenwechsels beschreiben",
+   "sourceText": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt des Perspektivenwechsels beschreiben",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-008",
+   "passageId": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt einer nachhaltigen Entwicklung …",
+   "description": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt einer nachhaltigen Entwicklung beschreiben und beurteilen",
+   "sourceText": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt einer nachhaltigen Entwicklung beschreiben und beurteilen",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-009",
+   "passageId": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt der Würde des Menschen bewerten",
+   "description": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt der Würde des Menschen bewerten",
+   "sourceText": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt der Würde des Menschen bewerten",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-010",
+   "passageId": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt der Verantwortung für die Natur …",
+   "description": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt der Verantwortung für die Natur beurteilen",
+   "sourceText": "Anwendungen und Folgen biologischer Forschungsergebnisse unter dem Aspekt der Verantwortung für die Natur beurteilen",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-011",
+   "passageId": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "den eigenen und auch andere Standpunkte begründen",
+   "description": "den eigenen und auch andere Standpunkte begründen",
+   "sourceText": "den eigenen und auch andere Standpunkte begründen",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-012",
+   "passageId": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "den Einfluss des Menschen auf Ökosysteme im Hinblick auf eine nachhaltige Entwicklung bewerten",
+   "description": "den Einfluss des Menschen auf Ökosysteme im Hinblick auf eine nachhaltige Entwicklung bewerten",
+   "sourceText": "den Einfluss des Menschen auf Ökosysteme im Hinblick auf eine nachhaltige Entwicklung bewerten",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-013",
+   "passageId": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "ihr eigenes Handeln unter dem Aspekt der Nachhaltigkeit bewerten",
+   "description": "ihr eigenes Handeln unter dem Aspekt der Nachhaltigkeit bewerten",
+   "sourceText": "ihr eigenes Handeln unter dem Aspekt der Nachhaltigkeit bewerten",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-2-3-014",
+   "passageId": "bw-bio-seki-p007",
+   "topicCode": "2.3",
+   "title": "ihr eigenes Handeln unter dem Aspekt einer gesunden Lebensführung bewerten",
+   "description": "ihr eigenes Handeln unter dem Aspekt einer gesunden Lebensführung bewerten",
+   "sourceText": "ihr eigenes Handeln unter dem Aspekt einer gesunden Lebensführung bewerten",
+   "sourceSpan": "S. 14, 2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 14, 2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "bw-3-2-1-001",
+   "passageId": "bw-bio-seki-p008",
+   "topicCode": "3.2.1",
+   "title": "den Bau tierischer und pflanzlicher Zellen anhand mikroskopischer Betrachtungen zeichnen, beschreiben und …",
+   "description": "den Bau tierischer und pflanzlicher Zellen anhand mikroskopischer Betrachtungen zeichnen, beschreiben und vergleichen",
+   "sourceText": "den Bau tierischer und pflanzlicher Zellen anhand mikroskopischer Betrachtungen zeichnen, beschreiben und vergleichen",
+   "sourceSpan": "S. 16, 3.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 16, 3.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-1-002",
+   "passageId": "bw-bio-seki-p008",
+   "topicCode": "3.2.1",
+   "title": "Zellteilung als Grundlage für das Wachstum von Organismen beschreiben",
+   "description": "Zellteilung als Grundlage für das Wachstum von Organismen beschreiben",
+   "sourceText": "Zellteilung als Grundlage für das Wachstum von Organismen beschreiben",
+   "sourceSpan": "S. 16, 3.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 16, 3.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-1-003",
+   "passageId": "bw-bio-seki-p008",
+   "topicCode": "3.2.1",
+   "title": "die Funktionen von Zellbestandteilen beschreiben (Zellkern, Zellwand, Zellmembran, Chloroplast, Vakuole, …",
+   "description": "die Funktionen von Zellbestandteilen beschreiben (Zellkern, Zellwand, Zellmembran, Chloroplast, Vakuole, Mitochondrium)",
+   "sourceText": "die Funktionen von Zellbestandteilen beschreiben (Zellkern, Zellwand, Zellmembran, Chloroplast, Vakuole, Mitochondrium)",
+   "sourceSpan": "S. 16, 3.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 16, 3.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-1-004",
+   "passageId": "bw-bio-seki-p008",
+   "topicCode": "3.2.1",
+   "title": "den Bau eines Organs (zum Beispiel Laubblatt) aus verschiedenen Geweben beschreiben",
+   "description": "den Bau eines Organs (zum Beispiel Laubblatt) aus verschiedenen Geweben beschreiben",
+   "sourceText": "den Bau eines Organs (zum Beispiel Laubblatt) aus verschiedenen Geweben beschreiben",
+   "sourceSpan": "S. 16, 3.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 16, 3.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-1-005",
+   "passageId": "bw-bio-seki-p008",
+   "topicCode": "3.2.1",
+   "title": "erklären, wie das Zusammenwirken verschiedener Gewebe die Funktion eines Organs bewirkt",
+   "description": "erklären, wie das Zusammenwirken verschiedener Gewebe die Funktion eines Organs bewirkt",
+   "sourceText": "erklären, wie das Zusammenwirken verschiedener Gewebe die Funktion eines Organs bewirkt",
+   "sourceSpan": "S. 16, 3.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 16, 3.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-1-006",
+   "passageId": "bw-bio-seki-p008",
+   "topicCode": "3.2.1",
+   "title": "Experimente zur Fotosynthese planen, durchführen und auswerten",
+   "description": "Experimente zur Fotosynthese planen, durchführen und auswerten",
+   "sourceText": "Experimente zur Fotosynthese planen, durchführen und auswerten",
+   "sourceSpan": "S. 16, 3.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 16, 3.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-1-007",
+   "passageId": "bw-bio-seki-p008",
+   "topicCode": "3.2.1",
+   "title": "die Prozesse Fotosynthese und Zellatmung beschreiben (Wortgleichungen) und ihre Bedeutung für Organismen …",
+   "description": "die Prozesse Fotosynthese und Zellatmung beschreiben (Wortgleichungen) und ihre Bedeutung für Organismen erläutern",
+   "sourceText": "die Prozesse Fotosynthese und Zellatmung beschreiben (Wortgleichungen) und ihre Bedeutung für Organismen erläutern",
+   "sourceSpan": "S. 16, 3.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 16, 3.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-001",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "die Bestandteile der Nahrung (Kohlenhydrate, Fette, Eiweiße, Vitamine, Mineralstoffe, Ballaststoffe, …",
+   "description": "die Bestandteile der Nahrung (Kohlenhydrate, Fette, Eiweiße, Vitamine, Mineralstoffe, Ballaststoffe, Wasser) nennen",
+   "sourceText": "die Bestandteile der Nahrung (Kohlenhydrate, Fette, Eiweiße, Vitamine, Mineralstoffe, Ballaststoffe, Wasser) nennen",
+   "sourceSpan": "S. 17, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 17, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-002",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "den Bau der Kohlenhydrate, Fette und Eiweiße aus Grundbausteinen (Einfachzucker, Glycerin und Fettsäuren, …",
+   "description": "den Bau der Kohlenhydrate, Fette und Eiweiße aus Grundbausteinen (Einfachzucker, Glycerin und Fettsäuren, Aminosäuren) mit einfachen Modellen beschreiben und deren Funktion erläutern (Bau- und Betriebsstoffe)",
+   "sourceText": "den Bau der Kohlenhydrate, Fette und Eiweiße aus Grundbausteinen (Einfachzucker, Glycerin und Fettsäuren, Aminosäuren) mit einfachen Modellen beschreiben und deren Funktion erläutern (Bau- und Betriebsstoffe)",
+   "sourceSpan": "S. 17, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 17, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-003",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "die Bedeutung von Vitaminen, Mineralstoffen, Ballaststoffen und Wasser beschreiben",
+   "description": "die Bedeutung von Vitaminen, Mineralstoffen, Ballaststoffen und Wasser beschreiben",
+   "sourceText": "die Bedeutung von Vitaminen, Mineralstoffen, Ballaststoffen und Wasser beschreiben",
+   "sourceSpan": "S. 17, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 17, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-004",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "den Energiebedarf (Grund- und Leistungsumsatz, Gesamtumsatz) erläutern und rechnerisch ermitteln",
+   "description": "den Energiebedarf (Grund- und Leistungsumsatz, Gesamtumsatz) erläutern und rechnerisch ermitteln",
+   "sourceText": "den Energiebedarf (Grund- und Leistungsumsatz, Gesamtumsatz) erläutern und rechnerisch ermitteln",
+   "sourceSpan": "S. 17, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 17, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-005",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "Informationen über den Brennwert von Lebensmitteln (zum Beispiel Produktverpackungen, Nährwerttabellen) in …",
+   "description": "Informationen über den Brennwert von Lebensmitteln (zum Beispiel Produktverpackungen, Nährwerttabellen) in Bezug auf den Energiebedarf auswerten",
+   "sourceText": "Informationen über den Brennwert von Lebensmitteln (zum Beispiel Produktverpackungen, Nährwerttabellen) in Bezug auf den Energiebedarf auswerten",
+   "sourceSpan": "S. 17, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 17, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-006",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "Kriterien für eine gesunderhaltende Ernährung erläutern",
+   "description": "Kriterien für eine gesunderhaltende Ernährung erläutern",
+   "sourceText": "Kriterien für eine gesunderhaltende Ernährung erläutern",
+   "sourceSpan": "S. 17, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 17, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-007",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "geeignete Mahlzeiten planen",
+   "description": "geeignete Mahlzeiten planen",
+   "sourceText": "geeignete Mahlzeiten planen",
+   "sourceSpan": "S. 17, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 17, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-008",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "Qualitätsmerkmale von Lebensmitteln (zum Beispiel Gehalt an Vitaminen, Mineralstoffen und Zusatzstoffen, …",
+   "description": "Qualitätsmerkmale von Lebensmitteln (zum Beispiel Gehalt an Vitaminen, Mineralstoffen und Zusatzstoffen, Herkunft, Produktionsverfahren) im Hinblick auf Gesunderhaltung und globale Verantwortung bewerten",
+   "sourceText": "Qualitätsmerkmale von Lebensmitteln (zum Beispiel Gehalt an Vitaminen, Mineralstoffen und Zusatzstoffen, Herkunft, Produktionsverfahren) im Hinblick auf Gesunderhaltung und globale Verantwortung bewerten",
+   "sourceSpan": "S. 17, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 17, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-009",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "Essstörungen als Suchtverhalten beschreiben und mögliche Ursachen und Folgen erläutern",
+   "description": "Essstörungen als Suchtverhalten beschreiben und mögliche Ursachen und Folgen erläutern",
+   "sourceText": "Essstörungen als Suchtverhalten beschreiben und mögliche Ursachen und Folgen erläutern",
+   "sourceSpan": "S. 18, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-010",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "den Weg der Nahrung und die Funktion der an der Verdauung beteiligten Organe beschreiben",
+   "description": "den Weg der Nahrung und die Funktion der an der Verdauung beteiligten Organe beschreiben",
+   "sourceText": "den Weg der Nahrung und die Funktion der an der Verdauung beteiligten Organe beschreiben",
+   "sourceSpan": "S. 18, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-011",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "an geeigneten Beispielen den Zusammenhang zwischen Struktur und Funktion (unter anderem Prinzip der …",
+   "description": "an geeigneten Beispielen den Zusammenhang zwischen Struktur und Funktion (unter anderem Prinzip der Oberflächenvergrößerung) bei der Verdauung erläutern",
+   "sourceText": "an geeigneten Beispielen den Zusammenhang zwischen Struktur und Funktion (unter anderem Prinzip der Oberflächenvergrößerung) bei der Verdauung erläutern",
+   "sourceSpan": "S. 18, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-1-012",
+   "passageId": "bw-bio-seki-p009",
+   "topicCode": "3.2.2.1",
+   "title": "die Wirkungsweise von Verdauungsenzymen experimentell untersuchen und mit einfachen Modellen beschreiben",
+   "description": "die Wirkungsweise von Verdauungsenzymen experimentell untersuchen und mit einfachen Modellen beschreiben",
+   "sourceText": "die Wirkungsweise von Verdauungsenzymen experimentell untersuchen und mit einfachen Modellen beschreiben",
+   "sourceSpan": "S. 18, 3.2.2.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-2-001",
+   "passageId": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "den Weg der Atemluft beschreiben und am Beispiel der Lunge erklären",
+   "description": "den Weg der Atemluft beschreiben und am Beispiel der Lunge erklären",
+   "sourceText": "den Weg der Atemluft beschreiben und am Beispiel der Lunge erklären",
+   "sourceSpan": "S. 18, 3.2.2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-2-002",
+   "passageId": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "die Zusammensetzung des Blutes beschreiben und die Funktion der zellulären Bestandteile nennen",
+   "description": "die Zusammensetzung des Blutes beschreiben und die Funktion der zellulären Bestandteile nennen",
+   "sourceText": "die Zusammensetzung des Blutes beschreiben und die Funktion der zellulären Bestandteile nennen",
+   "sourceSpan": "S. 18, 3.2.2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-2-003",
+   "passageId": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "den Kreislauf des Blutes beschreiben",
+   "description": "den Kreislauf des Blutes beschreiben",
+   "sourceText": "den Kreislauf des Blutes beschreiben",
+   "sourceSpan": "S. 18, 3.2.2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-2-004",
+   "passageId": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "Struktur und Funktion von Herz und Blutgefäßen erläutern",
+   "description": "Struktur und Funktion von Herz und Blutgefäßen erläutern",
+   "sourceText": "Struktur und Funktion von Herz und Blutgefäßen erläutern",
+   "sourceSpan": "S. 18, 3.2.2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-2-005",
+   "passageId": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "den Bau des Herzens untersuchen (zum Beispiel Präparation Schweineherz)",
+   "description": "den Bau des Herzens untersuchen (zum Beispiel Präparation Schweineherz)",
+   "sourceText": "den Bau des Herzens untersuchen (zum Beispiel Präparation Schweineherz)",
+   "sourceSpan": "S. 18, 3.2.2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 18, 3.2.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-2-006",
+   "passageId": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "Atmung und Kreislauffunktionen (zum Beispiel Atemfrequenz, Atemvolumen, Herzfrequenz, Blutdruck) in …",
+   "description": "Atmung und Kreislauffunktionen (zum Beispiel Atemfrequenz, Atemvolumen, Herzfrequenz, Blutdruck) in Abhängigkeit von verschiedenen Parametern untersuchen",
+   "sourceText": "Atmung und Kreislauffunktionen (zum Beispiel Atemfrequenz, Atemvolumen, Herzfrequenz, Blutdruck) in Abhängigkeit von verschiedenen Parametern untersuchen",
+   "sourceSpan": "S. 19, 3.2.2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 19, 3.2.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-2-007",
+   "passageId": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "gesundheitliche Gefahren des Rauchens beschreiben",
+   "description": "gesundheitliche Gefahren des Rauchens beschreiben",
+   "sourceText": "gesundheitliche Gefahren des Rauchens beschreiben",
+   "sourceSpan": "S. 19, 3.2.2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 19, 3.2.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-2-008",
+   "passageId": "bw-bio-seki-p010",
+   "topicCode": "3.2.2.2",
+   "title": "Nichtrauchen als zentrale Maßnahme für eine gesunde Lebensführung begründen",
+   "description": "Nichtrauchen als zentrale Maßnahme für eine gesunde Lebensführung begründen",
+   "sourceText": "Nichtrauchen als zentrale Maßnahme für eine gesunde Lebensführung begründen",
+   "sourceSpan": "S. 19, 3.2.2.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 19, 3.2.2.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-3-001",
+   "passageId": "bw-bio-seki-p011",
+   "topicCode": "3.2.2.3",
+   "title": "die Befruchtung und die Entstehung eines Embryos aus einer befruchteten Eizelle durch Zellteilung und …",
+   "description": "die Befruchtung und die Entstehung eines Embryos aus einer befruchteten Eizelle durch Zellteilung und Zelldifferenzierung beschreiben",
+   "sourceText": "die Befruchtung und die Entstehung eines Embryos aus einer befruchteten Eizelle durch Zellteilung und Zelldifferenzierung beschreiben",
+   "sourceSpan": "S. 19, 3.2.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 19, 3.2.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-3-002",
+   "passageId": "bw-bio-seki-p011",
+   "topicCode": "3.2.2.3",
+   "title": "die wichtigsten Entwicklungsschritte der Schwangerschaft (Einnistung, Embryo, Fetus, Geburt) und Folgen …",
+   "description": "die wichtigsten Entwicklungsschritte der Schwangerschaft (Einnistung, Embryo, Fetus, Geburt) und Folgen äußerer Einflüsse beschreiben",
+   "sourceText": "die wichtigsten Entwicklungsschritte der Schwangerschaft (Einnistung, Embryo, Fetus, Geburt) und Folgen äußerer Einflüsse beschreiben",
+   "sourceSpan": "S. 19, 3.2.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 19, 3.2.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-3-003",
+   "passageId": "bw-bio-seki-p011",
+   "topicCode": "3.2.2.3",
+   "title": "verschiedene Methoden der Empfängnisverhütung vergleichen und beurteilen",
+   "description": "verschiedene Methoden der Empfängnisverhütung vergleichen und beurteilen",
+   "sourceText": "verschiedene Methoden der Empfängnisverhütung vergleichen und beurteilen",
+   "sourceSpan": "S. 19, 3.2.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 19, 3.2.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-3-004",
+   "passageId": "bw-bio-seki-p011",
+   "topicCode": "3.2.2.3",
+   "title": "die Bedeutung der Verwendung von Kondomen für den Schutz vor sexuell übertragbaren Infektionskrankheiten …",
+   "description": "die Bedeutung der Verwendung von Kondomen für den Schutz vor sexuell übertragbaren Infektionskrankheiten (HIV) beschreiben",
+   "sourceText": "die Bedeutung der Verwendung von Kondomen für den Schutz vor sexuell übertragbaren Infektionskrankheiten (HIV) beschreiben",
+   "sourceSpan": "S. 19, 3.2.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 19, 3.2.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-3-005",
+   "passageId": "bw-bio-seki-p011",
+   "topicCode": "3.2.2.3",
+   "title": "unterschiedliche Formen der sexuellen Orientierung und geschlechtlichen Identität wertfrei beschreiben",
+   "description": "unterschiedliche Formen der sexuellen Orientierung und geschlechtlichen Identität wertfrei beschreiben",
+   "sourceText": "unterschiedliche Formen der sexuellen Orientierung und geschlechtlichen Identität wertfrei beschreiben",
+   "sourceSpan": "S. 20, 3.2.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 20, 3.2.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-3-006",
+   "passageId": "bw-bio-seki-p011",
+   "topicCode": "3.2.2.3",
+   "title": "die Bedeutung der Sexualität für die Partnerschaft (auch gleichgeschlechtliche) beschreiben",
+   "description": "die Bedeutung der Sexualität für die Partnerschaft (auch gleichgeschlechtliche) beschreiben",
+   "sourceText": "die Bedeutung der Sexualität für die Partnerschaft (auch gleichgeschlechtliche) beschreiben",
+   "sourceSpan": "S. 20, 3.2.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 20, 3.2.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-001",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "das Reiz-Reaktions-Schema an einem Beispiel erläutern",
+   "description": "das Reiz-Reaktions-Schema an einem Beispiel erläutern",
+   "sourceText": "das Reiz-Reaktions-Schema an einem Beispiel erläutern",
+   "sourceSpan": "S. 20, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 20, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-002",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "Sinnesorgane ihren adäquaten Reizen zuordnen und die Sinneszelle als Signalwandler beschreiben",
+   "description": "Sinnesorgane ihren adäquaten Reizen zuordnen und die Sinneszelle als Signalwandler beschreiben",
+   "sourceText": "Sinnesorgane ihren adäquaten Reizen zuordnen und die Sinneszelle als Signalwandler beschreiben",
+   "sourceSpan": "S. 20, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 20, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-003",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "Gefahren für Sinnesorgane erläutern und Schutzmaßnahmen nennen",
+   "description": "Gefahren für Sinnesorgane erläutern und Schutzmaßnahmen nennen",
+   "sourceText": "Gefahren für Sinnesorgane erläutern und Schutzmaßnahmen nennen",
+   "sourceSpan": "S. 20, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 20, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-004",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "den Bau des Auges beschreiben und die Funktion der Bestandteile erläutern (unter anderem Akkommodation)",
+   "description": "den Bau des Auges beschreiben und die Funktion der Bestandteile erläutern (unter anderem Akkommodation)",
+   "sourceText": "den Bau des Auges beschreiben und die Funktion der Bestandteile erläutern (unter anderem Akkommodation)",
+   "sourceSpan": "S. 20, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 20, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-005",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "anatomische Ursachen für Fehlsichtigkeit beschreiben und Möglichkeiten der Korrektur begründen",
+   "description": "anatomische Ursachen für Fehlsichtigkeit beschreiben und Möglichkeiten der Korrektur begründen",
+   "sourceText": "anatomische Ursachen für Fehlsichtigkeit beschreiben und Möglichkeiten der Korrektur begründen",
+   "sourceSpan": "S. 20, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 20, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-006",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "die Wirkungsweise von Hormonen als Botenstoffe beschreiben",
+   "description": "die Wirkungsweise von Hormonen als Botenstoffe beschreiben",
+   "sourceText": "die Wirkungsweise von Hormonen als Botenstoffe beschreiben",
+   "sourceSpan": "S. 21, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-007",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "die hormonelle Regelung des Blutzuckerspiegels an einem einfachen Funktionsmodell (Gegenspielerprinzip) …",
+   "description": "die hormonelle Regelung des Blutzuckerspiegels an einem einfachen Funktionsmodell (Gegenspielerprinzip) beschreiben",
+   "sourceText": "die hormonelle Regelung des Blutzuckerspiegels an einem einfachen Funktionsmodell (Gegenspielerprinzip) beschreiben",
+   "sourceSpan": "S. 21, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-008",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "Ursachen von Diabetes mellitus nennen und Therapiemaßnahmen beschreiben",
+   "description": "Ursachen von Diabetes mellitus nennen und Therapiemaßnahmen beschreiben",
+   "sourceText": "Ursachen von Diabetes mellitus nennen und Therapiemaßnahmen beschreiben",
+   "sourceSpan": "S. 21, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-009",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "die biologische Bedeutung der Stressreaktion an einem Beispiel beschreiben",
+   "description": "die biologische Bedeutung der Stressreaktion an einem Beispiel beschreiben",
+   "sourceText": "die biologische Bedeutung der Stressreaktion an einem Beispiel beschreiben",
+   "sourceSpan": "S. 21, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-010",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "Stressoren nennen und bewerten",
+   "description": "Stressoren nennen und bewerten",
+   "sourceText": "Stressoren nennen und bewerten",
+   "sourceSpan": "S. 21, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-011",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "die körperlichen Auswirkungen bei langanhaltendem Stress nennen",
+   "description": "die körperlichen Auswirkungen bei langanhaltendem Stress nennen",
+   "sourceText": "die körperlichen Auswirkungen bei langanhaltendem Stress nennen",
+   "sourceSpan": "S. 21, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-2-4-012",
+   "passageId": "bw-bio-seki-p012",
+   "topicCode": "3.2.2.4",
+   "title": "Möglichkeiten der Stressbewältigung beschreiben",
+   "description": "Möglichkeiten der Stressbewältigung beschreiben",
+   "sourceText": "Möglichkeiten der Stressbewältigung beschreiben",
+   "sourceSpan": "S. 21, 3.2.2.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.2.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-001",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "ein schulnahes Ökosystem untersuchen und ausgewählte Arten bestimmen (zum Beispiel Zeigerarten)",
+   "description": "ein schulnahes Ökosystem untersuchen und ausgewählte Arten bestimmen (zum Beispiel Zeigerarten)",
+   "sourceText": "ein schulnahes Ökosystem untersuchen und ausgewählte Arten bestimmen (zum Beispiel Zeigerarten)",
+   "sourceSpan": "S. 21, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-002",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "die Angepasstheit von Arten an einen Umweltfaktor erläutern (zum Beispiel Licht, Temperatur, Feuchtigkeit)",
+   "description": "die Angepasstheit von Arten an einen Umweltfaktor erläutern (zum Beispiel Licht, Temperatur, Feuchtigkeit)",
+   "sourceText": "die Angepasstheit von Arten an einen Umweltfaktor erläutern (zum Beispiel Licht, Temperatur, Feuchtigkeit)",
+   "sourceSpan": "S. 21, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-003",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "Nahrungskette und Nahrungsnetz vergleichend beschreiben",
+   "description": "Nahrungskette und Nahrungsnetz vergleichend beschreiben",
+   "sourceText": "Nahrungskette und Nahrungsnetz vergleichend beschreiben",
+   "sourceSpan": "S. 21, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-004",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "die Beziehung zwischen Produzenten, Konsumenten und Destruenten darstellen",
+   "description": "die Beziehung zwischen Produzenten, Konsumenten und Destruenten darstellen",
+   "sourceText": "die Beziehung zwischen Produzenten, Konsumenten und Destruenten darstellen",
+   "sourceSpan": "S. 21, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 21, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-005",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "Beziehungen zwischen Lebewesen darstellen (zum Beispiel Symbiose, Parasitismus, Konkurrenz)",
+   "description": "Beziehungen zwischen Lebewesen darstellen (zum Beispiel Symbiose, Parasitismus, Konkurrenz)",
+   "sourceText": "Beziehungen zwischen Lebewesen darstellen (zum Beispiel Symbiose, Parasitismus, Konkurrenz)",
+   "sourceSpan": "S. 22, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 22, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-006",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "die Abnahme der Biomasse entlang einer Nahrungskette erläutern",
+   "description": "die Abnahme der Biomasse entlang einer Nahrungskette erläutern",
+   "sourceText": "die Abnahme der Biomasse entlang einer Nahrungskette erläutern",
+   "sourceSpan": "S. 22, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 22, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-007",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "den Kohlenstoffkreislauf beschreiben",
+   "description": "den Kohlenstoffkreislauf beschreiben",
+   "sourceText": "den Kohlenstoffkreislauf beschreiben",
+   "sourceSpan": "S. 22, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 22, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-008",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "Einflüsse des Menschen auf den Kohlenstoffkreislauf beurteilen (zum Beispiel fossile Brennstoffe)",
+   "description": "Einflüsse des Menschen auf den Kohlenstoffkreislauf beurteilen (zum Beispiel fossile Brennstoffe)",
+   "sourceText": "Einflüsse des Menschen auf den Kohlenstoffkreislauf beurteilen (zum Beispiel fossile Brennstoffe)",
+   "sourceSpan": "S. 22, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 22, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-009",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "den Wert von Artenvielfalt an einem Beispiel darstellen",
+   "description": "den Wert von Artenvielfalt an einem Beispiel darstellen",
+   "sourceText": "den Wert von Artenvielfalt an einem Beispiel darstellen",
+   "sourceSpan": "S. 22, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 22, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-2-3-010",
+   "passageId": "bw-bio-seki-p013",
+   "topicCode": "3.2.3",
+   "title": "nachhaltige Maßnahmen zu deren Erhalt entwickeln (konkrete Natur- und Artenschutzmaßnahmen, zum Beispiel …",
+   "description": "nachhaltige Maßnahmen zu deren Erhalt entwickeln (konkrete Natur- und Artenschutzmaßnahmen, zum Beispiel Blühstreifen, Naturgarten, Nisthilfen)",
+   "sourceText": "nachhaltige Maßnahmen zu deren Erhalt entwickeln (konkrete Natur- und Artenschutzmaßnahmen, zum Beispiel Blühstreifen, Naturgarten, Nisthilfen)",
+   "sourceSpan": "S. 22, 3.2.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 22, 3.2.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "bw-3-3-1-001",
+   "passageId": "bw-bio-seki-p014",
+   "topicCode": "3.3.1",
+   "title": "die Entstehung von Angepasstheiten bei Arten im Sinne der Evolutionstheorie Darwins erläutern …",
+   "description": "die Entstehung von Angepasstheiten bei Arten im Sinne der Evolutionstheorie Darwins erläutern (Variabilität, Vererbbarkeit, Überproduktion, Konkurrenz, Selektion)",
+   "sourceText": "die Entstehung von Angepasstheiten bei Arten im Sinne der Evolutionstheorie Darwins erläutern (Variabilität, Vererbbarkeit, Überproduktion, Konkurrenz, Selektion)",
+   "sourceSpan": "S. 23, 3.3.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 23, 3.3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-1-002",
+   "passageId": "bw-bio-seki-p014",
+   "topicCode": "3.3.1",
+   "title": "die stammesgeschichtliche Entwicklung anhand eines Beispiels erläutern (zum Beispiel Entwicklung der …",
+   "description": "die stammesgeschichtliche Entwicklung anhand eines Beispiels erläutern (zum Beispiel Entwicklung der ersten Landwirbeltiere, der Vögel, der Wale, der Blütenpflanzen)",
+   "sourceText": "die stammesgeschichtliche Entwicklung anhand eines Beispiels erläutern (zum Beispiel Entwicklung der ersten Landwirbeltiere, der Vögel, der Wale, der Blütenpflanzen)",
+   "sourceSpan": "S. 23, 3.3.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 23, 3.3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-1-003",
+   "passageId": "bw-bio-seki-p014",
+   "topicCode": "3.3.1",
+   "title": "Belege der stammesgeschichtlichen Verwandtschaft erläutern (Fossilien, Homologie)",
+   "description": "Belege der stammesgeschichtlichen Verwandtschaft erläutern (Fossilien, Homologie)",
+   "sourceText": "Belege der stammesgeschichtlichen Verwandtschaft erläutern (Fossilien, Homologie)",
+   "sourceSpan": "S. 23, 3.3.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 23, 3.3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-1-004",
+   "passageId": "bw-bio-seki-p014",
+   "topicCode": "3.3.1",
+   "title": "die Evolution zum modernen Menschen anhand ausgewählter Fossilfunde darstellen",
+   "description": "die Evolution zum modernen Menschen anhand ausgewählter Fossilfunde darstellen",
+   "sourceText": "die Evolution zum modernen Menschen anhand ausgewählter Fossilfunde darstellen",
+   "sourceSpan": "S. 23, 3.3.1",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 23, 3.3.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-2-001",
+   "passageId": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "die Chromosomen als Träger der Erbinformation beschreiben",
+   "description": "die Chromosomen als Träger der Erbinformation beschreiben",
+   "sourceText": "die Chromosomen als Träger der Erbinformation beschreiben",
+   "sourceSpan": "S. 24, 3.3.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 24, 3.3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-2-002",
+   "passageId": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "erklären, wie innerhalb des Zellzyklus durch Mitose und Zellteilung Tochterzellen mit identischem …",
+   "description": "erklären, wie innerhalb des Zellzyklus durch Mitose und Zellteilung Tochterzellen mit identischem Chromosomensatz entstehen",
+   "sourceText": "erklären, wie innerhalb des Zellzyklus durch Mitose und Zellteilung Tochterzellen mit identischem Chromosomensatz entstehen",
+   "sourceSpan": "S. 24, 3.3.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 24, 3.3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-2-003",
+   "passageId": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "die Struktur der DNA anhand eines einfachen Modells beschreiben und daran Eigenschaften der DNA …",
+   "description": "die Struktur der DNA anhand eines einfachen Modells beschreiben und daran Eigenschaften der DNA (Informationsspeicherung, Verdopplungsfähigkeit) erläutern",
+   "sourceText": "die Struktur der DNA anhand eines einfachen Modells beschreiben und daran Eigenschaften der DNA (Informationsspeicherung, Verdopplungsfähigkeit) erläutern",
+   "sourceSpan": "S. 24, 3.3.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 24, 3.3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-2-004",
+   "passageId": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "den Vorgang der Meiose beschreiben und deren Bedeutung erklären",
+   "description": "den Vorgang der Meiose beschreiben und deren Bedeutung erklären",
+   "sourceText": "den Vorgang der Meiose beschreiben und deren Bedeutung erklären",
+   "sourceSpan": "S. 24, 3.3.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 24, 3.3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-2-005",
+   "passageId": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "erklären, wie das Geschlecht beim Menschen durch die Geschlechtschromosomen bestimmt wird",
+   "description": "erklären, wie das Geschlecht beim Menschen durch die Geschlechtschromosomen bestimmt wird",
+   "sourceText": "erklären, wie das Geschlecht beim Menschen durch die Geschlechtschromosomen bestimmt wird",
+   "sourceSpan": "S. 24, 3.3.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 24, 3.3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-2-006",
+   "passageId": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "an einfachen Erbgängen die Ausprägung des Phänotyps und dessen Vererbung über den Genotyp erklären …",
+   "description": "an einfachen Erbgängen die Ausprägung des Phänotyps und dessen Vererbung über den Genotyp erklären (dominant-rezessiv, autosomal, gonosomal) und auf einfache Familienstammbäume anwenden",
+   "sourceText": "an einfachen Erbgängen die Ausprägung des Phänotyps und dessen Vererbung über den Genotyp erklären (dominant-rezessiv, autosomal, gonosomal) und auf einfache Familienstammbäume anwenden",
+   "sourceSpan": "S. 24, 3.3.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 24, 3.3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-2-007",
+   "passageId": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "Mutationen als Veränderungen der genetischen Information beschreiben und die Folgen an Beispielen …",
+   "description": "Mutationen als Veränderungen der genetischen Information beschreiben und die Folgen an Beispielen erläutern (zum Beispiel Trisomie 21, Mukoviszidose, Sichelzellenanämie)",
+   "sourceText": "Mutationen als Veränderungen der genetischen Information beschreiben und die Folgen an Beispielen erläutern (zum Beispiel Trisomie 21, Mukoviszidose, Sichelzellenanämie)",
+   "sourceSpan": "S. 24, 3.3.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 24, 3.3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-2-008",
+   "passageId": "bw-bio-seki-p015",
+   "topicCode": "3.3.2",
+   "title": "den möglichen Einsatz der Gentechnik (zum Beispiel Landwirtschaft, Medikamentenherstellung, Tierzucht) …",
+   "description": "den möglichen Einsatz der Gentechnik (zum Beispiel Landwirtschaft, Medikamentenherstellung, Tierzucht) beschreiben und bewerten",
+   "sourceText": "den möglichen Einsatz der Gentechnik (zum Beispiel Landwirtschaft, Medikamentenherstellung, Tierzucht) beschreiben und bewerten",
+   "sourceSpan": "S. 24, 3.3.2",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 24, 3.3.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-3-001",
+   "passageId": "bw-bio-seki-p016",
+   "topicCode": "3.3.3",
+   "title": "den Bau und die Vermehrung von Bakterien und Viren beschreiben",
+   "description": "den Bau und die Vermehrung von Bakterien und Viren beschreiben",
+   "sourceText": "den Bau und die Vermehrung von Bakterien und Viren beschreiben",
+   "sourceSpan": "S. 25, 3.3.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 25, 3.3.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-3-002",
+   "passageId": "bw-bio-seki-p016",
+   "topicCode": "3.3.3",
+   "title": "den Verlauf einer Infektionskrankheit beschreiben",
+   "description": "den Verlauf einer Infektionskrankheit beschreiben",
+   "sourceText": "den Verlauf einer Infektionskrankheit beschreiben",
+   "sourceSpan": "S. 25, 3.3.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 25, 3.3.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-3-003",
+   "passageId": "bw-bio-seki-p016",
+   "topicCode": "3.3.3",
+   "title": "Infektionsbarrieren und Mechanismen der angeborenen Immunabwehr beschreiben",
+   "description": "Infektionsbarrieren und Mechanismen der angeborenen Immunabwehr beschreiben",
+   "sourceText": "Infektionsbarrieren und Mechanismen der angeborenen Immunabwehr beschreiben",
+   "sourceSpan": "S. 25, 3.3.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 25, 3.3.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-3-004",
+   "passageId": "bw-bio-seki-p016",
+   "topicCode": "3.3.3",
+   "title": "Maßnahmen zur Vermeidung von Infektionskrankheiten erläutern",
+   "description": "Maßnahmen zur Vermeidung von Infektionskrankheiten erläutern",
+   "sourceText": "Maßnahmen zur Vermeidung von Infektionskrankheiten erläutern",
+   "sourceSpan": "S. 25, 3.3.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 25, 3.3.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-3-005",
+   "passageId": "bw-bio-seki-p016",
+   "topicCode": "3.3.3",
+   "title": "die erworbene Immunantwort (Antikörper, Killerzellen) als Wechselwirkung auf zellulärer Ebene beschreiben",
+   "description": "die erworbene Immunantwort (Antikörper, Killerzellen) als Wechselwirkung auf zellulärer Ebene beschreiben",
+   "sourceText": "die erworbene Immunantwort (Antikörper, Killerzellen) als Wechselwirkung auf zellulärer Ebene beschreiben",
+   "sourceSpan": "S. 25, 3.3.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 25, 3.3.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-3-006",
+   "passageId": "bw-bio-seki-p016",
+   "topicCode": "3.3.3",
+   "title": "die Entstehung von Immunität (Gedächtniszellen) erklären",
+   "description": "die Entstehung von Immunität (Gedächtniszellen) erklären",
+   "sourceText": "die Entstehung von Immunität (Gedächtniszellen) erklären",
+   "sourceSpan": "S. 25, 3.3.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 25, 3.3.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-3-007",
+   "passageId": "bw-bio-seki-p016",
+   "topicCode": "3.3.3",
+   "title": "die Immunisierung durch Impfung erklären und hinsichtlich ihrer individuellen und gesellschaftlichen …",
+   "description": "die Immunisierung durch Impfung erklären und hinsichtlich ihrer individuellen und gesellschaftlichen Bedeutung bewerten",
+   "sourceText": "die Immunisierung durch Impfung erklären und hinsichtlich ihrer individuellen und gesellschaftlichen Bedeutung bewerten",
+   "sourceSpan": "S. 25, 3.3.3",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 25, 3.3.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-4-001",
+   "passageId": "bw-bio-seki-p017",
+   "topicCode": "3.3.4",
+   "title": "pflanzliche und tierische Zellen im licht- und elektronenmikroskopischen Bild beschreiben und vergleichen",
+   "description": "pflanzliche und tierische Zellen im licht- und elektronenmikroskopischen Bild beschreiben und vergleichen",
+   "sourceText": "pflanzliche und tierische Zellen im licht- und elektronenmikroskopischen Bild beschreiben und vergleichen",
+   "sourceSpan": "S. 26, 3.3.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 26, 3.3.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-4-002",
+   "passageId": "bw-bio-seki-p017",
+   "topicCode": "3.3.4",
+   "title": "das Zusammenwirken von Zellorganellen an einem Beispiel beschreiben (zum Beispiel Zellkern, ER, Dictyosom, …",
+   "description": "das Zusammenwirken von Zellorganellen an einem Beispiel beschreiben (zum Beispiel Zellkern, ER, Dictyosom, Lysosom, Ribosom bei Sekretion oder intrazellulärer Verdauung)",
+   "sourceText": "das Zusammenwirken von Zellorganellen an einem Beispiel beschreiben (zum Beispiel Zellkern, ER, Dictyosom, Lysosom, Ribosom bei Sekretion oder intrazellulärer Verdauung)",
+   "sourceSpan": "S. 26, 3.3.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 26, 3.3.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-4-003",
+   "passageId": "bw-bio-seki-p017",
+   "topicCode": "3.3.4",
+   "title": "den Zusammenhang von Struktur und Funktion am Beispiel von Zellorganellen (Chloroplast, Mitochondrium) und …",
+   "description": "den Zusammenhang von Struktur und Funktion am Beispiel von Zellorganellen (Chloroplast, Mitochondrium) und verschiedenartig differenzierten Zellen (zum Beispiel sekretorische Zellen) darstellen",
+   "sourceText": "den Zusammenhang von Struktur und Funktion am Beispiel von Zellorganellen (Chloroplast, Mitochondrium) und verschiedenartig differenzierten Zellen (zum Beispiel sekretorische Zellen) darstellen",
+   "sourceSpan": "S. 26, 3.3.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 26, 3.3.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-4-004",
+   "passageId": "bw-bio-seki-p017",
+   "topicCode": "3.3.4",
+   "title": "Plasmolyse und Deplasmolyse anhand lichtmikroskopischer Untersuchungen beschreiben und durch osmotische …",
+   "description": "Plasmolyse und Deplasmolyse anhand lichtmikroskopischer Untersuchungen beschreiben und durch osmotische Vorgänge erklären",
+   "sourceText": "Plasmolyse und Deplasmolyse anhand lichtmikroskopischer Untersuchungen beschreiben und durch osmotische Vorgänge erklären",
+   "sourceSpan": "S. 26, 3.3.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 26, 3.3.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "bw-3-3-4-005",
+   "passageId": "bw-bio-seki-p017",
+   "topicCode": "3.3.4",
+   "title": "prokaryotische und eukaryotische Zellen vergleichen",
+   "description": "prokaryotische und eukaryotische Zellen vergleichen",
+   "sourceText": "prokaryotische und eukaryotische Zellen vergleichen",
+   "sourceSpan": "S. 26, 3.3.4",
+   "sourceRef": "Bildungsplan des Gymnasiums, Bildungsplan 2016 Biologie, S. 26, 3.3.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BW",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  }
+ ]
+}

@@ -1,18 +1,19 @@
 Verdict: confirmed (at or above)
-Edition: sha256:36000bb7d85072565e8fd742a4bd7ceed730f76ef7948a7f6bd69a7a486d5df4
+Edition: sha256:6b3ff35593f96b8b0d1dc9adcdc0f3b256acf9101cec17507efb92aed7bbe63c
 
-Real tasks compared (IQB pool, Bildungsstandards MSA Biologie 2004, section 4.2):
-- "Das versiegelte Aquarium", 2004, Mittlerer Schulabschluss, parts 1 and 2a.
-- "Knochen aus Papier", 2004, Mittlerer Schulabschluss, part 2.
-- "Blauer Dunst", 2004, Mittlerer Schulabschluss, parts 1 and 2.
+Real tasks compared (no IQB Abitur part: stage 8; MSA Bildungsstandards Biologie 2004, section 4.2):
+- "Das versiegelte Aquarium", MSA level, part 2 (assess a pupil's argument, set out the cycle).
+- "Mauna-Loa", MSA level, part 1 (explain a data course with photosynthesis and respiration).
+- "Blauer Dunst", MSA level, poster task (dangers of smoking for lungs, circulation, oxygen supply).
 
 Comparison:
-- Independence: a hidden change is identified from data, a full transport route is written, a claim is assessed.
-- Interpretation: net gain from two directions, shortfall against demand, a treatment transferred to the model.
-- Difficulty: requirement area II with III in A1 and A3; at or above for grade 8.
+- A1 asks for an inference from data with exclusion of an alternative: more linked steps than explaining a given course.
+- A2 and A3 link lung, circulation and cell and carry diffusion to a new intervention: same kind of thinking, AFB II.
+- B assesses a claim and justifies a rule with a causal chain: comparable to the argument assessment, AFB II to III.
 
 What real tasks demand beyond this:
-- Researching sources and preparing health information for a younger audience (Blauer Dunst); belongs to a later communication or health block.
+- Selecting information from several sources and own presentation for an audience (projects, not this block).
+- Own schematic drawing of a system (A2 asks in words).
 
 Must fix:
 - none

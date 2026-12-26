@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:7bc065824515001ae1a470ee6a135b7442389705a0dd95617de33c2d84cabb1f
+Edition: sha256:af59f4e73ee7d4a2136cb665630cac867528cd9968f79409c568717b032a0c96
 
 Task and rubric: ask for the same | yes; each core and detail is asked in the task. Other valid evidence is allowed.
 

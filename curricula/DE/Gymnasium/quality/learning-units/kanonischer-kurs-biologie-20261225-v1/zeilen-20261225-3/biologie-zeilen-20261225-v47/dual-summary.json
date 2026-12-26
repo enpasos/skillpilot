@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:4c9ebfd633b9fc7fbf0504a4efd528a830baa1b9b348a08441704788d5d48ccd",
+  "reviewInputFingerprint": "sha256:202383722ee934d8769efee889a437ec37ab9501634c47d8c2eea3e86717c630",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "biologie-zeilen-20261225-v47-a",
+      "roundId": "biologie-zeilen-20261225-v47-first-pass-a",
+      "independenceGroupId": "biologie-zeilen-20261225-v47-independent-a",
+      "runIds": [
+        "biologie-zeilen-20261225-v47-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "biologie-zeilen-20261225-v47-b",
+      "roundId": "biologie-zeilen-20261225-v47-first-pass-b",
+      "independenceGroupId": "biologie-zeilen-20261225-v47-independent-b",
+      "runIds": [
+        "biologie-zeilen-20261225-v47-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6.3 Astra (gpt-6.3-astra)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "668c01c7-0887-5a54-84ff-648facd8e962",
+      "firstRecordId": "biologie-zeilen-20261225-v47-first-pass-a.batch-001-claude-668c01c7-0887-5a54-84ff-648facd8e962",
+      "secondRecordId": "biologie-zeilen-20261225-v47-first-pass-b.batch-001-codex-668c01c7-0887-5a54-84ff-648facd8e962",
+      "firstRunId": "biologie-zeilen-20261225-v47-first-pass-a.batch-001-claude",
+      "secondRunId": "biologie-zeilen-20261225-v47-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

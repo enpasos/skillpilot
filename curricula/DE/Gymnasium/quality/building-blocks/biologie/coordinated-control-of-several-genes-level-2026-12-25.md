@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:a35126c0f5622130ebc51d96cbf3b2ae775fce1a3212e3f87c7a56a9394eef93
+Edition: sha256:7c3fe636a50f7e88b0b72893d67849c053ced1afde35a47fbc0051692b0b2189
 
 Real tasks compared (IQB pool, advanced level, as the block is an extension):
 - "Genaktivität bei Bakterien", 2026, advanced, part 2 (explain control of gene activity from material).

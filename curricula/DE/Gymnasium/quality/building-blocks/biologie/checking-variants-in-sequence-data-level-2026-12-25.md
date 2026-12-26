@@ -1,17 +1,18 @@
 Verdict: confirmed (at or above)
-Edition: sha256:35e354155a4282f3d3a275656e68630911b852bde8148d1a23f7f1dcfe6d4c97
+Edition: sha256:d9072c6dd8e42ebf61bc157cca3342eb883acbd8b0e660bec4355353c4e9a19e
 
-Real tasks compared (IQB pool, advanced level, as the block is an extension):
-- "Farbenblindheit", 2025, advanced, part 3 (derive genotypes from analysis results and assign them).
-- "Giraffen: Verwandtschaft, Artbildung und Schutzkonzepte", 2025, advanced, part 2 (judge hypotheses from DNA sequences).
+Real tasks compared (IQB pool):
+- "Giraffen: Verwandtschaft, Artbildung und Schutzkonzepte", 2025, advanced, part 2.
+- "Die Eisenspeicherkrankheit", 2026, basic, part 2.
+- "Farbenblindheit", 2025, basic, part 2.
 
 Comparison:
-- Linked steps, inference from counts and exclusion of artefacts match these parts in independence or exceed them.
-- A2 and B test how reliable data are, which goes beyond reading a given result.
+- A2 and B demand evaluation of sequence and read data with justified, limited conclusions; this meets or exceeds the sequence parts of the pool.
+- A1 is mainly structured recall with transfer.
 
 What real tasks demand beyond this:
-- PCR and gel electrophoresis (DNA analysis blocks).
-- Effects of sequence changes on proteins and relatedness (genetic code and evolution blocks).
+- Effects of a variant on protein and phenotype (protein biosynthesis and mutation blocks).
+- Relatedness from sequences (evolution blocks); PCR (molecular methods).
 
 Must fix:
 - None.

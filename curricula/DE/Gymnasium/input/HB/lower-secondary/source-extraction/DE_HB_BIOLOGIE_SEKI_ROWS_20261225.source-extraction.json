@@ -1,0 +1,3055 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-HB-BIOLOGIE-SEKI-ROWS-20261225",
+ "title": "DE-HB - Biologie Sekundarstufe I (Bremen, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "d6830502-2ab4-561f-b36e-0069c950deb2",
+ "jurisdiction": "DE-HB",
+ "subject": "Biologie",
+ "stage": "SekI",
+ "sourceDocument": {
+  "key": "HB_NW_GYM_2006",
+  "title": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006",
+  "path": "curricula/DE/Gymnasium/input/HB/Naturwissenschaften_Gymnasium_5_10_2006.pdf",
+  "official": true,
+  "url": "https://www.lis.bremen.de/sixcms/media.php/13/06-12-06_nat_gy.pdf",
+  "landingUrl": "https://www.lis.bremen.de/schulqualitaet/bildungsplaene/sekundarbereich-i-21953"
+ },
+ "sourceDocuments": [
+  {
+   "key": "HB_NW_GYM_2006",
+   "title": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006",
+   "path": "curricula/DE/Gymnasium/input/HB/Naturwissenschaften_Gymnasium_5_10_2006.pdf",
+   "official": true,
+   "url": "https://www.lis.bremen.de/sixcms/media.php/13/06-12-06_nat_gy.pdf",
+   "landingUrl": "https://www.lis.bremen.de/schulqualitaet/bildungsplaene/sekundarbereich-i-21953"
+  },
+  {
+   "key": "HB_NW_GYM_2022_RESTRICTION",
+   "title": "Anlage 239/2022 zur eingeschränkten Gültigkeit auf Jahrgangsstufen 5-9",
+   "path": "curricula/DE/Gymnasium/input/HB/Naturwissenschaften_Gymnasium_5_9_Einschraenkungen_2022.pdf",
+   "official": true,
+   "url": "https://www.lis.bremen.de/sixcms/media.php/13/Gy_Naturwiss_2006_inhalt_Einschr%C3%A4nkungen.pdf",
+   "landingUrl": "https://www.lis.bremen.de/schulqualitaet/bildungsplaene/sekundarbereich-i-21953"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "NaWi 2",
+  "NaWi 3.1",
+  "Bio 2",
+  "Bio 3.1",
+  "Bio 3.2"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "155 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006; Anlage 239/2022 zur eingeschränkten Gültigkeit auf Jahrgangsstufen 5-9"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "5/5 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "155 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-HB/lower-secondary/hb_biology_seki_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "155/155; davon 47 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "hb-bio-seki-p001",
+   "topicCode": "NaWi 2",
+   "title": "Gesund bleiben",
+   "text": "„Gesund bleiben“ soll Schülerinnen und Schüler unterstützen, ein positives Verhältnis zu Bewegung und gesunder Lebensführung zu entwickeln.\nDas Verständnis für die Funktionsweise des Bewegungsapparates und seiner Leistungsmöglichkeiten ist dazu ebenso wichtig wie die Kenntnis der Notwendigkeit gesunder Ernährung und Bewegung."
+  },
+  {
+   "id": "hb-bio-seki-p002",
+   "topicCode": "NaWi 2",
+   "title": "Pflanzen und Tiere in ihrem Lebensraum kennen lernen",
+   "text": "Schülerinnen und Schüler entdecken und erkunden Pflanzen und Tiere. Sie machen eine Bestandsaufnahme und bringen das Vorkommen von Pflanzen und Tieren mit abiotischen Faktoren (mit den Jahreszeiten und dem Wetter) und biotischen Faktoren (Nahrung) in Verbindung.\nDie Schülerinnen und Schüler strukturieren die Vielfalt, indem sie Pflanzen oder/und Tiere vergleichen und nach selbstgefundenen Kriterien ordnen.\nDurch ergänzende Informationen oder Experimente erkennen die Schülerinnen und Schüler, dass Lebensraumbedingungen und Lebensweise der Lebewesen aufeinander abgestimmt sind.\nÜber Experimente zu Keimung und Wachstum werden Grundlagen über die Entwicklung von Pflanzen und die Bedeutung der Böden entwickelt.\nDie Arbeit im Freiland muss unter Beachtung von Natur- und Artenschutzbestimmungen sowie Sicherheitsaspekten sorgfältig vorbereitet werden."
+  },
+  {
+   "id": "hb-bio-seki-p003",
+   "topicCode": "NaWi 2",
+   "title": "Energie der Sonne nutzen",
+   "text": "Die „Lichtenergie“ der Sonne - ist Voraussetzung für das Leben auf der Erde"
+  },
+  {
+   "id": "hb-bio-seki-p004",
+   "topicCode": "NaWi 2",
+   "title": "Mit dem Wasser leben",
+   "text": "Die Schülerinnen und Schüler erfahren, wie das Wasser ihr Leben, die Natur und die Umwelt beeinflusst und mitgestaltet.\nAus dieser Kenntnis lassen sich die Notwendigkeit von Erhaltung und Schutz der Wasserqualität in unterschiedlichen Lebensräumen und der sorgsame und sparsame Umgang mit dem Gebrauchsgut Wasser ableiten."
+  },
+  {
+   "id": "hb-bio-seki-p005",
+   "topicCode": "NaWi 2",
+   "title": "Erwachsen werden",
+   "text": "Sie nehmen die eigenen körperlichen Veränderungen und damit verbunden ihre eigene Geschlechtlichkeit wahr.\nSchülerinnen und Schüler sollen lernen, miteinander angemessen über Sexualität zu kommunizieren, sich selbst und den eigenen Körper zu akzeptieren und die individuelle Verantwortlichkeit gegenüber sich selbst, dem Partner, der Familie und der Gesellschaft zu erkennen.\nBereits im Vorfeld dieses Problemkreises ist eine Sensibilisierung gegen Übergriffe sprachlicher Art erforderlich."
+  },
+  {
+   "id": "hb-bio-seki-p006",
+   "topicCode": "NaWi 3.1",
+   "title": "Gesund bleiben",
+   "text": "das Zusammenspiel von Knochen, Bändern, Muskeln, Sehnen und Gelenken als Voraussetzung von Körperhaltung und Bewegung erklären\ndie Verteilung der Mahlzeiten über den Tag sowie die Zusammensetzung der Mahlzeiten ermitteln und sie in Beziehung zum eigenen Tagesablauf setzen\nmithilfe der Ernährungspyramide ausgewogene Mahlzeiten zusammenstellen\nQualitätskontrollen an Sitzmöbeln/Schuhen durchführen und sie bewerten\nNormwerte von Blutdruck, Puls und Atemfrequenz mit selbst ermittelten Daten vergleichen\nModelle herstellen\nDaten ermitteln"
+  },
+  {
+   "id": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Pflanzen und Tiere in ihrem Lebensraum kennen lernen",
+   "text": "Bedingungen für das Vorkommen von Pflanzen und Tieren benennen\ndie Vielfalt der Lebewesen nach (selbst)bestimmten Kriterien ordnen und systematisieren\nüber Gemeinsamkeiten von Lebewesen gemeinschaftliche Beziehungen entdecken\neinen Zusammenhang herstellen zwischen Körperbau, Lebensraum und Lebensweise und diesen Zusammenhang als Angepasstheit benennen\nBedingungen für Keimung und Wachstum experimentell ermitteln\nEigenschaften von Böden benennen, die das Wachstum von Pflanzen begünstigen\nBodenschutz als wichtige Aufgabe erkennen und diskutieren, was man in der eigenen Umgebung tun kann\nAngepasstheit erklären\neinige physikalische und chemische Eigenschaften verschiedener Böden untersuchen und vergleichen\nvon den Eigenschaften der Böden auf das Wachstum von Pflanzen schließen\nLebewesen beobachten und beschreiben\nein Beobachtungsprotokoll führen\nzwischen Beobachtung und Deutung unterscheiden\noptische Geräte als Hilfe bei der Erkundung von Lebewesen nutzen\nBestimmungshilfen benutzen\nErgebnisse in geeigneter Form präsentieren"
+  },
+  {
+   "id": "hb-bio-seki-p008",
+   "topicCode": "NaWi 3.1",
+   "title": "Energie der Sonne nutzen",
+   "text": "den Schutz vor Wärmeverlusten an Beispielen aus Natur und Technik darstellen\ndie Gefahren der Sonnenstrahlen für den Menschen benennen und daraus gesundheitsbewusstes Handeln ableiten"
+  },
+  {
+   "id": "hb-bio-seki-p009",
+   "topicCode": "NaWi 3.1",
+   "title": "Mit dem Wasser leben",
+   "text": "an ausgewählten Beispielen die Bedeutung der Wasserqualität für das Leben von Menschen und anderen Lebewesen darstellen"
+  },
+  {
+   "id": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "Erwachsen werden",
+   "text": "erkennen, dass Liebe, Freundschaft und Sexualität wesentliche Merkmale zwischenmenschlicher Beziehungen sind\nunterschiedliches Rollenverhalten von Jungen und Mädchen untersuchen und bewerten\neinsehen, dass rücksichtsvoller Umgang miteinander ein wesentlicher Bestandteil der Kommunikation zwischen Menschen sein muss\nBau und Funktion der Geschlechtsorgane nennen\nerkennen, dass es während der Pubertät zu individuellen und geschlechtsspezifischen Veränderungen kommt\nerkennen, dass in der Pubertät Körperpflege und Hygiene eine besondere Bedeutung zukommt\nden Ablauf von Schwangerschaft und Geburt beschreiben\nerkennen, dass Kondome vor ungewollter Schwangerschaft und ansteckenden Krankheiten schützen\nsich rücksichtsvoll und einfühlsam gegenüber Mitmenschen zeigen und angemessene Kommunikationsformen anwenden\nAndersgeschlechtlichkeit in ihrer Besonderheit verstehen und akzeptieren\nverantwortlich mit dem eigenen Körper umgehen\nsich durch erworbene Ich-Stärke eindeutig gegenüber unerwünschten Annäherungsversuchen bzw. Übergriffen mit geeigneten Mitteln zur Wehr setzen\ndas Rollenspiel nutzen, um angemessenes Verhalten zu trainieren"
+  },
+  {
+   "id": "hb-bio-seki-p011",
+   "topicCode": "Bio 2",
+   "title": "Mit Gliedertieren leben",
+   "text": "Sie werden oft vorschnell als \"nützlich\" oder \"schädlich\" bezeichnet. Diese Bewertung basiert auf einer Einschätzung durch den Menschen und muss unter Einbeziehung ökologischer und wirtschaftlicher Gesichtspunkte reflektiert werden.\nDazu sind Einblicke in den wirtschaftlichen Nutzen und Schaden bzw. Belästigung durch Insekten und andere Gliedertiere vonnöten.\nManche Insekten schädigen Kulturpflanzen und werden mit unterschiedlichen Methoden bekämpft.\nAndere Insekten produzieren Stoffe, die der Mensch nutzt (Honig, Wachs, Seide, Farbe).\nGliedertiere können Krankheiten übertragen.\nDie Schülerinnen und Schüler müssen die Möglichkeit erhalten, die „kleinen Tiere\" selbst zu erforschen. Durch die Haltung und Beobachtung von Tieren sollen pflegerische Fähigkeiten und emotionale Beteiligung beim Umgang mit den Lebewesen gefördert werden."
+  },
+  {
+   "id": "hb-bio-seki-p012",
+   "topicCode": "Bio 2",
+   "title": "Grüne Pflanzen als Grundlage des Lebens",
+   "text": "Schwerpunkt dieses Themas ist die Bedeutung der grünen Pflanzen als Produzenten für energiereiche Stoffe und Sauerstoff und damit die Grundlage für das Leben auf der Erde.\nDabei soll die experimentelle Erarbeitung der Stoffwechselprozesse im Zentrum des Unterrichts stehen.\nBei der Planung der Versuche sollen Hypothesen gebildet werden, wobei die jeweilige Variable besonders hervorzuheben ist. Kontrollversuche sind notwendig.\nBei der Auswertung sind Beobachtung und Deutung voneinander zu trennen.\nÜber den Input und den Output ist eine Wortgleichung - keine chemische Reaktionsgleichung - abzuleiten.\nMithilfe der Diffusion lässt sich der Gasaustausch in den Spaltöffnungen erklären.\nDer Begriff „Nährstoff\" wird eindeutig verwendet. Es ist eine energiereiche Verbindung mit dem Element Kohlenstoff. Für gelöste Salze, die die Pflanze aus dem Boden aufnimmt, wird der Begriff „Mineralsalz\" verwendet."
+  },
+  {
+   "id": "hb-bio-seki-p013",
+   "topicCode": "Bio 2",
+   "title": "Körperleistungen und Gesunderhaltung",
+   "text": "Bei diesem Thema sollen die Schülerinnen und Schüler Beobachtungen und Messungen am eigenen Körper vornehmen, um dann anatomische und physiologische Aspekte der Organsysteme zu bearbeiten.\nKenntnisse über die Zusammensetzung des Blutes sind Voraussetzung für die Bearbeitung der Immunreaktion. Einzelne Blutbestandteile sind dabei als Zellen anzusprechen: Rote Blutzellen, Weiße Blutzellen.\nDas Thema AIDS zeigt die Grenzen der Immunabwehr und die Begrenztheit medizinischer Hilfe auf.\nEin unterrichtlicher Schwerpunkt ist auf die Übertragungswege bei Infektionskrankheiten und die notwendigen Hygienemaßnahmen zu legen."
+  },
+  {
+   "id": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Sinne und Wahrnehmung",
+   "text": "Im Rahmen des Themas erhalten die Schülerinnen und Schüler Gelegenheit Sinneserfahrungen zu machen, ihre Wahrnehmungsmöglichkeiten zu schulen und dabei individuelle Grenzen zu erkennen.\nAm Beispiel des Auges erfahren die Schülerinnen und Schüler die typischen Eigenschaften eines Sinnesorgans.\nDie Schülerinnen und Schüler kennen den Weg vom Rezeptor zum Effektor.\nSie erarbeiten wesentliche Teile und Aufgaben des ZNS, des Gehirns und den Bau der Nervenzelle als Grundeinheit des Nervensystems.\nDie Umwandlung der Reize in Information und deren Weiterleitung in Form von elektrischen Impulsen wird vermittelt.\nZur Erklärung der Nervenfunktion und der Erregungsleitung sind Modelle (Strukturmodelle, Funktionsmodelle und Erklärungsmodelle) notwendig, die das neuronale Geschehen in seinen Grundlagen darstellen.\nErkenntnisse über Bedingungen für das Lernen und die Gedächtnisleistungen sollen auf das eigene schulische Lernen angewendet werden.\nEine interdisziplinäre Herangehensweise ist zur Bearbeitung der Aspekte Alkohol- und Drogenmissbrauch erforderlich."
+  },
+  {
+   "id": "hb-bio-seki-p015",
+   "topicCode": "Bio 2",
+   "title": "Sexualität und Verantwortung",
+   "text": "Sexualerziehung geht über die Vermittlung biologischer Kenntnisse hinaus und soll Grundwerte menschlichen Zusammenlebens bewusst machen: Partnerbeziehungen sind verantwortungsbewusst, verständnisvoll, gewaltfrei und gleichberechtigt zu gestalten.\nSie erleben unbewusst, dass körpereigene Botenstoffe das Befinden, das Verhalten und die biologischen Funktionen beeinflussen.\ndem werden hier zusammen mit grundlegenden Kenntnissen über Mitose und Meiose fachliche Grundlagen gelegt, die den späteren Zugang zu molekulargenetischen Fragestellungen vorbereiten.\nDie Frage nach dem Beginn menschlichen Lebens ist eine grundsätzliche, um Bewertungen hinsichtlich der Stammzellforschung und des Schwangerschaftsabbruchs vornehmen zu können.\nEs soll herausgearbeitet werden, dass in diesem Fall die Grenzen naturwissenschaftlich-biologischer Betrachtungen überschritten werden."
+  },
+  {
+   "id": "hb-bio-seki-p016",
+   "topicCode": "Bio 2",
+   "title": "Ernährung, Stoffwechsel, Enzyme",
+   "text": "Eine ausgewogene und vollwertige Ernährung ist die Grundlage für den Erhalt der eigenen Gesundheit und für körperliches und seelisches Wohlbefinden. Bewusst werden soll die individuelle Verantwortung für das eigene Ernährungsverhalten."
+  },
+  {
+   "id": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Mit Gliedertieren leben",
+   "text": "Unterschiede in der Entwicklung, im Körperbau und der Lebensweise von Insekten und anderen Gliedertieren nennen\nGliedertiere als Wirbellose mit einem Außenskelett aus Chitin beschreiben\nGliedertiere anhand von Körpermerkmalen, beispielsweise der Anzahl der Beine verschiedenen Klassen einordnen\nEntwicklungsverläufe bei Insekten in einer angemessenen Fachsprache beschreiben\ndie Beziehung des Menschen zu den Gliedertieren aufzeigen und die ökologische und wirtschaftliche Bedeutung von Insekten und anderen Gliedertieren erkennen\nSchutzmaßnahmen für den Umgang mit krankheitserregenden Gliedertieren nennen\ngeeignete Maßnahmen für den Schutz von Gliedertieren nennen\nMethoden zur Dokumentation und Präsentation langfristig angelegter Beobachtungen anwenden: Tagebuch, Computer-Programm, Tabelle, Grafik, Fotos\nLupe und Binokular bei der Betrachtung und Beobachtung von Tieren nutzen\nKörperteile vergleichen und aus dem Bau auf die Lebensweise schließen"
+  },
+  {
+   "id": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "Grüne Pflanzen als Grundlage des Lebens",
+   "text": "den typischen Aufbau einer Pflanze und eines Laubblattes beschreiben\nden Bau der Pflanzenzelle und die Funktion ihrer Bestandteile erklären\nden Prozess der Fotosynthese darstellen und dabei Ausgangsstoffe, Bedingungen und Produkte unterscheiden\nZusammenhänge zwischen der Fotosyntheserate und der Intensität einzelner Faktoren benennen\ndie Bedeutung der Spaltöffnungen im Zusammenhang mit dem Gasaustausch und der Wasserabgabe darstellen\nDiffusion als Konzentrationsausgleich erläutern\nan geeigneten Beispielen die Angepasstheiten der Pflanzen an den Lebensraum beschreiben\nZellorgane, Zelle, Gewebe, Organ und Organismus unterscheiden\nStärke in grünen Blättern und Speicherorganen nachweisen\npflanzliche Zellen mikroskopieren\nPflanzenteile für die Untersuchung mit Lupe und Mikroskop präparieren\nExperimente nach Anleitung durchführen, Beobachtungen und Versuchsergebnisse formulieren, Deutungen und Schlussfolgerungen ableiten\nbeim Experimentieren Hypothesen bilden, die Variablen erkennen und mögliche Fehlerquellen identifizieren\ndie Abhängigkeit der Fotosynthese von der Intensität einzelner Faktoren untersuchen"
+  },
+  {
+   "id": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Körperleistungen und Gesundheit",
+   "text": "Lunge, Herz, Blutkreislauf, sowie ausgewählte Verdauungsorgane nennen, ihre Lage im Körper darstellen und deren Hauptfunktionen erklären\nden Zusammenhang zwischen dem Gasaustausch in der Lunge und der Zellatmung erklären\nKalkwasser als Nachweismittel für Kohlenstoffdioxid nennen und es zur Prüfung der Luftqualität einsetzen\nMaßnahmen zur Reinhaltung der Luft benennen\nden Blutkreislauf darstellen und dabei Venen, Arterien und Kapillaren unterscheiden\nPuls und Blutdruck messen\nBlutbestandteile in (mikroskopischen) Bildern benennen und ihre Aufgaben erklären\nBakterien und Viren als Krankheitserreger unterscheiden\ndie Prinzipien der Immunreaktion erklären und sie auf die Funktion von Impfungen beziehen\nÜbertragungswege und Verlauf einer HIV-Infektion beschreiben\nsich mit geeigneten Maßnahmen vor Infektionen schützen\ndie Wirkung von Antibiotika nennen und deren richtige Anwendung begründen\nmithilfe von Modellen Strukturen und Funktionen erklären und die Brauchbarkeit von Modellen kritisch betrachten\nbeim Umgang mit Naturobjekten Ekelreaktionen reflektieren\nInformationen über Krankheiten beschaffen und verarbeiten: Internetrecherche, Befragung von Fachleuten, Aufsuchen von Institutionen\nden eigenen Körper als komplexes System wahrnehmen, Risiken erkennen und sich für die Gesunderhaltung einsetzen\nselbst ermittelte Messwerte mit Werten aus Tabellen und Diagrammen vergleichen und bewerten"
+  },
+  {
+   "id": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "Sinne und Wahrnehmung",
+   "text": "den Aufbau des Auges beschreiben\ndie Bildentstehung auf der Netzhaut erläutern\ndie Verteilung der Fotorezeptoren auf der Netzhaut und deren grundlegende Funktion beschreiben\nSehfehler und ihre Korrekturmöglichkeiten erklären\nzwischen Reizen und Erregungen sowie Wahrnehmungen unterscheiden\nden Bau des Gehirns und die Funktion wesentlicher Gehirnteile sowie des Rückenmarks benennen\ndie Funktion des Zentralen Nervensystem erläutern\nden Grundbauplan einer Nervenzelle beschreiben\neine Reiz-Reaktions-Situation vom Rezeptor zum Effektor darstellen\nBedingungen für das Lernen benennen und diese anwenden\nWirkungen von Alkohol und Drogen sowie Strategien zur Vermeidung von Suchtmittelmissbrauch nennen\nein Schweineauge präparieren und sich mit eventuellen Ekelgefühlen auseinandersetzen\nModelle zur Veranschaulichung von Strukturen und Prozessen benutzen"
+  },
+  {
+   "id": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "Sexualität und Verantwortung",
+   "text": "die Funktion der Geschlechtsorgane im Zusammenhang mit der menschlichen Fortpflanzung darstellen\nHormone als Botenstoffe charakterisieren und die Wirkung der Geschlechtshormone auf den Körper beschreiben\ndie Chromosomen als Träger der Erbanlagen beschreiben und zwischen Anlage und Merkmal unterscheiden\nMitose und Meiose als Prozesse der Weitergabe von genetischer Information beschreiben\ndie Mendelschen Regeln nennen und das Auftreten von Merkmalen vorhersagen\ndie Folgen von Meiosefehlern am Beispiel des Down-Syndroms erklären\nphänotypische Unterschiede mit der Kombination verschiedener Allele eines Gens (Genotyp) erklären\ndie Entwicklungsphasen von der Befruchtung bis zum Erwachsenwerden darstellen\nMöglichkeiten des Schwangerschaftsabbruch kritisch reflektieren und die gesetzlichen Regelungen nennen\nMöglichkeiten nennen, sich vor Geschlechtskrankheiten zu schützen\nVerhütungsmethoden bewerten\ngenetische Zusammenhänge mithilfe von Kreuzungsschemata verdeutlichen und Stammbäume analysieren"
+  },
+  {
+   "id": "hb-bio-seki-p022",
+   "topicCode": "Bio 3.2",
+   "title": "Ernährung, Stoffwechsel, Enzyme",
+   "text": "die Funktion von Nährstoffen, Wirkstoffen, Faserstoffen und Wasser im Körper erläutern\nKriterien einer gesunden Ernährung aufstellen und das eigene Ernährungsverhalten bewerten\nBau und Funktion der an der Verdauung beteiligten Organe erklären\ndie Bedeutung der Enzyme für die Verfügbarkeit von Nährstoffen für den menschlichen Körper erklären\nexemplarisch Nährstoffe in Nahrungsmitteln mit geeigneten Nachweismitteln nachweisen\nanhand von Messwerten grafische Darstellungen anfertigen"
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "hb-seki-nawi-2-001",
+   "passageId": "hb-bio-seki-p001",
+   "topicCode": "NaWi 2",
+   "title": "„Gesund bleiben“ soll Schülerinnen und Schüler unterstützen, ein positives Verhältnis zu Bewegung und …",
+   "description": "„Gesund bleiben“ soll Schülerinnen und Schüler unterstützen, ein positives Verhältnis zu Bewegung und gesunder Lebensführung zu entwickeln.",
+   "sourceText": "„Gesund bleiben“ soll Schülerinnen und Schüler unterstützen, ein positives Verhältnis zu Bewegung und gesunder Lebensführung zu entwickeln.",
+   "sourceSpan": "S. 10, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 10, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-002",
+   "passageId": "hb-bio-seki-p001",
+   "topicCode": "NaWi 2",
+   "title": "Das Verständnis für die Funktionsweise des Bewegungsapparates und seiner Leistungsmöglichkeiten ist dazu …",
+   "description": "Das Verständnis für die Funktionsweise des Bewegungsapparates und seiner Leistungsmöglichkeiten ist dazu ebenso wichtig wie die Kenntnis der Notwendigkeit gesunder Ernährung und Bewegung.",
+   "sourceText": "Das Verständnis für die Funktionsweise des Bewegungsapparates und seiner Leistungsmöglichkeiten ist dazu ebenso wichtig wie die Kenntnis der Notwendigkeit gesunder Ernährung und Bewegung.",
+   "sourceSpan": "S. 10, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 10, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-003",
+   "passageId": "hb-bio-seki-p002",
+   "topicCode": "NaWi 2",
+   "title": "Schülerinnen und Schüler entdecken und erkunden Pflanzen und Tiere. Sie machen eine Bestandsaufnahme und …",
+   "description": "Schülerinnen und Schüler entdecken und erkunden Pflanzen und Tiere. Sie machen eine Bestandsaufnahme und bringen das Vorkommen von Pflanzen und Tieren mit abiotischen Faktoren (mit den Jahreszeiten und dem Wetter) und biotischen Faktoren (Nahrung) in Verbindung.",
+   "sourceText": "Schülerinnen und Schüler entdecken und erkunden Pflanzen und Tiere. Sie machen eine Bestandsaufnahme und bringen das Vorkommen von Pflanzen und Tieren mit abiotischen Faktoren (mit den Jahreszeiten und dem Wetter) und biotischen Faktoren (Nahrung) in Verbindung.",
+   "sourceSpan": "S. 10, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 10, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-004",
+   "passageId": "hb-bio-seki-p002",
+   "topicCode": "NaWi 2",
+   "title": "Die Schülerinnen und Schüler strukturieren die Vielfalt, indem sie Pflanzen oder/und Tiere vergleichen und …",
+   "description": "Die Schülerinnen und Schüler strukturieren die Vielfalt, indem sie Pflanzen oder/und Tiere vergleichen und nach selbstgefundenen Kriterien ordnen.",
+   "sourceText": "Die Schülerinnen und Schüler strukturieren die Vielfalt, indem sie Pflanzen oder/und Tiere vergleichen und nach selbstgefundenen Kriterien ordnen.",
+   "sourceSpan": "S. 10, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 10, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-005",
+   "passageId": "hb-bio-seki-p002",
+   "topicCode": "NaWi 2",
+   "title": "Durch ergänzende Informationen oder Experimente erkennen die Schülerinnen und Schüler, dass …",
+   "description": "Durch ergänzende Informationen oder Experimente erkennen die Schülerinnen und Schüler, dass Lebensraumbedingungen und Lebensweise der Lebewesen aufeinander abgestimmt sind.",
+   "sourceText": "Durch ergänzende Informationen oder Experimente erkennen die Schülerinnen und Schüler, dass Lebensraumbedingungen und Lebensweise der Lebewesen aufeinander abgestimmt sind.",
+   "sourceSpan": "S. 10, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 10, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-006",
+   "passageId": "hb-bio-seki-p002",
+   "topicCode": "NaWi 2",
+   "title": "Über Experimente zu Keimung und Wachstum werden Grundlagen über die Entwicklung von Pflanzen und die …",
+   "description": "Über Experimente zu Keimung und Wachstum werden Grundlagen über die Entwicklung von Pflanzen und die Bedeutung der Böden entwickelt.",
+   "sourceText": "Über Experimente zu Keimung und Wachstum werden Grundlagen über die Entwicklung von Pflanzen und die Bedeutung der Böden entwickelt.",
+   "sourceSpan": "S. 10, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 10, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-007",
+   "passageId": "hb-bio-seki-p002",
+   "topicCode": "NaWi 2",
+   "title": "Die Arbeit im Freiland muss unter Beachtung von Natur- und Artenschutzbestimmungen sowie …",
+   "description": "Die Arbeit im Freiland muss unter Beachtung von Natur- und Artenschutzbestimmungen sowie Sicherheitsaspekten sorgfältig vorbereitet werden.",
+   "sourceText": "Die Arbeit im Freiland muss unter Beachtung von Natur- und Artenschutzbestimmungen sowie Sicherheitsaspekten sorgfältig vorbereitet werden.",
+   "sourceSpan": "S. 10, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 10, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-008",
+   "passageId": "hb-bio-seki-p003",
+   "topicCode": "NaWi 2",
+   "title": "Die „Lichtenergie“ der Sonne - ist Voraussetzung für das Leben auf der Erde",
+   "description": "Die „Lichtenergie“ der Sonne - ist Voraussetzung für das Leben auf der Erde",
+   "sourceText": "Die „Lichtenergie“ der Sonne - ist Voraussetzung für das Leben auf der Erde",
+   "sourceSpan": "S. 11, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 11, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-009",
+   "passageId": "hb-bio-seki-p004",
+   "topicCode": "NaWi 2",
+   "title": "Die Schülerinnen und Schüler erfahren, wie das Wasser ihr Leben, die Natur und die Umwelt beeinflusst und …",
+   "description": "Die Schülerinnen und Schüler erfahren, wie das Wasser ihr Leben, die Natur und die Umwelt beeinflusst und mitgestaltet.",
+   "sourceText": "Die Schülerinnen und Schüler erfahren, wie das Wasser ihr Leben, die Natur und die Umwelt beeinflusst und mitgestaltet.",
+   "sourceSpan": "S. 11, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 11, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-010",
+   "passageId": "hb-bio-seki-p004",
+   "topicCode": "NaWi 2",
+   "title": "Aus dieser Kenntnis lassen sich die Notwendigkeit von Erhaltung und Schutz der Wasserqualität in …",
+   "description": "Aus dieser Kenntnis lassen sich die Notwendigkeit von Erhaltung und Schutz der Wasserqualität in unterschiedlichen Lebensräumen und der sorgsame und sparsame Umgang mit dem Gebrauchsgut Wasser ableiten.",
+   "sourceText": "Aus dieser Kenntnis lassen sich die Notwendigkeit von Erhaltung und Schutz der Wasserqualität in unterschiedlichen Lebensräumen und der sorgsame und sparsame Umgang mit dem Gebrauchsgut Wasser ableiten.",
+   "sourceSpan": "S. 11, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 11, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-011",
+   "passageId": "hb-bio-seki-p005",
+   "topicCode": "NaWi 2",
+   "title": "Sie nehmen die eigenen körperlichen Veränderungen und damit verbunden ihre eigene Geschlechtlichkeit wahr.",
+   "description": "Sie nehmen die eigenen körperlichen Veränderungen und damit verbunden ihre eigene Geschlechtlichkeit wahr.",
+   "sourceText": "Sie nehmen die eigenen körperlichen Veränderungen und damit verbunden ihre eigene Geschlechtlichkeit wahr.",
+   "sourceSpan": "S. 12, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 12, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-012",
+   "passageId": "hb-bio-seki-p005",
+   "topicCode": "NaWi 2",
+   "title": "Schülerinnen und Schüler sollen lernen, miteinander angemessen über Sexualität zu kommunizieren, sich …",
+   "description": "Schülerinnen und Schüler sollen lernen, miteinander angemessen über Sexualität zu kommunizieren, sich selbst und den eigenen Körper zu akzeptieren und die individuelle Verantwortlichkeit gegenüber sich selbst, dem Partner, der Familie und der Gesellschaft zu erkennen.",
+   "sourceText": "Schülerinnen und Schüler sollen lernen, miteinander angemessen über Sexualität zu kommunizieren, sich selbst und den eigenen Körper zu akzeptieren und die individuelle Verantwortlichkeit gegenüber sich selbst, dem Partner, der Familie und der Gesellschaft zu erkennen.",
+   "sourceSpan": "S. 12, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 12, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-2-013",
+   "passageId": "hb-bio-seki-p005",
+   "topicCode": "NaWi 2",
+   "title": "Bereits im Vorfeld dieses Problemkreises ist eine Sensibilisierung gegen Übergriffe sprachlicher Art …",
+   "description": "Bereits im Vorfeld dieses Problemkreises ist eine Sensibilisierung gegen Übergriffe sprachlicher Art erforderlich.",
+   "sourceText": "Bereits im Vorfeld dieses Problemkreises ist eine Sensibilisierung gegen Übergriffe sprachlicher Art erforderlich.",
+   "sourceSpan": "S. 12, NaWi 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 12, NaWi 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-001",
+   "passageId": "hb-bio-seki-p006",
+   "topicCode": "NaWi 3.1",
+   "title": "das Zusammenspiel von Knochen, Bändern, Muskeln, Sehnen und Gelenken als Voraussetzung von Körperhaltung …",
+   "description": "das Zusammenspiel von Knochen, Bändern, Muskeln, Sehnen und Gelenken als Voraussetzung von Körperhaltung und Bewegung erklären",
+   "sourceText": "das Zusammenspiel von Knochen, Bändern, Muskeln, Sehnen und Gelenken als Voraussetzung von Körperhaltung und Bewegung erklären",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-002",
+   "passageId": "hb-bio-seki-p006",
+   "topicCode": "NaWi 3.1",
+   "title": "die Verteilung der Mahlzeiten über den Tag sowie die Zusammensetzung der Mahlzeiten ermitteln und sie in …",
+   "description": "die Verteilung der Mahlzeiten über den Tag sowie die Zusammensetzung der Mahlzeiten ermitteln und sie in Beziehung zum eigenen Tagesablauf setzen",
+   "sourceText": "die Verteilung der Mahlzeiten über den Tag sowie die Zusammensetzung der Mahlzeiten ermitteln und sie in Beziehung zum eigenen Tagesablauf setzen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-003",
+   "passageId": "hb-bio-seki-p006",
+   "topicCode": "NaWi 3.1",
+   "title": "mithilfe der Ernährungspyramide ausgewogene Mahlzeiten zusammenstellen",
+   "description": "mithilfe der Ernährungspyramide ausgewogene Mahlzeiten zusammenstellen",
+   "sourceText": "mithilfe der Ernährungspyramide ausgewogene Mahlzeiten zusammenstellen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-004",
+   "passageId": "hb-bio-seki-p006",
+   "topicCode": "NaWi 3.1",
+   "title": "Qualitätskontrollen an Sitzmöbeln/Schuhen durchführen und sie bewerten",
+   "description": "Qualitätskontrollen an Sitzmöbeln/Schuhen durchführen und sie bewerten",
+   "sourceText": "Qualitätskontrollen an Sitzmöbeln/Schuhen durchführen und sie bewerten",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-005",
+   "passageId": "hb-bio-seki-p006",
+   "topicCode": "NaWi 3.1",
+   "title": "Normwerte von Blutdruck, Puls und Atemfrequenz mit selbst ermittelten Daten vergleichen",
+   "description": "Normwerte von Blutdruck, Puls und Atemfrequenz mit selbst ermittelten Daten vergleichen",
+   "sourceText": "Normwerte von Blutdruck, Puls und Atemfrequenz mit selbst ermittelten Daten vergleichen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-006",
+   "passageId": "hb-bio-seki-p006",
+   "topicCode": "NaWi 3.1",
+   "title": "Modelle herstellen",
+   "description": "Modelle herstellen",
+   "sourceText": "Modelle herstellen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-007",
+   "passageId": "hb-bio-seki-p006",
+   "topicCode": "NaWi 3.1",
+   "title": "Daten ermitteln",
+   "description": "Daten ermitteln",
+   "sourceText": "Daten ermitteln",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-008",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Bedingungen für das Vorkommen von Pflanzen und Tieren benennen",
+   "description": "Bedingungen für das Vorkommen von Pflanzen und Tieren benennen",
+   "sourceText": "Bedingungen für das Vorkommen von Pflanzen und Tieren benennen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-009",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "die Vielfalt der Lebewesen nach (selbst)bestimmten Kriterien ordnen und systematisieren",
+   "description": "die Vielfalt der Lebewesen nach (selbst)bestimmten Kriterien ordnen und systematisieren",
+   "sourceText": "die Vielfalt der Lebewesen nach (selbst)bestimmten Kriterien ordnen und systematisieren",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-010",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "über Gemeinsamkeiten von Lebewesen gemeinschaftliche Beziehungen entdecken",
+   "description": "über Gemeinsamkeiten von Lebewesen gemeinschaftliche Beziehungen entdecken",
+   "sourceText": "über Gemeinsamkeiten von Lebewesen gemeinschaftliche Beziehungen entdecken",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-011",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "einen Zusammenhang herstellen zwischen Körperbau, Lebensraum und Lebensweise und diesen Zusammenhang als …",
+   "description": "einen Zusammenhang herstellen zwischen Körperbau, Lebensraum und Lebensweise und diesen Zusammenhang als Angepasstheit benennen",
+   "sourceText": "einen Zusammenhang herstellen zwischen Körperbau, Lebensraum und Lebensweise und diesen Zusammenhang als Angepasstheit benennen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-012",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Bedingungen für Keimung und Wachstum experimentell ermitteln",
+   "description": "Bedingungen für Keimung und Wachstum experimentell ermitteln",
+   "sourceText": "Bedingungen für Keimung und Wachstum experimentell ermitteln",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-013",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Eigenschaften von Böden benennen, die das Wachstum von Pflanzen begünstigen",
+   "description": "Eigenschaften von Böden benennen, die das Wachstum von Pflanzen begünstigen",
+   "sourceText": "Eigenschaften von Böden benennen, die das Wachstum von Pflanzen begünstigen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-014",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Bodenschutz als wichtige Aufgabe erkennen und diskutieren, was man in der eigenen Umgebung tun kann",
+   "description": "Bodenschutz als wichtige Aufgabe erkennen und diskutieren, was man in der eigenen Umgebung tun kann",
+   "sourceText": "Bodenschutz als wichtige Aufgabe erkennen und diskutieren, was man in der eigenen Umgebung tun kann",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-015",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Angepasstheit erklären",
+   "description": "Angepasstheit erklären",
+   "sourceText": "Angepasstheit erklären",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-016",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "einige physikalische und chemische Eigenschaften verschiedener Böden untersuchen und vergleichen",
+   "description": "einige physikalische und chemische Eigenschaften verschiedener Böden untersuchen und vergleichen",
+   "sourceText": "einige physikalische und chemische Eigenschaften verschiedener Böden untersuchen und vergleichen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-017",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "von den Eigenschaften der Böden auf das Wachstum von Pflanzen schließen",
+   "description": "von den Eigenschaften der Böden auf das Wachstum von Pflanzen schließen",
+   "sourceText": "von den Eigenschaften der Böden auf das Wachstum von Pflanzen schließen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-018",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Lebewesen beobachten und beschreiben",
+   "description": "Lebewesen beobachten und beschreiben",
+   "sourceText": "Lebewesen beobachten und beschreiben",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-019",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "ein Beobachtungsprotokoll führen",
+   "description": "ein Beobachtungsprotokoll führen",
+   "sourceText": "ein Beobachtungsprotokoll führen",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-020",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "zwischen Beobachtung und Deutung unterscheiden",
+   "description": "zwischen Beobachtung und Deutung unterscheiden",
+   "sourceText": "zwischen Beobachtung und Deutung unterscheiden",
+   "sourceSpan": "S. 14, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 14, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-021",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "optische Geräte als Hilfe bei der Erkundung von Lebewesen nutzen",
+   "description": "optische Geräte als Hilfe bei der Erkundung von Lebewesen nutzen",
+   "sourceText": "optische Geräte als Hilfe bei der Erkundung von Lebewesen nutzen",
+   "sourceSpan": "S. 15, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 15, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-022",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Bestimmungshilfen benutzen",
+   "description": "Bestimmungshilfen benutzen",
+   "sourceText": "Bestimmungshilfen benutzen",
+   "sourceSpan": "S. 15, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 15, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-023",
+   "passageId": "hb-bio-seki-p007",
+   "topicCode": "NaWi 3.1",
+   "title": "Ergebnisse in geeigneter Form präsentieren",
+   "description": "Ergebnisse in geeigneter Form präsentieren",
+   "sourceText": "Ergebnisse in geeigneter Form präsentieren",
+   "sourceSpan": "S. 15, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 15, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-024",
+   "passageId": "hb-bio-seki-p008",
+   "topicCode": "NaWi 3.1",
+   "title": "den Schutz vor Wärmeverlusten an Beispielen aus Natur und Technik darstellen",
+   "description": "den Schutz vor Wärmeverlusten an Beispielen aus Natur und Technik darstellen",
+   "sourceText": "den Schutz vor Wärmeverlusten an Beispielen aus Natur und Technik darstellen",
+   "sourceSpan": "S. 15, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 15, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-025",
+   "passageId": "hb-bio-seki-p008",
+   "topicCode": "NaWi 3.1",
+   "title": "die Gefahren der Sonnenstrahlen für den Menschen benennen und daraus gesundheitsbewusstes Handeln ableiten",
+   "description": "die Gefahren der Sonnenstrahlen für den Menschen benennen und daraus gesundheitsbewusstes Handeln ableiten",
+   "sourceText": "die Gefahren der Sonnenstrahlen für den Menschen benennen und daraus gesundheitsbewusstes Handeln ableiten",
+   "sourceSpan": "S. 15, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 15, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-026",
+   "passageId": "hb-bio-seki-p009",
+   "topicCode": "NaWi 3.1",
+   "title": "an ausgewählten Beispielen die Bedeutung der Wasserqualität für das Leben von Menschen und anderen …",
+   "description": "an ausgewählten Beispielen die Bedeutung der Wasserqualität für das Leben von Menschen und anderen Lebewesen darstellen",
+   "sourceText": "an ausgewählten Beispielen die Bedeutung der Wasserqualität für das Leben von Menschen und anderen Lebewesen darstellen",
+   "sourceSpan": "S. 15, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 15, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-027",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "erkennen, dass Liebe, Freundschaft und Sexualität wesentliche Merkmale zwischenmenschlicher Beziehungen sind",
+   "description": "erkennen, dass Liebe, Freundschaft und Sexualität wesentliche Merkmale zwischenmenschlicher Beziehungen sind",
+   "sourceText": "erkennen, dass Liebe, Freundschaft und Sexualität wesentliche Merkmale zwischenmenschlicher Beziehungen sind",
+   "sourceSpan": "S. 16, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 16, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-028",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "unterschiedliches Rollenverhalten von Jungen und Mädchen untersuchen und bewerten",
+   "description": "unterschiedliches Rollenverhalten von Jungen und Mädchen untersuchen und bewerten",
+   "sourceText": "unterschiedliches Rollenverhalten von Jungen und Mädchen untersuchen und bewerten",
+   "sourceSpan": "S. 16, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 16, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-029",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "einsehen, dass rücksichtsvoller Umgang miteinander ein wesentlicher Bestandteil der Kommunikation zwischen …",
+   "description": "einsehen, dass rücksichtsvoller Umgang miteinander ein wesentlicher Bestandteil der Kommunikation zwischen Menschen sein muss",
+   "sourceText": "einsehen, dass rücksichtsvoller Umgang miteinander ein wesentlicher Bestandteil der Kommunikation zwischen Menschen sein muss",
+   "sourceSpan": "S. 16, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 16, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-030",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "Bau und Funktion der Geschlechtsorgane nennen",
+   "description": "Bau und Funktion der Geschlechtsorgane nennen",
+   "sourceText": "Bau und Funktion der Geschlechtsorgane nennen",
+   "sourceSpan": "S. 16, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 16, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-031",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "erkennen, dass es während der Pubertät zu individuellen und geschlechtsspezifischen Veränderungen kommt",
+   "description": "erkennen, dass es während der Pubertät zu individuellen und geschlechtsspezifischen Veränderungen kommt",
+   "sourceText": "erkennen, dass es während der Pubertät zu individuellen und geschlechtsspezifischen Veränderungen kommt",
+   "sourceSpan": "S. 16, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 16, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-032",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "erkennen, dass in der Pubertät Körperpflege und Hygiene eine besondere Bedeutung zukommt",
+   "description": "erkennen, dass in der Pubertät Körperpflege und Hygiene eine besondere Bedeutung zukommt",
+   "sourceText": "erkennen, dass in der Pubertät Körperpflege und Hygiene eine besondere Bedeutung zukommt",
+   "sourceSpan": "S. 16, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 16, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-033",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "den Ablauf von Schwangerschaft und Geburt beschreiben",
+   "description": "den Ablauf von Schwangerschaft und Geburt beschreiben",
+   "sourceText": "den Ablauf von Schwangerschaft und Geburt beschreiben",
+   "sourceSpan": "S. 16, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 16, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-034",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "erkennen, dass Kondome vor ungewollter Schwangerschaft und ansteckenden Krankheiten schützen",
+   "description": "erkennen, dass Kondome vor ungewollter Schwangerschaft und ansteckenden Krankheiten schützen",
+   "sourceText": "erkennen, dass Kondome vor ungewollter Schwangerschaft und ansteckenden Krankheiten schützen",
+   "sourceSpan": "S. 16, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 16, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-035",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "sich rücksichtsvoll und einfühlsam gegenüber Mitmenschen zeigen und angemessene Kommunikationsformen anwenden",
+   "description": "sich rücksichtsvoll und einfühlsam gegenüber Mitmenschen zeigen und angemessene Kommunikationsformen anwenden",
+   "sourceText": "sich rücksichtsvoll und einfühlsam gegenüber Mitmenschen zeigen und angemessene Kommunikationsformen anwenden",
+   "sourceSpan": "S. 17, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 17, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-036",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "Andersgeschlechtlichkeit in ihrer Besonderheit verstehen und akzeptieren",
+   "description": "Andersgeschlechtlichkeit in ihrer Besonderheit verstehen und akzeptieren",
+   "sourceText": "Andersgeschlechtlichkeit in ihrer Besonderheit verstehen und akzeptieren",
+   "sourceSpan": "S. 17, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 17, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-037",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "verantwortlich mit dem eigenen Körper umgehen",
+   "description": "verantwortlich mit dem eigenen Körper umgehen",
+   "sourceText": "verantwortlich mit dem eigenen Körper umgehen",
+   "sourceSpan": "S. 17, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 17, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-038",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "sich durch erworbene Ich-Stärke eindeutig gegenüber unerwünschten Annäherungsversuchen bzw. Übergriffen …",
+   "description": "sich durch erworbene Ich-Stärke eindeutig gegenüber unerwünschten Annäherungsversuchen bzw. Übergriffen mit geeigneten Mitteln zur Wehr setzen",
+   "sourceText": "sich durch erworbene Ich-Stärke eindeutig gegenüber unerwünschten Annäherungsversuchen bzw. Übergriffen mit geeigneten Mitteln zur Wehr setzen",
+   "sourceSpan": "S. 17, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 17, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-nawi-3-1-039",
+   "passageId": "hb-bio-seki-p010",
+   "topicCode": "NaWi 3.1",
+   "title": "das Rollenspiel nutzen, um angemessenes Verhalten zu trainieren",
+   "description": "das Rollenspiel nutzen, um angemessenes Verhalten zu trainieren",
+   "sourceText": "das Rollenspiel nutzen, um angemessenes Verhalten zu trainieren",
+   "sourceSpan": "S. 17, NaWi 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 17, NaWi 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:5/6"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-001",
+   "passageId": "hb-bio-seki-p011",
+   "topicCode": "Bio 2",
+   "title": "Sie werden oft vorschnell als \"nützlich\" oder \"schädlich\" bezeichnet. Diese Bewertung basiert auf einer …",
+   "description": "Sie werden oft vorschnell als \"nützlich\" oder \"schädlich\" bezeichnet. Diese Bewertung basiert auf einer Einschätzung durch den Menschen und muss unter Einbeziehung ökologischer und wirtschaftlicher Gesichtspunkte reflektiert werden.",
+   "sourceText": "Sie werden oft vorschnell als \"nützlich\" oder \"schädlich\" bezeichnet. Diese Bewertung basiert auf einer Einschätzung durch den Menschen und muss unter Einbeziehung ökologischer und wirtschaftlicher Gesichtspunkte reflektiert werden.",
+   "sourceSpan": "S. 23, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 23, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-002",
+   "passageId": "hb-bio-seki-p011",
+   "topicCode": "Bio 2",
+   "title": "Dazu sind Einblicke in den wirtschaftlichen Nutzen und Schaden bzw. Belästigung durch Insekten und andere …",
+   "description": "Dazu sind Einblicke in den wirtschaftlichen Nutzen und Schaden bzw. Belästigung durch Insekten und andere Gliedertiere vonnöten.",
+   "sourceText": "Dazu sind Einblicke in den wirtschaftlichen Nutzen und Schaden bzw. Belästigung durch Insekten und andere Gliedertiere vonnöten.",
+   "sourceSpan": "S. 23, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 23, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-003",
+   "passageId": "hb-bio-seki-p011",
+   "topicCode": "Bio 2",
+   "title": "Manche Insekten schädigen Kulturpflanzen und werden mit unterschiedlichen Methoden bekämpft.",
+   "description": "Manche Insekten schädigen Kulturpflanzen und werden mit unterschiedlichen Methoden bekämpft.",
+   "sourceText": "Manche Insekten schädigen Kulturpflanzen und werden mit unterschiedlichen Methoden bekämpft.",
+   "sourceSpan": "S. 23, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 23, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-004",
+   "passageId": "hb-bio-seki-p011",
+   "topicCode": "Bio 2",
+   "title": "Andere Insekten produzieren Stoffe, die der Mensch nutzt (Honig, Wachs, Seide, Farbe).",
+   "description": "Andere Insekten produzieren Stoffe, die der Mensch nutzt (Honig, Wachs, Seide, Farbe).",
+   "sourceText": "Andere Insekten produzieren Stoffe, die der Mensch nutzt (Honig, Wachs, Seide, Farbe).",
+   "sourceSpan": "S. 23, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 23, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-005",
+   "passageId": "hb-bio-seki-p011",
+   "topicCode": "Bio 2",
+   "title": "Gliedertiere können Krankheiten übertragen.",
+   "description": "Gliedertiere können Krankheiten übertragen.",
+   "sourceText": "Gliedertiere können Krankheiten übertragen.",
+   "sourceSpan": "S. 23, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 23, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-006",
+   "passageId": "hb-bio-seki-p011",
+   "topicCode": "Bio 2",
+   "title": "Die Schülerinnen und Schüler müssen die Möglichkeit erhalten, die „kleinen Tiere\" selbst zu erforschen. …",
+   "description": "Die Schülerinnen und Schüler müssen die Möglichkeit erhalten, die „kleinen Tiere\" selbst zu erforschen. Durch die Haltung und Beobachtung von Tieren sollen pflegerische Fähigkeiten und emotionale Beteiligung beim Umgang mit den Lebewesen gefördert werden.",
+   "sourceText": "Die Schülerinnen und Schüler müssen die Möglichkeit erhalten, die „kleinen Tiere\" selbst zu erforschen. Durch die Haltung und Beobachtung von Tieren sollen pflegerische Fähigkeiten und emotionale Beteiligung beim Umgang mit den Lebewesen gefördert werden.",
+   "sourceSpan": "S. 23, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 23, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-007",
+   "passageId": "hb-bio-seki-p012",
+   "topicCode": "Bio 2",
+   "title": "Schwerpunkt dieses Themas ist die Bedeutung der grünen Pflanzen als Produzenten für energiereiche Stoffe …",
+   "description": "Schwerpunkt dieses Themas ist die Bedeutung der grünen Pflanzen als Produzenten für energiereiche Stoffe und Sauerstoff und damit die Grundlage für das Leben auf der Erde.",
+   "sourceText": "Schwerpunkt dieses Themas ist die Bedeutung der grünen Pflanzen als Produzenten für energiereiche Stoffe und Sauerstoff und damit die Grundlage für das Leben auf der Erde.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-008",
+   "passageId": "hb-bio-seki-p012",
+   "topicCode": "Bio 2",
+   "title": "Dabei soll die experimentelle Erarbeitung der Stoffwechselprozesse im Zentrum des Unterrichts stehen.",
+   "description": "Dabei soll die experimentelle Erarbeitung der Stoffwechselprozesse im Zentrum des Unterrichts stehen.",
+   "sourceText": "Dabei soll die experimentelle Erarbeitung der Stoffwechselprozesse im Zentrum des Unterrichts stehen.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-009",
+   "passageId": "hb-bio-seki-p012",
+   "topicCode": "Bio 2",
+   "title": "Bei der Planung der Versuche sollen Hypothesen gebildet werden, wobei die jeweilige Variable besonders …",
+   "description": "Bei der Planung der Versuche sollen Hypothesen gebildet werden, wobei die jeweilige Variable besonders hervorzuheben ist. Kontrollversuche sind notwendig.",
+   "sourceText": "Bei der Planung der Versuche sollen Hypothesen gebildet werden, wobei die jeweilige Variable besonders hervorzuheben ist. Kontrollversuche sind notwendig.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-010",
+   "passageId": "hb-bio-seki-p012",
+   "topicCode": "Bio 2",
+   "title": "Bei der Auswertung sind Beobachtung und Deutung voneinander zu trennen.",
+   "description": "Bei der Auswertung sind Beobachtung und Deutung voneinander zu trennen.",
+   "sourceText": "Bei der Auswertung sind Beobachtung und Deutung voneinander zu trennen.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-011",
+   "passageId": "hb-bio-seki-p012",
+   "topicCode": "Bio 2",
+   "title": "Über den Input und den Output ist eine Wortgleichung - keine chemische Reaktionsgleichung - abzuleiten.",
+   "description": "Über den Input und den Output ist eine Wortgleichung - keine chemische Reaktionsgleichung - abzuleiten.",
+   "sourceText": "Über den Input und den Output ist eine Wortgleichung - keine chemische Reaktionsgleichung - abzuleiten.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-012",
+   "passageId": "hb-bio-seki-p012",
+   "topicCode": "Bio 2",
+   "title": "Mithilfe der Diffusion lässt sich der Gasaustausch in den Spaltöffnungen erklären.",
+   "description": "Mithilfe der Diffusion lässt sich der Gasaustausch in den Spaltöffnungen erklären.",
+   "sourceText": "Mithilfe der Diffusion lässt sich der Gasaustausch in den Spaltöffnungen erklären.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-013",
+   "passageId": "hb-bio-seki-p012",
+   "topicCode": "Bio 2",
+   "title": "Der Begriff „Nährstoff\" wird eindeutig verwendet. Es ist eine energiereiche Verbindung mit dem Element …",
+   "description": "Der Begriff „Nährstoff\" wird eindeutig verwendet. Es ist eine energiereiche Verbindung mit dem Element Kohlenstoff. Für gelöste Salze, die die Pflanze aus dem Boden aufnimmt, wird der Begriff „Mineralsalz\" verwendet.",
+   "sourceText": "Der Begriff „Nährstoff\" wird eindeutig verwendet. Es ist eine energiereiche Verbindung mit dem Element Kohlenstoff. Für gelöste Salze, die die Pflanze aus dem Boden aufnimmt, wird der Begriff „Mineralsalz\" verwendet.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-014",
+   "passageId": "hb-bio-seki-p013",
+   "topicCode": "Bio 2",
+   "title": "Bei diesem Thema sollen die Schülerinnen und Schüler Beobachtungen und Messungen am eigenen Körper …",
+   "description": "Bei diesem Thema sollen die Schülerinnen und Schüler Beobachtungen und Messungen am eigenen Körper vornehmen, um dann anatomische und physiologische Aspekte der Organsysteme zu bearbeiten.",
+   "sourceText": "Bei diesem Thema sollen die Schülerinnen und Schüler Beobachtungen und Messungen am eigenen Körper vornehmen, um dann anatomische und physiologische Aspekte der Organsysteme zu bearbeiten.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-015",
+   "passageId": "hb-bio-seki-p013",
+   "topicCode": "Bio 2",
+   "title": "Kenntnisse über die Zusammensetzung des Blutes sind Voraussetzung für die Bearbeitung der Immunreaktion. …",
+   "description": "Kenntnisse über die Zusammensetzung des Blutes sind Voraussetzung für die Bearbeitung der Immunreaktion. Einzelne Blutbestandteile sind dabei als Zellen anzusprechen: Rote Blutzellen, Weiße Blutzellen.",
+   "sourceText": "Kenntnisse über die Zusammensetzung des Blutes sind Voraussetzung für die Bearbeitung der Immunreaktion. Einzelne Blutbestandteile sind dabei als Zellen anzusprechen: Rote Blutzellen, Weiße Blutzellen.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-017",
+   "passageId": "hb-bio-seki-p013",
+   "topicCode": "Bio 2",
+   "title": "Das Thema AIDS zeigt die Grenzen der Immunabwehr und die Begrenztheit medizinischer Hilfe auf.",
+   "description": "Das Thema AIDS zeigt die Grenzen der Immunabwehr und die Begrenztheit medizinischer Hilfe auf.",
+   "sourceText": "Das Thema AIDS zeigt die Grenzen der Immunabwehr und die Begrenztheit medizinischer Hilfe auf.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-018",
+   "passageId": "hb-bio-seki-p013",
+   "topicCode": "Bio 2",
+   "title": "Ein unterrichtlicher Schwerpunkt ist auf die Übertragungswege bei Infektionskrankheiten und die …",
+   "description": "Ein unterrichtlicher Schwerpunkt ist auf die Übertragungswege bei Infektionskrankheiten und die notwendigen Hygienemaßnahmen zu legen.",
+   "sourceText": "Ein unterrichtlicher Schwerpunkt ist auf die Übertragungswege bei Infektionskrankheiten und die notwendigen Hygienemaßnahmen zu legen.",
+   "sourceSpan": "S. 24, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 24, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-021",
+   "passageId": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Im Rahmen des Themas erhalten die Schülerinnen und Schüler Gelegenheit Sinneserfahrungen zu machen, ihre …",
+   "description": "Im Rahmen des Themas erhalten die Schülerinnen und Schüler Gelegenheit Sinneserfahrungen zu machen, ihre Wahrnehmungsmöglichkeiten zu schulen und dabei individuelle Grenzen zu erkennen.",
+   "sourceText": "Im Rahmen des Themas erhalten die Schülerinnen und Schüler Gelegenheit Sinneserfahrungen zu machen, ihre Wahrnehmungsmöglichkeiten zu schulen und dabei individuelle Grenzen zu erkennen.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-022",
+   "passageId": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Am Beispiel des Auges erfahren die Schülerinnen und Schüler die typischen Eigenschaften eines Sinnesorgans.",
+   "description": "Am Beispiel des Auges erfahren die Schülerinnen und Schüler die typischen Eigenschaften eines Sinnesorgans.",
+   "sourceText": "Am Beispiel des Auges erfahren die Schülerinnen und Schüler die typischen Eigenschaften eines Sinnesorgans.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-023",
+   "passageId": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Die Schülerinnen und Schüler kennen den Weg vom Rezeptor zum Effektor.",
+   "description": "Die Schülerinnen und Schüler kennen den Weg vom Rezeptor zum Effektor.",
+   "sourceText": "Die Schülerinnen und Schüler kennen den Weg vom Rezeptor zum Effektor.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-024",
+   "passageId": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Sie erarbeiten wesentliche Teile und Aufgaben des ZNS, des Gehirns und den Bau der Nervenzelle als …",
+   "description": "Sie erarbeiten wesentliche Teile und Aufgaben des ZNS, des Gehirns und den Bau der Nervenzelle als Grundeinheit des Nervensystems.",
+   "sourceText": "Sie erarbeiten wesentliche Teile und Aufgaben des ZNS, des Gehirns und den Bau der Nervenzelle als Grundeinheit des Nervensystems.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-025",
+   "passageId": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Die Umwandlung der Reize in Information und deren Weiterleitung in Form von elektrischen Impulsen wird …",
+   "description": "Die Umwandlung der Reize in Information und deren Weiterleitung in Form von elektrischen Impulsen wird vermittelt.",
+   "sourceText": "Die Umwandlung der Reize in Information und deren Weiterleitung in Form von elektrischen Impulsen wird vermittelt.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-026",
+   "passageId": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Zur Erklärung der Nervenfunktion und der Erregungsleitung sind Modelle (Strukturmodelle, Funktionsmodelle …",
+   "description": "Zur Erklärung der Nervenfunktion und der Erregungsleitung sind Modelle (Strukturmodelle, Funktionsmodelle und Erklärungsmodelle) notwendig, die das neuronale Geschehen in seinen Grundlagen darstellen.",
+   "sourceText": "Zur Erklärung der Nervenfunktion und der Erregungsleitung sind Modelle (Strukturmodelle, Funktionsmodelle und Erklärungsmodelle) notwendig, die das neuronale Geschehen in seinen Grundlagen darstellen.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-027",
+   "passageId": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Erkenntnisse über Bedingungen für das Lernen und die Gedächtnisleistungen sollen auf das eigene schulische …",
+   "description": "Erkenntnisse über Bedingungen für das Lernen und die Gedächtnisleistungen sollen auf das eigene schulische Lernen angewendet werden.",
+   "sourceText": "Erkenntnisse über Bedingungen für das Lernen und die Gedächtnisleistungen sollen auf das eigene schulische Lernen angewendet werden.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-029",
+   "passageId": "hb-bio-seki-p014",
+   "topicCode": "Bio 2",
+   "title": "Eine interdisziplinäre Herangehensweise ist zur Bearbeitung der Aspekte Alkohol- und Drogenmissbrauch …",
+   "description": "Eine interdisziplinäre Herangehensweise ist zur Bearbeitung der Aspekte Alkohol- und Drogenmissbrauch erforderlich.",
+   "sourceText": "Eine interdisziplinäre Herangehensweise ist zur Bearbeitung der Aspekte Alkohol- und Drogenmissbrauch erforderlich.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-031",
+   "passageId": "hb-bio-seki-p015",
+   "topicCode": "Bio 2",
+   "title": "Sexualerziehung geht über die Vermittlung biologischer Kenntnisse hinaus und soll Grundwerte menschlichen …",
+   "description": "Sexualerziehung geht über die Vermittlung biologischer Kenntnisse hinaus und soll Grundwerte menschlichen Zusammenlebens bewusst machen: Partnerbeziehungen sind verantwortungsbewusst, verständnisvoll, gewaltfrei und gleichberechtigt zu gestalten.",
+   "sourceText": "Sexualerziehung geht über die Vermittlung biologischer Kenntnisse hinaus und soll Grundwerte menschlichen Zusammenlebens bewusst machen: Partnerbeziehungen sind verantwortungsbewusst, verständnisvoll, gewaltfrei und gleichberechtigt zu gestalten.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-032",
+   "passageId": "hb-bio-seki-p015",
+   "topicCode": "Bio 2",
+   "title": "Sie erleben unbewusst, dass körpereigene Botenstoffe das Befinden, das Verhalten und die biologischen …",
+   "description": "Sie erleben unbewusst, dass körpereigene Botenstoffe das Befinden, das Verhalten und die biologischen Funktionen beeinflussen.",
+   "sourceText": "Sie erleben unbewusst, dass körpereigene Botenstoffe das Befinden, das Verhalten und die biologischen Funktionen beeinflussen.",
+   "sourceSpan": "S. 25, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 25, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-034",
+   "passageId": "hb-bio-seki-p015",
+   "topicCode": "Bio 2",
+   "title": "dem werden hier zusammen mit grundlegenden Kenntnissen über Mitose und Meiose fachliche Grundlagen gelegt, …",
+   "description": "dem werden hier zusammen mit grundlegenden Kenntnissen über Mitose und Meiose fachliche Grundlagen gelegt, die den späteren Zugang zu molekulargenetischen Fragestellungen vorbereiten.",
+   "sourceText": "dem werden hier zusammen mit grundlegenden Kenntnissen über Mitose und Meiose fachliche Grundlagen gelegt, die den späteren Zugang zu molekulargenetischen Fragestellungen vorbereiten.",
+   "sourceSpan": "S. 26, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 26, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-035",
+   "passageId": "hb-bio-seki-p015",
+   "topicCode": "Bio 2",
+   "title": "Die Frage nach dem Beginn menschlichen Lebens ist eine grundsätzliche, um Bewertungen hinsichtlich der …",
+   "description": "Die Frage nach dem Beginn menschlichen Lebens ist eine grundsätzliche, um Bewertungen hinsichtlich der Stammzellforschung und des Schwangerschaftsabbruchs vornehmen zu können.",
+   "sourceText": "Die Frage nach dem Beginn menschlichen Lebens ist eine grundsätzliche, um Bewertungen hinsichtlich der Stammzellforschung und des Schwangerschaftsabbruchs vornehmen zu können.",
+   "sourceSpan": "S. 26, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 26, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-036",
+   "passageId": "hb-bio-seki-p015",
+   "topicCode": "Bio 2",
+   "title": "Es soll herausgearbeitet werden, dass in diesem Fall die Grenzen naturwissenschaftlich-biologischer …",
+   "description": "Es soll herausgearbeitet werden, dass in diesem Fall die Grenzen naturwissenschaftlich-biologischer Betrachtungen überschritten werden.",
+   "sourceText": "Es soll herausgearbeitet werden, dass in diesem Fall die Grenzen naturwissenschaftlich-biologischer Betrachtungen überschritten werden.",
+   "sourceSpan": "S. 26, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 26, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-2-038",
+   "passageId": "hb-bio-seki-p016",
+   "topicCode": "Bio 2",
+   "title": "Eine ausgewogene und vollwertige Ernährung ist die Grundlage für den Erhalt der eigenen Gesundheit und für …",
+   "description": "Eine ausgewogene und vollwertige Ernährung ist die Grundlage für den Erhalt der eigenen Gesundheit und für körperliches und seelisches Wohlbefinden. Bewusst werden soll die individuelle Verantwortung für das eigene Ernährungsverhalten.",
+   "sourceText": "Eine ausgewogene und vollwertige Ernährung ist die Grundlage für den Erhalt der eigenen Gesundheit und für körperliches und seelisches Wohlbefinden. Bewusst werden soll die individuelle Verantwortung für das eigene Ernährungsverhalten.",
+   "sourceSpan": "S. 26, Bio 2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 26, Bio 2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:bis 9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-001",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Unterschiede in der Entwicklung, im Körperbau und der Lebensweise von Insekten und anderen Gliedertieren …",
+   "description": "Unterschiede in der Entwicklung, im Körperbau und der Lebensweise von Insekten und anderen Gliedertieren nennen",
+   "sourceText": "Unterschiede in der Entwicklung, im Körperbau und der Lebensweise von Insekten und anderen Gliedertieren nennen",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-002",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Gliedertiere als Wirbellose mit einem Außenskelett aus Chitin beschreiben",
+   "description": "Gliedertiere als Wirbellose mit einem Außenskelett aus Chitin beschreiben",
+   "sourceText": "Gliedertiere als Wirbellose mit einem Außenskelett aus Chitin beschreiben",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-003",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Gliedertiere anhand von Körpermerkmalen, beispielsweise der Anzahl der Beine verschiedenen Klassen einordnen",
+   "description": "Gliedertiere anhand von Körpermerkmalen, beispielsweise der Anzahl der Beine verschiedenen Klassen einordnen",
+   "sourceText": "Gliedertiere anhand von Körpermerkmalen, beispielsweise der Anzahl der Beine verschiedenen Klassen einordnen",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-004",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Entwicklungsverläufe bei Insekten in einer angemessenen Fachsprache beschreiben",
+   "description": "Entwicklungsverläufe bei Insekten in einer angemessenen Fachsprache beschreiben",
+   "sourceText": "Entwicklungsverläufe bei Insekten in einer angemessenen Fachsprache beschreiben",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-005",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "die Beziehung des Menschen zu den Gliedertieren aufzeigen und die ökologische und wirtschaftliche …",
+   "description": "die Beziehung des Menschen zu den Gliedertieren aufzeigen und die ökologische und wirtschaftliche Bedeutung von Insekten und anderen Gliedertieren erkennen",
+   "sourceText": "die Beziehung des Menschen zu den Gliedertieren aufzeigen und die ökologische und wirtschaftliche Bedeutung von Insekten und anderen Gliedertieren erkennen",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-006",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Schutzmaßnahmen für den Umgang mit krankheitserregenden Gliedertieren nennen",
+   "description": "Schutzmaßnahmen für den Umgang mit krankheitserregenden Gliedertieren nennen",
+   "sourceText": "Schutzmaßnahmen für den Umgang mit krankheitserregenden Gliedertieren nennen",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-007",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "geeignete Maßnahmen für den Schutz von Gliedertieren nennen",
+   "description": "geeignete Maßnahmen für den Schutz von Gliedertieren nennen",
+   "sourceText": "geeignete Maßnahmen für den Schutz von Gliedertieren nennen",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-008",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Methoden zur Dokumentation und Präsentation langfristig angelegter Beobachtungen anwenden: Tagebuch, …",
+   "description": "Methoden zur Dokumentation und Präsentation langfristig angelegter Beobachtungen anwenden: Tagebuch, Computer-Programm, Tabelle, Grafik, Fotos",
+   "sourceText": "Methoden zur Dokumentation und Präsentation langfristig angelegter Beobachtungen anwenden: Tagebuch, Computer-Programm, Tabelle, Grafik, Fotos",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-009",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Lupe und Binokular bei der Betrachtung und Beobachtung von Tieren nutzen",
+   "description": "Lupe und Binokular bei der Betrachtung und Beobachtung von Tieren nutzen",
+   "sourceText": "Lupe und Binokular bei der Betrachtung und Beobachtung von Tieren nutzen",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-010",
+   "passageId": "hb-bio-seki-p017",
+   "topicCode": "Bio 3.1",
+   "title": "Körperteile vergleichen und aus dem Bau auf die Lebensweise schließen",
+   "description": "Körperteile vergleichen und aus dem Bau auf die Lebensweise schließen",
+   "sourceText": "Körperteile vergleichen und aus dem Bau auf die Lebensweise schließen",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-011",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "den typischen Aufbau einer Pflanze und eines Laubblattes beschreiben",
+   "description": "den typischen Aufbau einer Pflanze und eines Laubblattes beschreiben",
+   "sourceText": "den typischen Aufbau einer Pflanze und eines Laubblattes beschreiben",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-012",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "den Bau der Pflanzenzelle und die Funktion ihrer Bestandteile erklären",
+   "description": "den Bau der Pflanzenzelle und die Funktion ihrer Bestandteile erklären",
+   "sourceText": "den Bau der Pflanzenzelle und die Funktion ihrer Bestandteile erklären",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-013",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "den Prozess der Fotosynthese darstellen und dabei Ausgangsstoffe, Bedingungen und Produkte unterscheiden",
+   "description": "den Prozess der Fotosynthese darstellen und dabei Ausgangsstoffe, Bedingungen und Produkte unterscheiden",
+   "sourceText": "den Prozess der Fotosynthese darstellen und dabei Ausgangsstoffe, Bedingungen und Produkte unterscheiden",
+   "sourceSpan": "S. 28, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 28, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-014",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "Zusammenhänge zwischen der Fotosyntheserate und der Intensität einzelner Faktoren benennen",
+   "description": "Zusammenhänge zwischen der Fotosyntheserate und der Intensität einzelner Faktoren benennen",
+   "sourceText": "Zusammenhänge zwischen der Fotosyntheserate und der Intensität einzelner Faktoren benennen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-015",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "die Bedeutung der Spaltöffnungen im Zusammenhang mit dem Gasaustausch und der Wasserabgabe darstellen",
+   "description": "die Bedeutung der Spaltöffnungen im Zusammenhang mit dem Gasaustausch und der Wasserabgabe darstellen",
+   "sourceText": "die Bedeutung der Spaltöffnungen im Zusammenhang mit dem Gasaustausch und der Wasserabgabe darstellen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-016",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "Diffusion als Konzentrationsausgleich erläutern",
+   "description": "Diffusion als Konzentrationsausgleich erläutern",
+   "sourceText": "Diffusion als Konzentrationsausgleich erläutern",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-017",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "an geeigneten Beispielen die Angepasstheiten der Pflanzen an den Lebensraum beschreiben",
+   "description": "an geeigneten Beispielen die Angepasstheiten der Pflanzen an den Lebensraum beschreiben",
+   "sourceText": "an geeigneten Beispielen die Angepasstheiten der Pflanzen an den Lebensraum beschreiben",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-018",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "Zellorgane, Zelle, Gewebe, Organ und Organismus unterscheiden",
+   "description": "Zellorgane, Zelle, Gewebe, Organ und Organismus unterscheiden",
+   "sourceText": "Zellorgane, Zelle, Gewebe, Organ und Organismus unterscheiden",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-019",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "Stärke in grünen Blättern und Speicherorganen nachweisen",
+   "description": "Stärke in grünen Blättern und Speicherorganen nachweisen",
+   "sourceText": "Stärke in grünen Blättern und Speicherorganen nachweisen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-020",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "pflanzliche Zellen mikroskopieren",
+   "description": "pflanzliche Zellen mikroskopieren",
+   "sourceText": "pflanzliche Zellen mikroskopieren",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-021",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "Pflanzenteile für die Untersuchung mit Lupe und Mikroskop präparieren",
+   "description": "Pflanzenteile für die Untersuchung mit Lupe und Mikroskop präparieren",
+   "sourceText": "Pflanzenteile für die Untersuchung mit Lupe und Mikroskop präparieren",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-022",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "Experimente nach Anleitung durchführen, Beobachtungen und Versuchsergebnisse formulieren, Deutungen und …",
+   "description": "Experimente nach Anleitung durchführen, Beobachtungen und Versuchsergebnisse formulieren, Deutungen und Schlussfolgerungen ableiten",
+   "sourceText": "Experimente nach Anleitung durchführen, Beobachtungen und Versuchsergebnisse formulieren, Deutungen und Schlussfolgerungen ableiten",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-023",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "beim Experimentieren Hypothesen bilden, die Variablen erkennen und mögliche Fehlerquellen identifizieren",
+   "description": "beim Experimentieren Hypothesen bilden, die Variablen erkennen und mögliche Fehlerquellen identifizieren",
+   "sourceText": "beim Experimentieren Hypothesen bilden, die Variablen erkennen und mögliche Fehlerquellen identifizieren",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-024",
+   "passageId": "hb-bio-seki-p018",
+   "topicCode": "Bio 3.1",
+   "title": "die Abhängigkeit der Fotosynthese von der Intensität einzelner Faktoren untersuchen",
+   "description": "die Abhängigkeit der Fotosynthese von der Intensität einzelner Faktoren untersuchen",
+   "sourceText": "die Abhängigkeit der Fotosynthese von der Intensität einzelner Faktoren untersuchen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-025",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Lunge, Herz, Blutkreislauf, sowie ausgewählte Verdauungsorgane nennen, ihre Lage im Körper darstellen und …",
+   "description": "Lunge, Herz, Blutkreislauf, sowie ausgewählte Verdauungsorgane nennen, ihre Lage im Körper darstellen und deren Hauptfunktionen erklären",
+   "sourceText": "Lunge, Herz, Blutkreislauf, sowie ausgewählte Verdauungsorgane nennen, ihre Lage im Körper darstellen und deren Hauptfunktionen erklären",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-026",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "den Zusammenhang zwischen dem Gasaustausch in der Lunge und der Zellatmung erklären",
+   "description": "den Zusammenhang zwischen dem Gasaustausch in der Lunge und der Zellatmung erklären",
+   "sourceText": "den Zusammenhang zwischen dem Gasaustausch in der Lunge und der Zellatmung erklären",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-027",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Kalkwasser als Nachweismittel für Kohlenstoffdioxid nennen und es zur Prüfung der Luftqualität einsetzen",
+   "description": "Kalkwasser als Nachweismittel für Kohlenstoffdioxid nennen und es zur Prüfung der Luftqualität einsetzen",
+   "sourceText": "Kalkwasser als Nachweismittel für Kohlenstoffdioxid nennen und es zur Prüfung der Luftqualität einsetzen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-028",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Maßnahmen zur Reinhaltung der Luft benennen",
+   "description": "Maßnahmen zur Reinhaltung der Luft benennen",
+   "sourceText": "Maßnahmen zur Reinhaltung der Luft benennen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-029",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "den Blutkreislauf darstellen und dabei Venen, Arterien und Kapillaren unterscheiden",
+   "description": "den Blutkreislauf darstellen und dabei Venen, Arterien und Kapillaren unterscheiden",
+   "sourceText": "den Blutkreislauf darstellen und dabei Venen, Arterien und Kapillaren unterscheiden",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-030",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Puls und Blutdruck messen",
+   "description": "Puls und Blutdruck messen",
+   "sourceText": "Puls und Blutdruck messen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-031",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Blutbestandteile in (mikroskopischen) Bildern benennen und ihre Aufgaben erklären",
+   "description": "Blutbestandteile in (mikroskopischen) Bildern benennen und ihre Aufgaben erklären",
+   "sourceText": "Blutbestandteile in (mikroskopischen) Bildern benennen und ihre Aufgaben erklären",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-032",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Bakterien und Viren als Krankheitserreger unterscheiden",
+   "description": "Bakterien und Viren als Krankheitserreger unterscheiden",
+   "sourceText": "Bakterien und Viren als Krankheitserreger unterscheiden",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-033",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "die Prinzipien der Immunreaktion erklären und sie auf die Funktion von Impfungen beziehen",
+   "description": "die Prinzipien der Immunreaktion erklären und sie auf die Funktion von Impfungen beziehen",
+   "sourceText": "die Prinzipien der Immunreaktion erklären und sie auf die Funktion von Impfungen beziehen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-034",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Übertragungswege und Verlauf einer HIV-Infektion beschreiben",
+   "description": "Übertragungswege und Verlauf einer HIV-Infektion beschreiben",
+   "sourceText": "Übertragungswege und Verlauf einer HIV-Infektion beschreiben",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-035",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "sich mit geeigneten Maßnahmen vor Infektionen schützen",
+   "description": "sich mit geeigneten Maßnahmen vor Infektionen schützen",
+   "sourceText": "sich mit geeigneten Maßnahmen vor Infektionen schützen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-036",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "die Wirkung von Antibiotika nennen und deren richtige Anwendung begründen",
+   "description": "die Wirkung von Antibiotika nennen und deren richtige Anwendung begründen",
+   "sourceText": "die Wirkung von Antibiotika nennen und deren richtige Anwendung begründen",
+   "sourceSpan": "S. 29, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 29, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-037",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "mithilfe von Modellen Strukturen und Funktionen erklären und die Brauchbarkeit von Modellen kritisch …",
+   "description": "mithilfe von Modellen Strukturen und Funktionen erklären und die Brauchbarkeit von Modellen kritisch betrachten",
+   "sourceText": "mithilfe von Modellen Strukturen und Funktionen erklären und die Brauchbarkeit von Modellen kritisch betrachten",
+   "sourceSpan": "S. 30, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 30, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-038",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "beim Umgang mit Naturobjekten Ekelreaktionen reflektieren",
+   "description": "beim Umgang mit Naturobjekten Ekelreaktionen reflektieren",
+   "sourceText": "beim Umgang mit Naturobjekten Ekelreaktionen reflektieren",
+   "sourceSpan": "S. 30, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 30, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-039",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "Informationen über Krankheiten beschaffen und verarbeiten: Internetrecherche, Befragung von Fachleuten, …",
+   "description": "Informationen über Krankheiten beschaffen und verarbeiten: Internetrecherche, Befragung von Fachleuten, Aufsuchen von Institutionen",
+   "sourceText": "Informationen über Krankheiten beschaffen und verarbeiten: Internetrecherche, Befragung von Fachleuten, Aufsuchen von Institutionen",
+   "sourceSpan": "S. 30, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 30, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-040",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "den eigenen Körper als komplexes System wahrnehmen, Risiken erkennen und sich für die Gesunderhaltung …",
+   "description": "den eigenen Körper als komplexes System wahrnehmen, Risiken erkennen und sich für die Gesunderhaltung einsetzen",
+   "sourceText": "den eigenen Körper als komplexes System wahrnehmen, Risiken erkennen und sich für die Gesunderhaltung einsetzen",
+   "sourceSpan": "S. 30, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 30, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-1-041",
+   "passageId": "hb-bio-seki-p019",
+   "topicCode": "Bio 3.1",
+   "title": "selbst ermittelte Messwerte mit Werten aus Tabellen und Diagrammen vergleichen und bewerten",
+   "description": "selbst ermittelte Messwerte mit Werten aus Tabellen und Diagrammen vergleichen und bewerten",
+   "sourceText": "selbst ermittelte Messwerte mit Werten aus Tabellen und Diagrammen vergleichen und bewerten",
+   "sourceSpan": "S. 30, Bio 3.1",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 30, Bio 3.1",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-001",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "den Aufbau des Auges beschreiben",
+   "description": "den Aufbau des Auges beschreiben",
+   "sourceText": "den Aufbau des Auges beschreiben",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-002",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "die Bildentstehung auf der Netzhaut erläutern",
+   "description": "die Bildentstehung auf der Netzhaut erläutern",
+   "sourceText": "die Bildentstehung auf der Netzhaut erläutern",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-003",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "die Verteilung der Fotorezeptoren auf der Netzhaut und deren grundlegende Funktion beschreiben",
+   "description": "die Verteilung der Fotorezeptoren auf der Netzhaut und deren grundlegende Funktion beschreiben",
+   "sourceText": "die Verteilung der Fotorezeptoren auf der Netzhaut und deren grundlegende Funktion beschreiben",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-004",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "Sehfehler und ihre Korrekturmöglichkeiten erklären",
+   "description": "Sehfehler und ihre Korrekturmöglichkeiten erklären",
+   "sourceText": "Sehfehler und ihre Korrekturmöglichkeiten erklären",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-005",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "zwischen Reizen und Erregungen sowie Wahrnehmungen unterscheiden",
+   "description": "zwischen Reizen und Erregungen sowie Wahrnehmungen unterscheiden",
+   "sourceText": "zwischen Reizen und Erregungen sowie Wahrnehmungen unterscheiden",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-006",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "den Bau des Gehirns und die Funktion wesentlicher Gehirnteile sowie des Rückenmarks benennen",
+   "description": "den Bau des Gehirns und die Funktion wesentlicher Gehirnteile sowie des Rückenmarks benennen",
+   "sourceText": "den Bau des Gehirns und die Funktion wesentlicher Gehirnteile sowie des Rückenmarks benennen",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-007",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "die Funktion des Zentralen Nervensystem erläutern",
+   "description": "die Funktion des Zentralen Nervensystem erläutern",
+   "sourceText": "die Funktion des Zentralen Nervensystem erläutern",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-008",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "den Grundbauplan einer Nervenzelle beschreiben",
+   "description": "den Grundbauplan einer Nervenzelle beschreiben",
+   "sourceText": "den Grundbauplan einer Nervenzelle beschreiben",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-009",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "eine Reiz-Reaktions-Situation vom Rezeptor zum Effektor darstellen",
+   "description": "eine Reiz-Reaktions-Situation vom Rezeptor zum Effektor darstellen",
+   "sourceText": "eine Reiz-Reaktions-Situation vom Rezeptor zum Effektor darstellen",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-010",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "Bedingungen für das Lernen benennen und diese anwenden",
+   "description": "Bedingungen für das Lernen benennen und diese anwenden",
+   "sourceText": "Bedingungen für das Lernen benennen und diese anwenden",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-011",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "Wirkungen von Alkohol und Drogen sowie Strategien zur Vermeidung von Suchtmittelmissbrauch nennen",
+   "description": "Wirkungen von Alkohol und Drogen sowie Strategien zur Vermeidung von Suchtmittelmissbrauch nennen",
+   "sourceText": "Wirkungen von Alkohol und Drogen sowie Strategien zur Vermeidung von Suchtmittelmissbrauch nennen",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-012",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "ein Schweineauge präparieren und sich mit eventuellen Ekelgefühlen auseinandersetzen",
+   "description": "ein Schweineauge präparieren und sich mit eventuellen Ekelgefühlen auseinandersetzen",
+   "sourceText": "ein Schweineauge präparieren und sich mit eventuellen Ekelgefühlen auseinandersetzen",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-013",
+   "passageId": "hb-bio-seki-p020",
+   "topicCode": "Bio 3.2",
+   "title": "Modelle zur Veranschaulichung von Strukturen und Prozessen benutzen",
+   "description": "Modelle zur Veranschaulichung von Strukturen und Prozessen benutzen",
+   "sourceText": "Modelle zur Veranschaulichung von Strukturen und Prozessen benutzen",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-014",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "die Funktion der Geschlechtsorgane im Zusammenhang mit der menschlichen Fortpflanzung darstellen",
+   "description": "die Funktion der Geschlechtsorgane im Zusammenhang mit der menschlichen Fortpflanzung darstellen",
+   "sourceText": "die Funktion der Geschlechtsorgane im Zusammenhang mit der menschlichen Fortpflanzung darstellen",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-015",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "Hormone als Botenstoffe charakterisieren und die Wirkung der Geschlechtshormone auf den Körper beschreiben",
+   "description": "Hormone als Botenstoffe charakterisieren und die Wirkung der Geschlechtshormone auf den Körper beschreiben",
+   "sourceText": "Hormone als Botenstoffe charakterisieren und die Wirkung der Geschlechtshormone auf den Körper beschreiben",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-016",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "die Chromosomen als Träger der Erbanlagen beschreiben und zwischen Anlage und Merkmal unterscheiden",
+   "description": "die Chromosomen als Träger der Erbanlagen beschreiben und zwischen Anlage und Merkmal unterscheiden",
+   "sourceText": "die Chromosomen als Träger der Erbanlagen beschreiben und zwischen Anlage und Merkmal unterscheiden",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-017",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "Mitose und Meiose als Prozesse der Weitergabe von genetischer Information beschreiben",
+   "description": "Mitose und Meiose als Prozesse der Weitergabe von genetischer Information beschreiben",
+   "sourceText": "Mitose und Meiose als Prozesse der Weitergabe von genetischer Information beschreiben",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-018",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "die Mendelschen Regeln nennen und das Auftreten von Merkmalen vorhersagen",
+   "description": "die Mendelschen Regeln nennen und das Auftreten von Merkmalen vorhersagen",
+   "sourceText": "die Mendelschen Regeln nennen und das Auftreten von Merkmalen vorhersagen",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-019",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "die Folgen von Meiosefehlern am Beispiel des Down-Syndroms erklären",
+   "description": "die Folgen von Meiosefehlern am Beispiel des Down-Syndroms erklären",
+   "sourceText": "die Folgen von Meiosefehlern am Beispiel des Down-Syndroms erklären",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-020",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "phänotypische Unterschiede mit der Kombination verschiedener Allele eines Gens (Genotyp) erklären",
+   "description": "phänotypische Unterschiede mit der Kombination verschiedener Allele eines Gens (Genotyp) erklären",
+   "sourceText": "phänotypische Unterschiede mit der Kombination verschiedener Allele eines Gens (Genotyp) erklären",
+   "sourceSpan": "S. 31, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 31, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-021",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "die Entwicklungsphasen von der Befruchtung bis zum Erwachsenwerden darstellen",
+   "description": "die Entwicklungsphasen von der Befruchtung bis zum Erwachsenwerden darstellen",
+   "sourceText": "die Entwicklungsphasen von der Befruchtung bis zum Erwachsenwerden darstellen",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-022",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "Möglichkeiten des Schwangerschaftsabbruch kritisch reflektieren und die gesetzlichen Regelungen nennen",
+   "description": "Möglichkeiten des Schwangerschaftsabbruch kritisch reflektieren und die gesetzlichen Regelungen nennen",
+   "sourceText": "Möglichkeiten des Schwangerschaftsabbruch kritisch reflektieren und die gesetzlichen Regelungen nennen",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-023",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "Möglichkeiten nennen, sich vor Geschlechtskrankheiten zu schützen",
+   "description": "Möglichkeiten nennen, sich vor Geschlechtskrankheiten zu schützen",
+   "sourceText": "Möglichkeiten nennen, sich vor Geschlechtskrankheiten zu schützen",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-024",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "Verhütungsmethoden bewerten",
+   "description": "Verhütungsmethoden bewerten",
+   "sourceText": "Verhütungsmethoden bewerten",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-025",
+   "passageId": "hb-bio-seki-p021",
+   "topicCode": "Bio 3.2",
+   "title": "genetische Zusammenhänge mithilfe von Kreuzungsschemata verdeutlichen und Stammbäume analysieren",
+   "description": "genetische Zusammenhänge mithilfe von Kreuzungsschemata verdeutlichen und Stammbäume analysieren",
+   "sourceText": "genetische Zusammenhänge mithilfe von Kreuzungsschemata verdeutlichen und Stammbäume analysieren",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-026",
+   "passageId": "hb-bio-seki-p022",
+   "topicCode": "Bio 3.2",
+   "title": "die Funktion von Nährstoffen, Wirkstoffen, Faserstoffen und Wasser im Körper erläutern",
+   "description": "die Funktion von Nährstoffen, Wirkstoffen, Faserstoffen und Wasser im Körper erläutern",
+   "sourceText": "die Funktion von Nährstoffen, Wirkstoffen, Faserstoffen und Wasser im Körper erläutern",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:bis 9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-027",
+   "passageId": "hb-bio-seki-p022",
+   "topicCode": "Bio 3.2",
+   "title": "Kriterien einer gesunden Ernährung aufstellen und das eigene Ernährungsverhalten bewerten",
+   "description": "Kriterien einer gesunden Ernährung aufstellen und das eigene Ernährungsverhalten bewerten",
+   "sourceText": "Kriterien einer gesunden Ernährung aufstellen und das eigene Ernährungsverhalten bewerten",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:bis 9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-028",
+   "passageId": "hb-bio-seki-p022",
+   "topicCode": "Bio 3.2",
+   "title": "Bau und Funktion der an der Verdauung beteiligten Organe erklären",
+   "description": "Bau und Funktion der an der Verdauung beteiligten Organe erklären",
+   "sourceText": "Bau und Funktion der an der Verdauung beteiligten Organe erklären",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:bis 9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-029",
+   "passageId": "hb-bio-seki-p022",
+   "topicCode": "Bio 3.2",
+   "title": "die Bedeutung der Enzyme für die Verfügbarkeit von Nährstoffen für den menschlichen Körper erklären",
+   "description": "die Bedeutung der Enzyme für die Verfügbarkeit von Nährstoffen für den menschlichen Körper erklären",
+   "sourceText": "die Bedeutung der Enzyme für die Verfügbarkeit von Nährstoffen für den menschlichen Körper erklären",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:bis 9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-030",
+   "passageId": "hb-bio-seki-p022",
+   "topicCode": "Bio 3.2",
+   "title": "exemplarisch Nährstoffe in Nahrungsmitteln mit geeigneten Nachweismitteln nachweisen",
+   "description": "exemplarisch Nährstoffe in Nahrungsmitteln mit geeigneten Nachweismitteln nachweisen",
+   "sourceText": "exemplarisch Nährstoffe in Nahrungsmitteln mit geeigneten Nachweismitteln nachweisen",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:bis 9"
+   ]
+  },
+  {
+   "id": "hb-seki-bio-3-2-031",
+   "passageId": "hb-bio-seki-p022",
+   "topicCode": "Bio 3.2",
+   "title": "anhand von Messwerten grafische Darstellungen anfertigen",
+   "description": "anhand von Messwerten grafische Darstellungen anfertigen",
+   "sourceText": "anhand von Messwerten grafische Darstellungen anfertigen",
+   "sourceSpan": "S. 32, Bio 3.2",
+   "sourceRef": "Bildungsplan Naturwissenschaften, Biologie, Chemie, Physik Gymnasium 5-10 Bremen 2006, S. 32, Bio 3.2",
+   "sourceDocumentKey": "HB_NW_GYM_2006",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HB",
+    "stage:SekI",
+    "grade:bis 9"
+   ]
+  }
+ ]
+}

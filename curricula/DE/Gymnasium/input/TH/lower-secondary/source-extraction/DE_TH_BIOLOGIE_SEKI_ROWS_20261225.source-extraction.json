@@ -1,0 +1,3481 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-TH-BIOLOGIE-SEKI-ROWS-20261225",
+ "title": "DE-TH - Biologie Sekundarstufe I (Thüringen, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "31044b36-eb56-5e68-bd7f-3f6b86a4a840",
+ "jurisdiction": "DE-TH",
+ "subject": "Biologie",
+ "stage": "SekI",
+ "sourceDocument": {
+  "key": "DE-TH-BIOLOGIE-GYMNASIUM-LEHRPLAN-2024",
+  "title": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024",
+  "url": "https://www.schulportal-thueringen.de/tip/resources/medien/63705?dateiname=Biologie_Lehrplan_AHR_2024-11-13.pdf",
+  "path": "curricula/DE/Gymnasium/input/TH/LP_GY_Biologie_2024.pdf",
+  "localPath": "curricula/DE/Gymnasium/input/TH/LP_GY_Biologie_2024.pdf",
+  "official": true,
+  "effectiveFrom": "2025-08-01",
+  "publisher": "Thueringer Ministerium fuer Bildung, Jugend und Sport"
+ },
+ "sourceDocuments": [
+  {
+   "key": "DE-TH-BIOLOGIE-GYMNASIUM-LEHRPLAN-2024",
+   "title": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024",
+   "url": "https://www.schulportal-thueringen.de/tip/resources/medien/63705?dateiname=Biologie_Lehrplan_AHR_2024-11-13.pdf",
+   "path": "curricula/DE/Gymnasium/input/TH/LP_GY_Biologie_2024.pdf",
+   "localPath": "curricula/DE/Gymnasium/input/TH/LP_GY_Biologie_2024.pdf",
+   "official": true,
+   "effectiveFrom": "2025-08-01",
+   "publisher": "Thueringer Ministerium fuer Bildung, Jugend und Sport"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "Hinweise",
+  "2.1.1.1",
+  "2.1.1.2",
+  "2.1.1.3",
+  "2.2.1.1",
+  "2.2.1.2",
+  "2.2.1.3",
+  "2.2.1.4"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "173 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "8/8 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "173 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-TH/lower-secondary/th_biology_seki_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "173/173; davon 35 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "th-bio-seki-p001",
+   "topicCode": "Hinweise",
+   "title": "Festlegungen für fachpraktisches Arbeiten – sachgerechtes Ausführen von Arbeitstechniken und -verfahren",
+   "text": "zielgerichtetes Planen, selbstständiges Durchführen, Protokollieren bzw. Dokumentieren und Auswerten von kriteriengeleiteten Betrachtungen/Beobachtungen, Untersuchungen und Experimenten\nAnfertigen mikroskopischer Zeichnungen sowie Beschreiben und Interpretieren mikroskopischer Bilder\nqualitatives und quantitatives Erfassen von Arten\nsachgerechtes Verwenden erforderlicher Geräte, Chemikalien und Materialien\nBerücksichtigen des Variablengefüges und Vornehmen von Fehlerbetrachtungen\nAnwenden der experimentellen Methode"
+  },
+  {
+   "id": "th-bio-seki-p002",
+   "topicCode": "2.1.1.1",
+   "title": "Wirbellose als vielfältige Tiergruppe",
+   "text": "Wirbellose von Wirbeltieren anhand des Stützsystems abgrenzen\nausgewählte Merkmale (Körpergliederung/äußerer Bau, Atmungsorgane, Körperoberfläche) nennen und den Tiergruppen Vertreter begründet zuordnen: • Weichtiere • Ringelwürmer • Gliederfüßer (Krebstiere, Spinnentiere, Insekten)\ndie Bedeutung Wirbelloser in der Natur (z. B. als Glieder von Nahrungsketten, Bestäuber, Krankheitsüberträger) an Beispielen erläutern\nEingriffe des Menschen in Lebensräume von Wirbellosen bewerten\nMaßnahmen zum Schutz begründen"
+  },
+  {
+   "id": "th-bio-seki-p003",
+   "topicCode": "2.1.1.1",
+   "title": "Insekten – wesentliche Merkmale beschreiben",
+   "text": "Körpergliederung/äußerer Körperbau\nAußenskelett aus Chitin\nAtmung (Tracheen)\nNervensystem (Strickleiternervensystem)"
+  },
+  {
+   "id": "th-bio-seki-p004",
+   "topicCode": "2.1.1.1",
+   "title": "Insekten – die Angepasstheit an ihre Lebensweise bzw. Lebensräume erläutern",
+   "text": "Nahrungsaufnahme\nFortbewegung\nFortpflanzung und Entwicklung (Metamorphose)"
+  },
+  {
+   "id": "th-bio-seki-p005",
+   "topicCode": "2.1.1.1",
+   "title": "Insekten",
+   "text": "die Insektengruppe der Käfer, Hautflügler, Zweiflügler und Schmetterlinge anhand ihrer Flügelausbildung unterscheiden und Vertreter begründet zuordnen\ndas Zusammenleben in einem Insektenstaat an einem Beispiel erläutern"
+  },
+  {
+   "id": "th-bio-seki-p006",
+   "topicCode": "2.1.1.2",
+   "title": "Pflanzliche und tierische Zellen",
+   "text": "die Merkmale des Lebens nennen\nden grundlegenden Aufbau pflanzlicher und tierischer Zellen beschreiben und den Bestandteilen Funktionen zuordnen: Zellkern, Zellmembran, Zellplasma, Chloroplast, Mitochondrium, Zellwand und Vakuole\npflanzliche und tierische Zellen vergleichen\nden Zusammenhang zwischen Bau der Zelle und autotropher sowie heterotropher Ernährungsweise erläutern\nam Beispiel eines Einzellers erläutern, dass eine Zelle alle Merkmale des Lebens erfüllen kann\nViren von lebenden Zellen abgrenzen\ndie Entwicklung von Einzellern zu Vielzellern am Beispiel der Grünalgen erläutern"
+  },
+  {
+   "id": "th-bio-seki-p007",
+   "topicCode": "2.1.1.2",
+   "title": "Bakterien",
+   "text": "die Bakterienzelle von pflanzlichen und tierischen Zellen abgrenzen\ndie Bedeutung von Bakterien erläutern (z. B. in der Lebensmittelherstellung, als Krankheitserreger, als Zersetzer)"
+  },
+  {
+   "id": "th-bio-seki-p008",
+   "topicCode": "2.1.1.2",
+   "title": "Fachpraktisches Arbeiten – mikroskopieren",
+   "text": "sachgerechtes Handhaben des Mikroskops\nHerstellen von Frischpräparaten, Mikroskopieren von Frisch- und Dauerpräparaten\nAuswerten von mikroskopischen Bildern\nAnfertigen mikroskopischer Zeichnungen"
+  },
+  {
+   "id": "th-bio-seki-p009",
+   "topicCode": "2.1.1.2",
+   "title": "Fachpraktisches Arbeiten – Zellmodell",
+   "text": "ein Zellmodell anfertigen und an diesem Beispiel Möglichkeiten sowie Grenzen von Modellen aufzeigen"
+  },
+  {
+   "id": "th-bio-seki-p010",
+   "topicCode": "2.1.1.3",
+   "title": "Fortpflanzung, Entwicklung und Sexualität",
+   "text": "das Hormonsystem als ein Informationssystem charakterisieren\nGrundzüge der vorgeburtlichen Entwicklung (Zygote, Embryo, Fetus) beschreiben\nMaßnahmen zur Gesunderhaltung der Schwangeren sowie des ungeborenen Kindes ableiten\nSexualität als natürliches Verhalten kennzeichnen\nVarianten des biologischen Geschlechts (männlich, weiblich, intergeschlechtlich), Geschlechtsidentitäten (z. B. cis, trans) und sexuelle Orientierungen (z. B. heterosexuell, homosexuell, bisexuell) erläutern\nMöglichkeiten zur Schwangerschaftsverhütung beurteilen\nMaßnahmen zur Prävention sexuell übertragbarer Krankheiten (z. B. Hepatitis-B, HPV) begründen"
+  },
+  {
+   "id": "th-bio-seki-p011",
+   "topicCode": "2.1.1.3",
+   "title": "Fortpflanzung, Entwicklung und Sexualität – die Pubertät als Entwicklungsphase des Menschen charakterisieren",
+   "text": "Veränderung von Körperbau und Vorgängen im Körper durch Aktivitätsänderung von Hormondrüsen (Hypophyse, Hoden, Eierstöcke)\nAblauf des Menstruationszyklus"
+  },
+  {
+   "id": "th-bio-seki-p012",
+   "topicCode": "2.1.1.3",
+   "title": "Nervensystem",
+   "text": "Sinneszellen adäquate Reize (z. B. Temperatur, Druck) zuordnen\nBau und Funktion eines Sinnesorgans (Auge oder Ohr) erläutern\ndas zentrale und das periphere Nervensystem als Teile des Nervensystems kennzeichnen\nden Bau einer Nervenzelle (Zellkörper, Dendriten, Axon und Endknöpfchen) beschreiben\ndie Funktion einer Nervenzelle nennen\nVeränderungen (Verstärkung, Deaktivierung) von Nervenzellverbindungen als eine Grundlage für Lernprozesse darstellen"
+  },
+  {
+   "id": "th-bio-seki-p013",
+   "topicCode": "2.1.1.3",
+   "title": "Nervensystem – die Reiz-Reaktions-Kette beschreiben",
+   "text": "die Reiz-Reaktions-Kette beschreiben: • Aufnahme von Reizen durch Sinneszellen • Informationsweiterleitung über sensorische Nerven • Informationsverarbeitung im Zentralnervensystem (Rückenmark, Gehirn) • Informationsweiterleitung über motorische Nerven • Reaktion am Effektor (z. B. Muskel)"
+  },
+  {
+   "id": "th-bio-seki-p014",
+   "topicCode": "2.1.1.3",
+   "title": "Verdauungssystem",
+   "text": "die Zusammensetzung der Nahrung aus Nährstoffen (Kohlenhydrate, Fette, Proteine) und Ergänzungsstoffen (z. B. Vitamine, Mineralsalze, Wasser, Ballaststoffe) erläutern\nVerdauung als stufenweise enzymatische Umwandlung der unlöslichen Nährstoffe in ihre löslichen Grundbausteine erläutern\nResorption in das Blut und in die Lymphe beschreiben\ndie Regulierung des Blutzuckerspiegels erläutern (Regelkreis, Zusammenspiel von Insulin und Glukagon)"
+  },
+  {
+   "id": "th-bio-seki-p015",
+   "topicCode": "2.1.1.3",
+   "title": "Verdauungssystem – Maßnahmen zur Gesunderhaltung erläutern",
+   "text": "bedarfsangepasste (z. B. bzgl. Alter, Aktivität) Ernährung\nballaststoffreiche Ernährung\nPrävention essgestörten Verhaltens (an einem Beispiel)\nBewertung der Kennzeichnung von Lebensmitteln (z. B. Lebensmittelampel)"
+  },
+  {
+   "id": "th-bio-seki-p016",
+   "topicCode": "2.1.1.3",
+   "title": "Atmungssystem – Bau und Funktion der Atmungsorgane beschreiben",
+   "text": "Bestandteile des Atmungssystems\nAtembewegungen\nGasaustausch in der Lunge"
+  },
+  {
+   "id": "th-bio-seki-p017",
+   "topicCode": "2.1.1.3",
+   "title": "Atmungssystem",
+   "text": "die Wort- und Summengleichung der Zellatmung formulieren\ndie Bedeutung von Sauerstoff für die Energiefreisetzung erläutern"
+  },
+  {
+   "id": "th-bio-seki-p018",
+   "topicCode": "2.1.1.3",
+   "title": "Atmungssystem – Maßnahmen zur Gesunderhaltung begründen",
+   "text": "ausreichende Lüftung von Räumen\nReduzierung von Luftschadstoffen • Rauchverbot"
+  },
+  {
+   "id": "th-bio-seki-p019",
+   "topicCode": "2.1.1.3",
+   "title": "Ausscheidungssystem",
+   "text": "Niere, Haut und Lunge als Ausscheidungsorgane charakterisieren"
+  },
+  {
+   "id": "th-bio-seki-p020",
+   "topicCode": "2.1.1.3",
+   "title": "Ausscheidungssystem – die Bedeutung der Niere als Ausscheidungsorgan erläutern",
+   "text": "Bau und Funktion der Niere (Filtern des Blutes, Bilden des Harns)\nAbleiten des Harns über Harnleiter, Harnblase, Harnröhre"
+  },
+  {
+   "id": "th-bio-seki-p021",
+   "topicCode": "2.1.1.3",
+   "title": "Blut und Herz-Kreislauf-System – Bau und Funktion des Herz-Kreislauf-Systems beschreiben",
+   "text": "Blutkreislauf (Lungen- und Körperkreislauf, Arterien, Venen, Kapillare)\n• Herz • Blut (Bestandteile und Funktionen)"
+  },
+  {
+   "id": "th-bio-seki-p022",
+   "topicCode": "2.1.1.3",
+   "title": "Blut und Herz-Kreislauf-System",
+   "text": "die Klassifikation der Blutgruppen nach dem AB0- und Rhesus-System erläutern und deren Bedeutung z. B. für Bluttransfusionen ableiten"
+  },
+  {
+   "id": "th-bio-seki-p023",
+   "topicCode": "2.1.1.3",
+   "title": "Blut und Herz-Kreislauf-System – Maßnahmen zur Gesunderhaltung begründen",
+   "text": "regelmäßige sportliche Betätigung • ausgewogene Ernährung"
+  },
+  {
+   "id": "th-bio-seki-p024",
+   "topicCode": "2.1.1.3",
+   "title": "Abwehrsystem – Bakterien, Hefepilze und Viren als Krankheitserreger kennzeichnen",
+   "text": "Beispiele für Erreger und dadurch ausgelöste Krankheiten\nÜbertragungswege (z. B. Einatmen, Körperberührung, Geschlechtsverkehr)"
+  },
+  {
+   "id": "th-bio-seki-p025",
+   "topicCode": "2.1.1.3",
+   "title": "Abwehrsystem – die Bedeutung weißer Blutzellen bei der körpereigenen Abwehr erläutern",
+   "text": "Vorkommen (im Blut, im Gewebe, in den Schleimhäuten und Lymphknoten)\nAufnahme und Abbau von körperfremden Stoffen und abgestorbenen Zellen (unspezifisch)\nBildung von Antikörpern gegen Bakterien und Viren (spezifische Antigen-Antikörper-Reaktionen), Bildung von Gedächtniszellen, Immunität"
+  },
+  {
+   "id": "th-bio-seki-p026",
+   "topicCode": "2.1.1.3",
+   "title": "Abwehrsystem",
+   "text": "Formen der Immunisierung (aktive und passive Immunisierung) erläutern\nMaßnahmen zur Prävention von Infektionskrankheiten begründen (z. B. Hygiene, Impfungen)"
+  },
+  {
+   "id": "th-bio-seki-p027",
+   "topicCode": "2.1.1.3",
+   "title": "Zusammenwirken der Systeme",
+   "text": "den Menschen als Lebewesen charakterisieren (Merkmale des Lebens)\ndas Zusammenwirken von Verdauungs-, Atmungs-, Herz-Kreislauf- und Ausscheidungssystem erläutern\nden Zusammenhang zwischen Ernährung und Zellatmung erläutern"
+  },
+  {
+   "id": "th-bio-seki-p028",
+   "topicCode": "2.1.1.3",
+   "title": "Fachpraktisches Arbeiten – experimentieren",
+   "text": "Nachweis von Glucose und Proteinen in Nahrungsmitteln\nNachweis der enzymatischen Spaltung von Stärke\nNachweis von Kohlenstoffdioxid in der Ausatemluft\nModellexperiment zur Darstellung des Prinzips der Oberflächenvergrößerung\nPulsmessung und Messung der Atemfrequenz vor und nach körperlicher Betätigung"
+  },
+  {
+   "id": "th-bio-seki-p029",
+   "topicCode": "2.2.1.1",
+   "title": "Grüne Pflanzen – Pflanzenphysiologie",
+   "text": "den Organen einer Sprosspflanze ihre Funktionen zuordnen\ndie Aufnahme von Wasser und Kohlenstoffdioxid sowie den Transport von Stoffen in der Sprosspflanze erklären (Diffusion, Osmose, Kapillarität, Transpirationssog)\nden Zusammenhang von Struktur und Funktion eines Laubblattes erläutern"
+  },
+  {
+   "id": "th-bio-seki-p030",
+   "topicCode": "2.2.1.1",
+   "title": "Fotosynthese – die Fotosynthese grüner Pflanzen beschreiben",
+   "text": "Chloroplast als Ort der Fotosynthese\nUmwandlung von Lichtenergie unter Beteiligung von Chlorophyll in chemische Energie sowie von anorganischen in organische Stoffe, Bildung von Sauerstoff als Nebenprodukt\nWort- und Summengleichung"
+  },
+  {
+   "id": "th-bio-seki-p031",
+   "topicCode": "2.2.1.1",
+   "title": "Fotosynthese",
+   "text": "Glucose als Ausgangsstoff für die Bildung weiterer Stoffe nennen, u. a. Stärke und Fette (als Speicherstoffe), Proteine (als Struktur- und Funktionsproteine)\ndie Bedeutung von Mineralsalz-Ionen für den Aufbau von Stoffen an einem Beispiel erläutern\ndie Bedeutung der Fotosynthese für die Pflanze und für weitere Lebewesen erläutern"
+  },
+  {
+   "id": "th-bio-seki-p032",
+   "topicCode": "2.2.1.1",
+   "title": "Fotosynthese – Untersuchungsergebnisse zur Beeinflussung der Fotosynthese interpretieren",
+   "text": "durch Licht • durch den Kohlenstoffdioxidgehalt der Luft bzw. durch Temperatur"
+  },
+  {
+   "id": "th-bio-seki-p033",
+   "topicCode": "2.2.1.1",
+   "title": "Fotosynthese – Maßnahmen zur Ertragssteigerung bei Kulturpflanzen begründen",
+   "text": "zusätzliche Beleuchtung im Gewächshaus\nErhöhung des Kohlenstoffdioxidgehalts der Luft bzw. Gewährleistung einer optimalen Temperatur im Gewächshaus"
+  },
+  {
+   "id": "th-bio-seki-p034",
+   "topicCode": "2.2.1.1",
+   "title": "Zellatmung – die Zellatmung beschreiben",
+   "text": "Mitochondrien als Ort der Zellatmung\nUmwandlung von chemischer Energie der Glucose in chemische Energie des ATP (universeller Energieträger) und Wärme; Bedeutung für die Pflanze\nWort- und Summengleichung"
+  },
+  {
+   "id": "th-bio-seki-p035",
+   "topicCode": "2.2.1.1",
+   "title": "Zellatmung – Untersuchungsergebnisse zur Beeinflussung der Zellatmung interpretieren",
+   "text": "durch Temperatur • durch den Sauerstoffgehalt der Luft"
+  },
+  {
+   "id": "th-bio-seki-p036",
+   "topicCode": "2.2.1.1",
+   "title": "Zellatmung – Maßnahmen zur verlustarmen Lagerung von Obst, Gemüse bzw. Getreide begründen",
+   "text": "Verringerung der Temperatur\nErhöhung des Kohlenstoffdioxidgehalts der Luft"
+  },
+  {
+   "id": "th-bio-seki-p037",
+   "topicCode": "2.2.1.1",
+   "title": "Pilze",
+   "text": "den Bau von Pilz-Zellen mit dem Bau tierischer und pflanzlicher Zellen vergleichen\nden Bau vielzelliger Pilze am Beispiel der Hutpilze darstellen"
+  },
+  {
+   "id": "th-bio-seki-p038",
+   "topicCode": "2.2.1.1",
+   "title": "Pilze – Stoff- und Energiewechsel bei Pilzen charakterisieren",
+   "text": "Pilze als heterotrophe Organismen\nZellatmung und alkoholische Gärung am Beispiel der Bäckerhefe"
+  },
+  {
+   "id": "th-bio-seki-p039",
+   "topicCode": "2.2.1.1",
+   "title": "Systematisierung",
+   "text": "Stoff- und Energiewechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren: • Assimilation - Autotrophie (Fotosynthese), Heterotrophie • Dissimilation - Zellatmung, Gärung\nZusammenhänge zwischen Assimilation und Dissimilation erläutern"
+  },
+  {
+   "id": "th-bio-seki-p040",
+   "topicCode": "2.2.1.1",
+   "title": "Fachpraktisches Arbeiten – mikroskopieren",
+   "text": "Laubblattquerschnitt (DP)"
+  },
+  {
+   "id": "th-bio-seki-p041",
+   "topicCode": "2.2.1.1",
+   "title": "Fachpraktisches Arbeiten – experimentieren",
+   "text": "Nachweis von Stärke, Glucose, Protein und Fett als pflanzliche Inhaltsstoffe\nNachweis von Kohlenstoffdioxid als ein Reaktionsprodukt der Pflanzenatmung oder Gärung"
+  },
+  {
+   "id": "th-bio-seki-p042",
+   "topicCode": "2.2.1.2",
+   "title": "Wechselwirkungen zwischen Organismen und ihrer Umwelt",
+   "text": "die Begriffe abiotische und biotische Umweltfaktoren definieren und Beispiele zuordnen\nden ökologischen Toleranzbereich und die ökologische Potenz am Beispiel eines Umweltfaktors erläutern"
+  },
+  {
+   "id": "th-bio-seki-p043",
+   "topicCode": "2.2.1.2",
+   "title": "Wechselwirkungen – die Angepasstheit von Lebewesen an abiotische Umweltfaktoren erläutern",
+   "text": "Licht- und Schattenblätter\nFeucht- und Trockenlufttiere"
+  },
+  {
+   "id": "th-bio-seki-p044",
+   "topicCode": "2.2.1.2",
+   "title": "Wechselwirkungen – biotische Wechselbeziehungen erläutern",
+   "text": "Räuber-Beute-Beziehung\nSymbiose\nParasitismus"
+  },
+  {
+   "id": "th-bio-seki-p045",
+   "topicCode": "2.2.1.2",
+   "title": "Ökosystem",
+   "text": "den Begriff Ökosystem als Einheit von Biotop und Biozönose definieren und Ökosysteme anhand von Merkmalen charakterisieren\nÖkosysteme nach ausgewählten Kriterien einteilen"
+  },
+  {
+   "id": "th-bio-seki-p046",
+   "topicCode": "2.2.1.2",
+   "title": "Ökosystem – Ökosysteme anhand von Merkmalen charakterisieren",
+   "text": "Ökosystem als offenes System\nräumliche und zeitliche Struktur (Schichtung, Aspektfolge)\nStoffkreislauf und Energiefluss (Produzenten, Konsumenten, Destruenten)\nrelative Stabilität aufgrund der Fähigkeit zur Selbstregulation"
+  },
+  {
+   "id": "th-bio-seki-p047",
+   "topicCode": "2.2.1.2",
+   "title": "Anthropogene Einflüsse auf Ökosysteme und deren Folgen",
+   "text": "die Beeinflussung der Stabilität von Ökosystemen durch Veränderung der Struktur- und Artenvielfalt (z. B. Monokultur, Renaturierung) begründen\ndas Prinzip der ökologischen Nachhaltigkeit erläutern\nein naturnahes und ein wirtschaftlich intensiv genutztes Ökosystem hinsichtlich ökologischer und ökonomischer Aspekte vergleichen"
+  },
+  {
+   "id": "th-bio-seki-p048",
+   "topicCode": "2.2.1.2",
+   "title": "Fachpraktisches Arbeiten – mikroskopieren",
+   "text": "Laubblattquerschnitte von Lichtblatt und Schattenblatt (DP)"
+  },
+  {
+   "id": "th-bio-seki-p049",
+   "topicCode": "2.2.1.2",
+   "title": "Fachpraktisches Arbeiten – im Rahmen einer ökologischen Exkursion",
+   "text": "die Struktur eines Ökosystems darstellen\ndie Artenkenntnisse erweitern und anwenden"
+  },
+  {
+   "id": "th-bio-seki-p050",
+   "topicCode": "2.2.1.3",
+   "title": "Speicherung genetischer Information – zelluläre und strukturelle Grundlagen der Vererbung beschreiben",
+   "text": "Zellkern als Träger der Erbinformation bei Eukaryonten\nZustandsformen des Chromatins\nDarstellung des Chromosomensatzes im Karyogramm am Beispiel des Menschen (Gonosomen und Autosomen homologe Chromosomen, haploid und diploid)"
+  },
+  {
+   "id": "th-bio-seki-p051",
+   "topicCode": "2.2.1.3",
+   "title": "Speicherung genetischer Information – molekulare Grundlagen der Vererbung beschreiben",
+   "text": "Bedeutung der Experimente von GRIFFITH und AVERY\nBau von DNA und RNA (Verwendung von Symbolen für die Bestandteile der Nukleotide)"
+  },
+  {
+   "id": "th-bio-seki-p052",
+   "topicCode": "2.2.1.3",
+   "title": "Weitergabe genetischer Information – die Replikation als Voraussetzung für die Konstanz der genetischen Erbinformation beschreiben",
+   "text": "semikonservative Replikation unter Anwendung des Prinzips der komplementären Basenpaarung\ndie Bedeutung von Fehlerkontrolle und Reparatur"
+  },
+  {
+   "id": "th-bio-seki-p053",
+   "topicCode": "2.2.1.3",
+   "title": "Weitergabe genetischer Information – die Weitergabe der genetischen Information beschreiben",
+   "text": "Zellzyklus mit Mitose (Bildung genetisch identischer diploider Zellen)\nKeimzellenbildung durch Meiose (Entstehung variabler haploider Zellen)"
+  },
+  {
+   "id": "th-bio-seki-p054",
+   "topicCode": "2.2.1.3",
+   "title": "Weitergabe genetischer Information",
+   "text": "die Bedeutung der Weitergabe der genetischen Information erläutern • für Zellteilungen • für die Fortpflanzung"
+  },
+  {
+   "id": "th-bio-seki-p055",
+   "topicCode": "2.2.1.3",
+   "title": "Weitergabe genetischer Information – die Bedeutung der 1., 2. und 3. MENDELschen Regel erläutern",
+   "text": "die Bedeutung der 1., 2. und 3. MENDELschen Regel erläutern\ndominant-rezessive, intermediäre und kodominante Erbgänge\nKreuzungsschema zur Darstellung der relativen Häufigkeit von Allelkombinationen\nAnwenden der Begriffe Genotyp, Phänotyp, Allel, Gen, Homo- und Heterozygotie sowie monohybride und dihybride Erbgänge\nBlutgruppenvererbung (AB0-System) und Vererbung des Geschlechts beim Menschen"
+  },
+  {
+   "id": "th-bio-seki-p056",
+   "topicCode": "2.2.1.3",
+   "title": "Realisierung genetischer Information – den Weg vom Gen zum Protein erläutern",
+   "text": "genetischer Code und dessen Eigenschaften\nProteinbiosynthese (Transkription, Translation unter Anwendung des Prinzips der komplementären Basenpaarung)"
+  },
+  {
+   "id": "th-bio-seki-p057",
+   "topicCode": "2.2.1.3",
+   "title": "Realisierung genetischer Information",
+   "text": "die Bedeutung von Proteinen (als Struktur- und Funktionsproteine) für die Ausbildung von Merkmalen erläutern"
+  },
+  {
+   "id": "th-bio-seki-p058",
+   "topicCode": "2.2.1.3",
+   "title": "Variabilität von Merkmalen – genetische Ursachen der Variabilität erläutern",
+   "text": "Rekombination\nMutation (Gen-, Chromosomen-, Genommutation; Ursachen, Folgen)"
+  },
+  {
+   "id": "th-bio-seki-p059",
+   "topicCode": "2.2.1.3",
+   "title": "Variabilität von Merkmalen",
+   "text": "Modifikation als umweltbedingte Variabilität erläutern"
+  },
+  {
+   "id": "th-bio-seki-p060",
+   "topicCode": "2.2.1.3",
+   "title": "Humangenetik",
+   "text": "Ursachen erblich bedingter Erkrankungen nennen und Symptome beschreiben sowie Erbgänge (Analyse von Familienstammbäumen) ableiten: • gonosomal (z. B. Rot-Grün-Sehschwäche, Hämophilie) • autosomal (z. B. Mukoviszidose, PKU)\nTrisomie 21 als Folge einer spontan auftretenden Mutation charakterisieren\neine Möglichkeit der Pränataldiagnostik erläutern und deren Bedeutung ableiten"
+  },
+  {
+   "id": "th-bio-seki-p061",
+   "topicCode": "2.2.1.3",
+   "title": "Gentechnik",
+   "text": "die Bedeutung von Modellorganismen in der Genetik an einem Beispiel erläutern\ngentechnische Anwendungen bewerten"
+  },
+  {
+   "id": "th-bio-seki-p062",
+   "topicCode": "2.2.1.3",
+   "title": "Gentechnik – das Prinzip eines gentechnischen Verfahrens erläutern",
+   "text": "das Prinzip eines gentechnischen Verfahrens erläutern: • Herstellung von Humaninsulin • Erzeugung von transgenem Mais"
+  },
+  {
+   "id": "th-bio-seki-p063",
+   "topicCode": "2.2.1.3",
+   "title": "Fachpraktisches Arbeiten – mikroskopieren",
+   "text": "Riesenchromosomen (DP)\nMitosestadien (DP oder FP)"
+  },
+  {
+   "id": "th-bio-seki-p064",
+   "topicCode": "2.2.1.4",
+   "title": "Evolutionsbiologische Zusammenhänge – die Entstehung von Arten nach der Synthetischen Evolutionstheorie erklären",
+   "text": "Wirken von Mutation, Rekombination, Selektion, Gendrift und Isolation\nArtbildung (populationsgenetischer Artbegriff) als Ergebnis der Veränderung des Genpools einer Population\nAngepasstheit als Folge der Evolution"
+  },
+  {
+   "id": "th-bio-seki-p065",
+   "topicCode": "2.2.1.4",
+   "title": "Evolutionsbiologische Zusammenhänge",
+   "text": "die Bedeutung der Theorie von Charles DARWIN für die wissenschaftliche Abstammungslehre erläutern"
+  },
+  {
+   "id": "th-bio-seki-p066",
+   "topicCode": "2.2.1.4",
+   "title": "Belege für die Evolution – die Bedeutung von Belegen für die Synthetische Evolutionstheorie erläutern",
+   "text": "• Fossilien • anatomisch-morphologische Homologien, Abgrenzung zu Konvergenzen\nMosaikformen\nAnalyse von DNA fossiler Organismen und Vergleich mit der DNA rezenter Organismen (Archäogenetik)"
+  },
+  {
+   "id": "th-bio-seki-p067",
+   "topicCode": "2.2.1.4",
+   "title": "Evolution des Menschen – die Entwicklung des modernen Menschen unter Berücksichtigung aktueller Forschungsergebnisse erläutern",
+   "text": "die Entwicklung des modernen Menschen unter Berücksichtigung aktueller Forschungsergebnisse erläutern: • vereinfachtes Kladogramm der Hominiden\ndie Bedeutung von Belegen für eine Rekonstruktion der Hominisation"
+  },
+  {
+   "id": "th-bio-seki-p068",
+   "topicCode": "2.2.1.4",
+   "title": "Evolution des Menschen",
+   "text": "die kulturelle und soziale Evolution des Menschen an Beispielen erläutern\ndas Konzept „menschliche Rassen“ aus biologischer Sicht widerlegen"
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "th-hinweise-001",
+   "passageId": "th-bio-seki-p001",
+   "topicCode": "Hinweise",
+   "title": "zielgerichtetes Planen, selbstständiges Durchführen, Protokollieren bzw. Dokumentieren und Auswerten von …",
+   "description": "zielgerichtetes Planen, selbstständiges Durchführen, Protokollieren bzw. Dokumentieren und Auswerten von kriteriengeleiteten Betrachtungen/Beobachtungen, Untersuchungen und Experimenten",
+   "sourceText": "zielgerichtetes Planen, selbstständiges Durchführen, Protokollieren bzw. Dokumentieren und Auswerten von kriteriengeleiteten Betrachtungen/Beobachtungen, Untersuchungen und Experimenten",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "th-hinweise-002",
+   "passageId": "th-bio-seki-p001",
+   "topicCode": "Hinweise",
+   "title": "Anfertigen mikroskopischer Zeichnungen sowie Beschreiben und Interpretieren mikroskopischer Bilder",
+   "description": "Anfertigen mikroskopischer Zeichnungen sowie Beschreiben und Interpretieren mikroskopischer Bilder",
+   "sourceText": "Anfertigen mikroskopischer Zeichnungen sowie Beschreiben und Interpretieren mikroskopischer Bilder",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "th-hinweise-003",
+   "passageId": "th-bio-seki-p001",
+   "topicCode": "Hinweise",
+   "title": "qualitatives und quantitatives Erfassen von Arten",
+   "description": "qualitatives und quantitatives Erfassen von Arten",
+   "sourceText": "qualitatives und quantitatives Erfassen von Arten",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "th-hinweise-004",
+   "passageId": "th-bio-seki-p001",
+   "topicCode": "Hinweise",
+   "title": "sachgerechtes Verwenden erforderlicher Geräte, Chemikalien und Materialien",
+   "description": "sachgerechtes Verwenden erforderlicher Geräte, Chemikalien und Materialien",
+   "sourceText": "sachgerechtes Verwenden erforderlicher Geräte, Chemikalien und Materialien",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "th-hinweise-005",
+   "passageId": "th-bio-seki-p001",
+   "topicCode": "Hinweise",
+   "title": "Berücksichtigen des Variablengefüges und Vornehmen von Fehlerbetrachtungen",
+   "description": "Berücksichtigen des Variablengefüges und Vornehmen von Fehlerbetrachtungen",
+   "sourceText": "Berücksichtigen des Variablengefüges und Vornehmen von Fehlerbetrachtungen",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "th-hinweise-006",
+   "passageId": "th-bio-seki-p001",
+   "topicCode": "Hinweise",
+   "title": "Anwenden der experimentellen Methode",
+   "description": "Anwenden der experimentellen Methode",
+   "sourceText": "Anwenden der experimentellen Methode",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7-10"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-001",
+   "passageId": "th-bio-seki-p002",
+   "topicCode": "2.1.1.1",
+   "title": "Wirbellose von Wirbeltieren anhand des Stützsystems abgrenzen",
+   "description": "Wirbellose von Wirbeltieren anhand des Stützsystems abgrenzen",
+   "sourceText": "Wirbellose von Wirbeltieren anhand des Stützsystems abgrenzen",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-002",
+   "passageId": "th-bio-seki-p002",
+   "topicCode": "2.1.1.1",
+   "title": "ausgewählte Merkmale (Körpergliederung/äußerer Bau, Atmungsorgane, Körperoberfläche) nennen und den …",
+   "description": "ausgewählte Merkmale (Körpergliederung/äußerer Bau, Atmungsorgane, Körperoberfläche) nennen und den Tiergruppen Vertreter begründet zuordnen: • Weichtiere • Ringelwürmer • Gliederfüßer (Krebstiere, Spinnentiere, Insekten)",
+   "sourceText": "ausgewählte Merkmale (Körpergliederung/äußerer Bau, Atmungsorgane, Körperoberfläche) nennen und den Tiergruppen Vertreter begründet zuordnen: • Weichtiere • Ringelwürmer • Gliederfüßer (Krebstiere, Spinnentiere, Insekten)",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-003",
+   "passageId": "th-bio-seki-p002",
+   "topicCode": "2.1.1.1",
+   "title": "die Bedeutung Wirbelloser in der Natur (z. B. als Glieder von Nahrungsketten, Bestäuber, …",
+   "description": "die Bedeutung Wirbelloser in der Natur (z. B. als Glieder von Nahrungsketten, Bestäuber, Krankheitsüberträger) an Beispielen erläutern",
+   "sourceText": "die Bedeutung Wirbelloser in der Natur (z. B. als Glieder von Nahrungsketten, Bestäuber, Krankheitsüberträger) an Beispielen erläutern",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-004",
+   "passageId": "th-bio-seki-p002",
+   "topicCode": "2.1.1.1",
+   "title": "Eingriffe des Menschen in Lebensräume von Wirbellosen bewerten",
+   "description": "Eingriffe des Menschen in Lebensräume von Wirbellosen bewerten",
+   "sourceText": "Eingriffe des Menschen in Lebensräume von Wirbellosen bewerten",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-005",
+   "passageId": "th-bio-seki-p002",
+   "topicCode": "2.1.1.1",
+   "title": "Maßnahmen zum Schutz begründen",
+   "description": "Maßnahmen zum Schutz begründen",
+   "sourceText": "Maßnahmen zum Schutz begründen",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-006",
+   "passageId": "th-bio-seki-p003",
+   "topicCode": "2.1.1.1",
+   "title": "Körpergliederung/äußerer Körperbau",
+   "description": "Körpergliederung/äußerer Körperbau",
+   "sourceText": "Körpergliederung/äußerer Körperbau",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-007",
+   "passageId": "th-bio-seki-p003",
+   "topicCode": "2.1.1.1",
+   "title": "Außenskelett aus Chitin",
+   "description": "Außenskelett aus Chitin",
+   "sourceText": "Außenskelett aus Chitin",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-008",
+   "passageId": "th-bio-seki-p003",
+   "topicCode": "2.1.1.1",
+   "title": "Atmung (Tracheen)",
+   "description": "Atmung (Tracheen)",
+   "sourceText": "Atmung (Tracheen)",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-009",
+   "passageId": "th-bio-seki-p003",
+   "topicCode": "2.1.1.1",
+   "title": "Nervensystem (Strickleiternervensystem)",
+   "description": "Nervensystem (Strickleiternervensystem)",
+   "sourceText": "Nervensystem (Strickleiternervensystem)",
+   "sourceSpan": "S. 20, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 20, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-010",
+   "passageId": "th-bio-seki-p004",
+   "topicCode": "2.1.1.1",
+   "title": "Nahrungsaufnahme",
+   "description": "Nahrungsaufnahme",
+   "sourceText": "Nahrungsaufnahme",
+   "sourceSpan": "S. 21, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-011",
+   "passageId": "th-bio-seki-p004",
+   "topicCode": "2.1.1.1",
+   "title": "Fortbewegung",
+   "description": "Fortbewegung",
+   "sourceText": "Fortbewegung",
+   "sourceSpan": "S. 21, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-012",
+   "passageId": "th-bio-seki-p004",
+   "topicCode": "2.1.1.1",
+   "title": "Fortpflanzung und Entwicklung (Metamorphose)",
+   "description": "Fortpflanzung und Entwicklung (Metamorphose)",
+   "sourceText": "Fortpflanzung und Entwicklung (Metamorphose)",
+   "sourceSpan": "S. 21, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-013",
+   "passageId": "th-bio-seki-p005",
+   "topicCode": "2.1.1.1",
+   "title": "die Insektengruppe der Käfer, Hautflügler, Zweiflügler und Schmetterlinge anhand ihrer Flügelausbildung …",
+   "description": "die Insektengruppe der Käfer, Hautflügler, Zweiflügler und Schmetterlinge anhand ihrer Flügelausbildung unterscheiden und Vertreter begründet zuordnen",
+   "sourceText": "die Insektengruppe der Käfer, Hautflügler, Zweiflügler und Schmetterlinge anhand ihrer Flügelausbildung unterscheiden und Vertreter begründet zuordnen",
+   "sourceSpan": "S. 21, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-1-014",
+   "passageId": "th-bio-seki-p005",
+   "topicCode": "2.1.1.1",
+   "title": "das Zusammenleben in einem Insektenstaat an einem Beispiel erläutern",
+   "description": "das Zusammenleben in einem Insektenstaat an einem Beispiel erläutern",
+   "sourceText": "das Zusammenleben in einem Insektenstaat an einem Beispiel erläutern",
+   "sourceSpan": "S. 21, 2.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-001",
+   "passageId": "th-bio-seki-p006",
+   "topicCode": "2.1.1.2",
+   "title": "die Merkmale des Lebens nennen",
+   "description": "die Merkmale des Lebens nennen",
+   "sourceText": "die Merkmale des Lebens nennen",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-002",
+   "passageId": "th-bio-seki-p006",
+   "topicCode": "2.1.1.2",
+   "title": "den grundlegenden Aufbau pflanzlicher und tierischer Zellen beschreiben und den Bestandteilen Funktionen …",
+   "description": "den grundlegenden Aufbau pflanzlicher und tierischer Zellen beschreiben und den Bestandteilen Funktionen zuordnen: Zellkern, Zellmembran, Zellplasma, Chloroplast, Mitochondrium, Zellwand und Vakuole",
+   "sourceText": "den grundlegenden Aufbau pflanzlicher und tierischer Zellen beschreiben und den Bestandteilen Funktionen zuordnen: Zellkern, Zellmembran, Zellplasma, Chloroplast, Mitochondrium, Zellwand und Vakuole",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-003",
+   "passageId": "th-bio-seki-p006",
+   "topicCode": "2.1.1.2",
+   "title": "pflanzliche und tierische Zellen vergleichen",
+   "description": "pflanzliche und tierische Zellen vergleichen",
+   "sourceText": "pflanzliche und tierische Zellen vergleichen",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-004",
+   "passageId": "th-bio-seki-p006",
+   "topicCode": "2.1.1.2",
+   "title": "den Zusammenhang zwischen Bau der Zelle und autotropher sowie heterotropher Ernährungsweise erläutern",
+   "description": "den Zusammenhang zwischen Bau der Zelle und autotropher sowie heterotropher Ernährungsweise erläutern",
+   "sourceText": "den Zusammenhang zwischen Bau der Zelle und autotropher sowie heterotropher Ernährungsweise erläutern",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-005",
+   "passageId": "th-bio-seki-p006",
+   "topicCode": "2.1.1.2",
+   "title": "am Beispiel eines Einzellers erläutern, dass eine Zelle alle Merkmale des Lebens erfüllen kann",
+   "description": "am Beispiel eines Einzellers erläutern, dass eine Zelle alle Merkmale des Lebens erfüllen kann",
+   "sourceText": "am Beispiel eines Einzellers erläutern, dass eine Zelle alle Merkmale des Lebens erfüllen kann",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-006",
+   "passageId": "th-bio-seki-p006",
+   "topicCode": "2.1.1.2",
+   "title": "Viren von lebenden Zellen abgrenzen",
+   "description": "Viren von lebenden Zellen abgrenzen",
+   "sourceText": "Viren von lebenden Zellen abgrenzen",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-007",
+   "passageId": "th-bio-seki-p006",
+   "topicCode": "2.1.1.2",
+   "title": "die Entwicklung von Einzellern zu Vielzellern am Beispiel der Grünalgen erläutern",
+   "description": "die Entwicklung von Einzellern zu Vielzellern am Beispiel der Grünalgen erläutern",
+   "sourceText": "die Entwicklung von Einzellern zu Vielzellern am Beispiel der Grünalgen erläutern",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-008",
+   "passageId": "th-bio-seki-p007",
+   "topicCode": "2.1.1.2",
+   "title": "die Bakterienzelle von pflanzlichen und tierischen Zellen abgrenzen",
+   "description": "die Bakterienzelle von pflanzlichen und tierischen Zellen abgrenzen",
+   "sourceText": "die Bakterienzelle von pflanzlichen und tierischen Zellen abgrenzen",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-009",
+   "passageId": "th-bio-seki-p007",
+   "topicCode": "2.1.1.2",
+   "title": "die Bedeutung von Bakterien erläutern (z. B. in der Lebensmittelherstellung, als Krankheitserreger, als …",
+   "description": "die Bedeutung von Bakterien erläutern (z. B. in der Lebensmittelherstellung, als Krankheitserreger, als Zersetzer)",
+   "sourceText": "die Bedeutung von Bakterien erläutern (z. B. in der Lebensmittelherstellung, als Krankheitserreger, als Zersetzer)",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-010",
+   "passageId": "th-bio-seki-p008",
+   "topicCode": "2.1.1.2",
+   "title": "sachgerechtes Handhaben des Mikroskops",
+   "description": "sachgerechtes Handhaben des Mikroskops",
+   "sourceText": "sachgerechtes Handhaben des Mikroskops",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-011",
+   "passageId": "th-bio-seki-p008",
+   "topicCode": "2.1.1.2",
+   "title": "Herstellen von Frischpräparaten, Mikroskopieren von Frisch- und Dauerpräparaten",
+   "description": "Herstellen von Frischpräparaten, Mikroskopieren von Frisch- und Dauerpräparaten",
+   "sourceText": "Herstellen von Frischpräparaten, Mikroskopieren von Frisch- und Dauerpräparaten",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-012",
+   "passageId": "th-bio-seki-p008",
+   "topicCode": "2.1.1.2",
+   "title": "Auswerten von mikroskopischen Bildern",
+   "description": "Auswerten von mikroskopischen Bildern",
+   "sourceText": "Auswerten von mikroskopischen Bildern",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-013",
+   "passageId": "th-bio-seki-p008",
+   "topicCode": "2.1.1.2",
+   "title": "Anfertigen mikroskopischer Zeichnungen",
+   "description": "Anfertigen mikroskopischer Zeichnungen",
+   "sourceText": "Anfertigen mikroskopischer Zeichnungen",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-2-014",
+   "passageId": "th-bio-seki-p009",
+   "topicCode": "2.1.1.2",
+   "title": "ein Zellmodell anfertigen und an diesem Beispiel Möglichkeiten sowie Grenzen von Modellen aufzeigen",
+   "description": "ein Zellmodell anfertigen und an diesem Beispiel Möglichkeiten sowie Grenzen von Modellen aufzeigen",
+   "sourceText": "ein Zellmodell anfertigen und an diesem Beispiel Möglichkeiten sowie Grenzen von Modellen aufzeigen",
+   "sourceSpan": "S. 21, 2.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 21, 2.1.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-001",
+   "passageId": "th-bio-seki-p010",
+   "topicCode": "2.1.1.3",
+   "title": "das Hormonsystem als ein Informationssystem charakterisieren",
+   "description": "das Hormonsystem als ein Informationssystem charakterisieren",
+   "sourceText": "das Hormonsystem als ein Informationssystem charakterisieren",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-002",
+   "passageId": "th-bio-seki-p011",
+   "topicCode": "2.1.1.3",
+   "title": "Veränderung von Körperbau und Vorgängen im Körper durch Aktivitätsänderung von Hormondrüsen (Hypophyse, …",
+   "description": "Veränderung von Körperbau und Vorgängen im Körper durch Aktivitätsänderung von Hormondrüsen (Hypophyse, Hoden, Eierstöcke)",
+   "sourceText": "Veränderung von Körperbau und Vorgängen im Körper durch Aktivitätsänderung von Hormondrüsen (Hypophyse, Hoden, Eierstöcke)",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-003",
+   "passageId": "th-bio-seki-p011",
+   "topicCode": "2.1.1.3",
+   "title": "Ablauf des Menstruationszyklus",
+   "description": "Ablauf des Menstruationszyklus",
+   "sourceText": "Ablauf des Menstruationszyklus",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-004",
+   "passageId": "th-bio-seki-p010",
+   "topicCode": "2.1.1.3",
+   "title": "Grundzüge der vorgeburtlichen Entwicklung (Zygote, Embryo, Fetus) beschreiben",
+   "description": "Grundzüge der vorgeburtlichen Entwicklung (Zygote, Embryo, Fetus) beschreiben",
+   "sourceText": "Grundzüge der vorgeburtlichen Entwicklung (Zygote, Embryo, Fetus) beschreiben",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-005",
+   "passageId": "th-bio-seki-p010",
+   "topicCode": "2.1.1.3",
+   "title": "Maßnahmen zur Gesunderhaltung der Schwangeren sowie des ungeborenen Kindes ableiten",
+   "description": "Maßnahmen zur Gesunderhaltung der Schwangeren sowie des ungeborenen Kindes ableiten",
+   "sourceText": "Maßnahmen zur Gesunderhaltung der Schwangeren sowie des ungeborenen Kindes ableiten",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-006",
+   "passageId": "th-bio-seki-p010",
+   "topicCode": "2.1.1.3",
+   "title": "Sexualität als natürliches Verhalten kennzeichnen",
+   "description": "Sexualität als natürliches Verhalten kennzeichnen",
+   "sourceText": "Sexualität als natürliches Verhalten kennzeichnen",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-007",
+   "passageId": "th-bio-seki-p010",
+   "topicCode": "2.1.1.3",
+   "title": "Varianten des biologischen Geschlechts (männlich, weiblich, intergeschlechtlich), Geschlechtsidentitäten …",
+   "description": "Varianten des biologischen Geschlechts (männlich, weiblich, intergeschlechtlich), Geschlechtsidentitäten (z. B. cis, trans) und sexuelle Orientierungen (z. B. heterosexuell, homosexuell, bisexuell) erläutern",
+   "sourceText": "Varianten des biologischen Geschlechts (männlich, weiblich, intergeschlechtlich), Geschlechtsidentitäten (z. B. cis, trans) und sexuelle Orientierungen (z. B. heterosexuell, homosexuell, bisexuell) erläutern",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-008",
+   "passageId": "th-bio-seki-p010",
+   "topicCode": "2.1.1.3",
+   "title": "Möglichkeiten zur Schwangerschaftsverhütung beurteilen",
+   "description": "Möglichkeiten zur Schwangerschaftsverhütung beurteilen",
+   "sourceText": "Möglichkeiten zur Schwangerschaftsverhütung beurteilen",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-009",
+   "passageId": "th-bio-seki-p010",
+   "topicCode": "2.1.1.3",
+   "title": "Maßnahmen zur Prävention sexuell übertragbarer Krankheiten (z. B. Hepatitis-B, HPV) begründen",
+   "description": "Maßnahmen zur Prävention sexuell übertragbarer Krankheiten (z. B. Hepatitis-B, HPV) begründen",
+   "sourceText": "Maßnahmen zur Prävention sexuell übertragbarer Krankheiten (z. B. Hepatitis-B, HPV) begründen",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-010",
+   "passageId": "th-bio-seki-p012",
+   "topicCode": "2.1.1.3",
+   "title": "Sinneszellen adäquate Reize (z. B. Temperatur, Druck) zuordnen",
+   "description": "Sinneszellen adäquate Reize (z. B. Temperatur, Druck) zuordnen",
+   "sourceText": "Sinneszellen adäquate Reize (z. B. Temperatur, Druck) zuordnen",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-011",
+   "passageId": "th-bio-seki-p012",
+   "topicCode": "2.1.1.3",
+   "title": "Bau und Funktion eines Sinnesorgans (Auge oder Ohr) erläutern",
+   "description": "Bau und Funktion eines Sinnesorgans (Auge oder Ohr) erläutern",
+   "sourceText": "Bau und Funktion eines Sinnesorgans (Auge oder Ohr) erläutern",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-012",
+   "passageId": "th-bio-seki-p013",
+   "topicCode": "2.1.1.3",
+   "title": "die Reiz-Reaktions-Kette beschreiben: • Aufnahme von Reizen durch Sinneszellen • Informationsweiterleitung …",
+   "description": "die Reiz-Reaktions-Kette beschreiben: • Aufnahme von Reizen durch Sinneszellen • Informationsweiterleitung über sensorische Nerven • Informationsverarbeitung im Zentralnervensystem (Rückenmark, Gehirn) • Informationsweiterleitung über motorische Nerven • Reaktion am Effektor (z. B. Muskel)",
+   "sourceText": "die Reiz-Reaktions-Kette beschreiben: • Aufnahme von Reizen durch Sinneszellen • Informationsweiterleitung über sensorische Nerven • Informationsverarbeitung im Zentralnervensystem (Rückenmark, Gehirn) • Informationsweiterleitung über motorische Nerven • Reaktion am Effektor (z. B. Muskel)",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-013",
+   "passageId": "th-bio-seki-p012",
+   "topicCode": "2.1.1.3",
+   "title": "das zentrale und das periphere Nervensystem als Teile des Nervensystems kennzeichnen",
+   "description": "das zentrale und das periphere Nervensystem als Teile des Nervensystems kennzeichnen",
+   "sourceText": "das zentrale und das periphere Nervensystem als Teile des Nervensystems kennzeichnen",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-014",
+   "passageId": "th-bio-seki-p012",
+   "topicCode": "2.1.1.3",
+   "title": "den Bau einer Nervenzelle (Zellkörper, Dendriten, Axon und Endknöpfchen) beschreiben",
+   "description": "den Bau einer Nervenzelle (Zellkörper, Dendriten, Axon und Endknöpfchen) beschreiben",
+   "sourceText": "den Bau einer Nervenzelle (Zellkörper, Dendriten, Axon und Endknöpfchen) beschreiben",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-015",
+   "passageId": "th-bio-seki-p012",
+   "topicCode": "2.1.1.3",
+   "title": "die Funktion einer Nervenzelle nennen",
+   "description": "die Funktion einer Nervenzelle nennen",
+   "sourceText": "die Funktion einer Nervenzelle nennen",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-016",
+   "passageId": "th-bio-seki-p012",
+   "topicCode": "2.1.1.3",
+   "title": "Veränderungen (Verstärkung, Deaktivierung) von Nervenzellverbindungen als eine Grundlage für Lernprozesse …",
+   "description": "Veränderungen (Verstärkung, Deaktivierung) von Nervenzellverbindungen als eine Grundlage für Lernprozesse darstellen",
+   "sourceText": "Veränderungen (Verstärkung, Deaktivierung) von Nervenzellverbindungen als eine Grundlage für Lernprozesse darstellen",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-019",
+   "passageId": "th-bio-seki-p014",
+   "topicCode": "2.1.1.3",
+   "title": "die Zusammensetzung der Nahrung aus Nährstoffen (Kohlenhydrate, Fette, Proteine) und Ergänzungsstoffen (z. …",
+   "description": "die Zusammensetzung der Nahrung aus Nährstoffen (Kohlenhydrate, Fette, Proteine) und Ergänzungsstoffen (z. B. Vitamine, Mineralsalze, Wasser, Ballaststoffe) erläutern",
+   "sourceText": "die Zusammensetzung der Nahrung aus Nährstoffen (Kohlenhydrate, Fette, Proteine) und Ergänzungsstoffen (z. B. Vitamine, Mineralsalze, Wasser, Ballaststoffe) erläutern",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-020",
+   "passageId": "th-bio-seki-p014",
+   "topicCode": "2.1.1.3",
+   "title": "Verdauung als stufenweise enzymatische Umwandlung der unlöslichen Nährstoffe in ihre löslichen …",
+   "description": "Verdauung als stufenweise enzymatische Umwandlung der unlöslichen Nährstoffe in ihre löslichen Grundbausteine erläutern",
+   "sourceText": "Verdauung als stufenweise enzymatische Umwandlung der unlöslichen Nährstoffe in ihre löslichen Grundbausteine erläutern",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-021",
+   "passageId": "th-bio-seki-p014",
+   "topicCode": "2.1.1.3",
+   "title": "Resorption in das Blut und in die Lymphe beschreiben",
+   "description": "Resorption in das Blut und in die Lymphe beschreiben",
+   "sourceText": "Resorption in das Blut und in die Lymphe beschreiben",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-022",
+   "passageId": "th-bio-seki-p014",
+   "topicCode": "2.1.1.3",
+   "title": "die Regulierung des Blutzuckerspiegels erläutern (Regelkreis, Zusammenspiel von Insulin und Glukagon)",
+   "description": "die Regulierung des Blutzuckerspiegels erläutern (Regelkreis, Zusammenspiel von Insulin und Glukagon)",
+   "sourceText": "die Regulierung des Blutzuckerspiegels erläutern (Regelkreis, Zusammenspiel von Insulin und Glukagon)",
+   "sourceSpan": "S. 22, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 22, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-023",
+   "passageId": "th-bio-seki-p015",
+   "topicCode": "2.1.1.3",
+   "title": "bedarfsangepasste (z. B. bzgl. Alter, Aktivität) Ernährung",
+   "description": "bedarfsangepasste (z. B. bzgl. Alter, Aktivität) Ernährung",
+   "sourceText": "bedarfsangepasste (z. B. bzgl. Alter, Aktivität) Ernährung",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-024",
+   "passageId": "th-bio-seki-p015",
+   "topicCode": "2.1.1.3",
+   "title": "ballaststoffreiche Ernährung",
+   "description": "ballaststoffreiche Ernährung",
+   "sourceText": "ballaststoffreiche Ernährung",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-025",
+   "passageId": "th-bio-seki-p015",
+   "topicCode": "2.1.1.3",
+   "title": "Prävention essgestörten Verhaltens (an einem Beispiel)",
+   "description": "Prävention essgestörten Verhaltens (an einem Beispiel)",
+   "sourceText": "Prävention essgestörten Verhaltens (an einem Beispiel)",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-026",
+   "passageId": "th-bio-seki-p015",
+   "topicCode": "2.1.1.3",
+   "title": "Bewertung der Kennzeichnung von Lebensmitteln (z. B. Lebensmittelampel)",
+   "description": "Bewertung der Kennzeichnung von Lebensmitteln (z. B. Lebensmittelampel)",
+   "sourceText": "Bewertung der Kennzeichnung von Lebensmitteln (z. B. Lebensmittelampel)",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-027",
+   "passageId": "th-bio-seki-p016",
+   "topicCode": "2.1.1.3",
+   "title": "Bestandteile des Atmungssystems",
+   "description": "Bestandteile des Atmungssystems",
+   "sourceText": "Bestandteile des Atmungssystems",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-028",
+   "passageId": "th-bio-seki-p016",
+   "topicCode": "2.1.1.3",
+   "title": "Atembewegungen",
+   "description": "Atembewegungen",
+   "sourceText": "Atembewegungen",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-029",
+   "passageId": "th-bio-seki-p016",
+   "topicCode": "2.1.1.3",
+   "title": "Gasaustausch in der Lunge",
+   "description": "Gasaustausch in der Lunge",
+   "sourceText": "Gasaustausch in der Lunge",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-030",
+   "passageId": "th-bio-seki-p017",
+   "topicCode": "2.1.1.3",
+   "title": "die Wort- und Summengleichung der Zellatmung formulieren",
+   "description": "die Wort- und Summengleichung der Zellatmung formulieren",
+   "sourceText": "die Wort- und Summengleichung der Zellatmung formulieren",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-031",
+   "passageId": "th-bio-seki-p017",
+   "topicCode": "2.1.1.3",
+   "title": "die Bedeutung von Sauerstoff für die Energiefreisetzung erläutern",
+   "description": "die Bedeutung von Sauerstoff für die Energiefreisetzung erläutern",
+   "sourceText": "die Bedeutung von Sauerstoff für die Energiefreisetzung erläutern",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-032",
+   "passageId": "th-bio-seki-p018",
+   "topicCode": "2.1.1.3",
+   "title": "ausreichende Lüftung von Räumen",
+   "description": "ausreichende Lüftung von Räumen",
+   "sourceText": "ausreichende Lüftung von Räumen",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-033",
+   "passageId": "th-bio-seki-p018",
+   "topicCode": "2.1.1.3",
+   "title": "Reduzierung von Luftschadstoffen • Rauchverbot",
+   "description": "Reduzierung von Luftschadstoffen • Rauchverbot",
+   "sourceText": "Reduzierung von Luftschadstoffen • Rauchverbot",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-034",
+   "passageId": "th-bio-seki-p019",
+   "topicCode": "2.1.1.3",
+   "title": "Niere, Haut und Lunge als Ausscheidungsorgane charakterisieren",
+   "description": "Niere, Haut und Lunge als Ausscheidungsorgane charakterisieren",
+   "sourceText": "Niere, Haut und Lunge als Ausscheidungsorgane charakterisieren",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-035",
+   "passageId": "th-bio-seki-p020",
+   "topicCode": "2.1.1.3",
+   "title": "Bau und Funktion der Niere (Filtern des Blutes, Bilden des Harns)",
+   "description": "Bau und Funktion der Niere (Filtern des Blutes, Bilden des Harns)",
+   "sourceText": "Bau und Funktion der Niere (Filtern des Blutes, Bilden des Harns)",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-036",
+   "passageId": "th-bio-seki-p020",
+   "topicCode": "2.1.1.3",
+   "title": "Ableiten des Harns über Harnleiter, Harnblase, Harnröhre",
+   "description": "Ableiten des Harns über Harnleiter, Harnblase, Harnröhre",
+   "sourceText": "Ableiten des Harns über Harnleiter, Harnblase, Harnröhre",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-037",
+   "passageId": "th-bio-seki-p021",
+   "topicCode": "2.1.1.3",
+   "title": "Blutkreislauf (Lungen- und Körperkreislauf, Arterien, Venen, Kapillare)",
+   "description": "Blutkreislauf (Lungen- und Körperkreislauf, Arterien, Venen, Kapillare)",
+   "sourceText": "Blutkreislauf (Lungen- und Körperkreislauf, Arterien, Venen, Kapillare)",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-038",
+   "passageId": "th-bio-seki-p021",
+   "topicCode": "2.1.1.3",
+   "title": "• Herz • Blut (Bestandteile und Funktionen)",
+   "description": "• Herz • Blut (Bestandteile und Funktionen)",
+   "sourceText": "• Herz • Blut (Bestandteile und Funktionen)",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-039",
+   "passageId": "th-bio-seki-p022",
+   "topicCode": "2.1.1.3",
+   "title": "die Klassifikation der Blutgruppen nach dem AB0- und Rhesus-System erläutern und deren Bedeutung z. B. für …",
+   "description": "die Klassifikation der Blutgruppen nach dem AB0- und Rhesus-System erläutern und deren Bedeutung z. B. für Bluttransfusionen ableiten",
+   "sourceText": "die Klassifikation der Blutgruppen nach dem AB0- und Rhesus-System erläutern und deren Bedeutung z. B. für Bluttransfusionen ableiten",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-040",
+   "passageId": "th-bio-seki-p023",
+   "topicCode": "2.1.1.3",
+   "title": "regelmäßige sportliche Betätigung • ausgewogene Ernährung",
+   "description": "regelmäßige sportliche Betätigung • ausgewogene Ernährung",
+   "sourceText": "regelmäßige sportliche Betätigung • ausgewogene Ernährung",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-041",
+   "passageId": "th-bio-seki-p024",
+   "topicCode": "2.1.1.3",
+   "title": "Beispiele für Erreger und dadurch ausgelöste Krankheiten",
+   "description": "Beispiele für Erreger und dadurch ausgelöste Krankheiten",
+   "sourceText": "Beispiele für Erreger und dadurch ausgelöste Krankheiten",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-042",
+   "passageId": "th-bio-seki-p024",
+   "topicCode": "2.1.1.3",
+   "title": "Übertragungswege (z. B. Einatmen, Körperberührung, Geschlechtsverkehr)",
+   "description": "Übertragungswege (z. B. Einatmen, Körperberührung, Geschlechtsverkehr)",
+   "sourceText": "Übertragungswege (z. B. Einatmen, Körperberührung, Geschlechtsverkehr)",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-043",
+   "passageId": "th-bio-seki-p025",
+   "topicCode": "2.1.1.3",
+   "title": "Vorkommen (im Blut, im Gewebe, in den Schleimhäuten und Lymphknoten)",
+   "description": "Vorkommen (im Blut, im Gewebe, in den Schleimhäuten und Lymphknoten)",
+   "sourceText": "Vorkommen (im Blut, im Gewebe, in den Schleimhäuten und Lymphknoten)",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-044",
+   "passageId": "th-bio-seki-p025",
+   "topicCode": "2.1.1.3",
+   "title": "Aufnahme und Abbau von körperfremden Stoffen und abgestorbenen Zellen (unspezifisch)",
+   "description": "Aufnahme und Abbau von körperfremden Stoffen und abgestorbenen Zellen (unspezifisch)",
+   "sourceText": "Aufnahme und Abbau von körperfremden Stoffen und abgestorbenen Zellen (unspezifisch)",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-045",
+   "passageId": "th-bio-seki-p025",
+   "topicCode": "2.1.1.3",
+   "title": "Bildung von Antikörpern gegen Bakterien und Viren (spezifische Antigen-Antikörper-Reaktionen), Bildung von …",
+   "description": "Bildung von Antikörpern gegen Bakterien und Viren (spezifische Antigen-Antikörper-Reaktionen), Bildung von Gedächtniszellen, Immunität",
+   "sourceText": "Bildung von Antikörpern gegen Bakterien und Viren (spezifische Antigen-Antikörper-Reaktionen), Bildung von Gedächtniszellen, Immunität",
+   "sourceSpan": "S. 23, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 23, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-046",
+   "passageId": "th-bio-seki-p026",
+   "topicCode": "2.1.1.3",
+   "title": "Formen der Immunisierung (aktive und passive Immunisierung) erläutern",
+   "description": "Formen der Immunisierung (aktive und passive Immunisierung) erläutern",
+   "sourceText": "Formen der Immunisierung (aktive und passive Immunisierung) erläutern",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-047",
+   "passageId": "th-bio-seki-p026",
+   "topicCode": "2.1.1.3",
+   "title": "Maßnahmen zur Prävention von Infektionskrankheiten begründen (z. B. Hygiene, Impfungen)",
+   "description": "Maßnahmen zur Prävention von Infektionskrankheiten begründen (z. B. Hygiene, Impfungen)",
+   "sourceText": "Maßnahmen zur Prävention von Infektionskrankheiten begründen (z. B. Hygiene, Impfungen)",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-048",
+   "passageId": "th-bio-seki-p027",
+   "topicCode": "2.1.1.3",
+   "title": "den Menschen als Lebewesen charakterisieren (Merkmale des Lebens)",
+   "description": "den Menschen als Lebewesen charakterisieren (Merkmale des Lebens)",
+   "sourceText": "den Menschen als Lebewesen charakterisieren (Merkmale des Lebens)",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-049",
+   "passageId": "th-bio-seki-p027",
+   "topicCode": "2.1.1.3",
+   "title": "das Zusammenwirken von Verdauungs-, Atmungs-, Herz-Kreislauf- und Ausscheidungssystem erläutern",
+   "description": "das Zusammenwirken von Verdauungs-, Atmungs-, Herz-Kreislauf- und Ausscheidungssystem erläutern",
+   "sourceText": "das Zusammenwirken von Verdauungs-, Atmungs-, Herz-Kreislauf- und Ausscheidungssystem erläutern",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-050",
+   "passageId": "th-bio-seki-p027",
+   "topicCode": "2.1.1.3",
+   "title": "den Zusammenhang zwischen Ernährung und Zellatmung erläutern",
+   "description": "den Zusammenhang zwischen Ernährung und Zellatmung erläutern",
+   "sourceText": "den Zusammenhang zwischen Ernährung und Zellatmung erläutern",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-051",
+   "passageId": "th-bio-seki-p028",
+   "topicCode": "2.1.1.3",
+   "title": "Nachweis von Glucose und Proteinen in Nahrungsmitteln",
+   "description": "Nachweis von Glucose und Proteinen in Nahrungsmitteln",
+   "sourceText": "Nachweis von Glucose und Proteinen in Nahrungsmitteln",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-052",
+   "passageId": "th-bio-seki-p028",
+   "topicCode": "2.1.1.3",
+   "title": "Nachweis der enzymatischen Spaltung von Stärke",
+   "description": "Nachweis der enzymatischen Spaltung von Stärke",
+   "sourceText": "Nachweis der enzymatischen Spaltung von Stärke",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-053",
+   "passageId": "th-bio-seki-p028",
+   "topicCode": "2.1.1.3",
+   "title": "Nachweis von Kohlenstoffdioxid in der Ausatemluft",
+   "description": "Nachweis von Kohlenstoffdioxid in der Ausatemluft",
+   "sourceText": "Nachweis von Kohlenstoffdioxid in der Ausatemluft",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-054",
+   "passageId": "th-bio-seki-p028",
+   "topicCode": "2.1.1.3",
+   "title": "Modellexperiment zur Darstellung des Prinzips der Oberflächenvergrößerung",
+   "description": "Modellexperiment zur Darstellung des Prinzips der Oberflächenvergrößerung",
+   "sourceText": "Modellexperiment zur Darstellung des Prinzips der Oberflächenvergrößerung",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-1-1-3-055",
+   "passageId": "th-bio-seki-p028",
+   "topicCode": "2.1.1.3",
+   "title": "Pulsmessung und Messung der Atemfrequenz vor und nach körperlicher Betätigung",
+   "description": "Pulsmessung und Messung der Atemfrequenz vor und nach körperlicher Betätigung",
+   "sourceText": "Pulsmessung und Messung der Atemfrequenz vor und nach körperlicher Betätigung",
+   "sourceSpan": "S. 24, 2.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 24, 2.1.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:7/8"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-001",
+   "passageId": "th-bio-seki-p029",
+   "topicCode": "2.2.1.1",
+   "title": "den Organen einer Sprosspflanze ihre Funktionen zuordnen",
+   "description": "den Organen einer Sprosspflanze ihre Funktionen zuordnen",
+   "sourceText": "den Organen einer Sprosspflanze ihre Funktionen zuordnen",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-002",
+   "passageId": "th-bio-seki-p029",
+   "topicCode": "2.2.1.1",
+   "title": "die Aufnahme von Wasser und Kohlenstoffdioxid sowie den Transport von Stoffen in der Sprosspflanze …",
+   "description": "die Aufnahme von Wasser und Kohlenstoffdioxid sowie den Transport von Stoffen in der Sprosspflanze erklären (Diffusion, Osmose, Kapillarität, Transpirationssog)",
+   "sourceText": "die Aufnahme von Wasser und Kohlenstoffdioxid sowie den Transport von Stoffen in der Sprosspflanze erklären (Diffusion, Osmose, Kapillarität, Transpirationssog)",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-003",
+   "passageId": "th-bio-seki-p029",
+   "topicCode": "2.2.1.1",
+   "title": "den Zusammenhang von Struktur und Funktion eines Laubblattes erläutern",
+   "description": "den Zusammenhang von Struktur und Funktion eines Laubblattes erläutern",
+   "sourceText": "den Zusammenhang von Struktur und Funktion eines Laubblattes erläutern",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-004",
+   "passageId": "th-bio-seki-p030",
+   "topicCode": "2.2.1.1",
+   "title": "Chloroplast als Ort der Fotosynthese",
+   "description": "Chloroplast als Ort der Fotosynthese",
+   "sourceText": "Chloroplast als Ort der Fotosynthese",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-005",
+   "passageId": "th-bio-seki-p030",
+   "topicCode": "2.2.1.1",
+   "title": "Umwandlung von Lichtenergie unter Beteiligung von Chlorophyll in chemische Energie sowie von anorganischen …",
+   "description": "Umwandlung von Lichtenergie unter Beteiligung von Chlorophyll in chemische Energie sowie von anorganischen in organische Stoffe, Bildung von Sauerstoff als Nebenprodukt",
+   "sourceText": "Umwandlung von Lichtenergie unter Beteiligung von Chlorophyll in chemische Energie sowie von anorganischen in organische Stoffe, Bildung von Sauerstoff als Nebenprodukt",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-006",
+   "passageId": "th-bio-seki-p030",
+   "topicCode": "2.2.1.1",
+   "title": "Wort- und Summengleichung",
+   "description": "Wort- und Summengleichung",
+   "sourceText": "Wort- und Summengleichung",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-007",
+   "passageId": "th-bio-seki-p031",
+   "topicCode": "2.2.1.1",
+   "title": "Glucose als Ausgangsstoff für die Bildung weiterer Stoffe nennen, u. a. Stärke und Fette (als …",
+   "description": "Glucose als Ausgangsstoff für die Bildung weiterer Stoffe nennen, u. a. Stärke und Fette (als Speicherstoffe), Proteine (als Struktur- und Funktionsproteine)",
+   "sourceText": "Glucose als Ausgangsstoff für die Bildung weiterer Stoffe nennen, u. a. Stärke und Fette (als Speicherstoffe), Proteine (als Struktur- und Funktionsproteine)",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-008",
+   "passageId": "th-bio-seki-p031",
+   "topicCode": "2.2.1.1",
+   "title": "die Bedeutung von Mineralsalz-Ionen für den Aufbau von Stoffen an einem Beispiel erläutern",
+   "description": "die Bedeutung von Mineralsalz-Ionen für den Aufbau von Stoffen an einem Beispiel erläutern",
+   "sourceText": "die Bedeutung von Mineralsalz-Ionen für den Aufbau von Stoffen an einem Beispiel erläutern",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-009",
+   "passageId": "th-bio-seki-p031",
+   "topicCode": "2.2.1.1",
+   "title": "die Bedeutung der Fotosynthese für die Pflanze und für weitere Lebewesen erläutern",
+   "description": "die Bedeutung der Fotosynthese für die Pflanze und für weitere Lebewesen erläutern",
+   "sourceText": "die Bedeutung der Fotosynthese für die Pflanze und für weitere Lebewesen erläutern",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-010",
+   "passageId": "th-bio-seki-p032",
+   "topicCode": "2.2.1.1",
+   "title": "durch Licht • durch den Kohlenstoffdioxidgehalt der Luft bzw. durch Temperatur",
+   "description": "durch Licht • durch den Kohlenstoffdioxidgehalt der Luft bzw. durch Temperatur",
+   "sourceText": "durch Licht • durch den Kohlenstoffdioxidgehalt der Luft bzw. durch Temperatur",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-011",
+   "passageId": "th-bio-seki-p033",
+   "topicCode": "2.2.1.1",
+   "title": "zusätzliche Beleuchtung im Gewächshaus",
+   "description": "zusätzliche Beleuchtung im Gewächshaus",
+   "sourceText": "zusätzliche Beleuchtung im Gewächshaus",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-012",
+   "passageId": "th-bio-seki-p033",
+   "topicCode": "2.2.1.1",
+   "title": "Erhöhung des Kohlenstoffdioxidgehalts der Luft bzw. Gewährleistung einer optimalen Temperatur im Gewächshaus",
+   "description": "Erhöhung des Kohlenstoffdioxidgehalts der Luft bzw. Gewährleistung einer optimalen Temperatur im Gewächshaus",
+   "sourceText": "Erhöhung des Kohlenstoffdioxidgehalts der Luft bzw. Gewährleistung einer optimalen Temperatur im Gewächshaus",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-013",
+   "passageId": "th-bio-seki-p034",
+   "topicCode": "2.2.1.1",
+   "title": "Mitochondrien als Ort der Zellatmung",
+   "description": "Mitochondrien als Ort der Zellatmung",
+   "sourceText": "Mitochondrien als Ort der Zellatmung",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-014",
+   "passageId": "th-bio-seki-p034",
+   "topicCode": "2.2.1.1",
+   "title": "Umwandlung von chemischer Energie der Glucose in chemische Energie des ATP (universeller Energieträger) …",
+   "description": "Umwandlung von chemischer Energie der Glucose in chemische Energie des ATP (universeller Energieträger) und Wärme; Bedeutung für die Pflanze",
+   "sourceText": "Umwandlung von chemischer Energie der Glucose in chemische Energie des ATP (universeller Energieträger) und Wärme; Bedeutung für die Pflanze",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-015",
+   "passageId": "th-bio-seki-p034",
+   "topicCode": "2.2.1.1",
+   "title": "Wort- und Summengleichung",
+   "description": "Wort- und Summengleichung",
+   "sourceText": "Wort- und Summengleichung",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-016",
+   "passageId": "th-bio-seki-p035",
+   "topicCode": "2.2.1.1",
+   "title": "durch Temperatur • durch den Sauerstoffgehalt der Luft",
+   "description": "durch Temperatur • durch den Sauerstoffgehalt der Luft",
+   "sourceText": "durch Temperatur • durch den Sauerstoffgehalt der Luft",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-017",
+   "passageId": "th-bio-seki-p036",
+   "topicCode": "2.2.1.1",
+   "title": "Verringerung der Temperatur",
+   "description": "Verringerung der Temperatur",
+   "sourceText": "Verringerung der Temperatur",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-018",
+   "passageId": "th-bio-seki-p036",
+   "topicCode": "2.2.1.1",
+   "title": "Erhöhung des Kohlenstoffdioxidgehalts der Luft",
+   "description": "Erhöhung des Kohlenstoffdioxidgehalts der Luft",
+   "sourceText": "Erhöhung des Kohlenstoffdioxidgehalts der Luft",
+   "sourceSpan": "S. 26, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 26, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-019",
+   "passageId": "th-bio-seki-p037",
+   "topicCode": "2.2.1.1",
+   "title": "den Bau von Pilz-Zellen mit dem Bau tierischer und pflanzlicher Zellen vergleichen",
+   "description": "den Bau von Pilz-Zellen mit dem Bau tierischer und pflanzlicher Zellen vergleichen",
+   "sourceText": "den Bau von Pilz-Zellen mit dem Bau tierischer und pflanzlicher Zellen vergleichen",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-020",
+   "passageId": "th-bio-seki-p037",
+   "topicCode": "2.2.1.1",
+   "title": "den Bau vielzelliger Pilze am Beispiel der Hutpilze darstellen",
+   "description": "den Bau vielzelliger Pilze am Beispiel der Hutpilze darstellen",
+   "sourceText": "den Bau vielzelliger Pilze am Beispiel der Hutpilze darstellen",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-021",
+   "passageId": "th-bio-seki-p038",
+   "topicCode": "2.2.1.1",
+   "title": "Pilze als heterotrophe Organismen",
+   "description": "Pilze als heterotrophe Organismen",
+   "sourceText": "Pilze als heterotrophe Organismen",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-022",
+   "passageId": "th-bio-seki-p038",
+   "topicCode": "2.2.1.1",
+   "title": "Zellatmung und alkoholische Gärung am Beispiel der Bäckerhefe",
+   "description": "Zellatmung und alkoholische Gärung am Beispiel der Bäckerhefe",
+   "sourceText": "Zellatmung und alkoholische Gärung am Beispiel der Bäckerhefe",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-023",
+   "passageId": "th-bio-seki-p039",
+   "topicCode": "2.2.1.1",
+   "title": "Stoff- und Energiewechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren: • …",
+   "description": "Stoff- und Energiewechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren: • Assimilation - Autotrophie (Fotosynthese), Heterotrophie • Dissimilation - Zellatmung, Gärung",
+   "sourceText": "Stoff- und Energiewechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren: • Assimilation - Autotrophie (Fotosynthese), Heterotrophie • Dissimilation - Zellatmung, Gärung",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-024",
+   "passageId": "th-bio-seki-p039",
+   "topicCode": "2.2.1.1",
+   "title": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "description": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "sourceText": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-025",
+   "passageId": "th-bio-seki-p040",
+   "topicCode": "2.2.1.1",
+   "title": "Laubblattquerschnitt (DP)",
+   "description": "Laubblattquerschnitt (DP)",
+   "sourceText": "Laubblattquerschnitt (DP)",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-026",
+   "passageId": "th-bio-seki-p041",
+   "topicCode": "2.2.1.1",
+   "title": "Nachweis von Stärke, Glucose, Protein und Fett als pflanzliche Inhaltsstoffe",
+   "description": "Nachweis von Stärke, Glucose, Protein und Fett als pflanzliche Inhaltsstoffe",
+   "sourceText": "Nachweis von Stärke, Glucose, Protein und Fett als pflanzliche Inhaltsstoffe",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-1-027",
+   "passageId": "th-bio-seki-p041",
+   "topicCode": "2.2.1.1",
+   "title": "Nachweis von Kohlenstoffdioxid als ein Reaktionsprodukt der Pflanzenatmung oder Gärung",
+   "description": "Nachweis von Kohlenstoffdioxid als ein Reaktionsprodukt der Pflanzenatmung oder Gärung",
+   "sourceText": "Nachweis von Kohlenstoffdioxid als ein Reaktionsprodukt der Pflanzenatmung oder Gärung",
+   "sourceSpan": "S. 27, 2.2.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.1",
+   "courseLevel": "unspecified",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-001",
+   "passageId": "th-bio-seki-p042",
+   "topicCode": "2.2.1.2",
+   "title": "die Begriffe abiotische und biotische Umweltfaktoren definieren und Beispiele zuordnen",
+   "description": "die Begriffe abiotische und biotische Umweltfaktoren definieren und Beispiele zuordnen",
+   "sourceText": "die Begriffe abiotische und biotische Umweltfaktoren definieren und Beispiele zuordnen",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-002",
+   "passageId": "th-bio-seki-p042",
+   "topicCode": "2.2.1.2",
+   "title": "den ökologischen Toleranzbereich und die ökologische Potenz am Beispiel eines Umweltfaktors erläutern",
+   "description": "den ökologischen Toleranzbereich und die ökologische Potenz am Beispiel eines Umweltfaktors erläutern",
+   "sourceText": "den ökologischen Toleranzbereich und die ökologische Potenz am Beispiel eines Umweltfaktors erläutern",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-003",
+   "passageId": "th-bio-seki-p043",
+   "topicCode": "2.2.1.2",
+   "title": "Licht- und Schattenblätter",
+   "description": "Licht- und Schattenblätter",
+   "sourceText": "Licht- und Schattenblätter",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-004",
+   "passageId": "th-bio-seki-p043",
+   "topicCode": "2.2.1.2",
+   "title": "Feucht- und Trockenlufttiere",
+   "description": "Feucht- und Trockenlufttiere",
+   "sourceText": "Feucht- und Trockenlufttiere",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-005",
+   "passageId": "th-bio-seki-p044",
+   "topicCode": "2.2.1.2",
+   "title": "Räuber-Beute-Beziehung",
+   "description": "Räuber-Beute-Beziehung",
+   "sourceText": "Räuber-Beute-Beziehung",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-006",
+   "passageId": "th-bio-seki-p044",
+   "topicCode": "2.2.1.2",
+   "title": "Symbiose",
+   "description": "Symbiose",
+   "sourceText": "Symbiose",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-007",
+   "passageId": "th-bio-seki-p044",
+   "topicCode": "2.2.1.2",
+   "title": "Parasitismus",
+   "description": "Parasitismus",
+   "sourceText": "Parasitismus",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-008",
+   "passageId": "th-bio-seki-p045",
+   "topicCode": "2.2.1.2",
+   "title": "den Begriff Ökosystem als Einheit von Biotop und Biozönose definieren und Ökosysteme anhand von Merkmalen …",
+   "description": "den Begriff Ökosystem als Einheit von Biotop und Biozönose definieren und Ökosysteme anhand von Merkmalen charakterisieren",
+   "sourceText": "den Begriff Ökosystem als Einheit von Biotop und Biozönose definieren und Ökosysteme anhand von Merkmalen charakterisieren",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-009",
+   "passageId": "th-bio-seki-p046",
+   "topicCode": "2.2.1.2",
+   "title": "Ökosystem als offenes System",
+   "description": "Ökosystem als offenes System",
+   "sourceText": "Ökosystem als offenes System",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-010",
+   "passageId": "th-bio-seki-p046",
+   "topicCode": "2.2.1.2",
+   "title": "räumliche und zeitliche Struktur (Schichtung, Aspektfolge)",
+   "description": "räumliche und zeitliche Struktur (Schichtung, Aspektfolge)",
+   "sourceText": "räumliche und zeitliche Struktur (Schichtung, Aspektfolge)",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-011",
+   "passageId": "th-bio-seki-p046",
+   "topicCode": "2.2.1.2",
+   "title": "Stoffkreislauf und Energiefluss (Produzenten, Konsumenten, Destruenten)",
+   "description": "Stoffkreislauf und Energiefluss (Produzenten, Konsumenten, Destruenten)",
+   "sourceText": "Stoffkreislauf und Energiefluss (Produzenten, Konsumenten, Destruenten)",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-012",
+   "passageId": "th-bio-seki-p046",
+   "topicCode": "2.2.1.2",
+   "title": "relative Stabilität aufgrund der Fähigkeit zur Selbstregulation",
+   "description": "relative Stabilität aufgrund der Fähigkeit zur Selbstregulation",
+   "sourceText": "relative Stabilität aufgrund der Fähigkeit zur Selbstregulation",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-013",
+   "passageId": "th-bio-seki-p045",
+   "topicCode": "2.2.1.2",
+   "title": "Ökosysteme nach ausgewählten Kriterien einteilen",
+   "description": "Ökosysteme nach ausgewählten Kriterien einteilen",
+   "sourceText": "Ökosysteme nach ausgewählten Kriterien einteilen",
+   "sourceSpan": "S. 27, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 27, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-014",
+   "passageId": "th-bio-seki-p047",
+   "topicCode": "2.2.1.2",
+   "title": "die Beeinflussung der Stabilität von Ökosystemen durch Veränderung der Struktur- und Artenvielfalt (z. B. …",
+   "description": "die Beeinflussung der Stabilität von Ökosystemen durch Veränderung der Struktur- und Artenvielfalt (z. B. Monokultur, Renaturierung) begründen",
+   "sourceText": "die Beeinflussung der Stabilität von Ökosystemen durch Veränderung der Struktur- und Artenvielfalt (z. B. Monokultur, Renaturierung) begründen",
+   "sourceSpan": "S. 28, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-015",
+   "passageId": "th-bio-seki-p047",
+   "topicCode": "2.2.1.2",
+   "title": "das Prinzip der ökologischen Nachhaltigkeit erläutern",
+   "description": "das Prinzip der ökologischen Nachhaltigkeit erläutern",
+   "sourceText": "das Prinzip der ökologischen Nachhaltigkeit erläutern",
+   "sourceSpan": "S. 28, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-016",
+   "passageId": "th-bio-seki-p047",
+   "topicCode": "2.2.1.2",
+   "title": "ein naturnahes und ein wirtschaftlich intensiv genutztes Ökosystem hinsichtlich ökologischer und …",
+   "description": "ein naturnahes und ein wirtschaftlich intensiv genutztes Ökosystem hinsichtlich ökologischer und ökonomischer Aspekte vergleichen",
+   "sourceText": "ein naturnahes und ein wirtschaftlich intensiv genutztes Ökosystem hinsichtlich ökologischer und ökonomischer Aspekte vergleichen",
+   "sourceSpan": "S. 28, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-017",
+   "passageId": "th-bio-seki-p048",
+   "topicCode": "2.2.1.2",
+   "title": "Laubblattquerschnitte von Lichtblatt und Schattenblatt (DP)",
+   "description": "Laubblattquerschnitte von Lichtblatt und Schattenblatt (DP)",
+   "sourceText": "Laubblattquerschnitte von Lichtblatt und Schattenblatt (DP)",
+   "sourceSpan": "S. 28, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-018",
+   "passageId": "th-bio-seki-p049",
+   "topicCode": "2.2.1.2",
+   "title": "die Struktur eines Ökosystems darstellen",
+   "description": "die Struktur eines Ökosystems darstellen",
+   "sourceText": "die Struktur eines Ökosystems darstellen",
+   "sourceSpan": "S. 28, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-2-019",
+   "passageId": "th-bio-seki-p049",
+   "topicCode": "2.2.1.2",
+   "title": "die Artenkenntnisse erweitern und anwenden",
+   "description": "die Artenkenntnisse erweitern und anwenden",
+   "sourceText": "die Artenkenntnisse erweitern und anwenden",
+   "sourceSpan": "S. 28, 2.2.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.2",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-001",
+   "passageId": "th-bio-seki-p050",
+   "topicCode": "2.2.1.3",
+   "title": "Zellkern als Träger der Erbinformation bei Eukaryonten",
+   "description": "Zellkern als Träger der Erbinformation bei Eukaryonten",
+   "sourceText": "Zellkern als Träger der Erbinformation bei Eukaryonten",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-002",
+   "passageId": "th-bio-seki-p050",
+   "topicCode": "2.2.1.3",
+   "title": "Zustandsformen des Chromatins",
+   "description": "Zustandsformen des Chromatins",
+   "sourceText": "Zustandsformen des Chromatins",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-003",
+   "passageId": "th-bio-seki-p050",
+   "topicCode": "2.2.1.3",
+   "title": "Darstellung des Chromosomensatzes im Karyogramm am Beispiel des Menschen (Gonosomen und Autosomen homologe …",
+   "description": "Darstellung des Chromosomensatzes im Karyogramm am Beispiel des Menschen (Gonosomen und Autosomen homologe Chromosomen, haploid und diploid)",
+   "sourceText": "Darstellung des Chromosomensatzes im Karyogramm am Beispiel des Menschen (Gonosomen und Autosomen homologe Chromosomen, haploid und diploid)",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-004",
+   "passageId": "th-bio-seki-p051",
+   "topicCode": "2.2.1.3",
+   "title": "Bedeutung der Experimente von GRIFFITH und AVERY",
+   "description": "Bedeutung der Experimente von GRIFFITH und AVERY",
+   "sourceText": "Bedeutung der Experimente von GRIFFITH und AVERY",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-005",
+   "passageId": "th-bio-seki-p051",
+   "topicCode": "2.2.1.3",
+   "title": "Bau von DNA und RNA (Verwendung von Symbolen für die Bestandteile der Nukleotide)",
+   "description": "Bau von DNA und RNA (Verwendung von Symbolen für die Bestandteile der Nukleotide)",
+   "sourceText": "Bau von DNA und RNA (Verwendung von Symbolen für die Bestandteile der Nukleotide)",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-006",
+   "passageId": "th-bio-seki-p052",
+   "topicCode": "2.2.1.3",
+   "title": "semikonservative Replikation unter Anwendung des Prinzips der komplementären Basenpaarung",
+   "description": "semikonservative Replikation unter Anwendung des Prinzips der komplementären Basenpaarung",
+   "sourceText": "semikonservative Replikation unter Anwendung des Prinzips der komplementären Basenpaarung",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-007",
+   "passageId": "th-bio-seki-p052",
+   "topicCode": "2.2.1.3",
+   "title": "die Bedeutung von Fehlerkontrolle und Reparatur",
+   "description": "die Bedeutung von Fehlerkontrolle und Reparatur",
+   "sourceText": "die Bedeutung von Fehlerkontrolle und Reparatur",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-008",
+   "passageId": "th-bio-seki-p053",
+   "topicCode": "2.2.1.3",
+   "title": "Zellzyklus mit Mitose (Bildung genetisch identischer diploider Zellen)",
+   "description": "Zellzyklus mit Mitose (Bildung genetisch identischer diploider Zellen)",
+   "sourceText": "Zellzyklus mit Mitose (Bildung genetisch identischer diploider Zellen)",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-009",
+   "passageId": "th-bio-seki-p053",
+   "topicCode": "2.2.1.3",
+   "title": "Keimzellenbildung durch Meiose (Entstehung variabler haploider Zellen)",
+   "description": "Keimzellenbildung durch Meiose (Entstehung variabler haploider Zellen)",
+   "sourceText": "Keimzellenbildung durch Meiose (Entstehung variabler haploider Zellen)",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-010",
+   "passageId": "th-bio-seki-p054",
+   "topicCode": "2.2.1.3",
+   "title": "die Bedeutung der Weitergabe der genetischen Information erläutern • für Zellteilungen • für die Fortpflanzung",
+   "description": "die Bedeutung der Weitergabe der genetischen Information erläutern • für Zellteilungen • für die Fortpflanzung",
+   "sourceText": "die Bedeutung der Weitergabe der genetischen Information erläutern • für Zellteilungen • für die Fortpflanzung",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-011",
+   "passageId": "th-bio-seki-p055",
+   "topicCode": "2.2.1.3",
+   "title": "die Bedeutung der 1., 2. und 3. MENDELschen Regel erläutern",
+   "description": "die Bedeutung der 1., 2. und 3. MENDELschen Regel erläutern",
+   "sourceText": "die Bedeutung der 1., 2. und 3. MENDELschen Regel erläutern",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-012",
+   "passageId": "th-bio-seki-p055",
+   "topicCode": "2.2.1.3",
+   "title": "dominant-rezessive, intermediäre und kodominante Erbgänge",
+   "description": "dominant-rezessive, intermediäre und kodominante Erbgänge",
+   "sourceText": "dominant-rezessive, intermediäre und kodominante Erbgänge",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-013",
+   "passageId": "th-bio-seki-p055",
+   "topicCode": "2.2.1.3",
+   "title": "Kreuzungsschema zur Darstellung der relativen Häufigkeit von Allelkombinationen",
+   "description": "Kreuzungsschema zur Darstellung der relativen Häufigkeit von Allelkombinationen",
+   "sourceText": "Kreuzungsschema zur Darstellung der relativen Häufigkeit von Allelkombinationen",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-014",
+   "passageId": "th-bio-seki-p055",
+   "topicCode": "2.2.1.3",
+   "title": "Anwenden der Begriffe Genotyp, Phänotyp, Allel, Gen, Homo- und Heterozygotie sowie monohybride und …",
+   "description": "Anwenden der Begriffe Genotyp, Phänotyp, Allel, Gen, Homo- und Heterozygotie sowie monohybride und dihybride Erbgänge",
+   "sourceText": "Anwenden der Begriffe Genotyp, Phänotyp, Allel, Gen, Homo- und Heterozygotie sowie monohybride und dihybride Erbgänge",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-015",
+   "passageId": "th-bio-seki-p055",
+   "topicCode": "2.2.1.3",
+   "title": "Blutgruppenvererbung (AB0-System) und Vererbung des Geschlechts beim Menschen",
+   "description": "Blutgruppenvererbung (AB0-System) und Vererbung des Geschlechts beim Menschen",
+   "sourceText": "Blutgruppenvererbung (AB0-System) und Vererbung des Geschlechts beim Menschen",
+   "sourceSpan": "S. 28, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 28, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-016",
+   "passageId": "th-bio-seki-p056",
+   "topicCode": "2.2.1.3",
+   "title": "genetischer Code und dessen Eigenschaften",
+   "description": "genetischer Code und dessen Eigenschaften",
+   "sourceText": "genetischer Code und dessen Eigenschaften",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-017",
+   "passageId": "th-bio-seki-p056",
+   "topicCode": "2.2.1.3",
+   "title": "Proteinbiosynthese (Transkription, Translation unter Anwendung des Prinzips der komplementären Basenpaarung)",
+   "description": "Proteinbiosynthese (Transkription, Translation unter Anwendung des Prinzips der komplementären Basenpaarung)",
+   "sourceText": "Proteinbiosynthese (Transkription, Translation unter Anwendung des Prinzips der komplementären Basenpaarung)",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-018",
+   "passageId": "th-bio-seki-p057",
+   "topicCode": "2.2.1.3",
+   "title": "die Bedeutung von Proteinen (als Struktur- und Funktionsproteine) für die Ausbildung von Merkmalen erläutern",
+   "description": "die Bedeutung von Proteinen (als Struktur- und Funktionsproteine) für die Ausbildung von Merkmalen erläutern",
+   "sourceText": "die Bedeutung von Proteinen (als Struktur- und Funktionsproteine) für die Ausbildung von Merkmalen erläutern",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-019",
+   "passageId": "th-bio-seki-p058",
+   "topicCode": "2.2.1.3",
+   "title": "Rekombination",
+   "description": "Rekombination",
+   "sourceText": "Rekombination",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-020",
+   "passageId": "th-bio-seki-p058",
+   "topicCode": "2.2.1.3",
+   "title": "Mutation (Gen-, Chromosomen-, Genommutation; Ursachen, Folgen)",
+   "description": "Mutation (Gen-, Chromosomen-, Genommutation; Ursachen, Folgen)",
+   "sourceText": "Mutation (Gen-, Chromosomen-, Genommutation; Ursachen, Folgen)",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-021",
+   "passageId": "th-bio-seki-p059",
+   "topicCode": "2.2.1.3",
+   "title": "Modifikation als umweltbedingte Variabilität erläutern",
+   "description": "Modifikation als umweltbedingte Variabilität erläutern",
+   "sourceText": "Modifikation als umweltbedingte Variabilität erläutern",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-022",
+   "passageId": "th-bio-seki-p060",
+   "topicCode": "2.2.1.3",
+   "title": "Ursachen erblich bedingter Erkrankungen nennen und Symptome beschreiben sowie Erbgänge (Analyse von …",
+   "description": "Ursachen erblich bedingter Erkrankungen nennen und Symptome beschreiben sowie Erbgänge (Analyse von Familienstammbäumen) ableiten: • gonosomal (z. B. Rot-Grün-Sehschwäche, Hämophilie) • autosomal (z. B. Mukoviszidose, PKU)",
+   "sourceText": "Ursachen erblich bedingter Erkrankungen nennen und Symptome beschreiben sowie Erbgänge (Analyse von Familienstammbäumen) ableiten: • gonosomal (z. B. Rot-Grün-Sehschwäche, Hämophilie) • autosomal (z. B. Mukoviszidose, PKU)",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-023",
+   "passageId": "th-bio-seki-p060",
+   "topicCode": "2.2.1.3",
+   "title": "Trisomie 21 als Folge einer spontan auftretenden Mutation charakterisieren",
+   "description": "Trisomie 21 als Folge einer spontan auftretenden Mutation charakterisieren",
+   "sourceText": "Trisomie 21 als Folge einer spontan auftretenden Mutation charakterisieren",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-024",
+   "passageId": "th-bio-seki-p060",
+   "topicCode": "2.2.1.3",
+   "title": "eine Möglichkeit der Pränataldiagnostik erläutern und deren Bedeutung ableiten",
+   "description": "eine Möglichkeit der Pränataldiagnostik erläutern und deren Bedeutung ableiten",
+   "sourceText": "eine Möglichkeit der Pränataldiagnostik erläutern und deren Bedeutung ableiten",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-025",
+   "passageId": "th-bio-seki-p061",
+   "topicCode": "2.2.1.3",
+   "title": "die Bedeutung von Modellorganismen in der Genetik an einem Beispiel erläutern",
+   "description": "die Bedeutung von Modellorganismen in der Genetik an einem Beispiel erläutern",
+   "sourceText": "die Bedeutung von Modellorganismen in der Genetik an einem Beispiel erläutern",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-026",
+   "passageId": "th-bio-seki-p062",
+   "topicCode": "2.2.1.3",
+   "title": "das Prinzip eines gentechnischen Verfahrens erläutern: • Herstellung von Humaninsulin • Erzeugung von …",
+   "description": "das Prinzip eines gentechnischen Verfahrens erläutern: • Herstellung von Humaninsulin • Erzeugung von transgenem Mais",
+   "sourceText": "das Prinzip eines gentechnischen Verfahrens erläutern: • Herstellung von Humaninsulin • Erzeugung von transgenem Mais",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-027",
+   "passageId": "th-bio-seki-p061",
+   "topicCode": "2.2.1.3",
+   "title": "gentechnische Anwendungen bewerten",
+   "description": "gentechnische Anwendungen bewerten",
+   "sourceText": "gentechnische Anwendungen bewerten",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-028",
+   "passageId": "th-bio-seki-p063",
+   "topicCode": "2.2.1.3",
+   "title": "Riesenchromosomen (DP)",
+   "description": "Riesenchromosomen (DP)",
+   "sourceText": "Riesenchromosomen (DP)",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-3-029",
+   "passageId": "th-bio-seki-p063",
+   "topicCode": "2.2.1.3",
+   "title": "Mitosestadien (DP oder FP)",
+   "description": "Mitosestadien (DP oder FP)",
+   "sourceText": "Mitosestadien (DP oder FP)",
+   "sourceSpan": "S. 29, 2.2.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 29, 2.2.1.3",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-001",
+   "passageId": "th-bio-seki-p064",
+   "topicCode": "2.2.1.4",
+   "title": "Wirken von Mutation, Rekombination, Selektion, Gendrift und Isolation",
+   "description": "Wirken von Mutation, Rekombination, Selektion, Gendrift und Isolation",
+   "sourceText": "Wirken von Mutation, Rekombination, Selektion, Gendrift und Isolation",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-002",
+   "passageId": "th-bio-seki-p064",
+   "topicCode": "2.2.1.4",
+   "title": "Artbildung (populationsgenetischer Artbegriff) als Ergebnis der Veränderung des Genpools einer Population",
+   "description": "Artbildung (populationsgenetischer Artbegriff) als Ergebnis der Veränderung des Genpools einer Population",
+   "sourceText": "Artbildung (populationsgenetischer Artbegriff) als Ergebnis der Veränderung des Genpools einer Population",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-003",
+   "passageId": "th-bio-seki-p064",
+   "topicCode": "2.2.1.4",
+   "title": "Angepasstheit als Folge der Evolution",
+   "description": "Angepasstheit als Folge der Evolution",
+   "sourceText": "Angepasstheit als Folge der Evolution",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-004",
+   "passageId": "th-bio-seki-p065",
+   "topicCode": "2.2.1.4",
+   "title": "die Bedeutung der Theorie von Charles DARWIN für die wissenschaftliche Abstammungslehre erläutern",
+   "description": "die Bedeutung der Theorie von Charles DARWIN für die wissenschaftliche Abstammungslehre erläutern",
+   "sourceText": "die Bedeutung der Theorie von Charles DARWIN für die wissenschaftliche Abstammungslehre erläutern",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-005",
+   "passageId": "th-bio-seki-p066",
+   "topicCode": "2.2.1.4",
+   "title": "• Fossilien • anatomisch-morphologische Homologien, Abgrenzung zu Konvergenzen",
+   "description": "• Fossilien • anatomisch-morphologische Homologien, Abgrenzung zu Konvergenzen",
+   "sourceText": "• Fossilien • anatomisch-morphologische Homologien, Abgrenzung zu Konvergenzen",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-006",
+   "passageId": "th-bio-seki-p066",
+   "topicCode": "2.2.1.4",
+   "title": "Mosaikformen",
+   "description": "Mosaikformen",
+   "sourceText": "Mosaikformen",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-007",
+   "passageId": "th-bio-seki-p066",
+   "topicCode": "2.2.1.4",
+   "title": "Analyse von DNA fossiler Organismen und Vergleich mit der DNA rezenter Organismen (Archäogenetik)",
+   "description": "Analyse von DNA fossiler Organismen und Vergleich mit der DNA rezenter Organismen (Archäogenetik)",
+   "sourceText": "Analyse von DNA fossiler Organismen und Vergleich mit der DNA rezenter Organismen (Archäogenetik)",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-008",
+   "passageId": "th-bio-seki-p067",
+   "topicCode": "2.2.1.4",
+   "title": "die Entwicklung des modernen Menschen unter Berücksichtigung aktueller Forschungsergebnisse erläutern: • …",
+   "description": "die Entwicklung des modernen Menschen unter Berücksichtigung aktueller Forschungsergebnisse erläutern: • vereinfachtes Kladogramm der Hominiden",
+   "sourceText": "die Entwicklung des modernen Menschen unter Berücksichtigung aktueller Forschungsergebnisse erläutern: • vereinfachtes Kladogramm der Hominiden",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-009",
+   "passageId": "th-bio-seki-p067",
+   "topicCode": "2.2.1.4",
+   "title": "die Bedeutung von Belegen für eine Rekonstruktion der Hominisation",
+   "description": "die Bedeutung von Belegen für eine Rekonstruktion der Hominisation",
+   "sourceText": "die Bedeutung von Belegen für eine Rekonstruktion der Hominisation",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-010",
+   "passageId": "th-bio-seki-p068",
+   "topicCode": "2.2.1.4",
+   "title": "die kulturelle und soziale Evolution des Menschen an Beispielen erläutern",
+   "description": "die kulturelle und soziale Evolution des Menschen an Beispielen erläutern",
+   "sourceText": "die kulturelle und soziale Evolution des Menschen an Beispielen erläutern",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  },
+  {
+   "id": "th-2-2-1-4-011",
+   "passageId": "th-bio-seki-p068",
+   "topicCode": "2.2.1.4",
+   "title": "das Konzept „menschliche Rassen“ aus biologischer Sicht widerlegen",
+   "description": "das Konzept „menschliche Rassen“ aus biologischer Sicht widerlegen",
+   "sourceText": "das Konzept „menschliche Rassen“ aus biologischer Sicht widerlegen",
+   "sourceSpan": "S. 30, 2.2.1.4",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 30, 2.2.1.4",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekI",
+    "grade:9/10"
+   ]
+  }
+ ]
+}

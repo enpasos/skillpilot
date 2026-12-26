@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:7bc065824515001ae1a470ee6a135b7442389705a0dd95617de33c2d84cabb1f
+Edition: sha256:af59f4e73ee7d4a2136cb665630cac867528cd9968f79409c568717b032a0c96
 
 Real tasks compared (IQB pool):
 - "Maniok – eine giftige Nutzpflanze", 2025, advanced, part 3 (reason from enzyme activity to a difference in product content).

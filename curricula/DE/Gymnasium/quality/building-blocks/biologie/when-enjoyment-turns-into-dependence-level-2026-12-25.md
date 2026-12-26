@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:7c0ea07d4f20814185646357d0fb17491b1161b7645debd0db8e6e54ada851cd
+Edition: sha256:e6c17f609f5aa1c633ca38d7760346d3a623e5cfaf16aa0569222b1c093f647e
 
 Real tasks compared (MSA Bildungsstandards Biologie 2004, grades 5–10 reference):
 - 5. Blauer Dunst, 2004, MSA, the poster task (addiction prevention from information).

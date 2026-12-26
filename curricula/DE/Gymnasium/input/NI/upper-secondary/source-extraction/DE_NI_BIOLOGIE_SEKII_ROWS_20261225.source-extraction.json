@@ -1,0 +1,2451 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-NI-BIOLOGIE-SEKII-ROWS-20261225",
+ "title": "DE-NI - Biologie Oberstufe (Niedersachsen, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "aad47847-7a2d-5db5-88df-717aae59a1cd",
+ "jurisdiction": "DE-NI",
+ "subject": "Biologie",
+ "stage": "SekII",
+ "sourceDocument": {
+  "key": "NI-SekII",
+  "title": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie",
+  "official": true,
+  "url": "https://cuvo.nibis.de/index.php?p=download&upload=359",
+  "role": "binding-core",
+  "path": "curricula/DE/Gymnasium/input/NI/biologie-20261225/20220801_KC_Biologie.pdf",
+  "sha256": "40b9e791d77d8fc16c5fc5f12163c92f9030a9754d49f606b337f0ae80a64b08",
+  "edition": "2022"
+ },
+ "sourceDocuments": [
+  {
+   "key": "NI-SekII",
+   "title": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie",
+   "official": true,
+   "url": "https://cuvo.nibis.de/index.php?p=download&upload=359",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/NI/biologie-20261225/20220801_KC_Biologie.pdf",
+   "sha256": "40b9e791d77d8fc16c5fc5f12163c92f9030a9754d49f606b337f0ae80a64b08",
+   "edition": "2022"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "EP 1.1",
+  "EP 1.2",
+  "EP 2.1",
+  "EP 2.2",
+  "QP 1.1",
+  "QP 1.2",
+  "QP 1.3",
+  "QP 1.4",
+  "QP 1.5",
+  "QP 2.1",
+  "QP 2.2",
+  "QP 2.3",
+  "QP 2.4",
+  "QP 2.5",
+  "QP 2.6",
+  "QP 2.7",
+  "QP 2.8",
+  "QP 3.1",
+  "QP 3.2",
+  "QP 3.3",
+  "QP 3.4",
+  "QP 4.1",
+  "QP 4.2",
+  "QP 4.3"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "127 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "24/24 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "127 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-NI/upper-secondary/ni_biology_sekii_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "127/127; davon 7 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "Biologie der Zelle: Biomembranen grenzen Zellkompartimente ab und ermöglichen Stofftransport",
+   "text": "stellen die Struktur einer Pflanze auf Organ-, Gewebe- und Zellebene dar.\nstellen pflanzliche Gewebepräparate her, untersuchen sie lichtmikroskopisch und zeichnen einen geeigneten Zellverband.\nnutzen Skizzen zur Darstellung der Struktur der pflanzlichen Zelle mit Zellwand, Zellmembran, Vakuole, Zellkern, Chloroplasten, Zellplasma auch im Vergleich zur Tierzelle und unter Berücksichtigung von Größenrelationen.\nerläutern Diffusion und Osmose.\nuntersuchen Plasmolyse und Deplasmolyse mikroskopisch.\nstellen Befunde zur Plasmolyse und Deplasmolyse unter Beachtung von Stoff- und Teilchenebene dar.\nbeschreiben die Struktur und die daraus resultierenden unpolaren und polaren Eigenschaften von Lipiden und Phospholipiden\nerläutern die Struktur der Biomembran mit dem Fluid-Mosaik-Modell.\nplanen ein hypothesengeleitetes Experiment zum indirekten Nachweis von Lipiden und Proteinen als Bestandteile der Biomembran, führen dieses unter Berücksichtigung des Variablengefüges durch, protokollieren die Ergebnisse und werten sie aus.\nerklären Kompartimentierung durch Biomembranen funktional.\nerläutern passiven und aktiven Transport durch Biomembranen.\nerklären Energieübertragung durch ATP funktional."
+  },
+  {
+   "id": "ni-bio-sekii-p002",
+   "topicCode": "EP 1.2",
+   "title": "Biologie der Zelle: Enzyme steuern Lebensvorgänge in Zellen",
+   "text": "beschreiben die räumliche Struktur von Proteinen am Beispiel eines Enzyms.\nstellen Substrat-, Wirkungsspezifität und kompetitive Hemmung bei Enzymen auf Basis des Schlüssel-Schloss-Prinzips modellhaft dar.\nstellen die Funktion von Enzymen als Biokatalysatoren mithilfe von Energiediagrammen dar.\nerläutern die Abhängigkeit der Enzymaktivität von Temperatur, pH-Wert und Substratkonzentration.\nentwickeln Fragestellungen zur Abhängigkeit der Enzymaktivität, planen ein hypothesengeleitetes Experiment unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie auch unter Berücksichtigung von Fehlerquellen aus, widerlegen oder stützen Hypothesen und reflektieren die Grenzen der Aussagekraft der eigenen experimentellen Daten.\npräsentieren ihre Lern- und Arbeitsergebnisse sachgerecht."
+  },
+  {
+   "id": "ni-bio-sekii-p003",
+   "topicCode": "EP 2.1",
+   "title": "Zelluläre und molekulare Vorgänge der Immunabwehr: Bei Immunreaktionen kommunizieren Zellen über Moleküle",
+   "text": "erläutern Phagozytose von Viren und Antigenpräsentation auf MHC-II-Komplexen von Makrophagen sowie die nachfolgende Produktion spezifischer Antikörper in Plasmazellen nach B-Zellaktivierung durch T-Helferzellen als Immunantwort auf eine virale Infektion.\nstellen den Vorgang des Membranflusses modellhaft dar.\nstellen die zellulären und molekularen Vorgänge der Immunabwehr bei einer Virusinfektion unter Berücksichtigung des Schlüssel-Schloss-Prinzips grafisch dar.\nerläutern Antigenpräsentation auf MHC-I-Komplexen einer Wirtszelle und nachfolgende Apoptose durch Enzyme aus zytotoxischen T-Zellen als Immunanwort auf eine virale Infektion.\nbeschreiben Zelldifferenzierung am Beispiel von B- und T-Lymphozyten."
+  },
+  {
+   "id": "ni-bio-sekii-p004",
+   "topicCode": "EP 2.2",
+   "title": "Zelluläre und molekulare Vorgänge der Immunabwehr: Der Kontakt mit spezifischen Antigenen führt zu Immunität",
+   "text": "erläutern die Informationsspeicherung bei der Bildung von B-Gedächtniszellen nach erfolgter Immunreaktion sowie deren Funktion bei erneuten Infektionen.\nleiten das Phänomen der erworbenen Immunität aus Daten zur Antikörperkonzentration bei primärer und sekundärer Immunantwort im Blut ab.\nbeurteilen impfkritische Aussagen und argumentieren dabei wissenschaftlich.\nbewerten eine Impfpflicht als präventive Maßnahme unter Berücksichtigung deskriptiver und normativer Aussagen, bilden sich kriteriengeleitet Meinungen, treffen Entscheidungen und reflektieren Entscheidungsprozesse."
+  },
+  {
+   "id": "ni-bio-sekii-p005",
+   "topicCode": "QP 1.1",
+   "title": "Leben und Energie: Energienutzung ermöglicht die Aufrechterhaltung von Lebensprozessen",
+   "text": "erläutern Energieübertragung auf molekularer Ebene durch das ATP/ADP-System.\nnutzen eine geeignete Darstellungsform für das Prinzip der energetischen Kopplung.\nerläutern die Abgabe von Wärme bei der Nutzung von Energie als Energieentwertung.\nunterscheiden bei der Thermogenese zwischen kausalen und funktionalen Erklärungen."
+  },
+  {
+   "id": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "Leben und Energie: Die Oxidation von Nährstoffen stellt Energie in Zellen bereit",
+   "text": "beschreiben Redoxreaktionen als Elektronenübertragungen.\nführen ein Experiment zur modellhaften Veranschaulichung von Redoxreaktionen bei Stoffwechselreaktionen durch.\nerläutern die Bildung von CO2, ATP sowie NADH + H+ und FADH2 beim oxidativen Abbau von Glucose.\nwerten Befunde zur Wirkung der Phosphofructokinase im Hinblick auf das Prinzip der Rückkopplung aus.\nstellen die Stoff- und Energiebilanz der vier Teilschritte der Zellatmung strukturiert dar.\nerläutern die Synthese von ATP anhand des chemiosmotischen Modells sowie die Bildung von Wasser bei der Atmungskette.\ndiskutieren Möglichkeiten und Grenzen des energetischen Modells der Atmungskette.\nskizzieren die Struktur des Mitochondriums unter Berücksichtigung von Kompartimentierung und Oberflächenvergrößerung."
+  },
+  {
+   "id": "ni-bio-sekii-p007",
+   "topicCode": "QP 1.3",
+   "title": "Leben und Energie: Gärung stellt Energie unter anaeroben Bedingungen bereit",
+   "text": "erläutern die ATP-Synthese beim Glucoseabbau unter anaeroben Bedingungen bei Milchsäuregärung und alkoholischer Gärung.\nplanen ein hypothesengeleitetes Experiment zur alkoholischen Gärung unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie aus und widerlegen oder stützen Hypothesen.\nerklären die Regeneration des NAD+ bei der Gärung als Angepasstheit an anaerobe Bedingungen funktional.\nerläutern die Abhängigkeit der Gärung von Temperatur und Substratkonzentration auf Enzymebene."
+  },
+  {
+   "id": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "Leben und Energie: Fotoautotrophe Lebewesen stellen energetisch nutzbare Stoffe her",
+   "text": "beschreiben die Absorption von Licht verschiedener Wellenlängen durch Blattpigmente.\nführen eine Dünnschichtchromatografie zur Trennung von Fotosynthesepigmenten durch und werten das Chromatogramm aus.\nleiten das Wirkungsspektrum aus den Absorptionsspektren verschiedener Pigmente ab.\nerläutern die ATP-Synthese der Primärreaktionen der Fotosynthese anhand des chemiosmotischen Modells.\nskizzieren die Struktur eines Chloroplasten unter Berücksichtigung der Kompartimentierung.\nbeschreiben energetische Anregung der Elektronen in Lichtsammelkomplexen von Fotosystemen.\nplanen ein Experiment zur Funktion von Chlorophyll als lichtsensibles Redoxpigment unter Berücksichtigung des Variablengefüges, nehmen Daten auf und werten sie unter Berücksichtigung von Redoxpotenzialen aus.\nstellen das energetische Modell der Primärreaktionen schematisch dar.\nerläutern Fixierungs-, Reduktions- und Regenerationsphase als Teilschritte der Sekundärreaktionen.\nleiten anhand vorliegender Daten aus einer Tracer-Untersuchung Teilschritte von Stoffwechselwegen ab.\nstellen den Zusammenhang zwischen Primär- und Sekundärreaktionen auf stofflicher und energetischer Ebene schematisch dar.\nerläutern die Abhängigkeiten der Fotosyntheserate von Lichtintensität, Temperatur und Kohlenstoffdioxidkonzentration.\nentwickeln Fragestellungen mit Bezug auf Abhängigkeit der Fotosynthese-Rate von einem ausgewählten abiotischen Faktor, planen ein hypothesengeleitetes Experiment unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie auch unter Berücksichtigung von Fehlerquellen aus, widerlegen oder stützen Hypothesen und reflektieren die Grenzen der Aussagekraft der eigenen experimentellen Daten.\npräsentieren ihre Lern- und Arbeitsergebnisse sachgerecht."
+  },
+  {
+   "id": "ni-bio-sekii-p009",
+   "topicCode": "QP 1.5",
+   "title": "Leben und Energie: Laubblätter grüner Pflanzen zeigen spezifische strukturelle und funktionale Angepasstheiten",
+   "text": "beschreiben die Struktur eines bifazialen Laubblatts.\nmikroskopieren und zeichnen den selbstständig angefertigten Blattquerschnitt eines bifazialen Laubblatts.\nerklären Modifikationen bei Sonnen- und Schattenblättern funktional.\nerläutern Struktur-Funktionsbeziehungen bei meso- und xerophytischen Laubblättern.\nwerten Daten zu unterschiedlichen Fotosyntheseraten in C3- und C4-Pflanzen im Hinblick auf Angepasstheiten aus."
+  },
+  {
+   "id": "ni-bio-sekii-p010",
+   "topicCode": "QP 2.1",
+   "title": "Vielfalt des Lebens: Durch spezifische Basenabfolgen in der DNA werden Informationen für die Struktur von Proteinen gespeichert und über die Proteinbiosynthese exprimiert",
+   "text": "beschreiben die molekulare Struktur der DNA und erläutern die komplementäre Basenpaarung durch Wasserstoffbrücken.\nleiten aus Daten die Vervielfältigung von genetisch gespeicherter Information durch semikonservative Replikation ab.\nerläutern Transkription und Translation als Realisierung von genetisch gespeicherten Informationen.\nerklären Proteinvielfalt durch alternatives Spleißen in der eukaryotischen Proteinbiosynthese funktional."
+  },
+  {
+   "id": "ni-bio-sekii-p011",
+   "topicCode": "QP 2.2",
+   "title": "Vielfalt des Lebens: Die Steuerung der Genexpression führt zur Bildung spezifischer Proteine",
+   "text": "erläutern die Steuerung der Genexpression durch Hormone als Transkriptionsfaktoren.\nleiten aus umweltbedingten Methylierungsmustern der DNA ab, dass Genexpression über Methylierung gesteuert wird.\nerklären Genexpression durch Histonmodifikation proximat.\nerläutern RNA-Interferenz als Mechanismus zur Hemmung der Genexpression."
+  },
+  {
+   "id": "ni-bio-sekii-p012",
+   "topicCode": "QP 2.3",
+   "title": "Vielfalt des Lebens: Mutationen in den Basensequenzen der DNA können zu hereditären Erkrankungen führen. Gentechnische Verfahren werden zur Diagnose und Behandlung genetisch bedingter Erkrankungen genutzt",
+   "text": "erläutern Genmutationen und ihre Auswirkungen auf Zell-, Organ- und Organismus-Ebene.\nleiten aus Familienstammbäumen die Wahrscheinlichkeit des Auftretens hereditärer Erkrankungen ab.\nbewerten bioethische Aspekte eines Gentests in der genetischen Beratung auch unter Unterscheidung deskriptiver und normativer Aussagen, bilden sich kriteriengeleitet Meinungen, treffen Entscheidungen und reflektieren Entscheidungen.\nbeschreiben ein gentherapeutisches Verfahren zum Austausch von DNA-Sequenzen."
+  },
+  {
+   "id": "ni-bio-sekii-p013",
+   "topicCode": "QP 2.4",
+   "title": "Vielfalt des Lebens: Der fehlgesteuerte Zellzyklus kann zur Bildung von Krebszellen führen",
+   "text": "beschreiben die Entstehung von Krebs als unkontrollierte Teilungen und Wachstum von Zellen.\nwerten Forschungsbefunde zur Beeinflussung des Zellzyklus durch mutierte oder epigenetisch modifizierte Onkogene und Anti-Onkogene beziehungsweise ihrer Genprodukte aus.\nrecherchieren zu einem Verfahren der personalisierten Krebsmedizin und wählen passende Quellen aus."
+  },
+  {
+   "id": "ni-bio-sekii-p014",
+   "topicCode": "QP 2.5",
+   "title": "Vielfalt des Lebens: Abgestufte Ähnlichkeiten von Organismen dienen als Belege für die Rekonstruktion der gemeinsamen Abstammung",
+   "text": "erläutern die molekularen Vorgänge bei PCR und Gelelektrophorese.\ndeuten Aminosäure- und DNA-Sequenzen als molekularbiologische Homologien für phylogenetische Verwandtschaft.\nerstellen und interpretieren Stammbäume auf der Grundlage von ursprünglichen und abgeleiteten Merkmalen zur Darstellung von phylogenetischer Verwandtschaft."
+  },
+  {
+   "id": "ni-bio-sekii-p015",
+   "topicCode": "QP 2.6",
+   "title": "Vielfalt des Lebens: Genetische Variabilität innerhalb von Populationen ändert sich von Generation zu Generation. Evolution führt über die Bildung neuer Arten zu Biodiversität",
+   "text": "erläutern das Zusammenwirken von Rekombination, Mutation, genetischer Variabilität und phänotypischer Variation, reproduktive Fitness, Isolation und Drift bei Selektion und Artbildung.\nsimulieren evolutive Prozesse und diskutieren Möglichkeiten und Grenzen des Modells.\ngrenzen die synthetische Evolutionstheorie von nichtwissenschaftlichen Vorstellungen ab.\nerklären Koevolution ultimat und vermeiden dabei finale Begründungen.\nbeschreiben den populationsgenetischen Artbegriff."
+  },
+  {
+   "id": "ni-bio-sekii-p016",
+   "topicCode": "QP 2.7",
+   "title": "Vielfalt des Lebens: Das Verhalten eines Individuums beeinflusst seine Überlebenswahrscheinlichkeit und reproduktive Fitness",
+   "text": "analysieren Kosten und Nutzen von Verhaltensweisen hinsichtlich ihrer Konsequenzen für die reproduktive Fitness.\nerklären Verhaltensweisen aus ultimater und proximater Sicht und vermeiden finale Aussagen.\nerläutern exogene und endogene Ursachen für das Sozialverhalten von Primaten.\nbeobachten und dokumentieren geschlechtsspezifische Verhaltensweisen von Primaten und leiten deren adaptiven Wert ab.\nerklären Maximierung der reproduktiven Fitness anhand von Paarungssystemen bei Primaten funktional."
+  },
+  {
+   "id": "ni-bio-sekii-p017",
+   "topicCode": "QP 2.8",
+   "title": "Vielfalt des Lebens: Biologische und kulturelle Evolution führten zum Auftreten des rezenten Menschen",
+   "text": "vergleichen Hypothesen zum evolutiven Ursprung und zur Ausbreitung des rezenten Menschen.\nrekonstruieren einen Stammbaum der menschlichen Evolution auf Basis ausgewählter morphologischer Merkmale.\nprüfen Fossilfunde hinsichtlich ihrer Aussagekraft bei der Rekonstruktion von phylogenetischer Verwandtschaft des Menschen.\nbeurteilen den Einfluss der kulturellen Evolution anhand von Sprach- und Werkzeuggebrauch auf die menschliche Evolution."
+  },
+  {
+   "id": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "Lebewesen in ihrer Umwelt: Wechselbeziehungen zwischen Organismen und Lebensraum bilden Ökosysteme. Biodiversität dient der Beschreibung des Zustands von Ökosystemen",
+   "text": "erläutern das Ökosystem als Beziehungsgefüge zwischen Biotop und Biozönose unter Einbeziehung der spezifischen biotischen und abiotischen Faktoren.\nwenden labor- und freilandbiologische Geräte und Techniken zur qualitativen und quantitativen Erfassung von Arten in einem Areal sachgerecht an.\ninterpretieren die Ergebnisse freilandbiologischer Untersuchungen und leiten Aussagen zur Biodiversität ab.\nvergleichen unter Bezug auf biotische und abiotische Faktoren physiologische und ökologische Potenz.\nplanen ein Experiment zur Toleranz von Organismen gegenüber einem ausgewählten abiotischen Faktor und führen es unter Berücksichtigung des Variablengefüges durch, nehmen quantitative Daten auf und werten sie aus.\npräsentieren die erhobenen Daten zur Toleranz von Organismen gegenüber einem abiotischen Faktor mithilfe einer geeigneten Darstellungsform.\nerläutern inter- und intraspezifische Konkurrenz, Räuber-Beute-Beziehung, Parasitismus und Symbiose als Wechselbeziehungen zwischen Organismen an konkreten Beispielen.\nwerten Ökogramme im Hinblick auf interspezifische Konkurrenz aus.\nstellen die ökologische Nische als Beziehungsgefüge zwischen einer Art und ihrer Umwelt mithilfe einer geeigneten Darstellungsform dar."
+  },
+  {
+   "id": "ni-bio-sekii-p019",
+   "topicCode": "QP 3.2",
+   "title": "Lebewesen in ihrer Umwelt: Die Rückwirkungen zwischen Individuenanzahl und Umweltbedingungen regulieren das Populationswachstum in Ökosystemen",
+   "text": "erläutern exponentielle und logistische Entwicklungen von Populationen vor dem Hintergrund von Regulation in Ökosystemen.\nerklären r- und K-Fortpflanzungsstrategien funktional."
+  },
+  {
+   "id": "ni-bio-sekii-p020",
+   "topicCode": "QP 3.3",
+   "title": "Lebewesen in ihrer Umwelt: Die Wechselwirkungen in Ökosystemen lassen sich mithilfe von Stoff- und Energieflüssen beschreiben",
+   "text": "erläutern Biomassetransfer und Energienutzung in Nahrungsketten und -netzen.\nwählen Daten zu einer hormonartig wirkenden Substanz in einer Nahrungskette aus und erschließen dazu Informationen aus Quellen mit verschiedenen, auch komplexen Darstellungsformen.\nerläutern Stoffflüsse in Ökosystemen der Biosphäre anhand des Kohlenstoffkreislaufs.\ndiskutieren evidenzbasiert zu den Auswirkungen des anthropogenen Treibhauseffekts auf den Stofffluss in einer Nahrungskette.\nentwickeln auf Basis des ökologischen Fußabdrucks Handlungsoptionen in alltagsrelevanten Entscheidungssituationen zur Kohlenstoffdioxidbilanz und wägen sie ab.\nerläutern mikrobielle Stickstoff-Fixierung, Nitrifikation, Denitrifikation und Ammonifikation durch Mikroorganismen als Chemosynthese.\nstellen einen Stickstoffkreislauf auf molekularer Ebene unter Berücksichtigung von Produzenten, Konsumenten und Destruenten schematisch dar."
+  },
+  {
+   "id": "ni-bio-sekii-p021",
+   "topicCode": "QP 3.4",
+   "title": "Lebewesen in ihrer Umwelt: Die anthropogene Nutzung verändert die Stabilität von Ökosystemen. Eine nachhaltige Nutzung von Ressourcen kann unter Berücksichtigung der Regenerationsfähigkeit von Ökosystemen erreicht werden",
+   "text": "erläutern die Nutzung von Ressourcen im Sinne einer nachhaltigen Entwicklung unter Berücksichtigung von Biodiversität.\nreflektieren kurz- und langfristige sowie lokale und globale Folgen einer Erhaltungs- und Renaturierungsmaßnahme und bewerten deren Auswirkungen im Hinblick auf Nachhaltigkeit aus ökologischer, ökonomischer und sozialer Perspektive."
+  },
+  {
+   "id": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "Informationsverarbeitung in Lebewesen: Reize lösen in Sinneszellen Erregung aus. Nervenzellen übertragen elektrisch und chemisch codierte Information",
+   "text": "erläutern die Entstehung und Aufrechterhaltung des Ruhepotenzials auch unter Berücksichtigung des Prinzips des Fließgleichgewichts\nsowie den Ablauf des Aktionspotenzials.\nleiten aus Potenzialmessungen Ionenströme an Axonen ab.\nskizzieren die Struktur eines Neurons schematisch.\nerläutern die Codierung von Information bei der Übertragung von Erregung zwischen Nervenzellen sowie Nerven- und Muskelzellen an cholinergen Synapsen.\nsimulieren kontinuierliche und saltatorische Erregungsleitung am Axon und diskutieren Möglichkeiten und Grenzen des Modells.\nrecherchieren zu neuronalen Störungen durch Stoffeinwirkungen an Synapsen und wählen passende Quellen aus.\nbeschreiben die molekularen Vorgänge an einer hemmenden Synapse.\ninterpretieren Daten zur neuronalen Verrechnung, indem sie aus ihnen räumliche und zeitliche Summation ableiten.\nerläutern die Bildung von Rezeptorpotenzialen an primären sowie sekundären Sinneszellen als Folge von Signaltransduktion."
+  },
+  {
+   "id": "ni-bio-sekii-p023",
+   "topicCode": "QP 4.2",
+   "title": "Informationsverarbeitung in Lebewesen: Das Zusammenspiel von neuronaler und hormoneller Informationsübertragung ermöglicht Kommunikation zwischen Zellen",
+   "text": "erläutern die chemische Informationsübertragung durch Peptid- und Steroidhormone, die aus Drüsenzellen in das Blut sezerniert werden und Reaktionen in anderen Zellen bewirken.\nleiten aus komplexen Darstellungsformen die Verknüpfung neuronaler und hormoneller Informationsübertragung ab."
+  },
+  {
+   "id": "ni-bio-sekii-p024",
+   "topicCode": "QP 4.3",
+   "title": "Informationsverarbeitung in Lebewesen: Erfahrungen bewirken strukturelle Veränderungen des Gehirns",
+   "text": "erläutern neuronale Plastizität als Umbau zellulärer Strukturen des Gehirns beim Lernen."
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "ni-sekii-ep-1-1-001",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "stellen die Struktur einer Pflanze auf Organ-, Gewebe- und Zellebene dar.",
+   "description": "stellen die Struktur einer Pflanze auf Organ-, Gewebe- und Zellebene dar.",
+   "sourceText": "stellen die Struktur einer Pflanze auf Organ-, Gewebe- und Zellebene dar.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-002",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "stellen pflanzliche Gewebepräparate her, untersuchen sie lichtmikroskopisch und zeichnen einen geeigneten …",
+   "description": "stellen pflanzliche Gewebepräparate her, untersuchen sie lichtmikroskopisch und zeichnen einen geeigneten Zellverband.",
+   "sourceText": "stellen pflanzliche Gewebepräparate her, untersuchen sie lichtmikroskopisch und zeichnen einen geeigneten Zellverband.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-003",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "nutzen Skizzen zur Darstellung der Struktur der pflanzlichen Zelle mit Zellwand, Zellmembran, Vakuole, …",
+   "description": "nutzen Skizzen zur Darstellung der Struktur der pflanzlichen Zelle mit Zellwand, Zellmembran, Vakuole, Zellkern, Chloroplasten, Zellplasma auch im Vergleich zur Tierzelle und unter Berücksichtigung von Größenrelationen.",
+   "sourceText": "nutzen Skizzen zur Darstellung der Struktur der pflanzlichen Zelle mit Zellwand, Zellmembran, Vakuole, Zellkern, Chloroplasten, Zellplasma auch im Vergleich zur Tierzelle und unter Berücksichtigung von Größenrelationen.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-004",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "erläutern Diffusion und Osmose.",
+   "description": "erläutern Diffusion und Osmose.",
+   "sourceText": "erläutern Diffusion und Osmose.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-005",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "untersuchen Plasmolyse und Deplasmolyse mikroskopisch.",
+   "description": "untersuchen Plasmolyse und Deplasmolyse mikroskopisch.",
+   "sourceText": "untersuchen Plasmolyse und Deplasmolyse mikroskopisch.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-006",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "stellen Befunde zur Plasmolyse und Deplasmolyse unter Beachtung von Stoff- und Teilchenebene dar.",
+   "description": "stellen Befunde zur Plasmolyse und Deplasmolyse unter Beachtung von Stoff- und Teilchenebene dar.",
+   "sourceText": "stellen Befunde zur Plasmolyse und Deplasmolyse unter Beachtung von Stoff- und Teilchenebene dar.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-007",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "beschreiben die Struktur und die daraus resultierenden unpolaren und polaren Eigenschaften von Lipiden und …",
+   "description": "beschreiben die Struktur und die daraus resultierenden unpolaren und polaren Eigenschaften von Lipiden und Phospholipiden",
+   "sourceText": "beschreiben die Struktur und die daraus resultierenden unpolaren und polaren Eigenschaften von Lipiden und Phospholipiden",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-008",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "erläutern die Struktur der Biomembran mit dem Fluid-Mosaik-Modell.",
+   "description": "erläutern die Struktur der Biomembran mit dem Fluid-Mosaik-Modell.",
+   "sourceText": "erläutern die Struktur der Biomembran mit dem Fluid-Mosaik-Modell.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-009",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "planen ein hypothesengeleitetes Experiment zum indirekten Nachweis von Lipiden und Proteinen als …",
+   "description": "planen ein hypothesengeleitetes Experiment zum indirekten Nachweis von Lipiden und Proteinen als Bestandteile der Biomembran, führen dieses unter Berücksichtigung des Variablengefüges durch, protokollieren die Ergebnisse und werten sie aus.",
+   "sourceText": "planen ein hypothesengeleitetes Experiment zum indirekten Nachweis von Lipiden und Proteinen als Bestandteile der Biomembran, führen dieses unter Berücksichtigung des Variablengefüges durch, protokollieren die Ergebnisse und werten sie aus.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-010",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "erklären Kompartimentierung durch Biomembranen funktional.",
+   "description": "erklären Kompartimentierung durch Biomembranen funktional.",
+   "sourceText": "erklären Kompartimentierung durch Biomembranen funktional.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-011",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "erläutern passiven und aktiven Transport durch Biomembranen.",
+   "description": "erläutern passiven und aktiven Transport durch Biomembranen.",
+   "sourceText": "erläutern passiven und aktiven Transport durch Biomembranen.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-1-012",
+   "passageId": "ni-bio-sekii-p001",
+   "topicCode": "EP 1.1",
+   "title": "erklären Energieübertragung durch ATP funktional.",
+   "description": "erklären Energieübertragung durch ATP funktional.",
+   "sourceText": "erklären Energieübertragung durch ATP funktional.",
+   "sourceSpan": "S. 14, EP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 14, EP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-2-001",
+   "passageId": "ni-bio-sekii-p002",
+   "topicCode": "EP 1.2",
+   "title": "beschreiben die räumliche Struktur von Proteinen am Beispiel eines Enzyms.",
+   "description": "beschreiben die räumliche Struktur von Proteinen am Beispiel eines Enzyms.",
+   "sourceText": "beschreiben die räumliche Struktur von Proteinen am Beispiel eines Enzyms.",
+   "sourceSpan": "S. 15, EP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 15, EP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-2-002",
+   "passageId": "ni-bio-sekii-p002",
+   "topicCode": "EP 1.2",
+   "title": "stellen Substrat-, Wirkungsspezifität und kompetitive Hemmung bei Enzymen auf Basis des …",
+   "description": "stellen Substrat-, Wirkungsspezifität und kompetitive Hemmung bei Enzymen auf Basis des Schlüssel-Schloss-Prinzips modellhaft dar.",
+   "sourceText": "stellen Substrat-, Wirkungsspezifität und kompetitive Hemmung bei Enzymen auf Basis des Schlüssel-Schloss-Prinzips modellhaft dar.",
+   "sourceSpan": "S. 15, EP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 15, EP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-2-003",
+   "passageId": "ni-bio-sekii-p002",
+   "topicCode": "EP 1.2",
+   "title": "stellen die Funktion von Enzymen als Biokatalysatoren mithilfe von Energiediagrammen dar.",
+   "description": "stellen die Funktion von Enzymen als Biokatalysatoren mithilfe von Energiediagrammen dar.",
+   "sourceText": "stellen die Funktion von Enzymen als Biokatalysatoren mithilfe von Energiediagrammen dar.",
+   "sourceSpan": "S. 15, EP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 15, EP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-2-004",
+   "passageId": "ni-bio-sekii-p002",
+   "topicCode": "EP 1.2",
+   "title": "erläutern die Abhängigkeit der Enzymaktivität von Temperatur, pH-Wert und Substratkonzentration.",
+   "description": "erläutern die Abhängigkeit der Enzymaktivität von Temperatur, pH-Wert und Substratkonzentration.",
+   "sourceText": "erläutern die Abhängigkeit der Enzymaktivität von Temperatur, pH-Wert und Substratkonzentration.",
+   "sourceSpan": "S. 15, EP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 15, EP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-2-005",
+   "passageId": "ni-bio-sekii-p002",
+   "topicCode": "EP 1.2",
+   "title": "entwickeln Fragestellungen zur Abhängigkeit der Enzymaktivität, planen ein hypothesengeleitetes Experiment …",
+   "description": "entwickeln Fragestellungen zur Abhängigkeit der Enzymaktivität, planen ein hypothesengeleitetes Experiment unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie auch unter Berücksichtigung von Fehlerquellen aus, widerlegen oder stützen Hypothesen und reflektieren die Grenzen der Aussagekraft der eigenen experimentellen Daten.",
+   "sourceText": "entwickeln Fragestellungen zur Abhängigkeit der Enzymaktivität, planen ein hypothesengeleitetes Experiment unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie auch unter Berücksichtigung von Fehlerquellen aus, widerlegen oder stützen Hypothesen und reflektieren die Grenzen der Aussagekraft der eigenen experimentellen Daten.",
+   "sourceSpan": "S. 15, EP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 15, EP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-1-2-006",
+   "passageId": "ni-bio-sekii-p002",
+   "topicCode": "EP 1.2",
+   "title": "präsentieren ihre Lern- und Arbeitsergebnisse sachgerecht.",
+   "description": "präsentieren ihre Lern- und Arbeitsergebnisse sachgerecht.",
+   "sourceText": "präsentieren ihre Lern- und Arbeitsergebnisse sachgerecht.",
+   "sourceSpan": "S. 15, EP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 15, EP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-1-001",
+   "passageId": "ni-bio-sekii-p003",
+   "topicCode": "EP 2.1",
+   "title": "erläutern Phagozytose von Viren und Antigenpräsentation auf MHC-II-Komplexen von Makrophagen sowie die …",
+   "description": "erläutern Phagozytose von Viren und Antigenpräsentation auf MHC-II-Komplexen von Makrophagen sowie die nachfolgende Produktion spezifischer Antikörper in Plasmazellen nach B-Zellaktivierung durch T-Helferzellen als Immunantwort auf eine virale Infektion.",
+   "sourceText": "erläutern Phagozytose von Viren und Antigenpräsentation auf MHC-II-Komplexen von Makrophagen sowie die nachfolgende Produktion spezifischer Antikörper in Plasmazellen nach B-Zellaktivierung durch T-Helferzellen als Immunantwort auf eine virale Infektion.",
+   "sourceSpan": "S. 16, EP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-1-002",
+   "passageId": "ni-bio-sekii-p003",
+   "topicCode": "EP 2.1",
+   "title": "stellen den Vorgang des Membranflusses modellhaft dar.",
+   "description": "stellen den Vorgang des Membranflusses modellhaft dar.",
+   "sourceText": "stellen den Vorgang des Membranflusses modellhaft dar.",
+   "sourceSpan": "S. 16, EP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-1-003",
+   "passageId": "ni-bio-sekii-p003",
+   "topicCode": "EP 2.1",
+   "title": "stellen die zellulären und molekularen Vorgänge der Immunabwehr bei einer Virusinfektion unter …",
+   "description": "stellen die zellulären und molekularen Vorgänge der Immunabwehr bei einer Virusinfektion unter Berücksichtigung des Schlüssel-Schloss-Prinzips grafisch dar.",
+   "sourceText": "stellen die zellulären und molekularen Vorgänge der Immunabwehr bei einer Virusinfektion unter Berücksichtigung des Schlüssel-Schloss-Prinzips grafisch dar.",
+   "sourceSpan": "S. 16, EP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-1-004",
+   "passageId": "ni-bio-sekii-p003",
+   "topicCode": "EP 2.1",
+   "title": "erläutern Antigenpräsentation auf MHC-I-Komplexen einer Wirtszelle und nachfolgende Apoptose durch Enzyme …",
+   "description": "erläutern Antigenpräsentation auf MHC-I-Komplexen einer Wirtszelle und nachfolgende Apoptose durch Enzyme aus zytotoxischen T-Zellen als Immunanwort auf eine virale Infektion.",
+   "sourceText": "erläutern Antigenpräsentation auf MHC-I-Komplexen einer Wirtszelle und nachfolgende Apoptose durch Enzyme aus zytotoxischen T-Zellen als Immunanwort auf eine virale Infektion.",
+   "sourceSpan": "S. 16, EP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-1-005",
+   "passageId": "ni-bio-sekii-p003",
+   "topicCode": "EP 2.1",
+   "title": "beschreiben Zelldifferenzierung am Beispiel von B- und T-Lymphozyten.",
+   "description": "beschreiben Zelldifferenzierung am Beispiel von B- und T-Lymphozyten.",
+   "sourceText": "beschreiben Zelldifferenzierung am Beispiel von B- und T-Lymphozyten.",
+   "sourceSpan": "S. 16, EP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-2-001",
+   "passageId": "ni-bio-sekii-p004",
+   "topicCode": "EP 2.2",
+   "title": "erläutern die Informationsspeicherung bei der Bildung von B-Gedächtniszellen nach erfolgter Immunreaktion …",
+   "description": "erläutern die Informationsspeicherung bei der Bildung von B-Gedächtniszellen nach erfolgter Immunreaktion sowie deren Funktion bei erneuten Infektionen.",
+   "sourceText": "erläutern die Informationsspeicherung bei der Bildung von B-Gedächtniszellen nach erfolgter Immunreaktion sowie deren Funktion bei erneuten Infektionen.",
+   "sourceSpan": "S. 16, EP 2.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-2-002",
+   "passageId": "ni-bio-sekii-p004",
+   "topicCode": "EP 2.2",
+   "title": "leiten das Phänomen der erworbenen Immunität aus Daten zur Antikörperkonzentration bei primärer und …",
+   "description": "leiten das Phänomen der erworbenen Immunität aus Daten zur Antikörperkonzentration bei primärer und sekundärer Immunantwort im Blut ab.",
+   "sourceText": "leiten das Phänomen der erworbenen Immunität aus Daten zur Antikörperkonzentration bei primärer und sekundärer Immunantwort im Blut ab.",
+   "sourceSpan": "S. 16, EP 2.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-2-003",
+   "passageId": "ni-bio-sekii-p004",
+   "topicCode": "EP 2.2",
+   "title": "beurteilen impfkritische Aussagen und argumentieren dabei wissenschaftlich.",
+   "description": "beurteilen impfkritische Aussagen und argumentieren dabei wissenschaftlich.",
+   "sourceText": "beurteilen impfkritische Aussagen und argumentieren dabei wissenschaftlich.",
+   "sourceSpan": "S. 16, EP 2.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-ep-2-2-004",
+   "passageId": "ni-bio-sekii-p004",
+   "topicCode": "EP 2.2",
+   "title": "bewerten eine Impfpflicht als präventive Maßnahme unter Berücksichtigung deskriptiver und normativer …",
+   "description": "bewerten eine Impfpflicht als präventive Maßnahme unter Berücksichtigung deskriptiver und normativer Aussagen, bilden sich kriteriengeleitet Meinungen, treffen Entscheidungen und reflektieren Entscheidungsprozesse.",
+   "sourceText": "bewerten eine Impfpflicht als präventive Maßnahme unter Berücksichtigung deskriptiver und normativer Aussagen, bilden sich kriteriengeleitet Meinungen, treffen Entscheidungen und reflektieren Entscheidungsprozesse.",
+   "sourceSpan": "S. 16, EP 2.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 16, EP 2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:E"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-1-001",
+   "passageId": "ni-bio-sekii-p005",
+   "topicCode": "QP 1.1",
+   "title": "erläutern Energieübertragung auf molekularer Ebene durch das ATP/ADP-System.",
+   "description": "erläutern Energieübertragung auf molekularer Ebene durch das ATP/ADP-System.",
+   "sourceText": "erläutern Energieübertragung auf molekularer Ebene durch das ATP/ADP-System.",
+   "sourceSpan": "S. 17, QP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-1-002",
+   "passageId": "ni-bio-sekii-p005",
+   "topicCode": "QP 1.1",
+   "title": "nutzen eine geeignete Darstellungsform für das Prinzip der energetischen Kopplung.",
+   "description": "nutzen eine geeignete Darstellungsform für das Prinzip der energetischen Kopplung.",
+   "sourceText": "nutzen eine geeignete Darstellungsform für das Prinzip der energetischen Kopplung.",
+   "sourceSpan": "S. 17, QP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-1-003",
+   "passageId": "ni-bio-sekii-p005",
+   "topicCode": "QP 1.1",
+   "title": "erläutern die Abgabe von Wärme bei der Nutzung von Energie als Energieentwertung.",
+   "description": "erläutern die Abgabe von Wärme bei der Nutzung von Energie als Energieentwertung.",
+   "sourceText": "erläutern die Abgabe von Wärme bei der Nutzung von Energie als Energieentwertung.",
+   "sourceSpan": "S. 17, QP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-1-004",
+   "passageId": "ni-bio-sekii-p005",
+   "topicCode": "QP 1.1",
+   "title": "unterscheiden bei der Thermogenese zwischen kausalen und funktionalen Erklärungen.",
+   "description": "unterscheiden bei der Thermogenese zwischen kausalen und funktionalen Erklärungen.",
+   "sourceText": "unterscheiden bei der Thermogenese zwischen kausalen und funktionalen Erklärungen.",
+   "sourceSpan": "S. 17, QP 1.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-2-001",
+   "passageId": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "beschreiben Redoxreaktionen als Elektronenübertragungen.",
+   "description": "beschreiben Redoxreaktionen als Elektronenübertragungen.",
+   "sourceText": "beschreiben Redoxreaktionen als Elektronenübertragungen.",
+   "sourceSpan": "S. 17, QP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-2-002",
+   "passageId": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "führen ein Experiment zur modellhaften Veranschaulichung von Redoxreaktionen bei Stoffwechselreaktionen durch.",
+   "description": "führen ein Experiment zur modellhaften Veranschaulichung von Redoxreaktionen bei Stoffwechselreaktionen durch.",
+   "sourceText": "führen ein Experiment zur modellhaften Veranschaulichung von Redoxreaktionen bei Stoffwechselreaktionen durch.",
+   "sourceSpan": "S. 17, QP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-2-003",
+   "passageId": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "erläutern die Bildung von CO2, ATP sowie NADH + H+ und FADH2 beim oxidativen Abbau von Glucose.",
+   "description": "erläutern die Bildung von CO2, ATP sowie NADH + H+ und FADH2 beim oxidativen Abbau von Glucose.",
+   "sourceText": "erläutern die Bildung von CO2, ATP sowie NADH + H+ und FADH2 beim oxidativen Abbau von Glucose.",
+   "sourceSpan": "S. 17, QP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-2-004",
+   "passageId": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "werten Befunde zur Wirkung der Phosphofructokinase im Hinblick auf das Prinzip der Rückkopplung aus.",
+   "description": "werten Befunde zur Wirkung der Phosphofructokinase im Hinblick auf das Prinzip der Rückkopplung aus.",
+   "sourceText": "werten Befunde zur Wirkung der Phosphofructokinase im Hinblick auf das Prinzip der Rückkopplung aus.",
+   "sourceSpan": "S. 17, QP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-2-005",
+   "passageId": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "stellen die Stoff- und Energiebilanz der vier Teilschritte der Zellatmung strukturiert dar.",
+   "description": "stellen die Stoff- und Energiebilanz der vier Teilschritte der Zellatmung strukturiert dar.",
+   "sourceText": "stellen die Stoff- und Energiebilanz der vier Teilschritte der Zellatmung strukturiert dar.",
+   "sourceSpan": "S. 17, QP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-2-006",
+   "passageId": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "erläutern die Synthese von ATP anhand des chemiosmotischen Modells sowie die Bildung von Wasser bei der …",
+   "description": "erläutern die Synthese von ATP anhand des chemiosmotischen Modells sowie die Bildung von Wasser bei der Atmungskette.",
+   "sourceText": "erläutern die Synthese von ATP anhand des chemiosmotischen Modells sowie die Bildung von Wasser bei der Atmungskette.",
+   "sourceSpan": "S. 17, QP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-2-007",
+   "passageId": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "diskutieren Möglichkeiten und Grenzen des energetischen Modells der Atmungskette.",
+   "description": "diskutieren Möglichkeiten und Grenzen des energetischen Modells der Atmungskette.",
+   "sourceText": "diskutieren Möglichkeiten und Grenzen des energetischen Modells der Atmungskette.",
+   "sourceSpan": "S. 17, QP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-2-008",
+   "passageId": "ni-bio-sekii-p006",
+   "topicCode": "QP 1.2",
+   "title": "skizzieren die Struktur des Mitochondriums unter Berücksichtigung von Kompartimentierung und …",
+   "description": "skizzieren die Struktur des Mitochondriums unter Berücksichtigung von Kompartimentierung und Oberflächenvergrößerung.",
+   "sourceText": "skizzieren die Struktur des Mitochondriums unter Berücksichtigung von Kompartimentierung und Oberflächenvergrößerung.",
+   "sourceSpan": "S. 17, QP 1.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 17, QP 1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-3-001",
+   "passageId": "ni-bio-sekii-p007",
+   "topicCode": "QP 1.3",
+   "title": "erläutern die ATP-Synthese beim Glucoseabbau unter anaeroben Bedingungen bei Milchsäuregärung und …",
+   "description": "erläutern die ATP-Synthese beim Glucoseabbau unter anaeroben Bedingungen bei Milchsäuregärung und alkoholischer Gärung.",
+   "sourceText": "erläutern die ATP-Synthese beim Glucoseabbau unter anaeroben Bedingungen bei Milchsäuregärung und alkoholischer Gärung.",
+   "sourceSpan": "S. 18, QP 1.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-3-002",
+   "passageId": "ni-bio-sekii-p007",
+   "topicCode": "QP 1.3",
+   "title": "planen ein hypothesengeleitetes Experiment zur alkoholischen Gärung unter Berücksichtigung des …",
+   "description": "planen ein hypothesengeleitetes Experiment zur alkoholischen Gärung unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie aus und widerlegen oder stützen Hypothesen.",
+   "sourceText": "planen ein hypothesengeleitetes Experiment zur alkoholischen Gärung unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie aus und widerlegen oder stützen Hypothesen.",
+   "sourceSpan": "S. 18, QP 1.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.3",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-3-003",
+   "passageId": "ni-bio-sekii-p007",
+   "topicCode": "QP 1.3",
+   "title": "erklären die Regeneration des NAD+ bei der Gärung als Angepasstheit an anaerobe Bedingungen funktional.",
+   "description": "erklären die Regeneration des NAD+ bei der Gärung als Angepasstheit an anaerobe Bedingungen funktional.",
+   "sourceText": "erklären die Regeneration des NAD+ bei der Gärung als Angepasstheit an anaerobe Bedingungen funktional.",
+   "sourceSpan": "S. 18, QP 1.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-3-004",
+   "passageId": "ni-bio-sekii-p007",
+   "topicCode": "QP 1.3",
+   "title": "erläutern die Abhängigkeit der Gärung von Temperatur und Substratkonzentration auf Enzymebene.",
+   "description": "erläutern die Abhängigkeit der Gärung von Temperatur und Substratkonzentration auf Enzymebene.",
+   "sourceText": "erläutern die Abhängigkeit der Gärung von Temperatur und Substratkonzentration auf Enzymebene.",
+   "sourceSpan": "S. 18, QP 1.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-001",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "beschreiben die Absorption von Licht verschiedener Wellenlängen durch Blattpigmente.",
+   "description": "beschreiben die Absorption von Licht verschiedener Wellenlängen durch Blattpigmente.",
+   "sourceText": "beschreiben die Absorption von Licht verschiedener Wellenlängen durch Blattpigmente.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-002",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "führen eine Dünnschichtchromatografie zur Trennung von Fotosynthesepigmenten durch und werten das …",
+   "description": "führen eine Dünnschichtchromatografie zur Trennung von Fotosynthesepigmenten durch und werten das Chromatogramm aus.",
+   "sourceText": "führen eine Dünnschichtchromatografie zur Trennung von Fotosynthesepigmenten durch und werten das Chromatogramm aus.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-003",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "leiten das Wirkungsspektrum aus den Absorptionsspektren verschiedener Pigmente ab.",
+   "description": "leiten das Wirkungsspektrum aus den Absorptionsspektren verschiedener Pigmente ab.",
+   "sourceText": "leiten das Wirkungsspektrum aus den Absorptionsspektren verschiedener Pigmente ab.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-004",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "erläutern die ATP-Synthese der Primärreaktionen der Fotosynthese anhand des chemiosmotischen Modells.",
+   "description": "erläutern die ATP-Synthese der Primärreaktionen der Fotosynthese anhand des chemiosmotischen Modells.",
+   "sourceText": "erläutern die ATP-Synthese der Primärreaktionen der Fotosynthese anhand des chemiosmotischen Modells.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-005",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "skizzieren die Struktur eines Chloroplasten unter Berücksichtigung der Kompartimentierung.",
+   "description": "skizzieren die Struktur eines Chloroplasten unter Berücksichtigung der Kompartimentierung.",
+   "sourceText": "skizzieren die Struktur eines Chloroplasten unter Berücksichtigung der Kompartimentierung.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-006",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "beschreiben energetische Anregung der Elektronen in Lichtsammelkomplexen von Fotosystemen.",
+   "description": "beschreiben energetische Anregung der Elektronen in Lichtsammelkomplexen von Fotosystemen.",
+   "sourceText": "beschreiben energetische Anregung der Elektronen in Lichtsammelkomplexen von Fotosystemen.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-007",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "planen ein Experiment zur Funktion von Chlorophyll als lichtsensibles Redoxpigment unter Berücksichtigung …",
+   "description": "planen ein Experiment zur Funktion von Chlorophyll als lichtsensibles Redoxpigment unter Berücksichtigung des Variablengefüges, nehmen Daten auf und werten sie unter Berücksichtigung von Redoxpotenzialen aus.",
+   "sourceText": "planen ein Experiment zur Funktion von Chlorophyll als lichtsensibles Redoxpigment unter Berücksichtigung des Variablengefüges, nehmen Daten auf und werten sie unter Berücksichtigung von Redoxpotenzialen aus.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-008",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "stellen das energetische Modell der Primärreaktionen schematisch dar.",
+   "description": "stellen das energetische Modell der Primärreaktionen schematisch dar.",
+   "sourceText": "stellen das energetische Modell der Primärreaktionen schematisch dar.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-009",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "erläutern Fixierungs-, Reduktions- und Regenerationsphase als Teilschritte der Sekundärreaktionen.",
+   "description": "erläutern Fixierungs-, Reduktions- und Regenerationsphase als Teilschritte der Sekundärreaktionen.",
+   "sourceText": "erläutern Fixierungs-, Reduktions- und Regenerationsphase als Teilschritte der Sekundärreaktionen.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-010",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "leiten anhand vorliegender Daten aus einer Tracer-Untersuchung Teilschritte von Stoffwechselwegen ab.",
+   "description": "leiten anhand vorliegender Daten aus einer Tracer-Untersuchung Teilschritte von Stoffwechselwegen ab.",
+   "sourceText": "leiten anhand vorliegender Daten aus einer Tracer-Untersuchung Teilschritte von Stoffwechselwegen ab.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-011",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "stellen den Zusammenhang zwischen Primär- und Sekundärreaktionen auf stofflicher und energetischer Ebene …",
+   "description": "stellen den Zusammenhang zwischen Primär- und Sekundärreaktionen auf stofflicher und energetischer Ebene schematisch dar.",
+   "sourceText": "stellen den Zusammenhang zwischen Primär- und Sekundärreaktionen auf stofflicher und energetischer Ebene schematisch dar.",
+   "sourceSpan": "S. 18, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 18, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-012",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "erläutern die Abhängigkeiten der Fotosyntheserate von Lichtintensität, Temperatur und …",
+   "description": "erläutern die Abhängigkeiten der Fotosyntheserate von Lichtintensität, Temperatur und Kohlenstoffdioxidkonzentration.",
+   "sourceText": "erläutern die Abhängigkeiten der Fotosyntheserate von Lichtintensität, Temperatur und Kohlenstoffdioxidkonzentration.",
+   "sourceSpan": "S. 19, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 19, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-013",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "entwickeln Fragestellungen mit Bezug auf Abhängigkeit der Fotosynthese-Rate von einem ausgewählten …",
+   "description": "entwickeln Fragestellungen mit Bezug auf Abhängigkeit der Fotosynthese-Rate von einem ausgewählten abiotischen Faktor, planen ein hypothesengeleitetes Experiment unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie auch unter Berücksichtigung von Fehlerquellen aus, widerlegen oder stützen Hypothesen und reflektieren die Grenzen der Aussagekraft der eigenen experimentellen Daten.",
+   "sourceText": "entwickeln Fragestellungen mit Bezug auf Abhängigkeit der Fotosynthese-Rate von einem ausgewählten abiotischen Faktor, planen ein hypothesengeleitetes Experiment unter Berücksichtigung des Variablengefüges, führen dieses durch, nehmen Daten auf, werten sie auch unter Berücksichtigung von Fehlerquellen aus, widerlegen oder stützen Hypothesen und reflektieren die Grenzen der Aussagekraft der eigenen experimentellen Daten.",
+   "sourceSpan": "S. 19, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 19, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-4-014",
+   "passageId": "ni-bio-sekii-p008",
+   "topicCode": "QP 1.4",
+   "title": "präsentieren ihre Lern- und Arbeitsergebnisse sachgerecht.",
+   "description": "präsentieren ihre Lern- und Arbeitsergebnisse sachgerecht.",
+   "sourceText": "präsentieren ihre Lern- und Arbeitsergebnisse sachgerecht.",
+   "sourceSpan": "S. 19, QP 1.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 19, QP 1.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-5-001",
+   "passageId": "ni-bio-sekii-p009",
+   "topicCode": "QP 1.5",
+   "title": "beschreiben die Struktur eines bifazialen Laubblatts.",
+   "description": "beschreiben die Struktur eines bifazialen Laubblatts.",
+   "sourceText": "beschreiben die Struktur eines bifazialen Laubblatts.",
+   "sourceSpan": "S. 19, QP 1.5",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 19, QP 1.5",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-5-002",
+   "passageId": "ni-bio-sekii-p009",
+   "topicCode": "QP 1.5",
+   "title": "mikroskopieren und zeichnen den selbstständig angefertigten Blattquerschnitt eines bifazialen Laubblatts.",
+   "description": "mikroskopieren und zeichnen den selbstständig angefertigten Blattquerschnitt eines bifazialen Laubblatts.",
+   "sourceText": "mikroskopieren und zeichnen den selbstständig angefertigten Blattquerschnitt eines bifazialen Laubblatts.",
+   "sourceSpan": "S. 19, QP 1.5",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 19, QP 1.5",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-5-003",
+   "passageId": "ni-bio-sekii-p009",
+   "topicCode": "QP 1.5",
+   "title": "erklären Modifikationen bei Sonnen- und Schattenblättern funktional.",
+   "description": "erklären Modifikationen bei Sonnen- und Schattenblättern funktional.",
+   "sourceText": "erklären Modifikationen bei Sonnen- und Schattenblättern funktional.",
+   "sourceSpan": "S. 19, QP 1.5",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 19, QP 1.5",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-5-004",
+   "passageId": "ni-bio-sekii-p009",
+   "topicCode": "QP 1.5",
+   "title": "erläutern Struktur-Funktionsbeziehungen bei meso- und xerophytischen Laubblättern.",
+   "description": "erläutern Struktur-Funktionsbeziehungen bei meso- und xerophytischen Laubblättern.",
+   "sourceText": "erläutern Struktur-Funktionsbeziehungen bei meso- und xerophytischen Laubblättern.",
+   "sourceSpan": "S. 19, QP 1.5",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 19, QP 1.5",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-1-5-005",
+   "passageId": "ni-bio-sekii-p009",
+   "topicCode": "QP 1.5",
+   "title": "werten Daten zu unterschiedlichen Fotosyntheseraten in C3- und C4-Pflanzen im Hinblick auf Angepasstheiten …",
+   "description": "werten Daten zu unterschiedlichen Fotosyntheseraten in C3- und C4-Pflanzen im Hinblick auf Angepasstheiten aus.",
+   "sourceText": "werten Daten zu unterschiedlichen Fotosyntheseraten in C3- und C4-Pflanzen im Hinblick auf Angepasstheiten aus.",
+   "sourceSpan": "S. 19, QP 1.5",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 19, QP 1.5",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-1-001",
+   "passageId": "ni-bio-sekii-p010",
+   "topicCode": "QP 2.1",
+   "title": "beschreiben die molekulare Struktur der DNA und erläutern die komplementäre Basenpaarung durch …",
+   "description": "beschreiben die molekulare Struktur der DNA und erläutern die komplementäre Basenpaarung durch Wasserstoffbrücken.",
+   "sourceText": "beschreiben die molekulare Struktur der DNA und erläutern die komplementäre Basenpaarung durch Wasserstoffbrücken.",
+   "sourceSpan": "S. 20, QP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 20, QP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-1-002",
+   "passageId": "ni-bio-sekii-p010",
+   "topicCode": "QP 2.1",
+   "title": "leiten aus Daten die Vervielfältigung von genetisch gespeicherter Information durch semikonservative …",
+   "description": "leiten aus Daten die Vervielfältigung von genetisch gespeicherter Information durch semikonservative Replikation ab.",
+   "sourceText": "leiten aus Daten die Vervielfältigung von genetisch gespeicherter Information durch semikonservative Replikation ab.",
+   "sourceSpan": "S. 20, QP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 20, QP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-1-003",
+   "passageId": "ni-bio-sekii-p010",
+   "topicCode": "QP 2.1",
+   "title": "erläutern Transkription und Translation als Realisierung von genetisch gespeicherten Informationen.",
+   "description": "erläutern Transkription und Translation als Realisierung von genetisch gespeicherten Informationen.",
+   "sourceText": "erläutern Transkription und Translation als Realisierung von genetisch gespeicherten Informationen.",
+   "sourceSpan": "S. 20, QP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 20, QP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-1-004",
+   "passageId": "ni-bio-sekii-p010",
+   "topicCode": "QP 2.1",
+   "title": "erklären Proteinvielfalt durch alternatives Spleißen in der eukaryotischen Proteinbiosynthese funktional.",
+   "description": "erklären Proteinvielfalt durch alternatives Spleißen in der eukaryotischen Proteinbiosynthese funktional.",
+   "sourceText": "erklären Proteinvielfalt durch alternatives Spleißen in der eukaryotischen Proteinbiosynthese funktional.",
+   "sourceSpan": "S. 20, QP 2.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 20, QP 2.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-2-001",
+   "passageId": "ni-bio-sekii-p011",
+   "topicCode": "QP 2.2",
+   "title": "erläutern die Steuerung der Genexpression durch Hormone als Transkriptionsfaktoren.",
+   "description": "erläutern die Steuerung der Genexpression durch Hormone als Transkriptionsfaktoren.",
+   "sourceText": "erläutern die Steuerung der Genexpression durch Hormone als Transkriptionsfaktoren.",
+   "sourceSpan": "S. 20, QP 2.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 20, QP 2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-2-002",
+   "passageId": "ni-bio-sekii-p011",
+   "topicCode": "QP 2.2",
+   "title": "leiten aus umweltbedingten Methylierungsmustern der DNA ab, dass Genexpression über Methylierung gesteuert …",
+   "description": "leiten aus umweltbedingten Methylierungsmustern der DNA ab, dass Genexpression über Methylierung gesteuert wird.",
+   "sourceText": "leiten aus umweltbedingten Methylierungsmustern der DNA ab, dass Genexpression über Methylierung gesteuert wird.",
+   "sourceSpan": "S. 20, QP 2.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 20, QP 2.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-2-003",
+   "passageId": "ni-bio-sekii-p011",
+   "topicCode": "QP 2.2",
+   "title": "erklären Genexpression durch Histonmodifikation proximat.",
+   "description": "erklären Genexpression durch Histonmodifikation proximat.",
+   "sourceText": "erklären Genexpression durch Histonmodifikation proximat.",
+   "sourceSpan": "S. 20, QP 2.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 20, QP 2.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-2-004",
+   "passageId": "ni-bio-sekii-p011",
+   "topicCode": "QP 2.2",
+   "title": "erläutern RNA-Interferenz als Mechanismus zur Hemmung der Genexpression.",
+   "description": "erläutern RNA-Interferenz als Mechanismus zur Hemmung der Genexpression.",
+   "sourceText": "erläutern RNA-Interferenz als Mechanismus zur Hemmung der Genexpression.",
+   "sourceSpan": "S. 20, QP 2.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 20, QP 2.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-3-001",
+   "passageId": "ni-bio-sekii-p012",
+   "topicCode": "QP 2.3",
+   "title": "erläutern Genmutationen und ihre Auswirkungen auf Zell-, Organ- und Organismus-Ebene.",
+   "description": "erläutern Genmutationen und ihre Auswirkungen auf Zell-, Organ- und Organismus-Ebene.",
+   "sourceText": "erläutern Genmutationen und ihre Auswirkungen auf Zell-, Organ- und Organismus-Ebene.",
+   "sourceSpan": "S. 21, QP 2.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-3-002",
+   "passageId": "ni-bio-sekii-p012",
+   "topicCode": "QP 2.3",
+   "title": "leiten aus Familienstammbäumen die Wahrscheinlichkeit des Auftretens hereditärer Erkrankungen ab.",
+   "description": "leiten aus Familienstammbäumen die Wahrscheinlichkeit des Auftretens hereditärer Erkrankungen ab.",
+   "sourceText": "leiten aus Familienstammbäumen die Wahrscheinlichkeit des Auftretens hereditärer Erkrankungen ab.",
+   "sourceSpan": "S. 21, QP 2.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-3-003",
+   "passageId": "ni-bio-sekii-p012",
+   "topicCode": "QP 2.3",
+   "title": "bewerten bioethische Aspekte eines Gentests in der genetischen Beratung auch unter Unterscheidung …",
+   "description": "bewerten bioethische Aspekte eines Gentests in der genetischen Beratung auch unter Unterscheidung deskriptiver und normativer Aussagen, bilden sich kriteriengeleitet Meinungen, treffen Entscheidungen und reflektieren Entscheidungen.",
+   "sourceText": "bewerten bioethische Aspekte eines Gentests in der genetischen Beratung auch unter Unterscheidung deskriptiver und normativer Aussagen, bilden sich kriteriengeleitet Meinungen, treffen Entscheidungen und reflektieren Entscheidungen.",
+   "sourceSpan": "S. 21, QP 2.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-3-004",
+   "passageId": "ni-bio-sekii-p012",
+   "topicCode": "QP 2.3",
+   "title": "beschreiben ein gentherapeutisches Verfahren zum Austausch von DNA-Sequenzen.",
+   "description": "beschreiben ein gentherapeutisches Verfahren zum Austausch von DNA-Sequenzen.",
+   "sourceText": "beschreiben ein gentherapeutisches Verfahren zum Austausch von DNA-Sequenzen.",
+   "sourceSpan": "S. 21, QP 2.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-4-001",
+   "passageId": "ni-bio-sekii-p013",
+   "topicCode": "QP 2.4",
+   "title": "beschreiben die Entstehung von Krebs als unkontrollierte Teilungen und Wachstum von Zellen.",
+   "description": "beschreiben die Entstehung von Krebs als unkontrollierte Teilungen und Wachstum von Zellen.",
+   "sourceText": "beschreiben die Entstehung von Krebs als unkontrollierte Teilungen und Wachstum von Zellen.",
+   "sourceSpan": "S. 21, QP 2.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.4",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-4-002",
+   "passageId": "ni-bio-sekii-p013",
+   "topicCode": "QP 2.4",
+   "title": "werten Forschungsbefunde zur Beeinflussung des Zellzyklus durch mutierte oder epigenetisch modifizierte …",
+   "description": "werten Forschungsbefunde zur Beeinflussung des Zellzyklus durch mutierte oder epigenetisch modifizierte Onkogene und Anti-Onkogene beziehungsweise ihrer Genprodukte aus.",
+   "sourceText": "werten Forschungsbefunde zur Beeinflussung des Zellzyklus durch mutierte oder epigenetisch modifizierte Onkogene und Anti-Onkogene beziehungsweise ihrer Genprodukte aus.",
+   "sourceSpan": "S. 21, QP 2.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-4-003",
+   "passageId": "ni-bio-sekii-p013",
+   "topicCode": "QP 2.4",
+   "title": "recherchieren zu einem Verfahren der personalisierten Krebsmedizin und wählen passende Quellen aus.",
+   "description": "recherchieren zu einem Verfahren der personalisierten Krebsmedizin und wählen passende Quellen aus.",
+   "sourceText": "recherchieren zu einem Verfahren der personalisierten Krebsmedizin und wählen passende Quellen aus.",
+   "sourceSpan": "S. 21, QP 2.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-5-001",
+   "passageId": "ni-bio-sekii-p014",
+   "topicCode": "QP 2.5",
+   "title": "erläutern die molekularen Vorgänge bei PCR und Gelelektrophorese.",
+   "description": "erläutern die molekularen Vorgänge bei PCR und Gelelektrophorese.",
+   "sourceText": "erläutern die molekularen Vorgänge bei PCR und Gelelektrophorese.",
+   "sourceSpan": "S. 21, QP 2.5",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.5",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-5-002",
+   "passageId": "ni-bio-sekii-p014",
+   "topicCode": "QP 2.5",
+   "title": "deuten Aminosäure- und DNA-Sequenzen als molekularbiologische Homologien für phylogenetische Verwandtschaft.",
+   "description": "deuten Aminosäure- und DNA-Sequenzen als molekularbiologische Homologien für phylogenetische Verwandtschaft.",
+   "sourceText": "deuten Aminosäure- und DNA-Sequenzen als molekularbiologische Homologien für phylogenetische Verwandtschaft.",
+   "sourceSpan": "S. 21, QP 2.5",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.5",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-5-003",
+   "passageId": "ni-bio-sekii-p014",
+   "topicCode": "QP 2.5",
+   "title": "erstellen und interpretieren Stammbäume auf der Grundlage von ursprünglichen und abgeleiteten Merkmalen …",
+   "description": "erstellen und interpretieren Stammbäume auf der Grundlage von ursprünglichen und abgeleiteten Merkmalen zur Darstellung von phylogenetischer Verwandtschaft.",
+   "sourceText": "erstellen und interpretieren Stammbäume auf der Grundlage von ursprünglichen und abgeleiteten Merkmalen zur Darstellung von phylogenetischer Verwandtschaft.",
+   "sourceSpan": "S. 21, QP 2.5",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 21, QP 2.5",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-6-001",
+   "passageId": "ni-bio-sekii-p015",
+   "topicCode": "QP 2.6",
+   "title": "erläutern das Zusammenwirken von Rekombination, Mutation, genetischer Variabilität und phänotypischer …",
+   "description": "erläutern das Zusammenwirken von Rekombination, Mutation, genetischer Variabilität und phänotypischer Variation, reproduktive Fitness, Isolation und Drift bei Selektion und Artbildung.",
+   "sourceText": "erläutern das Zusammenwirken von Rekombination, Mutation, genetischer Variabilität und phänotypischer Variation, reproduktive Fitness, Isolation und Drift bei Selektion und Artbildung.",
+   "sourceSpan": "S. 22, QP 2.6",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.6",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-6-002",
+   "passageId": "ni-bio-sekii-p015",
+   "topicCode": "QP 2.6",
+   "title": "simulieren evolutive Prozesse und diskutieren Möglichkeiten und Grenzen des Modells.",
+   "description": "simulieren evolutive Prozesse und diskutieren Möglichkeiten und Grenzen des Modells.",
+   "sourceText": "simulieren evolutive Prozesse und diskutieren Möglichkeiten und Grenzen des Modells.",
+   "sourceSpan": "S. 22, QP 2.6",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.6",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-6-003",
+   "passageId": "ni-bio-sekii-p015",
+   "topicCode": "QP 2.6",
+   "title": "grenzen die synthetische Evolutionstheorie von nichtwissenschaftlichen Vorstellungen ab.",
+   "description": "grenzen die synthetische Evolutionstheorie von nichtwissenschaftlichen Vorstellungen ab.",
+   "sourceText": "grenzen die synthetische Evolutionstheorie von nichtwissenschaftlichen Vorstellungen ab.",
+   "sourceSpan": "S. 22, QP 2.6",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.6",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-6-004",
+   "passageId": "ni-bio-sekii-p015",
+   "topicCode": "QP 2.6",
+   "title": "erklären Koevolution ultimat und vermeiden dabei finale Begründungen.",
+   "description": "erklären Koevolution ultimat und vermeiden dabei finale Begründungen.",
+   "sourceText": "erklären Koevolution ultimat und vermeiden dabei finale Begründungen.",
+   "sourceSpan": "S. 22, QP 2.6",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.6",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-6-005",
+   "passageId": "ni-bio-sekii-p015",
+   "topicCode": "QP 2.6",
+   "title": "beschreiben den populationsgenetischen Artbegriff.",
+   "description": "beschreiben den populationsgenetischen Artbegriff.",
+   "sourceText": "beschreiben den populationsgenetischen Artbegriff.",
+   "sourceSpan": "S. 22, QP 2.6",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.6",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-7-001",
+   "passageId": "ni-bio-sekii-p016",
+   "topicCode": "QP 2.7",
+   "title": "analysieren Kosten und Nutzen von Verhaltensweisen hinsichtlich ihrer Konsequenzen für die reproduktive …",
+   "description": "analysieren Kosten und Nutzen von Verhaltensweisen hinsichtlich ihrer Konsequenzen für die reproduktive Fitness.",
+   "sourceText": "analysieren Kosten und Nutzen von Verhaltensweisen hinsichtlich ihrer Konsequenzen für die reproduktive Fitness.",
+   "sourceSpan": "S. 22, QP 2.7",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.7",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-7-002",
+   "passageId": "ni-bio-sekii-p016",
+   "topicCode": "QP 2.7",
+   "title": "erklären Verhaltensweisen aus ultimater und proximater Sicht und vermeiden finale Aussagen.",
+   "description": "erklären Verhaltensweisen aus ultimater und proximater Sicht und vermeiden finale Aussagen.",
+   "sourceText": "erklären Verhaltensweisen aus ultimater und proximater Sicht und vermeiden finale Aussagen.",
+   "sourceSpan": "S. 22, QP 2.7",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.7",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-7-003",
+   "passageId": "ni-bio-sekii-p016",
+   "topicCode": "QP 2.7",
+   "title": "erläutern exogene und endogene Ursachen für das Sozialverhalten von Primaten.",
+   "description": "erläutern exogene und endogene Ursachen für das Sozialverhalten von Primaten.",
+   "sourceText": "erläutern exogene und endogene Ursachen für das Sozialverhalten von Primaten.",
+   "sourceSpan": "S. 22, QP 2.7",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.7",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-7-004",
+   "passageId": "ni-bio-sekii-p016",
+   "topicCode": "QP 2.7",
+   "title": "beobachten und dokumentieren geschlechtsspezifische Verhaltensweisen von Primaten und leiten deren …",
+   "description": "beobachten und dokumentieren geschlechtsspezifische Verhaltensweisen von Primaten und leiten deren adaptiven Wert ab.",
+   "sourceText": "beobachten und dokumentieren geschlechtsspezifische Verhaltensweisen von Primaten und leiten deren adaptiven Wert ab.",
+   "sourceSpan": "S. 22, QP 2.7",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.7",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-7-005",
+   "passageId": "ni-bio-sekii-p016",
+   "topicCode": "QP 2.7",
+   "title": "erklären Maximierung der reproduktiven Fitness anhand von Paarungssystemen bei Primaten funktional.",
+   "description": "erklären Maximierung der reproduktiven Fitness anhand von Paarungssystemen bei Primaten funktional.",
+   "sourceText": "erklären Maximierung der reproduktiven Fitness anhand von Paarungssystemen bei Primaten funktional.",
+   "sourceSpan": "S. 22, QP 2.7",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.7",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-8-001",
+   "passageId": "ni-bio-sekii-p017",
+   "topicCode": "QP 2.8",
+   "title": "vergleichen Hypothesen zum evolutiven Ursprung und zur Ausbreitung des rezenten Menschen.",
+   "description": "vergleichen Hypothesen zum evolutiven Ursprung und zur Ausbreitung des rezenten Menschen.",
+   "sourceText": "vergleichen Hypothesen zum evolutiven Ursprung und zur Ausbreitung des rezenten Menschen.",
+   "sourceSpan": "S. 22, QP 2.8",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.8",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-8-002",
+   "passageId": "ni-bio-sekii-p017",
+   "topicCode": "QP 2.8",
+   "title": "rekonstruieren einen Stammbaum der menschlichen Evolution auf Basis ausgewählter morphologischer Merkmale.",
+   "description": "rekonstruieren einen Stammbaum der menschlichen Evolution auf Basis ausgewählter morphologischer Merkmale.",
+   "sourceText": "rekonstruieren einen Stammbaum der menschlichen Evolution auf Basis ausgewählter morphologischer Merkmale.",
+   "sourceSpan": "S. 22, QP 2.8",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.8",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-8-003",
+   "passageId": "ni-bio-sekii-p017",
+   "topicCode": "QP 2.8",
+   "title": "prüfen Fossilfunde hinsichtlich ihrer Aussagekraft bei der Rekonstruktion von phylogenetischer …",
+   "description": "prüfen Fossilfunde hinsichtlich ihrer Aussagekraft bei der Rekonstruktion von phylogenetischer Verwandtschaft des Menschen.",
+   "sourceText": "prüfen Fossilfunde hinsichtlich ihrer Aussagekraft bei der Rekonstruktion von phylogenetischer Verwandtschaft des Menschen.",
+   "sourceSpan": "S. 22, QP 2.8",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.8",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-2-8-004",
+   "passageId": "ni-bio-sekii-p017",
+   "topicCode": "QP 2.8",
+   "title": "beurteilen den Einfluss der kulturellen Evolution anhand von Sprach- und Werkzeuggebrauch auf die …",
+   "description": "beurteilen den Einfluss der kulturellen Evolution anhand von Sprach- und Werkzeuggebrauch auf die menschliche Evolution.",
+   "sourceText": "beurteilen den Einfluss der kulturellen Evolution anhand von Sprach- und Werkzeuggebrauch auf die menschliche Evolution.",
+   "sourceSpan": "S. 22, QP 2.8",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 22, QP 2.8",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-001",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "erläutern das Ökosystem als Beziehungsgefüge zwischen Biotop und Biozönose unter Einbeziehung der …",
+   "description": "erläutern das Ökosystem als Beziehungsgefüge zwischen Biotop und Biozönose unter Einbeziehung der spezifischen biotischen und abiotischen Faktoren.",
+   "sourceText": "erläutern das Ökosystem als Beziehungsgefüge zwischen Biotop und Biozönose unter Einbeziehung der spezifischen biotischen und abiotischen Faktoren.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-002",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "wenden labor- und freilandbiologische Geräte und Techniken zur qualitativen und quantitativen Erfassung …",
+   "description": "wenden labor- und freilandbiologische Geräte und Techniken zur qualitativen und quantitativen Erfassung von Arten in einem Areal sachgerecht an.",
+   "sourceText": "wenden labor- und freilandbiologische Geräte und Techniken zur qualitativen und quantitativen Erfassung von Arten in einem Areal sachgerecht an.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-003",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "interpretieren die Ergebnisse freilandbiologischer Untersuchungen und leiten Aussagen zur Biodiversität ab.",
+   "description": "interpretieren die Ergebnisse freilandbiologischer Untersuchungen und leiten Aussagen zur Biodiversität ab.",
+   "sourceText": "interpretieren die Ergebnisse freilandbiologischer Untersuchungen und leiten Aussagen zur Biodiversität ab.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-004",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "vergleichen unter Bezug auf biotische und abiotische Faktoren physiologische und ökologische Potenz.",
+   "description": "vergleichen unter Bezug auf biotische und abiotische Faktoren physiologische und ökologische Potenz.",
+   "sourceText": "vergleichen unter Bezug auf biotische und abiotische Faktoren physiologische und ökologische Potenz.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-005",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "planen ein Experiment zur Toleranz von Organismen gegenüber einem ausgewählten abiotischen Faktor und …",
+   "description": "planen ein Experiment zur Toleranz von Organismen gegenüber einem ausgewählten abiotischen Faktor und führen es unter Berücksichtigung des Variablengefüges durch, nehmen quantitative Daten auf und werten sie aus.",
+   "sourceText": "planen ein Experiment zur Toleranz von Organismen gegenüber einem ausgewählten abiotischen Faktor und führen es unter Berücksichtigung des Variablengefüges durch, nehmen quantitative Daten auf und werten sie aus.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-006",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "präsentieren die erhobenen Daten zur Toleranz von Organismen gegenüber einem abiotischen Faktor mithilfe …",
+   "description": "präsentieren die erhobenen Daten zur Toleranz von Organismen gegenüber einem abiotischen Faktor mithilfe einer geeigneten Darstellungsform.",
+   "sourceText": "präsentieren die erhobenen Daten zur Toleranz von Organismen gegenüber einem abiotischen Faktor mithilfe einer geeigneten Darstellungsform.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-007",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "erläutern inter- und intraspezifische Konkurrenz, Räuber-Beute-Beziehung, Parasitismus und Symbiose als …",
+   "description": "erläutern inter- und intraspezifische Konkurrenz, Räuber-Beute-Beziehung, Parasitismus und Symbiose als Wechselbeziehungen zwischen Organismen an konkreten Beispielen.",
+   "sourceText": "erläutern inter- und intraspezifische Konkurrenz, Räuber-Beute-Beziehung, Parasitismus und Symbiose als Wechselbeziehungen zwischen Organismen an konkreten Beispielen.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-008",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "werten Ökogramme im Hinblick auf interspezifische Konkurrenz aus.",
+   "description": "werten Ökogramme im Hinblick auf interspezifische Konkurrenz aus.",
+   "sourceText": "werten Ökogramme im Hinblick auf interspezifische Konkurrenz aus.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-1-009",
+   "passageId": "ni-bio-sekii-p018",
+   "topicCode": "QP 3.1",
+   "title": "stellen die ökologische Nische als Beziehungsgefüge zwischen einer Art und ihrer Umwelt mithilfe einer …",
+   "description": "stellen die ökologische Nische als Beziehungsgefüge zwischen einer Art und ihrer Umwelt mithilfe einer geeigneten Darstellungsform dar.",
+   "sourceText": "stellen die ökologische Nische als Beziehungsgefüge zwischen einer Art und ihrer Umwelt mithilfe einer geeigneten Darstellungsform dar.",
+   "sourceSpan": "S. 23, QP 3.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-2-001",
+   "passageId": "ni-bio-sekii-p019",
+   "topicCode": "QP 3.2",
+   "title": "erläutern exponentielle und logistische Entwicklungen von Populationen vor dem Hintergrund von Regulation …",
+   "description": "erläutern exponentielle und logistische Entwicklungen von Populationen vor dem Hintergrund von Regulation in Ökosystemen.",
+   "sourceText": "erläutern exponentielle und logistische Entwicklungen von Populationen vor dem Hintergrund von Regulation in Ökosystemen.",
+   "sourceSpan": "S. 23, QP 3.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-2-002",
+   "passageId": "ni-bio-sekii-p019",
+   "topicCode": "QP 3.2",
+   "title": "erklären r- und K-Fortpflanzungsstrategien funktional.",
+   "description": "erklären r- und K-Fortpflanzungsstrategien funktional.",
+   "sourceText": "erklären r- und K-Fortpflanzungsstrategien funktional.",
+   "sourceSpan": "S. 23, QP 3.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 23, QP 3.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-3-001",
+   "passageId": "ni-bio-sekii-p020",
+   "topicCode": "QP 3.3",
+   "title": "erläutern Biomassetransfer und Energienutzung in Nahrungsketten und -netzen.",
+   "description": "erläutern Biomassetransfer und Energienutzung in Nahrungsketten und -netzen.",
+   "sourceText": "erläutern Biomassetransfer und Energienutzung in Nahrungsketten und -netzen.",
+   "sourceSpan": "S. 24, QP 3.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-3-002",
+   "passageId": "ni-bio-sekii-p020",
+   "topicCode": "QP 3.3",
+   "title": "wählen Daten zu einer hormonartig wirkenden Substanz in einer Nahrungskette aus und erschließen dazu …",
+   "description": "wählen Daten zu einer hormonartig wirkenden Substanz in einer Nahrungskette aus und erschließen dazu Informationen aus Quellen mit verschiedenen, auch komplexen Darstellungsformen.",
+   "sourceText": "wählen Daten zu einer hormonartig wirkenden Substanz in einer Nahrungskette aus und erschließen dazu Informationen aus Quellen mit verschiedenen, auch komplexen Darstellungsformen.",
+   "sourceSpan": "S. 24, QP 3.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-3-003",
+   "passageId": "ni-bio-sekii-p020",
+   "topicCode": "QP 3.3",
+   "title": "erläutern Stoffflüsse in Ökosystemen der Biosphäre anhand des Kohlenstoffkreislaufs.",
+   "description": "erläutern Stoffflüsse in Ökosystemen der Biosphäre anhand des Kohlenstoffkreislaufs.",
+   "sourceText": "erläutern Stoffflüsse in Ökosystemen der Biosphäre anhand des Kohlenstoffkreislaufs.",
+   "sourceSpan": "S. 24, QP 3.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-3-004",
+   "passageId": "ni-bio-sekii-p020",
+   "topicCode": "QP 3.3",
+   "title": "diskutieren evidenzbasiert zu den Auswirkungen des anthropogenen Treibhauseffekts auf den Stofffluss in …",
+   "description": "diskutieren evidenzbasiert zu den Auswirkungen des anthropogenen Treibhauseffekts auf den Stofffluss in einer Nahrungskette.",
+   "sourceText": "diskutieren evidenzbasiert zu den Auswirkungen des anthropogenen Treibhauseffekts auf den Stofffluss in einer Nahrungskette.",
+   "sourceSpan": "S. 24, QP 3.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-3-005",
+   "passageId": "ni-bio-sekii-p020",
+   "topicCode": "QP 3.3",
+   "title": "entwickeln auf Basis des ökologischen Fußabdrucks Handlungsoptionen in alltagsrelevanten …",
+   "description": "entwickeln auf Basis des ökologischen Fußabdrucks Handlungsoptionen in alltagsrelevanten Entscheidungssituationen zur Kohlenstoffdioxidbilanz und wägen sie ab.",
+   "sourceText": "entwickeln auf Basis des ökologischen Fußabdrucks Handlungsoptionen in alltagsrelevanten Entscheidungssituationen zur Kohlenstoffdioxidbilanz und wägen sie ab.",
+   "sourceSpan": "S. 24, QP 3.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-3-006",
+   "passageId": "ni-bio-sekii-p020",
+   "topicCode": "QP 3.3",
+   "title": "erläutern mikrobielle Stickstoff-Fixierung, Nitrifikation, Denitrifikation und Ammonifikation durch …",
+   "description": "erläutern mikrobielle Stickstoff-Fixierung, Nitrifikation, Denitrifikation und Ammonifikation durch Mikroorganismen als Chemosynthese.",
+   "sourceText": "erläutern mikrobielle Stickstoff-Fixierung, Nitrifikation, Denitrifikation und Ammonifikation durch Mikroorganismen als Chemosynthese.",
+   "sourceSpan": "S. 24, QP 3.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-3-007",
+   "passageId": "ni-bio-sekii-p020",
+   "topicCode": "QP 3.3",
+   "title": "stellen einen Stickstoffkreislauf auf molekularer Ebene unter Berücksichtigung von Produzenten, …",
+   "description": "stellen einen Stickstoffkreislauf auf molekularer Ebene unter Berücksichtigung von Produzenten, Konsumenten und Destruenten schematisch dar.",
+   "sourceText": "stellen einen Stickstoffkreislauf auf molekularer Ebene unter Berücksichtigung von Produzenten, Konsumenten und Destruenten schematisch dar.",
+   "sourceSpan": "S. 24, QP 3.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-4-001",
+   "passageId": "ni-bio-sekii-p021",
+   "topicCode": "QP 3.4",
+   "title": "erläutern die Nutzung von Ressourcen im Sinne einer nachhaltigen Entwicklung unter Berücksichtigung von …",
+   "description": "erläutern die Nutzung von Ressourcen im Sinne einer nachhaltigen Entwicklung unter Berücksichtigung von Biodiversität.",
+   "sourceText": "erläutern die Nutzung von Ressourcen im Sinne einer nachhaltigen Entwicklung unter Berücksichtigung von Biodiversität.",
+   "sourceSpan": "S. 24, QP 3.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-3-4-002",
+   "passageId": "ni-bio-sekii-p021",
+   "topicCode": "QP 3.4",
+   "title": "reflektieren kurz- und langfristige sowie lokale und globale Folgen einer Erhaltungs- und …",
+   "description": "reflektieren kurz- und langfristige sowie lokale und globale Folgen einer Erhaltungs- und Renaturierungsmaßnahme und bewerten deren Auswirkungen im Hinblick auf Nachhaltigkeit aus ökologischer, ökonomischer und sozialer Perspektive.",
+   "sourceText": "reflektieren kurz- und langfristige sowie lokale und globale Folgen einer Erhaltungs- und Renaturierungsmaßnahme und bewerten deren Auswirkungen im Hinblick auf Nachhaltigkeit aus ökologischer, ökonomischer und sozialer Perspektive.",
+   "sourceSpan": "S. 24, QP 3.4",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 24, QP 3.4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-001",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "erläutern die Entstehung und Aufrechterhaltung des Ruhepotenzials auch unter Berücksichtigung des Prinzips …",
+   "description": "erläutern die Entstehung und Aufrechterhaltung des Ruhepotenzials auch unter Berücksichtigung des Prinzips des Fließgleichgewichts",
+   "sourceText": "erläutern die Entstehung und Aufrechterhaltung des Ruhepotenzials auch unter Berücksichtigung des Prinzips des Fließgleichgewichts",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-002",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "sowie den Ablauf des Aktionspotenzials.",
+   "description": "sowie den Ablauf des Aktionspotenzials.",
+   "sourceText": "sowie den Ablauf des Aktionspotenzials.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-003",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "leiten aus Potenzialmessungen Ionenströme an Axonen ab.",
+   "description": "leiten aus Potenzialmessungen Ionenströme an Axonen ab.",
+   "sourceText": "leiten aus Potenzialmessungen Ionenströme an Axonen ab.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-004",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "skizzieren die Struktur eines Neurons schematisch.",
+   "description": "skizzieren die Struktur eines Neurons schematisch.",
+   "sourceText": "skizzieren die Struktur eines Neurons schematisch.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-005",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "erläutern die Codierung von Information bei der Übertragung von Erregung zwischen Nervenzellen sowie …",
+   "description": "erläutern die Codierung von Information bei der Übertragung von Erregung zwischen Nervenzellen sowie Nerven- und Muskelzellen an cholinergen Synapsen.",
+   "sourceText": "erläutern die Codierung von Information bei der Übertragung von Erregung zwischen Nervenzellen sowie Nerven- und Muskelzellen an cholinergen Synapsen.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-006",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "simulieren kontinuierliche und saltatorische Erregungsleitung am Axon und diskutieren Möglichkeiten und …",
+   "description": "simulieren kontinuierliche und saltatorische Erregungsleitung am Axon und diskutieren Möglichkeiten und Grenzen des Modells.",
+   "sourceText": "simulieren kontinuierliche und saltatorische Erregungsleitung am Axon und diskutieren Möglichkeiten und Grenzen des Modells.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-007",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "recherchieren zu neuronalen Störungen durch Stoffeinwirkungen an Synapsen und wählen passende Quellen aus.",
+   "description": "recherchieren zu neuronalen Störungen durch Stoffeinwirkungen an Synapsen und wählen passende Quellen aus.",
+   "sourceText": "recherchieren zu neuronalen Störungen durch Stoffeinwirkungen an Synapsen und wählen passende Quellen aus.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-008",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "beschreiben die molekularen Vorgänge an einer hemmenden Synapse.",
+   "description": "beschreiben die molekularen Vorgänge an einer hemmenden Synapse.",
+   "sourceText": "beschreiben die molekularen Vorgänge an einer hemmenden Synapse.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-009",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "interpretieren Daten zur neuronalen Verrechnung, indem sie aus ihnen räumliche und zeitliche Summation …",
+   "description": "interpretieren Daten zur neuronalen Verrechnung, indem sie aus ihnen räumliche und zeitliche Summation ableiten.",
+   "sourceText": "interpretieren Daten zur neuronalen Verrechnung, indem sie aus ihnen räumliche und zeitliche Summation ableiten.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-1-010",
+   "passageId": "ni-bio-sekii-p022",
+   "topicCode": "QP 4.1",
+   "title": "erläutern die Bildung von Rezeptorpotenzialen an primären sowie sekundären Sinneszellen als Folge von …",
+   "description": "erläutern die Bildung von Rezeptorpotenzialen an primären sowie sekundären Sinneszellen als Folge von Signaltransduktion.",
+   "sourceText": "erläutern die Bildung von Rezeptorpotenzialen an primären sowie sekundären Sinneszellen als Folge von Signaltransduktion.",
+   "sourceSpan": "S. 25, QP 4.1",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-2-001",
+   "passageId": "ni-bio-sekii-p023",
+   "topicCode": "QP 4.2",
+   "title": "erläutern die chemische Informationsübertragung durch Peptid- und Steroidhormone, die aus Drüsenzellen in …",
+   "description": "erläutern die chemische Informationsübertragung durch Peptid- und Steroidhormone, die aus Drüsenzellen in das Blut sezerniert werden und Reaktionen in anderen Zellen bewirken.",
+   "sourceText": "erläutern die chemische Informationsübertragung durch Peptid- und Steroidhormone, die aus Drüsenzellen in das Blut sezerniert werden und Reaktionen in anderen Zellen bewirken.",
+   "sourceSpan": "S. 25, QP 4.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-2-002",
+   "passageId": "ni-bio-sekii-p023",
+   "topicCode": "QP 4.2",
+   "title": "leiten aus komplexen Darstellungsformen die Verknüpfung neuronaler und hormoneller Informationsübertragung ab.",
+   "description": "leiten aus komplexen Darstellungsformen die Verknüpfung neuronaler und hormoneller Informationsübertragung ab.",
+   "sourceText": "leiten aus komplexen Darstellungsformen die Verknüpfung neuronaler und hormoneller Informationsübertragung ab.",
+   "sourceSpan": "S. 25, QP 4.2",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 25, QP 4.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  },
+  {
+   "id": "ni-sekii-qp-4-3-001",
+   "passageId": "ni-bio-sekii-p024",
+   "topicCode": "QP 4.3",
+   "title": "erläutern neuronale Plastizität als Umbau zellulärer Strukturen des Gehirns beim Lernen.",
+   "description": "erläutern neuronale Plastizität als Umbau zellulärer Strukturen des Gehirns beim Lernen.",
+   "sourceText": "erläutern neuronale Plastizität als Umbau zellulärer Strukturen des Gehirns beim Lernen.",
+   "sourceSpan": "S. 26, QP 4.3",
+   "sourceRef": "Kerncurriculum für das Gymnasium – gymnasiale Oberstufe (u. a.) Biologie, S. 26, QP 4.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-NI",
+    "stage:SekII",
+    "grade:Q"
+   ]
+  }
+ ]
+}

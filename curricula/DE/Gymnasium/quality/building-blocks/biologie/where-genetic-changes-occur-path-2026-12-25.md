@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:f97bc62d43bfdf5939eca5f072f809c26b3e4519035735b4e044bd8bfeec7719
+Edition: sha256:791252279ada0cc83c7c4e2009b76bdaecfeab7d91527055fba5ea2997ba57b8
 
 Path:
+- Goal text: confirmed. Goal 2 (gene/chromosome/genome mutation with level, cause, consequence) is taught and practised; A1 and A2 test the core. EN matches.
 - Goal 1: walkable from DNA/chromosome prior knowledge; base-pair replacement versus count change shown and practised (F, G, H).
 - Goal 2: deletion, inversion, gene mutation and unequal mitotic distribution explained; duplication practised; counts and base pairs correct.
 - Goal 3: lineage, germline, somatic mutation and conditional transmission explained and practised on a branching model.

@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:f5b548aafe69262bcd42dde5145f853e902cb1a60cd69a34220bc89f0f2c4a45
+Edition: sha256:6fe339da688fa105199dff5422fb594839ee8788201f072ade69f2bcd0d31b84
 
 Task and rubric: ask for the same; other valid rules and explanations are allowed.
 

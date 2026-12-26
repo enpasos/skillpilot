@@ -28,4 +28,15 @@ assert.equal(earlier.mappings.length, 3, 'The input stays unchanged')
 
 // A file left without any entry disappears.
 assert.deepEqual(applyMappingReplacements([{ name: 'empty', mappings: [{ legacyGoalId: 'row-1', to: 'a' }], decisions: [] }, reading]), [reading])
+// A reading with new row IDs names the earlier source it replaces as a whole, and no other source.
+const summary = { name: 'summary', sourceLandscapeId: 'old-source', mappings: [{ legacyGoalId: 'summary-1', to: 'a' }], decisions: [] }
+const otherSource = { name: 'other source', sourceLandscapeId: 'other', mappings: [{ legacyGoalId: 'summary-1', to: 'a' }], decisions: [] }
+const rows = {
+  name: 'rows', sourceLandscapeId: 'new-source', replacesEarlierMappings: true, replacesSourceLandscapeIds: ['old-source'],
+  mappings: [{ legacyGoalId: 'new-1', to: 'x' }], decisions: [],
+}
+assert.deepEqual(applyMappingReplacements([summary, rows, otherSource]), [rows, otherSource])
+// The names count only in a file that declares the replacement.
+const undeclared = { ...rows, replacesEarlierMappings: false }
+assert.deepEqual(applyMappingReplacements([summary, undeclared]), [summary, undeclared])
 console.log('Goal mapping replacement: passed')

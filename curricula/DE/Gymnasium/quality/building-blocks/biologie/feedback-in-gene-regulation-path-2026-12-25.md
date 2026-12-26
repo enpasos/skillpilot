@@ -1,20 +1,21 @@
 Verdict: confirmed
-Edition: sha256:7fe7ab452ce1db7ac9edba3cc89f0621fa4075093cf673dad1606a4035ad8cee
+Edition: sha256:3771a2e9783df13f2e10ab4f2097cea7a0d8900f141519510c28decff843799a
 
 Path:
-- Goal 1: heat-shock model, delay, positive vs. negative feedback and persisting mRNA are sound; scent exercise follows (36-41 = -5).
-- Goal 2: feedback loop vs. feedforward branch is correct; butterfly exercise including the two intervention predictions checks out.
-- Images fit lesson and give away no closing solution. German and English agree.
+- Goal 1: walkable from transcription-factor and biosynthesis prior; heat model and positive loop correct; 41 - 36 = 5.
+- Goal 2: walkable; loop versus feedforward branch and both knock-out predictions correct.
+- Images fit the lessons and reveal no closing-task answer.
 
 Closing task:
-- A1: goal 1; salt, T, mRNA, P, less salt; transfer is feedback via a transported substance.
-- A2: goal 2; two-factor logic as in the butterfly case, now combined with time and light.
-- A3 (reverse): goals 1 and 2; Q on at low salt excludes the P-only change, low salt excludes failed transport.
-- B (interpreting a given statement): goal 1; 730-605 = 125 new molecules from existing mRNA.
+- A1: goal 1; transfer is a loop that removes the stimulus instead of binding the regulator.
+- A2: goal 2; two-factor logic from the wing exercise in a new setting. A3: reverse question, correct by elimination.
+- B: given approach; 730 - 605 = 125 correct; old mRNA explains it. German and English agree.
 
 Must fix:
 - None.
 
 Should improve:
-- The goal 1 image is titled "Genaktivität simulieren"; title it after the goal ("Rückkopplungen und Signalwege beschreiben" / "Describe feedbacks and signal pathways").
-- English package shows both goal image descriptions in German; check that English alt texts exist.
+- Goal 1 image is captioned "Genaktivität simulieren"; use the goal title.
+- The closing task never asks about amplifying feedback or a feedforward branch, both taught and practised.
+- A2 is close to reading off the stated rules.
+- English learners get German images and image descriptions.
