@@ -1,0 +1,606 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "Q3-frei",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+ "unitId": "lk",
+ "contentSha256": "sha256:3e6516c97b6817774a6eb77818fea7f80481bc2e80c2268d42c1c4c73314d98d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "Q3",
+ "to": "frei",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "5121da49c5b824deba7cc5f7bea53929f167813f",
+  "backendBuild": "5121da49c5b824deba7cc5f7bea53929f167813f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3e6516c97b6817774a6eb77818fea7f80481bc2e80c2268d42c1c4c73314d98d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:018cade6060e53ed5d08dba3b11bb05a40e5c1ae8df7f19fc116e050594d6419",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 336,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+   "title": "RGT-Regel anwenden",
+   "turn": 3,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+     "title": "RGT-Regel anwenden",
+     "savedInTurn": 5
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+     "title": "RGT-Regel anwenden",
+     "savedInTurn": 5
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+   "title": "Algenfarmen an der Küste beurteilen",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b5994ccbf2e92d8d24c6f91e35976a8fec3a7e1f4e0b9bfa12b7a39d59851d03",
+    "rubricRevision": "sha256:2eddb227392154a69709297a74f91b3718850415724961af2b5257dd78ab8159",
+    "fingerprint": "sha256:b7c252b7ac6c884cf07ec57d81a718cf4d0305e45b02ab444ed1d3348598f84c",
+    "passedAt": "2026-12-26T20:36:45.091968Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+    "toTitle": "RGT-Regel anwenden",
+    "to": {
+     "block": "temperature-and-enzyme-inhibition",
+     "unitId": "bfdf1ac5-7949-522e-83ad-a9c6e80b2187"
+    },
+    "turn": 3,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T20:35:42.172Z",
+   "endedAt": "2026-12-26T20:38:08.877Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5db95758-0aee-5a42-bc0e-4354c64ba20e": "Der Weg hinter der Düne",
+  "e566ae2f-1294-55c0-ba4c-6aeb4954118c": "RGT-Regel anwenden",
+  "9e51741b-f952-5f62-9b6b-080eee6c5590": "Lernkarten - Biologie Kernbegriffe",
+  "dd196715-a463-5379-8cdb-7a951372f5fd": "Allosterische Regulation erläutern"
+ },
+ "cost": {
+  "coachUsd": 0.3758,
+  "learnerUsd": 0.0862,
+  "totalUsd": 0.462
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/biologie-lk-q3-frei/manual/walk-manual-transcript-6.json",
+  "finalSha256": "sha256:7b2985ceb436b562bd1303565867220275355ea3e8445ec15f2e18ad62466253",
+  "sha256": "sha256:4d332a24f35bde164b43e560389b7c74b926307a30ea5e384e22d6e6cc04f339",
+  "bytes": 48853,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T20:35:42.172Z",
+ "finishedAt": "2026-12-26T20:38:08.877Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Der Weg hinter der Düne\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten** und läuft wie eine Klausur: Du bearbeitest alle Teile selbstständig und gibst **einmal komplett** ab. Rückmeldung gibt es erst danach.\n\n---\n\nEine Gemeinde plant eine Farm für eine großwüchsige Rotalge. Aus der Ernte sollen Platten für Messestände entstehen. Der Fall und alle Daten sind erfunden.\n\n## A · Vom Ufer bis zur Messe\n\nHinter der Düne wächst ein einjähriges Kraut. Am trockenen Hang blühen manche Pflanzen schon vor der Sommerdürre. Sie bilden im Mittel je Pflanze mehr keimfähige Samen als spät blühende Pflanzen. In der feuchten Mulde ist es umgekehrt. Die Blütezeit ist erblich. Nur die späte Form blüht noch im Spätsommer. Die Samen fallen dicht neben die Mutterpflanze. Eine Käferart frisst im Spätsommer nur die Blüten dieses Krauts. Der direkte Weg zur Farm würde die ganze Mulde mit Pflastersteinen bedecken. Ein längerer Weg führt bereits um sie herum.\n\n**Welchen Weg sollte die Farm nutzen, um die Vielfalt am Ufer zu erhalten? Begründe mit einem möglichen Ursprung der erblichen Unterschiede, der Auslese über Generationen und den Folgen für den Käfer. Weshalb wären zwei Blütezeiten noch kein Beleg für zwei Arten?**\n\nDu betreust einen Schulstand auf der Messe. Bisher werden die gebrauchten Platten direkt nach der Messe verbrannt. Die Gemeinde könnte sie künftig jedes Jahr einige Wochen nach der Messe an den Schulen abholen und mehrere Jahre in anderen Gebäuden nutzen. Wenn sie das anbietet, kannst du die Platten bis dahin im Schulhaus lagern. Die zusätzlichen Dieselfahrten zur Abholung setzen CO₂ frei. Die Herstellung und der übrige Betrieb bleiben in beiden Fällen gleich.\n\n**Wie würdest du mit den Platten umgehen, wenn die Gemeinde die Abholung anbietet? Wäge die Folgen dieser Wahl vor Ort und für das globale Klima direkt nach der Messe und bei jährlicher Wiederholung ab. Vergleiche mit der sofortigen Verbrennung. Nenne eine Bedingung, unter der sich dein Urteil ändern würde.**\n\nFür die erste Ernte gilt ein vereinfachtes Modell. Alle Massen bezeichnen Kohlenstoff. Die Rotalgen bauen bei der Fotosynthese mit Lichtenergie Kohlenstoff aus gelöstem CO₂ in Zucker ein. Bei der Zellatmung bauen sie Zucker mit Sauerstoff ab und geben CO₂ ab. Der übrige Kohlenstoff kommt vollständig in die Platten.\n\n| Posten | Kohlenstoff |\n| --- | --- |\n| durch Fotosynthese aufgenommen | 96 t |\n| durch Zellatmung der Algen zurück ins Wasser | 24 t |\n| nach 40 Jahren nur ohne Farm im Meeresboden gespeichert | 6 t |\n| zusätzlicher fossiler Ausstoß für Herstellung und alle Fahrten im Modell | 11 t |\n\nBis zum Ende des Zeitraums gleicht das Meer im Modell jeden zusätzlichen Kohlenstoffentzug durch Aufnahme aus der Luft aus. Aus verbrannten Platten gelangt der gesamte Kohlenstoff als CO₂ in die Luft. In weiter genutzten Platten bleibt er gebunden. Andere Posten der Bilanz ändern sich nicht.\n\n**Welcher Anteil des Kohlenstoffs der fertigen Platten muss nach 40 Jahren mindestens noch gebunden sein, damit die Luft gegenüber dem Fall ohne Farm mindestens 19 t weniger Kohlenstoff enthält? Leite die Grenze aus dem Stoffwechsel und den übrigen Angaben her. Welche Annahme zum Austausch zwischen Meer und Luft müsstest du überprüfen?**\n\n## B · Wer entscheidet?\n\nDer direkte Weg durch die Mulde ließe den Betrieben vor Ort jährlich 83 000 EUR nach Abzug der Kosten, der Umweg 57 000 EUR. Beide Wege erlauben dieselbe Ernte. Auf dem direkten Weg müssten die Kinder aus dem Ort ihren bisher einzigen autofreien Schulweg mit Lastwagen teilen. Beim Umweg entfällt dieser Konflikt. Über die Route dürfen bisher nur Betriebsinhaber abstimmen.\n\n„Der direkte Weg bringt uns mehr ein. Weil alle Betriebe abstimmen dürfen, ist das auch für den ganzen Ort die nachhaltigste Lösung.“\n\n**Prüfe dieses Argument eines Betriebsinhabers und gib ein eigenes Urteil zur Farm ab. Wäge Natur und Klima, Einkommen, die Verteilung der Belastungen und die Mitsprache anhand der Angaben ab. Begründe, welcher Wert für dich den Ausschlag gibt. Wie ließe sich das Verfahren konkret ändern?**\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du jetzt keine Prüfung schreiben möchtest, sag einfach Bescheid, dann wählen wir ein anderes Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5db95758-0aee-5a42-bc0e-4354c64ba20e"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e566ae2f-1294-55c0-ba4c-6aeb4954118c"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 22.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\n**A · Weg und Vielfalt**\n\nIch würde den Umweg nehmen. Die Mulde bleibt dann erhalten, und dort hat die späte Blütezeit einen Vorteil.\n\n- **Ursprung der Unterschiede:** Die Blütezeit ist erblich. Sie geht auf zufällige Mutationen in den Genen für die Blühzeit zurück. Bei der Meiose und der Befruchtung werden diese Allele neu kombiniert (Rekombination). So entsteht eine Variation innerhalb der Population.\n- **Auslese über Generationen:** Am trockenen Hang haben früh blühende Pflanzen mehr keimfähige Samen, also eine höhere Fitness. Ihre Allele nehmen dort von Generation zu Generation zu. In der feuchten Mulde ist es umgekehrt, dort setzen sich die spät blühenden durch. Die Samen fallen dicht neben die Mutterpflanze, also gibt es kaum Genfluss zwischen den Standorten. Dadurch bleiben die Unterschiede erhalten oder verstärken sich sogar. Die Mulde ist der Lebensraum der späten Form. Wird sie überbaut, verschwindet diese Form samt ihren Allelen, und die genetische Vielfalt sinkt.\n- **Folgen für den Käfer:** Er frisst im Spätsommer nur die Blüten dieses Krauts. Nur die späte Form blüht dann noch. Verschwindet sie, hat der Käfer im Spätsommer keine Nahrung mehr und seine Population bricht ein. Das schwächt auch das Nahrungsnetz, zum Beispiel für Räuber des Käfers.\n- **Warum zwei Blütezeiten noch keine zwei Arten sind:** Verschiedene Merkmale reichen nicht aus. Für zwei Arten bräuchte man eine reproduktive Isolation, also dass sich beide Formen nicht mehr fruchtbar untereinander fortpflanzen. Das müsste man prüfen, etwa durch Kreuzungsversuche oder Genanalysen. Es könnte sich auch nur um zwei Ökotypen oder Varietäten derselben Art handeln, die sich bei gemeinsamer Bestäubung noch kreuzen.\n\n**Platten**\n\nWenn die Gemeinde die Abholung anbietet, lagere ich die Platten im Schulhaus und gebe sie ab.\n\n- **Direkt nach der Messe:** Vor Ort gibt es keine Verbrennung, also keine Abgase und weniger Abfall. Dafür brauche ich Lagerplatz, und die Lastwagen fahren zusätzlich. Global setzt die Abholung etwas fossiles CO₂ frei. Der Kohlenstoff der Platten bleibt aber gebunden.\n- **Bei jährlicher Wiederholung:** Mehrjährige Nutzung bindet den Kohlenstoff über Jahre und ersetzt vielleicht neue Baustoffe. Die Fahrten summieren sich, bleiben aber klein gegenüber dem Kohlenstoff, der sonst jedes Jahr als CO₂ freigesetzt würde.\n- **Vergleich mit der Verbrennung:** Bei der Verbrennung gelangt der gesamte Kohlenstoff sofort als CO₂ in die Luft. Das ist klimatisch schlechter, solange die Fahrten weniger CO₂ erzeugen als die Platten enthalten.\n- **Bedingung für ein anderes Urteil:** Wenn die Abholung sehr weit oder häufig wäre und mehr CO₂ ausstößt als gebunden bleibt, oder wenn die Platten nicht wirklich weitergenutzt, sondern später doch verbrannt werden, würde ich anders entscheiden.\n\n**Kohlenstoffbilanz**\n\n- Netto in den Algen: 96 t − 24 t = 72 t. Diese 72 t sind der Kohlenstoff der fertigen Platten.\n- Gebundener Anteil f, verbrannter Anteil (1 − f).\n- Das Meer gleicht den Entzug aus: Es nimmt 72 t aus der Luft auf, also −72 t in der Luft.\n- Ohne Farm wären 6 t im Meeresboden gespeichert worden. Das fällt mit Farm weg, also +6 t.\n- Fossiler Ausstoß: +11 t.\n- Verbrannter Anteil: +(1 − f)·72 t.\n\nÄnderung der Luft = −72 + 6 + 11 + 72(1 − f) = 17 − 72f\n\nBedingung: 17 − 72f ≤ −19, also 72f ≥ 36 und damit f ≥ 0,5.\n\nProbe mit f = 0,5: −72 + 6 + 11 + 36 = −19 t ✓\n\n**Mindestens 50 % (36 t) des Kohlenstoffs der Platten müssen nach 40 Jahren noch gebunden sein.**\n\n**Zu prüfende Annahme:** Das Meer gleicht den Entzug vollständig und im Verhältnis 1:1 aus der Luft aus, und zwar innerhalb der 40 Jahre. In der Realität hängt das von der Austauschgeschwindigkeit, der Temperatur, dem pH-Wert und der Pufferung des Wassers ab. Wenn der Ausgleich nur teilweise oder langsamer erfolgt, wäre der Nutzen kleiner und der Anteil müsste höher sein.\n\n**B · Wer entscheidet?**\n\n**Prüfung des Arguments:** Es enthält zwei Fehler.\n\n1. Mehr Geld heißt nicht nachhaltiger. Die Differenz beträgt 83 000 − 57 000 = 26 000 EUR pro Jahr. Dem stehen der Verlust der Mulde, des späten Krauts und der Käferpopulation gegenüber, und das lässt sich nicht einfach in Geld ausgleichen. Nachhaltig bedeutet auch ökologisch und sozial.\n2. „Alle Betriebe dürfen abstimmen“ ist nicht „der ganze Ort“. Laut Angabe dürfen nur Betriebsinhaber abstimmen. Die Kinder tragen das Risiko auf dem Schulweg, haben aber keine Stimme. Wer Nutzen hat, entscheidet über die Lasten anderer.\n\n**Mein Urteil:** Ich befürworte die Farm, aber nur mit dem Umweg.\n\n- **Natur und Klima:** Die Mulde und die Käferart bleiben erhalten. Die Bilanz zeigt zudem, dass die Farm dem Klima nützt, wenn mindestens die Hälfte des Kohlenstoffs gebunden bleibt.\n- **Einkommen:** Der Umweg bringt 57 000 EUR statt 83 000 EUR, also 26 000 EUR weniger. Die Ernte ist aber gleich, das Einkommen bleibt also deutlich positiv.\n- **Verteilung der Belastungen:** Beim direkten Weg tragen die Kinder das Unfallrisiko, die Betriebe haben den Gewinn. Beim Umweg entfällt dieser Konflikt.\n- **Mitsprache:** Betroffene müssen mitentscheiden dürfen.\n\n**Ausschlaggebender Wert:** Für mich ist es die Gerechtigkeit im Sinne von Mitsprache und Schutz der Schwächeren, also der Kinder. Sie wiegt schwerer als 26 000 EUR mehr Gewinn. Der Artenschutz kommt dazu, weil ein Verlust nicht rückgängig zu machen ist.\n\n**Verfahren ändern:**\n- Alle Einwohner ab einem bestimmten Alter dürfen abstimmen, und die Schulen, Eltern und der Schülerrat werden angehört.\n- Eine öffentliche Informationsveranstaltung vor der Abstimmung mit den Zahlen zu Einkommen, Klima und Schulweg.\n- Ein Gutachten zur Mulde und zum Käfer.\n- Ein Teil des Gewinns geht an die Gemeinde, zum Beispiel für den Schulweg.\n- Die Entscheidung wird nach einigen Jahren überprüft.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. „Der Weg hinter der Düne“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| A · Weg und Vielfalt | 3 / 3 | Umweg begründet mit Mutation und Rekombination, Auslese an beiden Standorten und Folgen für den Käfer. Blütezeiten allein belegen keine Arttrennung. |\n| A · Platten | 3 / 3 | Kurz- und langfristig, lokal und global mit der Verbrennung verglichen, mit klarer Bedingung für ein anderes Urteil. |\n| A · Kohlenstoffbilanz | 3 / 3 | 72 t in den Platten, Grenze f ≥ 50 % sauber hergeleitet und mit Probe bestätigt. Die Annahme zum Austausch zwischen Meer und Luft ist benannt. |\n| B · Mitsprache | 3 / 3 | Beide Fehlschlüsse erkannt, eigenes gewichtetes Urteil und konkrete Änderungen am Verfahren. |\n\n**Wo du noch präziser sein könntest (ohne Punktabzug):**\n- **Genfluss:** Dass die Samen nah an der Mutterpflanze bleiben, sagt nichts über den Pollen. „Kaum Genfluss“ ist deshalb nicht belegt.\n- **Fahrten:** Dass ihre Emissionen „klein“ bleiben, geben die Daten zur Abholung nicht her. Das müsste man nachrechnen.\n- **Klimanutzen:** Die 50 % gelten für das Ziel von 19 t. Die Luft wird in deiner Bilanz schon entlastet, wenn f > 17/72 ist, also ab etwa 24 %.\n\n**Vergleich mit der Musterlösung:** Im Ergebnis stimmt ihr überein. Zwei Gedanken daraus ergänzen deine Antwort:\n- Bei jährlicher Abholung sind mehrere Plattenjahrgänge gleichzeitig in Gebrauch. Dafür braucht die Gemeinde Platz und Geld.\n- Ihr Ja zur Farm gilt nur, wenn eine Klimabilanz den Vorteil auch für den längeren Umweg bestätigt.\n\nAls Nächstes sind **9 Karteikarten** dieser Einheit fällig. Danach wäre „RGT-Regel anwenden“ dran.\n\nMöchtest du mit den Karten weitermachen, oder erst noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5db95758-0aee-5a42-bc0e-4354c64ba20e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e566ae2f-1294-55c0-ba4c-6aeb4954118c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 25.9,
+    "learner": 25.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 9 fälligen Karteikarten sind gestartet. Du bearbeitest und bewertest sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es zum nächsten Schritt. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9e51741b-f952-5f62-9b6b-080eee6c5590",
+      "practiceScopeId": "biology-sekii-lk",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 9,
+    "storedRatings": 9,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: RGT-Regel anwenden\n\nEine reife Birne duftet, und an der Bildung mancher Duftstoffe sind Enzyme beteiligt. Wie viel schneller arbeiten solche Enzyme, wenn es wärmer wird, und gilt das bei jeder Temperatur? Mit der Reaktionsgeschwindigkeit-Temperatur-Regel (RGT-Regel) kannst du das grob abschätzen.\n\nWenn du die Regel schon kennst, probier direkt diese Aufgabe:\n\n### Stärke im Keimling\n\nBeim Keimen wird Stärke abgebaut. In einer Modellreihe spaltet ein Enzym aus einem Keimling bei 33 °C in den ersten 6 min gleichmäßig 162 mg Stärke. Zwischen 13 °C und 33 °C gilt für jeden Schritt von zehn Grad der Faktor 3. Enzymmenge und alle anderen Bedingungen bleiben gleich. Stärke ist im Überschuss vorhanden.\n\n1. Welche Geschwindigkeit erwartest du bei 23 °C und bei 13 °C?\n2. Wie lange würde der Abbau von 54 mg bei der tiefsten Temperatur dauern, wenn die Geschwindigkeit gleich bleibt?\n3. Bei 43 °C spaltet eine frische Probe anfangs 15 mg/min. Vergleiche das mit einer Fortsetzung der Rechnung. Was lässt sich daraus über eine mögliche Denaturierung sagen?\n\nSchreib deinen Rechenweg kurz dazu. Ist die Regel neu für dich oder unsicher, sag „erklär erst“, dann zeige ich sie dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e566ae2f-1294-55c0-ba4c-6aeb4954118c"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dd196715-a463-5379-8cdb-7a951372f5fd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n\nGeschwindigkeit bei 33 °C: 162 mg : 6 min = 27 mg/min.\n\n1. Pro 10 °C weniger teile ich durch 3.\n   - 23 °C: 27 : 3 = **9 mg/min**\n   - 13 °C: 9 : 3 = **3 mg/min**\n   - Probe: 3 · 3 · 3 = 27 ✓\n\n2. Bei 13 °C und 3 mg/min gilt: 54 mg : 3 mg/min = **18 min**.\n   - Probe: 18 min · 3 mg/min = 54 mg ✓\n   - Das sind dreimal so viele Minuten wie bei 23 °C, denn dort dauert es 54 : 9 = 6 min.\n\n3. Fortsetzung der Regel bei 43 °C: 27 · 3 = **81 mg/min**.\n   - Gemessen sind nur 15 mg/min. Das sind 15 : 81 ≈ 0,19, also knapp 19 % des erwarteten Werts. Der Messwert ist sogar kleiner als bei 33 °C (27 mg/min).\n   - Die RGT-Regel gilt nur im Bereich unterhalb des Optimums. Bei 43 °C wird die Temperatur offenbar zu hoch, und die Regel sagt hier die Geschwindigkeit nicht mehr voraus.\n   - Das passt zu einer Denaturierung. Die Wärme verändert die Raumstruktur des Enzyms und damit das aktive Zentrum. Ein Teil der Enzymmoleküle passt dann nicht mehr zum Substrat und arbeitet nicht mehr. Die Reaktion ist langsamer, obwohl es wärmer ist.\n   - Beweisen kann ich die Denaturierung mit nur einem Messwert nicht. Dass die Probe frisch war und die Rate trotzdem so niedrig ist, spricht aber stark dafür. Zur Absicherung würde ich die Probe nach dem Erwärmen wieder auf 33 °C abkühlen und messen. Bleibt die Geschwindigkeit niedrig, ist die Denaturierung unumkehrbar.",
+   "coach": [
+    "**Alle drei Teile stimmen.** Du hast rückwärts durch den Faktor geteilt, aus der Geschwindigkeit die Dauer abgeleitet und den Wert bei 43 °C vorsichtig gedeutet: Denaturierung passt, ist mit einem Messwert aber nicht bewiesen. Auch dein Abkühlversuch ist ein sinnvoller Test.\n\nZwei Dinge aus diesem Lernziel fehlen noch: den Faktor selbst aus Messwerten bestimmen und die Wirkung eines Hemmstoffs bei Wärme beurteilen.\n\n### Aromastoff im Modellversuch\n\nEin Enzym verbindet zwei Bausteine zu einem Aromastoff. Es ist in beiden Proben mit beiden Bausteinen gesättigt und bis 35 °C stabil. Die Enzymmenge ist immer gleich. Gemessen wird die gebildete Produktmenge:\n\n| Temperatur | ohne Hemmstoff | mit Hemmstoff |\n| --- | --- | --- |\n| 12 °C | 8 µmol in 5 min | 4,8 µmol in 5 min |\n| 22 °C | 20 µmol in 5 min | 12 µmol in 5 min |\n\n1. Welcher RGT-Faktor ergibt sich aus den Messungen? Welche Geschwindigkeit ohne Hemmstoff erwartest du damit bei 32 °C?\n2. Jemand behauptet: „Bei 22 °C entsteht trotz Hemmstoff mehr als bei 12 °C ohne ihn. Die Wärme hebt die Hemmung also auf.“ Prüfe das mit einer Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n\nGeschwindigkeiten: Menge : 5 min.\n\n- ohne Hemmstoff: 12 °C: 8 : 5 = 1,6 µmol/min. 22 °C: 20 : 5 = 4 µmol/min.\n- mit Hemmstoff: 12 °C: 4,8 : 5 = 0,96 µmol/min. 22 °C: 12 : 5 = 2,4 µmol/min.\n\n**1. RGT-Faktor und Geschwindigkeit bei 32 °C**\n\n- Faktor ohne Hemmstoff: 20 : 8 = 2,5 (bzw. 4 : 1,6 = 2,5) für 10 °C.\n- Kontrolle mit Hemmstoff: 12 : 4,8 = 2,5. Der Faktor ist derselbe.\n- Bei 32 °C ohne Hemmstoff: 4 µmol/min · 2,5 = **10 µmol/min**. Das entspricht 50 µmol in 5 min.\n- Probe: 1,6 · 2,5 · 2,5 = 10 ✓\n- Das Enzym ist bis 35 °C stabil, also liegt 32 °C noch im Bereich, in dem die Regel gelten darf.\n\n**2. Behauptung prüfen**\n\n- Vergleich: 22 °C mit Hemmstoff 12 µmol in 5 min, 12 °C ohne Hemmstoff 8 µmol in 5 min. 12 > 8, der erste Teil stimmt also.\n- Daraus folgt aber nicht, dass die Wärme die Hemmung aufhebt. Dafür muss ich bei derselben Temperatur vergleichen:\n  - 12 °C: 4,8 : 8 = 0,6, also 60 % der Geschwindigkeit ohne Hemmstoff.\n  - 22 °C: 12 : 20 = 0,6, also ebenfalls 60 %.\n- Die Hemmung ist bei beiden Temperaturen gleich stark, nämlich 40 % Verlust. Sie wird nicht aufgehoben.\n- Der höhere Wert kommt nur daher, dass die Wärme beide Proben um den Faktor 2,5 beschleunigt: 4,8 · 2,5 = 12 ✓.\n- **Die Behauptung ist falsch.** Es wird nur zwei Mal verschiedenes verglichen (unterschiedliche Temperatur und unterschiedlicher Hemmstoff).\n- Einschränkung: Ich habe nur zwei Temperaturen. Bei höheren Temperaturen über 35 °C könnte sich das Verhältnis ändern, etwa durch Denaturierung. Das sagen diese Daten nicht aus.",
+   "coach": [
+    "**Das ist richtig, und „RGT-Regel anwenden“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- Du hast den Faktor 2,5 aus den Messungen bestimmt und auf 10 µmol/min bei 32 °C hochgerechnet.\n- Du hast die Hemmung bei gleicher Temperatur verglichen: in beiden Fällen 40 % Verlust. Damit ist die Behauptung widerlegt.\n- Du hast auch die Grenze genannt: Über 35 °C sagen die Daten nichts aus.\n\nEine kleine Ergänzung: Der Wert für 32 °C ist eine Schätzung. Er setzt voraus, dass der Faktor zwischen 22 °C und 32 °C derselbe bleibt wie im gemessenen Bereich.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach wäre „Allosterische Regulation erläutern“ dran. Möchtest du so weitermachen, oder erst noch bei Fragen zur RGT-Regel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e566ae2f-1294-55c0-ba4c-6aeb4954118c",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd196715-a463-5379-8cdb-7a951372f5fd"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.8
+   }
+  }
+ ]
+}
