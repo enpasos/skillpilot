@@ -4597,7 +4597,11 @@ public class LearnerService {
             }
             if (isCompositionStructureGoalId(storedGoalId)) {
                 if (isProjectedTargetFocus(storedGoalId, projection)) {
-                    projectedGoalIds.add(storedGoalId);
+                    // A stored focus on a dissolved folder stays and is shown as the sections the folder held.
+                    List<String> held = compositionViewService
+                            .sectionsOfDissolvedFolder(storedGoalId, projection.learnerViews()).stream()
+                            .filter(id -> isProjectedTargetFocus(id, projection)).toList();
+                    projectedGoalIds.addAll(held.isEmpty() ? List.of(storedGoalId) : held);
                 }
                 continue;
             }

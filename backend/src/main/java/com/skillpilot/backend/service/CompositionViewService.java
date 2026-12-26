@@ -143,7 +143,8 @@ public class CompositionViewService {
             var authored = learnerViews.containsKey(reference.viewId()) ? findViewById(reference.viewId()) : view;
             if (authored != null && reference.viewId().equals(authored.get("viewId"))
                     && (authored == view || findStructureNode(authored.get("rootNodes"), reference.nodeId()) == null)) {
-                node = findStructureNode(previousCourseRoots(authored), reference.nodeId());
+                node = dissolvedFolder(view, reference.nodeId());
+                if (node == null) node = findStructureNode(previousCourseRoots(authored), reference.nodeId());
             }
         }
         if (node == null) {
@@ -163,6 +164,54 @@ public class CompositionViewService {
                 asString(node.get("label")),
                 List.copyOf(referencedGoalIds),
                 asString(node.get("labelEn")));
+    }
+
+    /** A folder that left the courses without a Land, by its node ID, with the sections it held. */
+    private record DissolvedFolder(String label, String labelEn, List<String> sections) { }
+
+    private static final class DissolvedFolders {
+        private static final Map<String, DissolvedFolder> BY_ID = readDissolvedFolders();
+    }
+
+    private static Map<String, DissolvedFolder> readDissolvedFolders() {
+        String resource = "/curriculum-compatibility/dissolved-national-folders.json";
+        try (var stream = CompositionViewService.class.getResourceAsStream(resource)) {
+            if (stream == null) throw new IllegalStateException("Missing " + resource);
+            return new ObjectMapper().readValue(stream, new TypeReference<>() {});
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot read " + resource, e);
+        }
+    }
+
+    /**
+     * A folder needs a larger question and a connecting block at its end (Product Owner, 17 December 2026). One without
+     * them was dissolved, and its sections stand on their own. A stored plan, focus, date or backup that names the
+     * folder reads it as these sections, as the learner's view shows them today.
+     */
+    private static Map<String, Object> dissolvedFolder(Map<String, Object> view, String nodeId) {
+        DissolvedFolder folder = DissolvedFolders.BY_ID.get(nodeId);
+        if (folder == null) return null;
+        List<Map<String, Object>> sections = folder.sections().stream()
+                .map(id -> findStructureNode(view.get("rootNodes"), id)).filter(Objects::nonNull).toList();
+        if (sections.isEmpty()) return null;
+        Map<String, Object> node = new LinkedHashMap<>();
+        node.put("id", nodeId);
+        node.put("label", folder.label());
+        node.put("labelEn", folder.labelEn());
+        node.put("children", sections);
+        return node;
+    }
+
+    /** The addresses of the sections a dissolved folder held, for the learner's tree; empty for any other address. */
+    List<String> sectionsOfDissolvedFolder(String syntheticGoalId, Map<String, Map<String, Object>> learnerViews) {
+        CompositionStructureReference reference = parseStructureReference(syntheticGoalId);
+        DissolvedFolder folder = reference == null || !hasNationalCourseHistory(reference.viewId()) ? null
+                : DissolvedFolders.BY_ID.get(reference.nodeId());
+        Map<String, Object> view = folder == null ? null : learnerView(reference.viewId(), learnerViews);
+        if (view == null || findStructureNode(view.get("rootNodes"), reference.nodeId()) != null) return List.of();
+        return folder.sections().stream().filter(id -> findStructureNode(view.get("rootNodes"), id) != null)
+                .map(id -> COMPOSITION_SYNTHETIC_PREFIX + reference.viewId() + COMPOSITION_STRUCTURE_SEPARATOR + id)
+                .toList();
     }
 
     private static final Set<String> PREVIOUS_NATIONAL_COURSES = Set.of(
