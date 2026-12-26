@@ -35,6 +35,10 @@ and #671 (Physics). Read the issue of your subject completely, then its working 
 [Chemistry](docs/dev/m9-chemie.md), [Biology](docs/dev/m9-biologie.md),
 [Mathematics and Physics](docs/dev/m9-mathematik-physik.md).
 
+**Finished as whole courses:** Biology (26 December 2026). A change of a title, question, place, order or
+prerequisite there takes M8 and M9 back. Renew both readings and the run through the course before the merge, as
+the working plan of the subject says.
+
 - Orders stand only in these issues and in comments of the account `enpasos` that do not begin with "Claude".
 - The Product Owner merges. He looks at samples and approves no single path or draft, so every delivery ends with
   links he can open. Write to him in German, short, in whole sentences.
