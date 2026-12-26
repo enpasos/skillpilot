@@ -79,7 +79,7 @@ Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](
 7. **Der Durchlauf im Chat**, mit einer Pause in jedem Baustein, einmal mit und einmal ohne AutoPilot. Fertig seit dem 25. Dezember 2026. Das haben wir dabei gelernt:
    - Wer ohne AutoPilot ein ganzes Halbjahr lernt, arbeitet viele Bausteine nebeneinander durch. Bricht der Lauf ab, ist nach vielen Runden noch keiner fertig. Ein Lauf je Baustein kostet dasselbe und hält sein Ergebnis fest.
    - Am Ende eines Lernbereichs schickte der Coach Lernende manchmal ins Cockpit, obwohl jeder Schritt im Chat möglich sein soll. Der Server sagt ihm jetzt, dass er den nächsten Lernbereich im Chat anbietet. Auch fällige Karteikarten bietet er dort an.
-   - 20 ältere Prüfungen verlangen einen Versuch im Fachraum. Mit AutoPilot kamen Lernende daran nicht vorbei. Sie stehen jetzt hinter der Abschlussaufgabe ihres Bausteins.
+   - 20 ältere Prüfungen verlangten einen Versuch im Fachraum. Mit AutoPilot kamen Lernende daran nicht vorbei. Sie haben den Kurs ohne Land am 26. Dezember 2026 mit den anderen älteren Aufgaben verlassen.
    - Versuche für zu Hause stellt sich der simulierte Lernende vor und berichtet seine Messwerte. Der Beleg zeigt also das Gespräch. Ob ein Versuch in der Küche gelingt, zeigt erst die Erprobung mit echten Lernenden.
    - 25 Lernziele verlangen eigene Quellen. Der simulierte Lernende darf dort im Netz suchen und lesen, nur nicht auf unseren Seiten mit den Lösungen. PDF-Dateien kann sein Web-Werkzeug nicht lesen. Verlinkt eine Aufgabe eine, bekommt er deshalb ihren ganzen Text.
    - Coach und Lernende laufen seit dem Nachmittag des 24. Dezember 2026 mit Claude Sonnet 5.5, davor lief der Coach mit Opus 5.5. Jeder Beleg nennt seine Modelle.

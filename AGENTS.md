@@ -71,10 +71,8 @@ already holds such a goal keeps it (`former-preparations-20261217.json`). A clus
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. The first 247 blocks
 are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
 the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
-in both languages. The walk in chat has confirmed every block, so all 247 of them have M9 since 25 December 2026. An exam that
-needs a supervised experiment stands behind the closing task of its block
-(`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
-goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
+in both languages. The walk in chat has confirmed every block, so all 247 of them have M9 since 25 December 2026. When a learning
+area has no goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
 further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions). On 26 December 2026
 ten more followed for requirements of the KMK standards the course did not teach yet. All 273 have M9. Every requirement
 of the standards of 2020 and 2024 names its goals in
