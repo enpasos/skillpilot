@@ -7,12 +7,14 @@ Linearen Algebra. Ihr Video hat keinen Ton. Die Untertitel geben die Schritte
 und die Lernstunde als Text wieder.
 
 Die Karten der Lernstunde sind wörtliche Auszüge aus einer echten Sitzung vom
-26. Dezember 2026, Auslassungen tragen „…“. Claude Opus 5.5 war der Coach, in
-Claude Code mit dem Plugin 1.2.2 und einem Testprofil an einem lokalen Backend.
-Auch die lernende Person hat Claude gespielt, ihre erste Antwort war mit Absicht
-falsch. Die Karten stehen in unserer eigenen Darstellung und zeigen nicht die
-Oberfläche von Claude. Das steht auch im Bild. Drei Standbilder aus Claude Web
-sind vom 13. September 2026 und tragen ihr Datum.
+26. Dezember 2026. Der Coach stellte jeweils zwei Aufgaben auf einmal, gezeigt
+ist eine davon mit ihrer Antwort. In den Texten des Coachs stehen Auslassungen
+als „…“. Claude Opus 5.5 war der Coach, in Claude Code mit dem Plugin 1.2.2 und
+einem Testprofil an einem lokalen Backend. Auch die lernende Person hat Claude
+gespielt, ihre erste Antwort war mit Absicht falsch. Die Karten stehen in unserer
+eigenen Darstellung und zeigen nicht die Oberfläche von Claude. Das steht auch im
+Bild. Drei Standbilder aus Claude Web sind vom 13. September 2026 und tragen ihr
+Datum.
 
 So entstehen die englischen Bilder und das Video neu:
 
