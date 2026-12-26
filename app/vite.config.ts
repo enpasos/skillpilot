@@ -55,8 +55,7 @@ const SOURCE_GOAL_CLOSURE_REGISTRY_PATH = path.resolve(CURRICULA_ROOT, 'DE', 'Gy
 const QUALITY_STATUS_ROOT = path.resolve(REPO_ROOT, 'docs', 'qa-ci', 'status')
 const QUALITY_STATUS_PATH = path.resolve(REPO_ROOT, 'docs', 'qa-ci', 'status', 'curriculum-quality-status.json')
 const PROGRESS_DASHBOARD_SCRIPT_PATH = path.resolve(REPO_ROOT, 'scripts', 'progress_dashboard.py')
-const PROGRESS_DASHBOARD_PAGES = path.resolve(REPO_ROOT, 'scripts', 'config')
-const PROGRESS_DASHBOARD_OUTPUT = path.resolve(REPO_ROOT, 'tmp', 'progress-dashboard')
+const PROGRESS_DASHBOARD_PAGE = path.resolve(REPO_ROOT, 'scripts', 'config', 'progress-dashboard.html')
 const PROGRESS_DASHBOARD_REFRESH_MS = 5 * 60 * 1000
 const PUBLIC_DATA_ROOT = path.resolve(APP_ROOT, 'public', 'data')
 const execFileAsync = promisify(execFile)
@@ -2140,33 +2139,25 @@ const sendText = (res: ServerResponse, statusCode: number, body: string, content
   res.end(body)
 }
 
-// The local server and Workbench share the last atomic snapshots. A cold measurement
-// can take more than ten minutes. Never hold a browser request while waiting for it.
-const progressDashboard = { next: 0, running: false, failed: false }
+// The Workbench shows the page of scripts/progress_dashboard.py with the data that this script prints. As its own
+// server does, a failed measurement keeps the last state and is tried again with the next request.
+const progressDashboard: { until: number, last: Record<string, unknown>, running?: Promise<Record<string, unknown>> } = { until: 0, last: {} }
 
-const progressDashboardAnswer = async (detail: boolean): Promise<Record<string, unknown>> => {
-  const snapshot = path.join(PROGRESS_DASHBOARD_OUTPUT, detail ? 'flow.json' : 'home.json')
-  let answer: Record<string, unknown>
-  try {
-    answer = JSON.parse(await fs.readFile(snapshot, 'utf8'))
-  } catch {
-    answer = detail ? { data: null } : { root: null }
-  }
-  if (!progressDashboard.running && Date.now() >= progressDashboard.next) {
-    progressDashboard.running = true
-    execFile('python3', ['-B', PROGRESS_DASHBOARD_SCRIPT_PATH, '--refresh', '--working-tree'],
-      { cwd: REPO_ROOT, maxBuffer: 8 * 1024 * 1024 }, (error) => {
-        progressDashboard.running = false
-        progressDashboard.failed = Boolean(error)
-        progressDashboard.next = Date.now() + (error ? 30_000 : PROGRESS_DASHBOARD_REFRESH_MS)
-      })
-  }
-  if (progressDashboard.failed) answer.error = 'Die letzte Aktualisierung ist fehlgeschlagen.'
-  if (!detail) {
-    answer.refreshing = progressDashboard.running
-    answer.stale = Boolean(answer.stale || progressDashboard.failed)
-  }
-  return answer
+const progressDashboardAnswer = async (): Promise<Record<string, unknown>> => {
+  if (Date.now() < progressDashboard.until) return progressDashboard.last
+  progressDashboard.running ??= execFileAsync('python3', ['-B', PROGRESS_DASHBOARD_SCRIPT_PATH, '--json'],
+    { cwd: REPO_ROOT, maxBuffer: 8 * 1024 * 1024 })
+    .then(({ stdout }) => {
+      progressDashboard.last = JSON.parse(stdout) as Record<string, unknown>
+      progressDashboard.until = Date.now() + PROGRESS_DASHBOARD_REFRESH_MS
+      return progressDashboard.last
+    })
+    .catch((error) => {
+      console.error(error)
+      return { ...progressDashboard.last, error: true }
+    })
+    .finally(() => { progressDashboard.running = undefined })
+  return progressDashboard.running
 }
 
 type SkillpilotBuildVersion = {
@@ -2356,12 +2347,10 @@ const deckEditorDevPlugin = (useLocalApiProxy: boolean) => ({
           }
           res.setHeader('Cache-Control', 'no-store')
           const route = requestUrl.pathname.slice('/__progress-dashboard'.length)
-          if (route === '/data.json' || route === '/lernfluss/data.json') {
-            const answer = await progressDashboardAnswer(route === '/lernfluss/data.json')
-            sendJson(res, route === '/data.json' && !answer.root ? 202 : 200, answer)
-          } else if (route === '/' || route === '/lernfluss/') {
-            const file = route === '/' ? 'progress-dashboard-home.html' : 'progress-dashboard.html'
-            sendText(res, 200, await fs.readFile(path.join(PROGRESS_DASHBOARD_PAGES, file), 'utf8'), 'text/html; charset=utf-8')
+          if (route === '/data.json') {
+            sendJson(res, 200, await progressDashboardAnswer())
+          } else if (route === '/') {
+            sendText(res, 200, await fs.readFile(PROGRESS_DASHBOARD_PAGE, 'utf8'), 'text/html; charset=utf-8')
           } else if (route.startsWith('/katex/')) {
             // The app's own KaTeX sets the formulas of the page; nothing outside its dist folder is served.
             const folder = path.join(REPO_ROOT, 'app/node_modules/katex/dist')
@@ -2375,7 +2364,7 @@ const deckEditorDevPlugin = (useLocalApiProxy: boolean) => ({
             res.statusCode = 200
             res.setHeader('Content-Type', kind)
             res.end(await fs.readFile(file))
-          } else if (route === '' || route === '/lernfluss') {
+          } else if (route === '') {
             res.statusCode = 302
             res.setHeader('Location', requestUrl.pathname + '/')
             res.end()

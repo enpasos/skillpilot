@@ -11,7 +11,7 @@
  * Name every goal whose catalog entry changed. Only these entries of the ledger are renewed; many older entries are bound
  * to the text of their review on purpose, and the ledger's own checks report a changed goal that was not named. The
  * package digest needs the compiled release model and follows with
- * `scripts/renew_math_package_digest.sh`; an independent review is renewed with `scripts/renew_course_block_review.py`.
+ * `scripts/renew_math_package_digest.sh`.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'

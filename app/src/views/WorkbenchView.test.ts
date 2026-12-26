@@ -57,12 +57,13 @@ ensure(
   'the scoped start-page decision must not silently expand into a sitemap change',
 )
 
-// The Workbench and the standalone server share the home and learning-flow snapshots.
+// The Workbench shows the page and the data of scripts/progress_dashboard.py.
 const workbenchSource = readFileSync(new URL('./WorkbenchView.tsx', import.meta.url), 'utf8')
 const devServerSource = readFileSync(new URL('../../vite.config.ts', import.meta.url), 'utf8')
 ensure(
-  devServerSource.includes("PROGRESS_DASHBOARD_SCRIPT_PATH, '--refresh', '--working-tree'"),
-  'the Workbench must refresh both snapshots with separate evidence for the working tree',
+  devServerSource.includes("PROGRESS_DASHBOARD_SCRIPT_PATH, '--json'")
+    && devServerSource.includes("'scripts', 'config', 'progress-dashboard.html'"),
+  'the Workbench must show the page of the dashboard script with the data it prints',
 )
 ensure(
   (workbenchSource.match(/path: '\/__progress-dashboard\/',[^}]*serverPage: true/gu) ?? []).length === 2,
@@ -72,17 +73,11 @@ ensure(
   devServerSource.includes("requestUrl.pathname.slice('/__progress-dashboard'.length)"),
   'the dev server must resolve dashboard routes under the Workbench link',
 )
-for (const route of ['/', '/data.json', '/lernfluss/', '/lernfluss/data.json']) {
+for (const route of ['/', '/data.json']) {
   ensure(
     devServerSource.includes(`route === '${route}'`),
     `the dev server must answer /__progress-dashboard${route}`,
   )
 }
-ensure(
-  devServerSource.includes("progressDashboardAnswer(route === '/lernfluss/data.json')")
-    && devServerSource.includes("detail ? 'flow.json' : 'home.json'")
-    && devServerSource.includes("route === '/' ? 'progress-dashboard-home.html' : 'progress-dashboard.html'"),
-  'each dashboard page must receive its own snapshot',
-)
 
 console.log('Public and Workbench learning-goal book links passed')
