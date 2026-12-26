@@ -1,4 +1,4 @@
-import type { BuildingBlockProgress, CurriculumQualityFilter, CurriculumQualityStatus } from './curriculumQualityStatus'
+import type { BuildingBlockProgress, CurriculumQualityFilter, CurriculumQualityStatus, SchoolCourse } from './curriculumQualityStatus'
 import { courseQualityMaturityLevels } from './curriculumQualityStatus'
 export type {
   CurriculumHumanTrial, CurriculumQualityFilter, CurriculumQualityProjection, CurriculumQualityStatus,
@@ -9,10 +9,14 @@ export const maturityOrder = ['M0', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7'] as
 export type MaturityLevel = typeof maturityOrder[number]
 export const isMaturityLevel = (value: unknown): value is MaturityLevel =>
   maturityOrder.includes(value as MaturityLevel)
+/** The levels a subject reaches with all its goals, then those of a whole course. */
+export const levelOrder = [...maturityOrder, 'M8', 'M9'] as const
+export type QualityLevel = typeof levelOrder[number]
+export const isQualityLevel = (value: unknown): value is QualityLevel => levelOrder.includes(value as QualityLevel)
 
 // The colour identifies the level in both themes, in even steps from white (M0) to dark green (M9).
 // Evidence is shown separately.
-export const maturityClass: Record<MaturityLevel | 'M8' | 'M9', string> = {
+export const maturityClass: Record<QualityLevel, string> = {
   M0: 'border-[#b9cfc0] bg-[#ffffff] text-[#0a2417]',
   M1: 'border-[#a0c9aa] bg-[#d5f7dd] text-[#0a2417]',
   M2: 'border-[#7cbb8e] bg-[#aeeabf] text-[#0a2417]',
@@ -55,8 +59,8 @@ export const maturityCopy = {
     label: 'QS-Reifegrad', routeLabel: 'Routenprüfung', subjectStatusTitle: 'Qualität pro Fach',
     goals: 'Ziele', atomicGoals: 'atomar', warnings: 'Warnungen', failures: 'Fehler',
     legendTitle: 'Was bedeuten M0–M9?', unknown: 'Prüfstand nicht verfügbar',
-    // Beyond the levels of a subject: M8 for a whole course, M9 for each of its building blocks.
-    beyond: { M8: 'Geplant', M9: 'Je Baustein' },
+    // Beyond the levels of a subject: M8 for a whole course, M9 for each of its building blocks and then for the course.
+    beyond: { M8: 'Je Kurs', M9: 'Je Baustein, dann je Kurs' },
     legend: {
       M0: 'Ein verlässlicher Prüfstand liegt noch nicht vor.',
       ...criteria.de,
@@ -67,7 +71,7 @@ export const maturityCopy = {
     label: 'QA maturity', routeLabel: 'Route checks', subjectStatusTitle: 'Quality by subject',
     goals: 'goals', atomicGoals: 'atomic', warnings: 'warnings', failures: 'failures',
     legendTitle: 'What do M0–M9 mean?', unknown: 'Quality evidence unavailable',
-    beyond: { M8: 'Planned', M9: 'Per building block' },
+    beyond: { M8: 'Per course', M9: 'Per building block, then per course' },
     legend: {
       M0: 'No reliable QA baseline is available yet.',
       ...criteria.en,
@@ -78,6 +82,10 @@ export const maturityCopy = {
 /** M9 is awarded to the single building block first, so its count says how far a course or subject has come. */
 export const buildingBlockProgressText = ({ blocks, awardedBlocks }: BuildingBlockProgress, language: 'de' | 'en') =>
   language === 'de' ? `${awardedBlocks} von ${blocks} Bausteinen auf M9` : `${awardedBlocks} of ${blocks} building blocks on M9`
+export const schoolCourseTitles: Record<'de' | 'en', Record<SchoolCourse, string>> = {
+  de: { seki: 'Sekundarstufe I', gk: 'Grundkurs', lk: 'Leistungskurs' },
+  en: { seki: 'Lower secondary', gk: 'Basic course', lk: 'Advanced course' },
+}
 export const courseMaturityOrder = courseQualityMaturityLevels
 export const courseMaturityCopy = {
   de: {

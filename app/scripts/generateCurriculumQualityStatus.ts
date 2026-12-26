@@ -4,6 +4,7 @@ import { isNationalCourseView, nationalCoursePlacementIssues, nationalCourseTarg
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
 import { learningFlowStatus } from './lib/learningFlowInventory'
 import type { LearningFlowQuality } from './lib/learningFlowQuality'
+import { wholeCourseLevel, type WholeCourseKey } from './lib/schoolCourseQuality'
 import { validateSemanticAtomicityRecordShape } from './lib/semanticAtomicityRecordValidation'
 import { evaluateDirectAtomicRouteCoverage } from './lib/directAtomicRouteCoverage'
 import { explicitAtomicEndpointApplies, resolveExplicitAtomicRouteEndpoints } from './lib/explicitAtomicRouteEndpoints'
@@ -631,6 +632,10 @@ interface CurriculumStatus {
   frameworkId?: string
   path: string
   maturity: MaturityLevel
+  /** The courses without a Land of a subject cut into building blocks, each with its own level up to M9. */
+  courses?: { course: WholeCourseKey; level: CourseLevel }[]
+  /** The lowest level of these courses is the level of the subject. */
+  level?: CourseLevel
   learningFlow?: LearningFlowQuality
   humanTrialBlockingFindings: number
   goals: number
@@ -640,6 +645,12 @@ interface CurriculumStatus {
   mappingPipeline?: MappingPipelineStatus
   scopes: ScopeStatus[]
   rules: RuleResult[]
+}
+
+/** M8 and M9 judge a whole course (docs/concept/curriculum-quality-and-human-trial.en.md, sections 1.5 and 1.6). */
+type CourseLevel = MaturityLevel | 'M8' | 'M9'
+interface SchoolCourseReport {
+  courses: { landscapeId: string; wholeCourses: { course: WholeCourseKey; mapStands: boolean; learningHolds: boolean }[] }[]
 }
 
 interface StatusDocument {
@@ -926,6 +937,7 @@ const acceptedWarningsPath = resolve(repoRoot, 'docs/qa-ci/applicability-accepte
 const sourceLandscapeRegistryPath = resolve(repoRoot, 'curricula/DE/Gymnasium/provenance/source-landscape-registry.json')
 const sourceGoalMembershipRegistryPath = resolve(repoRoot, 'curricula/DE/Gymnasium/provenance/source-goal-membership-registry.json')
 const sourceGoalClosureRegistryPath = resolve(repoRoot, 'curricula/DE/Gymnasium/provenance/source-goal-closure-registry.json')
+const schoolCourseReportPath = 'docs/qa-ci/status/school-building-block-quality-status.json'
 const surrogateEvidencePath = resolve(
   repoRoot,
   'curricula/DE/Gymnasium/provenance/canonical-goal-surrogate-evidence-registry.json',
@@ -6484,6 +6496,13 @@ function pushGeneratedMarkdownNotice(lines: string[]): void {
   lines.push('')
 }
 
+function appendCourseLevels(lines: string[], status: StatusDocument, [heading, ...columns]: string[]) {
+  const rows = status.curricula.filter(curriculum => curriculum.courses)
+  if (!rows.length) return
+  lines.push(heading, '', `| ${columns.join(' | ')} |`, `| ${columns.map(() => '---').join(' | ')} |`,
+    ...rows.map(row => `| ${[row.subject, ...row.courses!.map(course => course.level)].join(' | ')} |`), '')
+}
+
 function appendLearningFlow(lines: string[], status: StatusDocument, de: boolean) {
   const subjects = status.curricula.filter(c => c.learningFlow)
   if (!subjects.length) return
@@ -6555,6 +6574,7 @@ function renderMarkdown(status: StatusDocument): string {
     lines.push(`| ${curriculum.title} | ${curriculum.maturity} | ${curriculum.goals} | ${curriculum.atomicGoals} | ${pipeline} | ${jurisdictionCoverage} | ${curriculum.scopes.length} | ${warnCount} | ${failCount} |`)
   })
   lines.push('')
+  appendCourseLevels(lines, status, ['## Courses without a Land', 'Subject', 'Lower secondary', 'Basic course', 'Advanced course'])
   lines.push('## Mapping Pipeline')
   lines.push('')
   lines.push('| Curriculum | Source | Jurisdiction | Original sources | Complete | Current step | Passages | Source goals | Exact | Partial | Exact share | Duration projection | Evidence note |')
@@ -6680,6 +6700,7 @@ function renderMarkdownDe(status: StatusDocument): string {
     lines.push(`| ${curriculum.title} | ${curriculum.maturity} | ${curriculum.goals} | ${curriculum.atomicGoals} | ${pipeline} | ${jurisdictionCoverage} | ${curriculum.scopes.length} | ${warnCount} | ${failCount} |`)
   })
   lines.push('')
+  appendCourseLevels(lines, status, ['## Kurse ohne Land', 'Fach', 'Bis Klasse 10', 'Grundkurs', 'Leistungskurs'])
   lines.push('## Mapping-Pipeline')
   lines.push('')
   lines.push('| Curriculum | Quelle | Bundesland | Originalquellen | Abgeschlossen | Aktueller Schritt | Passagen | Quellziele | Exakt | Teilweise | Exakt-Anteil | Dauerprojektion | Evidenzhinweis |')
@@ -6737,6 +6758,8 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/compositionStageRouteMembership.ts'))
   inputs.readText(resolve(repoRoot, 'app/src/utils/learnerCompositionScopeMatching.ts'))
   for (const path of PHYSICS_QA_SELECTOR_INPUT_PATHS) inputs.readText(resolve(repoRoot, path))
+  inputs.readText(resolve(repoRoot, 'app/scripts/lib/schoolCourseQuality.ts'))
+  const schoolCourseReport = JSON.parse(inputs.readText(resolve(repoRoot, schoolCourseReportPath))) as SchoolCourseReport
   const routeProfiles = createRouteProfiles(repoRoot, inputs)
   const { entries, sources } = loadCurrentCurriculumCatalog(inputs)
   const currentCatalog = requireCompleteCurrentCatalog(entries, sources)
@@ -6802,6 +6825,8 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
         : landscape.landscapeId === CANONICAL_GYM_PHYSICS_LANDSCAPE_ID ? 'physik' : undefined
       const learningFlow = subject && learningFlowStatus(repoRoot, inputs, subject, landscape,
         loadedLandscapes.map(entry => entry.landscape), maturity === 'M7')
+      const courses = schoolCourseReport.courses.find(row => row.landscapeId === landscape.landscapeId)?.wholeCourses
+        .map(whole => ({ course: whole.course, level: wholeCourseLevel<MaturityLevel>(maturity, whole) }))
       return {
         landscapeId: landscape.landscapeId,
         title: landscape.title,
@@ -6809,6 +6834,7 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
         frameworkId: landscape.frameworkId,
         path: toRepoPath(file),
         maturity,
+        ...(courses ? { courses, level: courses.map(row => row.level).sort()[0] } : {}),
         ...(learningFlow ? { learningFlow } : {}),
         humanTrialBlockingFindings: countHumanTrialBlockingFindings(landscape, goalVisualizationQaLedgers),
         goals: landscape.goals.length,

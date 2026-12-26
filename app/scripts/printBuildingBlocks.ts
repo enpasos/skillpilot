@@ -3,7 +3,8 @@
  * Prints the building blocks of the courses built with units as the central M9 report computes them from the
  * current files: unit, closing task and goals, and the digests a recorded piece of evidence is bound to. Read-only;
  * the chat walkthrough of criterion 4 (scripts/claude_block_walkthrough.mjs) binds its record with it.
- * `--school` prints the complete blocks of the canonical Mathematics and Physics courses instead.
+ * `--school` prints the complete blocks of the canonical school courses instead, and for each of the three courses of a
+ * subject without a Land its view, its blocks in order, its complete papers and the digests its way in chat is bound to.
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -12,7 +13,8 @@ import { fileURLToPath } from 'node:url'
 import type { ExamData, SkillLandscape } from '../src/landscapeTypes'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
 import { courses as sources, generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
-import { evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
+import { courseView, evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
+import { wholeCourseLevels, type SchoolCourseMap } from './lib/schoolCourseQuality'
 
 // The same three revisions as AssessmentMaterialRevision.of in the backend, including both languages.
 // The Linear Algebra course scores in quarters, which are exact in both serializers.
@@ -26,7 +28,8 @@ function materialOf(exam: ExamData) {
 }
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-const readLandscape = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8')) as SkillLandscape
+const read = <T>(path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8')) as T
+const readLandscape = (path: string) => read<SkillLandscape>(path)
 
 function schoolBlocks() {
   return evaluateSchoolCourses().map((course, index) => {
@@ -39,7 +42,19 @@ function schoolBlocks() {
         maxPoints: exam.scoring?.maxPoints, passingPoints: exam.scoring?.passingPoints, material: materialOf(exam),
         contentSha256: block.contentSha256, priorKnowledgeSha256: block.priorKnowledgeSha256 }
     })
-    return { landscapeId: course.landscapeId, courseSha256: digest(buildingBlocks.map(block => [block.unitId, block.contentSha256])), buildingBlocks }
+    const { subject } = schoolCourses[index]
+    const { blocks, papers = [] } = read<SchoolCourseMap>(`scripts/config/canonical-course-${subject}.json`)
+    const examTask = (id: string) => {
+      const goal = landscape.goals.find(entry => entry.id === id)
+      assert(goal?.examData, 'Missing exam for ' + id)
+      return { taskId: id, title: goal.title, titleEn: (goal as { titleEn?: string }).titleEn ?? null, maxPoints: goal.examData.scoring?.maxPoints,
+        passingPoints: goal.examData.scoring?.passingPoints, material: materialOf(goal.examData) }
+    }
+    const wholeCourses = course.wholeCourses.map(({ course: key, digests }) => ({ course: key, viewId: courseView(subject, key).viewId,
+      unitIds: blocks.filter(block => wholeCourseLevels[key].includes(block.level)).map(block => block.id),
+      papers: papers.filter(paper => paper.course === key).map(paper => ({ ...paper, parts: paper.parts.map(part => ({ choose: part.choose, tasks: part.taskIds.map(examTask) })) })),
+      mapSha256: digests.map, walk: digests.walk }))
+    return { landscapeId: course.landscapeId, courseSha256: digest(buildingBlocks.map(block => [block.unitId, block.contentSha256])), buildingBlocks, wholeCourses }
   })
 }
 

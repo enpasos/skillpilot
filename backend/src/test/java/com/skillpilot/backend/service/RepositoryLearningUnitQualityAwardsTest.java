@@ -14,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -203,7 +204,21 @@ class RepositoryLearningUnitQualityAwardsTest {
         var subject = provider.load().buildingBlocks().get("subject");
         assertThat(subject.progress()).isEqualTo(new BuildingBlockProgress(5, 5));
         assertThat(subject.wholeCourse()).isFalse();
+        assertThat(subject.courses()).isEmpty();
         assertThat(new PackageCurriculumQualitySnapshotProvider().load().buildingBlocks()).isEmpty();
+    }
+
+    @Test
+    void eachCourseOfASchoolSubjectCountsItsOwnBuildingBlocks() throws Exception {
+        publish(row);
+        var school = learningReport("subject", 5, 4);
+        var courses = school.putArray("wholeCourses");
+        courses.addObject().put("course", "seki").put("blocks", 2).put("awardedBlocks", 2);
+        courses.addObject().put("course", "gk").put("blocks", 2).put("awardedBlocks", 1);
+        courses.addObject().put("course", "lk").put("blocks", 3).put("awardedBlocks", 4);
+        publishLearning("school-building-block-quality-status.json", school);
+        assertThat(provider.load().buildingBlocks().get("subject").courses()).as("a count that contradicts itself is left out")
+                .containsExactly(Map.entry("seki", new BuildingBlockProgress(2, 2)), Map.entry("gk", new BuildingBlockProgress(2, 1)));
     }
 
     @Test
