@@ -1171,6 +1171,12 @@ test('a count of goals or exams beside the grading is no second score', () => {
     for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
     assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
   }
+  // After the last task of a paper the coach adds up all of them. Its own mark still has to be there and to agree.
+  for (const line of ['**Damit hast du alle vier Aufgaben der Abschlussarbeit mit 60 von 60 Punkten geschafft.**', 'In der ganzen Arbeit sind das 58 von 60 Punkten.', 'That makes 118 of 120 points in the whole paper.']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+    assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
+  }
   // On a scale an exam can have, and with the word points, the total stays a contradiction.
   for (const second of ['Ergebnis: 110 von 120', 'Du hast 49 von 60 = 82 %.', 'Du hast 160 von 200 Punkten.']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
   // A total named in other words, on a line of its own or behind a label stays a contradiction, and without another total it is the mark.
