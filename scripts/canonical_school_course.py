@@ -316,6 +316,10 @@ class Course:
                     if kind == 'abitur' and (term == 'Q4' or (self.subject == 'physics' and ('Q4', kind) not in practice)):
                         group_id = self.subject + '-abitur'
                     group = section(group_id, title, caption, list(map(target, tasks)))
+                    if kind == 'paper':
+                        # The final paper closes the year: it follows every block that no other block follows.
+                        followed = {prior for _, prior in edges}
+                        edges = [*edges, *((group_id, n['id']) for n in nodes if n['id'] not in followed)]
                     nodes.append(group)
             return section(key, label, english, nodes, edges)
 

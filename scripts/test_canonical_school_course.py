@@ -290,6 +290,9 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                     group = year['children'][-1]
                     self.assertEqual((group['id'], group['label']), ('chemistry-j10-paper', 'Abschlussarbeit'))
                     self.assertEqual([n['goalId'] for n in group['children']], ['final'])
+                    edges = [(e['unit'] == group['id'], e['after']) for e in year['childOrder']['after']]
+                    ends = {n['id'] for n in year['children'][:-1]} - {prior for closing, prior in edges if not closing}
+                    self.assertEqual({prior for closing, prior in edges if closing}, ends)
         for wrong in ({'term': '9'}, {'kind': 'exam'}):
             data['practice'][-1] = {**row, **wrong}
             with self.assertRaisesRegex(ValueError, 'unknown practice'):
