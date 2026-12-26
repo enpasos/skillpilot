@@ -4,6 +4,7 @@
 
     python3 scripts/progress_dashboard.py           # http://127.0.0.1:8770/, stop with Ctrl+C
     python3 scripts/progress_dashboard.py --json    # the same data once, as the Workbench reads it
+    python3 scripts/progress_dashboard.py --ref <branch>    # a branch before it is merged; the page says so
 
 Every number comes from the central reports on `main` (scripts/progress_subjects.py), never from the checkout. While a
 page is open, `main` is fetched into a ref of its own at most every five minutes.
@@ -59,24 +60,25 @@ def reader(commit):
     return read if commit else lambda _: None
 
 
-def measure(fetch=True):
-    current = fetch and fetch_main()
-    known = git("for-each-ref", "--format=%(objectname)", REF)
-    commit = known or git("rev-parse", "--verify", "origin/main")
+def measure(fetch=True, ref=None):
+    """The state of `main`, or of another branch as a preview of what it brings."""
+    current = bool(ref) or fetch and fetch_main()
+    known = ref or git("for-each-ref", "--format=%(objectname)", REF)
+    commit = git("rev-parse", "--verify", (known or "origin/main") + "^{commit}")
     now = datetime.now(ZoneInfo("Europe/Berlin"))
     earlier = git("rev-list", "-1", "--first-parent", f"--before={(now - timedelta(DAYS)).isoformat()}", commit)
-    return dict(commit=commit, committedAt=git("show", "-s", "--format=%cI", commit), current=current, days=DAYS,
+    return dict(commit=commit, committedAt=git("show", "-s", "--format=%cI", commit), current=current, preview=ref, days=DAYS,
                 subjects=report(reader(commit), reader(earlier), now.date()))
 
 
-def serve(port, fetch):
+def serve(port, fetch, ref=None):
     lock, last = threading.Lock(), dict(data={}, until=0.0)
 
     def data():
         with lock:
             if time.monotonic() >= last["until"]:
                 try:
-                    last.update(data=measure(fetch), until=time.monotonic() + SECONDS)
+                    last.update(data=measure(fetch, ref), until=time.monotonic() + SECONDS)
                 except Exception:  # the page keeps the last state and asks again
                     traceback.print_exc()
                     return {**last["data"], "error": True}
@@ -113,11 +115,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--json", action="store_true", help="print the data once and stop")
     parser.add_argument("--no-fetch", action="store_true", help="read the main that is already here")
+    parser.add_argument("--ref", help="show this branch or commit instead of main")
     parser.add_argument("--port", type=int, default=8770)
     arguments = parser.parse_args()
     if arguments.json:
-        return print(json.dumps(measure(not arguments.no_fetch), ensure_ascii=False))
-    server = serve(arguments.port, not arguments.no_fetch)
+        return print(json.dumps(measure(not arguments.no_fetch, arguments.ref), ensure_ascii=False))
+    server = serve(arguments.port, not arguments.no_fetch, arguments.ref)
     print(f"Dashboard: http://127.0.0.1:{server.server_port}/ (stop with Ctrl+C)", flush=True)
     try:
         server.serve_forever()
