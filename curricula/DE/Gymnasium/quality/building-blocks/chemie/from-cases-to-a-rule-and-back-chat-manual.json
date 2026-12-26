@@ -1,0 +1,839 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9174f1f3-d5ba-5fa5-ba77-d7abd4cbaac8",
+ "label": "from-cases-to-a-rule-and-back",
+ "title": "Von Fällen zur Regel und zurück",
+ "taskId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+ "contentSha256": "sha256:13f759e570b42a2fc8a5e8e172144ba5a8c4923552146ad8453941d8fa7903c1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:61452888e9b018cdaecfc4b1eac95d477b12cc7f9b5de9cfe69197bc213221c5",
+   "sha256": "sha256:929e8ab20acf1c4c668519e006f69e2cea10eb0b17bb0506155949b8ffcd1773",
+   "bytes": 370637,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 31,
+   "firstGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 30
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+     "completed": true,
+     "turn": 36,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 33,
+   "conversation": 7,
+   "stoppedAtGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 34,
+   "newLearningSession": true,
+   "resumedAtGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:efb8f5ef6a494b667f112ce9241f102614c759689749f811c460240cf57ba522",
+    "rubricRevision": "sha256:6b2f1e283db3101e16475591474e5c611fc7ac0bbb0df7c85dd3052fbed0992f",
+    "fingerprint": "sha256:c1916d3001ebcc3491de149a7a0f4c0ee72d2e5aafae0fd7a3e2de49bc8f0505",
+    "passedAt": "2026-12-26T14:28:55.775344Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 37,
+   "taskCoverage": 1,
+   "handedInTurn": 38,
+   "evaluatedInTurn": 38,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 38,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 38,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:efb8f5ef6a494b667f112ce9241f102614c759689749f811c460240cf57ba522",
+    "rubricRevision": "sha256:6b2f1e283db3101e16475591474e5c611fc7ac0bbb0df7c85dd3052fbed0992f",
+    "fingerprint": "sha256:c1916d3001ebcc3491de149a7a0f4c0ee72d2e5aafae0fd7a3e2de49bc8f0505",
+    "passedAt": "2026-12-26T14:28:55.775344Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+   "toTitle": "Elektrolyse einfacher Salze deuten",
+   "to": {
+    "block": "electricity-splits-salts",
+    "unitId": "e77bbc14-9744-54a9-ab39-d88e7a5b4efa"
+   },
+   "turn": 39,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 30,
+   "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 9
+  },
+  {
+   "turn": 37,
+   "goalId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 9
+  },
+  {
+   "turn": 39,
+   "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 9
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:26:58.774Z",
+   "endedAt": "2026-12-26T14:27:25.385Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:27:26.125Z",
+   "endedAt": "2026-12-26T14:29:17.589Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "708f321a-d7f3-59c6-9ccb-867407825eb9": "Induktiv und deduktiv schließen",
+  "58b4472c-294c-523f-8bdb-8f3a54739681": "Die Beschriftung auf der Rückseite",
+  "70b12d1c-abaf-45c6-ae9e-b571e9cbc126": "Elektrolyse einfacher Salze deuten",
+  "205e3389-6280-5ea4-8b9b-142ab9b93ef9": "Aussagen aus Medien chemisch prüfen"
+ },
+ "cost": {
+  "coachUsd": 0.568,
+  "learnerUsd": 0.077,
+  "totalUsd": 0.645
+ },
+ "startedAt": "2026-12-26T14:26:58.774Z",
+ "finishedAt": "2026-12-26T14:29:17.589Z",
+ "transcript": [
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Induktiv und deduktiv schließen\n\nAlufolie, Kupferdraht und ein Eisennagel sind alle Metalle, und alle drei sind bei Zimmertemperatur fest.\n\n**Was meinst du: Darfst du nach diesen Beobachtungen sagen, dass *jedes* Metall bei Zimmertemperatur fest ist? Wie sicher wäre so ein Schluss?**\n\nSag einfach, was du denkst. Wenn du „induktiv“ und „deduktiv“ noch nicht kennst, erkläre ich dir die beiden Wege auch zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "70b12d1c-abaf-45c6-ae9e-b571e9cbc126"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Induktiv und deduktiv schließen\n\n**9 Lernkarten dieser Einheit sind fällig.** Wenn du zuerst die Karten machen möchtest, sag einfach „Karten“.\n\nSonst starten wir mit dem Lernziel. Es gehört zum Abschnitt „Von Fällen zur Regel und zurück“.\n\nStell dir vor, du untersuchst bei Zimmertemperatur Alufolie, einen Kupferdraht und einen Eisennagel. Alle drei sind Metalle, und alle drei sind fest.\n\n**Darfst du daraus schließen, dass *jedes* Metall bei Zimmertemperatur fest ist? Wie sicher wäre das, und warum?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Du kannst auch zuerst um eine Erklärung bitten. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du dabei schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "70b12d1c-abaf-45c6-ae9e-b571e9cbc126"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ich darf das nicht sicher schließen. Drei Metalle sind nur wenige Beispiele, und ich kenne zum Beispiel Quecksilber, das bei Zimmertemperatur flüssig ist. Der Schluss wäre also nur wahrscheinlich, aber nicht sicher, weil ein einziges Gegenbeispiel ihn widerlegt.",
+   "coach": [
+    "Genau, das ist richtig begründet: Aus wenigen Beispielen folgt keine sichere Regel, und **ein einziges Gegenbeispiel widerlegt sie**.\n\nEine Feinheit: Solange du nur die drei Metalle kennst, ist „Alle Metalle sind fest“ eine *Vermutung*. Sobald du das flüssige Quecksilber dazunimmst, ist die Regel nicht mehr nur unsicher, sondern **falsch**.\n\nDie zwei Denkrichtungen haben Namen:\n- **Induktiv:** von einzelnen Beobachtungen zu einer allgemeinen Regel\n- **Deduktiv:** von einer Regel zu einer Vorhersage für einen einzelnen Fall\n\nJetzt probierst du beides an einem neuen Fall aus.\n\n**Das Pulver im vierten Glas**\n\nIn einem erfundenen Versuchsbericht steht:\n> „Wir haben feines Kochsalz, feinen Zucker und Natron getrennt geprüft. Alle drei sind weiße Pulver. Wir haben jeweils 1 g in 100 mL Wasser bei Zimmertemperatur gerührt. Nach einer Minute war in jedem Glas die Flüssigkeit klar und kein Pulver mehr zu sehen.“\n\n„Klar“ heißt, dass man hindurchsehen kann. Auch eine farbige Flüssigkeit kann klar sein.\n\n1. Was vermutest du für **alle weißen Pulver** unter diesen Bedingungen? Gehe darauf ein, ob die Flüssigkeit klar ist und ob du noch Pulver siehst. Wie heißt dieser Weg zur Regel, und wie sicher ist sie?\n2. Maisstärke ist auch ein weißes Pulver. Was sagst du aus deiner Regel für das vierte Glas voraus, und wie heißt dieser Schluss? Laut Bericht bleibt die Flüssigkeit bei gleicher Menge und gleichem Vorgehen **trüb**. Was bedeutet das für deinen Schluss und für die Regel?\n3. Im fünften Glas ist nach derselben Behandlung kein Pulver sichtbar und die Flüssigkeit ist klar. Kannst du mit deiner ursprünglichen Regel bestimmen, welche Farbe das Pulver hatte? Erkläre das auch für den Fall, dass die Regel stimmen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Das Lernziel ist noch offen. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, und sag mir dann, was wir schon besprochen hatten, falls du in einem neuen Chat bist.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Induktiv und deduktiv schließen\n\n**9 Lernkarten dieser Einheit sind fällig.** Wenn du mit ihnen anfangen möchtest, sag einfach „Karten“.\n\nOder wir steigen direkt ins Thema ein:\n\nAlufolie, Kupferdraht und Eisennägel sind Metalle, und alle drei sind bei Zimmertemperatur fest. Angenommen, du hast zehn solche Beobachtungen gesammelt:\n\n**Darfst du dann sagen, dass *jedes* Metall bei Zimmertemperatur fest ist? Warum oder warum nicht?**\n\nSchreib einfach deine erste Idee. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "70b12d1c-abaf-45c6-ae9e-b571e9cbc126"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass man das sicher sagen darf. Zehn Metalle sind nur ein paar Beispiele, und es könnte ein Metall geben, das bei Zimmertemperatur nicht fest ist. Quecksilber fällt mir da ein, das ist flüssig.",
+   "coach": [
+    "Genau, das siehst du richtig. Zehn passende Fälle stützen eine Regel, beweisen sie aber nicht. Und dein Quecksilber ist ein echter **Gegenfall**: Ein flüssiges Metall bei Zimmertemperatur reicht, um „Jedes Metall ist fest“ zu widerlegen.\n\nWenn man von einzelnen Fällen auf eine allgemeine Regel schließt, heißt das **induktiv**. Der umgekehrte Weg, von einer Regel zu einer Vorhersage für einen einzelnen Fall, heißt **deduktiv**.\n\nProbier jetzt beide Wege selbst aus:\n\n### Das Pulver im vierten Glas\n\nIn einem erfundenen Versuchsbericht steht: „Wir haben feines Kochsalz, feinen Zucker und Natron getrennt geprüft. Alle drei sind weiße Pulver. Wir haben jeweils $1\\,\\mathrm{g}$ in $100\\,\\mathrm{mL}$ Wasser bei Zimmertemperatur gerührt. Nach einer Minute war in jedem Glas die Flüssigkeit klar und kein Pulver mehr zu sehen.“\n\n*Klar heißt, dass du hindurchsehen kannst. Auch eine farbige Flüssigkeit kann klar sein.*\n\n1. Was vermutest du für **alle** weißen Pulver unter diesen Bedingungen? Gehe darauf ein, ob die Flüssigkeit klar ist und ob du noch Pulver siehst. Benenne den Weg zu deiner Regel und begründe, wie sicher sie ist.\n2. Maisstärke ist ebenfalls ein weißes Pulver. Sage aus deiner Regel voraus, was du im vierten Glas erwartest, und benenne den Schluss. Laut Bericht bleibt die Flüssigkeit bei gleicher Menge und gleichem Vorgehen **trüb**. Was bedeutet das für deinen Schluss und für die Regel?\n3. Im fünften Glas ist nach derselben Behandlung kein Pulver sichtbar und die Flüssigkeit ist klar. Lässt sich daraus mit deiner ursprünglichen Regel die **Farbe** des Pulvers bestimmen? Erkläre das auch für den Fall, dass die Regel stimmen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich vermute: Alle weißen Pulver ergeben unter diesen Bedingungen (1 g in 100 mL Wasser, Zimmertemperatur, eine Minute rühren) eine klare Flüssigkeit, und man sieht kein Pulver mehr. Das ist ein induktiver Schluss, denn ich schließe von drei Einzelfällen (Kochsalz, Zucker, Natron) auf alle weißen Pulver. Sicher ist die Regel nicht. Drei Fälle sind wenige, und ein einziger Gegenfall könnte sie widerlegen. Es ist also nur eine Vermutung.\n\n**2.** Deduktiv schließe ich so: Regel: Alle weißen Pulver werden klar und sind nicht mehr sichtbar. Fall: Maisstärke ist ein weißes Pulver. Vorhersage: Im vierten Glas ist die Flüssigkeit klar und ohne sichtbares Pulver.\nDer Bericht sagt aber, dass die Flüssigkeit trüb bleibt. Dann ist meine Vorhersage falsch. Die Maisstärke ist ein Gegenfall, und die Regel „alle weißen Pulver“ ist widerlegt. Der Schluss selbst war logisch in Ordnung, nur die Regel stimmt nicht. Ich müsste sie enger fassen, zum Beispiel: „Kochsalz, Zucker und Natron lösen sich klar.“\n\n**3.** Nein, die Farbe lässt sich nicht bestimmen. Meine Regel geht von „weiß“ zu „klar“, aber nicht umgekehrt. Aus „klar und kein Pulver sichtbar“ darf ich nicht auf „weiß“ schließen. Das gilt auch, wenn die Regel stimmen würde. Sie sagt nur, was bei weißen Pulvern passiert, und nicht, dass nur weiße Pulver so reagieren. Ein farbiges Pulver könnte sich auch auflösen, und die Flüssigkeit wäre dann klar, nur eben farbig, zum Beispiel blau. Das fünfte Pulver könnte also weiß oder farbig sein.",
+   "coach": [
+    "**Sehr gut gelöst. „Induktiv und deduktiv schließen“ ist damit gemeistert und gespeichert.**\n\n- **Induktiv:** Du hast aus drei Fällen eine Regel samt Bedingungen gebildet und richtig als bloße Vermutung eingeordnet.\n- **Deduktiv:** Deine Vorhersage folgt sauber aus der Regel. Du hast auch den entscheidenden Unterschied erkannt: Der Schluss war logisch richtig, aber die Regel war falsch.\n- **Grenzen des Schlusses:** Von „weiß → klar“ darf man nicht auf „klar → weiß“ schließen, selbst wenn die Regel stimmt.\n\nEin kleiner Zusatz: Deine engere Fassung „Kochsalz, Zucker und Natron lösen sich klar“ ist gut belegt, beschreibt aber nur noch das Beobachtete. Über ein neues Pulver sagt sie nichts mehr voraus.\n\n**9 Lernkarten dieser Einheit sind fällig**, die würde ich dir als Nächstes anbieten. Danach käme die Prüfungsaufgabe „Die Beschriftung auf der Rückseite“, die diese Einheit abschließt.\n\n**Möchtest du mit den Karten weitermachen, oder hast du noch Fragen zum Schließen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "708f321a-d7f3-59c6-9ccb-867407825eb9",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "58b4472c-294c-523f-8bdb-8f3a54739681"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Beschriftung auf der Rückseite\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Sie funktioniert wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst **einmal vollständig** ab, erst danach bewerte ich. Die Lernkarten laufen dir nicht weg.\n\n---\n\n### A · Schwarze Stifte\n\nAuf einem Papierstreifen sitzt ein schwarzer Tintenpunkt. Eine Flüssigkeit steigt von unten durch das Papier und nimmt Farbe mit. Wandern Farbstoffe unterschiedlich weit, kannst du getrennte Farbflecken sehen.\n\nDas Schullabor prüft schwarze Tinten, die sich in dieser Flüssigkeit lösen. Es verwendet nur die Papiersorten Fein und Glatt. Nur Tinte und Papiersorte wechseln. Die Punkte sind gleich groß. Der Versuch endet jeweils, wenn die Flüssigkeit die obere Marke erreicht. Hier sind erfundene Protokolle.\n\n| Tinte | Papier | Getrennt sichtbare Flecken am Ende |\n| --- | --- | --- |\n| Rabe | Fein | dunkelblau, orange |\n| Nacht | Fein | rot, blau, gelb |\n| Kohle | Glatt | schwarz |\n| Kohle | Fein | violett, grün |\n\nWie viele Flecken siehst du auf Fein mindestens? Formuliere mit dieser Mindestzahl eine allgemeine Regel für weitere Tinten. Gib die Bedingungen deiner Regel an. Benenne die Art des Schlusses, erkläre seine Richtung und begründe, wie sicher die Regel ist. Was zeigt der Vergleich der beiden Versuche mit Kohle über die Rolle des Papiers?\n\nDie neue Tinte Schatten ist ebenfalls schwarz und löst sich in der Prüfflüssigkeit. Das Labor prüft sie auf Fein wie oben. Was sagst du aus deiner Regel für Schatten voraus? Benenne und erkläre auch diesen Schluss. Begründe, wie sicher deine Vorhersage ist. Verrät dir die Regel auch die Farben?\n\nEine weitere schwarze Tinte löst sich ebenfalls in der Prüfflüssigkeit. Am Ende sieht das Labor nur einen Fleck. Der Test lief wie beschrieben. Die Papiersorte steht auf der Rückseite. Welche Sorte muss dort stehen, falls deine Regel stimmt? Begründe. Du drehst den Streifen um und liest „Fein“. Welche Folge hat das für die Regel, wenn alle Angaben und die Beobachtung stimmen? Nenne eine Angabe, die du vorher überprüfen würdest.\n\n### B · Fundstücke im Becken\n\nIn einem erfundenen Prüfbericht steht: „Alle massiven Spielsteine aus der Serie Welle schwimmen im Prüfbecken oben. Viele massive Steine der Serie Strand gehen unter.“ Massiv heißt hier, dass die Steine innen keinen Hohlraum haben. Für die Aufgabe darfst du dich auf den Bericht verlassen.\n\nEine Notiz dazu lautet: „Dann wird auch der massive Ersatzstein aus der Serie Welle in diesem Becken oben schwimmen. Der lose massive Stein ohne Aufdruck schwimmt dort ebenfalls oben. Damit ist klar, dass er zur Serie Welle gehört.“\n\nPrüfe beide Schlüsse anhand des Berichts. Begründe jeweils mit der Richtung der Regel. Beschreibe einen möglichen Fund aus der Serie Strand, der den zweiten Schluss entkräftet und trotzdem zum Bericht passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "70b12d1c-abaf-45c6-ae9e-b571e9cbc126"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A · Schwarze Stifte\n\n**Mindestzahl und Regel:** Auf Fein sehe ich bei Rabe 2, bei Nacht 3 und bei Kohle 2 Flecken. Mindestens sind es also **2 Flecken**.\n\n**Regel:** Jede schwarze Tinte, die sich in dieser Prüfflüssigkeit löst, zeigt auf der Papiersorte Fein am Ende mindestens 2 getrennte Flecken. Die Bedingungen sind: gleich große Punkte, nur Tinte und Papier wechseln, und der Versuch endet, wenn die Flüssigkeit die obere Marke erreicht.\n\n**Art des Schlusses:** Das ist ein **induktiver** Schluss. Er geht von drei Einzelfällen (Rabe, Nacht, Kohle auf Fein) auf alle solchen Tinten. Die Regel ist nur eine **Vermutung**. Drei Tinten sind wenige, und eine einzige schwarze Tinte mit nur einem Fleck auf Fein würde sie widerlegen.\n\n**Kohle auf Glatt und auf Fein:** Die Tinte ist dieselbe, aber auf Glatt sehe ich 1 Fleck und auf Fein 2. Also beeinflusst das **Papier**, wie gut sich die Farbstoffe trennen. Meine Regel gilt deshalb nur für Fein und nicht für Glatt. Ein einzelner Fleck auf Glatt heißt auch nicht, dass die Tinte nur einen Farbstoff enthält.\n\n**Vorhersage für Schatten:** Regel: schwarze, lösliche Tinte auf Fein ergibt mindestens 2 Flecken. Fall: Schatten ist schwarz, löst sich und wird auf Fein geprüft. Vorhersage: **mindestens 2 Flecken**. Das ist ein **deduktiver** Schluss, er geht von der Regel auf einen Einzelfall. Wenn die Regel stimmt, folgt die Vorhersage zwingend. Weil die Regel aber nur vermutet ist, ist auch die Vorhersage nur so sicher wie die Regel. Die **Farben** verrät mir die Regel nicht. Sie sagt nur etwas über die Zahl, und auch die nur als Mindestzahl. Es können also 2, 3 oder mehr Flecken sein.\n\n**Tinte mit einem Fleck:** Wenn die Regel stimmt, müsste die Tinte auf Fein mindestens 2 Flecken zeigen. Bei nur einem Fleck kann es also nicht Fein gewesen sein. Es gibt nur Fein und Glatt, also muss **Glatt** auf der Rückseite stehen.\n\n**Es steht aber „Fein“ dort:** Wenn alle Angaben und die Beobachtung stimmen, ist diese Tinte ein **Gegenfall**. Dann ist die Regel **widerlegt**. Ich müsste sie enger fassen, zum Beispiel nur für Rabe, Nacht und Kohle, oder sie verwerfen.\n\n**Was ich vorher prüfen würde:** Ich würde prüfen, ob der Test wirklich wie beschrieben lief, also ob die Flüssigkeit die obere Marke erreicht hat. Genauso würde ich prüfen, ob die Tinte wirklich schwarz war und sich vollständig löste, und ob die Beschriftung auf der Rückseite stimmt.\n\n## B · Fundstücke im Becken\n\n**Schluss 1 (Ersatzstein):** Der Schluss ist **gültig**. Die Regel im Bericht heißt: Welle und massiv → schwimmt oben. Der Ersatzstein ist massiv und aus der Serie Welle, also trifft die Regel zu. Das ist ein deduktiver Schluss in Richtung der Regel, vorausgesetzt, es ist dasselbe Becken.\n\n**Schluss 2 (loser Stein ohne Aufdruck):** Der Schluss ist **nicht gültig**. Er läuft rückwärts, von „schwimmt oben“ auf „Welle“. Der Bericht sagt aber nur, dass massive Welle-Steine oben schwimmen. Er sagt nicht, dass nur Welle-Steine oben schwimmen. Außerdem heißt es bei Strand nur „viele“ gehen unter, nicht „alle“. Also können auch massive Strand-Steine oben schwimmen.\n\n**Möglicher Fund, der den zweiten Schluss entkräftet:** Ein massiver Stein aus der Serie Strand, zum Beispiel aus sehr leichtem Material, schwimmt im Prüfbecken oben. Das passt zum Bericht, denn nur „viele“ Strand-Steine gehen unter, nicht alle. Dieser Stein schwimmt, gehört aber trotzdem nicht zu Welle.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\n**Die Prüfungsaufgabe „Die Beschriftung auf der Rückseite“ ist damit gemeistert und gespeichert.** Deine Abgabe ist vollständig und sauber begründet.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| **A: Regel aufstellen** | 3 / 3 | Induktiv mindestens 2 Flecken auf Fein abgeleitet, mit Bedingungen und als Vermutung eingeordnet. Den Einfluss des Papiers hast du am Vergleich mit Kohle erklärt. |\n| **A: Vorhersage für Schatten** | 3 / 3 | Deduktiv geschlossen, die Sicherheit richtig an die Regel geknüpft und erkannt, dass sie nichts über Farben sagt. |\n| **A: Ein einzelner Fleck** | 3 / 3 | Auf „Glatt“ geschlossen, bei „Fein“ den Gegenfall erkannt und sinnvolle Kontrollen genannt. |\n| **B: Spielsteine** | 3 / 3 | Den gültigen Schluss von der unerlaubten Umkehrung unterschieden und einen passenden Gegenfund beschrieben. |\n\n**Zum Vergleich mit der Musterlösung:** Sie argumentiert im Kern wie du. Bei der Kontrolle nennt sie als Beispiel, ob der Streifen wirklich aus der Packung „Fein“ stammt. Zu Teil B betont sie, dass die Herkunft des Fundstücks offen bleibt: Er *muss* nicht zu Welle gehören, *kann* es aber.\n\nDamit hast du auch den Abschnitt „Von Fällen zur Regel und zurück“ abgeschlossen.\n\n**9 Lernkarten dieser Einheit sind fällig**, die biete ich dir zuerst an. Danach ginge es mit „Elektrolyse einfacher Salze deuten“ weiter.\n\n**Möchtest du weitermachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58b4472c-294c-523f-8bdb-8f3a54739681",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "70b12d1c-abaf-45c6-ae9e-b571e9cbc126"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrolyse einfacher Salze deuten\n\n**2 Lernkarten dieser Einheit sind fällig.** Wenn du mit ihnen anfangen möchtest, sag „Karten“.\n\nSonst steigen wir direkt ein. Am Kupferdraht erkennst du das rötliche Metall sofort. Aber wie gewinnt man es aus einer Salzlösung, in der gar kein Metall zu sehen ist?\n\nIn einem Schulfilm tauchen zwei leitende Stäbe, die **Elektroden**, in eine Lösung von Kupfer(II)-bromid. Darin schwimmen schon **$\\mathrm{Cu^{2+}}$-Ionen** und **$\\mathrm{Br^-}$-Ionen**. Die Stäbe selbst reagieren nicht mit. Dann wird eine Stromquelle eingeschaltet: Ein Stab hängt am Minuspol, der andere am Pluspol.\n\n**Was vermutest du: Welche Ionen wandern zu welchem Stab, und was könnte dort mit ihnen passieren?**\n\nSchreib einfach deine erste Idee. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "205e3389-6280-5ea4-8b9b-142ab9b93ef9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.7
+   }
+  }
+ ]
+}

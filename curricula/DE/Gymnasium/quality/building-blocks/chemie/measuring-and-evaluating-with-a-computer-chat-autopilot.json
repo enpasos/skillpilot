@@ -1,0 +1,692 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "fc51898f-a44e-5ebc-bba8-139331dce26e",
+ "label": "measuring-and-evaluating-with-a-computer",
+ "title": "Messen und auswerten mit dem Rechner",
+ "taskId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+ "contentSha256": "sha256:2d6cfc7e052e68194ffe4b42c70d2441a4aa73490d93497d2d7f94135fab767e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/autopilot/walk-autopilot-transcript-93.json",
+   "finalSha256": "sha256:d982de7083bf56cc4d6afabfeed411349ceff31b3ddd59636d1478c130cb0d12",
+   "sha256": "sha256:02e0359a25edd2eb1174d4fcc49655f1075ccdc4bef221298ab55be4d75702ba",
+   "bytes": 310177,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:eced72a76215bbd2d8c81f64baf7401623e8cf6cfec9f49969aa97dc4908b3ea",
+    "rubricRevision": "sha256:92dae6aa6e2dcb4ce0d43bff553648cb8928b461a62289cc9b52bacad8b34e63",
+    "fingerprint": "sha256:345264991a65579bf5669b514972ec96d633bfa069c44a0fb1cf369e0fbf7ace",
+    "passedAt": "2026-12-26T14:21:24.032310Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:eced72a76215bbd2d8c81f64baf7401623e8cf6cfec9f49969aa97dc4908b3ea",
+    "rubricRevision": "sha256:92dae6aa6e2dcb4ce0d43bff553648cb8928b461a62289cc9b52bacad8b34e63",
+    "fingerprint": "sha256:345264991a65579bf5669b514972ec96d633bfa069c44a0fb1cf369e0fbf7ace",
+    "passedAt": "2026-12-26T14:21:24.032310Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+   "toTitle": "Den Einfluss der Temperatur auf Reaktionen erklären",
+   "to": {
+    "block": "warmth-speeds-things-up",
+    "unitId": "0e2c582b-689c-51f2-93be-6dc3815dd410"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:18:55.396Z",
+   "endedAt": "2026-12-26T14:19:35.477Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:19:36.312Z",
+   "endedAt": "2026-12-26T14:21:31.306Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1": "Messwerte mit digitalen Geräten erheben",
+  "84b33591-fb26-5c7b-ae6e-dedaa716ec32": "Messreihen am Rechner auswerten",
+  "1f0cf953-b7a2-52b4-9bfb-9e954028a76c": "Wie schnell muss der Löffel kreisen?",
+  "a1990aa8-5adc-51e5-bc29-3f740749a63f": "Den Einfluss der Temperatur auf Reaktionen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.4301,
+  "learnerUsd": 0.1043,
+  "totalUsd": 0.5344
+ },
+ "startedAt": "2026-12-26T14:18:55.396Z",
+ "finishedAt": "2026-12-26T14:21:31.306Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Messwerte mit digitalen Geräten erheben**\n\nStell dir vor, deine Kühltasche steht beim Picknick in der Sonne. **Wird die Luft darin schon in der ersten Viertelstunde wärmer?** Um das herauszufinden, brauchst du einen Messplan.\n\n1. **Gerät wählen:** Ein digitales Thermometer mit Fühler am Kabel passt gut. Der Fühler hängt in der Tasche, die Anzeige bleibt draußen, und der Deckel bleibt zu. Geprüft werden:\n   - der **Messbereich**: Liegen die erwarteten Werte darin, zum Beispiel bei einem Gerät von 0 °C bis 40 °C?\n   - die **kleinste Anzeigestufe**: Ist sie fein genug für die erwartete Änderung, zum Beispiel 0,1 °C?\n2. **Zeitpunkte festlegen:** zum Beispiel zu Beginn und dann alle 5 Minuten, bis 15 Minuten.\n3. **Wiederholen:** einen zweiten Durchgang mit den gleichen Startbedingungen machen.\n4. **Genau notieren:** jeden Wert so, wie er angezeigt wird, mit Einheit. Also **7,0 °C** und nicht nur „7“.\n\nViele Nachkommastellen bedeuten aber nicht automatisch, dass das Gerät richtig misst. Es könnte trotzdem etwas zu viel oder zu wenig anzeigen.\n\n**Jetzt du, mit einem neuen Fall:** Du willst wissen, wie stark eine Tasse heißes Wasser in 10 Minuten abkühlt. Welches digitale Gerät nimmst du, und wann liest du ab? Eine erste Idee reicht.\n\nFalls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst? Und wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a1990aa8-5adc-51e5-bc29-3f740749a63f"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme ein digitales Thermometer mit Fühler, dessen Messbereich bis mindestens 100 °C reicht (0 bis 40 °C wäre zu wenig), am besten mit 0,1 °C Anzeigestufe. Ich lese zu Beginn ab und dann alle 2 Minuten bis 10 Minuten, und ich mache einen zweiten Durchgang mit gleich heißem Wasser.",
+   "coach": [
+    "Dein Messplan passt:\n\n- **Gerät:** Du hast selbst erkannt, dass 40 °C als Obergrenze bei heißem Wasser nicht reichen.\n- **Zeitpunkte und Wiederholung:** Start, dann alle 2 Minuten bis Minute 10, und ein zweiter Durchgang mit gleich heißem Wasser. So kannst du die Durchgänge vergleichen.\n\nEin Tipp für den zweiten Durchgang: Nimm auch **die gleiche Tasse und die gleiche Wassermenge**, denn beides beeinflusst das Abkühlen.\n\n**Jetzt fehlt noch das Protokoll.** Hier ist, was beim Messen passiert (erfundene Werte, Anzeige in Zehntelgrad):\n\n> Im ersten Durchgang zeigt das Thermometer beim Start 82,4. Nach 2 Minuten steht dort 76,0, danach folgen im 2-Minuten-Abstand 71,3, dann 67,0, dann 63,5 und am Ende 60,0.\n>\n> Im zweiten Durchgang sind es nacheinander 82,0, 75,8, 71,0, 66,9, 63,0 und 59,7.\n\n**Schreib daraus dein Rohprotokoll**, so wie du es abgeben würdest. Eine einfache Liste oder Tabelle genügt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rohprotokoll: Abkühlung von heißem Wasser in einer Tasse**\n\nGerät: digitales Thermometer mit Fühler, Anzeigestufe 0,1 °C, Messbereich bis über 100 °C\nMesszeitpunkte: Start, dann alle 2 Minuten bis Minute 10\n\n| Zeit (min) | Durchgang 1 (°C) | Durchgang 2 (°C) |\n|---|---|---|\n| 0 | 82,4 | 82,0 |\n| 2 | 76,0 | 75,8 |\n| 4 | 71,3 | 71,0 |\n| 6 | 67,0 | 66,9 |\n| 8 | 63,5 | 63,0 |\n| 10 | 60,0 | 59,7 |\n\nHinweis: Die Werte sind so notiert, wie das Thermometer sie anzeigt. Gleiche Tasse und gleiche Wassermenge in beiden Durchgängen.\n\nKurzer Vergleich: Die Werte der beiden Durchgänge unterscheiden sich höchstens um 0,5 °C (beim Start 82,4 gegen 82,0 und bei Minute 8 63,5 gegen 63,0). Das Wasser kühlt in 10 Minuten um etwa 22,4 °C (Durchgang 1) und 22,3 °C (Durchgang 2) ab.\n\nRechnung: 82,4 − 60,0 = 22,4 und 82,0 − 59,7 = 22,3.",
+   "coach": [
+    "**Geschafft: „Messwerte mit digitalen Geräten erheben“ ist gemeistert und gespeichert.**\n\n- **Gerät und Ablauf:** Messbereich und Anzeigestufe passen zum heißen Wasser, Zeitpunkte und zweiter Durchgang sind festgelegt.\n- **Protokoll:** Alle Werte beider Durchgänge stehen richtig da, mit Einheit im Spaltenkopf. Auch die Nullen wie in **76,0** und **60,0** hast du mitgeschrieben.\n- **Auswertung:** Beide Abkühlungen, 22,4 °C und 22,3 °C, stimmen. Das war sogar mehr als verlangt.\n\nEine kleine Korrektur: Beim Start liegen die Durchgänge **0,4 °C** auseinander (82,4 und 82,0). Der größte Abstand von 0,5 °C tritt nur bei Minute 8 auf.\n\nAls Nächstes käme **„Messreihen am Rechner auswerten“**: Mittelwerte in einer Tabellenkalkulation berechnen, ein Diagramm wählen und daraus einen Schluss ziehen. Wollen wir damit weitermachen, oder hast du noch Fragen zum Messen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71c589f9-63ad-5b9d-a1f8-ffc3edb545b1",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein gemeistertes Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Schöne Feiertage noch!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Messreihen am Rechner auswerten\n\nEine Kerzenmacherin taucht einen Docht immer wieder in Wachs und wiegt zwei Kerzen. **Nimmt die Masse gleichmäßig zu?** Am Ende sollst du so eine Frage mit einer Tabellenkalkulation beantworten können: Mittelwerte berechnen, ein passendes Diagramm wählen, den Trend beschreiben und einen begründeten Schluss ziehen.\n\nDas sind Beispieldaten, die Tabelle beginnt in Zelle A1:\n\n| | A | B | C |\n|---|---|---|---|\n| **1** | Tauchgänge | Masse A in g | Masse B in g |\n| **2** | 10 | 8 | 6 |\n| **3** | 15 | 14 | 12 |\n| **4** | 20 | 17 | 17 |\n\nJedes Feld heißt **Zelle** und wird mit Spalte und Zeile benannt: In B2 steht also 8. Eine **Formel** beginnt mit `=` und rechnet mit dem Inhalt von Zellen. `=MITTELWERT(B2:C2)` bildet den Mittelwert aller Zellen von B2 bis C2, hier 7 g.\n\n**Was ist deine erste Idee:** Wächst die mittlere Masse gleichmäßig, und wie bekommst du das mit dem Rechner heraus? Nenne die Formeln und die Diagrammart, die du nehmen würdest.\n\nWenn dir Tabellenkalkulation neu ist, erkläre ich es dir erst Schritt für Schritt. Falls du an diesem Ziel schon gearbeitet hast, schreib mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a1990aa8-5adc-51e5-bc29-3f740749a63f"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: In D2 bis D4 rechne ich den Mittelwert pro Zeile mit =MITTELWERT(B2:C2) (und runter ziehen). Das gibt 7, 13 und 17 g. Dann mache ich ein Punkt-Liniendiagramm (xy-Diagramm) mit Tauchgänge auf der x-Achse und dem Mittelwert auf der y-Achse.\n\nGleichmäßig wächst es wohl nicht ganz: Von 10 auf 15 Tauchgänge steigt es um 6 g, von 15 auf 20 nur um 4 g. Ich bin aber unsicher, ob man das schon bei so wenigen Werten sagen kann.",
+   "coach": [
+    "**Gut gemacht.** Deine Formel und die Mittelwerte stimmen. Das xy-Diagramm passt, weil beide Größen Zahlen sind, und den Unterschied zwischen 6 g und 4 g hast du richtig gesehen.\n\n**Deine Unsicherheit ist berechtigt.** Für diese Daten kannst du sagen: Der Mittelwert stieg im zweiten Abschnitt weniger als im ersten. Eine allgemeine Regel wie „Kerzen wachsen immer langsamer“ folgt daraus noch nicht:\n\n- Es sind nur drei Messpunkte und zwei Kerzen.\n- Die Kerzen verhalten sich verschieden: A wächst um 6 g und dann um 3 g, B um 6 g und dann um 5 g.\n\nSicherer würde der Schluss mit mehr Tauchzahlen und mehr Kerzen.\n\n**Jetzt du mit neuen Daten: Welches Papier nimmt mehr Öl auf?**\n\nSuche im erfundenen Versuchsprotokoll die Messreihen für einen fairen Vergleich der Papiersorten heraus. Bis auf Sorte und Blattgröße waren alle Bedingungen gleich. Jedes Blatt blieb gleich lange im Speiseöl und tropfte gleich lange ab. Die Zahlen sind Beispieldaten für die Masse des aufgenommenen Öls in Gramm. Jede Messung gehört zu einem frischen Blatt.\n\n| Sorte | Blattgröße | erstes Blatt | zweites Blatt | drittes Blatt |\n| --- | --- | --- | --- | --- |\n| glatt | klein | 6 | 8 | 7 |\n| gerippt | klein | 9 | 11 | 13 |\n| glatt | groß | 14 | 16 | 15 |\n| rau | klein | 12 | 9 | 12 |\n\nLass die Mittelwerte der vergleichbaren Reihen in einer Tabellenkalkulation deiner Wahl berechnen. Auch ein kostenloses Programm im Browser geht. Nenne deine Zellen, Formeln und Ergebnisse.\n\nErstelle ein passendes Diagramm. Beschreibe Art, Achsen und Muster in Worten. Welche Sorte empfiehlst du, wenn das Blatt im Mittel möglichst viel Öl aufnehmen soll? Vergleiche bei gleichem Mittelwert auch, wie weit die Messwerte auseinanderliegen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Auswahl:** Fair vergleichen kann ich nur Reihen mit gleicher Blattgröße. Ich nehme also glatt klein, gerippt klein und rau klein. \"Glatt groß\" lasse ich weg, weil dort Sorte und Größe zugleich anders sind. Der hohe Wert (Mittel 15 g) könnte also nur an der größeren Fläche liegen.\n\n**Tabelle** (ich habe LibreOffice Calc benutzt, Start in A1):\n- A1 bis G1: Sorte | erstes Blatt | zweites Blatt | drittes Blatt | Mittelwert | Spannweite | (leer)\n- A2 glatt (klein): 6, 8, 7\n- A3 gerippt (klein): 9, 11, 13\n- A4 rau (klein): 12, 9, 12\n\n**Formeln:**\n- E2: `=MITTELWERT(B2:D2)` → (6+8+7)/3 = 21/3 = **7 g**\n- E3: `=MITTELWERT(B3:D3)` → (9+11+13)/3 = 33/3 = **11 g**\n- E4: `=MITTELWERT(B4:D4)` → (12+9+12)/3 = 33/3 = **11 g**\n- F2: `=MAX(B2:D2)-MIN(B2:D2)` → 8−6 = **2 g**\n- F3: `=MAX(B3:D3)-MIN(B3:D3)` → 13−9 = **4 g**\n- F4: `=MAX(B4:D4)-MIN(B4:D4)` → 12−9 = **3 g**\n\nIch habe die Mittelwerte noch einmal im Kopf nachgerechnet, sie stimmen.\n\n**Diagramm:** Ich nehme ein Säulendiagramm, kein Liniendiagramm. Die Sorten sind Kategorien, und jedes Blatt ist ein neues, unabhängiges Blatt. Eine Linie über \"erstes, zweites, drittes Blatt\" würde also einen Verlauf vortäuschen, den es nicht gibt.\n- x-Achse: Sorte (glatt klein, gerippt klein, rau klein)\n- y-Achse: mittlere Masse des aufgenommenen Öls in g, von 0 bis 14\n- Dazu lege ich die drei Einzelwerte als Punkte über die Säulen, damit man die Streuung sieht.\n\n**Muster:** Die Säulen für gerippt und rau sind gleich hoch (11 g) und deutlich höher als die für glatt (7 g). Bei gerippt liegen die Punkte am weitesten auseinander (9 bis 13). Bei rau liegen zwei Punkte bei 12 und einer bei 9. Bei glatt liegen sie eng beieinander (6 bis 8).\n\n**Empfehlung:** Gerippt und rau nehmen im Mittel gleich viel Öl auf, nämlich 4 g mehr als glatt. Ich würde rau empfehlen, weil die Spannweite kleiner ist (3 g statt 4 g) und der Wert damit etwas verlässlicher scheint. Der Unterschied zwischen gerippt und rau ist aber sehr klein, und es sind nur drei Blätter pro Sorte. Sicher sagen kann ich nur, dass glatt weniger aufnimmt. Zwischen gerippt und rau bräuchte ich mehr Blätter.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Messreihen am Rechner auswerten“ ist in meiner Einschätzung gemeistert und gespeichert.**\n\n- **Fairer Vergleich:** Du hast nur die kleinen Blätter verglichen und gut begründet, warum „glatt groß“ nicht dazugehört.\n- **Rechnen:** Deine Formeln und Ergebnisse stimmen. Die Spannweite hast du von dir aus ergänzt.\n- **Diagramm:** Säulen für die Sorten und die Einzelwerte als Punkte darüber sind eine sehr gute Wahl.\n- **Schluss:** Du trennst klar zwischen dem, was die Daten zeigen, und dem, was offen bleibt.\n\nZwei Feinheiten:\n\n- Auch „glatt nimmt weniger auf“ gilt zunächst nur für diesen Versuch mit drei Blättern je Sorte. Dafür spricht, dass selbst der höchste glatte Wert (8 g) unter dem niedrigsten der anderen Sorten (9 g) liegt.\n- Die kleinere Spannweite bei rau ist bei so wenigen Werten nur ein schwaches Argument. Deine Empfehlung ist trotzdem schlüssig, weil du diese Grenze selbst nennst.\n\nAls Nächstes steht die Prüfung **„Wie schnell muss der Löffel kreisen?“** an. Dafür planst du eigene Zeitmessungen und brauchst ein Glas, Wasser, Salz und eine digitale Stoppuhr, etwa auf dem Handy.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "84b33591-fb26-5c7b-ae6e-dedaa716ec32",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie schnell muss der Löffel kreisen?\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Du arbeitest allein und gibst alles **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n## A · Salz im Glas\n\nWie lange siehst du beim Rühren noch Salzkörner? Nimm ein durchsichtiges Glas, halb voll mit Leitungswasser bei Raumtemperatur. Markiere den Wasserstand. Nimm jedes Mal gleich viel frisches Wasser derselben Temperatur und einen halben Teelöffel vom selben körnigen Kochsalz ohne Zusätze. Rühre gleichmäßig. Halte dein Handy trocken. Koste nichts. Gieß das Salzwasser in den Ausguss und spüle das Glas.\n\nPlane vorab eine eigene Messreihe bei einem Rührtempo. Wähle ein digitales Gerät für Zeiten bis zu einigen Minuten und Unterschiede von wenigen Sekunden. Begründe deine Wahl mit Messbereich und kleinster Anzeigestufe. Lege Start, Stopp und Zahl der Durchgänge fest.\n\nFühre deine Reihe durch. Gib dein eigenes Rohprotokoll ab. Nenne Gerät und Ablauf. Halte jede Anzeige mit allen Stellen und der Einheit fest, auch wenn etwas anders lief als geplant. Notiere solche Abweichungen. Was begrenzt die Genauigkeit deiner Zeiten?\n\nEine andere Gruppe hat die Zeit bis zum Verschwinden des letzten sichtbaren Korns gemessen und nur das Rührtempo verändert. Ein Taktgeber klickt im gewählten Tempo. Von Klick zu Klick macht der Löffel eine volle Runde. Hier sind ihre Beispieldaten.\n\n| Umdrehungen pro Minute | Zeit im ersten Versuch | im zweiten | im dritten |\n| --- | --- | --- | --- |\n| 30 | 42,0 s | 46,0 s | 44,0 s |\n| 60 | 27,0 s | 22,0 s | 23,0 s |\n| 90 | 24,0 s | 23,0 s | 22,0 s |\n| 120 | 21,0 s | 27,0 s | 18,0 s |\n\nDie Körner sollen in jedem Versuch spätestens nach 26 s verschwunden sein. Welches war das langsamste Tempo der Gruppe, das dafür reichte? Nutze eine beliebige Tabellenkalkulation, gern kostenlos im Browser. Lass die mittlere Zeit für jede Zeile berechnen. Werte alle eigenen Zeiten genauso in einer getrennten Zeile aus. Gib Spaltenköpfe, Zellen, Formeln und Ergebnisse an. Auch wenn deine Messung misslingt, kannst du die Gruppendaten auswerten.\n\nErstelle für die Gruppe ein passendes Diagramm der Mittelwerte. Beschreibe im Chat Art, Achsen mit Einheiten und Trend. Begründe deine Wahl anhand des Verlaufs und der Einzelzeiten. Prüfe alle Tempostufen.\n\n## B · Die Abfüllmaschine\n\nEine Maschine soll in jeden Beutel mindestens 50,0 g Natron füllen. Eine Kontrollwaage zeigt für den Inhalt von vier Beuteln 50,2 g, 50,1 g, 48,5 g und 50,3 g an. Das sind Beispieldaten.\n\nEine erfundene Notiz lautet: „Der dritte Wert fällt auf. Ich streiche ihn. Damit haben alle Beutel die Prüfung bestanden.“ Prüfe die Notiz anhand des Auftrags. Wie würdest du dem auffälligen Wert nachgehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Wie schnell muss der Löffel kreisen?\n\n## A · Salz im Glas\n\n**Plan**\n- Gerät: Stoppuhr-App auf dem Handy. Sie zeigt 0,01 s an und misst bis zu Stunden, das reicht für Zeiten von etwa 30 s mit Unterschieden von wenigen Sekunden.\n- Tempo: 60 Umdrehungen pro Minute. Ein Metronom auf dem Tablet gibt einen Klick pro Sekunde vor, bei jedem Klick ist der Löffel einmal rum.\n- Ablauf: Glas halb voll mit Leitungswasser bei Raumtemperatur, Wasserstand markiert. Pro Durchgang frisches Wasser, ein halber Teelöffel Kochsalz ohne Zusätze, derselbe Löffel.\n- Start: Salz ins Wasser geben und beim ersten Klick die Stoppuhr starten und rühren.\n- Stopp: Ich stoppe, wenn ich kein Korn mehr sehe. Dafür schaue ich von der Seite vor einem hellen Hintergrund.\n- Anzahl: 5 Durchgänge.\n\n**Rohprotokoll (60 U/min, Stoppuhr-App, Anzeige in s)**\n\n| Durchgang | Zeit |\n|---|---|\n| 1 | 31,48 s |\n| 2 | 29,12 s |\n| 3 | 34,70 s |\n| 4 | 30,05 s |\n| 5 | 28,91 s |\n\n**Abweichungen**\n- Bei Durchgang 3 bin ich nach etwa 10 s aus dem Takt gekommen und war kurz langsamer. Ich habe ihn trotzdem notiert und nicht gestrichen.\n- Bei Durchgang 1 hat das Salz zuerst geklumpt. Das kann die Zeit etwas verlängert haben.\n- Die Teelöffelmenge war nur nach Augenmaß gleich.\n\n**Was begrenzt die Genauigkeit?**\n- Meine Reaktionszeit beim Start und Stopp liegt bei etwa 0,2 bis 0,3 s. Die Anzeigestufe von 0,01 s ist also viel feiner als die wirkliche Genauigkeit.\n- Wann das letzte Korn verschwunden ist, ist Ansichtssache.\n- Die Salzmenge und das Rührtempo schwanken von Durchgang zu Durchgang.\n- Ich runde deshalb auf 0,1 s.\n\n**Tabelle (LibreOffice Calc, Start in A1)**\n\nEigene Messung, Zeile 8:\n- A7 bis H7: Umdrehungen pro Minute | Versuch 1 (s) | Versuch 2 (s) | Versuch 3 (s) | Versuch 4 (s) | Versuch 5 (s) | Mittelwert (s) | Spannweite (s)\n- A8: 60, B8 bis F8: 31,48 | 29,12 | 34,70 | 30,05 | 28,91\n- G8: `=MITTELWERT(B8:F8)` → 154,26 / 5 = **30,85 s**\n- H8: `=MAX(B8:F8)-MIN(B8:F8)` → 34,70 − 28,91 = **5,79 s**\n- Ohne Durchgang 3 wäre der Mittelwert (31,48 + 29,12 + 30,05 + 28,91) / 4 = 119,56 / 4 = 29,89 s. Die Abweichung ändert das Ergebnis also um etwa 1 s.\n\nGruppendaten, Zeilen 1 bis 5:\n- A1 bis G1: Umdrehungen pro Minute | Versuch 1 (s) | Versuch 2 (s) | Versuch 3 (s) | Mittelwert (s) | Spannweite (s) | alle ≤ 26 s?\n- A2 bis D2: 30 | 42,0 | 46,0 | 44,0\n- A3 bis D3: 60 | 27,0 | 22,0 | 23,0\n- A4 bis D4: 90 | 24,0 | 23,0 | 22,0\n- A5 bis D5: 120 | 21,0 | 27,0 | 18,0\n- E2: `=MITTELWERT(B2:D2)`, runtergezogen bis E5\n- F2: `=MAX(B2:D2)-MIN(B2:D2)`, runtergezogen bis F5\n- G2: `=WENN(MAX(B2:D2)<=26;\"ja\";\"nein\")`, runtergezogen bis G5\n\n| U/min | Mittelwert | Spannweite | alle ≤ 26 s? |\n|---|---|---|---|\n| 30 | (42 + 46 + 44) / 3 = **44,0 s** | 4,0 s | nein |\n| 60 | (27 + 22 + 23) / 3 = **24,0 s** | 5,0 s | nein (27 s) |\n| 90 | (24 + 23 + 22) / 3 = **23,0 s** | 2,0 s | **ja** |\n| 120 | (21 + 27 + 18) / 3 = **22,0 s** | 9,0 s | nein (27 s) |\n\nDie Summen habe ich im Kopf nachgerechnet, sie stimmen.\n\n**Ergebnis:** Das langsamste Tempo, bei dem alle Versuche höchstens 26 s dauerten, ist **90 U/min**.\n- Bei 60 U/min liegt der Mittelwert mit 24 s zwar unter 26 s, aber der erste Versuch brauchte 27 s und verfehlt die Vorgabe.\n- Bei 120 U/min ist der Mittelwert am kleinsten, aber ein Versuch brauchte ebenfalls 27 s. Ich sehe deshalb nicht den Mittelwert allein an, sondern prüfe jeden Einzelwert.\n\n**Diagramm der Mittelwerte**\n- Art: xy-Diagramm (Punkte mit Linie), weil das Tempo eine Zahl ist und die Reihenfolge zählt.\n- x-Achse: Rührtempo in Umdrehungen pro Minute (30 bis 120). y-Achse: mittlere Zeit in s (0 bis 50).\n- Punkte: (30 | 44,0), (60 | 24,0), (90 | 23,0), (120 | 22,0).\n- Zusätzlich lege ich die Einzelwerte als kleine Punkte darüber und zeichne eine waagrechte Linie bei 26 s.\n- Trend: Von 30 auf 60 U/min fällt die Zeit stark, um 20 s. Danach wird die Kurve flach, bei 90 sind es nur 1 s weniger, bei 120 wieder 1 s weniger.\n- Begründung: Schnelleres Rühren hilft zunächst deutlich, danach kaum noch. Bei 120 U/min streuen die Einzelzeiten (18 bis 27 s) am stärksten, ein schnelleres Tempo ist also nicht unbedingt verlässlicher.\n- Geprüfte Stufen: 30 und 60 scheitern, 90 klappt, 120 scheitert an einem Versuch. Mit nur 3 Versuchen pro Stufe bleibt das ein Ergebnis für diese Beispieldaten.\n\n**Vergleich mit meiner Reihe:** Bei 60 U/min kam ich auf 30,9 s, die Gruppe auf 24,0 s. Keiner meiner fünf Werte schafft die 26 s. Mein Glas, meine Salzmenge und mein Löffel waren aber andere. Die Reihen sind darum nur grob vergleichbar.\n\n## B · Die Abfüllmaschine\n\n**Prüfung der Notiz:** Der Auftrag lautet: mindestens 50,0 g in jedem Beutel. Der dritte Wert liegt mit 48,5 g darunter, dieser Beutel besteht die Prüfung also nicht. Die Notiz ist deshalb nicht richtig.\n- Einen Wert nur zu streichen, weil er auffällt, ist keine gute Begründung. Dadurch verschwindet ein mögliches Problem der Maschine.\n- Der Mittelwert aller vier Werte ist (50,2 + 50,1 + 48,5 + 50,3) / 4 = 199,1 / 4 = 49,775 g. Ohne den dritten Wert wären es 150,6 / 3 = 50,2 g. Der Auftrag fragt aber nach jedem Beutel, nicht nach dem Mittelwert.\n- Bisher gilt: 3 von 4 Beuteln bestanden, 1 Beutel nicht.\n\n**Wie ich dem Wert nachgehen würde**\n1. Den Beutel nochmal wiegen und die Anzeige notieren.\n2. Prüfen, ob die Waage auf 0 steht und der Beutel ruhig und richtig darauf lag.\n3. Die Waage mit einem bekannten Gewicht testen.\n4. Prüfen, ob etwas ausgelaufen ist oder der Beutel nicht ganz voll war.\n5. Weitere Beutel aus derselben Maschine wiegen. Wiederholt sich so ein Wert, liegt es an der Maschine.\n\nFand ich einen Messfehler, korrigiere ich den Wert und schreibe die Begründung ins Protokoll. Ist die Messung richtig, bleibt der Beutel als nicht bestanden stehen und die Maschine muss geprüft werden.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 20 von 20 Punkten, bestanden\n\nIn meiner Einschätzung ist **„Wie schnell muss der Löffel kreisen?“** gemeistert und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **Messung planen** | 4 / 4 | Gerät mit Messbereich und Anzeigestufe begründet; Start, Stopp und 5 Durchgänge festgelegt. |\n| **Eigene Durchführung** | 4 / 4 | Vollständiges Rohprotokoll mit allen Stellen, Abweichungen offen notiert, Grenzen der Genauigkeit erklärt. |\n| **Tabellenkalkulation** | 4 / 4 | Zellen, Formeln und Ergebnisse für die Gruppe und deine eigene Reihe, Spalten mit Einheiten beschriftet. |\n| **Rührtempo ableiten** | 4 / 4 | 90 U/min richtig begründet, alle Stufen geprüft, Trend und beide Achsen beschrieben. |\n| **Abfüllmaschine** | 4 / 4 | Freigabe aller Beutel zurückgewiesen und sinnvolle Nachprüfungen vorgeschlagen. |\n\n**Besonders gut:**\n- Du hast den gestörten Durchgang 3 behalten und zusätzlich gezeigt, wie stark er den Mittelwert verändert.\n- Du hast erkannt, dass 60 U/min trotz eines Mittelwerts von 24,0 s nicht reicht, weil ein Versuch 27 s dauerte.\n\n**Vergleich mit der Musterlösung:** Sie kommt ebenfalls auf 90 U/min, mit denselben Mittelwerten 44, 24, 23 und 22 s. Sie plant nur drei eigene Durchgänge, deine fünf sind genauso richtig.\n\n**Ein Tipp ohne Punktabzug:** Die Vorgabe von 50,0 g gilt für den Inhalt. Wiege beim Nachprüfen also das Natron ohne Beutel oder zieh das Gewicht des leeren Beutels ab.\n\nAls Nächstes folgt **„Den Einfluss der Temperatur auf Reaktionen erklären“**. **Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f0cf953-b7a2-52b4-9bfb-9e954028a76c",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 34.8
+   }
+  }
+ ]
+}

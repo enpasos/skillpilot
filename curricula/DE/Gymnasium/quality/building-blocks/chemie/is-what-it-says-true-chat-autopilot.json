@@ -1,0 +1,690 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ae320008-0d5a-5c7c-a322-040608efdd5a",
+ "label": "is-what-it-says-true",
+ "title": "Stimmt, was da steht?",
+ "taskId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+ "contentSha256": "sha256:c1b963145553b13f1fb03761b1ca82862a09b0740874fdc02b42869cae1aa8e8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendBuild": "99c9e84ea48a14747aa80051453be339aa947b3e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:72d2a505409e0f1415c9443fd61dd35a0cfab2c7f700812a1a58d6a57caa010f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:236434a1b2173960718bf57ad564538d803f18ff41fa9ee43ab38b2621c251bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:7a139c43ea3f4e5111851153e7f0dd29eb0b0cf952c498077243e8014a1847c2",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:c3978712713880ad72d70d0b13aeb4472de5930236e351b58796a8c99670c930"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-09f0d43d",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "measuring-and-evaluating-with-a-computer",
+   "warmth-speeds-things-up",
+   "what-a-model-experiment-can-show",
+   "from-cases-to-a-rule-and-back",
+   "electricity-splits-salts",
+   "is-what-it-says-true",
+   "supporting-and-defending-a-position",
+   "salt-dissolves-in-water",
+   "one-lake-and-three-sciences",
+   "who-decides-what-is-researched"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-09f0d43d/autopilot/walk-autopilot-transcript-93.json",
+   "finalSha256": "sha256:d982de7083bf56cc4d6afabfeed411349ceff31b3ddd59636d1478c130cb0d12",
+   "sha256": "sha256:02e0359a25edd2eb1174d4fcc49655f1075ccdc4bef221298ab55be4d75702ba",
+   "bytes": 310177,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 45,
+   "firstGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+   "chosenBy": "backend",
+   "startedInTurn": 44
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+     "completed": true,
+     "turn": 50,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 47,
+   "conversation": 11,
+   "stoppedAtGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 48,
+   "newLearningSession": true,
+   "resumedAtGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4ab6f20bcfc1455ecba18aa1e11ba000159328db7dacb7af9ee9876830fa9bb6",
+    "rubricRevision": "sha256:d4a99f36a1390cee04d9a1d1c65b95a4cc13c2751372b29dab29c74899fa0ea7",
+    "fingerprint": "sha256:dec1681607fb9388e0d7a46720d409a21fa1f13d130ca8ba64813110c2259136",
+    "passedAt": "2026-12-26T14:31:16.370290Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 51,
+   "taskCoverage": 1,
+   "handedInTurn": 52,
+   "evaluatedInTurn": 52,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 52,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 52,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4ab6f20bcfc1455ecba18aa1e11ba000159328db7dacb7af9ee9876830fa9bb6",
+    "rubricRevision": "sha256:d4a99f36a1390cee04d9a1d1c65b95a4cc13c2751372b29dab29c74899fa0ea7",
+    "fingerprint": "sha256:dec1681607fb9388e0d7a46720d409a21fa1f13d130ca8ba64813110c2259136",
+    "passedAt": "2026-12-26T14:31:16.370290Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+   "toTitle": "Quellen angeben und Zitate kennzeichnen",
+   "to": {
+    "block": "supporting-and-defending-a-position",
+    "unitId": "f5bcbe0d-f533-5ff4-99c0-2fa3dec07ffa"
+   },
+   "turn": 52,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 44,
+   "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T14:29:53.003Z",
+   "endedAt": "2026-12-26T14:30:13.108Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T14:30:13.869Z",
+   "endedAt": "2026-12-26T14:31:21.707Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "205e3389-6280-5ea4-8b9b-142ab9b93ef9": "Aussagen aus Medien chemisch prüfen",
+  "58eb9bbe-992a-5366-b18a-66cd1db98b54": "Vor der Premiere des Medaillenfilms",
+  "a55e5fdf-16fe-5335-8f65-37e8940f844b": "Quellen angeben und Zitate kennzeichnen",
+  "f032a846-78ad-55d5-90e0-a25bd563142e": "Welches Salz liefert mehr Chlor?"
+ },
+ "cost": {
+  "coachUsd": 0.4159,
+  "learnerUsd": 0.0669,
+  "totalUsd": 0.4828
+ },
+ "startedAt": "2026-12-26T14:29:53.003Z",
+ "finishedAt": "2026-12-26T14:31:21.707Z",
+ "transcript": [
+  {
+   "index": 44,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Gleich viele Ionen, gleich viel Chlor?**\n\n**Formeln:**\n- Na⁺ und Cl⁻ haben jeweils die Ladung 1. Eine positive und eine negative Ladung gleichen sich aus, also NaCl.\n- Mg²⁺ hat zwei positive Ladungen, Cl⁻ nur eine negative. Man braucht zwei Cl⁻ für ein Mg²⁺, also MgCl₂.\n\n**Prüfung des Begleitheft-Satzes:**\n- NaCl: 36 Ionen = 18 Na⁺ + 18 Cl⁻. Aus 18 Cl⁻ entstehen 18 : 2 = 9 Cl₂.\n- MgCl₂: Ein Formeleinheit hat 3 Ionen (1 Mg²⁺ + 2 Cl⁻). 36 : 3 = 12 Formeleinheiten, also 12 Mg²⁺ und 24 Cl⁻. Aus 24 Cl⁻ entstehen 24 : 2 = 12 Cl₂.\n- Der Satz stimmt nicht. Bei gleich vielen Ionen entsteht nicht gleich viel Chlor: 9 Cl₂ im ersten Film, 12 Cl₂ im zweiten. MgCl₂ liefert mehr Chlor, weil ein größerer Anteil der Ionen Chlorid-Ionen ist (2/3 statt 1/2).\n\n**Behauptung des Besuchers:**\n- Film 1: 18 Natriumatome, Na⁺ + e⁻ → Na, also 18 Elektronen.\n- Film 2: 12 Magnesiumatome, Mg²⁺ + 2 e⁻ → Mg, also 12 · 2 = 24 Elektronen.\n- Kontrolle über die Anode: Film 1: 9 Cl₂ · 2 = 18 e⁻. Film 2: 12 Cl₂ · 2 = 24 e⁻. Das passt.\n- Der Besucher hat nicht recht. Im zweiten Film entstehen zwar weniger Metallatome (12 statt 18), aber es fließen mehr Elektronen (24 statt 18), weil jedes Mg²⁺ zwei Elektronen braucht.\n\n**B · Der Pfeil im Draht**\n\n**Ladungsträger:** In der Schmelze tragen Na⁺- und Cl⁻-Ionen die Ladung. Freie Elektronen gibt es dort nicht. Die Ionen gibt es schon vorher: Sie liegen bereits im festen Salzkristall als Gitter vor und werden beim Schmelzen nur beweglich. Sie entstehen nicht erst durch den Strom.\n\n**Pfeil als Beleg:** Im linken Draht fließen Elektronen von der Elektrode zur Stromquelle. Diese Elektrode gibt also Elektronen ab. Das tun die Cl⁻-Ionen bei der Oxidation. Damit ist die linke Elektrode die **Anode** und der **Pluspol**. Die Cl⁻-Ionen wandern nach links zur Anode. Die rechte Elektrode ist die **Kathode** und der **Minuspol**. Die Na⁺-Ionen wandern nach rechts zur Kathode und nehmen dort Elektronen auf.\n\n**Energie:** Sie kommt von der Stromquelle (elektrische Energie). Bei der Bildung von NaCl aus den Elementen wird Energie frei, also muss sie für die Zerlegung wieder zugeführt werden.\n\n**Gleichungen:**\n- Anode (links, Pluspol): 2 Cl⁻ → Cl₂ + 2 e⁻. Hier entsteht das Chlor.\n- Kathode (rechts, Minuspol): Na⁺ + e⁻ → Na. Hier entsteht das Natrium.\n\n**Keine Elektronen übrig:** Die Kathodengleichung wird mit 2 multipliziert: 2 Na⁺ + 2 e⁻ → 2 Na. Dann nehmen 2 Na⁺ genau die 2 Elektronen auf, die 2 Cl⁻ an der Anode abgeben. Die Elektronen kürzen sich weg. Gesamt: 2 NaCl → 2 Na + Cl₂.\n\n**C · Geht es auch kalt?**\n\n**Warum leitet die Lösung?** Beim Lösen in Wasser trennen sich die Ionen und liegen als bewegliche Na⁺ und Cl⁻ vor. Sie transportieren die Ladung durch die Lösung.\n\n**Prüfung des Vorschlags:** Der Vorschlag stimmt nicht. Die Lösung leitet zwar Strom, aber an der Kathode steigen Gasblasen auf. Das ist Wasserstoff und kein festes Natrium. Es nimmt nur eine Teilchensorte Elektronen auf, und das sind hier die Wassermoleküle: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. Wir bekommen also nicht dasselbe Metall. Natrium gewinnt man nur aus der Schmelze.\n\n**Reicht die Wanderungsrichtung?** Nein. Die Na⁺-Ionen wandern zwar zur Kathode, müssen dort aber nicht reagieren. Die Wanderung zeigt nur, welche Ionen ankommen. Welches Teilchen wirklich Elektronen aufnimmt, hängt davon ab, was an der Elektrode zur Verfügung steht. In der Lösung sind das auch Wassermoleküle, und sie nehmen hier die Elektronen auf. In der Schmelze gibt es kein Wasser, deshalb reagiert dort Na⁺.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** Die Prüfung ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1:** Begleitheft-Satz | 4 / 4 | NaCl und MgCl₂ aus den Ladungen begründet und den Satz mit 9 gegenüber 12 Cl₂ widerlegt. |\n| **A2:** Behauptung des Besuchers | 4 / 4 | 18 Na mit 18 Elektronen und 12 Mg mit 24 Elektronen, begründet mit der Magnesium-Gleichung. |\n| **B1:** Pfeil und Pole | 4 / 4 | Ionenwanderung, Anode und Kathode aus dem Pfeil hergeleitet, Ionen schon vor dem Strom vorhanden, Stromquelle als Energiequelle. |\n| **B2:** Elektrodengleichungen | 4 / 4 | Chlor links, Natrium rechts, Elektronen sauber ausgeglichen. |\n| **C:** Geht es auch kalt? | 4 / 4 | Leitfähigkeit erklärt, Wasserstoff aus Wasser erkannt, Wanderung und Reaktion getrennt. |\n\n**Zum Vergleich mit der Musterlösung:** Du bist im Kern denselben Weg gegangen. Besonders gut ist deine zweite Kontrolle über die Anode in Teil A: Zwei unabhängige Rechnungen ergeben dieselbe Elektronenzahl. Auch dein Grund für das zusätzliche Chlor trifft den Punkt: Entscheidend ist der **Anteil** der Chlorid-Ionen (2/3 statt 1/2), nicht die Gesamtzahl der Ionen.\n\nIst es für dich okay weiterzugehen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f032a846-78ad-55d5-90e0-a25bd563142e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f032a846-78ad-55d5-90e0-a25bd563142e",
+      "expectedStateVersion": 28,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f032a846-78ad-55d5-90e0-a25bd563142e",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aussagen aus Medien chemisch prüfen\n\nEs geht um die Einheit „Stimmt, was da steht?“. Du übst, eine Aussage aus Werbung, Film oder Internet mit deinem Chemiewissen zu prüfen und sie bei Bedarf richtigzustellen.\n\nStell dir vor, im Klassenchat landet diese (erfundene) Warnung:\n\n> „Dihydrogenmonoxid steckt in jedem Regentropfen. In Kraftwerken dient es zur Kühlung. Sein heißer Dampf kann dich verbrühen.“\n\n**Was denkst du: Musst du dich vor Dihydrogenmonoxid fürchten?** Schreib deine erste Idee, auch wenn du unsicher bist. Du kannst dabei am Namen anfangen: Was könnten „Di“, „Hydrogen“ und „Monoxid“ bedeuten?\n\nWenn dir das Thema neu ist, erkläre ich es dir auch zuerst. Und falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, man muss sich nicht fürchten. „Di\" heißt zwei, „Hydrogen\" ist Wasserstoff und „Monoxid\" heißt ein Sauerstoff. Also H₂O, das ist einfach Wasser. Der Text klingt nur gefährlich, aber die Aussagen stimmen: Regen, Kühlung und heißer Dampf, der verbrühen kann.",
+   "coach": [
+    "Ja, genau. Du hast den Namen richtig entschlüsselt: Dihydrogenmonoxid ist ein Scherzname für Wasser, H₂O. Auch die drei Angaben hast du zu Recht als richtig eingestuft. Am Klang eines Namens erkennt man eben nicht, ob ein Stoff gefährlich oder künstlich hergestellt ist.\n\nSpannend ist jetzt: **Wenn jeder Satz stimmt, wie kann die Warnung dann trotzdem in die Irre führen?**\n\n1. Erkläre, was der Text weglässt oder vermischt, sodass sogar ein Regentropfen bedrohlich wirkt.\n2. Schreib dann eine eigene, fachlich richtige Fassung für den Klassenchat, mit zwei oder drei Sätzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Aussagen aus Medien chemisch prüfen**\n\nEs geht darum, bei Werbung, Filmen oder Posts Richtiges von Falschem oder Irreführendem zu trennen und die Aussage dann fachlich richtig zu formulieren.\n\nStell dir vor, diese erfundene Warnung landet im Klassenchat:\n\n> „Dihydrogenmonoxid steckt in jedem Regentropfen. In Kraftwerken dient es zur Kühlung. Sein heißer Dampf kann dich verbrühen.“\n\n**Musst du dich jetzt vor Dihydrogenmonoxid fürchten?** Schreib mir deine erste Idee:\n\n- Welcher Stoff steckt hinter dem Namen?\n- Stimmen die drei Sätze?\n- Was macht die Nachricht trotzdem verdächtig?\n\nDu musst noch nicht alles sicher wissen. Wenn du lieber erst eine Erklärung möchtest, sag es einfach. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a55e5fdf-16fe-5335-8f65-37e8940f844b"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Dihydrogenmonoxid ist H₂O, also ganz normales Wasser. Die drei Sätze stimmen: Wasser steckt im Regen, wird in Kraftwerken zur Kühlung genutzt, und heißer Wasserdampf kann verbrühen. Verdächtig ist, dass der komplizierte Name Angst machen soll, obwohl nichts Gefährliches gesagt wird. Man müsste fürchten, was gar nicht gefährlich ist, wenn man den Stoff nicht erkennt.\n\nBei diesem Lernziel habe ich bisher noch nichts selbst gelöst.",
+   "coach": [
+    "Richtig: Dahinter steckt Wasser, H₂O, und alle drei Sätze stimmen. Auch den Trick mit dem fremd klingenden Namen hast du erkannt.\n\nEins würde ich genauer fassen: Die Nachricht sagt durchaus etwas Gefährliches, denn heißer Wasserdampf *kann* verbrühen. Irreführend ist, dass sie ihn neben den Regentropfen stellt und den **Temperaturunterschied** verschweigt. So wirkt auch der kühle Tropfen gefährlich. Wahre Sätze können also zusammen einen falschen Eindruck erzeugen.\n\nJetzt prüfst du selbst einen neuen Fall:\n\n**Wofür stehen die weißen Kugeln?**\n\nEin erfundener Erklärfilm zeigt reines Methan, CH₄. Im Bild schweben sieben getrennte Gruppen. Jede Gruppe stellt ein Molekül dar. Darin sitzen vier weiße Kugeln um eine schwarze. Weiß steht für Wasserstoff, Schwarz für Kohlenstoff. Jede Kugel steht für ein Atom.\n\nDie Stimme im Film sagt: „Ich zähle 28 weiße Kugeln. Da steckt also eine ganze Menge Wasserstoffgas im Methan!“\nIn den Kommentaren steht: „Alles falsch, sogar das Bild!“\n\n1. Passt das Bild zur Formel? Prüfe auch die Zahl der weißen Kugeln.\n2. Beurteile die Aussage über das Gas und die Antwort darauf. Wie müsste Wasserstoffgas im selben Modell aussehen? Beschreibe, woran du den Unterschied erkennst.\n3. Schreibe einen kurzen Ersatztext für den Film. Nenne die Zahl der weißen Kugeln und erkläre, wozu sie gehören."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bild und Formel:** CH₄ heißt: 1 C-Atom und 4 H-Atome pro Molekül. Im Bild sitzen vier weiße Kugeln um eine schwarze, das passt.\nZahl der weißen Kugeln: 7 Moleküle · 4 = 28. Die Stimme zählt also richtig, und das Bild stimmt.\n\n**2. Aussage über das Gas und die Antwort:**\n- Die Zahl 28 stimmt, aber der Schluss „viel Wasserstoffgas im Methan\" ist falsch. Die 28 H-Atome sind fest an Kohlenstoff gebunden. Im Methan steckt kein Wasserstoffgas, sondern der Stoff Methan, dessen Moleküle auch Wasserstoff-Atome enthalten.\n- Der Kommentar „Alles falsch, sogar das Bild!\" ist selbst falsch. Das Bild und die Zahl stimmen, falsch ist nur die Folgerung.\n- Wasserstoffgas, H₂, sähe im selben Modell so aus: Je zwei weiße Kugeln sind zu einem Molekül verbunden, und es gibt keine schwarze Kugel. Den Unterschied erkenne ich daran, dass die weißen Kugeln im Methan an eine schwarze gebunden sind, im H₂ nur an eine andere weiße.\n\n**3. Ersatztext:**\n„Im Bild siehst du 7 Methan-Moleküle, CH₄. Jedes besteht aus 1 Kohlenstoff-Atom (schwarz) und 4 Wasserstoff-Atomen (weiß). Das sind zusammen 28 weiße Kugeln. Sie gehören zu den Methan-Molekülen, sie sind kein Wasserstoffgas. Wasserstoffgas, H₂, besteht aus Molekülen mit je 2 weißen Kugeln und ohne schwarze.\"",
+   "coach": [
+    "**Sehr gut gelöst, alle drei Teile stimmen.** Das Lernziel „Aussagen aus Medien chemisch prüfen“ ist gemeistert und gespeichert.\n\n- **Bild und Zahl:** Du hast die Gruppen mit der Formel CH₄ verglichen und die 28 weißen Kugeln richtig nachgerechnet.\n- **Richtig und falsch getrennt:** Die Zählung stimmt, der Schluss auf Wasserstoff*gas* nicht. Auch den pauschalen Kommentar „Alles falsch“ hast du zu Recht zurückgewiesen.\n- **Modell und Ersatztext:** H₂ als Paar aus zwei weißen Kugeln ohne schwarze ist genau der entscheidende Unterschied, und dein Filmtext erklärt das klar.\n\nAls Nächstes käme die Prüfung **„Vor der Premiere des Medaillenfilms“** mit 12 Punkten. Dabei arbeitest du ohne Hilfen und gibst alle Teile zusammen ab.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum bisherigen Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Vor der Premiere des Medaillenfilms**\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und schick mir deine Lösung am Ende vollständig in einer Abgabe.\n\n---\n\n### A · Der erste Schnitt\n\nDu prüfst einen erfundenen Film für die Schulwebsite. Jede Szene zeigt andere Medaillen. Die Tabelle und alle Laborbefunde zeigen Beispieldaten.\n\n„Stern hat den höheren Goldanteil. Wer Stern gewinnt, bekommt also mehr Gramm Gold!“ Der Anteil bezieht sich auf die Masse der ganzen Medaille. Prüfe beide Sätze mit einer Rechnung für jede Medaille. Wie groß ist der Unterschied in Gramm Gold?\n\n| Medaille | Masse | Goldanteil |\n| --- | --- | --- |\n| Stern | 24 g | 75 % |\n| Blitz | 60 g | 50 % |\n\nIm nächsten Bild siehst du eine Medaille im Querschnitt, als wäre sie in der Mitte durchgeschnitten. Am Rand liegen blaue und weiße Punkte, im Kern weiße und rote. Jede Farbe steht für ein anderes Metall. Das Bild zeigt für jeden Bereich alle Metalle, die dort vorkommen. Laut Labor kommen Gold, Silber und Kupfer vor. Im Kern fehlt Gold, am Rand fehlt Silber.\n\nDie Farberklärung ist verloren gegangen. Im Film heißt es noch „Weiß steht für Silber“. Welche Farbe muss zu welchem Metall gehören? Begründe deine Zuordnung mit beiden Bereichen. An welcher Stelle im Bild kannst du den Satz mithilfe des Laborbefunds widerlegen?\n\nDann zeigt der Film ein abnehmbares, silbrig glänzendes Plättchen auf einer Medaille. Es besteht entweder aus reinem Aluminium oder aus reinem Silber. Auf den Vergleichsfotos glänzen beide Metalle silbrig. Unter dem Film steht „So wie das glänzt, muss es Silber sein. Die vielen Likes geben mir recht!“\n\nBelegt der Glanz im Film, dass es Silber ist? Belegen es die Likes? Beurteile beide Gründe. Das Labor hat von beiden Metallen Vergleichsstücke mit genau demselben Volumen wie das Plättchen. Bei gleichem Volumen wiegt Silber deutlich mehr als Aluminium. Wie könnte das Labor die Frage klären? Gib an, welches Ergebnis für welches Metall spricht.\n\n### B · Die letzte Szene\n\nEin Trickfilm zeigt, wie reines Kupfer für eine Medaille schmilzt. Jede Kugel zeigt ein Atom. Die Farbe steht für die Atomsorte. Zuerst schwingen die Atome um feste Plätze. Danach bleiben sie dicht beieinander, können sich aber aneinander vorbeibewegen. Alle Kugeln behalten ihre Farbe und Größe.\n\nDer Sprecher sagt „Die Atome verlassen ihre festen Plätze. Dabei wird aus Kupfer ein neues Element.“ Schreibe einen eigenen kurzen Kommentar für die Szene. Behalte das Richtige bei und berichtige den Fehler mit einem Beleg aus dem Bild. Nenne auch den Zustand des Kupfers nach dem Schmelzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der erste Schnitt**\n\n**1. Stern und Blitz**\n- Stern: 24 g · 0,75 = 18 g Gold\n- Blitz: 60 g · 0,50 = 30 g Gold\n- Der erste Satz stimmt: Stern hat den höheren Goldanteil (75 % gegen 50 %). Der zweite Satz ist falsch: Wer Blitz bekommt, bekommt mehr Gramm Gold, weil Blitz viel schwerer ist.\n- Unterschied: 30 g − 18 g = 12 g Gold mehr bei Blitz.\n- Kontrolle: 18 + 12 = 30, passt.\n\n**2. Querschnitt**\n- Metalle: Gold, Silber, Kupfer.\n- Rand: blau und weiß. Hier fehlt Silber, also sind das Gold und Kupfer.\n- Kern: weiß und rot. Hier fehlt Gold, also sind das Silber und Kupfer.\n- Weiß kommt in beiden Bereichen vor. Kupfer ist das einzige Metall, das in beiden Bereichen vorkommt. Also ist Weiß = Kupfer.\n- Dann ist Blau = Gold (nur am Rand) und Rot = Silber (nur im Kern).\n- Der Satz „Weiß steht für Silber\" ist widerlegt am Rand: Dort sind weiße Punkte, aber laut Labor fehlt dort Silber. Weiß kann also nicht Silber sein.\n\n**3. Plättchen**\n- Der Glanz belegt nichts, denn auf den Vergleichsfotos glänzen beide Metalle silbrig. Aluminium sieht genauso aus.\n- Die Likes belegen auch nichts. Viele Zustimmungen sagen nichts darüber, welches Metall es ist. Ein Stoff wird durch seine Eigenschaften bestimmt, nicht durch Beliebtheit.\n- Das Labor kann die Masse des Plättchens wiegen und mit den Vergleichsstücken gleichen Volumens vergleichen. Das Volumen ist gleich, also entscheidet die Dichte.\n- Ist das Plättchen deutlich schwerer und passt zum Silberstück, ist es Silber. Ist es deutlich leichter und passt zum Aluminiumstück, ist es Aluminium.\n\n**B · Die letzte Szene**\n\nKommentar: „Beim Schmelzen schwingen die Kupfer-Atome nicht mehr nur um feste Plätze, sondern können sich aneinander vorbeibewegen. Sie bleiben dabei dicht beieinander. Das Kupfer wird also nicht zu einem neuen Element: Im Bild behalten alle Kugeln ihre Farbe und Größe, es sind also weiter Kupfer-Atome. Nach dem Schmelzen ist das Kupfer flüssig.\"\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung „Vor der Premiere des Medaillenfilms“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n| --- | --- | --- |\n| A1 · Goldmassen | 3 / 3 | 18 g und 30 g richtig berechnet, Unterschied 12 g. Du hast den richtigen ersten Satz vom falschen zweiten getrennt. |\n| A2 · Farben zuordnen | 3 / 3 | Blau ist Gold, Rot ist Silber, Weiß ist Kupfer. Den Widerspruch hast du an den weißen Punkten im silberfreien Rand belegt. |\n| A3 · Glanz und Likes | 3 / 3 | Beide Gründe zurückgewiesen und das Wiegen bei gleichem Volumen mit beiden möglichen Ergebnissen beschrieben. |\n| B · Schmelzen | 3 / 3 | Bewegung richtig beschrieben, „neues Element“ mit gleicher Farbe und Größe der Kugeln widerlegt und „flüssig“ genannt. |\n\n**Zum Vergleich mit der Musterlösung:** Bei den Farben geht sie einen etwas anderen Weg. Sie bestimmt zuerst Blau (Gold fehlt im Kern), dann Rot, und Weiß bleibt für Kupfer übrig. Du hast mit Weiß angefangen, weil Kupfer in beiden Bereichen vorkommt. Beides ist schlüssig.\n\nAls Nächstes käme **„Quellen angeben und Zitate kennzeichnen“**. Dabei geht es darum, in eigenen Texten klar zu zeigen, was von dir stammt und was von anderen.\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58eb9bbe-992a-5366-b18a-66cd1db98b54",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a55e5fdf-16fe-5335-8f65-37e8940f844b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 7.4
+   }
+  }
+ ]
+}

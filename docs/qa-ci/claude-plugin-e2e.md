@@ -412,7 +412,12 @@ Every evidence file states that layer and
   names them under `researchGoalIds`, and only while one of them is in progress
   the learner can search and read the public web. The pages of this project,
   which carry the solutions, are blocked (`research.blockedDomains`). The
-  evidence lists each look-up of a turn under `learnerResearch`.
+  evidence lists each look-up of a turn under `learnerResearch`. Add every new
+  goal and task of this kind to the list. Without the entry the learner cannot
+  search and makes its sources up.
+  A printed source cannot be looked up. As with an experiment at home, the
+  learner imagines one that lies in front of it, such as its textbook or a
+  package leaflet, and names title, year and page.
   A learner opens a PDF file its task links in the browser. The web tool of the
   learner model cannot read one, so the course may name such files under
   `linkedDocuments`. Their whole text lies in

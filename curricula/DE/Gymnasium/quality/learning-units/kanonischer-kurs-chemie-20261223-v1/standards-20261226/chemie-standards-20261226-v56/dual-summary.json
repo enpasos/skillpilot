@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:cf43f7fda4d71e3e75de2a379d314e462ca81977546853d835692fd9fd3138cf",
+  "reviewInputFingerprint": "sha256:331301ad33577b6559f3ace43e6e27c680565093de71e59442d85d86e29f60f7",
+  "goalCount": 2,
+  "rounds": {
+    "first": {
+      "campaignId": "chemie-standards-20261226-v56-a",
+      "roundId": "chemie-standards-20261226-v56-first-pass-a",
+      "independenceGroupId": "chemie-standards-20261226-v56-independent-a",
+      "runIds": [
+        "chemie-standards-20261226-v56-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "chemie-standards-20261226-v56-b",
+      "roundId": "chemie-standards-20261226-v56-first-pass-b",
+      "independenceGroupId": "chemie-standards-20261226-v56-independent-b",
+      "runIds": [
+        "chemie-standards-20261226-v56-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6.3 Astra (gpt-6.3-astra)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 2,
+    "unavailable": 0,
+    "requiresSynthesis": 2
+  },
+  "goals": [
+    {
+      "goalId": "a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "firstRecordId": "chemie-standards-20261226-v56-first-pass-a.batch-001-claude-a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "secondRecordId": "chemie-standards-20261226-v56-first-pass-b.batch-001-codex-a1990aa8-5adc-51e5-bc29-3f740749a63f",
+      "firstRunId": "chemie-standards-20261226-v56-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-standards-20261226-v56-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "firstRecordId": "chemie-standards-20261226-v56-first-pass-a.batch-001-claude-205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "secondRecordId": "chemie-standards-20261226-v56-first-pass-b.batch-001-codex-205e3389-6280-5ea4-8b9b-142ab9b93ef9",
+      "firstRunId": "chemie-standards-20261226-v56-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-standards-20261226-v56-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

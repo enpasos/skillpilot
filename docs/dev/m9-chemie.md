@@ -6,20 +6,20 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-Seit dem 24. Dezember 2026 sind die ersten 247 Bausteine gebaut, am 25. Dezember kamen 16 für Themen mehrerer Länder dazu. Jedes der 479 Lernziele hat eine Lektion mit durchgerechnetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Unabhängige Leser haben für jeden Baustein Weg, Niveau und Abnahme bestätigt. Der Durchgang im Chat hat jeden Baustein mit und ohne AutoPilot bestätigt. Damit haben alle 263 Bausteine M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-chemie.json`.
+Seit dem 24. Dezember 2026 sind die ersten 247 Bausteine gebaut, am 25. Dezember kamen 16 für Themen mehrerer Länder dazu und am 26. Dezember zehn für Lücken gegenüber den Bildungsstandards. Jedes der 492 Lernziele hat eine Lektion mit durchgerechnetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Unabhängige Leser haben für jeden Baustein Weg, Niveau und Abnahme bestätigt. Der Durchgang im Chat hat jeden Baustein mit und ohne AutoPilot bestätigt. Damit haben alle 273 Bausteine M9. Was den drei Kursen als Ganzes noch fehlt, steht unter [Punkt 9](#3-reihenfolge). Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-chemie.json`.
 
 | Kursteil | Bausteine | Lernziele |
 | --- | ---: | ---: |
-| Klassen 8 bis 10 | 72 | 120 |
+| Klassen 8 bis 10 | 80 | 131 |
 | E1 und E2 | 29 | 55 |
-| Grundkurs, Q1 bis Q3 | 39 | 77 |
+| Grundkurs, Q1 bis Q3 | 41 | 79 |
 | Leistungskurs-Kern, Q1 bis Q3 | 32 | 62 |
 | Erweiterungen | 91 | 165 |
-| **Summe** | **263** | **479** |
+| **Summe** | **273** | **492** |
 
 Das lokale Dashboard zeigt unter „Chemie“, welche Bausteine M9 haben und was einem Baustein fehlt. Gestartet wird es mit `python3 scripts/progress_dashboard.py`, die Seite steht dann unter `http://127.0.0.1:8770/?kurs=chemie`.
 
-Die Abschlussaufgaben haben 12 oder 20 Punkte und sind ab 10 oder 17 Punkten bestanden. 71 ältere Aufgaben bleiben als zusätzliche Übung im Kurs. 64 von ihnen verlangen noch alle Punkte.
+Die Abschlussaufgaben haben 12 oder 20 Punkte und sind ab 10 oder 17 Punkten bestanden. 110 ältere Aufgaben stehen noch als zusätzliche Übung im Kurs, 87 von ihnen verlangen alle Punkte. Ob sie den Kurs ohne Land verlassen, entscheidet der Product Owner nach der [Liste](https://github.com/enpasos/skillpilot/issues/668#issuecomment-8089389576).
 
 ## 2. Wie der Kurs aufgebaut ist
 
@@ -30,7 +30,7 @@ Chemie beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind 
 | E1 | Stoffmenge und Rechnen, pH-Wert und Titration, Oxidationszahlen, eine eigene Untersuchung | |
 | E2 | Kohlenwasserstoffe und Erdöl, Energieträger und Klima, Alkohole und ihre Oxidation | |
 | Q1 | Reaktionswege, Carbonsäuren und Ester, Proteine, Kunststoffe | Substitution, Aromaten, Bild und Spiegelbild, Kohlenhydrate, Nanomaterialien, Chromatografie |
-| Q2 | Reaktionswärme, Tempo und Katalyse, chemisches Gleichgewicht, Ammoniaksynthese | Entropie und freie Enthalpie, Löslichkeit, Komplexe, Farbe und Fotometrie |
+| Q2 | Reaktionswärme, Tempo und Katalyse, chemisches Gleichgewicht, Ammoniaksynthese, Simulation | Entropie und freie Enthalpie, Löslichkeit, Komplexe, Farbe und Fotometrie |
 | Q3 | pH-Wert und Säurestärke, Batterien, Akkus und Brennstoffzellen, Korrosion | schwache Säuren, Titrationskurven, Puffer, Nernst- und Faraday-Gesetze, Redoxtitration |
 
 **Über Grundkurs und Leistungskurs entscheiden die [Bildungsstandards](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2020/2020_06_18-BildungsstandardsAHR_Chemie.pdf), nicht die Zahl der Länder.** Unsere Länderansichten führen viele Leistungskursinhalte auch im Grundkurs. Dass diese Zahlen zu hoch sind, steht seit dem 16. Oktober 2026 in `AGENTS.md`. Der Grundkurs enthält deshalb das grundlegende Niveau, der LK-Kern zusätzlich das erhöhte. Alles Weitere ist eine Erweiterung.
@@ -40,6 +40,8 @@ Chemie beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind 
 **Die Mesomerie steht auch im Grundkurs.** Die Bildungsstandards führen sie erst beim erhöhten Niveau. Ohne sie lassen sich aber weder die Säurestärke der Carbonsäuren noch die Peptidbindung erklären, und 13 Landeslehrpläne nennen sie. Der Baustein „Wenn eine Formel nicht reicht“ führt sie in Q1 ein.
 
 ### Abgleich mit den Bildungsstandards
+
+Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-chemie.requirements.json): 77 für die Klassen 8 bis 10, 101 auf grundlegendem und 26 auf erhöhtem Niveau. Ein unbeteiligtes Modell hat sie für jeden der drei Kurse mit den beiden Dokumenten verglichen. Die Tabellen geben den Überblick.
 
 | Grundlegendes Niveau | Bausteine |
 | --- | --- |
@@ -52,6 +54,8 @@ Chemie beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind 
 | Erster Hauptsatz, Enthalpie, Satz von Hess | Wärme, Arbeit und innere Energie · Reaktionswärme messen und auf Umwegen berechnen · Reaktionsenthalpien aus Tabellen und Bindungen |
 | Reaktionsgeschwindigkeit, Katalyse, Gleichgewicht, Massenwirkungsgesetz | Stöße, die zur Reaktion führen · Der Katalysator im Auto · Eine Zahl für das Gleichgewicht · Gleichgewichte verschieben |
 | Nachweise, Synthesen, Werkstoffe, Recycling, Energieträger | Fünf Flaschen ohne Etikett · Kunststoffe im Kreislauf · Akkus vom Auto bis zum Handy · Sonnenstrom für den Winter |
+| Simulation am Rechner | Ein Gleichgewicht am Rechner |
+| Chemie in Alltag, Beruf und Gesellschaft | Chemisches Wissen im Alltag und im Beruf · Was kommt nach dem Erdöl? |
 
 | Erhöhtes Niveau, zusätzlich | Bausteine |
 | --- | --- |
@@ -83,6 +87,11 @@ Chemie beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind 
    - **Alle amtlichen Zeilen sind neu zugeordnet.** Zwei Modelle haben jede der 6186 Zeilen gelesen, ein drittes hat entschieden. Jede Zeile nennt jetzt die Lernziele, die ihre Leistung verlangen, und eine Begründung. Danach richten sich die Pflichtziele jedes Landes. Im hessischen Grundkurs sind es 251 statt 259, im sächsischen Lehrplan bis Klasse 10 sind es 156 statt 69. Was keine Zeile belegt, ist Vorbereitung.
    - **Die Abschlussaufgaben des Kurses stehen in den Ländern**, wenn alle Lernziele ihres Bausteins dort Pflicht sind. Nach jeder Änderung der Pflichtziele setzt `python3 scripts/place_course_tasks_in_land_views.py chemie --write` die fehlenden Aufgaben nach.
    - **Für rund 400 Zeilen fehlt ein passendes Lernziel.** Sie hängen am nächstliegenden, und ihre Zuordnung sagt, was fehlt. Oft geht es um ein Wahlthema oder ein Experiment, zum Beispiel um Luftschadstoffe, Bodenproben oder oszillierende Reaktionen.
+9. **Die drei Kurse als Ganzes** ([#668](https://github.com/enpasos/skillpilot/issues/668)). Die Klassen 8 bis 10, der Grundkurs und der Leistungskurs bekommen M8 und M9 jeweils als ganzer Kurs. Was jeder dafür braucht, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+   - **Anforderungen.** Fertig seit dem 26. Dezember 2026. Der Vergleich mit den Bildungsstandards hat 13 Lernziele gezeigt, die fehlten, zum Beispiel den Einfluss der Temperatur auf Reaktionen, den Umgang mit Quellen oder die Simulation am Rechner. Sie stehen in [zehn neuen Bausteinen](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/standards-20261226/README.md).
+   - **Ordner.** Jeder Ordner hat seine Frage in beiden Sprachen. Bei allen bis auf neun braucht der letzte Baustein mindestens zwei andere. Sechs Lernziele haben dafür eine Voraussetzung mehr bekommen, drei Abschlussaufgaben eine neue Fassung. Eine vierte neue Fassung schließt eine Lücke in der Bewertung der Fotometrie. Die neun übrigen Ordner stehen im Leistungskurs, und ihre Bausteine haben keine gemeinsame Frage. Ob sie aufgelöst werden, entscheidet der Product Owner nach der [Liste](https://github.com/enpasos/skillpilot/issues/668#issuecomment-8090380853).
+   - **Vollständige Arbeiten.** Im Bau: je vier Aufgaben für den Grundkurs, den Leistungskurs und den Abschluss nach Klasse 10.
+   - **Karte, Lesung und Weg durch den ganzen Kurs** folgen zuletzt, weil jede Änderung an Titeln, Ordnern oder Voraussetzungen sie ungültig macht.
 
 Jedes Paket bringt Lektionen, Übungen, Abschlussaufgaben und unverzichtbare Leistungen auf Deutsch und Englisch, dazu die unabhängige Lesung.
 
@@ -94,6 +103,7 @@ Die unabhängigen Leser haben an den ersten 29 Bausteinen wenige Dinge immer wie
 - **Die typische Fehlvorstellung kostet einen Kern.** Wer sonst alles richtig hat und zum Beispiel starkem Kaffee eine Wirkung auf den Alkoholabbau zuschreibt, besteht nicht.
 - **Ein Kern prüft eine Leistung.** Bündelt er mehrere, lässt eine vergessene Kleinigkeit die ganze Aufgabe scheitern.
 - **Kein Aufgabenteil ist ein Lektionsbeispiel mit anderen Zahlen.** Umgekehrt kommt jeder nötige Rechen- oder Denkweg vorher vor.
+- **Verlangt ein Ziel eine gedruckte Quelle, sagt die Übung das.** Sonst besteht jemand mit zwei Webseiten, oder der Coach fordert das Buch erst am Schluss.
 - **Versuche gelingen zu Hause.** Wo ein Lernziel Experimentieren verlangt, gibt es einen ungefährlichen Küchenversuch mit eigenem Protokoll und dazu fertige Daten zum Auswerten. Geht ein Versuch nur im Fachraum, sagt die Aufgabe das offen. Punkte bringen dann Planung, Vorhersage und Auswertung, nicht die Durchführung.
 
 ### Ein Paket einbauen

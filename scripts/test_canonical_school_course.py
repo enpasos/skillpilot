@@ -258,6 +258,27 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'outside every block'):
             Course(data, source.goals)
 
+    def test_the_final_paper_closes_the_lower_level(self):
+        """Its tasks stand at the end of year 10 in every course that holds this year, and nowhere else."""
+        source = course('chemie')
+        last = [b for b in source.blocks.values() if b['term'] == '10'][-1]
+        goals = {**source.goals, 'final': {**source.goals[last['taskId']], 'id': 'final', 'requires': last['goalIds']}}
+        data = deepcopy(source.data)
+        row = {'term': '10', 'kind': 'paper', 'profiles': ['gk', 'lk', 'seki'], 'taskIds': ['final']}
+        data['practice'] = [r for r in data['practice'] if r['kind'] != 'paper'] + [row]
+        for (stage, _), view in views('chemie').items():
+            year = next((n for n in structures(Course(data, goals).project(view)['rootNodes']) if n['id'] == 'chemistry-j10'), None)
+            with self.subTest(view=view['viewId']):
+                self.assertEqual(year is None, stage == 'SekII')
+                if year:
+                    group = year['children'][-1]
+                    self.assertEqual((group['id'], group['label']), ('chemistry-j10-paper', 'Abschlussarbeit'))
+                    self.assertEqual([n['goalId'] for n in group['children']], ['final'])
+        for wrong in ({'term': '9'}, {'kind': 'exam'}):
+            data['practice'][-1] = {**row, **wrong}
+            with self.assertRaisesRegex(ValueError, 'unknown practice'):
+                Course(data, goals).project(views('chemie')['SekI', None])
+
     def test_every_science_card_of_a_course_is_in_exactly_one_of_its_decks(self):
         """Several full decks leave cards out by their tags, so only the selected cards count."""
         for subject in ('chemie', 'biologie'):
