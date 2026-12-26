@@ -1,0 +1,925 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "4f18fbba-682f-54db-880d-623c50f4ccdc",
+ "label": "compound-interest-on-savings",
+ "title": "Zinseszins auf einem Guthaben",
+ "taskId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+ "contentSha256": "sha256:e3935147a27e0400edbac0d9179643279a30e9bbb27f1b75318c5255235955a2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:d63fb5f6da26dc1c7dcf5313ce37713b57be7804793c7af24cc6f499f6d16973",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 181,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/manual/walk-manual-transcript-181.json",
+   "finalSha256": "sha256:a21c15eb3003c3e061d0f386c555125d49cad6e3db1af3eece8ec09c90e7533a",
+   "sha256": "sha256:2303e24bda1c935452b0fc402b56f32322e579c3ff2a7b653dde2ca6a74ef0af",
+   "bytes": 552120,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 158,
+   "firstGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 157
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+     "completed": true,
+     "turn": 163,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 160,
+   "conversation": 21,
+   "stoppedAtGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 161,
+   "newLearningSession": true,
+   "resumedAtGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:71f524859e1ab3b68d19765ecf4454746296312275beac4139d5f4c7227352be",
+    "rubricRevision": "sha256:7824e65d10f7985dd0f65bcdb3856102876ff7d4bd49051a0566756b3dac5cd5",
+    "fingerprint": "sha256:e1f517d2c153aa54e127205d8120e7a3065f00f7d83158104f7c95f915fd8b57",
+    "passedAt": "2026-12-26T08:47:59.652377Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 165,
+   "taskCoverage": 1,
+   "handedInTurn": 166,
+   "evaluatedInTurn": 166,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 166,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 166,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:71f524859e1ab3b68d19765ecf4454746296312275beac4139d5f4c7227352be",
+    "rubricRevision": "sha256:7824e65d10f7985dd0f65bcdb3856102876ff7d4bd49051a0566756b3dac5cd5",
+    "fingerprint": "sha256:e1f517d2c153aa54e127205d8120e7a3065f00f7d83158104f7c95f915fd8b57",
+    "passedAt": "2026-12-26T08:47:59.652377Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+   "toTitle": "Zinssatz tabellarisch näherungsweise bestimmen",
+   "to": {
+    "block": "interest-rate-payment-and-term-from-account-balances",
+    "unitId": "ca66cd8c-31d5-5916-b1b1-6dcd7138b267"
+   },
+   "turn": 167,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 157,
+   "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 165,
+   "goalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 167,
+   "goalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:46:26.149Z",
+   "endedAt": "2026-12-26T08:46:53.300Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:46:53.896Z",
+   "endedAt": "2026-12-26T08:48:16.432Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e": "Begriffe des Zinseszinses erläutern",
+  "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41": "Das Konto für die Abschlussfahrt",
+  "1842da92-ca2c-5fed-a946-e6413a6285bb": "Zinssatz tabellarisch näherungsweise bestimmen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.4794,
+  "learnerUsd": 0.0545,
+  "totalUsd": 0.5339
+ },
+ "startedAt": "2026-12-26T08:46:26.149Z",
+ "finishedAt": "2026-12-26T08:48:16.432Z",
+ "transcript": [
+  {
+   "index": 157,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Begriffe des Zinseszinses erläutern**\n\nHier geht es darum, mit den richtigen Fachwörtern zu erklären, wie ein Guthaben oder etwas anderes über mehrere Jahre wächst.\n\n**Zum Einstieg:** Auf einem Sparbuch liegen 1 250 € bei 4 % Zinsen pro Jahr. Die Zinsen werden am Ende jedes Jahres dem Guthaben gutgeschrieben, sonst ändert sich nichts.\n\n- Im 1. Jahr gibt es 50 € Zinsen.\n- Im 2. Jahr gibt es 52 € Zinsen.\n\n**Warum sind es im zweiten Jahr 2 € mehr, obwohl der Prozentsatz gleich bleibt?**\n\nErklär es in deinen eigenen Worten und benutze dabei die Fachwörter, die du schon kennst. Wenn dir das Thema neu ist, erkläre ich dir zuerst die Begriffe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 118
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1842da92-ca2c-5fed-a946-e6413a6285bb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Begriffe des Zinseszinses erläutern\n\nDie einfache Zinsrechnung kannst du schon. Jetzt geht es darum, was passiert, wenn die Zinsen **stehen bleiben** und im nächsten Jahr mitzählen. Das gilt für Guthaben genauso wie für Schulden.\n\n**Heute mitnehmen, später zahlen**\n\nEin Laden verkauft ein Fahrrad für 600 € und wirbt damit, dass man es heute mitnehmen und erst in zwei Jahren alles auf einmal zahlen kann. Am Ende jedes Jahres kommen 8 % Zinsen zur Schuld dazu.\n\nMila rechnet: „Zweimal 8 % von 600 €, das sind 96 € Zinsen.“\n\n1. Wie viel ist nach zwei Jahren wirklich zu zahlen?\n2. Welche Angaben sind hier **Anfangskapital**, **Zinssatz**, **Laufzeit** und **Endkapital**?\n3. Woher kommt der Unterschied zu Milas Rechnung? Erkläre ihn mit dem passenden Fachwort.\n\nProbier es einfach, auch wenn du bei einem Begriff unsicher bist. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1842da92-ca2c-5fed-a946-e6413a6285bb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung**\n- Nach Jahr 1: 8 % von 600 € = 48 €, die Schuld ist dann 648 €.\n- Nach Jahr 2: 8 % von 648 € = 51,84 €, die Schuld ist dann 648 € + 51,84 € = **699,84 €**.\n\nProbe: 600 € · 1,08 · 1,08 = 600 € · 1,1664 = 699,84 € ✓\n\n**2. Begriffe**\n- Anfangskapital: 600 € (hier ist es die Schuld am Anfang)\n- Zinssatz: 8 % pro Jahr\n- Laufzeit: 2 Jahre\n- Endkapital: 699,84 €\n\n**3. Unterschied zu Mila**\nMila rechnet 600 € + 96 € = 696 €, das sind 3,84 € zu wenig. Sie nimmt beide Male die 8 % von 600 €. Die 48 € Zinsen aus dem ersten Jahr werden aber nicht bezahlt, sondern bleiben stehen und werden im zweiten Jahr mitverzinst. Das ist der **Zinseszins**: 8 % von 48 € = 3,84 €, genau der Unterschied.",
+   "coach": [
+    "Alles richtig, und gut erklärt. Die Probe mit 1,08 · 1,08 ist ein schöner zweiter Weg. Vor allem hast du genau getroffen, wo Milas Fehler liegt: Die 48 € bleiben stehen und werden mitverzinst.\n\nDie Begriffe sollst du auch bei Wachstum ohne Geld erklären können. Dazu noch eine Aufgabe:\n\n**Seerosen im Teich**\n\nSeerosen bedecken 50 m² eines Teichs. Jede Woche wird die bedeckte Fläche um 10 % größer als in der Woche davor. Du betrachtest drei Wochen.\n\n1. Was entspricht hier dem **Anfangskapital**, dem **Zinssatz**, der **Laufzeit** und dem **Endkapital**? Sag bei jedem kurz in eigenen Worten, was es in dieser Situation bedeutet.\n2. Was entspricht hier dem **Zinseszins**? Erkläre es und gib an, wie viele Quadratmeter er nach den drei Wochen ausmacht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Du hast die Fahrradaufgabe komplett richtig gelöst und den Zinseszins sauber erklärt.\n\nDas Lernziel ist noch **nicht als gemeistert gespeichert**, denn es fehlt noch die Anwendung auf Wachstum ohne Geld, etwa die Seerosen.\n\nWenn du weitermachst, starte am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn die Sitzung gilt nur 24 Stunden. In einem neuen Chat sehe ich unser Gespräch nicht, sag mir dann also kurz, dass du die Fahrradaufgabe schon gelöst hast.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Begriffe des Zinseszinses erläutern\n\nDu kannst schon einfache Zinsen berechnen. Jetzt geht es darum, was passiert, wenn die Zinsen selbst wieder Zinsen bringen, und wie man das mit den richtigen Fachwörtern erklärt. Probier es an diesem Fall:\n\n**Heute mitnehmen, später zahlen**\n\nEin Laden verkauft ein Fahrrad für 600 Euro und wirbt: *Heute mitnehmen, erst in zwei Jahren alles auf einmal zahlen.* Am Ende jedes Jahres kommen 8 % Zinsen zur Schuld dazu.\n\nMila rechnet: „Zweimal 8 % von 600 Euro, das sind 96 Euro Zinsen.“\n\n1. Wie viel ist nach zwei Jahren wirklich zu zahlen?\n2. Welche Angaben sind hier **Anfangskapital**, **Zinssatz**, **Laufzeit** und **Endkapital**?\n3. Woher kommt der Unterschied zu Milas Rechnung? Erkläre es mit dem passenden Fachwort.\n\nSchreib einfach, was du dir überlegst, auch wenn du noch nicht sicher bist. Wenn dir die Begriffe neu sind, sag Bescheid, dann erkläre ich sie dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1842da92-ca2c-5fed-a946-e6413a6285bb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Nach dem ersten Jahr: 8 % von 600 € sind 48 €, also schulde ich 648 €.\nNach dem zweiten Jahr: 8 % von 648 € sind 51,84 €, also 648 € + 51,84 € = **699,84 €**.\nProbe: 600 € · 1,08 · 1,08 = 600 € · 1,1664 = 699,84 €. Passt.\n\n2. Anfangskapital: 600 € (der Preis, den man am Anfang schuldet)\nZinssatz: 8 % pro Jahr\nLaufzeit: 2 Jahre\nEndkapital: 699,84 € (das, was am Ende zu zahlen ist)\n\n3. Mila rechnet nur 600 € + 96 € = 696 €, es fehlen also 3,84 €. Sie nimmt beide Male 8 % von 600 €. Im zweiten Jahr werden aber auch die 48 € Zinsen aus dem ersten Jahr mitverzinst, und 8 % von 48 € sind genau 3,84 €. Das nennt man **Zinseszins**, also Zinsen auf Zinsen.",
+   "coach": [
+    "Alles richtig, auch die Probe über 1,08 · 1,08. Besonders gut ist deine Erklärung zu den 3,84 €: Es sind genau die 8 % auf die 48 € Zinsen aus dem ersten Jahr.\n\nDie Begriffe hast du jetzt an einem Geldbeispiel erklärt. Sie passen aber auch auf Wachstum ohne Geld, und das fehlt noch:\n\n**Seerosen im Teich**\n\nSeerosen bedecken 50 m² eines Teichs. Jede Woche wird die bedeckte Fläche um 20 % größer als in der Woche davor. Du beobachtest sie 3 Wochen lang.\n\n1. Wie groß ist die Fläche am Ende?\n2. Was entspricht hier dem **Anfangskapital**, dem **Zinssatz**, der **Laufzeit** und dem **Endkapital**?\n3. Jemand sagt: „Jede Woche kommen 10 m² dazu.“ Was stimmt daran, was nicht, und was hat das mit dem **Zinseszins** zu tun?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich rechne Woche für Woche, immer mal 1,2:\n- Nach Woche 1: 50 m² · 1,2 = 60 m²\n- Nach Woche 2: 60 m² · 1,2 = 72 m²\n- Nach Woche 3: 72 m² · 1,2 = **86,4 m²**\n\nProbe: 50 · 1,2³ = 50 · 1,728 = 86,4. Passt.\n\n2. Anfangskapital: die 50 m² am Anfang\nZinssatz: die 20 % Wachstum pro Woche\nLaufzeit: die 3 Wochen\nEndkapital: die 86,4 m² am Ende\n\n3. Richtig ist das nur für die erste Woche, denn 20 % von 50 m² sind 10 m². Danach stimmt es nicht mehr, weil die 20 % immer von der neuen, größeren Fläche genommen werden. In Woche 2 kommen 12 m² dazu und in Woche 3 sogar 14,4 m².\n\nMit „jede Woche 10 m²“ käme man nur auf 80 m², es fehlen also 6,4 m². Das ist wie beim Zinseszins: Der Zuwachs aus den früheren Wochen wächst selbst wieder mit, so wie Zinsen auf Zinsen.",
+   "coach": [
+    "Richtig, und das hast du selbst gut begründet: 86,4 m², alle vier Begriffe passend übertragen, und du hast erkannt, dass „jede Woche 10 m²“ nur für die erste Woche stimmt. Bei Wachstum ohne Geld spricht man statt vom Zinssatz meist von der **Wachstumsrate**.\n\n✅ **„Begriffe des Zinseszinses erläutern“ hast du gemeistert, und das ist gespeichert.** Du hast die Begriffe bei einer Schuld und bei den Seerosen sicher erklärt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach wäre die Abschlussaufgabe **„Das Konto für die Abschlussfahrt“** dran.\n\nIst es für dich okay, mit der Lernkarte weiterzumachen, oder möchtest du noch bei Fragen zum Zinseszins bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "savedMastery": 1,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit, du bearbeitest und bewertest sie direkt im Lernkarten-Fenster.\n\nWenn du damit fertig bist, schreib mir „weiter“. Dann geht es zum nächsten Schritt, der Abschlussaufgabe **„Das Konto für die Abschlussfahrt“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "4f18fbba-682f-54db-880d-623c50f4ccdc",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 119,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Konto für die Abschlussfahrt\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab. Bewertet wird erst nach der vollständigen Abgabe, vorher gibt es keine Hinweise.\n\n---\n\nEine Klasse legt für ihre Abschlussfahrt einmal Geld auf ein Konto und lässt es dort drei Jahre lang liegen. Der Zinssatz bleibt gleich, die Zinsen kommen am Ende jedes Jahres zum Guthaben dazu, und sonst ändert sich nichts. Der Kontoauszug ist nass geworden, nur diese Zahlen sind noch lesbar:\n\n| Jahr | Zinsen in Euro |\n|---:|---:|\n| 1 | 80 |\n| 2 | 84 |\n\n**A.** Wie hoch ist der Zinssatz? Erkläre, wie du das allein aus diesen beiden Zahlen siehst.\n\n**B.** Wie viel Geld hat die Klasse am Anfang angelegt, und wie viel bekommt sie nach den drei Jahren ausgezahlt? Zeige deine Rechnung.\n\n**C.** Auf der Insel, zu der die Klasse fährt, brüten 2 000 Möwen. Jedes Jahr sind es 10 % mehr als im Jahr davor. Nils sagt: „In drei Jahren sind es 30 % mehr, also 2 600 Möwen.“ Was sagst du dazu? Begründe. Wie viele Möwen entsprechen hier dem Zinseszins?\n\n**D.** Ein Mitschüler versteht den Vertrag mit der Bank nicht. Erkläre ihm die Wörter *Anfangskapital*, *Zinssatz*, *Laufzeit* und *Endkapital* mit den Zahlen dieses Kontos. Stichworte genügen.\n\nDu kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 121
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1842da92-ca2c-5fed-a946-e6413a6285bb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abschlussaufgabe: Das Konto für die Abschlussfahrt**\n\n**A. Zinssatz**\nDer Zinssatz ist **5 %**.\nIm zweiten Jahr gibt es 84 € − 80 € = 4 € mehr Zinsen. Das Geld vom Anfang bringt wieder genau 80 €, weil der Zinssatz gleich bleibt. Die 4 € sind also die Zinsen auf die 80 € aus dem ersten Jahr, die aufs Konto dazugekommen sind.\n4 € von 80 € = 4/80 = 0,05 = 5 %.\n\n**B. Anfang und Auszahlung**\nAnfang: 5 % sind 80 €, also sind 1 % = 16 € und 100 % = **1600 €**.\n\n- Jahr 1: 1600 € + 80 € = 1680 €\n- Jahr 2: 5 % von 1680 € = 84 € (passt zum Kontoauszug), also 1764 €\n- Jahr 3: 5 % von 1764 € = 88,20 €, also **1852,20 €**\n\nProbe: 1600 · 1,05³ = 1600 · 1,157625 = 1852,20. Passt.\n\n**C. Möwen**\nNils hat nicht recht. Die 10 % werden jedes Jahr von der neuen, größeren Anzahl genommen und nicht immer von den 2000.\n\n- Jahr 1: 2000 + 200 = 2200\n- Jahr 2: 2200 + 220 = 2420\n- Jahr 3: 2420 + 242 = **2662**\n\nDas sind 33,1 % mehr und nicht 30 %.\nNils rechnet jedes Jahr nur mit 200 neuen Möwen, also 2000 + 3 · 200 = 2600. Die Differenz 2662 − 2600 = **62 Möwen** entspricht dem Zinseszins: Es ist der Zuwachs, der dadurch entsteht, dass die dazugekommenen Möwen selbst wieder mitzählen (im Jahr 2 sind das 20, im Jahr 3 sind es 42, zusammen 62).\n\n**D. Die Wörter am Konto**\n- **Anfangskapital:** das Geld, das am Anfang angelegt wird: 1600 €\n- **Zinssatz:** wie viel Prozent vom aktuellen Guthaben die Bank pro Jahr dazugibt: 5 %\n- **Laufzeit:** wie lange das Geld auf dem Konto liegt: 3 Jahre\n- **Endkapital:** das Geld, das am Ende ausgezahlt wird, mit allen Zinsen und Zinseszinsen: 1852,20 €\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Zum Bestehen waren 10 nötig. Nach meiner Bewertung ist **„Das Konto für die Abschlussfahrt“ gemeistert**, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Zinssatz | 3/3 | Du hast die 4 € als Zinsen auf die 80 € aus dem ersten Jahr gedeutet und daraus 5 % berechnet. |\n| **B** Anfang und Auszahlung | 3/3 | 1600 € angelegt und 1852,20 € ausgezahlt. Die Zinsen im dritten Jahr hast du richtig vom gewachsenen Guthaben genommen. |\n| **C** Möwen | 3/3 | Du hast Nils mit 2662 Möwen widerlegt und die 62 Möwen Unterschied dem Zinseszins zugeordnet. |\n| **D** Fachwörter | 3/3 | Alle vier Wörter sind verständlich erklärt und mit den Zahlen des Kontos verbunden. |\n\nDeine Wege entsprechen der Musterlösung. Die Probe mit 1600 · 1,05³ in B und deine Aufteilung der 62 Möwen in 20 + 42 gehen noch darüber hinaus.\n\nAls Nächstes käme **„Zinssatz tabellarisch näherungsweise bestimmen“**: Dabei findest du mit einer Tabellenkalkulation einen unbekannten Zinssatz heraus.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfungsaufgabe stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+      "expectedStateVersion": 121,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "feeccd0a-1e53-5539-ac7e-2d1bc94f0b41",
+      "savedMastery": 1,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1842da92-ca2c-5fed-a946-e6413a6285bb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zinssatz tabellarisch näherungsweise bestimmen\n\nBisher kanntest du die Zinsen und konntest den Zinssatz direkt ausrechnen. Wenn nur Anfang und Ende bekannt sind, hilft Ausprobieren mit einer Tabelle: Zinssatz wählen, vorwärts rechnen, mit dem Ziel vergleichen und nachbessern.\n\n**Der Sparbrief im Prospekt**\n\nBei einem Sparbrief legst du Geld für eine feste Zeit an. In einem Prospekt steht: *„Aus 1 000 Euro werden in drei Jahren 1 175 Euro. Das sind fast 6 % im Jahr!“* Die Zinsen werden am Ende jedes Jahres gutgeschrieben und bringen danach selbst Zinsen.\n\n1. Berechne in einer Tabelle, was nach drei Jahren bei 6 % auf dem Konto wäre. Runde Beträge auf Cent.\n2. Bestimme dann den Zinssatz auf halbe Prozent genau.\n3. Wie kommt der Prospekt wohl auf seine Zahl?\n4. In einer Tabellenkalkulation steht das Startguthaben in Zelle `B2`. Welche Formel tippst du für 6 % in `B3`?\n\nSchick mir deinen Versuch, gern mit den Tabellen als Text. Wenn du erst ein Beispiel zum Vorgehen sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 123
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 123,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+      "expectedStateVersion": 123,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,1381 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "103f7c5d-95d9-5851-a0c4-23bcc48cf4c6",
+ "label": "angles-of-rotation-and-radians-on-the-unit-circle",
+ "title": "Drehwinkel und Bogenmaß am Einheitskreis",
+ "taskId": "27d33369-d678-5290-8858-10d7ef0e222b",
+ "contentSha256": "sha256:a94b1d94c8734068a2e9ba86e70b12f7e68c0c454f6ad488a5d23e1add7de89d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 89,
+   "firstGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 88
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+     "completed": true,
+     "turn": 91,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+     "completed": true,
+     "turn": 94,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+     "completed": true,
+     "turn": 98,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+     "completed": true,
+     "turn": 101,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 96,
+   "conversation": 15,
+   "stoppedAtGoalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 97,
+   "newLearningSession": true,
+   "resumedAtGoalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "27d33369-d678-5290-8858-10d7ef0e222b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cdf582a9b6bcb81f846bf91444438deb0c03210d7ec953ad645456044da68f78",
+    "rubricRevision": "sha256:935114c7600aabcfa1f5cd09030a018ef94b96315c75d216e3c65bbfe3abacce",
+    "fingerprint": "sha256:692f2538738fce05f225cc07028a60bde822d90ab38263547020c60d83d79410",
+    "passedAt": "2026-12-26T09:07:40.051063Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 102,
+   "taskCoverage": 1,
+   "handedInTurn": 103,
+   "evaluatedInTurn": 103,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 103,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 103,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cdf582a9b6bcb81f846bf91444438deb0c03210d7ec953ad645456044da68f78",
+    "rubricRevision": "sha256:935114c7600aabcfa1f5cd09030a018ef94b96315c75d216e3c65bbfe3abacce",
+    "fingerprint": "sha256:692f2538738fce05f225cc07028a60bde822d90ab38263547020c60d83d79410",
+    "passedAt": "2026-12-26T09:07:40.051063Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+   "toTitle": "Graphen von Sinus und Kosinus aus dem Einheitskreis ableiten und Periodizität sowie ihren Zusammenhang begründen",
+   "to": {
+    "block": "the-periodic-graphs-of-sine-and-cosine",
+    "unitId": "2e4cc531-5e67-5845-873d-5b7ce1ac9334"
+   },
+   "turn": 104,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 88,
+   "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 93,
+   "goalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 95,
+   "goalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 99,
+   "goalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 102,
+   "goalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 104,
+   "goalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:04:30.216Z",
+   "endedAt": "2026-12-26T09:05:58.582Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:05:59.099Z",
+   "endedAt": "2026-12-26T09:07:59.257Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8d30d241-0247-48ac-83d3-4e0de61584d3": "Bogenmaß am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmaß wechseln",
+  "c8818eae-0c4d-4fa1-9085-04a9c95a668b": "Sinus- und Kosinuswerte am Einheitskreis im Bogenmaß deuten und Winkel bestimmen",
+  "53b47494-ec60-4128-840d-2a4c4bab6d32": "Sinus- und Kosinuswerte für Winkel größer als $2\\pi$ und für negative Winkel auf den Grundbereich zurückführen",
+  "82597dfb-0ec6-4a77-abaf-e1d6bdd12041": "Einheitskreis und Bogenmaß für trigonometrische Funktionen nutzen",
+  "27d33369-d678-5290-8858-10d7ef0e222b": "Eine ganze Runde auf der Schaukel",
+  "302a857d-ad71-4bdf-81f3-851c95aeefe1": "Graphen von Sinus und Kosinus aus dem Einheitskreis ableiten und Periodizität sowie ihren Zusammenhang begründen",
+  "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11": "Sinus- und Kosinusfunktionen als periodische Funktionen beschreiben",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.8354,
+  "learnerUsd": 0.1105,
+  "totalUsd": 0.9459
+ },
+ "startedAt": "2026-12-26T09:04:30.216Z",
+ "finishedAt": "2026-12-26T09:07:59.257Z",
+ "transcript": [
+  {
+   "index": 88,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Bogenmaß am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmaß wechseln**\n\nBisher hast du Winkel in Grad gemessen. Man kann sie auch als **Länge eines Kreisbogens** angeben.\n\nStell dir zwei Schaukeln vor, mit 1 m und 2 m langen Seilen. Beide schwingen um 36°, also um ein Zehntel einer ganzen Drehung. Der Sitz legt bei der kleinen etwa 0,63 m zurück, bei der großen etwa 1,26 m.\n\nTeilst du den Bogen durch den Radius, kommt beide Male **0,63** heraus. Diese Zahl ist das **Bogenmaß** des Winkels. Es ist die Länge des Bogens am **Einheitskreis**, also am Kreis mit Radius 1.\n\nZum Umrechnen hilft die halbe Drehung: **180° entspricht dem Bogenmaß $\\pi$.**\n\n### Der Knopf am Herd\n\nDer Drehknopf eines Herds hat den Radius 2,5 cm. Bis zur höchsten Stufe dreht er sich um 280°.\n\n1. Gib diesen Winkel im Bogenmaß an, genau und gerundet.\n2. Für eine mittlere Stufe wandert eine Kerbe am Rand 4 cm weit. Um welchen Winkel dreht sich der Knopf dabei, im Bogenmaß und in Grad?\n3. Zeichne einen Kreis mit 5 cm Radius und nimm diesen Radius als 1. Trage den zweiten Winkel ein. Wie viele Zentimeter ist sein Bogen dort lang, und wie viel Grad misst du?\n\nSchreib deine Rechnungen auf und beschreib bei Teil 3 kurz, wie du gezeichnet und gemessen hast. Wenn du vorher eine Frage zur Idee hast oder daran schon gearbeitet hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bogenmaß am Einheitskreis veranschaulichen und sicher zwischen Grad- und Bogenmaß wechseln\n\n**Die Idee:** Stell dir einen Kreis mit Radius 1 vor, den **Einheitskreis**. Du startest ganz rechts und läufst gegen den Uhrzeigersinn auf dem Rand entlang. Je weiter du dich drehst, desto länger ist dein Weg. Die Länge dieses Bogens ist das **Bogenmaß** des Winkels.\n\nStatt „wie viel Grad?“ fragst du also: „Wie lang ist der Weg auf dem Einheitskreis?“\n\nEine ganze Runde ist der Kreisumfang: 2 · π · 1 = 2π. Deshalb gehört zu 360° das Bogenmaß 2π.\n\n**Probier es selbst:** Wie lang ist der Bogen am Einheitskreis bei **90°** und bei **60°**? Schreib kurz dazu, wie du darauf kommst.\n\nFalls du zu diesem Thema schon Aufgaben gelöst hast, sag mir auch, welche. Frühere Gespräche kann ich nicht sehen. Und wenn du erst ein Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei 90° ist der Bogen π/2 lang und bei 60° ist er π/3 lang.\n\nMein Rechenweg: Eine ganze Runde (360°) hat die Länge 2π.\n- 90° ist ein Viertel von 360°, weil 360 : 90 = 4. Also 2π : 4 = π/2 ≈ 1,57.\n- 60° ist ein Sechstel, weil 360 : 60 = 6. Also 2π : 6 = π/3 ≈ 1,05.\n\nKurze Probe: 60° ist kleiner als 90°, und auch der Bogen ist kürzer. Das passt.\n\nAufgaben zu diesem Thema habe ich hier noch keine gelöst.",
+   "coach": [
+    "Beides stimmt: **π/2** und **π/3**. Du hast jeweils den Anteil an der ganzen Runde bestimmt und ihn auf 2π angewendet. Auch deine Probe ist sinnvoll.\n\nJetzt eine Anwendung, bei der der Radius nicht mehr 1 ist:\n\n**Der Knopf am Herd**\n\nDer Drehknopf eines Herds hat den Radius 2,5 cm.\n\n1. Bis zur höchsten Stufe dreht er sich um 280°. Gib diesen Winkel im Bogenmaß an, genau und gerundet.\n2. Für eine mittlere Stufe wandert eine Kerbe am Rand 4 cm weit. Um welchen Winkel dreht sich der Knopf dabei, im Bogenmaß und in Grad?\n3. Zeichne zum Schluss einen Kreis mit 5 cm Radius und nimm diesen Radius als 1. Trage den zweiten Winkel ein. Wie viele Zentimeter ist sein Bogen dort lang, und wie viel Grad misst du?\n\nSchreib deine Rechenwege kurz dazu. Die Zeichnung kannst du als Foto schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. 280° im Bogenmaß**\n\n360° entspricht 2π, also 180° entspricht π. Ich rechne mal π/180:\n\n280 · π/180 = 14π/9 ≈ 4,89\n\nProbe: 270° wären 3π/2 ≈ 4,71. 280° ist etwas mehr, das passt.\n\n**2. Kerbe wandert 4 cm**\n\nBeim Radius 2,5 cm ist der Bogen 2,5-mal so lang wie am Einheitskreis. Also teile ich durch den Radius:\n\nα = 4 cm : 2,5 cm = 1,6 (Bogenmaß)\n\nIn Grad: 1,6 · 180°/π ≈ 91,7°\n\nProbe: 2,5 · 1,6 = 4 cm. Und 1,6 ist etwas mehr als π/2 ≈ 1,57, also etwas mehr als 90°.\n\n**3. Zeichnung**\n\nEin Foto kann ich nicht schicken, deshalb beschreibe ich sie:\n\n- Mit dem Zirkel einen Kreis um M mit r = 5 cm gezeichnet.\n- Den Radius MA waagerecht nach rechts eingezeichnet.\n- Mit dem Geodreieck bei M gegen den Uhrzeigersinn etwa 92° abgetragen und den Punkt B auf dem Kreis markiert. B liegt fast senkrecht über M, ein kleines Stück nach links.\n\n**Bogenlänge von A bis B:** 5 cm sind hier die Länge 1, also 1,6 · 5 cm = **8 cm**.\n\n**Winkel:** Ich messe ungefähr **92°**. Genauer als auf etwa 1° kann ich mit dem Geodreieck nicht ablesen, das passt also zu den berechneten 91,7°.",
+   "coach": [
+    "Alles richtig, auch die Teile 2 und 3:\n\n- **280° = 14π/9 ≈ 4,89.** Der Vergleich mit 270° ist eine gute Probe.\n- **4 cm : 2,5 cm = 1,6**, also etwa 91,7°. Du hast den Bogen durch den Radius geteilt und so auf den Einheitskreis umgerechnet.\n- **Zeichnung:** Wenn 5 cm für die Länge 1 stehen, ist der Bogen 8 cm lang. Deine Beschreibung mit etwa 92° passt dazu.\n\nDamit ist das Ziel zum Bogenmaß nach meiner Einschätzung **erreicht und gespeichert**. Du kannst in beide Richtungen umrechnen und das Bogenmaß als Bogenlänge erklären.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach ginge es mit Sinus- und Kosinuswerten am Einheitskreis weiter.\n\nIst es okay, wenn wir mit den Lernkarten weitermachen, oder möchtest du erst noch Fragen zum Bogenmaß klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8d30d241-0247-48ac-83d3-4e0de61584d3",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c8818eae-0c4d-4fa1-9085-04a9c95a668b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 2 fälligen Lernkarten sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib **„weiter“**, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 61,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sinus- und Kosinuswerte am Einheitskreis im Bogenmaß deuten und Winkel bestimmen\n\nDas kennst du schon im Gradmaß, jetzt kommt das Bogenmaß dazu. Beim Winkel α liegt ein Punkt auf dem Einheitskreis bei **(cos α | sin α)**:\n\n- Der **Kosinus** sagt, wie weit rechts (+) oder links (−) er liegt.\n- Der **Sinus** sagt, wie weit oben (+) oder unten (−) er liegt.\n\nZur Orientierung: π/2 ≈ 1,57 ist ganz oben, π ≈ 3,14 ganz links, 3π/2 ≈ 4,71 ganz unten und 2π ≈ 6,28 wieder ganz rechts.\n\n**Der Lichtpunkt am Heizungsregler**\n\nAm Rand eines runden Heizungsreglers leuchtet ein Punkt. Der Radius ist die Einheit. Der Winkel zählt im Bogenmaß von rechts aus gegen den Uhrzeigersinn.\n\n**a)** Der Lichtpunkt steht beim Winkel 4. Beschreibe die Stelle und nenne die Vorzeichen von Kosinus und Sinus. Ein Taschenrechner zeigt für sin(4) ungefähr 0,070. Was ist da passiert, und welcher Wert ist richtig?\n\n**b)** Bei welchen Winkeln zwischen 0 und 2π ist der Punkt 0,25 Radien tiefer als die Mitte?\n\n**c)** Bei welchen Winkeln zwischen 0 und 2π ist er 0,7 Radien rechts von der Mitte?\n\nSchreib bei b) und c) kurz dazu, wie du auf die Winkel kommst. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c8818eae-0c4d-4fa1-9085-04a9c95a668b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Winkel 4**\n\n4 liegt zwischen π ≈ 3,14 (ganz links) und 3π/2 ≈ 4,71 (ganz unten). Der Punkt ist also **links unten**, und damit sind **Kosinus und Sinus beide negativ**.\n\nDer Taschenrechner stand auf Gradmaß (DEG). Er hat sin(4°) ≈ 0,070 berechnet, also einen ganz kleinen Winkel. Im Bogenmaß (RAD) ist **sin(4) ≈ −0,757**. Das passt zum Minuszeichen (und cos(4) ≈ −0,654).\n\n**b) 0,25 tiefer als die Mitte: sin α = −0,25**\n\nDer Taschenrechner (RAD) gibt sin⁻¹(−0,25) ≈ −0,253. Das ist negativ und liegt nicht zwischen 0 und 2π. \"Tiefer\" gibt es links unten und rechts unten, und beide Stellen liegen 0,253 von der Waagerechten entfernt:\n\n- links unten: α = π + 0,253 ≈ **3,39**\n- rechts unten: α = 2π − 0,253 ≈ **6,03**\n\nProbe: sin(3,39) ≈ −0,246 und sin(6,03) ≈ −0,250. Die kleine Abweichung beim ersten Wert kommt vom Runden (mit 3,394 ergibt sich −0,250).\n\n**c) 0,7 rechts von der Mitte: cos α = 0,7**\n\ncos⁻¹(0,7) ≈ 0,795. Rechts gibt es einen Punkt oben und einen unten, gespiegelt an der waagerechten Achse:\n\n- rechts oben: α ≈ **0,80**\n- rechts unten: α = 2π − 0,795 ≈ **5,49**\n\nProbe: cos(0,795) ≈ 0,700 und cos(5,488) ≈ 0,700.",
+   "coach": [
+    "Alle drei Teile stimmen.\n\n- **a)** Stelle, Vorzeichen und der Fehler mit der Gradeinstellung sind richtig. Auch sin(4) ≈ −0,757 passt.\n- **b)** α ≈ **3,39** und **6,03**. Du hast aus dem negativen Taschenrechnerwert beide Winkel im richtigen Bereich gebildet. Auch die Abweichung bei deiner Probe hast du richtig als Rundung erklärt.\n- **c)** α ≈ **0,80** und **5,49**. Hier hast du richtig an der waagerechten Achse gespiegelt.\n\nDamit ist auch dieses Ziel nach meiner Einschätzung **erreicht und gespeichert**.\n\nAls Nächstes kämen Sinus und Kosinus für Winkel größer als 2π und für negative Winkel. Ist es okay, wenn wir damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c8818eae-0c4d-4fa1-9085-04a9c95a668b",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "53b47494-ec60-4128-840d-2a4c4bab6d32"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sinus- und Kosinuswerte für Winkel größer als 2π und für negative Winkel auf den Grundbereich zurückführen\n\n**Die Idee:** Nach einer vollen Runde (2π) bist du wieder am selben Punkt des Einheitskreises. Positive Winkel drehen gegen den Uhrzeigersinn, negative im Uhrzeigersinn.\n\n**Wartung am Riesenrad**\n\nBei der Wartung dreht sich ein leeres Riesenrad vor und zurück. Drehungen gegen den Uhrzeigersinn zählen positiv. Eine rote Gondel startet jedes Mal rechts auf Achshöhe, beim Winkel 0. Die drei Drehungen sind **19π/4**, **−11π/3** und **−8**.\n\n**a)** Bei welchem Winkel zwischen 0 und 2π steht die rote Gondel jeweils? Erkläre deine Schritte.\n\n**b)** Bestimme damit sin(19π/4), cos(−11π/3) und sin(−8).\n\n**c)** Nenne eine negative Drehung, die an derselben Stelle endet wie 19π/4."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "82597dfb-0ec6-4a77-abaf-e1d6bdd12041"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen willst, komm einfach wieder. Falls die Sitzung dann abgelaufen ist, wähle auf skillpilot.com erneut „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sinus- und Kosinuswerte für Winkel größer als $2\\pi$ und für negative Winkel auf den Grundbereich zurückführen\n\n**Die Idee:** Am Einheitskreis bringt dich jede volle Runde ($2\\pi$) wieder an denselben Punkt. Dort sind auch Sinus und Kosinus gleich. Du darfst also so oft $2\\pi$ addieren oder subtrahieren, bis der Winkel zwischen $0$ und $2\\pi$ liegt. Positiv heißt gegen den Uhrzeigersinn, negativ im Uhrzeigersinn.\n\n**Beispiel:** $\\cos\\left(-\\frac{7\\pi}{3}\\right)$\n- Eine Runde sind $\\frac{6\\pi}{3}$.\n- $-\\frac{7\\pi}{3}+\\frac{6\\pi}{3}=-\\frac{\\pi}{3}$, das ist noch negativ.\n- $-\\frac{\\pi}{3}+\\frac{6\\pi}{3}=\\frac{5\\pi}{3}$, das liegt im Grundbereich.\n- Also gilt $\\cos\\left(-\\frac{7\\pi}{3}\\right)=\\cos\\left(\\frac{5\\pi}{3}\\right)=0{,}5$.\n\n**Jetzt du: Wartung am Riesenrad**\n\nBei der Wartung dreht sich ein leeres Riesenrad vor und zurück. Drehungen gegen den Uhrzeigersinn zählen positiv. Eine rote Gondel startet jedes Mal rechts auf Achshöhe, beim Winkel $0$. Die drei Drehungen sind $\\frac{19\\pi}{4}$, $-\\frac{11\\pi}{3}$ und $-8$.\n\n- **a)** Bei welchem Winkel zwischen $0$ und $2\\pi$ steht die rote Gondel jeweils? Erkläre deine Schritte.\n- **b)** Bestimme damit $\\sin\\left(\\frac{19\\pi}{4}\\right)$, $\\cos\\left(-\\frac{11\\pi}{3}\\right)$ und $\\sin(-8)$.\n- **c)** Nenne eine negative Drehung, die an derselben Stelle endet wie $\\frac{19\\pi}{4}$.\n\nSchreib mir deine Lösung, gern auch erst nur einen Teil. Wenn du zu diesem Ziel schon etwas gerechnet hast, sag mir kurz, was. Und wenn dir etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "82597dfb-0ec6-4a77-abaf-e1d6bdd12041"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich addiere oder subtrahiere volle Runden (2π), bis der Winkel zwischen 0 und 2π liegt. Nach jeder vollen Runde steht die Gondel wieder an derselben Stelle.\n\n- 19π/4: Eine Runde sind 8π/4. 19π/4 − 8π/4 = 11π/4, das ist noch zu groß. 11π/4 − 8π/4 = **3π/4**.\n- −11π/3: Eine Runde sind 6π/3. −11π/3 + 6π/3 = −5π/3, noch negativ. −5π/3 + 6π/3 = **π/3**.\n- −8: Eine Runde sind etwa 6,283. −8 + 6,283 = −1,717, noch negativ. −1,717 + 6,283 = **4,566** (genau: −8 + 4π).\n\n**b)**\n- sin(19π/4) = sin(3π/4) = √2/2 ≈ 0,707. Der Winkel liegt im 2. Viertel, dort ist der Sinus positiv.\n- cos(−11π/3) = cos(π/3) = 0,5\n- sin(−8) = sin(4,566) ≈ −0,989. Der Winkel liegt zwischen π und 3π/2, also im 3. Viertel, deshalb passt das Minus.\n\n**c)** Von 3π/4 ziehe ich eine volle Runde ab: 3π/4 − 8π/4 = **−5π/4**. Die Gondel dreht sich dann im Uhrzeigersinn und landet an derselben Stelle.",
+   "coach": [
+    "Alles richtig, stark gelöst! 🎉\n\n- **a)** Du hast alle drei Drehungen sauber mit ganzen Runden zurückgeführt, auch $-8$ mit zwei Runden, und erklärt, warum das geht.\n- **b)** Alle drei Werte stimmen, und du hast die Vorzeichen mit dem Viertel des Kreises geprüft.\n- **c)** $-\\frac{5\\pi}{4}$ passt genau.\n\nDas Lernziel **Sinus- und Kosinuswerte für große und negative Winkel** hast du damit sicher drauf, es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Einheitskreis und Bogenmaß für trigonometrische Funktionen nutzen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "53b47494-ec60-4128-840d-2a4c4bab6d32",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "82597dfb-0ec6-4a77-abaf-e1d6bdd12041"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einheitskreis und Bogenmaß für trigonometrische Funktionen nutzen\n\n**Die Idee:** Dieselbe Zahl $x$ kannst du auf zwei Arten lesen:\n\n- **Als Drehwinkel:** $x$ ist der Weg auf dem Einheitskreis, von rechts aus gemessen. Er sagt dir, wo der Punkt steht.\n- **Als Eingabe einer Funktion:** Zu jeder Zahl $x$ gehört genau ein Wert $\\sin(x)$ (die Höhe des Punkts) und genau ein Wert $\\cos(x)$ (wie weit rechts oder links er liegt).\n\nSo kannst du Eigenschaften der Funktionen direkt am Kreis ablesen.\n\n**Beispiel:** Was ist größer, $\\sin(2)$ oder $\\sin(3)$? Beide Zahlen liegen zwischen $\\frac{\\pi}{2}\\approx 1{,}57$ und $\\pi\\approx 3{,}14$, also links oben. Dort sinkt der Punkt beim Weiterdrehen. Deshalb ist $\\sin(2)$ größer.\n\n**Jetzt du: Klang von links nach rechts**\n\nEin Drehregler am Musikcomputer schiebt einen Klang zwischen zwei Lautsprechern hin und her. Er hat keinen Anschlag. Der Bildschirm zeigt die Drehung $x$ im Bogenmaß und den Wert $\\cos(x)$. Bei $1$ kommt der Klang ganz von rechts, bei $-1$ ganz von links.\n\n- **a)** Nach langem Drehen steht $x=30$ auf dem Bildschirm. Warum liegt $\\cos(x)$ trotzdem zwischen $-1$ und $1$?\n- **b)** Nun wächst $x$ von $3{,}5$ bis $6$. Wandert der Klang nach links oder nach rechts? Begründe mit einem Punkt auf dem Einheitskreis, ohne Werte auszurechnen.\n- **c)** Jemand sagt: „Der Wert $\\cos(2)$ ist doppelt so groß wie $\\cos(1)$.“ Woran siehst du ohne Taschenrechner, dass das falsch ist?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "302a857d-ad71-4bdf-81f3-851c95aeefe1"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** cos(x) ist am Einheitskreis die waagerechte Koordinate des Punkts, also wie weit rechts oder links er liegt. Der Kreis hat den Radius 1, deshalb kann der Punkt nie weiter als 1 nach rechts oder links kommen. x = 30 heißt nur, dass man oft herumgedreht hat: 30 − 4 · 2π ≈ 4,87. Der Punkt liegt trotzdem auf dem Kreis.\n\n**b)** Der Klang wandert **nach rechts**. Es gilt π ≈ 3,14 < 3,5 und 6 < 2π ≈ 6,28. Der Punkt bleibt also die ganze Zeit in der unteren Kreishälfte. Er startet links unten und läuft gegen den Uhrzeigersinn über den tiefsten Punkt (3π/2 ≈ 4,71) nach rechts unten. Dabei wandert er immer weiter nach rechts, also wird cos(x) größer.\n\n**c)** 1 liegt zwischen 0 und π/2 ≈ 1,57, also rechts oben, und dort ist cos(1) positiv. 2 liegt zwischen π/2 und π, also links oben, und dort ist cos(2) negativ. Eine negative Zahl kann nicht doppelt so groß sein wie eine positive. Man darf den Faktor 2 also nicht einfach aus dem Kosinus herausziehen.",
+   "coach": [
+    "Alle drei Antworten stimmen und sind gut begründet. 👍\n\n- **a)** Der Radius begrenzt den Kosinus, egal wie oft man dreht.\n- **b)** Du hast den Weg durch die untere Hälfte sauber verfolgt.\n- **c)** Das Vorzeichenargument widerlegt die Behauptung eindeutig.\n\nDamit hast du den Kosinus gut gezeigt. Zum Lernziel gehören aber auch der Sinus und $x$ als Eingabe einer Funktion, deshalb noch eine kurze Aufgabe:\n\n**Die Anzeige am Musikcomputer** zeigt jetzt $\\sin(x)$. Statt am Regler zu drehen, tippt man eine Zahl $x$ ein.\n\n- **a)** Jemand tippt $x=-20$ ein. Was hat diese Zahl mit dem Einheitskreis zu tun? Und kann die Anzeige dafür einmal den einen und einmal einen anderen Wert ausgeben? Begründe.\n- **b)** Welche Eingaben zwischen $0$ und $2\\pi$ liefern $\\sin(x)=-0{,}5$? Erkläre das am Kreis.\n- **c)** In welchen Bereichen zwischen $0$ und $2\\pi$ wird $\\sin(x)$ größer, wenn $x$ wächst? Begründe mit der Bewegung des Punkts."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** x = −20 bedeutet am Einheitskreis: Ich laufe von rechts aus einen Weg der Länge 20 im Uhrzeigersinn. Das sind gut drei Runden. Mit vier vollen Runden dazu komme ich in den Grundbereich: −20 + 4 · 2π ≈ −20 + 25,13 = 5,13. Der Punkt liegt also rechts unten, und sin(−20) ≈ −0,91.\n\nDie Anzeige kann nicht einmal diesen und einmal jenen Wert zeigen. Derselbe Weg führt immer zum selben Punkt, und dieser Punkt hat nur eine Höhe. Deshalb gehört zu jedem x genau ein Wert.\n\n**b)** sin(x) = −0,5 heißt, der Punkt liegt eine halbe Einheit **unter** der waagerechten Achse. Die waagerechte Linie in dieser Höhe schneidet den Kreis zweimal, links unten und rechts unten. Aus sin(π/6) = 0,5 folgt mit Spiegeln:\n- links unten: x = π + π/6 = **7π/6**\n- rechts unten: x = 2π − π/6 = **11π/6**\n\n**c)** sin(x) wird größer, wenn der Punkt beim Drehen gegen den Uhrzeigersinn steigt. Das ist auf der rechten Kreishälfte so:\n- von **0 bis π/2** steigt er von der Höhe 0 auf 1,\n- von **3π/2 bis 2π** steigt er von −1 wieder auf 0.\n\nDazwischen, von π/2 bis 3π/2, läuft er über die linke Hälfte nach unten, dort wird sin(x) kleiner.",
+   "coach": [
+    "Auch das ist alles richtig.\n\n- **a)** Du hast $-20$ als Weg im Uhrzeigersinn gedeutet und begründet, warum zu jeder Eingabe genau ein Wert gehört.\n- **b)** $\\frac{7\\pi}{6}$ und $\\frac{11\\pi}{6}$ stimmen, mit sauberem Spiegelargument.\n- **c)** Die Bereiche, in denen der Sinus wächst, sind richtig und über die Bewegung des Punkts begründet.\n\nDas Lernziel **„Einheitskreis und Bogenmaß für trigonometrische Funktionen nutzen“** ist damit gemeistert und gespeichert. 🎉\n\nAls Nächstes käme die Prüfungsaufgabe **„Eine ganze Runde auf der Schaukel“**. Du untersuchst die Kreisbahn einer Überschlagschaukel im Bogenmaß und prüfst zwei Behauptungen. Du löst sie ohne Hilfen und gibst alles auf einmal ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27d33369-d678-5290-8858-10d7ef0e222b"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine ganze Runde auf der Schaukel\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest alle Teile allein und gibst sie einmal gemeinsam ab.\n\n---\n\nDer Sitz einer Überschlagschaukel dreht sich an $3\\,\\mathrm m$ langen Stangen um eine Achse, auch ganze Runden. Sein Winkel zählt von der Stelle rechts auf Achshöhe aus, gegen den Uhrzeigersinn positiv und im Uhrzeigersinn negativ.\n\n**A.** In einem Zeitlupenfilm dreht sich der Sitz um $210^\\circ$. Nele sagt: „Ich rechne ins Bogenmaß um. Die Zahl, die herauskommt, ist der Weg des Sitzes in Metern.“ Welchen Weg erhält Nele? Wie weit bewegt sich der Sitz wirklich? Erkläre den Unterschied. Bei welcher Stangenlänge hätte Nele recht?\n\n**B.** Eine Kamera filmt den Sitz nur, solange er mindestens $1{,}5\\,\\mathrm m$ links von der Achse ist, waagerecht gemessen. Zwischen welchen Winkeln im Bogenmaß ist das bei der Runde von $0$ bis $2\\pi$ der Fall? Erkläre deinen Weg. Welcher Teil der Runde ist im Film zu sehen?\n\n**C.** Der Sitz dreht sich im Uhrzeigersinn um $\\frac{8\\pi}{3}$ und hält beim Winkel $\\frac{\\pi}{4}$. Bei welchem Winkel zwischen $0$ und $2\\pi$ ist er gestartet? Erkläre deine Schritte. Wie hoch über oder unter der Achse war er dort?\n\n**D.** Ein Programm nennt zu jeder Zahl $x$ den Wert $\\sin(x)$. Dabei ist $x$ der Winkel des Sitzes im Bogenmaß. Juri liest $\\sin(1)\\approx0{,}84$ und $\\sin(2)\\approx0{,}91$ ab und folgert: „Von $x=1$ bis $x=2$ wächst der Wert die ganze Zeit.“ Prüfe das an der Bewegung des Sitzes. Kann das Programm bei einem sehr großen $x$ den Wert $1{,}2$ zeigen? Begründe.\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "302a857d-ad71-4bdf-81f3-851c95aeefe1"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- Umrechnung: 210° · π/180° = 7π/6 ≈ 3,67. Nele erhält also **3,67 m**.\n- Wirklicher Weg: Der Umfang ist 2π · 3 m ≈ 18,85 m. Davon der Anteil 210/360 = 7/12 ergibt 3,5π m ≈ **11,00 m**.\n- Unterschied: Das Bogenmaß 7π/6 ist die Bogenlänge auf dem Einheitskreis, also bei Radius 1. Der Sitz ist 3 m von der Achse entfernt, deshalb ist sein Weg 3-mal so lang: 3 m · 7π/6.\n- Nele hätte bei einer Stangenlänge von **1 m** recht.\n\n**B.**\n- Waagerecht liegt der Sitz bei 3 · cos(x) Metern. Mindestens 1,5 m links heißt 3 · cos(x) ≤ −1,5, also cos(x) ≤ −0,5.\n- Aus cos(π/3) = 0,5 folgt durch Spiegeln: cos(x) = −0,5 bei x = π − π/3 = 2π/3 und bei x = π + π/3 = 4π/3.\n- Dazwischen liegt der Punkt noch weiter links (bei π ist cos = −1). Gefilmt wird also für **2π/3 ≤ x ≤ 4π/3**.\n- Die Länge des Bereichs ist 2π/3, das ist **ein Drittel der Runde**.\n\n**C.**\n- Im Uhrzeigersinn drehen heißt abziehen: Start − 8π/3 = π/4.\n- Also Start = π/4 + 8π/3 = 3π/12 + 32π/12 = 35π/12.\n- Eine volle Runde (24π/12) abziehen: **11π/12**.\n- Probe: 11π/12 − 32π/12 = −21π/12, plus 2π ergibt 3π/12 = π/4. Passt.\n- Höhe: 3 m · sin(11π/12) ≈ 3 m · 0,259 ≈ **0,78 m über der Achse**.\n\n**D.**\n- Jurys Folgerung ist falsch. Von x = 1 bis x = 2 läuft der Sitz über den höchsten Punkt bei π/2 ≈ 1,57. Er steigt nur bis dorthin, dort ist sin(x) = 1. Danach sinkt er wieder, bis x = 2. Der Wert wächst also erst und fällt dann. Zwei einzelne Werte zeigen nicht, was dazwischen passiert.\n- Der Wert 1,2 kann **nie** erscheinen. Auch bei sehr großem x macht der Sitz nur viele Runden und bleibt auf demselben Kreis. Auf dem Einheitskreis ist die Höhe höchstens 1, also gilt immer −1 ≤ sin(x) ≤ 1.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Die Prüfung „Eine ganze Runde auf der Schaukel“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | $\\frac{7\\pi}{6}\\approx 3{,}67$, wirklicher Weg etwa $11\\,\\mathrm m$, Unterschied über den Radius erklärt, Stangenlänge $1\\,\\mathrm m$ genannt |\n| **B** | 3 / 3 | Grenze $\\cos(x)=-0{,}5$, beide Winkel $\\frac{2\\pi}{3}$ und $\\frac{4\\pi}{3}$, ein Drittel der Runde |\n| **C** | 3 / 3 | Richtig zurückgedreht, volle Runde abgezogen, Start bei $\\frac{11\\pi}{12}$, etwa $0{,}78\\,\\mathrm m$ über der Achse |\n| **D** | 3 / 3 | Höchsten Punkt bei $\\frac{\\pi}{2}$ erkannt und begründet, warum $1{,}2$ nie vorkommt |\n\n**Vergleich mit der Musterlösung:** Deine Wege passen dazu. In A bist du zusätzlich über den Anteil am Umfang gegangen, und in C hast du mit einer Probe abgesichert. Beides ist eine gute Gewohnheit.\n\nAls Nächstes käme **„Graphen von Sinus und Kosinus aus dem Einheitskreis ableiten und Periodizität sowie ihren Zusammenhang begründen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+      "expectedStateVersion": 70,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "302a857d-ad71-4bdf-81f3-851c95aeefe1"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Graphen von Sinus und Kosinus aus dem Einheitskreis ableiten und Periodizität sowie ihren Zusammenhang begründen\n\n**Die Idee:** Bisher hast du einzelne Werte am Kreis abgelesen. Jetzt trägst du sie alle nacheinander auf. In einem neuen Koordinatensystem steht nach rechts die Drehung $x$ und nach oben ein Wert des Punkts, der sich auf dem Kreis bewegt. Aus der Kreisbewegung wird so eine Kurve.\n\n**Beispiel für einen Kurvenpunkt:** Bei $x=\\frac{\\pi}{6}$ ist die Höhe $0{,}5$. In den Graphen der Höhe kommt also der Punkt $\\left(\\frac{\\pi}{6}\\,\\middle|\\,0{,}5\\right)$. Weil sich der Sitz gleichmäßig auf einem Kreis bewegt, verbindet man die Punkte zu einer runden Kurve und nicht mit geraden Strecken.\n\n**Jetzt du: Zwei Kurven aus einem Film**\n\nIn einem Zeitlupenfilm läuft der Sitz einer Überschlagschaukel gegen den Uhrzeigersinn auf einem Kreis um die Achse. Er beginnt rechts auf Achshöhe. Die Drehung im Bogenmaß heißt $x$, der Radius ist die Einheit.\n\n- **a)** Wie hoch ist der Sitz bei $x=0$, $\\frac{\\pi}{4}$, $\\frac{\\pi}{2}$, $\\frac{3\\pi}{4}$ und $\\pi$? Wie weit rechts oder links von der Achse ist er dort? Zeichne daraus beide Kurven bis $2\\pi$ in ein Koordinatensystem, eine für die Höhe und eine für die Lage rechts oder links.\n- **b)** Warum sehen beide Kurven von $2\\pi$ bis $4\\pi$ wieder genauso aus?\n- **c)** Bei $x=1$ ist der Sitz etwa $0{,}54$ rechts von der Achse. Nenne ohne neue Rechnung mit Sinus oder Kosinus eine Drehung, bei der er etwa $0{,}54$ hoch ist. Begründe mit einer Vierteldrehung.\n\nDie Zeichnung schickst du am besten als Foto einer Skizze."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

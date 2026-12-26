@@ -1,0 +1,1017 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "2e4cc531-5e67-5845-873d-5b7ce1ac9334",
+ "label": "the-periodic-graphs-of-sine-and-cosine",
+ "title": "Die periodischen Graphen von Sinus und Kosinus",
+ "taskId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+ "contentSha256": "sha256:0c33afee81273939cb86d300ce06202b8164edb9a315a8b908f7213e906d8d23",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 190,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/autopilot/walk-autopilot-transcript-190.json",
+   "finalSha256": "sha256:a101ab98738d33acd0913de5e137a1b7014e9fa7f65db481b4123b5a6cbbb068",
+   "sha256": "sha256:1f97b04be610139d062f41834a451327cb7ab7f5c69ac291d66b351c5fdd0f3c",
+   "bytes": 583270,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 97,
+   "firstGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+   "chosenBy": "backend",
+   "startedInTurn": 96
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+     "completed": true,
+     "turn": 99,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+     "completed": true,
+     "turn": 104,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 100,
+   "conversation": 17,
+   "stoppedAtGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 101,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:70eaed591ef783ffc7033d11349c5b74c1a941dbdc8927979e65841535294e89",
+    "rubricRevision": "sha256:e75b979ac0e7f29d3269a9a76f17cc6e1bdef64e91eb5fbedfcc9da607831514",
+    "fingerprint": "sha256:be7ae8628b05f0ca4065d5d7cc4b3aa9dc1f2d70147f82080735b948eeb77fac",
+    "passedAt": "2026-12-26T09:08:29.918422Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 106,
+   "taskCoverage": 1,
+   "handedInTurn": 107,
+   "evaluatedInTurn": 107,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 107,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 107,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:70eaed591ef783ffc7033d11349c5b74c1a941dbdc8927979e65841535294e89",
+    "rubricRevision": "sha256:e75b979ac0e7f29d3269a9a76f17cc6e1bdef64e91eb5fbedfcc9da607831514",
+    "fingerprint": "sha256:be7ae8628b05f0ca4065d5d7cc4b3aa9dc1f2d70147f82080735b948eeb77fac",
+    "passedAt": "2026-12-26T09:08:29.918422Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+   "toTitle": "Die Volumenformel schiefer Prismen mit Cavalieri plausibilisieren",
+   "to": {
+    "block": "volume-of-oblique-prisms",
+    "unitId": "58bb096b-ea18-53e4-8182-7ddda8fe6564"
+   },
+   "turn": 107,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 96,
+   "goalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 99,
+   "goalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 106,
+   "goalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 107,
+   "goalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:06:14.935Z",
+   "endedAt": "2026-12-26T09:06:53.102Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:06:53.689Z",
+   "endedAt": "2026-12-26T09:08:35.105Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "302a857d-ad71-4bdf-81f3-851c95aeefe1": "Graphen von Sinus und Kosinus aus dem Einheitskreis ableiten und Periodizität sowie ihren Zusammenhang begründen",
+  "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11": "Sinus- und Kosinusfunktionen als periodische Funktionen beschreiben",
+  "0a7200e5-c719-5af4-bef8-92c1b8a3b275": "Gondeln hintereinander",
+  "a506fc1d-b784-548f-90c3-5aae1b819b68": "Die Volumenformel schiefer Prismen mit Cavalieri plausibilisieren",
+  "27d33369-d678-5290-8858-10d7ef0e222b": "Eine ganze Runde auf der Schaukel",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.5852,
+  "learnerUsd": 0.0887,
+  "totalUsd": 0.6739
+ },
+ "startedAt": "2026-12-26T09:06:14.935Z",
+ "finishedAt": "2026-12-26T09:08:35.105Z",
+ "transcript": [
+  {
+   "index": 96,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- Umrechnen: $210^\\circ = 210\\cdot\\frac{\\pi}{180} = \\frac{7\\pi}{6} \\approx 3{,}67$. Nele erhält also etwa $3{,}67\\,\\mathrm m$.\n- Wirklicher Weg: $3\\,\\mathrm m\\cdot\\frac{7\\pi}{6} = \\frac{7\\pi}{2}\\,\\mathrm m \\approx 11{,}00\\,\\mathrm m$.\n- Unterschied: Das Bogenmaß ist die Bogenlänge auf dem Kreis mit Radius $1$. Der Sitz läuft auf einem Kreis mit Radius $3\\,\\mathrm m$, dort ist jeder Bogen dreimal so lang.\n- Nele hätte bei einer Stangenlänge von $1\\,\\mathrm m$ recht.\n\n**B.**\n- Die waagerechte Lage zur Achse ist $3\\,\\mathrm m\\cdot\\cos(x)$, links ist sie negativ.\n- Mindestens $1{,}5\\,\\mathrm m$ links heißt: $3\\cos(x)\\le -1{,}5$, also $\\cos(x)\\le -\\frac12$.\n- $\\cos(x) = -\\frac12$ gilt bei $x = \\pi-\\frac{\\pi}{3} = \\frac{2\\pi}{3}$ und bei $x = \\pi+\\frac{\\pi}{3} = \\frac{4\\pi}{3}$.\n- Dazwischen liegt der Punkt noch weiter links (bei $\\pi$ ist $\\cos = -1$). Also ist der Sitz für $\\frac{2\\pi}{3}\\le x\\le\\frac{4\\pi}{3}$ im Film.\n- Anteil: $\\frac{4\\pi}{3}-\\frac{2\\pi}{3} = \\frac{2\\pi}{3}$, und $\\frac{2\\pi}{3} : 2\\pi = \\frac13$. Man sieht ein Drittel der Runde.\n\n**C.**\n- Im Uhrzeigersinn zählt negativ: Start $-\\frac{8\\pi}{3} = \\frac{\\pi}{4}$ (bis auf ganze Runden).\n- Rückwärts gerechnet: Start $= \\frac{\\pi}{4}+\\frac{8\\pi}{3} = \\frac{3\\pi}{12}+\\frac{32\\pi}{12} = \\frac{35\\pi}{12}$.\n- Eine Runde abziehen: $\\frac{35\\pi}{12}-\\frac{24\\pi}{12} = \\frac{11\\pi}{12}$ (das sind $165^\\circ$).\n- Probe: $\\frac{11\\pi}{12}-\\frac{32\\pi}{12} = -\\frac{21\\pi}{12}$, plus $2\\pi$ ergibt $\\frac{3\\pi}{12} = \\frac{\\pi}{4}$. Passt.\n- Höhe: $3\\,\\mathrm m\\cdot\\sin\\left(\\frac{11\\pi}{12}\\right)\\approx 3\\,\\mathrm m\\cdot 0{,}259 \\approx 0{,}78\\,\\mathrm m$. Der Sitz war etwa $0{,}78\\,\\mathrm m$ **über** der Achse.\n\n**D.**\n- Juris Folgerung ist falsch. $x=1$ liegt rechts oben (etwa $57^\\circ$), $x=2$ links oben (etwa $115^\\circ$). Dazwischen läuft der Sitz über den höchsten Punkt bei $x=\\frac{\\pi}{2}\\approx 1{,}57$.\n- Von $1$ bis $\\frac{\\pi}{2}$ wächst $\\sin(x)$ bis auf $1$, von $\\frac{\\pi}{2}$ bis $2$ fällt er wieder auf etwa $0{,}91$. Zwei Werte allein zeigen nicht, was dazwischen passiert.\n- $1{,}2$ kann das Programm nie zeigen. $\\sin(x)$ ist die Höhe eines Punktes auf dem Einheitskreis (Radius $1$) und liegt deshalb immer zwischen $-1$ und $1$. Ein großes $x$ bedeutet nur viele Runden auf demselben Kreis.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfungsaufgabe ist aus meiner Sicht erfüllt und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | $\\frac{7\\pi}{6}\\approx 3{,}67$ gilt nur für Radius $1$, der Sitz läuft $\\frac{7\\pi}{2}\\,\\mathrm m\\approx 11\\,\\mathrm m$, und Nele hätte bei $1\\,\\mathrm m$ langen Stangen recht. |\n| **B** | 3/3 | Du hast die Bedingung $\\cos(x)\\le-\\frac12$ aufgestellt, beide Grenzen $\\frac{2\\pi}{3}$ und $\\frac{4\\pi}{3}$ gefunden und den Anteil von einem Drittel angegeben. |\n| **C** | 3/3 | Du hast rückwärts gedreht, den Start bei $\\frac{11\\pi}{12}$ gefunden und die Höhe von etwa $0{,}78\\,\\mathrm m$ über der Achse bestimmt. Deine Probe ist ein schöner Zusatz. |\n| **D** | 3/3 | Der höchste Punkt bei $\\frac{\\pi}{2}$ widerlegt Juri, und $1{,}2$ ist am Kreis mit Radius $1$ unmöglich. |\n\nDeine Lösungswege entsprechen der Musterlösung. Ein Tipp zur Schreibweise in C: Schreib besser „Start $-\\frac{8\\pi}{3}$ ergibt $\\frac{\\pi}{4}$ (bis auf ganze Runden)“ als „Start $-\\frac{8\\pi}{3}=\\frac{\\pi}{4}$“. So liest niemand das Gleichheitszeichen als normale Gleichung. Das hat keinen Punkt gekostet.\n\nAls Nächstes geht es um die **Graphen von Sinus und Kosinus**: wie sie aus dem Einheitskreis entstehen, warum sie sich wiederholen und wie sie zusammenhängen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+      "expectedStateVersion": 49,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27d33369-d678-5290-8858-10d7ef0e222b",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Graphen von Sinus und Kosinus aus dem Einheitskreis ableiten und Periodizität sowie ihren Zusammenhang begründen\n\nStell dir am Rand eines Drehreglers einen blauen Leuchtpunkt vor. Er startet ganz rechts und dreht sich gegen den Uhrzeigersinn. Der Radius ist 1. Nach der Drehung um den Winkel $x$ (im Bogenmaß) gilt:\n\n- $\\sin(x)$ sagt, wie **hoch** der Punkt über der Mitte ist (unterhalb negativ).\n- $\\cos(x)$ sagt, wie weit **rechts** von der Mitte er ist (links negativ).\n\n**Deine erste Idee:** Verfolge nur die Höhe während einer vollen Umdrehung. Wie verändert sie sich, und was passiert, wenn der Punkt danach einfach weiterdreht?\n\nBeschreib es in eigenen Worten, eine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Höhe startet bei 0, steigt bis 1 (ganz oben, bei π/2), sinkt wieder auf 0 (links, bei π), geht weiter runter bis −1 (bei 3π/2) und kommt bei 2π zurück auf 0. Wenn der Punkt weiterdreht, wiederholt sich das Ganze immer wieder genauso, weil er wieder an denselben Stellen vorbeikommt.",
+   "coach": [
+    "Genau richtig. Du hast den Verlauf der Höhe vollständig beschrieben und auch begründet, **warum** er sich wiederholt: Nach $2\\pi$ ist der Punkt wieder an denselben Stellen. Deshalb heißt die Sinusfunktion **periodisch** mit der Periode $2\\pi$.\n\nJetzt bist du wieder dran:\n\n1. **Form der Kurve:** Bei $x = 0$ ist die Höhe 0, bei $x = \\frac{\\pi}{2}$ ist sie 1. Darf man die beiden Punkte im Graphen mit einer geraden Strecke verbinden? Begründe am Kreis, zum Beispiel mit der Höhe bei $x = \\frac{\\pi}{6}$.\n2. **Kosinus und Zusammenhang:** Verfolge nun, wie weit rechts oder links der Punkt während einer Umdrehung ist. Wie liegt dieser Graph im Vergleich zum Sinusgraphen? Begründe das **am Einheitskreis**, nicht nur am Aussehen der Kurven."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gerade Strecke? Nein.**\nπ/6 ist ein Drittel des Weges von 0 bis π/2. Auf einer geraden Strecke von (0 | 0) nach (π/2 | 1) wäre die Höhe dort also 1/3.\n\nAm Kreis ist π/6 = 30°. Spiegle ich das Dreieck mit dem Radius an der waagerechten Achse, entsteht ein gleichseitiges Dreieck mit Seitenlänge 1 (alle Winkel 60°). Die Höhe des Punktes ist die halbe Seite, also sin(π/6) = 0,5.\n\nWeil 0,5 ≠ 1/3 ist, ist die Kurve gebogen. Sie steigt am Anfang schnell und wird oben flacher, weil sich der Punkt ganz rechts fast nur nach oben bewegt und ganz oben fast nur seitwärts.\n\n**2. Kosinus**\nDie Werte für „wie weit rechts“ sind:\n\n| x | 0 | π/2 | π | 3π/2 | 2π |\n|---|---|---|---|---|---|\n| cos(x) | 1 | 0 | −1 | 0 | 1 |\n\nDer Kosinusgraph sieht aus wie der Sinusgraph, nur um π/2 nach links verschoben: **cos(x) = sin(x + π/2)**.\n\n**Begründung am Kreis:** Zum Winkel x gehört der Punkt P mit den Koordinaten (cos x | sin x). Drehe ich um eine Vierteldrehung weiter, drehe ich das ganze Dreieck aus Radius, waagerechter und senkrechter Seite um 90° mit. Die Seite, die vorher waagerecht nach rechts zeigte, zeigt dann senkrecht nach oben und ist gleich lang. Was bei P „rechts“ war, ist beim neuen Punkt also die „Höhe“. Das klappt auch in den anderen Vierteln, weil bei der Drehung aus „links“ dann „unten“ wird, die Vorzeichen passen also.\n\nKurze Probe bei x = π/2: cos(π/2) = 0 und sin(π/2 + π/2) = sin(π) = 0 ✓\n\nAuch der Kosinus hat die Periode 2π, weil der Punkt nach einer vollen Umdrehung wieder gleich weit rechts ist.",
+   "coach": [
+    "**Das Lernziel ist erreicht und gespeichert.** ✅\n\n- **Gerade Strecke:** Dein Gegenbeispiel sitzt. Auf der Strecke wäre die Höhe bei $\\frac{\\pi}{6}$ nur $\\frac{1}{3}$, am Kreis ist sie $\\frac{1}{2}$. Du hast das mit dem gleichseitigen Dreieck sauber begründet und auch erklärt, warum die Kurve oben flacher wird.\n- **Zusammenhang:** $\\cos(x) = \\sin\\left(x+\\frac{\\pi}{2}\\right)$ hast du durch das Mitdrehen des Dreiecks um 90° begründet, einschließlich der Vorzeichen in den anderen Vierteln.\n- **Periodizität:** Für beide Funktionen hast du sie damit erklärt, dass der Punkt nach $2\\pi$ wieder an derselben Stelle ist.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach geht es mit „Sinus- und Kosinusfunktionen als periodische Funktionen beschreiben“ weiter.\n\nIst es okay, wenn wir so weitermachen, oder hast du noch Fragen zu Sinus und Kosinus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Erfolg ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald und noch schöne Feiertage! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Aus dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Lernkarten-Ansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a506fc1d-b784-548f-90c3-5aae1b819b68"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 51,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sinus- und Kosinusfunktionen als periodische Funktionen beschreiben\n\n**Die Leitfrage:** Wie beschreibt man etwas, das sich immer wiederholt, zum Beispiel Ebbe und Flut?\n\nStell dir einen Hafen vor. Das Wasser steigt bis 1 m über den mittleren Stand und sinkt bis 1 m darunter. Vereinfacht ist diese Abweichung in Metern $\\sin(x)$. Dabei ist $x$ der Winkel, um den sich der Zeiger einer „Gezeitenuhr“ gedreht hat. Bei $x=0$ steigt das Wasser gerade durch den mittleren Stand.\n\n| $x$ | $0$ | $\\frac{\\pi}{2}$ | $\\pi$ | $\\frac{3\\pi}{2}$ | $2\\pi$ |\n|---|---|---|---|---|---|\n| $\\sin(x)$ | $0$ | $1$ | $0$ | $-1$ | $0$ |\n| Wasser | mittel, steigt | Hochwasser | mittel, sinkt | Niedrigwasser | mittel, steigt |\n\nDazu gehören diese Fachwörter:\n\n- **Mittellinie** $y=0$: der mittlere Wasserstand\n- **Amplitude** $1$: der Abstand von der Mittellinie bis zum höchsten Wert (nicht vom tiefsten zum höchsten)\n- **Nullstellen** $0, \\pi, 2\\pi, \\dots$: Hier steht das Wasser auf mittlerem Stand.\n- **Periode**: der kleinste Abstand, nach dem sich *alles* wiederholt\n\n**Deine erste Idee:** Bei $x=0$ und bei $x=\\pi$ ist der Wert beide Male $0$. Ist $\\pi$ dann die Periode? Begründe in deinen eigenen Worten.\n\nDu darfst ruhig raten. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a506fc1d-b784-548f-90c3-5aae1b819b68"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, π ist nicht die Periode. Bei x = 0 und x = π ist der Wert zwar beide Male 0, aber bei 0 steigt das Wasser und bei π sinkt es. Danach geht es also nicht gleich weiter: sin(π/2) = 1, aber eine halbe Runde später ist sin(3π/2) = −1. Erst nach 2π wiederholt sich alles, deshalb ist die Periode 2π.",
+   "coach": [
+    "Richtig, und gut begründet. Du hast den entscheidenden Punkt: Ein gleicher Wert reicht nicht, es muss danach auch **gleich weitergehen**.\n\nJetzt wendest du das selbst auf den Kosinus an.\n\n### Eine Schaukel in Zeitlupe\n\nEine Schaukel wird rechts losgelassen und in Zeitlupe gefilmt. Vereinfacht nehmen wir an, dass sie immer gleich weit schwingt. Die Filmzeit in Sekunden heißt $x$. Dann ist $\\cos(x)$ die Auslenkung in Metern: der waagerechte Abstand von der Mitte, nach rechts positiv und nach links negativ.\n\n**a)** Nenne Mittellinie, Amplitude und Periode dieses Graphen und die Nullstellen zwischen $0$ und $2\\pi$. Sage jeweils, was das für die Schaukel bedeutet.\n\n**b)** Schreibe mit Termen auf, dass sich die Bewegung wiederholt. Wo ist die Schaukel bei $x=13{,}4$?\n\n**c)** Bei $\\frac{\\pi}{2}$ und bei $\\frac{3\\pi}{2}$ ist die Schaukel beide Male in der Mitte. Warum ist $\\pi$ trotzdem nicht die Periode?\n\nFalls du einen Taschenrechner benutzt, stell ihn auf Bogenmaß (RAD)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Mittellinie** y = 0: die Mitte der Schaukel, also die Position, an der sie in Ruhe hängen würde.\n- **Amplitude** 1: Die Schaukel schwingt höchstens 1 m nach rechts und 1 m nach links.\n- **Periode** 2π ≈ 6,28: Nach etwa 6,28 s Filmzeit ist sie wieder ganz rechts und alles beginnt von vorn.\n- **Nullstellen** π/2 ≈ 1,57 und 3π/2 ≈ 4,71: Zu diesen Zeiten geht die Schaukel durch die Mitte.\n\n**b)** cos(x + 2π) = cos(x), allgemein cos(x + k · 2π) = cos(x) für jede ganze Zahl k.\n\nBei x = 13,4 ziehe ich zwei volle Perioden ab: 13,4 − 4π ≈ 13,4 − 12,566 = 0,834.\ncos(13,4) = cos(0,834) ≈ 0,67\n\nDie Schaukel ist also etwa 0,67 m rechts von der Mitte. Weil 0,834 zwischen 0 und π/2 liegt, bewegt sie sich gerade nach links zur Mitte hin.\n\n**c)** Bei π/2 schwingt die Schaukel durch die Mitte nach links, bei 3π/2 nach rechts. Der Wert ist gleich, aber es geht nicht gleich weiter. Man sieht es auch am Start: cos(0) = 1 (ganz rechts), aber cos(π) = −1 (ganz links). Also ist cos(x + π) nicht immer gleich cos(x).",
+   "coach": [
+    "Alles richtig. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n- **Merkmale:** Du hast Mittellinie, Amplitude, Periode und Nullstellen richtig benannt und an der Schaukel gedeutet.\n- **Terme:** $\\cos(x+k\\cdot 2\\pi)=\\cos(x)$ stimmt, und $x=13{,}4$ hast du sauber auf etwa 0,67 m rechts zurückgeführt. Dass die Schaukel dort gerade zur Mitte schwingt, war ein Zusatz, nach dem gar nicht gefragt war.\n- **Begründung:** Du hast gleich zwei Argumente gegen die Periode $\\pi$ geliefert: die Bewegungsrichtung und $\\cos(0)\\neq\\cos(\\pi)$.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig, danach geht es mit einem neuen Ziel weiter. Wollen wir mit den Karten weitermachen, oder hast du noch Fragen zu Sinus und Kosinus?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5d17ebb4-4e27-4f9c-8d0b-3520f34b2e11",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a7200e5-c719-5af4-bef8-92c1b8a3b275"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Lernkarten-Ansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 53,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dein nächstes Ziel gestartet, eine Prüfung, und zeige dir jetzt die Aufgabe.\n\nDein aktives Lernziel: Gondeln hintereinander\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Antwort ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEin Riesenrad dreht sich gegen den Uhrzeigersinn, und $x$ ist seine Drehung seit dem Start im Bogenmaß. Der Radius ist die Einheit für alle Höhen. Wir messen sie von der Achse aus, nach oben positiv. Gondel $P$ ist beim Start rechts auf Achshöhe.\n\n**A.** Gondel $Q$ fährt immer eine Vierteldrehung hinter $P$. Zeichne für die erste Runde die Höhen von $P$ und $Q$ als zwei Graphen in ein Koordinatensystem. Wie hoch ist $Q$ beim Start und nach jeder Vierteldrehung? Bei welchen Drehungen $x$ in dieser Runde sind beide gleich hoch, und wie hoch sind sie dann?\n\n**B.** Für Gondel $R$ nennt ein Programm die Höhe $\\cos(x)$. Wo fährt $R$, von $P$ aus gesehen? Begründe mit der Drehung des Rades, warum das bei jedem $x$ stimmt. Eine Formel allein genügt nicht. Auch die Höhe von $Q$ lässt sich mit dem Kosinus schreiben. Wie lautet der Term?\n\n**C.** Ivo stellt fest: Bei $x=0{,}5$ und bei $x\\approx2{,}64$ ist $P$ gleich hoch. Ivo folgert: „Die Höhe wiederholt sich alle $2{,}14$. Das ist die Periode.“ Was sagst du dazu? Begründe. Nenne zwei Drehungen über $2\\pi$, bei denen $P$ wieder so hoch ist wie bei $x=0{,}5$.\n\n**D.** Das Programm zeichnet die Höhe von $R$ für $x$ von $0$ bis $20$. Nenne Periode und Amplitude dieses Graphen und sage, was beides für die Gondel bedeutet. Wie oft ist $R$ in diesem Bereich ganz oben, Anfang und Ende eingeschlossen?\n\n---\n\nDu kannst alles als Text abgeben, die Zeichnung bleibt bei dir. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0a7200e5-c719-5af4-bef8-92c1b8a3b275"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0a7200e5-c719-5af4-bef8-92c1b8a3b275"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a506fc1d-b784-548f-90c3-5aae1b819b68"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** P hat die Höhe sin(x). Q liegt eine Vierteldrehung dahinter, also sin(x − π/2).\n\n| x | 0 | π/2 | π | 3π/2 | 2π |\n|---|---|---|---|---|---|\n| Höhe P | 0 | 1 | 0 | −1 | 0 |\n| Höhe Q | −1 | 0 | 1 | 0 | −1 |\n\nZeichnung: x-Achse von 0 bis 2π (π/2 sind etwa 3 Kästchen), y-Achse von −1 bis 1 (1 sind 4 Kästchen). Ich habe die Punkte aus der Tabelle eingetragen und wellenförmig verbunden. Der Graph von Q ist der Graph von P, um π/2 nach rechts verschoben.\n\nGleich hoch sind beide bei **x = 3π/4** mit der Höhe √2/2 ≈ 0,71 und bei **x = 7π/4** mit der Höhe ≈ −0,71.\nProbe: sin(3π/4 − π/2) = sin(π/4) ≈ 0,71 = sin(3π/4).\n\n**B.** R fährt **eine Vierteldrehung vor P**.\n\nBegründung: cos(x) gibt an, wie weit P rechts von der Achse ist (links negativ). Denkt man sich P mit diesem waagerechten Abstand und dreht das Ganze um eine Vierteldrehung gegen den Uhrzeigersinn, dann landet P genau dort, wo R ist. Dabei wird aus „rechts“ „oben“ und aus „links“ „unten“. Die Höhe von R ist also immer so groß wie der Abstand von P nach rechts. Das gilt bei jeder Stellung des Rades, also bei jedem x.\n\nQ liegt eine Vierteldrehung hinter P und damit eine halbe Drehung von R entfernt, also genau gegenüber. Deshalb: **Höhe von Q = −cos(x)**. Probe bei x = 0: −1, das passt.\n\n**C.** Ivo hat nicht recht. Die Höhen sind zwar gleich (sin 0,5 ≈ 0,48 und 2,64 ≈ π − 0,5), aber bei x = 0,5 fährt P nach oben und bei x = 2,64 nach unten. Es geht also nicht gleich weiter. Geht man nochmal 2,14 weiter, ist man bei x = 4,78, und dort ist sin(4,78) ≈ −1,00 statt 0,48. Die Periode ist 2π, eine volle Umdrehung.\n\nWieder so hoch wie bei 0,5 ist P zum Beispiel bei **x = 0,5 + 2π ≈ 6,78** und bei **x = π − 0,5 + 2π ≈ 8,92**.\n\n**D.**\n- **Periode** 2π ≈ 6,28: Nach einer vollen Umdrehung ist R wieder an derselben Stelle, und die Höhe verläuft von vorn.\n- **Amplitude** 1: R kommt höchstens einen Radius über die Achse und höchstens einen Radius darunter.\n- **Ganz oben** ist R, wenn cos(x) = 1 ist: bei x = 0, 2π ≈ 6,28, 4π ≈ 12,57 und 6π ≈ 18,85. 8π ≈ 25,13 liegt schon über 20, und am Ende ist cos(20) ≈ 0,41, also nicht oben. R ist demnach **4-mal** ganz oben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. **Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Höhen von P und Q | 3/3 | Alle Höhen von Q stimmen, ebenso beide Stellen mit gleicher Höhe ($\\frac{3\\pi}{4}$ und $\\frac{7\\pi}{4}$) samt Werten. |\n| **B** Gondel R | 3/3 | R richtig vor P eingeordnet, mit der Vierteldrehung begründet (aus „rechts“ wird „oben“) und $-\\cos(x)$ für Q angegeben. |\n| **C** Ivos Behauptung | 3/3 | Klar widerlegt: Bei $0{,}5$ steigt P, bei $2{,}64$ sinkt P. Beide Drehungen über $2\\pi$ passen. |\n| **D** Periode und Amplitude | 3/3 | Beides richtig benannt und an der Gondel gedeutet, R ist 4-mal ganz oben. |\n\n**Zum Vergleich mit der Musterlösung:**\n- In **B** argumentiert sie genauso wie du. Als Term nennt sie außerdem $\\cos(x)=\\sin\\left(x+\\frac{\\pi}{2}\\right)$.\n- In **C** nutzt sie als schnelles Gegenbeispiel $\\sin(0)=0$, aber $\\sin(2{,}14)\\approx 0{,}84$. Deine Probe bei $x=4{,}78$ zeigt dasselbe.\n\nAls Nächstes kommt **„Die Volumenformel schiefer Prismen mit Cavalieri plausibilisieren“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a7200e5-c719-5af4-bef8-92c1b8a3b275",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a506fc1d-b784-548f-90c3-5aae1b819b68",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 12.1
+   }
+  }
+ ]
+}

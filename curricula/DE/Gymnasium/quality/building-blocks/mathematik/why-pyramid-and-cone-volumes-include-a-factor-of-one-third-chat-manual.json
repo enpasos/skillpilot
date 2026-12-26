@@ -1,0 +1,1407 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "01f1f211-b9f0-5600-8875-19bc9baf408d",
+ "label": "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+ "title": "Der Faktor ein Drittel bei Pyramiden und Kegeln",
+ "taskId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+ "contentSha256": "sha256:89177dcbe6da501e14995f23f0f159f35b09db72bdeb70e87bdad2857b83747c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87e5c4a9825519114b366b5574d4739ef95c205d4fd687026054a1f7266d9869"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 16,
+  "sequence": [
+   "interpreting-fractional-exponents-as-roots",
+   "nets-of-pyramids-and-cones",
+   "how-rotating-shapes-creates-solids",
+   "surface-area-and-volume-of-a-sphere",
+   "exponential-growth-and-decay",
+   "initial-value-and-growth-factor-of-an-exponential-function",
+   "half-life-and-doubling-time",
+   "angles-of-rotation-and-radians-on-the-unit-circle",
+   "the-periodic-graphs-of-sine-and-cosine",
+   "volume-of-oblique-prisms",
+   "why-pyramid-and-cone-volumes-include-a-factor-of-one-third",
+   "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+   "composite-solids-in-everyday-life",
+   "length-and-direction-of-a-vector-in-the-plane",
+   "equations-involving-powers-and-roots",
+   "simplifying-equations-by-substitution"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 213,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-10/manual/walk-manual-transcript-213.json",
+   "finalSha256": "sha256:d10baae1e43b17a2006c1ad1417af01027c5b10d64f9b5e696c07b6254430745",
+   "sha256": "sha256:a7d03784f42af225fdc4edca11411502b61a731641d47d923bfede918aa79465",
+   "bytes": 678401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 117,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 128,
+   "firstGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 127
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+     "completed": true,
+     "turn": 130,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5619ca5b-dc2a-504e-ad89-2e0ca0a83822",
+     "completed": true,
+     "turn": 133,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+     "completed": true,
+     "turn": 138,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+     "completed": true,
+     "turn": 141,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 135,
+   "conversation": 21,
+   "stoppedAtGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 136,
+   "newLearningSession": true,
+   "resumedAtGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c1524b9fcd49967ec4443aac5ab6d23c57ddc25c2d963563221d85c125345745",
+    "rubricRevision": "sha256:a3d8a8a6a6634ae81dda1e233509256e09470f188fa4cc717fc495e6a8837ec4",
+    "fingerprint": "sha256:5096024cf7eb854c3365362502378348fd1e2d563272dd37869843ba47d3de95",
+    "passedAt": "2026-12-26T09:16:30.657110Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 142,
+   "taskCoverage": 1,
+   "handedInTurn": 143,
+   "evaluatedInTurn": 143,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 143,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 143,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c1524b9fcd49967ec4443aac5ab6d23c57ddc25c2d963563221d85c125345745",
+    "rubricRevision": "sha256:a3d8a8a6a6634ae81dda1e233509256e09470f188fa4cc717fc495e6a8837ec4",
+    "fingerprint": "sha256:5096024cf7eb854c3365362502378348fd1e2d563272dd37869843ba47d3de95",
+    "passedAt": "2026-12-26T09:16:30.657110Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+   "toTitle": "Kugelvolumen mit Cavalieri herleiten",
+   "to": {
+    "block": "finding-the-volume-of-a-sphere-using-cavalieri-s-principle",
+    "unitId": "02c2137c-417d-5e5f-8756-1808f145fdee"
+   },
+   "turn": 144,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 127,
+   "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 132,
+   "goalId": "5619ca5b-dc2a-504e-ad89-2e0ca0a83822",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 134,
+   "goalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 139,
+   "goalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 142,
+   "goalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 144,
+   "goalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T09:13:01.464Z",
+   "endedAt": "2026-12-26T09:14:44.761Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T09:14:45.448Z",
+   "endedAt": "2026-12-26T09:16:48.722Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5": "Volumen von Prismen und Pyramiden berechnen",
+  "5619ca5b-dc2a-504e-ad89-2e0ca0a83822": "Die Volumenformel von Pyramiden begründen",
+  "50612a57-7b9d-45fd-bc08-e95556444760": "Volumenformel von Kreiskegeln als Grenzfall von Pyramiden plausibilisieren",
+  "7b860649-373e-5523-9843-ec96b3537f1f": "Volumen von Kegeln berechnen",
+  "c5c9feb1-4ad6-534a-a526-7afc4e48e16e": "Sand in hohlen Körpern",
+  "baea3966-5d10-53bf-8193-3fcda7b1e73f": "Kugelvolumen mit Cavalieri herleiten",
+  "8d2021d0-aa14-5023-998b-187356de7986": "Modell rechnerisch lösen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9": "Raumgeometrische Anwendungen mit Körpern modellieren und lösen"
+ },
+ "cost": {
+  "coachUsd": 0.8321,
+  "learnerUsd": 0.1227,
+  "totalUsd": 0.9548
+ },
+ "startedAt": "2026-12-26T09:13:01.464Z",
+ "finishedAt": "2026-12-26T09:16:48.722Z",
+ "transcript": [
+  {
+   "index": 127,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Prismen und Pyramiden berechnen\n\nPrismen kennst du jetzt gut. Neu dazu kommt die Pyramide:\n\n| Körper | Merkmal | Volumen |\n|---|---|---|\n| Prisma | zwei gleiche, parallele Vielecke, dazwischen parallele Kanten | V = G · h |\n| Pyramide | ein Vieleck, gegenüber eine Spitze | V = ⅓ · G · h |\n\n**h** wird immer senkrecht zur Grundfläche gemessen, bei der Pyramide bis zur Spitze. Den Faktor ⅓ darfst du hier einfach benutzen, begründet wird er später.\n\n**Beispiel:** Ein Messbecher in Pyramidenform (Spitze nach unten) hat eine Öffnung von 100 cm² und ist 12 cm tief. Er fasst ⅓ · 100 · 12 = 400 cm³, also 400 ml.\n\n**Jetzt du: Ein Silo mit Trichter**\n\nEin Silo besteht aus zwei Teilen. Oben ist ein Quader mit quadratischer Grundfläche, 6 m mal 6 m, und 7 m Höhe. Darunter hängt ein Trichter. Er ist eine Pyramide mit der Spitze nach unten und hat oben dasselbe Quadrat. Der Trichter ist 4 m tief. In der Mitte seiner schrägen Wände misst man vom Rand bis zur Spitze 5 m.\n\n1. Wie viele Kubikmeter fasst das ganze Silo?\n2. Ein anderer Trichter mit demselben Quadrat soll allein 96 m³ fassen. Wie tief muss er sein?\n3. Woran siehst du, dass dein Ergebnis für den ersten Trichter nicht zu groß ist?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d2021d0-aa14-5023-998b-187356de7986"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Prismen und Pyramiden berechnen\n\n**Die Kernidee** an zwei Messbechern mit gleicher quadratischer Öffnung (10 cm Seitenlänge), beide 12 cm tief:\n\n- **Quader (ein Prisma):** $V = G \\cdot h = 100\\,\\mathrm{cm}^2 \\cdot 12\\,\\mathrm{cm} = 1200\\,\\mathrm{cm}^3$\n- **Pyramide (Spitze nach unten):** $V = \\frac13 \\cdot G \\cdot h = \\frac13 \\cdot 1200\\,\\mathrm{cm}^3 = 400\\,\\mathrm{cm}^3$\n\nDabei ist $G$ der Inhalt der Grundfläche. Die Höhe $h$ steht immer **senkrecht** auf der Grundfläche. Eine Strecke an einer schrägen Wand ist nicht die Höhe.\n\n**Jetzt du: Ein Silo mit Trichter**\n\nEin Silo besteht aus zwei Teilen. Oben ist ein Quader mit quadratischer Grundfläche, $6\\,\\mathrm m$ mal $6\\,\\mathrm m$, und $7\\,\\mathrm m$ Höhe. Darunter hängt ein Trichter. Er ist eine Pyramide mit der Spitze nach unten und hat oben dasselbe Quadrat. Der Trichter ist $4\\,\\mathrm m$ tief. In der Mitte seiner schrägen Wände misst man vom Rand bis zur Spitze $5\\,\\mathrm m$.\n\n1. Wie viele Kubikmeter fasst das ganze Silo?\n2. Ein anderer Trichter mit demselben Quadrat soll allein $96\\,\\mathrm m^3$ fassen. Wie tief muss er sein?\n3. Woran siehst du, dass dein Ergebnis für den ersten Trichter nicht zu groß ist?\n\nSchreib deinen Rechenweg dazu. Wenn du an einer Stelle hängst oder erst noch etwas fragen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d2021d0-aa14-5023-998b-187356de7986"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ganzes Silo**\n\nGrundfläche: G = 6 m · 6 m = 36 m²\n\nQuader: V = 36 m² · 7 m = 252 m³\n\nTrichter: V = ⅓ · 36 m² · 4 m = 48 m³\n\nZusammen: 252 m³ + 48 m³ = **300 m³**\n\nDie 5 m habe ich nicht benutzt, weil sie an der schrägen Wand gemessen sind und nicht die Höhe sind. Die Höhe sind die 4 m Tiefe. Das passt auch mit Pythagoras: Von der Mitte bis zum Rand sind es 3 m, und 3² + 4² = 25 = 5².\n\n**2. Anderer Trichter**\n\n96 = ⅓ · 36 · h\n96 = 12 · h\nh = 8\n\nEr muss **8 m** tief sein. Probe: ⅓ · 36 m² · 8 m = 96 m³. Das ist auch doppelt so viel wie 48 m³ bei doppelter Tiefe.\n\n**3. Warum nicht zu groß?**\n\nEin Quader mit demselben Quadrat und 4 m Höhe hätte 36 · 4 = 144 m³. Der spitze Trichter passt da hinein und muss also weniger fassen. 48 m³ ist genau ein Drittel davon. Hätte ich mit den 5 m gerechnet, wären 60 m³ herausgekommen, und das wäre zu viel.",
+   "coach": [
+    "Alles richtig: **300 m³** für das Silo und **8 m** für den zweiten Trichter. Du hast die senkrechte Tiefe statt der 5 m genommen, sauber rückwärts gerechnet und dein Ergebnis mit dem umschließenden Quader geprüft.\n\nEins fehlt noch: ein Prisma, bei dem du selbst herausfinden musst, was die Grundfläche ist.\n\n**Ein Zelt**\n\nEin Zelt liegt mit seinem rechteckigen Boden auf der Wiese. Vorn und hinten ist es durch zwei gleiche, parallele, senkrecht stehende Dreiecke begrenzt. Jedes Dreieck ist unten 1,6 m breit und hat zwei gleich lange schräge Seiten von je 1,7 m. Von der Mitte der unteren Seite senkrecht bis zur oberen Ecke sind es 1,5 m. Das Zelt ist von vorn nach hinten 2,2 m lang.\n\nWie viel Luft ist im Zelt? Gib das Ergebnis in Kubikmetern und in Litern an, und schreib kurz dazu, was du als Grundfläche und was als Höhe des Körpers nimmst und warum."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Grundfläche und Höhe**\n\nAls Grundfläche des Prismas nehme ich **eines der Dreiecke**, nicht den Zeltboden. Ein Prisma hat zwei gleiche, parallele Flächen, und das sind hier das vordere und das hintere Dreieck. Die Höhe des Körpers ist deshalb die Länge von **2,2 m**, denn sie steht senkrecht auf den Dreiecken. Das Zelt \"liegt\" also sozusagen auf der Seite.\n\n**Rechnung**\n\nDreieck (Grundseite 1,6 m, Dreieckshöhe 1,5 m):\nG = ½ · 1,6 m · 1,5 m = 1,2 m²\n\nVolumen:\nV = G · h = 1,2 m² · 2,2 m = **2,64 m³**\n\nUmrechnen (1 m³ = 1000 l):\n2,64 m³ = **2640 Liter**\n\n**Probe**\n\n- Die 1,7 m brauche ich nicht, weil das die schrägen Seiten sind. Sie passen aber zu den anderen Maßen: 0,8² + 1,5² = 0,64 + 2,25 = 2,89 = 1,7².\n- Ein Quader um das Zelt hätte 1,6 · 1,5 · 2,2 = 5,28 m³. Das Zelt ist genau halb so groß, und das passt zum Dreieck.",
+   "coach": [
+    "Sehr gut gelöst: Du hast das Dreieck als Grundfläche gewählt, obwohl das Zelt auf dem Rechteck liegt, und die 2,2 m als Körperhöhe. **2,64 m³ = 2640 Liter** stimmt, und die schrägen 1,7 m hast du zu Recht weggelassen.\n\n**„Volumen von Prismen und Pyramiden berechnen“ ist aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach geht es mit **„Die Volumenformel von Pyramiden begründen“** weiter, also mit der Frage, woher das ⅓ kommt.\n\nIst es okay, so weiterzumachen und mit der Karte zu beginnen, oder möchtest du noch bei Fragen zum Volumen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d497a0c-f48d-4a90-8ec8-aeb89ca6d0c5",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5619ca5b-dc2a-504e-ad89-2e0ca0a83822"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Beantworte und bewerte sie in der Kartenansicht. Schreib danach **„weiter“**, dann machen wir mit **„Die Volumenformel von Pyramiden begründen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j10",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 87,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Volumenformel von Pyramiden begründen\n\n**Woher kommt das Drittel?** Nimm einen Würfel mit 6 cm Kantenlänge und wähle eine Ecke $S$. Drei Würfelflächen berühren $S$ nicht. Jede davon ist die Grundfläche einer Pyramide mit der Spitze $S$.\n\n- Diese drei Pyramiden füllen den Würfel ohne Lücke und ohne Überschneidung.\n- Sie sind deckungsgleich: Drehst du den Würfel um die Raumdiagonale durch $S$, geht eine in die nächste über.\n- Jede hat also $216 : 3 = 72\\,\\mathrm{cm}^3$. Das ist $\\frac13 \\cdot 36\\,\\mathrm{cm}^2 \\cdot 6\\,\\mathrm{cm}$.\n\nDamit ist die Formel erst für diese **eine besondere** Pyramidenform gezeigt. Für andere hilft das **Prinzip von Cavalieri**: Sind zwei Körper gleich hoch und haben sie in jeder Höhe gleich große waagerechte Schnittflächen, dann haben sie dasselbe Volumen.\n\n**Jetzt du:** Eine schiefe Pyramide hat als Grundfläche ein Rechteck mit 4 cm und 9 cm. Ihre Spitze liegt 6 cm hoch, weit seitlich versetzt.\n\n1. Begründe, warum auch sie $72\\,\\mathrm{cm}^3$ hat, obwohl sie ganz anders aussieht als die Würfelpyramide.\n2. Eine zweite Pyramide hat dieselbe Grundfläche, ist aber 15 cm hoch. Wie groß ist ihr Volumen? Leite es aus den $72\\,\\mathrm{cm}^3$ ab und erkläre den Schritt, statt nur in die Formel einzusetzen.\n3. Was sagt der Faktor $\\frac13$ im Vergleich mit einem Prisma aus?\n\nEin erster Gedanke reicht auch. Wenn dir ein Schritt unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5619ca5b-dc2a-504e-ad89-2e0ca0a83822"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5619ca5b-dc2a-504e-ad89-2e0ca0a83822",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5619ca5b-dc2a-504e-ad89-2e0ca0a83822",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7b860649-373e-5523-9843-ec96b3537f1f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5619ca5b-dc2a-504e-ad89-2e0ca0a83822",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5619ca5b-dc2a-504e-ad89-2e0ca0a83822",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum die schiefe Pyramide auch 72 cm³ hat**\n\nIch vergleiche sie mit der Würfelpyramide:\n\n- Grundflächen: 4 cm · 9 cm = 36 cm² und 6 cm · 6 cm = 36 cm², also gleich groß.\n- Höhe: beide 6 cm.\n- Schnitte: In der Höhe x über der Grundfläche sind alle Seitenlängen der Schnittfläche mit dem Faktor (6 − x) : 6 verkleinert, weil man von der Spitze aus zentrisch streckt. Der Flächeninhalt ist dann bei beiden 36 cm² · ((6 − x) : 6)².\n\nZum Beispiel ist auf halber Höhe die eine Schnittfläche 2 cm · 4,5 cm = 9 cm² und die andere 3 cm · 3 cm = 9 cm².\n\nNach Cavalieri haben beide also dasselbe Volumen, **72 cm³**. Die Form der Schnittfläche und die seitliche Lage der Spitze sind dafür egal.\n\n**2. Höhe 15 cm**\n\n15 : 6 = 2,5. Ich denke mir die 6 cm hohe Pyramide in viele dünne Scheiben zerlegt und ziehe jede Scheibe in der Höhe auf das 2,5-Fache. Die Flächen der Scheiben bleiben gleich, nur die Dicke wächst. Also wächst auch das Volumen auf das 2,5-Fache:\n\nV = 2,5 · 72 cm³ = **180 cm³**\n\nProbe: ⅓ · 36 · 15 = 180 ✓\n\n**3. Der Faktor ⅓**\n\nEine Pyramide hat genau ein Drittel des Volumens eines Prismas mit gleich großer Grundfläche und gleicher Höhe. Hier hätte das Prisma bei 6 cm Höhe 216 cm³, und 216 : 3 = 72.",
+   "coach": [
+    "Starke Begründung. Du hast gezeigt, dass die Schnittflächen in **jeder** Höhe gleich groß sind (mit dem Faktor $\\frac{6-x}{6}$ für die Längen), und daraus mit Cavalieri die 72 cm³ gefolgert. Auch die Streckung auf 15 cm stimmt: Jede Scheibe wird 2,5-mal so dick, also sind es **180 cm³**. Den Faktor $\\frac13$ deutest du richtig als Anteil am Prisma mit gleicher Grundfläche und Höhe.\n\n**„Die Volumenformel von Pyramiden begründen“ ist aus meiner Sicht gemeistert und gespeichert.**\n\nAls Nächstes käme **„Volumenformel von Kreiskegeln als Grenzfall von Pyramiden plausibilisieren“**, also wie aus Pyramiden ein Kegel wird. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Pyramide bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5619ca5b-dc2a-504e-ad89-2e0ca0a83822",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5619ca5b-dc2a-504e-ad89-2e0ca0a83822",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "50612a57-7b9d-45fd-bc08-e95556444760"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumenformel von Kreiskegeln als Grenzfall von Pyramiden plausibilisieren\n\n**Die Idee** am Kegeldach eines Leuchtturms mit $r = 10\\,\\mathrm{dm}$ und $h = 30\\,\\mathrm{dm}$:\n\nIn den Bodenkreis legst du Vielecke mit immer mehr Ecken. Jedes bildet mit der Dachspitze eine Pyramide mit $V = \\frac13 \\cdot G \\cdot h$.\n\n| Ecken | $G$ in $\\mathrm{dm}^2$ | $V$ in $\\mathrm{dm}^3$ |\n|---:|---:|---:|\n| 4 | 200 | 2000 |\n| 12 | 300 | 3000 |\n| 48 | 313,3 | 3133 |\n\n$\\frac13$ und $h$ bleiben gleich. Nur $G$ ändert sich und nähert sich der Kreisfläche $\\pi r^2$. Der Kegel ist der **Grenzfall** dieser Pyramiden:\n\n$$V = \\frac13 \\cdot \\pi r^2 \\cdot h$$\n\n**Jetzt du: Vom Tonblock zum Kegel**\n\nEine Töpferin hat eine Pyramide aus Ton, $15\\,\\mathrm{cm}$ hoch. Der Boden ist ein Quadrat mit $12\\,\\mathrm{cm}$ Seitenlänge. Auf den Boden zeichnet sie einen Kreis mit $6\\,\\mathrm{cm}$ Radius. Er berührt alle vier Seiten. Dann schneidet sie von der Spitze aus gerade Stücke ab, sodass aus vier Ecken acht werden, dann sechzehn. Immer berühren alle Seiten des Bodens den Kreis.\n\n| Ecken | $G$ in $\\mathrm{cm}^2$ |\n|---:|---:|\n| 4 | 144 |\n| 8 | 119,3 |\n| 16 | 114,6 |\n\n1. Berechne zu jeder Zeile das Volumen der Pyramide.\n2. Welchem Wert nähern sich die Volumina, wenn sie immer so weitermacht? Erkläre, wie du darauf kommst.\n3. Sind die Pyramiden hier größer oder kleiner als der Kegel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7b860649-373e-5523-9843-ec96b3537f1f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“.\n\nSchöne Feiertage noch und bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volumenformel von Kreiskegeln als Grenzfall von Pyramiden plausibilisieren\n\nDie Volumenformel für Pyramiden hast du schon begründet. Jetzt geht es darum, wie man von dort zum Kegel kommt, obwohl ein Kegel gar keine Ecken hat.\n\n**Das Beispiel:** Das Dach eines Leuchtturms ist ein gerader Kreiskegel mit Radius $r = 10\\,\\mathrm{dm}$ und Höhe $h = 30\\,\\mathrm{dm}$.\n\nIn den Bodenkreis legen wir ein Vieleck mit gleich langen Seiten, dessen Ecken auf der Kreislinie liegen. Zusammen mit der Dachspitze entsteht eine Pyramide, die ganz im Kegel steckt. Für sie gilt $V = \\frac13 \\cdot G \\cdot h$.\n\n| Ecken | $G$ in $\\mathrm{dm}^2$ | $V$ in $\\mathrm{dm}^3$ |\n|---:|---:|---:|\n| 4 | 200 | 2000 |\n| 12 | 300 | 3000 |\n| 48 | 313,3 | 3133 |\n\n**Deine erste Idee:** Was passiert, wenn das Vieleck immer mehr Ecken bekommt? Erkläre in eigenen Worten, was dabei gleich bleibt, was sich ändert und welche Formel du daraus für das Volumen des Kegels vermutest.\n\nEs muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7b860649-373e-5523-9843-ec96b3537f1f"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Wenn das Vieleck immer mehr Ecken bekommt, schmiegt es sich immer enger an den Kreis an. Die Höhe von 30 dm und der Faktor ⅓ bleiben gleich, nur die Grundfläche G wächst und nähert sich der Kreisfläche π·r², und damit füllt die Pyramide den Kegel immer besser aus.\n\nDeshalb vermute ich für den Kegel V = ⅓·π·r²·h. Beim Leuchtturmdach wäre das ⅓·π·100·30 = 1000π ≈ 3141,6 dm³. Das passt zur Tabelle, denn 3133 liegt knapp darunter.",
+   "coach": [
+    "Sehr gut, deine Begründung trägt: Höhe und Faktor ⅓ bleiben gleich, die Grundfläche nähert sich der Kreisfläche, und die Pyramiden füllen den Kegel immer besser. Auch dein Vergleich mit 3133 dm³ ist eine gute Kontrolle.\n\nProbier die Idee jetzt an einem Fall aus, der etwas anders liegt:\n\n**Vom Tonblock zum Kegel**\n\nEine Töpferin hat eine Pyramide aus Ton, $15\\,\\mathrm{cm}$ hoch. Der Boden ist ein Quadrat mit $12\\,\\mathrm{cm}$ Seitenlänge. Auf den Boden zeichnet sie einen Kreis mit $6\\,\\mathrm{cm}$ Radius. Er berührt alle vier Seiten. Dann schneidet sie von der Spitze aus gerade Stücke ab, sodass aus vier Ecken acht werden, dann sechzehn. Immer berühren alle Seiten des Bodens den Kreis.\n\n| Ecken | $G$ in $\\mathrm{cm}^2$ |\n|---:|---:|\n| 4 | 144 |\n| 8 | 119,3 |\n| 16 | 114,6 |\n\n1. Berechne zu jeder Zeile das Volumen der Pyramide.\n2. Welchem Wert nähern sich die Volumina, wenn sie immer so weitermacht? Erkläre, wie du darauf kommst.\n3. Sind die Pyramiden hier größer oder kleiner als der Kegel?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumina** (V = ⅓ · G · h, mit h = 15 cm ist ⅓ · h = 5 cm, also V = 5 · G):\n\n- 4 Ecken: 5 · 144 = 720 cm³\n- 8 Ecken: 5 · 119,3 = 596,5 cm³\n- 16 Ecken: 5 · 114,6 = 573 cm³\n\n**2. Grenzwert:** Die Höhe bleibt 15 cm, weil von der Spitze aus geschnitten wird. Nur die Grundfläche ändert sich: Das Vieleck schmiegt sich immer enger an den Kreis, also nähert sich G der Kreisfläche π · 6² = 36π ≈ 113,1 cm². Damit nähern sich die Volumina\n\nV = ⅓ · 36π · 15 = 180π ≈ 565,5 cm³.\n\n**3. Größer oder kleiner:** Die Pyramiden sind hier größer als der Kegel. Der Kreis liegt innerhalb des Vielecks und die Spitze ist dieselbe, also steckt der Kegel ganz in der Pyramide. Beim Abschneiden wird immer etwas weggenommen, deshalb nähern sich die Werte 720, 596,5, 573 von oben an 565,5 an. Beim Leuchtturm war es umgekehrt: Dort lag das Vieleck im Kreis und die Werte kamen von unten.",
+   "coach": [
+    "Das ist alles richtig, und du hast die Idee selbstständig auf einen neuen Fall übertragen:\n\n- **Volumina:** 720, 596,5 und 573 cm³ stimmen, und $V = 5 \\cdot G$ ist eine geschickte Abkürzung.\n- **Grenzwert:** $180\\pi \\approx 565{,}5\\,\\mathrm{cm}^3$ ist korrekt. Du hast auch begründet, warum sich nur die Grundfläche ändert.\n- **Größer oder kleiner:** Die Pyramiden liegen außen um den Kegel und nähern sich ihm deshalb von oben. Dein Vergleich mit dem Leuchtturmdach, wo die Werte von unten kamen, trifft genau den Unterschied.\n\nDamit ist das Lernziel aus meiner Sicht erreicht und **als gemeistert gespeichert**. 🎉\n\nAls Nächstes würde **„Volumen von Kegeln berechnen“** passen. Wollen wir damit weitermachen, oder hast du noch Fragen zum Grenzfall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "50612a57-7b9d-45fd-bc08-e95556444760",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7b860649-373e-5523-9843-ec96b3537f1f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Kegeln berechnen\n\nDie Formel $V = \\frac13 \\cdot G \\cdot h$ hast du gerade hergeleitet. Jetzt wendest du sie an. Dabei musst du aufpassen, welche der gegebenen Längen du wirklich brauchst.\n\n**Passt ein Liter hinein?**\n\nEin Messbecher hat innen die Form eines Kegels mit der Spitze nach unten. Die runde Öffnung hat $16\\,\\mathrm{cm}$ Durchmesser. In der Mitte ist der Becher $15\\,\\mathrm{cm}$ tief. An der Innenwand misst man vom Rand bis zur Spitze $17\\,\\mathrm{cm}$. Auf dem Karton steht „ein Liter“.\n\n1. Stimmt die Angabe ungefähr? Berechne das Volumen mit $\\pi \\approx 3{,}14$.\n2. Dilan kommt auf rund $1140\\,\\mathrm{cm}^3$. Was hat er vermutlich eingesetzt? Warum ist das falsch?\n\nSchreib deinen Rechenweg mit Einheiten auf. Wenn du vorher ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8d2021d0-aa14-5023-998b-187356de7986"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumen**\n\nDer Durchmesser ist 16 cm, also ist r = 8 cm. Als Höhe nehme ich die Tiefe in der Mitte, h = 15 cm, weil sie senkrecht zur Öffnung steht.\n\n- G = π · r² ≈ 3,14 · 64 cm² = 200,96 cm²\n- V = ⅓ · G · h ≈ ⅓ · 200,96 cm² · 15 cm = 200,96 cm² · 5 cm = 1004,8 cm³\n\nDas sind etwa 1,0 Liter (1 l = 1000 cm³), die Angabe auf dem Karton stimmt also ungefähr. Allerdings müsste man dafür bis zum Rand füllen.\n\n**2. Dilans Fehler**\n\nEr hat vermutlich die 17 cm von der Innenwand als Höhe eingesetzt:\n⅓ · 3,14 · 64 cm² · 17 cm ≈ 1138,8 cm³ ≈ 1140 cm³\n\nDas ist falsch, weil die 17 cm schräg entlang der Wand gemessen sind (die Mantellinie s). In der Formel braucht man die senkrechte Höhe von der Spitze zur Mitte der Öffnung. Die schräge Strecke ist länger, deshalb kommt bei ihm zu viel heraus.\n\nZur Kontrolle mit Pythagoras: r² + h² = 8² + 15² = 64 + 225 = 289 = 17². Die drei Längen passen also zusammen.",
+   "coach": [
+    "Alles richtig. Du hast Radius und senkrechte Höhe sauber bestimmt, mit passenden Einheiten gerechnet und Dilans Fehler erklärt. Die Kontrolle mit $8^2 + 15^2 = 17^2$ ist stark, und auch dein Hinweis „bis zum Rand“ stimmt.\n\nEine Sache fehlt noch, nämlich **rückwärts rechnen**:\n\n**Der Salzhaufen**\n\nEin kegelförmiger Haufen Streusalz hat ein Volumen von $100\\pi\\,\\mathrm{m}^3$ und ist $12\\,\\mathrm{m}$ hoch. Er soll mit einer runden Plane abgedeckt auf einem Platz liegen, und dafür muss man wissen, wie breit er unten ist.\n\nWelchen **Durchmesser** hat der Boden? Schreib deinen Rechenweg auf und prüfe dein Ergebnis kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Salzhaufen:** gegeben sind V = 100π m³ und h = 12 m, gesucht ist der Durchmesser d.\n\n- V = ⅓ · π · r² · h\n- 100π = ⅓ · π · r² · 12\n- 100π = 4π · r²  (auf beiden Seiten durch 4π teilen)\n- r² = 25 m²\n- r = 5 m (nur die positive Lösung, weil r eine Länge ist)\n\nDer Durchmesser ist d = 2 · r = **10 m**.\n\n**Probe:** ⅓ · π · (5 m)² · 12 m = ⅓ · π · 300 m³ = 100π m³ ✓\n\nDie Plane muss den Haufen aber auch schräg an den Seiten bedecken. Sie müsste also größer sein als ein Kreis mit 10 m Durchmesser, denn die 10 m geben nur an, wie breit der Haufen unten ist.",
+   "coach": [
+    "Alles richtig: $r = 5\\,\\mathrm m$, also $d = 10\\,\\mathrm m$, und deine Probe bestätigt es. Mit der Plane hast du auch recht. Sie muss die schräge Mantelfläche bedecken und deshalb größer sein als der Bodenkreis. Meine Formulierung in der Aufgabe war da ungenau.\n\n**„Volumen von Kegeln berechnen“ ist aus meiner Sicht gemeistert und gespeichert.** 🎉 Du hast vorwärts und rückwärts gerechnet, Höhe und Mantellinie sicher unterschieden und deine Ergebnisse geprüft.\n\nIn dieser Lerneinheit ist **1 Lernkarte fällig**. Danach käme die Prüfungsaufgabe **„Sand in hohlen Körpern“**, die die Einheit abschließt.\n\nMöchtest du zuerst die Lernkarte wiederholen? Du kannst auch direkt weitergehen oder noch Fragen zum Kegel stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7b860649-373e-5523-9843-ec96b3537f1f",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c5c9feb1-4ad6-534a-a526-7afc4e48e16e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sand in hohlen Körpern\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab. Bis dahin gebe ich keine Hinweise und kommentiere keine Teillösungen. Du kannst alles als Text abgeben, Stichworte genügen, wenn der Grund erkennbar ist.\n\n---\n\nAn einer Mitmachstation im Museum füllt man hohle Körper mit Sand. Zwei davon stehen auf gleichen Rechtecken, innen $15\\,\\mathrm{cm}$ lang und $10\\,\\mathrm{cm}$ breit, und beide sind innen $12\\,\\mathrm{cm}$ hoch.\n\n| Körper | Wände |\n|---|---|\n| X | Auf den kurzen Seiten stehen gleiche Dreiecke senkrecht nach oben, die zwei anderen Wände sind schräge Rechtecke. |\n| Y | Vier Dreiecke treffen sich in einer Spitze. |\n\n**A.** In welchen Körper passt mehr Sand, und wie viele Milliliter sind es mehr? Begründe deinen Rechenweg.\n\n**B.** Ein Würfel mit $12\\,\\mathrm{cm}$ langen Kanten ist innen durch dünne Scheiben in sechs gleiche Fächer geteilt. Jedes Fach ist eine Pyramide. Ihre Grundfläche ist eine Fläche des Würfels, ihre Spitze ist der Mittelpunkt des Würfels. Bestimme das Volumen eines Fachs, ohne die Formel für Pyramiden zu benutzen. Zeige daran, was der Faktor $\\frac13$ in dieser Formel bedeutet. Wie viel fasst eine schiefe Pyramide, deren Grundfläche und Höhe so groß sind wie bei einem Fach?\n\n**C.** Ein Kegel und ein Zylinder haben den gleichen Grundkreis und die gleiche Höhe. Ivo schaut beide genau von der Seite an und sagt: „Ich sehe ein Dreieck und ein Rechteck. Das Dreieck ist halb so groß. Also passt in den Kegel halb so viel Sand wie in den Zylinder.“ Beurteile das. Erkläre mit der Formel für Pyramiden, welche Formel für einen Kegel mit Radius $r$ und Höhe $h$ gilt. Beschreibe dabei, wie der Kegel als Grenzfall von Pyramiden entsteht.\n\n**D.** Ein anderer Zylinder hat $10\\,\\mathrm{cm}$ Durchmesser und ist $9\\,\\mathrm{cm}$ hoch. Wie viele Kubikzentimeter Sand fasst er? Rechne mit $\\pi\\approx3{,}14$. Ein Kegel mit gleichem Grundkreis soll genauso viel fassen. Wie hoch muss er sein? Bo baut einen Kegel mit diesem Grundkreis und macht die Mantellinie so lang wie deine berechnete Höhe. Fasst sein Kegel mehr, gleich viel oder weniger? Begründe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "baea3966-5d10-53bf-8193-3fcda7b1e73f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. X und Y**\n\nX hat die Form eines liegenden Prismas (wie ein Zelt). Die Querschnittsfläche ist das Dreieck an der kurzen Seite, und sie ist über die ganze Länge von 15 cm gleich.\n\n- V_X = G · Länge = (½ · 10 cm · 12 cm) · 15 cm = 60 cm² · 15 cm = 900 cm³\n\nY ist eine Pyramide mit rechteckiger Grundfläche:\n\n- V_Y = ⅓ · (15 cm · 10 cm) · 12 cm = ⅓ · 150 cm² · 12 cm = 600 cm³\n\n**In X passt mehr, und zwar 900 − 600 = 300 cm³ = 300 ml.**\n\n**B. Würfel mit sechs Fächern**\n\n- Würfel: V = (12 cm)³ = 1728 cm³\n- Die sechs Fächer sind gleich groß: 1728 : 6 = **288 cm³** pro Fach (die dünnen Scheiben vernachlässige ich).\n\nEin Fach hat G = 144 cm² und h = 6 cm (halbe Kante, vom Mittelpunkt senkrecht zur Fläche). Ein Prisma (Quader) mit derselben Grundfläche und Höhe fasst 144 · 6 = 864 cm³. Es ist 288 : 864 = ⅓. Der Faktor ⅓ bedeutet also: Die Pyramide fasst ein Drittel von dem, was ein Prisma mit gleicher Grundfläche und Höhe fasst. Hier ist das an diesem besonderen Fach gezeigt.\n\nDie schiefe Pyramide mit G = 144 cm² und h = 6 cm fasst auch **288 cm³**. Schneidet man beide Pyramiden in gleicher Höhe parallel zur Grundfläche, sind die Schnittflächen gleich groß, weil sie im gleichen Verhältnis zur Grundfläche verkleinert sind. Nach dem Satz von Cavalieri sind dann auch die Volumina gleich.\n\n**C. Ivo**\n\nIvos Schluss ist falsch. Von der Seite sieht man nur Flächen, aber nicht, wie die Körper in die Tiefe gehen. Der Kegel wird nach oben nicht nur in der Breite schmaler, sondern auch in der Tiefe. Auf halber Höhe ist der Radius halb so groß, die Kreisfläche aber nur noch ein Viertel. Beim Zylinder bleibt sie gleich. Deshalb passt in den Kegel nicht die Hälfte, sondern nur ein Drittel.\n\nGrenzfall: In den Grundkreis lege ich ein regelmäßiges Vieleck mit den Ecken auf dem Kreis und verbinde es mit der Kegelspitze. Für diese Pyramide gilt V = ⅓ · G · h. Bei immer mehr Ecken schmiegt sich das Vieleck immer enger an den Kreis, G nähert sich π·r², und die Pyramide füllt den Kegel immer besser aus. h und ⅓ bleiben gleich. Also:\n\n**V_Kegel = ⅓ · π · r² · h**\n\n**D. Zylinder und Kegel**\n\n- r = 10 cm : 2 = 5 cm\n- Zylinder: V = π·r²·h ≈ 3,14 · 25 cm² · 9 cm = **706,5 cm³**\n- Kegel mit gleichem Grundkreis und Volumen: ⅓ · G · h_K = G · 9 cm, also h_K = 3 · 9 cm = **27 cm**\n\nBos Kegel hat s = 27 cm. Die Mantellinie ist schräg, und h, r und s bilden ein rechtwinkliges Dreieck:\n\n- h = √(27² − 5²) cm = √704 cm ≈ 26,53 cm\n- V ≈ ⅓ · 3,14 · 25 cm² · 26,53 cm ≈ 694,3 cm³\n\n**Bos Kegel fasst weniger** (etwa 12 cm³ weniger), weil seine senkrechte Höhe kleiner als 27 cm ist. Grundfläche und Faktor ⅓ sind ja gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Aus meiner Sicht ist „Sand in hohlen Körpern“ damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** | 3 / 3 | X als Prisma mit dem Dreieck als Grundfläche und Y als Pyramide erkannt: 900 cm³ und 600 cm³, also 300 ml mehr in X. |\n| **B** | 3 / 3 | Das Fach über den Würfel bestimmt (288 cm³) und als ⅓ von $G \\cdot h = 864\\,\\mathrm{cm}^3$ gedeutet. Die schiefe Pyramide stimmt ebenfalls. |\n| **C** | 3 / 3 | Ivo widerlegt, den Grenzfall mit immer mehr Ecken erklärt und die Formel mit $\\pi r^2$ angegeben. |\n| **D** | 3 / 3 | Zylinder 706,5 cm³, Kegelhöhe 27 cm, und Mantellinie und Höhe klar unterschieden. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern damit überein. Bei B hast du die schiefe Pyramide ausführlicher mit Cavalieri begründet. Bei D hast du Bos Volumen (rund 694 cm³) zusätzlich ausgerechnet, obwohl eine Begründung über die kleinere Höhe genügt hätte.\n\nIn dieser Lerneinheit ist wieder **1 Lernkarte fällig**. Danach käme als nächstes Thema **„Kugelvolumen mit Cavalieri herleiten“**, das gut an deine Begründung in B anschließt.\n\nMöchtest du zuerst die Lernkarte wiederholen? Du kannst auch direkt weitermachen oder noch Fragen zur Prüfung stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+      "expectedStateVersion": 95,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5c9feb1-4ad6-534a-a526-7afc4e48e16e",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "baea3966-5d10-53bf-8193-3fcda7b1e73f"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 14.9
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kugelvolumen mit Cavalieri herleiten\n\nDie Werkzeuge hast du schon: Cavalieri, das Kegelvolumen und den Satz des Pythagoras. Damit kommst du zum Volumen der Kugel, ohne die Formel dafür vorauszusetzen. Die Idee ist, die Kugel mit einem Körper zu vergleichen, den du berechnen kannst.\n\n**Die Steinkugel auf dem Torpfosten**\n\nAuf einem Torpfosten soll eine Steinkugel mit $9\\,\\mathrm{cm}$ Radius liegen. Die Steinmetzin kennt nur die Formeln für Zylinder und Kegel. Ihr Vergleichskörper ist ein Zylinder mit $9\\,\\mathrm{cm}$ Radius und $18\\,\\mathrm{cm}$ Höhe. Aus ihm sind zwei Kegel entfernt, mit den Grundkreisen oben und unten und den Spitzen in der Mitte.\n\n1. Beide Körper werden $5\\,\\mathrm{cm}$ über der Mitte waagerecht geschnitten. Bestimme beide Schnittflächen.\n2. Begründe, dass die Schnittflächen auch in jedem anderen Abstand $z$ von der Mitte gleich groß sind.\n3. Berechne aus Zylinder und Kegeln das Volumen der Kugel.\n\nDu darfst gern laut denken oder eine Skizze machen. Wenn du zuerst eine Erklärung zu einem der Schritte möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6c122f0e-8017-4ec1-91d6-0d7a1c75f8c9"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "baea3966-5d10-53bf-8193-3fcda7b1e73f",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

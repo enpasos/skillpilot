@@ -1,0 +1,869 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "65ad575e-449f-5d65-a9f1-4a9a2b323360",
+ "label": "relative-frequency-and-probability",
+ "title": "Relative Häufigkeit und Wahrscheinlichkeit",
+ "taskId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+ "contentSha256": "sha256:1452c512b5c06bc4b4d6b2b0fcf611f75e76382a3720c172382d1173f501006f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 161,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/autopilot/walk-autopilot-transcript-161.json",
+   "finalSha256": "sha256:ef6ae8c292f051a457b22c98c4ec4589614c03a6d49b79d35908fa84df11772d",
+   "sha256": "sha256:72f3fde67e16ccd65fe45c6fa9685c961427a26a5dd5f9949158a1d980cdf614",
+   "bytes": 458235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 119,
+   "firstGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+   "chosenBy": "backend",
+   "startedInTurn": 118
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+     "completed": true,
+     "turn": 121,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+     "completed": true,
+     "turn": 125,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5a2371fd-74ce-5013-932e-35d3713aeaf7",
+     "completed": true,
+     "turn": 127,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 122,
+   "conversation": 17,
+   "stoppedAtGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 123,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:37296f7251eaed131afbe45a1dc25fc4bd505653b668f8039f7a16da07574c0e",
+    "rubricRevision": "sha256:6139c99743c95ba3dd7af0c2117c2c3f543ce6b6981aa565601f2cacf205f85c",
+    "fingerprint": "sha256:45c1ace1999f6baae13aba96e75a4527d55c2e8661189bb4611412c93633654f",
+    "passedAt": "2026-12-26T08:39:02.612023Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 128,
+   "taskCoverage": 1,
+   "handedInTurn": 129,
+   "evaluatedInTurn": 129,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 129,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 129,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:37296f7251eaed131afbe45a1dc25fc4bd505653b668f8039f7a16da07574c0e",
+    "rubricRevision": "sha256:6139c99743c95ba3dd7af0c2117c2c3f543ce6b6981aa565601f2cacf205f85c",
+    "fingerprint": "sha256:45c1ace1999f6baae13aba96e75a4527d55c2e8661189bb4611412c93633654f",
+    "passedAt": "2026-12-26T08:39:02.612023Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+   "toTitle": "Quadratische Terme mit binomischen Formeln umformen",
+   "to": {
+    "block": "expanding-and-factorising-with-binomial-identities",
+    "unitId": "c8955f30-347f-56e6-a3c4-a2fc2f3f1184"
+   },
+   "turn": 129,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 118,
+   "goalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 121,
+   "goalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 125,
+   "goalId": "5a2371fd-74ce-5013-932e-35d3713aeaf7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 127,
+   "goalId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 129,
+   "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:37:07.763Z",
+   "endedAt": "2026-12-26T08:37:43.167Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:37:43.814Z",
+   "endedAt": "2026-12-26T08:39:07.395Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c": "Empirische und theoretische Wahrscheinlichkeit unterscheiden",
+  "b7cc2fc4-c695-5a97-93b0-3a619c632ca8": "Das empirische Gesetz der großen Zahlen erläutern",
+  "5a2371fd-74ce-5013-932e-35d3713aeaf7": "Laplace-Wahrscheinlichkeiten mit relativen Häufigkeiten vergleichen",
+  "d4aa5825-75cd-5752-b9f6-2f2d90392747": "Gold am Glücksrad",
+  "e322310f-f33a-485d-bc23-2412a6b8fa12": "Quadratische Terme mit binomischen Formeln umformen",
+  "fe001119-64cc-5e25-9839-ccd29db08999": "Erst drehen, dann ziehen"
+ },
+ "cost": {
+  "coachUsd": 0.4788,
+  "learnerUsd": 0.0887,
+  "totalUsd": 0.5675
+ },
+ "startedAt": "2026-12-26T08:37:07.763Z",
+ "finishedAt": "2026-12-26T08:39:07.395Z",
+ "transcript": [
+  {
+   "index": 118,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Baumdiagramm** (B/G = Topf nach Blau/Gelb, Gew = Gewinn, N = Niete)\n\n```\nStart\n├── Blau (1/5) → Topf B\n│    ├── Gew (3/4)   → 3/20\n│    └── N   (1/4)   → 1/20\n└── Gelb (4/5) → Topf G\n     ├── Gew (1/4)   → 4/20\n     └── N   (3/4)   → 12/20\n```\n\n„Erst Blau, dann Gewinn“: 1/5 · 3/4 = **3/20**\n\nBlau kommt in 1/5 aller Runden vor. Von diesen Runden gewinnt man in 3/4 der Fälle. 3/4 von 1/5 sind 3/20, deshalb multipliziere ich.\n\nProbe: 3/20 + 1/20 + 4/20 + 12/20 = 20/20 = 1.\n\n**B. Amir**\n\nAmir hat nicht recht. Man darf die Lose nicht zusammenzählen, weil man nicht aus einem gemeinsamen Topf zieht. Die Töpfe kommen verschieden oft dran: Topf B mit den vielen Gewinnen nur in 1/5 der Runden, Topf G mit den wenigen Gewinnen in 4/5 der Runden.\n\nGewinnen kann man auf zwei Wegen, die sich ausschließen, also addiere ich:\n1/5 · 3/4 + 4/5 · 1/4 = 3/20 + 4/20 = **7/20**\n\nDas sind 35 % und nicht 50 %.\n\n**C. Neuer Topf G**\n\ng ist die Anzahl der Gewinne unter den 8 Losen.\n\n- 3/20 + 4/5 · g/8 = 9/20\n- 4/5 · g/8 = 6/20\n- 4g/40 = g/10 = 3/10\n- g = 3\n\nEs müssen **3 Gewinne** sein (und damit 5 Nieten).\n\nProbe: 3/20 + 4/5 · 3/8 = 3/20 + 12/40 = 3/20 + 6/20 = 9/20. Passt.\n\n**D. Nachbarstand**\n\nRot hat bei jeder Drehung 2/7, nicht Rot 5/7.\n\n- 25/49 = 5/7 · 5/7 ist die Wahrscheinlichkeit für „zweimal nicht Rot“, also gar kein Rot.\n- Die 1 steht für alle möglichen Ausgänge zusammen, also das sichere Ereignis (alle vier Pfade addiert).\n- 24/49 gehört zum Gegenereignis von „gar kein Rot“, also **„mindestens einmal Rot“**.\n\nProbe über die Pfade: rr + rn + nr = 4/49 + 10/49 + 10/49 = 24/49 (n = nicht Rot). Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung hast du „Erst drehen, dann ziehen“ gemeistert, und es ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---:|---|\n| **A** | 3 / 3 | Alle Äste stimmen, auf der zweiten Stufe je nach Topf verschieden. 3/20 hast du als „3/4 von 1/5“ erklärt. |\n| **B** | 3 / 3 | Du hast Amir widersprochen, seinen Fehler benannt (die Töpfe kommen verschieden oft dran) und 7/20 aus beiden Pfaden berechnet. |\n| **C** | 3 / 3 | Du hast vom Ziel 9/20 den Anteil über Blau abgezogen und 3 Gewinne bestimmt, mit passender Probe. |\n| **D** | 3 / 3 | Du hast „mindestens einmal Rot“ erkannt und erklärt, wofür 25/49 und die 1 stehen. |\n\n**Zur Musterlösung:** Sie geht denselben Weg wie du. Bei C gibt es dort eine hübsche Abkürzung: Jeder Gewinn unter den acht Losen bringt 4/5 · 1/8 = 1/10. Für die fehlenden 3/10 braucht man also genau drei.\n\nAls Nächstes käme **„Empirische und theoretische Wahrscheinlichkeit unterscheiden“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+      "expectedStateVersion": 68,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe001119-64cc-5e25-9839-ccd29db08999",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Empirische und theoretische Wahrscheinlichkeit unterscheiden\n\nRelative Häufigkeiten und Laplace-Experimente kennst du schon. Jetzt geht es darum, was man macht, wenn beide verschiedene Zahlen liefern.\n\n**Die Situation:** Ida hat für ein Spiel einen Würfel aus Pappe gebastelt. An einer Seite sitzt die Klebekante. Sie fragt sich, wie wahrscheinlich eine Sechs ist.\n\n- Tom sagt: „Ein Würfel hat sechs Seiten, also $\\frac{1}{6} \\approx 0{,}17$.“\n- Ida hat $200$-mal gewürfelt und $52$ Sechsen gezählt. Sie sagt: „$\\frac{52}{200} = 0{,}26$.“\n\n**Was meinst du:** Hat einer von beiden falsch gerechnet? Und welcher Zahl würdest du bei diesem Würfel eher trauen, und warum?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung der beiden Begriffe möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e322310f-f33a-485d-bc23-2412a6b8fa12"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, keiner hat falsch gerechnet: Tom hat überlegt, was bei einem perfekten Würfel zu erwarten ist, und Ida hat gezählt, was wirklich passiert ist. Bei diesem Pappwürfel würde ich eher Idas 0,26 trauen, weil die Klebekante ihn schwerer auf einer Seite macht und dann nicht alle sechs Seiten gleich wahrscheinlich sind, auch wenn 200 Würfe nicht ganz genau sind.",
+   "coach": [
+    "Ja, genau. Keiner hat sich verrechnet: Tom sagt, was unter der Annahme eines fairen Würfels gilt, und Ida, was mit *ihrem* Würfel tatsächlich passiert ist. Auch deine Abwägung passt: Die Klebekante macht Toms Annahme fraglich, und 200 Würfe liefern eine brauchbare, wenn auch nicht exakte Schätzung.\n\nDie Fachbegriffe dazu: Toms $\\frac{1}{6}$ heißt **theoretische** Wahrscheinlichkeit (aus einem Modell), Idas $0{,}26$ **empirische** Wahrscheinlichkeit (aus Versuchen geschätzt).\n\n**Jetzt eine neue Situation.** Nach einem Spieleabend hängen drei Aussagen an der Wand:\n\n| Nr. | Aussage |\n|---:|---|\n| 1 | In der Trommel liegen $50$ gleiche Lose, darunter $10$ Gewinne. Man gewinnt mit der Wahrscheinlichkeit $0{,}2$. |\n| 2 | Bei $50$ Zügen gab es $13$ Gewinne. Man gewinnt mit der Wahrscheinlichkeit $0{,}26$. |\n| 3 | Ein Kronkorken fiel bei $500$ Würfen $310$-mal auf die glatte Seite. Das passiert mit der Wahrscheinlichkeit $0{,}62$. |\n\nJedes Los wurde nach dem Zug zurückgelegt.\n\n**a)** Welche Aussagen nennen eine theoretische, welche eine empirische Wahrscheinlichkeit? Woran erkennst du das?\n\n**b)** Mert sagt: „Aussage 1 und Aussage 2 widersprechen sich, eine muss falsch sein.“ Was antwortest du ihm?\n\n**c)** Am nächsten Abend soll mit derselben Trommel $500$-mal gezogen werden. Mit welcher der beiden Zahlen planst du die Preise? Begründe. Wie viele Gewinne erwartest du ungefähr?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Aussage 1 nennt eine **theoretische** Wahrscheinlichkeit: Man kennt den Inhalt der Trommel, alle 50 Lose sind gleich, also rechnet man 10/50 = 0,2, ohne ein einziges Mal zu ziehen.\n\nAussagen 2 und 3 nennen **empirische** Wahrscheinlichkeiten, weil sie aus Versuchen stammen: 13/50 = 0,26 und 310/500 = 0,62. Beim Kronkorken kann man auch gar nicht theoretisch rechnen, weil die beiden Seiten verschieden geformt und deshalb nicht gleich wahrscheinlich sind.\n\n**b)** Mert, die widersprechen sich nicht. 0,2 sagt, was man auf lange Sicht erwartet, und 0,26 sagt, was bei diesen 50 Zügen passiert ist. Erwartet wären 50 · 0,2 = 10 Gewinne gewesen, es waren 13. Bei so wenigen Zügen kann so eine Abweichung durch Zufall leicht vorkommen.\n\n**c)** Ich plane mit **0,2**. Die Trommel ist bekannt und die Lose sind gleich und werden zurückgelegt, da gibt es keinen Grund, an dem Modell zu zweifeln. Die 0,26 kommt nur aus 50 Zügen und schwankt stark. Beim Würfel war das anders, weil dort die Annahme „fair“ fraglich war.\n\nErwartete Gewinne: 500 · 0,2 = **100**, also ungefähr 100 Preise (ich würde ein paar mehr als Reserve besorgen, weil es nicht genau 100 sein müssen).",
+   "coach": [
+    "Richtig gelöst, in allen drei Teilen. **„Empirische und theoretische Wahrscheinlichkeit unterscheiden“ hast du damit nach meiner Einschätzung gemeistert, und das ist gespeichert.**\n\n- **a)** Du hast alle drei Aussagen richtig zugeordnet und mit „bekanntes Modell“ oder „gezählte Versuche“ begründet. Stark ist auch dein Hinweis, dass man beim Kronkorken die beiden Seiten nicht als gleich wahrscheinlich annehmen darf.\n- **b)** Du hast klar erklärt, dass beide Zahlen Verschiedenes sagen und 13 statt 10 Gewinne durch Zufall gut möglich sind.\n- **c)** 0,2 und etwa 100 Gewinne stimmen. Du hast auch richtig erkannt, warum du hier dem Modell traust, beim Pappwürfel aber eher den Daten. Die Reserve ist eine gute Idee: Abweichungen um etwa 10 Gewinne wären nichts Ungewöhnliches.\n\nAls Nächstes käme **„Das empirische Gesetz der großen Zahlen erläutern“**. Dabei geht es darum, was mit der relativen Häufigkeit passiert, wenn man immer mehr Versuche macht.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein heutiges Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das empirische Gesetz der großen Zahlen erläutern\n\nEs geht um die Frage: Was passiert mit dem Anteil von Kopf, wenn man eine Münze immer öfter wirft?\n\nEin Computer hat den Wurf einer fairen Münze nachgespielt (**simuliert**). Jede Zeile zählt alle Würfe seit dem Anfang.\n\n| Würfe | Kopf | Anteil Kopf |\n|---:|---:|---:|\n| 10 | 7 | 0,7 |\n| 100 | 53 | 0,53 |\n| 1 000 | 518 | 0,518 |\n| 10 000 | 5 050 | 0,505 |\n\n**Deine erste Idee:**\n1. Was fällt dir am Anteil auf?\n2. Nach den ersten 10 Würfen gab es viel Kopf. Muss danach öfter Zahl kommen, damit es sich ausgleicht? Warum oder warum nicht?\n\nDu darfst einfach vermuten. Wenn du lieber zuerst eine Erklärung möchtest, sag es. Und falls du an diesem Thema schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e322310f-f33a-485d-bc23-2412a6b8fa12"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Anteil Kopf geht immer näher an 0,5 heran: 0,7, dann 0,53, 0,518 und 0,505.\n2. Ich vermute nein, weil die Münze sich nicht merkt, was vorher kam, also bleibt die Chance für Zahl bei 0,5. Die ersten 7 Kopf fallen bei vielen Würfen einfach nicht mehr so ins Gewicht, aber ganz sicher bin ich mir da nicht.",
+   "coach": [
+    "Deine Vermutung stimmt, und deine Begründung ist gut: Die Münze hat kein Gedächtnis, und die ersten 7 Kopf fallen unter vielen Würfen immer weniger ins Gewicht. Du hast das selbst so erklärt, da darfst du dir ruhig trauen.\n\nJetzt kannst du es an einem neuen Fall mit Zahlen prüfen.\n\n**Rote Kugeln aus der Trommel**\n\nIn einer Trommel sind drei von zehn Kugeln rot. Ein Computer simuliert: eine Kugel ziehen, Farbe notieren, zurücklegen. Jede Zeile zählt alle Züge seit dem Anfang.\n\n| Züge | Rot | nach dem Modell erwartet |\n|---:|---:|---:|\n| 20 | 10 | 6 |\n| 200 | 71 | 60 |\n| 2 000 | 615 | 600 |\n\n**a)** Berechne für jede Zeile den Anteil Rot. Wie entwickelt sich der Anteil? Wie entwickelt sich der Unterschied zur erwarteten Anzahl?\n\n**b)** Ava sagt: „Nach 20 Zügen gab es zu viel Rot. Danach muss Rot seltener als erwartet gekommen sein, sonst wäre der Anteil nicht gesunken.“ Prüfe das an den Zügen nach dem zwanzigsten bis zum zweihundertsten.\n\n**c)** Ist sicher, dass in jeder neuen Reihe der Anteil nach 200 Zügen näher an 0,3 liegt als nach 20 Zügen?\n\nBegründe jeweils kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Anteil = Rot : Züge\n- 10 : 20 = 0,5\n- 71 : 200 = 0,355\n- 615 : 2 000 = 0,3075\n\nDer Anteil geht immer näher an 0,3 heran.\n\nUnterschied zur erwarteten Anzahl:\n- 10 − 6 = 4\n- 71 − 60 = 11\n- 615 − 600 = 15\n\nDer Unterschied wird also größer, obwohl der Anteil näher an 0,3 kommt. Das geht, weil 15 bei 2 000 Zügen viel weniger ausmacht (15 : 2 000 = 0,0075) als 4 bei 20 Zügen (4 : 20 = 0,2).\n\n**b)** Vom 21. bis zum 200. Zug sind es 180 Züge.\nRot: 71 − 10 = 61\nErwartet: 0,3 · 180 = 54\n\nAva hat nicht recht, denn Rot kam sogar öfter als erwartet. Der Anteil in diesem Abschnitt ist 61 : 180 ≈ 0,339. Das ist mehr als 0,3, aber weniger als 0,5, deshalb sinkt der Gesamtanteil trotzdem.\n\nProbe: 10 + 61 = 71 ✓\n\n**c)** Nein, sicher ist das nicht, weil alles Zufall ist. Es könnte zum Beispiel sein, dass nach 20 Zügen genau 6 rot sind (Anteil 0,3) und nach 200 Zügen 65 rot (Anteil 0,325). Dann wäre der Anteil nach 20 Zügen näher dran. Bei vielen Zügen ist es nur *wahrscheinlicher*, dass der Anteil nahe bei 0,3 liegt.",
+   "coach": [
+    "Alles richtig, du hast das Lernziel **„Das empirische Gesetz der großen Zahlen erläutern“** gemeistert, und es ist gespeichert.\n\n- **a)** Deine Anteile und Unterschiede stimmen. Du hast auch gut erklärt, warum der Unterschied wachsen kann, während sich der Anteil 0,3 nähert.\n- **b)** Du hast Ava mit 61 statt erwarteten 54 roten Kugeln sauber widerlegt. Der Anteil sinkt, weil der spätere Abschnitt mit 0,339 unter dem bisherigen Anteil von 0,5 liegt. Ausgeglichen wird dabei nichts.\n- **c)** Richtig, sicher ist es nicht, und dein Gegenbeispiel zeigt das genau.\n\nAls Nächstes käme **„Laplace-Wahrscheinlichkeiten mit relativen Häufigkeiten vergleichen“**. Wollen wir damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7cc2fc4-c695-5a97-93b0-3a619c632ca8",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a2371fd-74ce-5013-932e-35d3713aeaf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a2371fd-74ce-5013-932e-35d3713aeaf7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Laplace-Wahrscheinlichkeiten mit relativen Häufigkeiten vergleichen\n\nJetzt vergleichst du, was man nach der Rechnung erwartet, mit dem, was beim Werfen tatsächlich herauskommt. Bei einer **Laplace-Wahrscheinlichkeit** sind alle Ergebnisse gleich wahrscheinlich, und du rechnest: günstige Ergebnisse geteilt durch alle Ergebnisse.\n\nProbier es gleich selbst. Wenn du lieber zuerst ein Beispiel sehen möchtest, sag es.\n\n**Zweimal Kopf**\n\nZwei Münzen werden immer zusammen geworfen. Zeigen beide Kopf, ist das ein Treffer.\n\n| Wer? | Würfe | Treffer |\n|---|---:|---:|\n| Tischgruppe | 24 | 9 |\n| ganze Schule | 2 400 | 624 |\n\n**a)** Nimm an, dass beide Münzen fair sind. Bestimme die Laplace-Wahrscheinlichkeit für einen Treffer. Zeige die gleich wahrscheinlichen Ergebnisse.\n\n**b)** Vergleiche die beiden relativen Häufigkeiten mit ihr. Wie viele Treffer wären jeweils zu erwarten?\n\n**c)** Timo aus der Tischgruppe sagt: „Bei uns kam es viel zu oft. Unsere Münzen sind nicht fair.“ Was antwortest du?\n\n**d)** Was würdest du vermuten, wenn auch die ganze Schule den Anteil 0,375 gehabt hätte?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a2371fd-74ce-5013-932e-35d3713aeaf7",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a2371fd-74ce-5013-932e-35d3713aeaf7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Jede Münze zeigt Kopf (K) oder Zahl (Z). Bei zwei Münzen gibt es vier gleich wahrscheinliche Ergebnisse: KK, KZ, ZK, ZZ.\nGünstig ist nur KK, also P(Treffer) = 1 : 4 = 0,25.\n\n**b)**\n- Tischgruppe: 9 : 24 = 0,375. Erwartet wären 0,25 · 24 = 6 Treffer, es sind 3 mehr.\n- Ganze Schule: 624 : 2 400 = 0,26. Erwartet wären 0,25 · 2 400 = 600 Treffer, es sind 24 mehr.\n\nDie Schule liegt viel näher an 0,25 (Abstand 0,01) als die Tischgruppe (Abstand 0,125), obwohl der Unterschied in der Anzahl größer ist.\n\n**c)** Timo, das kann man aus 24 Würfen nicht schließen. Es sind nur 3 Treffer mehr als erwartet, und bei so wenigen Würfen schwankt der Anteil stark. Das kann auch mit fairen Münzen leicht Zufall sein. Beweisen, dass die Münzen fair sind, kann man damit aber auch nicht.\n\n**d)** Dann wären es 0,375 · 2 400 = 900 Treffer statt etwa 600, also 300 mehr. Bei so vielen Würfen sollte der Anteil nahe bei 0,25 liegen. Ich würde deshalb vermuten, dass etwas am Modell nicht stimmt, zum Beispiel dass die Münzen nicht fair sind oder dass nicht richtig geworfen oder gezählt wurde. Ganz sicher wäre das nicht, aber reiner Zufall wäre sehr unwahrscheinlich.",
+   "coach": [
+    "Alles richtig, du hast **„Laplace-Wahrscheinlichkeiten mit relativen Häufigkeiten vergleichen“** gemeistert, und es ist gespeichert.\n\n- **a)** Du hast alle vier gleich wahrscheinlichen Ergebnisse aufgeschrieben, auch KZ und ZK getrennt, und damit 0,25 bestimmt.\n- **b)** Anteile und erwartete Anzahlen stimmen.\n- **c)** und **d)** Du beurteilst den Anteil 0,375 je nach Versuchszahl verschieden: bei 24 Würfen kann das gut Zufall sein, bei 2 400 kaum. Genau darauf kommt es an. Gut ist auch, dass du in beiden Fällen nichts als sicher bewiesen darstellst.\n\nAls Nächstes käme die Prüfungsaufgabe **„Gold am Glücksrad“** (12 Punkte). Du bearbeitest sie allein, ohne Hilfen, und gibst alles auf einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a2371fd-74ce-5013-932e-35d3713aeaf7",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a2371fd-74ce-5013-932e-35d3713aeaf7",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gold am Glücksrad\n\nDas ist eine Prüfungsaufgabe mit **12 Punkten**. Bearbeite alle Teile allein und gib sie auf einmal ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAuf einem Fest steht ein Glücksrad mit fünf gleich großen Feldern, eines ist golden. Vor dem Fest schreibt Nora auf: „Gold kommt mit der Wahrscheinlichkeit 0,2.“ Nach 40 Drehungen war 12-mal Gold, und Tarek schreibt: „Gold kommt mit der Wahrscheinlichkeit 0,3.“\n\n**A.** Worauf stützt sich Noras Zahl, worauf Tareks Zahl? Welche ist theoretisch, welche empirisch? Muss eine von beiden falsch sein? Begründe.\n\n**B.** Das Rad ist sorgfältig gebaut. Zoe sagt: „Gold kam 12-mal statt 8-mal. In den nächsten 40 Drehungen kommt Gold deshalb nur ungefähr 4-mal, damit es wieder passt.“ Was antwortest du? Begründe. Wie oft erwartest du Gold in den nächsten 40 Drehungen, und welcher Anteil ergibt sich dann ungefähr für alle 80?\n\n**C.** Hinter einem Vorhang steht ein Rad mit acht gleich großen Feldern. Einige sind golden. Du erfährst nur, wie oft Gold seit der ersten Drehung kam:\n\n| Drehungen | Gold |\n|---:|---:|\n| 20 | 11 |\n| 100 | 44 |\n| 2 000 | 752 |\n\nWie viele Felder sind vermutlich golden? Begründe. Kannst du ganz sicher sein?\n\n**D.** Zwei weitere Räder haben je fünf gleich große Felder, eines ist golden. In 20 Drehungen zeigt Rad I 7-mal Gold. In 2 000 Drehungen zeigt Rad II es 500-mal. Kolja sagt: „Eher läuft Rad I unfair, denn dort ist der Anteil weiter von 0,2 weg als bei Rad II.“ Welches Rad würdest du überprüfen lassen? Begründe mit Zahlen zu beiden Rädern.\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Noras Zahl 0,2** stützt sich auf den Bau des Rads: 5 gleich große Felder, 1 davon golden, also 1 : 5 = 0,2. Sie ist **theoretisch** (Laplace) und stand schon vor dem ersten Drehen fest.\n- **Tareks Zahl 0,3** stützt sich auf die Drehungen: 12 : 40 = 0,3. Sie ist **empirisch** (relative Häufigkeit).\n- Es muss keine falsch *gerechnet* oder unsinnig sein. 0,2 gilt, wenn alle Felder gleich wahrscheinlich sind. 0,3 ist nur ein Schätzwert aus 40 Drehungen, und bei so wenigen kann der Anteil durch Zufall deutlich abweichen. Die wahre Wahrscheinlichkeit des Rads ist aber nur *eine* Zahl, also können nicht beide genau sie sein.\n\n**B.**\nZoe, das stimmt nicht. Das Rad hat kein Gedächtnis, also bleibt bei jeder Drehung die Wahrscheinlichkeit für Gold 0,2. Es muss nichts ausgeglichen werden.\n- Erwartet in den nächsten 40 Drehungen: 0,2 · 40 = **8-mal Gold**\n- Alle 80 Drehungen: 12 + 8 = 20, und 20 : 80 = **0,25**\n\nDer Anteil rückt also von 0,3 näher an 0,2, obwohl der Überschuss von 4 Treffern bleibt. Das sind nur erwartete Werte, es kann auch anders kommen.\n\n**C.**\nAnteile:\n- 11 : 20 = 0,55\n- 44 : 100 = 0,44\n- 752 : 2 000 = 0,376\n\nBei 8 Feldern sind nur die Wahrscheinlichkeiten Anzahl : 8 möglich: 2/8 = 0,25, 3/8 = 0,375, 4/8 = 0,5. Am nächsten an 0,376 liegt 0,375, also vermutlich **3 goldene Felder**. Ich nehme die letzte Zeile, weil sie die meisten Drehungen hat und dort der Anteil am verlässlichsten ist.\n\nGanz sicher kann ich nicht sein, weil alles Zufall ist. Auch mit 2 oder 4 goldenen Feldern könnte so ein Ergebnis vorkommen, das wäre aber sehr unwahrscheinlich.\n\n**D.**\n| | Anteil | Abstand zu 0,2 | erwartet | bekommen | Unterschied |\n|---|---|---|---|---|---|\n| Rad I | 7 : 20 = 0,35 | 0,15 | 0,2 · 20 = 4 | 7 | 3 |\n| Rad II | 500 : 2 000 = 0,25 | 0,05 | 0,2 · 2 000 = 400 | 500 | 100 |\n\nIch würde **Rad II** überprüfen lassen. Kolja schaut nur auf den Abstand und nicht auf die Anzahl der Drehungen. Bei 20 Drehungen schwankt der Anteil stark, und 3 Treffer mehr können leicht Zufall sein. Bei 2 000 Drehungen sollte der Anteil schon nahe bei 0,2 liegen, und 100 Treffer mehr sind durch Zufall sehr unwahrscheinlich. Bewiesen ist damit nicht, dass Rad II unfair ist, und auch nicht, dass Rad I fair ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Gold am Glücksrad“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast | Musterlösung |\n|---|---:|---|---|\n| **A** | 3 / 3 | Bau des Rads → theoretisch, Drehungen → empirisch; du erklärst, warum 0,3 zufällig abweichen kann. | Beide Zahlen sind richtig berechnet; 0,3 ist eine Schätzung aus Daten. |\n| **B** | 3 / 3 | Ausgleich abgelehnt, 8-mal Gold erwartet, Anteil 0,25 für alle 80. | Ebenso: Der Anteil nähert sich 0,2 ganz ohne Ausgleich. |\n| **C** | 3 / 3 | Längste Reihe genutzt, 3 goldene Felder, keine Sicherheit. | 0,376 passt zu 3 : 8 = 0,375. |\n| **D** | 3 / 3 | Rad II gewählt, mit Anteilen und erwarteten Anzahlen und mit Blick auf die Zahl der Drehungen. | Die kleinere Abweichung ist hier die auffälligere. |\n\nIn A hast du genau unterschieden: Beide Zahlen sind sinnvoll, obwohl das Rad nur *eine* wahre Wahrscheinlichkeit hat. Auch in D stark, dass du weder Rad II als sicher unfair noch Rad I als sicher fair bezeichnet hast.\n\nAls Nächstes käme **„Quadratische Terme mit binomischen Formeln umformen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+      "expectedStateVersion": 72,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4aa5825-75cd-5752-b9f6-2f2d90392747",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 10.7
+   }
+  }
+ ]
+}

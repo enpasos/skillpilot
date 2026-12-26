@@ -1,0 +1,1208 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "f1556820-624f-58d8-bf0b-8d1aea43eff7",
+ "label": "where-rational-functions-are-undefined-or-zero",
+ "title": "Definitionslücken und Nullstellen von Bruchfunktionen",
+ "taskId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+ "contentSha256": "sha256:9241b567c4f1d6849ccbf89d3e5e4b6feae7e25625a474699e90f7c135404fba",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendBuild": "ec0c97944fc3f47c4a6d97dc4044e3d7d0b27d04",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:fbe89957d0057c9e424bbcb248b5a7d4b4becd13aaf3b28c027317b3becc0b51"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ff433bef",
+  "focus": "the selected building blocks",
+  "blocks": 12,
+  "sequence": [
+   "linear-inequalities-and-their-solution-sets",
+   "describing-a-journey-with-a-table-a-graph-and-a-formula",
+   "working-with-algebraic-fractions",
+   "where-rational-functions-are-undefined-or-zero",
+   "inverse-proportion-and-hyperbolas",
+   "rearranging-formulae-and-solving-equations-with-fractions",
+   "counting-equally-likely-outcomes",
+   "probabilities-in-tree-diagrams",
+   "relative-frequency-and-probability",
+   "expanding-and-factorising-with-binomial-identities",
+   "compound-interest-on-savings",
+   "interest-rate-payment-and-term-from-account-balances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 161,
+  "conversations": 24,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-blocks-ff433bef/autopilot/walk-autopilot-transcript-161.json",
+   "finalSha256": "sha256:ef6ae8c292f051a457b22c98c4ec4589614c03a6d49b79d35908fa84df11772d",
+   "sha256": "sha256:72f3fde67e16ccd65fe45c6fa9685c961427a26a5dd5f9949158a1d980cdf614",
+   "bytes": 458235,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 75,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 52,
+   "firstGoalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+   "chosenBy": "backend",
+   "startedInTurn": 51
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+     "completed": true,
+     "turn": 54,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+     "completed": true,
+     "turn": 59,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+     "completed": true,
+     "turn": 63,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 55,
+   "conversation": 7,
+   "stoppedAtGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 56,
+   "newLearningSession": true,
+   "resumedAtGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eebba6d2819cb66c49943a1d6ed73f5f4c9eddba057e6ed802a0c0a7361ac905",
+    "rubricRevision": "sha256:4db42b2b4c30f397fcc79a25db2ac131e0d6387c59b11374a12b6315176c8276",
+    "fingerprint": "sha256:c52e422dd4015b19417c2f8819821ac9a12f0894503b6bfd7de98bef81b9b5a1",
+    "passedAt": "2026-12-26T08:26:55.930080Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 65,
+   "taskCoverage": 1,
+   "handedInTurn": 66,
+   "evaluatedInTurn": 66,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 66,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 66,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eebba6d2819cb66c49943a1d6ed73f5f4c9eddba057e6ed802a0c0a7361ac905",
+    "rubricRevision": "sha256:4db42b2b4c30f397fcc79a25db2ac131e0d6387c59b11374a12b6315176c8276",
+    "fingerprint": "sha256:c52e422dd4015b19417c2f8819821ac9a12f0894503b6bfd7de98bef81b9b5a1",
+    "passedAt": "2026-12-26T08:26:55.930080Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+   "toTitle": "Umgekehrt proportionale Größen mit Hyperbeln beschreiben",
+   "to": {
+    "block": "inverse-proportion-and-hyperbolas",
+    "unitId": "86b920dc-38c0-53d6-8458-5b75ed648603"
+   },
+   "turn": 66,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 51,
+   "goalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 65,
+   "goalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 66,
+   "goalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T08:24:18.331Z",
+   "endedAt": "2026-12-26T08:24:52.263Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T08:24:52.876Z",
+   "endedAt": "2026-12-26T08:27:01.151Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "34ba4714-a0ff-4a48-857f-d2481cbe0441": "Definitionsmenge einfacher gebrochen-rationaler Funktionen bestimmen",
+  "647ec09d-68ae-57db-9ca4-aeb2da4218f1": "Formale Schreibweisen situationsgerecht nutzen",
+  "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43": "Achsenschnittpunkte einfacher gebrochen-rationaler Funktionen bestimmen",
+  "692df834-cd1a-5900-a8fa-d31431bc041b": "Wer zahlt den Bus?",
+  "fa72cf74-a31e-402e-90d7-422c118f4a5b": "Umgekehrt proportionale Größen mit Hyperbeln beschreiben",
+  "c2cc22a6-6da2-5779-a877-b2a5555274bf": "Pumpen im Freibad",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.7457,
+  "learnerUsd": 0.0995,
+  "totalUsd": 0.8452
+ },
+ "startedAt": "2026-12-26T08:24:18.331Z",
+ "finishedAt": "2026-12-26T08:27:01.151Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Die Pumpen brauchen 3x und 3x+6 Stunden.\n\n- 1/(3x) + 1/(3x+6)\n- = 1/(3x) + 1/(3(x+2)) (ausgeklammert)\n- = (x+2)/(3x(x+2)) + x/(3x(x+2)) (auf den Hauptnenner 3x(x+2) erweitert)\n- = **(2x+2)/(3x(x+2))** (Zähler addiert)\n\nDer Wert bleibt gleich, weil ich beim Erweitern Zähler und Nenner mit demselben Faktor multipliziere, der nicht 0 ist. Ausklammern und Zusammenfassen sind nur Termumformungen.\n\nNicht definiert ist der Term für **x = 0** und **x = −2**. Im Sachzusammenhang muss außerdem x > 0 sein.\n\nProbe mit x = 2: 1/6 + 1/12 = 1/4, und 6/24 = 1/4 ✓\n\n**B.** Mit x = 5 braucht die erste Pumpe 20 Stunden und die zweite 40 Stunden. Die zweite braucht also **2-mal** so lange und nicht 20-mal.\n\nBens Fehler: Er kürzt das 4x aus einer Summe heraus. Kürzen darf man nur Faktoren, die im ganzen Zähler und im ganzen Nenner stehen.\n\nRichtig: (4x+20)/(4x) = 4(x+5)/(4x) = **(x+5)/x**\n\nProbe mit x = 5: 10/5 = 2 ✓\n\n**C.** Der Anteil pro Stunde ist der gesamte Anteil geteilt durch die Zeit:\n\n- x/(2x+6) : x/4\n- = x/(2x+6) · 4/x\n- = 4/(2x+6) (x gekürzt)\n- = 4/(2(x+3))\n- = **2/(x+3)**\n\nDie verbotene Zahl ist **x = 0**. Das Ergebnis hätte dort den Wert 2/3, aber die Laufzeit x/4 wäre 0, und durch 0 darf man nicht teilen. (Für x = −3 ist schon das Ergebnis selbst nicht definiert.)\n\n**D.** Die erste Pumpe schafft 1/x pro Stunde. Für die zweite ziehe ich das von der Summe ab:\n\n- (3x+4)/(x(x+4)) − 1/x\n- = (3x+4 − (x+4))/(x(x+4))\n- = 2x/(x(x+4))\n- = **2/(x+4)** (x gekürzt)\n\nDas ist der Anteil pro Stunde. Allein braucht sie für das ganze Becken den Kehrwert, also **(x+4)/2 Stunden**.\n\nProbe mit x = 4: zusammen 16/32 = 1/2, die erste 1/4, die zweite 2/8 = 1/4. Das passt, und sie braucht (4+4)/2 = 4 Stunden ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten!** „Pumpen im Freibad“ ist damit gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Richtig auf den Hauptnenner 3x(x+2) gebracht, (2x+2)/(3x(x+2)) erhalten, den gleichen Wert begründet und 0 und −2 ausgeschlossen. |\n| **B** | 3/3 | Ben mit x = 5 widerlegt (2-mal statt 20-mal), das Kürzen aus der Summe erkannt und richtig zu (x+5)/x vereinfacht. |\n| **C** | 3/3 | Anteil durch Zeit geteilt, zu 2/(x+3) gekürzt und x = 0 begründet. |\n| **D** | 3/3 | Den ganzen Zähler x+4 abgezogen, den Anteil 2/(x+4) und die Zeit (x+4)/2 Stunden bestimmt. |\n\n**Zum Vergleich mit der Musterlösung:** Du bist im Wesentlichen denselben Weg gegangen und hast nur andere Probezahlen benutzt. In C ist die Begründung der Knackpunkt: Bei x = 0 hätte 2/(x+3) zwar den Wert 2/3, aber die Pumpe wäre gar nicht gelaufen. Daraus kann man nichts berechnen. Genau das hast du erkannt.\n\nAls Nächstes kommt „Definitionsmenge einfacher gebrochen-rationaler Funktionen bestimmen“. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c2cc22a6-6da2-5779-a877-b2a5555274bf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c2cc22a6-6da2-5779-a877-b2a5555274bf",
+      "expectedStateVersion": 35,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c2cc22a6-6da2-5779-a877-b2a5555274bf",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Definitionsmenge einfacher gebrochen-rationaler Funktionen bestimmen\n\nDie Leitfrage dazu: Welche Zahlen darf man für $x$ einsetzen, wenn $x$ im Nenner steht, und warum nicht alle?\n\nStell dir ein Boot vor, das 12 km flussaufwärts fährt. In ruhigem Wasser schafft es $x$ Kilometer pro Stunde, die Strömung nimmt ihm 3 davon weg. Die Fahrzeit in Stunden ist dann\n\n$$y=\\frac{12}{x-3}$$\n\nBei $x=7$ sind das $12:4=3$ Stunden.\n\n**Was passiert deiner Meinung nach bei $x=3$?** Überlege, was das für das Boot bedeutet und was dabei mit dem Term geschieht. Eine erste Vermutung reicht. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "647ec09d-68ae-57db-9ca4-aeb2da4218f1"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, bei $x=3$ kommt das Boot gar nicht voran, weil die Strömung genau so stark ist wie sein Tempo, es würde also nie ankommen. Im Term steht dann $12:(3-3)=12:0$, und durch null darf man nicht teilen.",
+   "coach": [
+    "Genau richtig. Du hast beides verbunden: Das Boot steht auf der Stelle, und im Term wird der Nenner null. Durch null kann man nicht teilen, denn keine Zahl ergibt mal $0$ wieder $12$.\n\nSo eine verbotene Zahl heißt **Definitionslücke**. Alle erlaubten Zahlen zusammen bilden die **Definitionsmenge**, hier alle rationalen Zahlen außer $3$: $D=\\mathbb{Q}\\setminus\\{3\\}$.\n\nJetzt bist du allein dran, mit einer neuen Situation:\n\n**Beet und Terrasse**\n\nEin Garten ist $x$ Meter lang. An einem Ende bleiben $4\\,\\mathrm m$ für eine Terrasse frei. Auf der übrigen Länge liegt ein rechteckiges Beet mit $18\\,\\mathrm{m}^2$ Flächeninhalt. Länge mal Breite muss $18$ ergeben, also ist das Beet $y=\\frac{18}{x-4}$ Meter breit.\n\n1. Welche Zahl darfst du in den Term nicht einsetzen? Gib die Definitionsmenge an und begründe sie am Term. Was bedeutet diese Zahl für den Garten?\n2. Ben untersucht $y=\\frac{x-7}{3x+15}$ und schließt die $7$ aus. Was sagst du dazu?\n3. Nenne zum Schluss selbst einen Term mit der Definitionslücke $-8$."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beet und Terrasse**\nVerboten ist der Wert, bei dem der Nenner null wird: $x-4=0$, also $x=4$. Dann stünde dort $18:0$, und durch null darf man nicht teilen.\n$D=\\mathbb{Q}\\setminus\\{4\\}$\nFür den Garten heißt das: Ist er nur $4\\,\\mathrm m$ lang, braucht die Terrasse alles. Für das Beet bleibt die Länge $0$, und es kann keine $18\\,\\mathrm m^2$ groß sein. Im Sachzusammenhang sind eigentlich nur Werte $x>4$ sinnvoll, weil die Beetlänge sonst negativ wäre.\n\n**2. Bens Term**\nBen hat auf den Zähler geschaut, aber es kommt auf den Nenner an. Bei $x=7$ ist\n$\\frac{7-7}{3\\cdot 7+15}=\\frac{0}{36}=0$,\ndas ist erlaubt. Verboten ist die Zahl mit $3x+15=0$, also $3x=-15$ und damit $x=-5$.\nProbe: $3\\cdot(-5)+15=0$. Also ist $D=\\mathbb{Q}\\setminus\\{-5\\}$.\n\n**3. Term mit Definitionslücke $-8$**\n$\\frac{1}{x+8}$, denn bei $x=-8$ ist der Nenner $-8+8=0$.",
+   "coach": [
+    "Das war vollständig richtig. **Das Lernziel „Definitionsmenge einfacher gebrochen-rationaler Funktionen bestimmen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **Beet:** Du hast die $4$ mit dem Nenner begründet und im Garten richtig gedeutet. Dass im Sachzusammenhang nur $x>4$ sinnvoll ist, war ein starker Zusatz. $D=\\mathbb{Q}\\setminus\\{4\\}$ beschreibt den Term, $x>4$ den Garten.\n- **Bens Term:** Du hast Zähler und Nenner sauber unterschieden und die Lücke $-5$ gefunden und geprüft.\n- **Rückwärts:** $\\frac{1}{x+8}$ hat die Definitionslücke genau bei $-8$.\n\nVon den Lernkarten dieser Einheit ist gerade eine Karte fällig. Die wäre der nächste Schritt, danach geht es mit „Formale Schreibweisen situationsgerecht nutzen“ weiter. Ist es für dich okay, so weiterzumachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "34ba4714-a0ff-4a48-857f-d2481cbe0441",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Heute hast du das Lernziel zur Definitionsmenge sicher geschafft, und es ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "f1556820-624f-58d8-bf0b-8d1aea43eff7",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 37,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die Lernkarte geübt und bewertet. Es kann weitergehen.",
+   "coach": [
+    "Dein aktives Lernziel: Formale Schreibweisen situationsgerecht nutzen\n\nIn dieser Einheit geht es um Brüche mit Variablen im Nenner. Damit du darüber genau reden kannst, brauchst du die passende Schreibweise: **Menge**, **Intervall** oder **Funktionsnotation**.\n\nEin Beispiel: Ein Rechteck soll den Flächeninhalt $12\\,\\mathrm{cm}^2$ haben. Bei der Breite $x$ (in cm) ist die Höhe dann $\\frac{12}{x}$ (in cm).\n\n**Probier zuerst, wie du Folgendes in Zeichen schreiben würdest:**\n\n1. Das Rechteck darf **jede** Breite von $2$ bis $6$ cm haben, die Grenzen eingeschlossen.\n2. Bei der Breite $5$ cm ist die Höhe $2{,}4$ cm.\n\nSchreib auch kurz dazu, warum du diese Schreibweise gewählt hast. Vermutungen sind völlig in Ordnung. Wenn dir die Zeichen noch neu sind, erkläre ich sie dir erst an Beispielen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. $x \\in [2;\\,6]$: Ich nehme ein Intervall, weil jede Zahl dazwischen erlaubt ist, auch z. B. $3{,}5$, und die eckigen Klammern zeigen, dass $2$ und $6$ dazugehören. Eine Menge $\\{2;3;4;5;6\\}$ wäre nur eine Aufzählung einzelner Werte.\n2. $f(x)=\\frac{12}{x}$, also $f(5)=2{,}4$: Die Funktionsschreibweise zeigt, welche Höhe zu welcher Breite gehört (Probe: $5\\cdot 2{,}4=12$).",
+   "coach": [
+    "Beides stimmt, und gut begründet. Du hast erkannt, dass das Intervall auch alle Zwischenwerte wie $3{,}5$ enthält, und $f(5)=2{,}4$ nennt Eingabe und Wert zusammen.\n\nEine kleine Feinheit: $x\\in[2;\\,6]$ liest man als „$x$ liegt im Intervall“. Das Intervall selbst, also die Menge aller erlaubten Breiten, ist $[2;\\,6]$.\n\nJetzt fehlt noch, dass du selbst **Mengen** passend aufschreibst. Schreib jeweils in Zeichen und erkläre kurz, was damit bezeichnet wird:\n\n1. $18$ Stühle sollen ohne Rest in gleich lange Reihen gestellt werden. Welche Anzahlen von Reihen sind möglich?\n2. Gegeben ist $g(x)=\\dfrac{20}{x-4}$. Welche rationalen Zahlen darf man für $x$ einsetzen?\n3. Was ist der Unterschied zwischen $g$ und $g(9)$?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. $T=\\{1;2;3;6;9;18\\}$: Das ist die Menge aller möglichen Reihenanzahlen, also der Teiler von $18$. Ich zähle sie einzeln auf, weil nur diese Werte gehen. Bei $4$ Reihen wären es z. B. $18:4=4{,}5$ Stühle pro Reihe. Probe über die Paare: $1\\cdot18$, $2\\cdot9$, $3\\cdot6$.\n\n2. $D=\\mathbb{Q}\\setminus\\{4\\}$: Das ist die Definitionsmenge, also alle rationalen Zahlen außer $4$. Bei $x=4$ wäre der Nenner $4-4=0$, und durch null darf man nicht teilen.\n\n3. $g$ ist die ganze Funktion, also die Zuordnung, die jedem $x\\in D$ den Wert $\\frac{20}{x-4}$ zuordnet. $g(9)$ ist nur eine einzelne Zahl, nämlich der Funktionswert an der Stelle $9$: $g(9)=\\frac{20}{9-4}=\\frac{20}{5}=4$. Probe: $4\\cdot5=20$.",
+   "coach": [
+    "Stark, alle drei Antworten stimmen. In meiner Einschätzung beherrschst du „Formale Schreibweisen situationsgerecht nutzen“, und das ist **gespeichert**.\n\n- **Teilermenge:** Du hast die Werte einzeln aufgezählt und begründet, warum nur diese möglich sind.\n- **Definitionsmenge:** $\\mathbb{Q}\\setminus\\{4\\}$ ist richtig, samt Begründung über den Nenner.\n- **$g$ und $g(9)$:** Du hast die Zuordnung klar von dem einzelnen Funktionswert $4$ unterschieden.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach geht es mit „Achsenschnittpunkte einfacher gebrochen-rationaler Funktionen bestimmen“ weiter.\n\nIst es okay, wenn wir so weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "647ec09d-68ae-57db-9ca4-aeb2da4218f1",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist. Dann geht es mit den Achsenschnittpunkten weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "f1556820-624f-58d8-bf0b-8d1aea43eff7",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 39,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die 2 Lernkarten geübt und bewertet. Es kann weitergehen.",
+   "coach": [
+    "Dein aktives Lernziel: Achsenschnittpunkte einfacher gebrochen-rationaler Funktionen bestimmen\n\nDu kennst schon die Definitionsmenge. Jetzt geht es darum, **wo der Graph einer Bruchfunktion die $x$-Achse und die $y$-Achse trifft**.\n\n**Probier es zuerst selbst** mit dieser Funktion:\n\n$$f(x)=\\frac{x-3}{x+1}$$\n\n1. In welchem Punkt trifft der Graph die $y$-Achse?\n2. In welchem Punkt trifft er die $x$-Achse?\n\nSchreib bei beiden Punkten kurz dazu, wie du darauf kommst und was die $0$ darin bedeutet. Eine Vermutung reicht für den Anfang. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "fa72cf74-a31e-402e-90d7-422c118f4a5b"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **y-Achse:** Auf der y-Achse ist $x=0$. Also setze ich $0$ ein: $f(0)=\\frac{0-3}{0+1}=-3$. Der Punkt ist $S_y(0\\,|\\,-3)$. Die $0$ ist hier die x-Koordinate.\n\n2. **x-Achse:** Auf der x-Achse ist die Höhe $0$, also $f(x)=0$. Ein Bruch ist genau dann $0$, wenn der Zähler $0$ ist und der Nenner nicht: $x-3=0$, also $x=3$. Der Nenner ist dort $3+1=4\\neq0$, das passt. Der Punkt ist $S_x(3\\,|\\,0)$. Die $0$ ist hier die y-Koordinate, also der Funktionswert.\n\nProbe: $f(3)=\\frac{0}{4}=0$. Bei $x=-1$ ist die Funktion nicht definiert, denn dort ist der Nenner $0$.",
+   "coach": [
+    "Beides ist richtig und sauber begründet: $S_y(0\\,|\\,-3)$ und $S_x(3\\,|\\,0)$. Du hast auch geprüft, dass der Nenner bei $x=3$ nicht null ist.\n\n**Jetzt andersherum, vom Graphen aus.** Ein Graph geht durch die Punkte\n$(-4\\,|\\,0)$, $(0\\,|\\,-2)$, $(5\\,|\\,3)$ und $(8\\,|\\,2)$.\nBei $x=2$ hat er eine Definitionslücke, und er trifft jede Achse nur einmal.\n\n1. Welche dieser Punkte sind die Achsenschnittpunkte, und woran erkennst du das?\n2. Gib einen Bruchterm an, der zu diesem Graphen passen kann, und prüfe ihn an einem Punkt, den du dafür noch nicht benutzt hast.\n3. Hat $k(x)=\\dfrac{2x-10}{x-5}$ bei $x=5$ eine Nullstelle? Begründe und sag, wo der Graph von $k$ die Achsen trifft."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Achsenschnittpunkte:**\n- $(-4\\,|\\,0)$ ist der Schnittpunkt mit der x-Achse, weil die y-Koordinate $0$ ist.\n- $(0\\,|\\,-2)$ ist der Schnittpunkt mit der y-Achse, weil die x-Koordinate $0$ ist.\n- $(5\\,|\\,3)$ und $(8\\,|\\,2)$ liegen auf keiner Achse, weil beide Koordinaten nicht $0$ sind.\n\n2. **Bruchterm:** Die Lücke bei $x=2$ passt zum Nenner $x-2$. Die Nullstelle bei $x=-4$ passt zum Zähler $x+4$:\n$$f(x)=\\frac{x+4}{x-2}$$\nFür den y-Achsenabschnitt gilt $f(0)=\\frac{4}{-2}=-2$, das passt.\nProbe an einem noch nicht benutzten Punkt: $f(5)=\\frac{9}{3}=3$ ✓. Auch $f(8)=\\frac{12}{6}=2$ ✓.\n\n3. **$k(x)=\\dfrac{2x-10}{x-5}$:** Nein, bei $x=5$ ist keine Nullstelle. Der Zähler ist dort zwar $0$, aber der Nenner auch. Also ist $k(5)$ gar nicht definiert.\nFür $x\\neq5$ kann ich kürzen: $k(x)=\\frac{2(x-5)}{x-5}=2$.\n- y-Achse: $k(0)=\\frac{-10}{-5}=2$, also $S_y(0\\,|\\,2)$.\n- x-Achse: Der Wert ist immer $2$ und nie $0$, also gibt es keinen Schnittpunkt.\n\nDer Graph ist eine waagerechte Gerade $y=2$ mit einem Loch bei $(5\\,|\\,2)$.",
+   "coach": [
+    "Alle drei Antworten stimmen. In meiner Einschätzung beherrschst du „Achsenschnittpunkte einfacher gebrochen-rationaler Funktionen bestimmen“, und das ist **gespeichert**.\n\n- **Vom Graphen:** Du hast die beiden Achsenpunkte an der jeweiligen Koordinate $0$ erkannt.\n- **Zum Term:** $\\frac{x+4}{x-2}$ passt, und du hast ihn an weiteren Punkten geprüft.\n- **Zähler und Nenner null:** Du hast richtig gesehen, dass bei $x=5$ eine Lücke liegt und keine Nullstelle.\n\nAls Nächstes ist **1 Lernkarte** fällig. Danach kannst du zum Beispiel die Prüfung **„Wer zahlt den Bus?“** zu dieser Einheit schreiben oder mit **„Umgekehrt proportionale Größen mit Hyperbeln beschreiben“** weiterlernen.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder hast du noch Fragen zu den Achsenschnittpunkten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c8b59cb-62c0-5cc7-afd0-7e6e89cbee43",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "692df834-cd1a-5900-a8fa-d31431bc041b"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "f1556820-624f-58d8-bf0b-8d1aea43eff7",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die Lernkarte geübt und bewertet. Es kann weitergehen.",
+   "coach": [
+    "Die Prüfung ist geöffnet, hier kommt die vollständige Aufgabe.\n\nDein aktives Lernziel: Wer zahlt den Bus?\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab. Bei Begründungen genügen Stichworte, du kannst alles als Text abgeben.\n\nEine Klasse mietet einen Bus für $480$ Euro. Ein Verein schenkt ihr $8$ Euro für jede Person im Bus. Sitzen $x$ Personen im Bus und fahren $4$ davon umsonst, zahlen alle anderen je $f(x)=\\dfrac{480-8x}{x-4}$ Euro.\n\n**A.** Gib die Definitionsmenge des Terms an und begründe sie. Nenne auch eine Zahl, die man in den Term einsetzen darf, die für den Bus aber keinen Sinn ergibt. Warum passt sie nicht?\n\n**B.** Tarik schreibt drei Aussagen in Zeichen auf:\n\n| Aussage | Tariks Zeichen |\n|---|---|\n| Es fahren mindestens $10$ und höchstens $50$ Personen mit. | $[10;50]$ |\n| Die Fahrt dauert mindestens $2$ und höchstens $3$ Stunden. | $\\{2;3\\}$ |\n| Bei $32$ Personen im Bus kostet es je zahlende Person $8$ Euro. | $f(8)=32$ |\n\nWas bedeuten Tariks Zeichen wirklich? Verbessere alles, was nicht zur Aussage passt.\n\n**C.** Für eine andere Busfahrt gilt nach demselben Muster $g(x)=\\dfrac{c-10x}{x-d}$ mit festen Zahlen $c$ und $d$. Der Graph von $g$ trifft die $y$-Achse in $(0\\mid-90)$ und hat bei $x=5$ eine Lücke. In welchem Punkt trifft er die $x$-Achse? Zeige, wie du darauf kommst. Was bedeutet dieser Punkt für die Fahrt?\n\n**D.** Nele untersucht $h(x)=\\dfrac{6x-18}{x-3}$. Sie sagt: „Der Graph trifft die $x$-Achse nur in $(3\\mid0)$.“ Hat sie recht? Begründe. Wo trifft der Graph die Achsen wirklich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "692df834-cd1a-5900-a8fa-d31431bc041b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "692df834-cd1a-5900-a8fa-d31431bc041b"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fa72cf74-a31e-402e-90d7-422c118f4a5b"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Definitionsmenge**\n\n$D=\\mathbb{Q}\\setminus\\{4\\}$, denn bei $x=4$ ist der Nenner $x-4=0$, und durch null darf man nicht teilen. Im Sachzusammenhang hieße das: Alle 4 fahren umsonst und niemand zahlt.\n\nEine Zahl, die man einsetzen darf, die aber keinen Sinn ergibt, ist $x=2$:\n$f(2)=\\frac{480-16}{2-4}=\\frac{464}{-2}=-232$.\nSie passt nicht, weil nicht 4 Personen umsonst fahren können, wenn nur 2 im Bus sitzen. Außerdem wäre der Preis negativ.\n\n**B. Tariks Zeichen**\n\n1. $[10;50]$ bedeutet alle Zahlen von $10$ bis $50$, also auch $10{,}5$. Personen gibt es aber nur ganz. Richtig ist die Menge $\\{10;11;12;\\dots;50\\}$.\n2. $\\{2;3\\}$ bedeutet nur genau $2$ oder genau $3$ Stunden. Die Dauer kann aber auch z. B. $2{,}5$ Stunden sein. Richtig ist das Intervall $[2;3]$.\n3. $f(8)=32$ bedeutet: Bei $8$ Personen im Bus zahlt jede zahlende Person $32$ Euro. Eingabe und Wert sind vertauscht. Richtig ist $f(32)=8$.\nProbe: $f(32)=\\frac{480-256}{28}=\\frac{224}{28}=8$ ✓. (Tatsächlich ist $f(8)=\\frac{416}{4}=104$.)\n\n**C. Schnittpunkt mit der x-Achse**\n\n- Die Lücke bei $x=5$ heißt, dass der Nenner dort $0$ ist, also $d=5$.\n- $g(0)=\\frac{c}{-5}=-90$, also $c=450$.\n- Damit ist $g(x)=\\frac{450-10x}{x-5}$.\n- Nullstelle: Zähler $450-10x=0$, also $x=45$. Der Nenner ist dort $40\\neq0$.\n\nDer Punkt ist $(45\\,|\\,0)$.\nBedeutung: Bei $45$ Personen im Bus muss niemand etwas bezahlen ($0$ Euro je zahlende Person), weil das Geschenk $45\\cdot10=450$ Euro den ganzen Buspreis deckt.\n\n**D. Neles Aussage**\n\nNele hat nicht recht. Bei $x=3$ ist der Zähler $0$, aber auch der Nenner. Also ist $h(3)$ nicht definiert, und $(3\\,|\\,0)$ gehört nicht zum Graphen.\n\nFür $x\\neq3$ gilt: $h(x)=\\frac{6(x-3)}{x-3}=6$.\n- x-Achse: Der Wert ist immer $6$ und nie $0$, also gibt es keinen Schnittpunkt.\n- y-Achse: $h(0)=\\frac{-18}{-3}=6$, also $(0\\,|\\,6)$.\n\nDer Graph ist die waagerechte Gerade $y=6$ mit einem Loch bei $(3\\,|\\,6)$.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Einschätzung ist die Prüfung „Wer zahlt den Bus?“ gemeistert, und das Ergebnis ist **gespeichert**.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Definitionsmenge | 3 / 3 | $D=\\mathbb{Q}\\setminus\\{4\\}$ mit Begründung über den Nenner. $x=2$ ist ein passendes Gegenbeispiel: Von 2 Personen können nicht 4 umsonst fahren, und der Preis wäre negativ. |\n| **B** Tariks Zeichen | 3 / 3 | Alle drei Zeilen gedeutet und richtig verbessert: Menge ganzer Zahlen, Intervall $[2;3]$ und $f(32)=8$. |\n| **C** Zweite Busfahrt | 3 / 3 | $d=5$, $c=450$ und $x=45$ richtig hergeleitet. Auch die Deutung stimmt: Bei 45 Personen zahlt niemand etwas. |\n| **D** Neles Aussage | 3 / 3 | Die Lücke bei $x=3$ erkannt. Keine Nullstelle, Schnittpunkt mit der $y$-Achse bei $(0\\mid6)$. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. In A nennt sie andere Beispiele, die ebenfalls möglich sind: $5{,}5$ (halbe Personen gibt es nicht) oder $0$ (leerer Bus mit $-120$ Euro je Person).\n\nAls Nächstes käme **„Umgekehrt proportionale Größen mit Hyperbeln beschreiben“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+      "expectedStateVersion": 44,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "692df834-cd1a-5900-a8fa-d31431bc041b",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fa72cf74-a31e-402e-90d7-422c118f4a5b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 10.7
+   }
+  }
+ ]
+}
