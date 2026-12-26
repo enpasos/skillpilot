@@ -1393,6 +1393,30 @@ async function assertStaticLayoutStylesCancelRunningTransitions(browser: Browser
   }
 }
 
+/** A first visit follows the browser. Only a choice is stored, and from then on it counts. */
+async function assertFirstVisitLanguage(browser: Browser, baseUrl: string) {
+  for (const [locale, first, choice] of [['de-AT', 'de', 'en'], ['en-US', 'en', 'de'], ['fr-FR', 'en', 'de']] as const) {
+    const context = await browser.newContext({ locale, viewport: { width: 1_280, height: 1_000 } })
+    try {
+      const page = await context.newPage()
+      const assertLanguage = async (language: Language, stored: Language | null, message: string) => {
+        assert.equal(normalizeText(await page.getByTestId('public-landing-action-learning').textContent()),
+          expectedByLanguage[language].landingPillLabels[0], `${locale}: ${message}`)
+        await page.waitForFunction((expected) => document.documentElement.lang === expected, language)
+        assert.equal(await page.evaluate(() => localStorage.getItem('skillpilot_lang')), stored, `${locale}: ${message}`)
+      }
+      await page.goto(baseUrl)
+      await assertLanguage(first, null, 'the first visit follows the browser and stores nothing')
+      await page.getByRole('button', { name: choice.toUpperCase(), exact: true }).click()
+      await assertLanguage(choice, choice, 'a choice is stored')
+      await page.reload()
+      await assertLanguage(choice, choice, 'the choice counts on the next visit')
+    } finally {
+      await context.close()
+    }
+  }
+}
+
 const appRoot = fileURLToPath(new URL('../', import.meta.url))
 const oerLogoBytes = readFileSync(new URL('../public/assets/third-party/oer/global-oer-logo.png', import.meta.url))
 assert.deepEqual([...oerLogoBytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], 'the locally hosted logo is an actual PNG')
@@ -1421,6 +1445,7 @@ try {
   const viewportFailures: string[] = []
 
   await assertStaticLayoutStylesCancelRunningTransitions(browser)
+  await assertFirstVisitLanguage(browser, baseUrl)
 
   const touchContext = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
   try {
