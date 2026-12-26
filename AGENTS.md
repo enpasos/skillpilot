@@ -421,6 +421,28 @@ of the first unit by a person. Entries in directories and communities are the
 Product Owner's steps. See
 [the concept](docs/concept/idea-comics.md).
 
+## Product decision of 26 December 2026: Linear Algebra is the entry for visitors from all over the world
+
+SkillPilot introduces itself with its Linear Algebra course, which exists in
+English and German. The German Gymnasium is named as the second offer (#677).
+
+- **README.** One sentence says what SkillPilot does. An excerpt from a real
+  learning session and the public learning map of the course show it.
+- **Language of the website.** A first visit follows the browser: German in a
+  German browser, English in every other one (`LanguageContext`). Only a choice
+  is stored, and it counts from then on. The documentation site follows the
+  same rule.
+- **Quickstart.** The English page leads to the first problem in Linear
+  Algebra, the German one to the first problem at the Gymnasium. Their text,
+  pictures and videos therefore differ on purpose. How the English edition is
+  made stands in `docs/quickstart/video-production.md`.
+- **Honest pictures.** A picture of a learning session says where it comes
+  from: a real session with a test learner, set in our own layout, waiting time
+  cut. The course is "aligned with" MIT 18.06, links to MIT OpenCourseWare and
+  claims no cooperation.
+- **Announcements.** Posts and entries outside the repository need the Product
+  Owner's word each time.
+
 ## Product decision of 12 December 2026: curriculum scope, timing and a coherent learning path
 
 This is a **general directive for every subject and course**. The official
