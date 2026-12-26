@@ -1,0 +1,654 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "Q3-frei",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "lk",
+ "contentSha256": "sha256:f68f33e5c0804d1c4b4d8d47570c601654ecb8f04f7457894a1437324d00c0ec",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback metal-or-plastic: 11.5 of 12 points"
+ ],
+ "from": "Q3",
+ "to": "frei",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b3f256dd4edbe320847481f027fc3776b31d5a72",
+  "backendBuild": "3928e4a51d17fa1975828849c84f981222b6dfe3",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f68f33e5c0804d1c4b4d8d47570c601654ecb8f04f7457894a1437324d00c0ec"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:841b0a8ccbb67458bc3cf465a974fc5173cf171d8e6e29a9524828e542aa2773",
+    "scripts/claude_plugin_e2e.mjs": "sha256:a784246e00d358902c48540e8312ba8ad1a4af662a5224a8eb0a836268fde491",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:fb2ff5e80c26bf8911128079cf0f22839652acfc353e5f13ca85b0adf1fdd14d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 384,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+   "title": "Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen",
+   "turn": 4,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+     "title": "Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen",
+     "savedInTurn": 7
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+     "title": "Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen",
+     "savedInTurn": 7
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+   "title": "Metall oder Kunststoff?",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d978a3420731febf52dc52631a20244e091bef6568250276877daba82605acd9",
+    "rubricRevision": "sha256:3cde6b52c2a707d906dbb4ae7a5547c8bf636f31a3fdde99c9c528684a8bcc7d",
+    "fingerprint": "sha256:f486e4cba9e98c5f301e98211b48536b032f1d19ad89d92756a930ff26e5a9fd",
+    "passedAt": "2026-12-26T19:55:24.006910Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+    "toTitle": "Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen",
+    "to": {
+     "block": "filling-the-places-in-an-atom",
+     "unitId": "8a2b17a1-1a40-5f78-9f44-d88b8eb0a896"
+    },
+    "turn": 4,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-26T19:54:14.749Z",
+   "endedAt": "2026-12-26T19:57:06.224Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e": "Zweihundert Gießkannen",
+  "3bc48951-025c-5144-99b1-924db611a5f9": "Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen",
+  "03b08b91-6809-576a-8cf1-4a131caab4e5": "Qualitative Faraday-Zusammenhänge abrufen",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie"
+ },
+ "cost": {
+  "coachUsd": 0.459,
+  "learnerUsd": 0.1156,
+  "totalUsd": 0.5746
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/chemie-lk-q3-frei/manual/walk-manual-transcript-8.json",
+  "finalSha256": "sha256:4a37f85a99d739bce8e85bd4aefbc15ee75b74a80d6ed0357926492c6e984ecf",
+  "sha256": "sha256:e0bfa89c276fe980243f859970f6f048be99e37f6e5863643221672c23879ac9",
+  "bytes": 54540,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-26T19:54:14.749Z",
+ "finishedAt": "2026-12-26T19:57:06.224Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zweihundert Gießkannen\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib **alle Teile zusammen in einer Abgabe** ab. Hinweise und Rückmeldung bekommst du erst danach.\n\n---\n\n## Zweihundert Gießkannen\n\nAuf einem großen Friedhof stehen an den Wasserstellen Gießkannen für alle bereit, das ganze Jahr im Freien. Die Verwaltung will 200 neue kaufen, jede für 10 L Wasser. Fünfzehn Jahre lang sollen immer 200 brauchbare Kannen da sein. Viele, die dort gießen, sind über siebzig. Zur Wahl stehen verzinkter Stahl und der Kunststoff Polyethylen hoher Dichte, hier kurz PE. Die Kannen werden ohne Pfand ausgegeben. Fall, Firmen und Quellen 1, 3 und 4 sind erfunden. Auch die Lebensdauern und Kettenlängen sind Modellannahmen.\n\n| | Kanne aus Stahl | Kanne aus PE |\n| --- | --- | --- |\n| Masse | 1,2 kg | 0,45 kg |\n| Preis | 32 Euro | 9 Euro |\n\n**Quelle 1.** „Kannen fürs Leben! Unser Stahl kommt auf nur 1,19 kg CO₂-Äquivalente je Kilogramm.“ (Gedruckter Prospekt des Blechwerks, Januar 2026. Weitere Angaben zur Rechnung fehlen.)\n\n**Quelle 2.** Für einen Überschlag nutzt die Verwaltung folgende Werte in CO₂-Äquivalenten je Kilogramm Werkstoff.\n- Der Stahlverband worldsteel nennt für 2024 je Kilogramm Rohstahl 2,60 kg für den Weg über den Hochofen mit Eisenerz und 0,72 kg für den Weg über den Elektroofen mit überwiegend Schrott (Sustainability Indicators Report 2026, S. 5).\n- Für neues PE setzt die Verwaltung 1,90 kg an (KfW, Infoblatt „CO₂-Faktoren“, Juni 2026, Tabelle 5, HDPE).\n\nBehandle die Werte im Modell als vergleichbar bis zum Werkstor. Rechne die angegebene Masse ganz dem jeweiligen Grundwerkstoff zu. Formen, Verzinken, Nutzung und Entsorgung bleiben außerhalb der Rechnung.\n\n**Quelle 3.** „Unser PE hält und hält: 15 Jahre im täglichen Einsatz, und danach werden 98 % eingeschmolzen. Das belegt eine Ökobilanz von 2012 über Getränkekästen im Pfandsystem, bezahlt vom Kastenverband.“ (Kunststoffwerk, Gießkannen aus PE, Internetseite, gelesen im Februar 2026)\n\n**Quelle 4.** „Ab 2009 testeten wir von jedem angebotenen Modell 36 Gießkannen im täglichen Gebrauch im Freien. Die PE-Kannen wurden durch Risse im Mittel nach 5 Jahren undicht. An den Rissen maßen wir im Mittel 2000 Einheiten –CH₂–CH₂– pro Kette, im Neuzustand waren es 6000. Die Stahlkannen waren nach 15 Jahren angerostet, aber alle noch dicht.“ (Hochschulteam, Gießkannen im Dauertest, Fachzeitschrift, Heft 4/2024, bezahlt vom Land)\n\n### A · Stahl oder PE?\n\nDie Lieferung besteht im Modell aus Stahl der beiden Herstellungswege aus Quelle 2. Welcher Massenanteil müsste aus dem Elektroofen kommen, damit das nach Masse gewichtete Mittel die Angabe aus Quelle 1 ergibt? Erkläre den höheren Wert des Hochofenwegs anhand der Reduktion von Fe₂O₃ mit Kohlenstoffmonooxid zu Eisen und Kohlenstoffdioxid. Stelle die Reaktionsgleichung auf.\n\nPrüfe, was Quelle 3 über Lebensdauer und Verwertung der PE-Kannen belegt. Berücksichtige Produkt und Einsatzbedingungen, Alter der Daten und mögliche Interessen des Geldgebers. Welchen Mittelwert für die Nutzungsdauer von PE wählst du im Vergleich mit Quelle 4? Begründe.\n\nWelche Kannen empfiehlst du? Berechne dafür die gesamten CO₂-Äquivalente der Materialien und die Kaufkosten beider Varianten für die fünfzehn Jahre. Nutze Quelle 1 für den Stahl und Quelle 2 für neues PE. Plane für alle PE-Kannen mit der von dir begründeten mittleren Nutzungsdauer, für Stahl mit der beobachteten Mindestdauer aus Quelle 4. Ersetze undichte Kannen sofort zum selben Preis. Bewerte Klima und Kosten zusammen mit einem sozialen Kriterium. Was gibt für dich den Ausschlag? Nenne eine Bedingung, unter der du anders entscheiden würdest.\n\n### B · Einfach einschmelzen?\n\nIn der Sitzung sagt jemand: „Dass Kannen aus PE reißen, ist kein Problem. Man schmilzt sie ein. Beim Abkühlen verbinden sich die gerissenen Ketten wieder, und die neuen Kannen halten so lange wie die ersten. Bei Stahl wird ja aus alten Kannen auch immer wieder guter Stahl.“ Was stimmt daran, was nicht? Was lässt sich über die Haltbarkeit neuer Kannen sagen? Begründe mit den Teilchen beider Werkstoffe und mit den Kettenlängen aus Quelle 4.\n\n---\n\nDu kannst deine Lösung tippen oder als gut lesbares Foto hochladen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 24.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe zu „Zweihundert Gießkannen“**\n\n## A · Stahl oder PE?\n\n**Mischungsanteil Elektroofen (Quelle 1)**\nSei x der Massenanteil aus dem Elektroofen.\n2,60·(1 − x) + 0,72·x = 1,19\n2,60 − 1,88x = 1,19\nx = 1,41 / 1,88 = 0,75\n\nIm Modell müssten also **75 %** des Stahls aus dem Elektroofen kommen.\n\n**Warum der Hochofenweg höher liegt**\nReaktionsgleichung: **Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂**\n\n- Im Erz liegt Eisen als Oxid vor. Der Sauerstoff muss chemisch entfernt werden. Dafür dient CO, das aus Koks bzw. Kohle entsteht. Dabei entsteht zwangsläufig CO₂.\n- Je Fe entstehen 1,5 CO₂. Für 1 kg Fe gilt: n(Fe) = 1000 g / 55,85 g/mol ≈ 17,9 mol. Daraus folgen n(CO₂) ≈ 26,9 mol und m(CO₂) ≈ 26,9 mol · 44 g/mol ≈ 1,18 kg.\n- Schon die Reduktion allein liefert also rund 1,2 kg CO₂ je kg Eisen. Dazu kommen Koks und Energie für Erzaufbereitung und Hitze.\n- Im Elektroofen wird Schrott nur geschmolzen. Das Eisen ist schon metallisch, es entsteht keine Reduktions-CO₂. Es braucht nur Strom.\n\n**Quelle 3**\nWas sie nicht belegt:\n- Die Bilanz untersucht Getränkekästen im **Pfandsystem**. Das ist ein anderes Produkt. Durch das Pfand kommen viele Kästen zurück, die 98 % Verwertung gelten dort. Unsere Kannen gehen ohne Pfand raus, Verluste sind wahrscheinlich.\n- Die Daten sind von 2012 und damit alt.\n- Der Kastenverband hat die Studie bezahlt und hat ein Interesse an guten Ergebnissen.\n- Die Angabe steht auf der Werbeseite des Herstellers, der selbst verkauft.\n- Über Gießkannen im Freien, die täglich von Älteren benutzt werden, sagt sie nichts.\n\n**Nutzungsdauer PE**\nIch wähle **5 Jahre** (Quelle 4). Dort wurden genau Gießkannen im Freien getestet. Der Test ist neuer (2024), unabhängig (Hochschule, vom Land bezahlt) und mit 36 Kannen je Modell nachvollziehbar. Die Stichprobe ist begrenzt, aber besser als die 15 Jahre aus Quelle 3.\n\n**Rechnung für 15 Jahre**\n- PE: 15 / 5 = 3 Kannengenerationen, also 3 · 200 = 600 Kannen.\n  - Masse: 600 · 0,45 kg = 270 kg\n  - CO₂e: 270 kg · 1,90 = **513 kg**\n  - Kosten: 600 · 9 € = **5400 €**\n- Stahl: 200 Kannen halten mindestens 15 Jahre.\n  - Masse: 200 · 1,2 kg = 240 kg\n  - CO₂e: 240 kg · 1,19 = **≈ 286 kg**\n  - Kosten: 200 · 32 € = **6400 €**\n\n**Empfehlung**\n- Stahl hat etwa 44 % weniger CO₂e (286 statt 513 kg). Er kostet 1000 € mehr (ca. 19 %).\n- Soziales Kriterium: Stahl wiegt 0,75 kg mehr. Gefüllt sind das 11,2 statt 10,45 kg, also nur etwa 7 % mehr. Für Über-Siebzigjährige ist das spürbar, aber noch machbar. Man kann die Kannen auch nur halb füllen.\n- Den Ausschlag gibt das Klima bei vertretbaren Mehrkosten. Ich empfehle **Stahl**.\n- Ich würde anders entscheiden, wenn der Stahl in Wirklichkeit nicht 1,19, sondern z. B. 2,60 kg CO₂e/kg hätte. Das wären 624 kg und damit mehr als PE. Die Grenze liegt bei 513 / 240 ≈ 2,14 kg/kg. Der Prospekt ist unbelegt, deshalb würde ich beim Hersteller die Rechnung nachfordern. Auch wenn sich zeigt, dass viele Gießende die Stahlkannen nicht tragen können, würde ich PE nehmen.\n\n## B · Einfach einschmelzen?\n\n**Was stimmt**\n- PE ist ein Thermoplast. Die Ketten sind nur durch schwache Kräfte (van-der-Waals, Verschlaufungen) verbunden. Deshalb lässt sich PE einschmelzen und neu formen.\n- Auch Stahl lässt sich einschmelzen. Die Fe-Atome bleiben dabei Eisen, das Metallgitter (Metallbindung) bildet sich beim Erstarren neu. Daher wird aus altem Stahl wieder guter Stahl, mit wenig Energie im Elektroofen.\n\n**Was nicht stimmt**\n- Gerissene PE-Ketten verbinden sich beim Abkühlen **nicht** wieder. Beim Altern sind kovalente C–C-Bindungen gebrochen. Die Ketten sind von 6000 auf etwa 2000 Einheiten kürzer geworden. Beim Schmelzen entstehen keine neuen C–C-Bindungen, die Ketten legen sich nur wieder zusammen.\n- Kürzere Ketten haben weniger Verschlaufungen und weniger Kontaktfläche. Der Kunststoff wird spröder und reißt früher.\n- Der Vergleich mit Stahl passt deshalb nicht. Bei Stahl hängt die Festigkeit nicht von der Länge von Molekülketten ab, sondern vom Metallgitter. Dort geht beim Einschmelzen nichts an Kettenlänge verloren. Verunreinigungen (z. B. Zink, Rost) können Stahl allerdings auch beeinträchtigen.\n\n**Haltbarkeit neuer PE-Kannen**\nNeue Kannen aus reinem Rezyklat mit Ketten von höchstens etwa 2000 Einheiten halten **kürzer** als die ersten, eher weniger als 5 Jahre. Sie halten nur dann annähernd so lange, wenn man genug neues PE mit langen Ketten zumischt. Der Satz „halten so lange wie die ersten“ ist also nicht belegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 11,5 von 12 Punkten.** Die Prüfung „Zweihundert Gießkannen“ ist damit gemeistert und gespeichert.\n\n| Kriterium | Punkte |\n| --- | --- |\n| A1 · Elektrostahl-Anteil und Hochofenweg | 3 / 3 |\n| A2 · Nutzungsdauer und Quelle 3 | 3 / 3 |\n| A3 · Empfehlung | 3 / 3 |\n| B · Einschmelzen | 2,5 / 3 |\n\n- **A1:** 75 % und die Reaktionsgleichung stimmen. Du hast richtig erklärt, dass beim Schrott die Reduktion entfällt. Deine Abschätzung von rund 1,18 kg CO₂ je kg Eisen ist ein guter Zusatz.\n- **A2:** Du hast die 5 Jahre sauber begründet und Produkt, Pfandsystem, Alter und Geldgeber berücksichtigt.\n- **A3:** Alle Werte stimmen. Du gewichtest erkennbar und nennst klare Bedingungen für ein anderes Urteil, inklusive der Grenze bei etwa 2,14 kg CO₂e je kg Stahl.\n- **B:** Der Kern sitzt: Abkühlen stellt die gebrochenen Bindungen nicht wieder her, und Stahl bildet beim Erstarren wieder ein Metallgitter.\n\n**Der halbe Punkt Abzug in B:** Die 2000 Einheiten wurden nur **an den Rissen** gemessen und sind ein **Mittelwert**. Daraus folgt nicht, dass das ganze Rezyklat Ketten von „höchstens 2000“ Einheiten hat. Auch „eher weniger als 5 Jahre“ lässt sich daraus nicht ableiten. Kürzere Ketten *können* die Festigkeit mindern, wie lange neue Kannen halten, bleibt aber offen.\n\n**Zur Musterlösung:** Sie empfiehlt wie du Stahl. Sie betont, dass 75 % nur eine Rechengröße sind und nichts über die tatsächliche Lieferung beweisen, zumal der Prospekt nicht einmal angibt, was er mitrechnet. Beim Gewicht sieht sie die 0,75 kg weniger bei PE als durchaus wichtig für Menschen mit wenig Kraft.\n\nIn dieser Einheit sind **8 Lernkarten fällig**. Die würde ich dir als Nächstes anbieten, danach das Thema „Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen“.\n\n**Möchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Bewertung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 21.3,
+    "learner": 30.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten „Halbjahr Q3“ sind gestartet, in diesem Stapel sind **6 Karten fällig**. Bearbeite und bewerte sie direkt in der Kartenansicht. Falls sie bei dir nicht erscheint, sag mir Bescheid.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "chemistry-q3",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gut, in dieser Einheit sind noch **2 Lernkarten fällig**, und zwar zu den qualitativen Faraday-Zusammenhängen.\n\nMöchtest du die noch kurz bearbeiten? Danach wäre „Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen“ dran. Du kannst auch direkt mit diesem Thema beginnen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen\n\n(Nebenbei ist noch **1 Lernkarte** dieser Einheit fällig. Wenn du sie zuerst machen möchtest, sag „Karte“.)\n\nDu hast schon Unterenergiestufen aus Spektren abgeleitet und mit dem Orbitalmodell gearbeitet. Jetzt geht es darum, warum das Periodensystem genau diese Form hat: Blöcke mit 2, 6, 10 und 14 Spalten.\n\n**Der Einstieg ist ein kleines Rätsel:**\nEine alte Natriumdampflampe leuchtet gelb. Bei genauem Hinsehen besteht die gelbe Linie aus **zwei** Linien, bei 589,0 nm und 589,6 nm. Beide gehören zum Übergang von 3p nach 3s.\n\n**Wie kann ein einziger Übergang zwei leicht verschiedene Farben liefern?** Was müsste dafür bei den Energien anders sein, als man es mit Schale und Unterstufe allein erwarten würde?\n\nSchreib einfach deine erste Idee, sie muss nicht richtig sein. Wenn dir das Thema neu ist, erkläre ich es dir auch direkt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Dann müsste der 3p-Zustand in zwei leicht verschiedene Energieniveaus aufgespalten sein, sodass es zwei Übergänge zu 3s mit minimal unterschiedlicher Energie gibt. Warum das so ist, weiß ich nicht genau, vielleicht hat es mit dem Elektronenspin zu tun?",
+   "coach": [
+    "Deine Idee stimmt, und auch dein Verdacht mit dem Spin.\n\n**Warum 3p aufgespalten ist**\nDurch seinen Spin wirkt ein Elektron wie ein winziger Magnet. In 3p hat es außerdem einen Bahndrehimpuls (l = 1). Spin und Bahnbewegung können auf **zwei Arten** zusammenwirken, und diese haben leicht verschiedene Energien. Bei 3s (l = 0) gibt es das nicht. Deshalb enden beide Übergänge auf demselben Niveau, starten aber auf zwei verschiedenen.\n\n**Vier Quantenzahlen beschreiben ein Elektron**\n\n| Zahl | Bedeutung | mögliche Werte |\n| --- | --- | --- |\n| n | Schale | 1, 2, 3, … |\n| l | Unterstufe (s, p, d, f) | 0 bis n − 1 |\n| mₗ | Orbital in der Unterstufe | −l bis +l |\n| mₛ | Spin | +½ oder −½ |\n\n**Drei Regeln zum Besetzen**\n- **Aufbauprinzip:** Die energetisch tiefsten Plätze werden zuerst besetzt: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, …\n- **Pauli-Prinzip:** Zwei Elektronen eines Atoms stimmen nie in allen vier Zahlen überein.\n- **Hundsche Regel:** Gleichwertige Orbitale werden erst einzeln mit gleichem Spin besetzt.\n\n**Beispiel Schwefel (16 Elektronen):** 1s² 2s² 2p⁶ 3s² 3p⁴. In 3p ist ein Orbital doppelt besetzt (↑↓), zwei sind einfach besetzt (↑, ↑).\n\n**Vom Atom zum Periodensystem:** s, p, d und f haben 1, 3, 5 und 7 Orbitale. Daraus ergeben sich die Blöcke mit 2, 6, 10 und 14 Spalten.\n\n---\n\n### Jetzt du: Was eine Nachkommastelle verdeckt\n\nDu vergleichst zwei Elemente der vierten Periode. Beim Kalium gehören die Linien bei 766,5 nm und 769,9 nm beide zum Übergang von 4p auf dasselbe Niveau in 4s. (Zur Umrechnung: E = 1240 eV·nm / λ.)\n\n1. Rechne die Lichtenergien in Elektronenvolt aus. Runde erst auf drei Nachkommastellen, dann auf eine. Warum könnte jemand in der groben Tabelle die Aufspaltung übersehen? Wie erklärt der Spin die Aufspaltung hier und bei der Natrium-Doppellinie? Kannst du jeder Linie einen Wert von mₛ zuordnen?\n2. Brom hat die Ordnungszahl 35. Bis einschließlich 3p sind 18 Elektronen untergebracht. An welcher Stelle im p-Block steht Brom? Begründe mit Aufbau und Hund.\n3. Gib für beide Elektronen eines Paars in 4p die vier Quantenzahlen an. Wie lässt der Spin nach dem Pauli-Prinzip Platz für ein zweites Elektron im selben Orbital? Warum passt kein drittes hinein? Folgt diese Regel schon aus der Doppellinie?\n4. Wie ändert sich die Zahl der ungepaarten Elektronen, wenn ein Bromatom ein Elektron aufnimmt? Begründe.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Fragen sind jederzeit willkommen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kalium, Linien und Spin**\n\nE₁ = 1240 / 766,5 ≈ 1,6177 eV, auf drei Stellen **1,618 eV**.\nE₂ = 1240 / 769,9 ≈ 1,6106 eV, auf drei Stellen **1,611 eV**.\nDer Unterschied beträgt ca. 0,007 eV. Auf eine Nachkommastelle gerundet sind beide **1,6 eV**. In der groben Tabelle sieht man also nur eine Energie und übersieht die Aufspaltung.\n\nErklärung: In 4p ist l = 1, es gibt also einen Bahndrehimpuls. Der Spin kann auf zwei Arten dazu stehen, grob parallel oder antiparallel. Das gibt zwei leicht verschiedene Energien für 4p. Bei Natrium ist es genauso mit 3p. Der Endzustand s hat l = 0, deshalb gibt es dort keine Aufspaltung.\n\nZuordnung von mₛ: Die höhere Energie (766,5 nm) gehört zur einen Spineinstellung, die niedrigere (769,9 nm) zur anderen. Als grobe Zuordnung würde ich mₛ = +½ und mₛ = −½ nehmen. Ganz sicher bin ich aber nicht. Eigentlich zählt der Gesamtdrehimpuls aus Bahn und Spin, nicht mₛ allein.\n\n**2. Brom (Z = 35)**\n\nBis 3p sind 18 Elektronen untergebracht. Nach dem Aufbauprinzip kommen dann 4s² (20 Elektronen), 3d¹⁰ (30 Elektronen) und 4p⁵ (35 Elektronen).\nBrom hat also die Konfiguration [Ar] 3d¹⁰ 4s² 4p⁵. Es steht in der 4. Periode an der **5. Stelle des p-Blocks** (17. Gruppe).\nNach Hund werden die drei 4p-Orbitale zuerst einzeln besetzt, dann werden zwei davon aufgefüllt: ↑↓ ↑↓ ↑. Es bleibt **ein ungepaartes Elektron**.\n\n**3. Quantenzahlen und Pauli**\n\nBeispiel für ein Paar im selben 4p-Orbital:\n- Elektron 1: n = 4, l = 1, mₗ = 0, mₛ = +½\n- Elektron 2: n = 4, l = 1, mₗ = 0, mₛ = −½\n\nDrei Quantenzahlen sind gleich, nur mₛ unterscheidet sich. Deshalb ist das nach Pauli erlaubt. Ein drittes Elektron im selben Orbital müsste wieder n, l und mₗ gleich haben. Für mₛ gibt es nur zwei Werte, es würde also in allen vier Zahlen mit einem der beiden übereinstimmen. Das ist verboten.\n\nAus der Doppellinie folgt die Regel nicht. Die Doppellinie zeigt nur, dass der Spin zwei Einstellungen hat. Dass pro Orbital nicht mehr als zwei Elektronen sein dürfen, ist eine eigene Besetzungsregel.\n\n**4. Br + e⁻**\n\nBrom hat vorher 4p⁵ mit einem ungepaarten Elektron. Das neue Elektron geht in das halb besetzte Orbital und paart sich dort mit entgegengesetztem Spin. Es entsteht Br⁻ mit 4p⁶ (↑↓ ↑↓ ↑↓). Die Zahl der ungepaarten Elektronen sinkt von **1 auf 0**.",
+   "coach": [
+    "Das ist sehr gut gearbeitet, alle vier Teile tragen.\n\n- **Kalium:** Werte, Rundung und die Erklärung über Spin und Bahndrehimpuls stimmen.\n- **mₛ-Zuordnung:** Dein Zweifel ist berechtigt. Den Linien lässt sich **kein** mₛ-Wert zuordnen. Die beiden 4p-Niveaus unterscheiden sich im Gesamtdrehimpuls aus Spin und Bahn, nicht darin, ob mₛ = +½ oder −½ ist.\n- **Brom und Br⁻:** Einordnung, Füllfolge und die Änderung von 1 auf 0 ungepaarte Elektronen sind richtig.\n- **Pauli:** Sauber begründet, auch dass die Regel nicht aus der Doppellinie folgt.\n\nEin Punkt fehlt noch: Du hast **ein** Element eingeordnet, aber noch nicht den Bau des **ganzen** Periodensystems erklärt.\n\n### Die Länge der Perioden\n\nDie sieben Perioden enthalten **2, 8, 8, 18, 18, 32 und 32** Elemente.\n\n1. Erkläre dieses Muster aus der Besetzung der Unterstufen.\n2. Warum hat die 3. Periode nur 8 Elemente, obwohl die Schale n = 3 insgesamt 18 Elektronen fassen kann?\n3. Eisen (Z = 26) bildet das Ion Fe³⁺. In welchem Block steht Eisen, und wie viele ungepaarte Elektronen hat das Ion? Begründe mit den Orbitalen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 18
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Länge der Perioden**\n\nDie Perioden enden jeweils nach dem Auffüllen einer p-Unterstufe (Edelgas). Die Füllfolge ist 1s | 2s 2p | 3s 3p | 4s 3d 4p | 5s 4d 5p | 6s 4f 5d 6p | 7s 5f 6d 7p.\n\n- 1. Periode: 1s → 2 Elemente\n- 2. und 3. Periode: s + p → 2 + 6 = 8\n- 4. und 5. Periode: s + d + p → 2 + 10 + 6 = 18\n- 6. und 7. Periode: s + f + d + p → 2 + 14 + 10 + 6 = 32\n\nDie Zahlen 2, 6, 10, 14 kommen von den Orbitalen (1, 3, 5, 7), die je zwei Elektronen aufnehmen.\n\n**2. Warum nur 8 in der 3. Periode?**\n\nNach 3p kommt energetisch 4s, nicht 3d. 3d liegt bei den Atomen höher als 4s. Nach 3s² 3p⁶ (Argon) wird also als Nächstes 4s besetzt, das ist schon die 4. Periode. Die 3d-Orbitale werden erst danach gefüllt. Die Schale n = 3 fasst zwar 18 Elektronen, aber die 10 Plätze in 3d gehören zur Auffüllung in der 4. Periode. Eine Periode endet beim Edelgas (np⁶), nicht bei der vollen Schale.\n\n**3. Eisen und Fe³⁺**\n\nFe (Z = 26): [Ar] 4s² 3d⁶. Das letzte Elektron kommt in 3d, also steht Eisen im **d-Block** (4. Periode, 8. Gruppe).\n\nBeim Ionisieren gehen zuerst die 4s-Elektronen, dann ein 3d-Elektron:\nFe³⁺: [Ar] 3d⁵ (23 Elektronen).\n\nNach Hund werden die fünf 3d-Orbitale einzeln mit gleichem Spin besetzt: ↑ ↑ ↑ ↑ ↑. Das sind **5 ungepaarte Elektronen**.\n\nZur Kontrolle: Fe hat 3d⁶ (↑↓ ↑ ↑ ↑ ↑) mit 4 ungepaarten Elektronen. Beim Abgeben des gepaarten d-Elektrons und der zwei 4s-Elektronen bleiben 5 einzelne. Das passt.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen“ ist damit gemeistert und gespeichert.**\n\n- **Periodenlängen:** Du hast das Muster sauber aus der Füllfolge und der Zahl der Orbitale hergeleitet.\n- **3. Periode:** Der entscheidende Punkt sitzt: Eine Periode endet bei np⁶, nicht bei der vollen Schale.\n- **Fe³⁺:** Du hast zuerst die 4s-Elektronen abgegeben und kommst richtig auf 5 ungepaarte Elektronen.\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach käme das Thema „Ionenladungen von Nebengruppenelementen orbitalenergetisch begründen“, das gut an dein Fe³⁺ anschließt.\n\n**Sollen wir mit den Karten weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7
+   }
+  }
+ ]
+}
