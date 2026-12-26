@@ -54,6 +54,11 @@ const curriculaPayload = {
       atomicGoals: 80,
       warnings: 0,
       failures: 0,
+      ...(subject === 'Physik' && { buildingBlocks: { blocks: 167, awardedBlocks: 126 }, courses: [
+        { course: 'seki', level: 'M9', buildingBlocks: { blocks: 60, awardedBlocks: 60 } },
+        { course: 'gk', level: 'M8', buildingBlocks: { blocks: 52, awardedBlocks: 40 } },
+        { course: 'lk', level: 'M8', buildingBlocks: { blocks: 107, awardedBlocks: 66 } },
+      ] }),
     })),
     champions: [{
       id: 'fixture-champion',
@@ -347,10 +352,18 @@ try {
       element.firstElementChild?.firstChild?.textContent?.trim()
     )))
     assert(JSON.stringify(subjectOrder) === JSON.stringify([
-      'Biologie', 'Mathematik', 'Physik', 'Wirtschaftswissenschaften',
+      'Physik', 'Biologie', 'Mathematik', 'Wirtschaftswissenschaften',
       'Chemie', 'Geschichte',
       'Deutsch', 'Englisch', 'Französisch', 'Informatik', 'Latein', 'Politik und Wirtschaft',
-    ]), 'subjects are ordered by descending maturity, then alphabetically, regardless of human trial status')
+    ]), 'subjects are ordered by descending level, then alphabetically, regardless of human trial status')
+    const physics = rows.filter({ hasText: 'Physik' })
+    assert(await physics.locator('[data-maturity]').first().getAttribute('data-maturity') === 'M8', 'a subject stands at the lowest level of its courses')
+    const courseLines = await physics.getByTestId('school-course-quality').locator('li').evaluateAll((lines) => lines.map((line) => line.textContent))
+    assert(JSON.stringify(courseLines) === JSON.stringify([
+      'Sekundarstufe IM960 von 60 Bausteinen auf M9', 'GrundkursM840 von 52 Bausteinen auf M9', 'LeistungskursM866 von 107 Bausteinen auf M9',
+    ]), `each course names its own level and building blocks: ${JSON.stringify(courseLines)}`)
+    assert(await physics.getByText('126 von 167', { exact: false }).count() === 0, 'the total of the subject gives way to its courses')
+    assert(await page.getByTestId('school-course-quality').count() === 1, 'a subject without courses keeps one line')
     assert(await rows.filter({ hasText: 'Mathematik' }).getByText('Maschinelle QS', { exact: true }).isVisible(), 'the formerly hardcoded green subject follows server evidence')
     assert(await rows.filter({ hasText: 'Physik' }).getByText('Menschliche QS läuft', { exact: true }).isVisible(), 'a confirmed active trial has a distinct label')
     assert(await rows.filter({ hasText: 'Physik' }).getByText('Erprobungsumfang: Physik Hessen Sek II', { exact: true }).isVisible(), 'partial scope stays explicitly qualified')

@@ -189,6 +189,8 @@ interface AppCoreOptions {
   role: Role
   setLearnerMeta: (meta: { lastUpdated: string }) => void
   enabled?: boolean
+  /** „Lernkarte erkunden“ of a school course: the Personal Curriculum of a visitor, who then sees that course's view. */
+  guestCurriculum?: string | null
 }
 
 interface PendingTrainerNavigation {
@@ -229,6 +231,7 @@ export function useAppCore({
   setLearnerMeta,
   skillpilotId,
   enabled = true,
+  guestCurriculum = null,
 }: AppCoreOptions & { skillpilotId: string }) {
   const navigate = useNavigate()
   const location = useLocation()
@@ -370,7 +373,8 @@ export function useAppCore({
   const learnerProfileKey = JSON.stringify([skillpilotId, learnerGraphRefreshToken])
   const needsLearnerProfile = enabled && role === 'learner' && !!skillpilotId
   const currentLearnerProfile = needsLearnerProfile && learnerProfile?.key === learnerProfileKey ? learnerProfile : null
-  const learnerPersonalCurriculum = currentLearnerProfile?.personalCurriculum ?? null
+  const learnerPersonalCurriculum = guestCurriculum ?? currentLearnerProfile?.personalCurriculum ?? null
+  const treeRole = guestCurriculum ? 'learner' : role
   const loadingLearnerProfile = needsLearnerProfile && currentLearnerProfile === null
   const showLearnerTools = role !== 'explorer'
 
@@ -603,7 +607,7 @@ export function useAppCore({
   )
 
   useEffect(() => {
-    if (role !== 'learner' || stableCompositionRequests.size === 0) {
+    if (treeRole !== 'learner' || stableCompositionRequests.size === 0) {
       setMatchedCompositionViewsByLandscapeId((current) =>
         Object.keys(current).length === 0 ? current : {},
       )
@@ -670,7 +674,7 @@ export function useAppCore({
       })
 
     return () => controller.abort()
-  }, [role, runtimeCatalogState, stableCompositionRequests, compositionRequestKey])
+  }, [treeRole, runtimeCatalogState, stableCompositionRequests, compositionRequestKey])
 
   const effectiveMatchedCompositionViewsByLandscapeId = useMemo(
     () => matchedCompositionViewsByLandscapeId,
@@ -679,7 +683,7 @@ export function useAppCore({
 
   const learnerTree = useMemo(() => {
     const compositionManagedLandscapeIds = selectCompositionManagedLandscapeIds(
-      role,
+      treeRole,
       stableCompositionRequests.keys(),
     )
     const rawEntriesWithMatchedCompositionView = graphSourceLandscapeEntries.filter((entry) =>
@@ -688,7 +692,7 @@ export function useAppCore({
     // A Gymnasium subject the learner selected without a view for the learner's scope: the backend delivers its catalog,
     // whose clusters are its units by rule. Its entry joins the learner's tree as delivered (no placement heuristics). A
     // subject that only supplies prerequisites stays omitted: its delivered targets join the foundations below.
-    const catalogUnitLandscapeIds = role === 'learner'
+    const catalogUnitLandscapeIds = treeRole === 'learner'
       ? selectCatalogUnitLandscapeIds(graphSourceLandscapeEntries, noViewLandscapeIds, effectiveMatchedCompositionViewsByLandscapeId,
         graphSourceLandscapeEntries.map((entry) => entry.meta.landscapeId).filter((landscapeId) =>
           isLearnerViewCandidate(learnerPersonalCurriculum, landscapeId, selectedLandscapeId)))
@@ -741,10 +745,10 @@ export function useAppCore({
       .filter((entry): entry is (typeof graphSourceLandscapeEntries)[number] => !!entry)
 
     const compositionProjectedEntries = Object.values(effectiveMatchedCompositionViewsByLandscapeId).reduce(
-      (currentEntries, view) => applyCompositionViewProjection(currentEntries, view, role === 'learner' ? language : undefined),
+      (currentEntries, view) => applyCompositionViewProjection(currentEntries, view, treeRole === 'learner' ? language : undefined),
       orderedProjectedEntries,
     )
-    if (role !== 'learner') {
+    if (treeRole !== 'learner') {
       return { entries: compositionProjectedEntries, shownSectionAbove: new Map<string, string | null>() }
     }
 
@@ -770,7 +774,7 @@ export function useAppCore({
     goalId,
     learnerPersonalCurriculum,
     language,
-    role,
+    treeRole,
     runtimeCatalogState,
     selectedLandscapeId,
     stableCompositionRequests,
@@ -1093,7 +1097,7 @@ export function useAppCore({
       || loadingLandscapes
       || loadingLearnerProfile
       || (role === 'learner' && !!selectedLandscapeId && loadingLearnerScopedLandscapes)
-      || (role === 'learner' && runtimeCompositionRequests.size > 0
+      || (treeRole === 'learner' && runtimeCompositionRequests.size > 0
         && (loadingMatchedCompositionViews || matchedCompositionRequestKey !== compositionRequestKey)),
     landscapeError:
       (runtimeCatalogState.mode === 'unavailable' ? runtimeCatalogState.error : null)
