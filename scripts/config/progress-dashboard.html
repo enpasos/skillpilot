@@ -12,27 +12,27 @@
   color-scheme:light;
   --bg:#f4f6f9; --paper:#fff; --subtle:#f7f9fc; --line:#dce2eb; --track:#e5eaf1;
   --ink:#14243b; --body:#31435a; --muted:#55677f; --blue:#335dbe; --amber:#875007; --sand:#fff1cf;
-  --s0:#d3dae4; --s1:#6fbd8b; --s2:#21804b; --s3:#042818;
+  --s0:#fff; --s1:#87daa1; --s2:#168549; --s3:#084222; --rim:#b5c2d3;
 }
-/* The levels have the same colours as in the application (app/src/utils/curriculumQualityPresentation.ts). */
-.m0 {--edge:#cbd5d0; --fill:#f1f4f2; --text:#33413a}
-.m1 {--edge:#a7d7b6; --fill:#e2f6e8; --text:#123d27}
-.m2 {--edge:#89c99e; --fill:#c4edcf; --text:#123d27}
-.m3 {--edge:#6fbd8b; --fill:#a1dfb5; --text:#103620}
-.m4 {--edge:#51a972; --fill:#79cd97; --text:#0b301c}
-.m5 {--edge:#338854; --fill:#50b478; --text:#082819}
-.m6 {--edge:#16683b; --fill:#21804b; --text:#ffffff}
-.m7 {--edge:#0f5132; --fill:#16633c; --text:#ffffff}
-.m8 {--edge:#083923; --fill:#0b442b; --text:#ffffff}
-.m9 {--edge:#02150c; --fill:#042818; --text:#ffffff}
+/* The levels run from white (M0) to dark green (M9), as in the application
+   (app/src/utils/curriculumQualityPresentation.ts). */
+.m0 {--edge:#b9cfc0; --fill:#ffffff; --text:#0a2417}
+.m1 {--edge:#a0c9aa; --fill:#d5f7dd; --text:#0a2417}
+.m2 {--edge:#7cbb8e; --fill:#aeeabf; --text:#0a2417}
+.m3 {--edge:#57ab73; --fill:#87daa1; --text:#0a2417}
+.m4 {--edge:#2e9e5c; --fill:#5ec783; --text:#0a2417}
+.m5 {--edge:#018646; --fill:#38b169; --text:#0a2417}
+.m6 {--edge:#045b2e; --fill:#168549; --text:#ffffff}
+.m7 {--edge:#014622; --fill:#106e3b; --text:#ffffff}
+.m8 {--edge:#013116; --fill:#0c582e; --text:#ffffff}
+.m9 {--edge:#001e0b; --fill:#084222; --text:#ffffff}
 @media (prefers-color-scheme:dark) {
   :root {
     color-scheme:dark;
     --bg:#0e1623; --paper:#172334; --subtle:#1d2b3f; --line:#344256; --track:#36495d;
     --ink:#f2f6ff; --body:#d1ddee; --muted:#adbed6; --blue:#a6c1ff; --amber:#ffcf77; --sand:#49361d;
-    --s0:#36495d; --s1:#33724f; --s2:#55b17e; --s3:#b4ecca;
+    --s0:#172334; --rim:#6d829c; --rim3:#8fd0a8;
   }
-  .m0 {--edge:#57635d; --fill:#242b27; --text:#e2e9e5}
   .m6 {--edge:#70be8e}
   .m7 {--edge:#60ac7e}
   .m8 {--edge:#52966e}
@@ -66,10 +66,9 @@ nav a[aria-current] {color:var(--ink); background:var(--track)}
 h1+.level {font-size:20px}
 .ladder {display:flex; flex-wrap:wrap; gap:5px; list-style:none}
 .ladder .level {min-width:0; padding:1px 6px}
-.ladder .open {--fill:transparent; --text:var(--muted); --edge:var(--line); font-weight:500}
 .ladder [aria-current] {outline:2px solid var(--ink); outline-offset:2px}
 .bar {display:flex; gap:2px; height:12px; overflow:hidden; border-radius:4px}
-.s0 {background:var(--s0)} .s1 {background:var(--s1)} .s2 {background:var(--s2)} .s3 {background:var(--s3)}
+.s0 {background:var(--s0); box-shadow:inset 0 0 0 1px var(--rim)} .s1 {background:var(--s1)} .s2 {background:var(--s2)} .s3 {background:var(--s3); box-shadow:inset 0 0 0 1px var(--rim3,transparent)}
 .count strong {font-size:27px; letter-spacing:-.8px}
 .legend {display:flex; flex-wrap:wrap; gap:4px 20px; font-size:14px}
 .legend i {display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:3px}
@@ -186,7 +185,7 @@ function subject(s, days) {
   const parts = [...new Set(s.blocks.map(b => b.part))].map(part => [part, s.blocks.filter(b => b.part === part)])
   return `<div class="title"><h1>${html(s.name)}</h1>${badge(s.level)}<span>${LEVELS[level][0]}</span></div>
     <section class="panel"><ol class="ladder" aria-label="Stufen">${LEVELS.map(([name],i) =>
-      `<li class="level ${i > level ? 'open' : 'm'+i}" title="${name}"${i === level ? ' aria-current="step"' : ''}>M${i}</li>`).join('')}</ol>
+      `<li class="level m${i}" title="${name}"${i === level ? ' aria-current="step"' : ''}>M${i}</li>`).join('')}</ol>
       <p>${level === 9 ? 'Die höchste Stufe ist erreicht. Mehr lässt sich ohne echte Lernende nicht prüfen.'
         : `<strong>Nächste Stufe: M${level+1} · ${title}.</strong> ${question}`}</p>
       ${level === 7 && s.school ? '<p class="small">M8 wird bisher nur für Lineare Algebra geprüft.'

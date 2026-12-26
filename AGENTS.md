@@ -267,7 +267,8 @@ and all existing quality checks still apply.
   rigorously. Greater breadth adds a question. Give each addition its own
   assessment and cards. The core works without them. The idea of testing a
   hypothesis belongs to the core. A full test is an addition, compulsory
-  wherever the course requires it.
+  wherever the course requires it (since the decision of 16 December 2026 it
+  belongs to the LK core).
 
 After the mathematics trial, follow A (change and accumulation,
 consolidating `S1.06` first), B (reasoning from chance), then one arc at a time.
@@ -497,7 +498,8 @@ Claude under the Product Owner's standing approval and reported to him;
 qualified after the independent review of the same day).** A coach read writes
 nothing. Only the context read of the Claude coach asks for the choice; the
 contexts Claude's write tools return, the ChatGPT and Gemini lanes and every
-other read carry none. For a learner whose Personal Curriculum is set up and
+other read carry none (the ChatGPT read names the choice since 8 December
+2026, see the correction below). For a learner whose Personal Curriculum is set up and
 migrated, with AutoPilot on, no goal in progress, the plan-following
 preference off (also with zero plans) and no completion route owning
 navigation, the read carries the frontier goal the Cockpit read would start,
@@ -1405,7 +1407,10 @@ new form (the level of the linear algebra course).
   **Early start (Product Owner, 13 December 2026).** Once all active goals are
   evidenced on `main`, start the next confirmed sprint immediately, even before
   its planned date. Keep the planned deadline. A proposal needs confirmation
-  before it can start. Record each decision with its date. Until then
+  before it can start. This replaced the limit of seven days per sprint and the
+  first calendar of 12 December (opening sprint from 12 through 14 December, a
+  short week from 15 through 20 December).
+  Record each decision with its date. Until then
   the goals are proposals. Retain dated withdrawals. Submit each new sprint
   in a small separate PR. On Sundays give him a review and a proposal for the
   next week in at most ten lines altogether. State briefly what improves for
@@ -2165,7 +2170,7 @@ decision of that day below.
    18.06 Spring 2010 has 34 numbered lectures plus 24b; the four reviews (13,
    24b, 32, 34) get no building block of their own, and the four 2010
    sessions without video stay out of scope. The course is cut into 37
-   building blocks, each with at most eight goals and its own closing task: a
+   building blocks (38 since 18 December 2026), each with at most eight goals and its own closing task: a
    vector arithmetic refresher and three parts that follow what the 2010
    exams test. The course and each part have an opening; a block has none.
    Each part ends with its connecting block (its integrating goals and the
@@ -2583,9 +2588,9 @@ provider publication, credential changes or changes to the retained sources.
 
 Maintain `docs/dev/stage-plan-management-summary.md` after every implementation
 delivery, as explicitly requested by the Product Owner on 15 November 2026.
-Write a short German entry with date, time and timezone, overall progress
+Write a short German entry with date, local time and timezone, overall progress
 against K1–K13/F1–F7, the concrete result, implementation decisions, two or
-three owner inspection points, linked quality evidence, integration status
+three owner inspection points with a link to each, linked quality evidence, integration status
 and next step. Distinguish learner assessment tasks, automated checks and
 independent content reviews. Count completed work, activated real plans and
 measured backflow effects explicitly; do not turn partial work into completion
@@ -2605,12 +2610,15 @@ stream and avoid interrupting a running full PR CI merely to update status.
 
 ## 0. OpenAI review retired — successor development is authorized
 
+Read §0 and §0.1 before any provider or release work. The decisions change often.
+
 The submitted `skillpilot-coach-v1` **1.0.0** was **REJECTED**. On
 **9 September 2026**, the Product Owner explicitly lifted **all ChatGPT/OpenAI
 review development freezes** and authorized updating the current plugin,
 submission preparation and tests. The initial successor target was **1.1.0**;
-the published Git beta patch is now **1.1.2**, with the delayed-image correction
-ported from Claude prepared for a separate backend rollout. OpenAI portal
+the published Git beta patch became **1.1.2**, with the delayed-image correction
+ported from Claude prepared for a separate backend rollout, and has been
+**1.2.3** since 21 December 2026 ("ChatGPT Coach 1.2.3" above). OpenAI portal
 submission remains unpublished.
 
 Do not require new review-time hash exceptions for current OpenAI package,
@@ -2956,8 +2964,10 @@ was submitted, deployed or published.
   the 17 archives of the earlier name stay untouched in the repository, and
   the backend build ships and serves only archives of the current name.
   Claude does not update an installed `skillpilot-coach-v1` to it: learners
-  remove the earlier plugin, install the new one and connect once, and the
-  Cockpit guide says so and refuses a publication index of the earlier name.
+  remove the earlier plugin, install the new one and connect once. The Cockpit
+  guide refuses a publication index of the earlier name. It said so to
+  learners until 22 December 2026; since then installation texts name only the
+  current plugin (below).
   The source of 1.2.0 is on `main` since pull request #361 (4 December
   2026), and the Marketplace export was pinned to it (source commit
   `086884aed1`, pull request #365). The same day the Product Owner asked
@@ -4100,7 +4110,10 @@ in the cross-stage view), and 23 instead of 24 (22 instead of 23) since the
 three new openings of the E.1 children of 1 December 2026. An explicit selection of that exam still counts, including
 in older plans that stored it only once across overlapping blocks. Stored
 selections, assessment receipts and individual mastery are preserved. With
-the pilot disabled, plans use their stored goal lists. A plan that still
+the pilot disabled, plans use their stored goal lists. Code that counts or
+offers plan work reads the backend's effective plan
+(`LearnerLearningPlanService.effectivePlanBlocks`), which applies this policy.
+A plan that still
 names an exam edition retired since then stays valid without that entry; see
 the E.1 cut below.
 
@@ -4446,10 +4459,9 @@ server error. The method now declares `noRollbackFor` for the client error; it
 only reads, and a caller that lets the error pass still rolls back. Rule for
 new code: a transactional read method whose client error a caller handles must
 not mark that caller's transaction, either by `noRollbackFor` or by returning
-the outcome instead of throwing. Still open (issue #205): while the learner
-follows plans, an outdated plan with an active exam day offers no goal in its
-subject until the plan is saved anew or plan following is switched off; an
-outdated plan without an exam day leaves ordinary learning available.
+the outcome instead of throwing. Issue #205 was closed on 26 November 2026: a
+plan that cannot be evaluated defines no exam scope, so ordinary learning stays
+open also with an active exam day (§10.2).
 
 **Goal in progress after a regrouping, 25 November 2026.** The same holds for
 the goal a learner is working on. When a regrouping moves an ordinary goal in
@@ -5371,8 +5383,8 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   (`app/src/utils/learnerNavigation/learnerUnitMapProjection.ts` and
   `learnerUnitMapPreview.ts`) renders the learner's graph as units and atomic
   goals for Mathematics and Physics of the Gymnasium and for qualifying
-  courses (next sentence), under a visible construction-site notice; other
-  subjects appear in the goal tree. Since 27 November 2026 a
+  courses (next sentence); its construction-site notice is gone since
+  3 December 2026. Other subjects appear in the goal tree. Since 27 November 2026 a
   course outside these two subjects gets the map from its own data: it
   qualifies when it states complete unit coverage
   (`learningUnitCoverage: "complete"`) and every delivered atomic goal has
@@ -5382,8 +5394,8 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   declares; its view sections never join the stages of the Gymnasium. The
   backend passes the coverage statement on with the unit layer of the
   delivered landscape. A course whose tree comes through a composition view
-  does not qualify yet. Since 3 December 2026 a view whose derived unit
-  coverage is complete qualifies in the same way (decision at the top).
+  qualifies since 3 December 2026 when its derived unit coverage is complete
+  (decision at the top).
   Since 30 November 2026 the map draws nested declared
   units (issue #234): a unit that names a `parentUnitId` lies inside its
   parent at any depth; sibling units take their declared `order` (without it
@@ -5394,8 +5406,8 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   children, a cluster that encloses another with the same goals opens the
   enclosing unit, and a parent's progress counts every atom of its total
   scope. Under a declared course unit the goal tree never puts a goal before
-  the sibling branch that holds one of its visible prerequisites; the
-  Gymnasium trees keep their present order until that rule has its own review.
+  the sibling branch that holds one of its visible prerequisites; since
+  3 December 2026 the sections of the Gymnasium trees follow the same order.
   One deck rule holds across the Cockpit
   (map, card actions, goal card, detail view and learning book), the
   backend's: a `vocabularySource`, an `srs-deck` tag or the `memorization`
@@ -5408,11 +5420,11 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   path does not offer yet makes the child the focus (22 November 2026). A
   course whose declared units own all its goals offers its top-level units as
   initial scope options. Tree siblings follow the shared
-  projected prerequisite and study order wherever the map shows those siblings. The Gymnasium curricula do not declare
-  their units completely yet, so for Mathematics and Physics this preview
-  takes the sections of the Land views as stand-ins, always at the deepest
-  top-down step (the step control was removed on 17 November 2026), orders
-  sibling sections as the view lists them, and merges the two
+  projected prerequisite and study order wherever the map shows those siblings.
+  For Mathematics and Physics the map takes the sections of the Land views as
+  units, always at the deepest top-down step (the step control was removed on
+  17 November 2026), orders sibling sections by the rule of a board (since
+  3 December 2026), and merges the two
   stages across the subjects through a provisional table of view node ids
   (`PROVISIONAL_STAGE_PLAN_UNITS`), to be removed once plan units are
   declared. `buildLearnerMapProjection` is kept but no longer rendered.
@@ -5437,12 +5449,15 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   the parent as solid arrows, no arrow that follows from a longer path, the
   closing goals on the last unit, the opening's arrows on every board that
   has one (also on a board without child units, to the goals nothing else
-  precedes; a block has no opening), and no arrow by rule to a deck. Part I
+  precedes; a block has no opening), and since 19 December 2026 the arrows to
+  a deck that the goals of its cards give. Part I
   of the Linear Algebra course thus draws its 21 declared steps and one arrow
   from the opening to its first block; in Part II the connecting block, whose
   goal "Measure areas and volumes" needs the cofactor block, comes after the
   last block, and one arrow leaves the cofactor block. The units an integrating goal draws on are
-  on the rails of the selected goal. Gymnasium boards keep their arrows. An arrow that is alone on a side of a box leaves and enters
+  on the rails of the selected goal. Since 19 December 2026 the boards of the
+  Gymnasium draw their order by the same rule, except sections a learning
+  material binds. An arrow that is alone on a side of a box leaves and enters
   at the middle of that side. Every arrow has its own two ports and its own
   route; an order that has no arrow (the units in their declared order, a
   parent's other goals behind its last unit) only fixes the layers of the
@@ -6229,7 +6244,9 @@ Interpretation:
   disappeared again, "Keep in view" did not keep it usable, and the cards were
   properly visible only with voice off. The FAQ of the web app carries the
   advice for learners (`chatgpt-voice-flashcards` in
-  `app/src/utils/faqViewCopy.ts`).
+  `app/src/utils/faqViewCopy.ts`). Practice during voice remains unsolved.
+  Practising cards by conversation in voice mode has been proposed and awaits
+  a decision.
 * The component keeps a running practice usable while the conversation goes on
   (8 December 2026). The Codex client hides the component whenever its place in
   the thread disappears, which voice causes each time the coach speaks; the
@@ -6655,15 +6672,32 @@ When an LLM/agent works on this repo, it should:
   * AGENTS.md is for *concepts & policies*,
   * code files are for implementation details.
 
+* **Know where things are**:
+  * The frontend under `app/` uses React, TypeScript and Vite for the Cockpit, the Workbench and the trainer views. Most curriculum, QA and documentation tools are `tsx` scripts under `app/scripts/`, registered in `app/package.json` (on 11 November 2026 more than 500 files and about 270 npm scripts).
+  * The backend uses Spring Boot 4.1, Gradle and Java 25 from Amazon Corretto, pinned by `.java-version` and `.corretto-version`. Its main packages under `com.skillpilot.backend` are `openai`, `claude`, `connectors.claude`, `connectors.gemini`, `oauth`, `mcp`, `service`, `landscape`, `composition` and `completion`. It serves the built frontend from `backend/src/main/resources/static/`.
+  * The Python and Node tools under `scripts/` include release checks, exam task bank builders, the chat walks and asset deployment.
+  * The toolchain (Node from `.nvmrc`, Java 25.0.2 Corretto, Python 3.11), the first start and the conventions for contributions stand in `CONTRIBUTING.md`. For the QA lanes and CI rules that apply to curriculum changes start at `docs/qa-ci/index.md`.
+
+* **Commit and open pull requests as `CONTRIBUTING.md` says**: Conventional Commits where a scope is meaningful, for example `fix(openai): …`. Branch off `main` and open pull requests against `main`.
+
 * **Keep the project root clean**:
   * Write temporary files, verification scripts, logs, or one-off migration scripts to the `tmp/` directory (or `docs/` if permanent).
   * Never write transient files directly to the project root.
+  * `tmp/` can hold hundreds of gigabytes, including nested checkouts with their own copies of `CLAUDE.md` and `AGENTS.md`, and `site/` holds the built documentation. Scope every search to a specific directory such as `app/`, `backend/src/`, `curricula/` or `docs/`. Never run a recursive `grep` or `find` from the repository root.
 
 * **Never edit generated artifacts by hand**:
   * Generated Markdown starts with a "Generated artifact" notice naming its script; change the source and regenerate (`docs/dev/documentation-guidelines.md`).
   * The bilingual Graph Definition compendium is single-sourced in `docs/concept/skill-graph/source/` and compiled by `docs/concept/skill-graph/build_spec.py`. Its Markdown pages, PDFs and generated diagrams are build outputs.
 
-* **Keep `CLAUDE.md` consistent**: it is the short practical orientation derived from this file. This file wins on any conflict; update both.
+* **Write documentation by its guidelines** (`docs/dev/documentation-guidelines.md`):
+  * Write in English by default. Use German only for German-specific audiences, including curriculum law, Bundesland rollout and German learner-facing texts. Keep each document in one language. Bilingual pairs use `.de.md` and `.en.md` and stay aligned.
+  * Add every new durable document to its section `index.md` and to `mkdocs.yml`. Dated dossiers and generated reports go into the section index only.
+  * One concept has one name. `check:terminology` reports retired wording and names its replacement.
+  * For a change of documentation only, the five faster checks in `CONTRIBUTING.md`, "Before you open a pull request", are enough. Build the site with `pip install -r requirements-docs.txt && mkdocs build`.
+
+* **Keep `CLAUDE.md` short and consistent**: it is the orientation for Claude Code (`claude.ai/code`), derived from this file, and every chat loads it at its start.
+  * This file wins on any conflict; update both. Nobody needs to read this file whole: `CLAUDE.md` names the section for each kind of work.
+  * On 26 December 2026 the Product Owner had it cut from about 1,700 to about 200 lines, after every paragraph had been compared with this file. Keep it at that length. A new decision goes into this file and gets a line there only when nearly every task depends on it.
 
 * **Cut a unit in the canonical catalog, with core and extension** (Product Owner, 13 December 2026):
   * A unit you touch in a sprint is cut in the canonical catalog of its subject, not for one Land: a core with a closing task that requires only core goals and cards bound to core goals only, and optional extensions with their own task and cards.
@@ -6685,7 +6719,7 @@ When an LLM/agent works on this repo, it should:
 * **Leave production and the run's files alone while the coach web test runs** (rule since 28 November 2026):
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.
   * The agent that starts a run tells the person, and says "deploy ok" when the run has ended. Until then no agent deploys, asks for a deployment or switches the branch of the checkout the run uses. No agent changes the files the run binds either: `scripts/claude_coach_web_e2e.mjs`, `scripts/claude_plugin_e2e.mjs`, `scripts/claude_plugin_e2e_assertions.mjs`, `scripts/config/claude-coach-web-e2e.json`, `ai/claude/plugin-e2e/` and the plugin package. A run in progress shows in the process list: `ps -eo args | grep '[c]laude_coach_web_e2e.mjs run'`.
-  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way. Since 7 December 2026 the record names run `2026-12-07T05-48-09.310Z` and the candidate 1.2.2. It was the first complete run over all tools and both MCP Apps, as the Product Owner decided on 5 December 2026, and he approved it that day.
+  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way. Since 7 December 2026 the record names run `2026-12-07T05-48-09.310Z` and the candidate 1.2.2. It was the first complete run over all tools and both MCP Apps, as the Product Owner decided on 5 December 2026, and he approved it that day. Since that evening the record names run `2026-12-07T22-24-44.457Z` on the build with the shortened tool descriptions, which he approved on 8 December 2026.
 
 * **Hand a server step over as commands that refuse a wrong input themselves** (rule since 7 December 2026):
   * On 7 December 2026 a step wrote an nginx template with `git show … > file` and named the checkout only in the text around it. Run from another folder, `git show` failed and the redirect left an empty file. The empty file was installed, `nginx -t` passed, and the reload removed the Claude host: for about a quarter of an hour `mcp-claude.skillpilot.com` presented the certificate of the OpenAI host. The person's own check right after the reload still looked right.
@@ -6696,6 +6730,7 @@ When an LLM/agent works on this repo, it should:
 * **Spare the local machine** (Product Owner, 15 December 2026):
   * Several agent sessions share one development machine, and it already runs close to its limit. On 4 December 2026 it overheated and switched itself off while several sessions loaded all cores.
   * Do not run heavy local jobs side by side, and do not spread them over subagents: `run_ci.sh`, Gradle test suites, browser batches and validations of the whole catalog. Look at the load first (`uptime`). When it is already high, push and let the CI of the pull request do the run, and say so.
+  * A clean backend check runs with `cd backend && ./gradlew clean check`.
 
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.
@@ -7487,9 +7522,10 @@ Provider-facing contracts must use derived temporary context instead:
   strict Verified Recall. Learner-facing Claude responses translate tool
   results into the learning goal, feedback and next step and do not expose
   revisions, graph fields, capabilities or QA terminology unless the user asks
-  an explicit developer or diagnostic question. The optional Claude
-  Code/Cowork plugin bundles the same remote MCP server with a provider-specific
-  Skill; it is a separate distribution lane, not a second service or identity.
+  an explicit developer or diagnostic question. The Claude plugin bundles the
+  same remote MCP server with a provider-specific Skill; it is a separate
+  distribution lane, not a second service or identity. Plugin, skill and
+  connector together are the offering for Claude (7 December 2026, §0.1).
 
 LLM/learning-coach prompts should reinforce that:
 
@@ -7625,6 +7661,12 @@ provider policy and product review explicitly permit it.
   rollback artifacts, not active parity targets; do not edit them to mirror a
   current V1 feature. Obsolete `startCode`, `chatSessionToken`, Action,
   visible-relay, and model-built deep-link mechanics never return to V1.
+  After a change of the ChatGPT skill, coaching policy, server instructions or
+  coach context, run the learner journeys against a local backend as CI does:
+  `scripts/test_openai_learner_journeys.sh tmp/openai-submission/skillpilot-coach-<version>-submission.zip`.
+  A plain Gradle run of `OpenAiDeCoachEndToEndIntegrationTest` skips the learner
+  turn without `SKILLPILOT_OPENAI_TEST_ZIP` and can pass where CI fails. The
+  turn's request has a limit of 200,000 bytes (181,692 on 9 December 2026).
 - **MCP-App state rule:** user-facing labels and released learning content belong
   in `content` / `structuredContent`. Permanent-ID handling and Level 2
   curriculum or personalization configuration stay in the first-party WebGUI;
@@ -7742,7 +7784,7 @@ provider policy and product review explicitly permit it.
   may create `contracts/published/` and advance `release-index.json`; published
   snapshots are immutable.
 - **Claude Connector v1:** See `ai/claude/connector-v1/README.md`. The remote
-  connector owns OAuth, MCP, all tools and both MCP Apps UIs; the optional
+  connector owns OAuth, MCP, all tools and both MCP Apps UIs; the
   plugin under `ai/claude/plugin/skillpilot-coach-v1/` adds only the coaching
   Skill and the declaration of that same connector. Release and publication
   follow `docs/deploy/claude-connector-v1-release.md` and

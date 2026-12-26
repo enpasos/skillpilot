@@ -9,6 +9,13 @@ const { chromium } = createRequire(new URL('../app/package.json', import.meta.ur
 const html = await readFile(new URL('config/progress-dashboard.html', import.meta.url), 'utf8')
 const katex = new URL('../app/node_modules/katex/dist/', import.meta.url)
 
+// The levels have the colours of the application, from white to dark green.
+const levelColours = (source, pattern) => [...source.matchAll(pattern)].map(match => match.slice(1, 5).join(' '))
+const application = await readFile(new URL('../app/src/utils/curriculumQualityPresentation.ts', import.meta.url), 'utf8')
+const inPage = levelColours(html, /^\.m(\d) \{--edge:(#\w+); --fill:(#\w+); --text:(#\w+)\}$/gm)
+assert.equal(inPage.length, 10)
+assert.deepEqual(inPage, levelColours(application, /^ {2}M(\d): 'border-\[(#\w+)\] bg-\[(#\w+)\] text-\[(#\w+)\]/gm))
+
 const all = ['path', 'closing', 'level', 'chat', 'acceptance']
 const block = (id, part, state, extra = {}) => ({ id, part, state, name: 'Baustein ' + id, question: 'Warum ist $x^2$ nie negativ?',
   course: null, open: state === 3 ? [] : all, missing: [], ...extra })
@@ -81,6 +88,8 @@ try {
     assert.equal(await text(page, 'h1 + .level'), s.level)
     assert.equal(await text(page, '.ladder [aria-current=step]'), s.level)
     assert.equal(await page.locator('.ladder li').count(), 10)
+    // Every level wears its own colour, also one that the subject has not reached; the frame marks where it stands.
+    assert.equal(new Set(await page.locator('.ladder li').evaluateAll(all => all.map(e => getComputedStyle(e).backgroundColor))).size, 10)
     assert.equal(await page.locator('nav [aria-current=page]').count(), s.blocks.length ? 1 : 0)
     shapes.set(s.key, await page.locator('#view > *, #view h1, #view h2, #view summary, #block').evaluateAll(all => all.map(e => e.localName + '.' + e.className)))
     await close(page)

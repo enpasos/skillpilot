@@ -68,7 +68,8 @@ for (const theme of ['', 'dark:']) {
     }
     const bg = color('bg'); const fg = color('text')
     backgrounds.add(bg)
-    if (level !== 'M0') {
+    if (level === 'M0') assert.equal(bg, '#ffffff', 'the levels start from white')
+    else {
       const [red, green, blue] = bg.match(/[a-f\d]{2}/gi)!.map(part => parseInt(part, 16))
       assert(green > red && green > blue && luminance(bg) < previous, `${level} is a progressively darker green`)
       previous = luminance(bg)
@@ -77,6 +78,7 @@ for (const theme of ['', 'dark:']) {
     const darker = Math.min(luminance(bg), luminance(fg))
     assert((lighter + 0.05) / (darker + 0.05) >= 4.5, `${level} ${theme || 'light'} normal text contrast`)
   }
+  assert(luminance([...backgrounds].at(-1)!) > 0.03, 'M9 is a dark green, not black')
   assert.equal(backgrounds.size, 10, 'M0 and all nine steps have distinct fixed styles in each theme')
 }
 for (const language of ['de', 'en'] as const) {
