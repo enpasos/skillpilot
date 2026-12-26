@@ -1391,8 +1391,10 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         ? fullCourse ? 'j6' : 'math-e1'
         : prefix + periods[land]
       if (fullCourse) {
-        regular(axesExam.id)
-        assert.deepEqual(trail.get(axesExam.id), trail.get(axes), context)
+        // Without a Land the closing task of the block „Werte und Veränderungen aus Diagrammen lesen“ examines the axes.
+        const exam = land === 'de' ? '9a800510-ae22-59ef-b594-0aad4e18cf4a' : axesExam.id
+        regular(exam)
+        assert.deepEqual(trail.get(exam), trail.get(axes), context)
       }
       const models: Record<string, string> = {
         st: 'math-acquisition-seki-j7-8', sn: 'math-layout-sekii-j11-12', hh: 'math-layout-sekii-q1-q2',

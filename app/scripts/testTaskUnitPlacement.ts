@@ -500,27 +500,21 @@ for (const [suffix, levels] of [
       assert(!projection.goalIdsOutsideUnits.includes(id), label)
     }
   }
-  // Closing a common ancestor leaves the task in its authored section, even when
-  // the examined skills span both stages. Only a move changes its visible owner.
-  const check = (id: string, level: string, section: string, rule: 'stays' | 'moves' | 'closesUnitAbove', unit = section) => {
+  // The task of a block stands in its block, for the author and for the learner.
+  const staysInBlock = (id: string, { id: section, level }: { id: string; level: string }) => {
     if (!levels.includes(level)) return absent(id)
     const label = view.viewId + '/' + id
     const place = placements.get(id)
     assert(place, label)
-    assert.deepEqual([place.rule, place.sectionId, place.unitId], [rule, section, unit], label)
+    assert.deepEqual([place.rule, place.sectionId, place.unitId], ['stays', section, section], label)
     assert.deepEqual(owners(authored, id).map(row => row.id), [section], label)
     const visible = owners(learner, id)
-    assert.deepEqual(visible.map(row => row.id), [rule === 'moves' ? unit : section], label)
+    assert.deepEqual(visible.map(row => row.id), [section], label)
     const branch = level === 'I' ? 'physics-seki' : 'physics-sekii-' + suffix.slice(-2)
     assert(visible[0].ancestry.includes(branch), label)
   }
-  check(conductivity, 'I', 'physics-j9-practice', 'closesUnitAbove', 'physics-seki')
-  check(electricalSafety, 'I', 'physics-j9-practice', 'closesUnitAbove', 'physics-seki')
-  // The blocks of the introductory phase close with tasks of their own. These four stay in the Länder (25 December 2026).
-  for (const id of [video, airResistance, energy, curve]) absent(id)
-  const fieldBlock = '23a1820e-1e4e-5b41-8df5-6e821ba6b171'
-  if (levels.includes('I')) check(magneticField, 'L', 'physics-q1-practice', 'closesUnitAbove', 'physics-root')
-  else check(magneticField, 'L', 'physics-q1-practice', 'moves', fieldBlock)
+  // The blocks close with tasks of their own. These seven older tasks stay in the Länder (25 and 26 December 2026).
+  for (const id of [video, airResistance, energy, curve, conductivity, electricalSafety, magneticField]) absent(id)
 
   // Circular motion is taught in E1.
   const circularMotion = '2bc4e833-480f-59f4-a845-ba1d472af754'
@@ -532,7 +526,7 @@ for (const [suffix, levels] of [
     const matches = physicsBlocks.filter(block => blockHoldsTask(block, goalId))
     assert.equal(matches.length, 1, goalId)
     if (matches[0].withdrawnPracticeIds?.includes(goalId)) absent(goalId)
-    else check(goalId, matches[0].level, matches[0].id, 'stays')
+    else staysInBlock(goalId, matches[0])
   }
 }
 

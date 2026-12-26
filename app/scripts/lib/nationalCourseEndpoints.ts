@@ -19,8 +19,8 @@ const levels: Record<string, string[]> = {
 
 export const midpoint = 'bea0e5a0-4833-5337-b6f1-7251b8cf8089'
 
-/** Older tasks that have left the course without a Land since 25 December 2026, because every block from E1 to Q3
- * closes with a task of its own. They stay in the catalog and in the Länder. The backend reads stored plans
+/** Older tasks that have left the course without a Land since 25 December 2026, because every block from grade 5 to
+ * Q3 closes with a task of its own. They stay in the catalog and in the Länder. The backend reads stored plans
  * without them from the same list, which also names the sections that went with them. */
 export const withdrawnNationalTasks: ReadonlySet<string> = new Set(Object.values(withdrawnTasks).flat())
 

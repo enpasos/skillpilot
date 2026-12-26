@@ -8,9 +8,15 @@ import {prepareLandscapeEntries} from '../app/src/hooks/useLandscapes'
 import {collectCompositionProjectionRoleGoalIds} from '../app/src/utils/authoring/compositionViewAuthoring'
 import {applyCompositionViewProjection} from '../app/src/utils/compositionViewRuntime'
 import {goalMatchesFilters} from '../app/src/utils/goalFilters'
+import {isNationalCourseView, withdrawnNationalTasks} from '../app/scripts/lib/nationalCourseEndpoints'
 const folder='curricula/DE/Gymnasium/quality/learning-units/physics-directed-quantity-arrows-20261126-v1/routes/applicability'
 const physicsId='7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a',k4='2569d84a-5bf1-542b-bc43-6ade1df971c4',arrow='b77a7e93-22f9-5722-a4cc-f18a149ab030'
 const digest=(x:any)=>createHash('sha256').update(typeof x==='string'||Buffer.isBuffer(x)?x:JSON.stringify(x)).digest('hex')
+/**
+ * The audit found the task in 42 Land views and in the three views without a Land. Since 26 December 2026 the closing tasks
+ * of the blocks examine its goals in the course without a Land, and the task left these three views. The Länder keep it.
+ */
+const leftTheView = (view: any): boolean => withdrawnNationalTasks.has(k4) && isNationalCourseView(view)
 /** The current K4 offer receipt; scripts/config/physics-arrow-current-receipts.json points at it. */
 export const arrowWarningSuccessorPath = (root: string): string =>
   JSON.parse(readFileSync(resolve(root, 'scripts/config/physics-arrow-current-receipts.json'), 'utf8')).k4CurrentOffer
@@ -67,15 +73,17 @@ export function buildCurrentArrowWarningSuccessor(root: string) {
       k4Visible: visible.has(k4), k4Offered: roles.targetGoalIds.has(k4) && visible.has(k4)
         && goalMatchesFilters(goals.get(k4), filters)}
   })
-  const expectedOffers = source.views.filter((view: any) => view.assessmentOffered).map((view: any) => view.viewId).sort()
+  const expectedOffers = viewStates.filter(state => !leftTheView(state)
+    && source.views.find((view: any) => view.viewId === state.viewId)?.assessmentOffered).map(state => state.viewId).sort()
   const offeredViewIds = viewStates.filter(view => view.k4Offered).map(view => view.viewId).sort()
   assert.deepEqual(offeredViewIds, expectedOffers, 'Current K4 offer scope differs from the reviewed source decision')
   for (const state of viewStates) {
     const decision = source.views.find((view: any) => view.viewId === state.viewId)
     assert(decision, `Missing A2 source decision for ${state.viewId}`)
+    const offered = decision.assessmentOffered && !leftTheView(state)
     assert.equal(state.arrowRole, decision.projectionRole)
-    assert.equal(state.k4Role, decision.assessmentOffered ? 'target' : 'absent')
-    assert.equal(state.k4Visible, decision.assessmentOffered)
+    assert.equal(state.k4Role, offered ? 'target' : 'absent')
+    assert.equal(state.k4Visible, offered)
   }
   const compile = (control: string) => {
     const documents = structuredClone(catalog)
@@ -148,15 +156,17 @@ export function validateArrowWarningDisposition(input:any) {
   assert(currentAudit, 'A current individual K4 offer successor is required')
   assert.deepEqual(currentAudit.exactWarning, currentFinding, 'Current K4 diagnostic differs from its individual successor')
   assert.deepEqual(currentAudit.compiledJurisdictions, expectedJurisdictions)
-  assert.deepEqual(currentAudit.offeredViewIds, input.expectedOfferedViews, 'Current K4 successor offer set differs from the reviewed views')
+  const national = new Set(currentAudit.viewStates.filter(leftTheView).map((row:any)=>row.viewId))
+  assert.equal(national.size,5)
+  assert.deepEqual(currentAudit.offeredViewIds, input.expectedOfferedViews.filter((id:string)=>!national.has(id)), 'Current K4 successor offer set differs from the reviewed views')
   assert.equal(currentAudit.reviewedGoals.find((row:any)=>row.goalId===k4).canonicalGoalJsonStringifySha256,digest(goal))
   assert.equal(currentAudit.reviewedGoals.find((row:any)=>row.goalId===arrow).canonicalGoalJsonStringifySha256,digest(arrowGoal))
   assert.equal(currentAudit.viewStates.length,90)
   assert.equal(new Set(currentAudit.viewStates.map((row:any)=>row.viewId)).size,90)
-  assert.deepEqual(currentAudit.counts,{landTargetOffers:42,ownNationalTargetOffers:3,preparationViewsWithoutK4:45})
+  assert.deepEqual(currentAudit.counts,{landTargetOffers:42,ownNationalTargetOffers:0,preparationViewsWithoutK4:45})
   assert.equal(currentAudit.newWarningAcceptanceOrSourceAuthorityGranted,false)
   const noOverride=currentAudit.countermodels.find((row:any)=>row.control==='withoutOverride')
-  assert.equal(noOverride.offeredViewIdsAfterCompiledJurisdictionFilter.length,3)
+  assert.equal(noOverride.offeredViewIdsAfterCompiledJurisdictionFilter.length,0)
   assert(noOverride.findings.some((finding:any)=>finding.code==='APV-203'))
   const noBoundary=currentAudit.countermodels.find((row:any)=>row.control==='withoutBoundary')
   assert.equal(noBoundary.compiledJurisdictions.length,16)
@@ -178,9 +188,8 @@ export function loadAndVerifyArrowWarningDisposition(root:string) {
   assert.deepEqual(buildCurrentArrowWarningSuccessor(root), currentAudit, 'Current individual K4 offer successor is stale')
   assert.equal(currentAudit.predecessorAudit.path, entry.evidence.currentPreparationReviewPath)
   assert.equal(currentAudit.predecessorAudit.sha256, entry.evidence.currentPreparationReviewSha256)
-  assert.deepEqual(currentAudit.offeredViewIds, audit.exactOfferedViewIds)
   assert.deepEqual(currentAudit.compiledJurisdictions, audit.compiledJurisdictions)
-  for (const field of ['landTargetOffers','ownNationalTargetOffers','preparationViewsWithoutK4']) {
+  for (const field of ['landTargetOffers','preparationViewsWithoutK4']) {
     assert.equal(currentAudit.counts[field], audit.counts[field])
   }
   const expectedJurisdictions=sources.states.filter((s:any)=>s.decision==='lowerStageTargetOperationalisation').map((s:any)=>'DE-'+s.land).sort()

@@ -428,6 +428,28 @@ test('directed quantity arrow own preparation never exposes K4', async () => {
 })
 
 
+test('without a Land the closing task of the block examines the arrows, and K4 does not come back', async () => {
+  const {measurePhysicsArrowRoutes, k4Id} = await import('./physics_arrow_route_validation')
+  const closingTask = '1f8e6771-4ef7-5a52-b62f-fe47a695d4b9'
+  const viewFiles = ['de-de-gym-seki-physics.view.json']
+  const missing = measurePhysicsArrowRoutes(root, {viewFiles, mutateView: view => {
+    const remove = (nodes: any[]) => {
+      for (let i = nodes.length - 1; i >= 0; i--) {
+        if (nodes[i].goalId === closingTask) nodes.splice(i, 1)
+        else if (nodes[i].kind === 'structure') remove(nodes[i].children)
+      }
+    }
+    remove(view.rootNodes)
+    return view
+  }})
+  assert.deepEqual(missing.violations.map(v => v.kind), ['missing-closing-task'])
+  const returned = measurePhysicsArrowRoutes(root, {viewFiles, mutateView: view => {
+    view.rootNodes.push({kind: 'goalEntry', goalId: k4Id})
+    return view
+  }})
+  assert.ok(returned.violations.some(v => v.kind === 'wrong-k4-exposure'))
+})
+
 test('K4 warning disposition is current, exact and rejects a same-key scope expansion', async () => {
   const {loadAndVerifyArrowWarningDisposition,validateArrowWarningDisposition} = await import('./physics_arrow_applicability_review')
   const input = loadAndVerifyArrowWarningDisposition(root)

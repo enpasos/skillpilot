@@ -68,7 +68,7 @@ for (const [goal, exam] of Object.entries(exams)) {
   assert.equal(examData.scoring.steps.reduce((sum, step) => sum + step.points, 0), examData.scoring.maxPoints)
   assert.ok(examData.scoring.passingPoints > 0 && examData.scoring.passingPoints <= examData.scoring.maxPoints)
 }
-// The common Sek I course covers all four skills and their assessments before the course split.
+// The common Sek I course covers all four skills before the course split.
 const commonSekIViews = new Set(['de-de-gym-seki-math', 'de-de-gym-math-gk', 'de-de-gym-math-lk'])
 let views = 0
 const viewErrors: Array<{ view: string; findings: unknown[] }> = []
@@ -86,7 +86,8 @@ for (const file of readdirSync(resolve(root, dir)).filter(file => file.endsWith(
     const landTarget = hasCalculation && states.includes(view.scope.jurisdiction ?? '') && view.scope.stage !== 'SekII'
     const expected = commonSekI || landTarget
     assert.equal(targetGoalIds.has(id), expected, `${file}: wrong source scope for ${id}`)
-    assert.equal(targetGoalIds.has(exams[id]), expected, `${file}: missing or excess actual assessment for ${id}`)
+    // Without a Land the closing tasks of the blocks examine these skills since 26 December 2026.
+    assert.equal(targetGoalIds.has(exams[id]), landTarget, `${file}: missing or excess actual assessment for ${id}`)
   }
   const findings = compileCompositionView(view, landscape).findings.filter(finding => finding.severity === 'error')
   if (findings.length) viewErrors.push({ view: file, findings })

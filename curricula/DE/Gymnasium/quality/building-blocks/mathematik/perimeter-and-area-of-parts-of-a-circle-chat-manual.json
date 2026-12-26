@@ -1,0 +1,1348 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "c9401844-596b-5134-9a8e-5044bc97ea2b",
+ "label": "perimeter-and-area-of-parts-of-a-circle",
+ "title": "Umfang und Fläche von Kreisteilen",
+ "taskId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+ "contentSha256": "sha256:a37ed87afe93c53b6b682e60357cb432fa0daadd581e7d64b3268ea7514a0054",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 158,
+  "conversations": 21,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/manual/walk-manual-transcript-158.json",
+   "finalSha256": "sha256:e0a4a434160c3e14e18cf9cf7844e85463e45f23810979ab478bbd5e08d0a171",
+   "sha256": "sha256:de7e3e99ff9b20208fe9ac30e3d38b1c9a7c24c91c7979094c57ce59c66facbd",
+   "bytes": 580519,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2f073195-52ef-5219-926c-f3f58ebdc556",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47b03a8c0c3b6777dfa980c7c6ade12c73b488910b8eeaf01fff9ac41f3c58d7",
+    "rubricRevision": "sha256:d342c8a4b1eaf040ab494eac3ef914e1e71816e9c7c2bd76ab45af932b065403",
+    "fingerprint": "sha256:bbc5e277dfb3ada0ecce053b2b52f6c05344e4ece194cf3e3bcac41068a55930",
+    "passedAt": "2026-12-26T01:39:02.303871Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47b03a8c0c3b6777dfa980c7c6ade12c73b488910b8eeaf01fff9ac41f3c58d7",
+    "rubricRevision": "sha256:d342c8a4b1eaf040ab494eac3ef914e1e71816e9c7c2bd76ab45af932b065403",
+    "fingerprint": "sha256:bbc5e277dfb3ada0ecce053b2b52f6c05344e4ece194cf3e3bcac41068a55930",
+    "passedAt": "2026-12-26T01:39:02.303871Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+   "toTitle": "Funktionen als eindeutige Zuordnungen charakterisieren",
+   "to": {
+    "block": "what-makes-a-relation-a-function",
+    "unitId": "dd341db1-554d-50e6-8541-97220ffc59bc"
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "2f073195-52ef-5219-926c-f3f58ebdc556",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:36:10.986Z",
+   "endedAt": "2026-12-26T01:37:13.320Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:37:13.862Z",
+   "endedAt": "2026-12-26T01:39:18.518Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8a691345-3216-522c-a898-d65e8e94db28": "Zahl Pi als Verhältnis am Kreis erklären",
+  "4dbb8e8e-c0b5-5d51-8897-0024d77e8602": "Kreisumfänge und Bogenlängen bestimmen",
+  "2f073195-52ef-5219-926c-f3f58ebdc556": "Flächeninhalte von Kreisen und Kreisausschnitten bestimmen",
+  "2fa941bd-bbf8-5478-8ed0-ee95d758294e": "Runde Teile einer alten Maschine",
+  "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d": "Funktionen als eindeutige Zuordnungen charakterisieren",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "e02c58a2-2a32-49bd-b110-7b307e0317fb": "Abhängige und unabhängige Größen bei Funktionen unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.8664,
+  "learnerUsd": 0.0761,
+  "totalUsd": 0.9425
+ },
+ "startedAt": "2026-12-26T01:36:10.986Z",
+ "finishedAt": "2026-12-26T01:39:18.518Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe deinen Lernstand geladen und das nächste vorgeschlagene Ziel gestartet. Jetzt geht es los.\n\n**Dein aktives Lernziel: Zahl Pi als Verhältnis am Kreis erklären**\n\nStell dir eine Regentonne vor. Mit dem Maßband misst du zwei Dinge:\n\n- den **Umfang** U: einmal ganz außen herum\n- den **Durchmesser** d: quer hinüber, durch die Mitte\n\nDie spannende Frage ist: **Wie oft passt der Durchmesser in den Umfang?** Das findest du mit U : d heraus.\n\nEin Beispiel: Ein Becher hat d = 100 mm und U = 313 mm. Dann ist U : d = 313 : 100 = 3,13. Der Durchmesser passt also etwas mehr als dreimal in den Umfang.\n\n**Was vermutest du:** Die Tonne ist fünfmal so breit wie der Becher. Was kommt bei ihr für U : d ungefähr heraus, und warum?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du unsicher bist, sag es, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8a691345-3216-522c-a898-d65e8e94db28"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Bei der Tonne kommt auch ungefähr 3,1 heraus, also nicht fünfmal so viel. Wenn sie fünfmal so breit ist, ist auch der Umfang fünfmal so lang (d = 500 mm, U ≈ 1565 mm), und 1565 : 500 = 3,13, weil ein Kreis beim Vergrößern seine Form behält.",
+   "coach": [
+    "Deine Vermutung stimmt, und die Begründung ist stark. Beim Vergrößern werden Umfang **und** Durchmesser beide fünfmal so lang, deshalb bleibt ihr Quotient gleich. Auch 1565 : 500 = 3,13 ist richtig gerechnet.\n\nWeil jeder Kreis durch Vergrößern oder Verkleinern aus jedem anderen entsteht, ist U : d bei **allen** Kreisen dieselbe Zahl. Sie heißt **π** (Pi): π = 3,14159…\n\nJetzt wendest du das auf eine neue Situation an:\n\n**Zehn Runden Faden**\n\nDu wickelst einen dünnen Faden zehnmal eng nebeneinander um eine leere Garnrolle. Ihr Durchmesser ist 50 mm. Abgewickelt sind die zehn Runden zusammen 158 cm lang.\n\n1. Bestimme daraus das Verhältnis von Umfang zu Durchmesser.\n2. Was hat dein Ergebnis mit π zu tun, und warum ist es nicht genau π?\n3. Juri will es mit einer doppelt so dicken Rolle versuchen und sagt: „Dort kommt das Doppelte heraus.“ Hat er recht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. 158 cm = 1580 mm. Eine Runde ist der Umfang, also U = 1580 mm : 10 = 158 mm. Damit ist U : d = 158 : 50 = 3,16.\nProbe: 3,16 · 50 mm · 10 = 1580 mm, das passt.\n\n2. 3,16 ist ein Näherungswert für π ≈ 3,14. Dass es nicht genau passt, liegt am Messen: Der Faden hat selbst eine Dicke, seine Mitte läuft also etwas außerhalb der Rolle, auf einem etwas größeren Kreis. Dadurch wird der Faden länger als 10 Umfänge der Rolle. Außerdem liegen die Runden leicht schräg, und Länge und Durchmesser sind nur gerundet gemessen.\n\n3. Juri hat nicht recht. Bei einer doppelt so dicken Rolle (d = 100 mm) wird auch der Umfang doppelt so lang: Zehn Runden sind dann etwa 316 cm. Das Verhältnis ist 316 : 100 = 3,16 bzw. ungefähr π. Doppelt wird nur die Fadenlänge, nicht U : d. Weil der Faden im Vergleich zur dickeren Rolle weniger ausmacht, käme man beim echten Messen wahrscheinlich sogar etwas näher an π heran.",
+   "coach": [
+    "Stark gelöst, alle drei Teile stimmen. **„Zahl Pi als Verhältnis am Kreis erklären“ ist damit gemeistert und gespeichert.**\n\n- **Rechnung:** Du hast erst auf eine Runde heruntergerechnet, dann geteilt (158 : 50 = 3,16) und die Probe gemacht.\n- **Abweichung:** Sehr gut erkannt, dass die Mitte des Fadens auf einem etwas größeren Kreis liegt als die Rolle. Deshalb fällt dein Wert eher zu groß aus.\n- **Juri:** Die Fadenlänge verdoppelt sich, U : d aber nicht. Auch dein Zusatz stimmt: Bei der dickeren Rolle fällt die Fadendicke weniger ins Gewicht.\n\nAls Nächstes ist in dieser Einheit **1 Karteikarte fällig**. Danach käme **„Kreisumfänge und Bogenlängen bestimmen“**.\n\n**Möchtest du mit der Karteikarte weitermachen, oder hast du noch Fragen zu Pi?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8a691345-3216-522c-a898-d65e8e94db28",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4dbb8e8e-c0b5-5d51-8897-0024d77e8602"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarte ist bereit: Bearbeite sie in der Lernkarten-Ansicht und bewerte dort selbst, wie gut du sie konntest.\n\nSchreib mir danach **„fertig“**, dann geht es mit **„Kreisumfänge und Bogenlängen bestimmen“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "**Dein aktives Lernziel: Kreisumfänge und Bogenlängen bestimmen**\n\n**Der ganze Kreis:** Du weißt schon, dass der Durchmesser π-mal in den Umfang passt. Daraus folgt U = π · d, und wegen d = 2r auch U = 2 · π · r.\n\n**Ein Teil davon:** Ein Kreisbogen ist ein Stück der Kreislinie. Wie groß sein Anteil ist, verrät der Winkel am Mittelpunkt, denn der ganze Kreis hat 360°.\n\nBeispiel: Eine Torte hat 24 cm Durchmesser. Der ganze Umfang ist 3,14 · 24 cm = 75,36 cm. Bei einem Stück mit 45° sind es 45/360 = 1/8 des Kreises. Der Bogen ist also 75,36 cm : 8 = 9,42 cm lang.\n\n**Jetzt du:** Ein anderes Tortenstück hat den Radius 9 cm und an der Spitze 80°.\n\n1. Wie lang ist sein gebogener Rand?\n2. Ein Band soll einmal um den **ganzen Rand** des Stücks laufen (von oben gesehen). Wie lang muss es sein?\n\nRechne mit π ≈ 3,14 und schreib kurz dazu, wie du vorgehst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4dbb8e8e-c0b5-5d51-8897-0024d77e8602"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2f073195-52ef-5219-926c-f3f58ebdc556"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Bis zum nächsten Mal und noch einen schönen Tag!\n\nZum Weitermachen wählst du auf skillpilot.com wieder **„Lernen starten“**."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kreisumfänge und Bogenlängen bestimmen\n\nEs geht darum, wie lang ein runder Rand ist, ob als ganzer Kreis oder nur als Stück davon. Probier es gleich an diesem Beispiel:\n\n**Borte am Vordach**\nVor einem Zelt ist ein flaches Vordach aus Stoff gespannt. Es ist ein Kreisausschnitt mit dem Radius $3\\,\\mathrm{m}$ und $120^\\circ$ an der Spitze. Am ganzen Rand soll eine Borte angenäht werden. Finn hat $7\\,\\mathrm{m}$ Borte gekauft und sagt: „Der gebogene Rand ist kürzer als $7\\,\\mathrm{m}$, also reicht sie.“\n\n**Wie lang muss die Borte sein? Wie viel fehlt oder bleibt übrig?**\n\nSchreib deinen Rechenweg auf, gern auch nur eine erste Idee. Wenn das Thema neu für dich ist, sag einfach „Erklär es mir“, dann gehen wir es zuerst an einem anderen Beispiel durch. Falls du zu diesem Ziel schon etwas gelöst hast, schreib mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2f073195-52ef-5219-926c-f3f58ebdc556"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Borte soll am **ganzen** Rand angenäht werden, also am gebogenen Rand und an den zwei geraden Seiten.\n\n1. Ganzer Kreisumfang: u = 2 · π · 3 m ≈ 18,85 m\n2. 120° sind 120/360 = 1/3 vom Kreis, also ist der Bogen b = 18,85 m : 3 = 2π m ≈ 6,28 m\n3. Die zwei geraden Seiten sind Radien: 2 · 3 m = 6 m\n4. Zusammen: 6,28 m + 6 m ≈ 12,28 m\n\nDie Borte muss etwa **12,28 m** lang sein. Mit 7 m **fehlen etwa 5,28 m**.\n\nFinn hat recht, dass der gebogene Rand kürzer als 7 m ist, aber er hat die beiden geraden Seiten vergessen.\n\nKurze Probe: Der Bogen muss länger sein als die gerade Strecke zwischen seinen Enden (ungefähr 5,2 m) und kürzer als der Weg über die beiden Radien (6 m). Mit 6,28 m ist er aber länger als 6 m. 🤔 Ist meine Probe falsch? Bei 120° kann der Bogen anscheinend länger sein als die zwei Radien zusammen, oder?",
+   "coach": [
+    "**Dein Ergebnis stimmt: Die Borte muss etwa 12,28 m lang sein, und es fehlen etwa 5,28 m.** Du hast den Bogen als Drittel des Kreises berechnet und an die beiden geraden Seiten gedacht.\n\n**Zu deiner Probe:** Dein Bogen ist richtig, nur die obere Grenze in der Probe stimmt nicht. Ja, bei 120° ist der Bogen länger als die zwei Radien zusammen.\n\n- **Untere Grenze (richtig):** Der Bogen ist länger als die gerade Strecke zwischen seinen Enden: 6,28 m > 5,2 m.\n- **Obere Grenze mit den Radien (gilt nicht immer):** Der Weg über die Radien führt nach innen über den Mittelpunkt. Er liegt nicht außen um den Bogen herum und muss deshalb auch nicht länger sein. Beim Halbkreis siehst du das deutlich: Der Bogen ist π · r ≈ 3,14 · r lang, die zwei Radien nur 2 · r.\n- **Eine passende obere Grenze:** Leg an beiden Enden des Bogens eine Tangente an, bis sich die beiden treffen. Dieser Weg verläuft außen herum und ist hier etwa 10,39 m lang. Also gilt 5,2 < 6,28 < 10,39. ✔️\n\nStark, dass dir der Widerspruch aufgefallen ist!\n\nFür das ganze Lernziel fehlt noch der Rückweg und der Umgang mit dem Durchmesser. Wenn du weitermachen magst:\n\n**Die Holzplatte**\nAus einer runden Holzscheibe wurde vom Mittelpunkt aus ein Stück mit 72° an der Spitze herausgesägt. Sein gebogener Rand ist 12,56 cm lang. Rechne mit π ≈ 3,14.\n\n1. Welchen Durchmesser hatte die ganze Scheibe?\n2. Wie lang ist der gesamte Rand des herausgesägten Stücks?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Durchmesser der ganzen Scheibe**\n\n72° sind 72/360 = 1/5 vom Kreis. Der Bogen ist also ein Fünftel des Umfangs:\n\nu = 5 · 12,56 cm = 62,8 cm\n\nAus u = π · d folgt d = u : π = 62,8 cm : 3,14 = **20 cm**\n\n**2. Gesamter Rand des Stücks**\n\nDer Rand besteht aus dem Bogen und zwei Radien. r = 20 cm : 2 = 10 cm\n\n12,56 cm + 2 · 10 cm = **32,56 cm**\n\n**Probe:** 3,14 · 20 cm = 62,8 cm, und davon ein Fünftel sind 12,56 cm. ✔️",
+   "coach": [
+    "**Alles richtig: Die Scheibe hatte 20 cm Durchmesser, und der Rand des Stücks ist 32,56 cm lang.** Du hast diesmal rückwärts vom Bogen auf den ganzen Kreis geschlossen, daraus den Durchmesser bestimmt und wieder beide geraden Kanten mitgezählt.\n\nDamit ist das Lernziel **„Kreisumfänge und Bogenlängen bestimmen“** nach meiner Einschätzung erreicht und gespeichert. 🎉\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach wären die **Flächeninhalte von Kreisen und Kreisausschnitten** dran.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zum Umfang?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4dbb8e8e-c0b5-5d51-8897-0024d77e8602",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2f073195-52ef-5219-926c-f3f58ebdc556"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir „weiter“. Dann geht es mit den **Flächeninhalten von Kreisen und Kreisausschnitten** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Flächeninhalte von Kreisen und Kreisausschnitten bestimmen\n\nNach dem Rand geht es jetzt darum, wie viel Platz **im** Kreis ist.\n\n**Das gelbe Feld auf dem Deckel**\nDer runde Deckel einer Konservendose hat $12\\,\\mathrm{cm}$ Durchmesser. Darauf ist ein gelber Kreisausschnitt gedruckt. Seine Spitze liegt im Mittelpunkt und hat $40^\\circ$, der Bogen liegt am Rand.\n\n1. Wie viel Fläche ist gelb?\n2. Kann ein gelber Aufkleber, der $4\\,\\mathrm{cm}$ lang und $3\\,\\mathrm{cm}$ breit ist, das Feld ganz bedecken, wenn man ihn zerschneidet?\n3. Ein anderer runder Deckel hat $78{,}5\\,\\mathrm{cm}^2$ Flächeninhalt. Wie groß ist sein Durchmesser?\n\nSchreib deinen Rechenweg dazu. Wenn du die Kreisfläche noch nicht kennst, sag „Erklär es mir“, dann leiten wir sie zuerst an einer Pizza her."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2f073195-52ef-5219-926c-f3f58ebdc556"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2f073195-52ef-5219-926c-f3f58ebdc556",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f073195-52ef-5219-926c-f3f58ebdc556",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f073195-52ef-5219-926c-f3f58ebdc556",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f073195-52ef-5219-926c-f3f58ebdc556",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gelbe Fläche**\n\nRadius: r = 12 cm : 2 = 6 cm\n\nGanzer Kreis: A = π · r² = π · (6 cm)² = 36π cm² ≈ 113,1 cm²\n\n40° sind 40/360 = 1/9 vom Kreis, also 36π cm² : 9 = 4π cm² ≈ **12,57 cm²**\n\n**2. Aufkleber**\n\nA = 4 cm · 3 cm = 12 cm²\n\n12 cm² < 12,57 cm², also **nein**. Auch mit Zerschneiden reicht er nicht, weil dabei keine Fläche dazukommt. Es fehlen etwa 0,57 cm².\n\n**3. Durchmesser des anderen Deckels**\n\nA = π · r², also r² = A : π = 78,5 cm² : 3,14 = 25 cm²\n\nr = 5 cm, also **d = 10 cm**\n\nProbe: 3,14 · 5² = 78,5 ✔️",
+   "coach": [
+    "**Alle drei Teile stimmen: 12,57 cm² sind gelb, der Aufkleber reicht nicht, und der andere Deckel hat 10 cm Durchmesser.** Du hast mit dem Radius statt dem Durchmesser gerechnet, den Anteil aus dem Winkel bestimmt und rückwärts von der Fläche auf den Durchmesser geschlossen. Deine Begründung beim Aufkleber trifft genau den Punkt: Zerschneiden bringt keine zusätzliche Fläche.\n\nDamit ist das Lernziel **„Flächeninhalte von Kreisen und Kreisausschnitten bestimmen“** nach meiner Einschätzung erreicht und gespeichert. 🎉\n\nJetzt ist wieder **1 Lernkarte** dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Runde Teile einer alten Maschine“**.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zur Kreisfläche?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2f073195-52ef-5219-926c-f3f58ebdc556",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2f073195-52ef-5219-926c-f3f58ebdc556",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2fa941bd-bbf8-5478-8ed0-ee95d758294e"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir „weiter“. Dann kommt die Prüfungsaufgabe **„Runde Teile einer alten Maschine“**. Sie läuft wie eine kleine Klassenarbeit: Du löst alle Teile selbst und gibst sie zusammen ab, Hilfen gibt es erst nach der Bewertung. Leg dir am besten Papier bereit."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Runde Teile einer alten Maschine\n\n**Prüfungsaufgabe, 12 Punkte**\n\nFür ein Museum werden runde Teile einer alten Maschine mit dem Maßband gemessen.\n\n| Teil | Durchmesser | Umfang |\n|---|---|---|\n| Achse | $20\\,\\mathrm{cm}$ | $63\\,\\mathrm{cm}$ |\n| Scheibe | $50\\,\\mathrm{cm}$ | $187\\,\\mathrm{cm}$ |\n| Schwungrad | $200\\,\\mathrm{cm}$ | $628\\,\\mathrm{cm}$ |\n\n**A.** Ein Umfang ist falsch aufgeschrieben. Welcher? Begründe es mit der Zahl $\\pi$ und erkläre dabei, was sie angibt. Wie groß ist dieser Umfang wirklich ungefähr?\n\n**B.** Ein Schutzblech ist ein Kreisausschnitt mit dem Radius $45\\,\\mathrm{cm}$. Ein Gummiband läuft genau einmal am ganzen Rand entlang. Es ist $121{,}4\\,\\mathrm{cm}$ lang. Wie groß ist der Winkel an der Spitze?\n\n**C.** Ben zerlegt den Kreis des Schwungrads in Gedanken in sehr viele gleiche, schmale Stücke. Er legt sie nebeneinander, abwechselnd mit der Spitze nach oben und nach unten. „Das ist fast ein Rechteck“, sagt er, „$100\\,\\mathrm{cm}$ hoch und $628\\,\\mathrm{cm}$ breit.“ Stimmen beide Maße? Begründe und berichtige sie, falls nötig. Wie groß ist die Kreisfläche?\n\n**D.** Zwei Bleche sind Kreisausschnitte und werden auf einer Seite lackiert.\n\n| Blech | Durchmesser des ganzen Kreises | Winkel an der Spitze |\n|---|---|---|\n| eins | $120\\,\\mathrm{cm}$ | $36^\\circ$ |\n| zwei | $60\\,\\mathrm{cm}$ | $120^\\circ$ |\n\nLina sagt: „Blech zwei braucht mehr Lack, denn sein Winkel ist viel größer.“ Stimmt das? Der Lack reicht für $2500\\,\\mathrm{cm}^2$. Genügt er für beide Bleche?\n\nRechne mit $\\pi\\approx3{,}14$. Zeige zu jeder Antwort deine Rechnung oder deinen Grund. Stichworte genügen. Du kannst alles als Text abgeben.\n\nLöse alle Teile selbstständig und gib sie **zusammen in einer Nachricht** ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2fa941bd-bbf8-5478-8ed0-ee95d758294e"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welcher Umfang ist falsch?**\n\nπ gibt an, wie oft der Durchmesser in den Umfang passt, also u : d = π ≈ 3,14. Das ist bei jedem Kreis gleich.\n\n- Achse: 63 : 20 = 3,15 (passt, kleine Messungenauigkeit)\n- Scheibe: 187 : 50 = 3,74 (passt **nicht**)\n- Schwungrad: 628 : 200 = 3,14 (passt)\n\nDer Umfang der **Scheibe** ist falsch. Richtig sind ungefähr u = 3,14 · 50 cm = **157 cm**.\n\n**B. Winkel am Schutzblech**\n\nDer Rand besteht aus dem Bogen und zwei Radien.\n\n- Bogen: b = 121,4 cm − 2 · 45 cm = 31,4 cm\n- Ganzer Umfang: u = 2 · 3,14 · 45 cm = 282,6 cm\n- Anteil: 31,4 : 282,6 = 1/9\n- Winkel: 360° : 9 = **40°**\n\nProbe: 282,6 : 9 + 90 = 121,4 ✔️\n\n**C. Bens „Rechteck“**\n\n- Höhe: Jedes Stück reicht von der Spitze bis zum Rand, die Höhe ist also der Radius: 200 cm : 2 = **100 cm**. Das stimmt.\n- Breite: 628 cm stimmt **nicht**. Das ist der ganze Umfang. Weil die Stücke abwechselnd liegen, ist nur die Hälfte der Bögen unten und die andere Hälfte oben. Die Breite ist also der halbe Umfang: 628 cm : 2 = **314 cm**.\n- Fläche: A = 314 cm · 100 cm = **31 400 cm²**\n\nProbe: 3,14 · 100² = 31 400 ✔️\n\n**D. Die zwei Bleche**\n\n- Blech eins: r = 60 cm, 36° ist 1/10 vom Kreis. A = 3,14 · 60² : 10 = 11 304 cm² : 10 = **1130,4 cm²**\n- Blech zwei: r = 30 cm, 120° ist 1/3 vom Kreis. A = 3,14 · 30² : 3 = 2826 cm² : 3 = **942 cm²**\n\nLina hat **nicht** recht: Blech eins braucht mehr Lack. Der Winkel allein entscheidet nicht, denn der Radius zählt auch, und zwar im Quadrat. Blech eins hat den doppelten Radius, also ist sein ganzer Kreis viermal so groß.\n\nBeide zusammen: 1130,4 cm² + 942 cm² = 2072,4 cm². Das ist weniger als 2500 cm², der Lack **reicht** also für beide. Es bleibt Lack für 427,6 cm² übrig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit voller Punktzahl: 12 von 12 Punkten** (bestanden ab 10). Die Prüfung ist nach meiner Bewertung geschafft und gespeichert. 🎉\n\n| Teil | Punkte | Was gepasst hat |\n|---|---|---|\n| **A** | 3 / 3 | Die Scheibe als falsch erkannt, π als „wie oft der Durchmesser in den Umfang passt“ erklärt, mit 3,74 belegt und 157 cm angegeben |\n| **B** | 3 / 3 | Beide Radien abgezogen, den Bogen mit dem ganzen Umfang verglichen, 40° |\n| **C** | 3 / 3 | Höhe als Radius bestätigt, Breite auf den halben Umfang (314 cm) berichtigt und begründet, 31 400 cm² |\n| **D** | 3 / 3 | Beide Flächen mit dem Radius berechnet, Lina widerlegt, Summe 2072,4 cm² mit dem Vorrat verglichen |\n\nDeine Lösungswege entsprechen der Musterlösung. Besonders gut ist in D deine Begründung, dass der Radius quadratisch in die Fläche eingeht. Deshalb kann das Blech mit dem kleineren Winkel trotzdem mehr Lack brauchen.\n\nAls Nächstes käme ein neues Thema: **„Funktionen als eindeutige Zuordnungen charakterisieren“**.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfungsaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fa941bd-bbf8-5478-8ed0-ee95d758294e",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionen als eindeutige Zuordnungen charakterisieren\n\nVom Kreis geht es jetzt zu einer neuen Frage: Weißt du sicher, was herauskommt, wenn du etwas vorgibst?\n\n**Der Höchstpreis im Parkhaus**\nAn einem Parkhaus hängt diese Preistafel. Jede angefangene Stunde zählt als ganze Stunde. Länger als fünf Stunden darf niemand bleiben.\n\n| Stunden | Preis in Euro |\n|---:|---:|\n| $1$ | $2$ |\n| $2$ | $4$ |\n| $3$ | $6$ |\n| $4$ | $6$ |\n| $5$ | $6$ |\n\na) Begründe, dass die Zuordnung von den Stunden zum Preis eine Funktion ist, obwohl die $6$ dreimal vorkommt.\n\nb) Auf einem Kassenzettel steht nur der Preis. Ist auch die Zuordnung vom Preis zu den Stunden eine Funktion? Begründe.\n\nc) Nenne einen Preis, bei dem du die Stunden trotzdem sicher weißt.\n\nProbier es mit deinen eigenen Worten. Wenn du erst wissen möchtest, was eine Funktion genau ist, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e02c58a2-2a32-49bd-b110-7b307e0317fb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.1
+   }
+  }
+ ]
+}

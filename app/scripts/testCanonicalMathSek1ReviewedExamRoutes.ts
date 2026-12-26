@@ -152,8 +152,9 @@ console.log('Canonical Mathematics Sek-I reviewed exam-route regression tests pa
 
 // Real materialized J9/J10 collections retain their authored source identity.
 // Check the actual preview and every applicable endpoint, not a folder label.
+// The course without a Land closes each block with a task of its own and no longer shows these collections.
 const materializedScopes: Array<[string, string[]]> = [
-  ['de-de-seki', ['9', '10']], ['de-hb-gk', ['10']], ['de-hb-lk', ['10']],
+  ['de-hb-gk', ['10']], ['de-hb-lk', ['10']],
   ['de-sh-gk', ['9', '10']], ['de-sh-lk', ['9', '10']],
   ['de-sh-gk-g8', ['9']], ['de-sh-lk-g8', ['9']], ['de-sh-seki-g8', ['9']],
   ['de-sh-gk-g9', ['9', '10']], ['de-sh-lk-g9', ['9', '10']], ['de-sh-seki-g9', ['9', '10']],
@@ -178,19 +179,11 @@ for (const [name, years] of materializedScopes) {
     candidate, currentLandscape, compileCompositionView(candidate, currentLandscape).compiledRootNodes, folders,
   )
   assert.deepEqual(evaluate(view), [], `${name}: materialized source collections must keep every applicable task visible.`)
-  if (name !== 'de-de-seki') continue
+  if (name !== 'de-sh-seki-g9') continue
   const folderId = materializedFolderIds['10']
   const visitNodes = (nodes: CompositionViewNode[], action: (node: CompositionViewNode) => void): void => {
     for (const node of nodes) { action(node); if (node.kind === 'structure') visitNodes(node.children, action) }
   }
-  const tooEarly = structuredClone(view)
-  tooEarly.rootNodes.push({ kind: 'goalEntry', goalId: midpoint })
-  assert(evaluate(tooEarly).some(finding => finding.code === 'CPV-211' && finding.goalId === materializedFolderIds['9']),
-    'An early spatial midpoint demands its entire source exam in the same scope.')
-  const missingInLand = structuredClone(view)
-  missingInLand.scope.jurisdiction = 'DE-BW'
-  assert(evaluate(missingInLand).some(finding => finding.code === 'CPV-211' && finding.goalId === materializedFolderIds['9']),
-    'A national placement never changes the Baden-Württemberg assessment obligation.')
   const noBinding = structuredClone(view)
   visitNodes(noBinding.rootNodes, (node) => { if (node.canonicalSourceGoalId === folderId) delete node.canonicalSourceGoalId })
   assert(evaluate(noBinding).some((finding) => finding.code === 'CPV-211'),
@@ -216,7 +209,20 @@ for (const [name, years] of materializedScopes) {
   assert(evaluate(missingTask).some((finding) => finding.code === 'CPV-211' && finding.message.includes('Aufgabenknoten')),
     'Removing a required real task must still fail even though its source-bound collection remains.')
 }
-console.log('Materialized assessment collections passed: 17 real J9/J10 collections in 11 views, explicit source binding and missing-task negative checks.')
+console.log('Materialized assessment collections passed: 15 real J9/J10 collections in 10 views, explicit source binding and missing-task negative checks.')
+
+// Without a Land all tasks of both collections left the course. The same view in a Land would still owe them.
+const nationalSekI = normalizeCompositionView(JSON.parse(readFileSync(resolve(process.cwd(),
+  '../curricula/DE/Gymnasium/composition-views/mathematik/de-de-seki.view.json'), 'utf8')))
+const collectionFindings = (view: typeof nationalSekI) => collectCanonicalMathSek1AssessmentCollectionFindings(
+  view, currentLandscape, compileCompositionView(view, currentLandscape).compiledRootNodes, materializedFolderIds)
+assert.deepEqual(collectionFindings(nationalSekI), [])
+for (const jurisdiction of ['DE-SH', 'DE-BW']) {
+  const inLand = { ...nationalSekI, scope: { ...nationalSekI.scope, jurisdiction } }
+  assert.deepEqual(collectionFindings(inLand).map(finding => [finding.code, finding.goalId]).sort(),
+    Object.values(materializedFolderIds).map(id => ['CPV-211', id]).sort(),
+    'The course without a Land never changes the assessment obligation of a Land.')
+}
 
 // Both national courses must keep the original spatial-midpoint assessment in E2.
 // Removing it from just one view or placing it in E1 fails independently.

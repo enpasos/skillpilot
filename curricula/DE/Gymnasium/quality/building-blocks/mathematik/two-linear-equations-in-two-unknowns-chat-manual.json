@@ -1,0 +1,1055 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "18eaf65a-60da-556f-97eb-76f83130cfb2",
+ "label": "two-linear-equations-in-two-unknowns",
+ "title": "Zwei lineare Gleichungen mit zwei Unbekannten",
+ "taskId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+ "contentSha256": "sha256:553a7218e77914860fd30337a5093ee67160107206a59e728629f6ef7e6352bc",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 158,
+  "conversations": 21,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/manual/walk-manual-transcript-158.json",
+   "finalSha256": "sha256:e0a4a434160c3e14e18cf9cf7844e85463e45f23810979ab478bbd5e08d0a171",
+   "sha256": "sha256:de7e3e99ff9b20208fe9ac30e3d38b1c9a7c24c91c7979094c57ce59c66facbd",
+   "bytes": 580519,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 142,
+   "firstGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 141
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+     "completed": true,
+     "turn": 143,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+     "completed": true,
+     "turn": 148,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 145,
+   "conversation": 19,
+   "stoppedAtGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 146,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:923cfa1caf7154b4c3f35209c8a8e8b65e5b10bd95e67038d945b7b120cff3a3",
+    "rubricRevision": "sha256:e7095f100fd68582bebe9be1e31c5dc2f83b1c2a2a246c6945a19d653e78c237",
+    "fingerprint": "sha256:7a9202fd1c7d1211c618fd147a76bd95d5642e25b488975a79bc704b8715f07c",
+    "passedAt": "2026-12-26T02:06:16.335822Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 150,
+   "taskCoverage": 1,
+   "handedInTurn": 151,
+   "evaluatedInTurn": 151,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 151,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 151,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:923cfa1caf7154b4c3f35209c8a8e8b65e5b10bd95e67038d945b7b120cff3a3",
+    "rubricRevision": "sha256:e7095f100fd68582bebe9be1e31c5dc2f83b1c2a2a246c6945a19d653e78c237",
+    "fingerprint": "sha256:7a9202fd1c7d1211c618fd147a76bd95d5642e25b488975a79bc704b8715f07c",
+    "passedAt": "2026-12-26T02:06:16.335822Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae",
+   "toTitle": "Notation und Symbole deuten",
+   "to": {
+    "block": "linear-inequalities-and-their-solution-sets",
+    "unitId": "ac338356-1bc5-5142-9a0f-a76766e38e2d"
+   },
+   "turn": 152,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 141,
+   "goalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 144,
+   "goalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 150,
+   "goalId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 152,
+   "goalId": "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T02:04:20.165Z",
+   "endedAt": "2026-12-26T02:05:01.933Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T02:05:02.471Z",
+   "endedAt": "2026-12-26T02:06:32.575Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "546bf0b3-6921-416b-a2ef-8fd37d429dc7": "Lineare Gleichungssysteme lösen und deuten",
+  "e42c208d-9555-43cc-92f5-5bb4c0688726": "Lineare Gleichungssysteme mit zwei Variablen lösen und Lösungsvielfalt untersuchen",
+  "5a6383cc-7349-56d9-925c-c74564ff95af": "Kurze und lange Bahnen",
+  "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae": "Notation und Symbole deuten",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "f17935b0-189f-5e0c-988d-ce508b710097": "Lineare Ungleichungen lösen und Lösungsmengen darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.6589,
+  "learnerUsd": 0.0729,
+  "totalUsd": 0.7318
+ },
+ "startedAt": "2026-12-26T02:04:20.165Z",
+ "finishedAt": "2026-12-26T02:06:32.575Z",
+ "transcript": [
+  {
+   "index": 141,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Gleichungssysteme lösen und deuten\n\nNeu ist, dass **beide** Gleichungen zwei Unbekannte gemeinsam festlegen und nicht immer schon nach y aufgelöst sind. Probier es an dieser Aufgabe:\n\n**Karten fürs Theater**\n\nEine Gruppe kauft fürs Theater 9 Karten und zahlt 44 Euro. Eine Karte kostet für Erwachsene 6 Euro und für Kinder 4 Euro. x ist die Anzahl der Erwachsenen, y die Anzahl der Kinder.\n\n- **a)** Stelle das Gleichungssystem auf und löse es rechnerisch. Was sagt die Lösung über die Gruppe?\n- **b)** Löse es auch zeichnerisch. Nenne zu jeder Geraden zwei Punkte, durch die du sie gezeichnet hast, und was du abliest.\n- **c)** Der Punkt (6 | 2) liegt auf einer der beiden Geraden. Auf welcher? Warum ist er trotzdem keine Lösung?\n\nWenn du zuerst ein Beispiel erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 105
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e42c208d-9555-43cc-92f5-5bb4c0688726"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Gleichungssysteme lösen und deuten\n\nEs geht darum, **zwei Bedingungen gleichzeitig** zu erfüllen, rechnerisch und zeichnerisch, und zu sagen, was die Lösung in der Situation bedeutet. Probier es direkt an dieser Aufgabe:\n\n**Karten fürs Theater**\n\nEine Gruppe kauft fürs Theater 9 Karten und zahlt 44 Euro. Eine Karte kostet für Erwachsene 6 Euro und für Kinder 4 Euro. Wir nennen $x$ die Anzahl der Erwachsenen und $y$ die Anzahl der Kinder.\n\n**a)** Stelle das Gleichungssystem auf und löse es rechnerisch. Was sagt die Lösung über die Gruppe?\n\n**b)** Löse es auch zeichnerisch. Nenne zu jeder Geraden zwei Punkte, durch die du sie gezeichnet hast.\n\n**c)** Der Punkt $(6\\mid2)$ liegt auf einer der beiden Geraden. Auf welcher? Warum ist er trotzdem keine Lösung?\n\nDu kannst deinen Rechenweg tippen und die Zeichnung als Foto schicken. Wenn dir das Thema noch neu ist oder du hängst, sag Bescheid, dann erkläre ich es dir erst an einem Beispiel. Falls du zu diesem Ziel früher schon etwas gelöst hast: Was war das? Das kann ich hier nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e42c208d-9555-43cc-92f5-5bb4c0688726"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** x ist die Anzahl der Erwachsenen, y die der Kinder.\n\nI: x + y = 9 (Anzahl der Karten)\nII: 6x + 4y = 44 (Preis in Euro)\n\nAus I folgt y = 9 − x. Das setze ich in II ein:\n6x + 4(9 − x) = 44\n6x + 36 − 4x = 44\n2x = 8\nx = 4, also y = 9 − 4 = 5\n\nProbe: 4 + 5 = 9 und 6·4 + 4·5 = 24 + 20 = 44. Passt.\nIn der Gruppe sind also 4 Erwachsene und 5 Kinder.\n\n**b)** Ich habe beide Gleichungen nach y umgestellt:\ng: y = −x + 9\nh: y = −1,5x + 11\n\nGezeichnet habe ich auf Kästchenpapier, auf beiden Achsen 1 cm für 1 Karte, x nach rechts und y nach oben.\n- g geht durch (0|9) und (9|0).\n- h geht durch (0|11) und (6|2).\n\nDie Geraden schneiden sich bei S(4|5). Das passt zur Rechnung.\n\n**c)** (6|2) liegt auf h, also auf der Preisgeraden: 6·6 + 4·2 = 36 + 8 = 44.\nAuf g liegt der Punkt nicht, denn 6 + 2 = 8 und nicht 9. 6 Erwachsene und 2 Kinder würden zwar 44 Euro zahlen, hätten aber nur 8 Karten. Eine Lösung muss beide Bedingungen gleichzeitig erfüllen, also auf beiden Geraden liegen.",
+   "coach": [
+    "Das ist alles richtig, und du hast es selbstständig gelöst.\n\n- **Aufstellen und Rechnen:** Beide Gleichungen stimmen, du hast sauber eingesetzt und mit beiden Bedingungen die Probe gemacht.\n- **Zeichnen:** Deine Punkte liegen auf den richtigen Geraden, und der Schnittpunkt S(4|5) passt zur Rechnung.\n- **Deuten:** Es sind 4 Erwachsene und 5 Kinder. Bei (6|2) hast du genau erklärt, warum der richtige Preis allein nicht reicht, weil nur 8 statt 9 Karten herauskommen.\n\nAus meiner Sicht beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Lineare Gleichungssysteme mit zwei Variablen lösen und Lösungsvielfalt untersuchen“**. Dabei geht es darum, ob ein System genau eine, keine oder unendlich viele Lösungen hat. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei den Theaterkarten bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "546bf0b3-6921-416b-a2ef-8fd37d429dc7",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e42c208d-9555-43cc-92f5-5bb4c0688726"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Gleichungssysteme mit zwei Variablen lösen und Lösungsvielfalt untersuchen\n\nBisher hatte dein System genau ein Lösungspaar. Jetzt geht es darum, ob das immer so ist und woran man das an der Rechnung und an den Geraden erkennt.\n\n**Welche Quittung hilft weiter?**\n\nEin Taxitarif besteht aus dem Preis je Kilometer $x$ und der Grundgebühr $y$, beide in Euro. Für eine Fahrt über 6 km zahlst du 19 Euro, also gilt $6x+y=19$. Um den Tarif zu finden, brauchst du eine zweite Quittung. Drei stehen zur Wahl:\n\n**a)** Zwei Fahrten über je 6 km kosten zusammen 38 Euro.\n\n**b)** Zwei Fahrten über je 6 km kosten zusammen 35 Euro.\n\n**c)** Eine Fahrt über 10 km kostet 29 Euro.\n\nSchreibe zu jeder die zweite Gleichung auf. Wie viele Lösungen hat das Gleichungssystem jeweils? Rechne und begründe mit den Geraden. Nenne bei a) zwei Zahlenpaare, die beide Gleichungen erfüllen, und eines, das keine erfüllt.\n\nProbier es ruhig mit einer ersten Idee. Wenn du lieber erst ein erklärtes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 107
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein Lernziel „Lineare Gleichungssysteme lösen und deuten“ ist als gemeistert gespeichert, das hast du heute richtig gut gemacht.\n\nBeim nächsten Mal starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Gleichungssysteme mit zwei Variablen lösen und Lösungsvielfalt untersuchen\n\n**Welche Quittung hilft weiter?**\n\nEin Taxitarif besteht aus dem Preis je Kilometer x und der Grundgebühr y, beide in Euro. Für eine Fahrt über 6 km zahlst du 19 Euro, also gilt **6x + y = 19**.\n\nUm den Tarif zu finden, brauchst du eine zweite Quittung. Drei stehen zur Wahl:\n\n- **a)** Zwei Fahrten über je 6 km kosten zusammen 38 Euro.\n- **b)** Zwei Fahrten über je 6 km kosten zusammen 35 Euro.\n- **c)** Eine Fahrt über 10 km kostet 29 Euro.\n\nSchreibe zu jeder die zweite Gleichung auf. Wie viele Lösungen hat das Gleichungssystem jeweils? Rechne und begründe mit den Geraden. Nenne bei a) zwei Zahlenpaare, die beide Gleichungen erfüllen, und eines, das keine erfüllt.\n\nProbier es erst selbst und schick mir deinen Rechenweg, gern auch nur für a) zum Anfangen. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid. Und falls du zu diesem Thema früher schon etwas gelöst hast: Was war das?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere alle drei. Die erste Gleichung ist immer 6x + y = 19, also y = −6x + 19. An etwas früher Gelöstes zu dem Thema erinnere ich mich nicht.\n\n**a)** Zweite Gleichung: 12x + 2y = 38\nDurch 2 geteilt: 6x + y = 19. Das ist genau die erste Gleichung. Beide Geraden liegen aufeinander, also gibt es **unendlich viele Lösungen**.\n- (2 | 7) passt: 6·2 + 7 = 19 und 12·2 + 2·7 = 38\n- (3 | 1) passt: 6·3 + 1 = 19 und 12·3 + 2·1 = 38\n- (2 | 5) passt nicht: 6·2 + 5 = 17, nicht 19\n\n**b)** Zweite Gleichung: 12x + 2y = 35\nDurch 2 geteilt: 6x + y = 17,5, also y = −6x + 17,5.\nBeide Geraden haben die Steigung −6, aber verschiedene y-Achsenabschnitte (19 und 17,5). Sie sind parallel und schneiden sich nie, also gibt es **keine Lösung**. Man sieht es auch so: 6x + y kann nicht gleichzeitig 19 und 17,5 sein.\n\n**c)** Zweite Gleichung: 10x + y = 29, also y = −10x + 29\nDie Steigungen −6 und −10 sind verschieden, also schneiden sich die Geraden genau einmal.\nZweite minus erste Gleichung: 4x = 10, also x = 2,5\nEinsetzen: y = 19 − 6·2,5 = 4\nProbe: 10·2,5 + 4 = 29 ✓\nEs gibt **genau eine Lösung** (2,5 | 4): 2,50 € je Kilometer und 4 € Grundgebühr.\n\nWeiter hilft also nur Quittung c). Bei a) erfährt man nichts Neues, und b) widerspricht der ersten Quittung.",
+   "coach": [
+    "Alles richtig. Du hast alle drei Fälle sauber gerechnet und jeweils passend mit den Geraden begründet, und deine Zahlenpaare bei a) stimmen. Auch dein Fazit trifft es: Nur Quittung c) legt den Tarif fest.\n\nBisher hast du rechnerisch gelöst. Jetzt fehlt noch der **grafische Weg**:\n\nLöse dieses Gleichungssystem durch Zeichnen:\n\n**(I) x − y = −1**\n**(II) 2x + y = 7**\n\n1. Zeichne beide Geraden in ein gemeinsames Koordinatensystem.\n2. Lies die Lösung ab und prüfe sie in beiden ursprünglichen Gleichungen.\n3. Erkläre kurz, warum gerade dieser Punkt die Lösung des Systems ist.\n\nSchick mir am besten ein Foto deiner Zeichnung, zusammen mit deiner Prüfung und Erklärung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich nicht schicken, deshalb beschreibe ich meine Zeichnung.\n\n**Umformen nach y**\n- (I) x − y = −1, also **y = x + 1**\n- (II) 2x + y = 7, also **y = −2x + 7**\n\n**1. Zeichnung** (Kästchenpapier, 1 Einheit = 1 cm, x von −1 bis 5, y von −1 bis 8)\n- Gerade I: Ich starte beim y-Achsenabschnitt (0 | 1) und gehe mit Steigung 1 immer 1 nach rechts und 1 nach oben. Die Punkte sind (0 | 1), (1 | 2) und (4 | 5). Ich habe sie mit dem Lineal verbunden.\n- Gerade II: Ich starte bei (0 | 7) und gehe immer 1 nach rechts und 2 nach unten. Die Punkte sind (0 | 7), (1 | 5) und (3,5 | 0).\n\n**2. Ablesen und prüfen**\nDie Geraden schneiden sich in **S(2 | 3)**.\n- (I): 2 − 3 = −1 ✓\n- (II): 2·2 + 3 = 7 ✓\n\nDie Lösung ist also x = 2 und y = 3.\n\n**3. Erklärung**\nAuf Gerade I liegen alle Zahlenpaare, die die erste Gleichung erfüllen, und auf Gerade II alle, die die zweite erfüllen. Die Lösung des Systems muss beide gleichzeitig erfüllen, also auf beiden Geraden liegen. Das trifft nur auf den Schnittpunkt zu, weil sich zwei Geraden mit verschiedenen Steigungen (1 und −2) genau einmal schneiden.",
+   "coach": [
+    "Richtig: S(2 | 3) stimmt, deine Punkte passen zu beiden Geraden, und du hast gut erklärt, warum die Lösung im Schnittpunkt liegen muss. Zusammen mit a) bis c) hast du gezeigt, dass du solche Systeme rechnerisch und grafisch lösen und die Anzahl der Lösungen begründen kannst. **Das Lernziel ist damit gemeistert und gespeichert.**\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach käme die Prüfungsaufgabe „Kurze und lange Bahnen“.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du noch Fragen zu den Gleichungssystemen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e42c208d-9555-43cc-92f5-5bb4c0688726",
+      "savedMastery": 1,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5a6383cc-7349-56d9-925c-c74564ff95af"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: **2 Karten sind fällig**. Bearbeite und bewerte sie direkt in der Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit der Prüfungsaufgabe „Kurze und lange Bahnen“ weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 108,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kurze und lange Bahnen\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Die Bewertung bekommst du nach der Abgabe.\n\n---\n\nIn einem Freibad gibt es kurze Bahnen mit 25 m und lange Bahnen mit 50 m. Wir nennen x die Anzahl der kurzen und y die Anzahl der langen Bahnen, die jemand schwimmt.\n\n**A.** Rosa schwimmt 22 Bahnen, zusammen 850 m. Wie viele kurze und wie viele lange Bahnen sind es? Stelle zwei Gleichungen auf und löse sie rechnerisch, nicht durch Probieren.\n\n**B.** Löse Rosas Aufgabe noch einmal mit einer Zeichnung. Nenne zu jeder Geraden zwei Punkte, durch die du sie gezeichnet hast, und den Punkt, den du abliest. Warum ist genau dieser Punkt die Lösung?\n\n**C.** Bei Jonas zählt die Uhr jede lange Bahn doppelt: x + 2y = 36. In seinem Punktebuch steht 4x + 8y = 150. Jonas sagt: „Zwei Gleichungen für zwei Unbekannte, also gibt es genau eine Lösung.“ Prüfe das und begründe mit den beiden Geraden. Was heißt das für seine Angaben?\n\n**D.** In einem Rätsel stehen x und y für beliebige Zahlen. Es gilt 2x + 6y = 50. In der zweiten Gleichung sind zwei Zahlen verwischt: 3x + □y = □. Welche Zahlen gehören in die Lücken, damit beide Gleichungen zusammen unendlich viele Lösungen haben? Zeige, wie du darauf kommst. Ändere dann eine deiner beiden Zahlen so, dass es keine Lösung mehr gibt.\n\n---\n\nBei Begründungen genügen Stichworte. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5a6383cc-7349-56d9-925c-c74564ff95af"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 111
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** x = Anzahl kurze Bahnen, y = Anzahl lange Bahnen\n\n- (I) x + y = 22\n- (II) 25x + 50y = 850\n\n(II) durch 25 geteilt: x + 2y = 34\nDavon (I) abgezogen: y = 12\nIn (I) eingesetzt: x = 10\n\nProbe: 10 + 12 = 22 ✓ und 10·25 + 12·50 = 250 + 600 = 850 ✓\n\n**Rosa schwimmt 10 kurze und 12 lange Bahnen.**\n\n**B.** Nach y umgeformt:\n- (I) y = −x + 22\n- (II) y = −0,5x + 17\n\nZeichnung auf Kästchenpapier: x nach rechts und y nach oben, auf beiden Achsen 1 Kästchen (0,5 cm) = 2 Bahnen, x von 0 bis 36, y von 0 bis 24.\n- Gerade I durch (0 | 22) und (22 | 0)\n- Gerade II durch (0 | 17) und (34 | 0)\n\nAbgelesener Schnittpunkt: **S(10 | 12)**\n\nBegründung: Auf Gerade I liegen alle Paare mit zusammen 22 Bahnen, auf Gerade II alle Paare mit zusammen 850 m. Beides gleichzeitig erfüllt nur der Punkt, der auf beiden Geraden liegt. Die Steigungen −1 und −0,5 sind verschieden, also gibt es genau einen solchen Punkt.\n\n**C.** Jonas hat nicht recht.\n- x + 2y = 36, also y = −0,5x + 18\n- 4x + 8y = 150, also y = −0,5x + 18,75\n\nBeide Geraden haben die Steigung −0,5, aber verschiedene y-Achsenabschnitte. Sie sind parallel und verschieden, also gibt es **keine Lösung**.\n\nFür seine Angaben heißt das: Sie widersprechen sich. x + 2y kann nicht gleichzeitig 36 und 37,5 sein. Mindestens eine der beiden Angaben muss falsch sein, welche, kann man daraus aber nicht erkennen.\n\n**D.** Für unendlich viele Lösungen muss die zweite Gleichung ein Vielfaches der ersten sein, damit beide dieselbe Gerade ergeben.\nVon 2x zu 3x ist der Faktor 1,5. Also 6 · 1,5 = 9 und 50 · 1,5 = 75.\n\n**3x + 9y = 75**\n\nProbe: Beide Gleichungen ergeben y = −1/3 · x + 25/3 ✓\n\nKeine Lösung: Ich ändere die 75 in **80**, also 3x + 9y = 80. Dann ist y = −1/3 · x + 80/9. Die Steigung bleibt gleich, aber der y-Achsenabschnitt ist anders (80/9 statt 75/9). Die Geraden sind also parallel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Kurze und lange Bahnen“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Gleichungen richtig aufgestellt, rechnerisch zu x = 10 und y = 12 gelöst, im Zusammenhang gedeutet und geprüft. |\n| **B** | 3 / 3 | Zu jeder Geraden zwei richtige Punkte, S(10 \\| 12) abgelesen und begründet, warum nur dieser Punkt beide Bedingungen erfüllt. |\n| **C** | 3 / 3 | Jonas widersprochen, mit den parallelen Geraden begründet und gefolgert, dass mindestens eine Angabe falsch sein muss. |\n| **D** | 3 / 3 | 9 und 75 über den Faktor 1,5 bestimmt und nur die letzte Zahl geändert, sodass es keine Lösung mehr gibt. |\n\n**Vergleich mit der Musterlösung:**\n- Bei A setzt sie y = 22 − x ein, du hast die Gleichungen subtrahiert. Beides ist gleichwertig.\n- Bei C setzt sie x = 36 − 2y ein und erhält den Widerspruch 144 = 150. Du hast direkt die Steigungen und Achsenabschnitte verglichen, was ebenso gut ist.\n\nBesonders gut war bei C dein Hinweis, dass man aus den Angaben nicht erkennen kann, **welche** falsch ist.\n\nAls Nächstes käme **„Notation und Symbole deuten“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+      "expectedStateVersion": 111,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a6383cc-7349-56d9-925c-c74564ff95af",
+      "savedMastery": 1,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Notation und Symbole deuten\n\n**Für welche Köpfe ist der Helm?**\n\nAuf einem Fahrradhelm steht für den Kopfumfang u in Zentimetern: **u ∈ [52; 58)**\n\n1. Erkläre die Angabe in eigenen Worten, auch beide Klammern. Passt der Helm bei 52, bei 57,6 und bei 58?\n2. Zwischen linker und rechter Aussage steht ⇒ oder ⇔. Welches Zeichen sagt am meisten und ist noch richtig? Begründe.\n\n| links | rechts |\n|---|---|\n| u = 55 | u ∈ [52; 58) |\n| 52 ≤ u < 58 | u ∈ [52; 58) |\n\nProbier es gern direkt. Wenn dir die Zeichen noch neu sind, erkläre ich sie dir vorher an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 113
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f17935b0-189f-5e0c-988d-ce508b710097"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

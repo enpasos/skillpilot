@@ -39,20 +39,21 @@ digest of its block.
 
 Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 394 blocks with
 lessons, exercises, closing tasks and the readings of path, level and approval. The 210 of the
-upper secondary and 71 of the 184 of grades 5 to 10 have M9: Mathematics and Physics of grades 5 to 7 except two Physics blocks
-(26 December 2026). The other 113 still need the walk in chat, and the 107 extensions follow. The new closing tasks of grades 5 to 10 and eight new goals
+upper secondary had M9 on 25 December 2026; one Mathematics block of Q2 (`efff336c`) waits for a new reading of its changed idea comic.
+In grades 5 to 10, 81 of the 184 have it: Mathematics and Physics of grades 5 to 7 except two Physics blocks, and ten Mathematics
+blocks of grade 8 (26 December 2026). The other 103 still need the walk in chat, and the 107 extensions follow. The new closing tasks of grades 5 to 10 and eight new goals
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
 task its complete route once it places it.
 
-**Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year closes
-with its own task, the older tasks that examine the same goals a second time leave the four upper secondary
-views without a Land. The Product Owner sees their list first. In the introductory phase these are 35
-Mathematics and 34 Physics tasks, from Q1 to Q3 another 45 and 36 (`withdrawn-national-tasks-20261225.json`).
-Seven older tasks of Q1 to Q3 remain for now. Closing tasks of grades 5 to 10 cover the last goals of six of them
-since the same day, so these six belong to the list for those grades. The seventh also examines Bohr's postulates,
-which no closing task covers yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a
-stored plan is read without them.
+**Older tasks leave the course without a Land (25 December 2026).** Once every block of a half-year or grade closes
+with its own task, the older tasks that examine the same goals a second time leave the views without a Land.
+The Product Owner sees their list first. In the introductory phase these are 35 Mathematics and 34 Physics tasks,
+from Q1 to Q3 another 45 and 36, and since 26 December 2026 another 85 and 73: 152 of grades 5 to 10 and six of
+Q1 and Q3 whose last goals the closing tasks of those grades cover (`withdrawn-national-tasks-20261225.json`).
+One older task of Q3 remains (`d0eb16e9`), because it also examines Bohr's postulates, which no closing task covers
+yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without
+them.
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
 

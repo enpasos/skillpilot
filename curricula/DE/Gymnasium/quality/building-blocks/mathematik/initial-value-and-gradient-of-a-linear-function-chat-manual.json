@@ -1,0 +1,1439 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "02d2687c-dca6-58ea-b0ff-28001804f368",
+ "label": "initial-value-and-gradient-of-a-linear-function",
+ "title": "Anfangswert und Steigung einer linearen Funktion",
+ "taskId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+ "contentSha256": "sha256:fde494e93d15fad704d0d018a64b360aea883d200db39aef6e4749eaa279c3b8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 158,
+  "conversations": 21,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/manual/walk-manual-transcript-158.json",
+   "finalSha256": "sha256:e0a4a434160c3e14e18cf9cf7844e85463e45f23810979ab478bbd5e08d0a171",
+   "sha256": "sha256:de7e3e99ff9b20208fe9ac30e3d38b1c9a7c24c91c7979094c57ce59c66facbd",
+   "bytes": 580519,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 94,
+   "firstGoalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 96
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+     "completed": true,
+     "turn": 98,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+     "completed": true,
+     "turn": 100,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+     "completed": true,
+     "turn": 105,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+     "completed": true,
+     "turn": 109,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 102,
+   "conversation": 13,
+   "stoppedAtGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 103,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2339b7a68d157503ede7a7701452da294d137c5fa1680f45158132c829fb7f2e",
+    "rubricRevision": "sha256:e6b44d3ae0b68d305cab15c35740d1a8ab61dabd43bfea57a543cc9e4c59d3e9",
+    "fingerprint": "sha256:76d811e1f0ddfee5a22a315be258863940f551259f87c4d9adef4deb6e7e33e3",
+    "passedAt": "2026-12-26T01:58:16.796938Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 110,
+   "taskCoverage": 0.984,
+   "handedInTurn": 111,
+   "evaluatedInTurn": 111,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 111,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 111,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2339b7a68d157503ede7a7701452da294d137c5fa1680f45158132c829fb7f2e",
+    "rubricRevision": "sha256:e6b44d3ae0b68d305cab15c35740d1a8ab61dabd43bfea57a543cc9e4c59d3e9",
+    "fingerprint": "sha256:76d811e1f0ddfee5a22a315be258863940f551259f87c4d9adef4deb6e7e33e3",
+    "passedAt": "2026-12-26T01:58:16.796938Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+   "toTitle": "Aufgabe 7 (Jahrgangsstufe 8, 6 BE)",
+   "to": {
+    "outside": true
+   },
+   "turn": 112,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 96,
+   "goalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 99,
+   "goalId": "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 101,
+   "goalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 107,
+   "goalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 110,
+   "goalId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 112,
+   "goalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:54:42.889Z",
+   "endedAt": "2026-12-26T01:56:39.372Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:56:39.857Z",
+   "endedAt": "2026-12-26T01:58:36.040Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "670286aa-c29d-560c-8fca-755e35f5d437": "Variablen und Parameter definieren",
+  "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186": "Lineare Funktionen beschreiben",
+  "2d75fd3f-c68b-4a11-89ae-19a30fefc47a": "Parameter linearer Funktionen deuten",
+  "e09072f9-67d9-412c-b872-24ecbf329232": "Funktionswerte linearer Funktionen berechnen und deuten",
+  "3bfd69da-fc04-525f-8392-11833cf162d9": "Kerzen im Brenntest",
+  "10a77422-6ceb-57ce-a90f-0ebc1179aaae": "Aufgabe 7 (Jahrgangsstufe 8, 6 BE)",
+  "07196e72-ba47-54bf-a096-3a79bbb67e23": "Beziehungen als Gleichungen, Funktionen oder Ungleichungen formulieren",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.9989,
+  "learnerUsd": 0.1108,
+  "totalUsd": 1.1097
+ },
+ "startedAt": "2026-12-26T01:54:42.889Z",
+ "finishedAt": "2026-12-26T01:58:36.040Z",
+ "transcript": [
+  {
+   "index": 94,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Figureneigenschaften mit Winkeln und Ähnlichkeit begründen\n\nDas ist eine Prüfungsaufgabe (Q2) mit **maximal 12 BE**. Du bearbeitest sie allein und gibst alle Teile zusammen einmal ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nGegeben sind die Vierecke **V** mit den Ecken (0,0), (4,0), (4,3), (0,3) und **W** mit den Ecken (0,0), (8,0), (8,6), (0,6), jeweils in Umlaufrichtung.\n\n1. Begründe aus Seitenrichtungen und Winkeln, dass V ein Rechteck, aber kein Quadrat ist. **(4 BE)**\n2. Begründe mit einer konkreten Abbildung, dass V und W ähnlich sind. Entscheide, ob sie kongruent sind, und belege die Entscheidung durch Seitenlängen. **(5 BE)**\n3. Eine Person behauptet: „Bei Vierecken genügen vier gleich lange entsprechende Seiten immer für Kongruenz.“ Widerlege dies mit einem fachlichen Gegenbeispiel und benenne die fehlende Information. **(3 BE)**\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9809780d-c860-5a79-87ec-2a3479cc7f1f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9809780d-c860-5a79-87ec-2a3479cc7f1f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Variablen und Parameter definieren\n\n**Worum es geht**\n\nEine Firma betreibt viele Parkhäuser. Überall zahlst du einen Betrag für die Einfahrt plus einen Preis pro Stunde, aber die Höhe ist von Haus zu Haus verschieden. Eine Gleichung reicht trotzdem für alle:\n\n**P(t) = g + s · t**\n\n| Buchstabe | Bedeutung | Rolle |\n|---|---|---|\n| t | Parkzeit in Stunden | Variable |\n| P(t) | Preis in Euro | hängt von t ab |\n| g | Einfahrtsbetrag in Euro | Parameter |\n| s | Preis pro Stunde in Euro | Parameter |\n\n- **Variable oder Parameter?** Schau auf *ein* Parkhaus: t ändert sich von Auto zu Auto, g und s bleiben fest. Erst im nächsten Parkhaus haben sie andere Werte.\n- **Zulässige Werte:** Es zählt, was in der Situation sinnvoll ist. Ist das Haus 14 Stunden offen und bleibt nachts kein Auto, gilt 0 ≤ t ≤ 14. Außerdem ist g ≥ 0 (die Einfahrt kann kostenlos sein) und s > 0.\n\n**Jetzt du: Eine Notiz für die Heizungs-App**\n\nEine App beschreibt, wie Räume beim Heizen wärmer werden. Jeder Raum beginnt mit seiner eigenen Temperatur und wird in jeder Stunde um gleich viele Grad wärmer. Wie viele Grad das sind, ist von Raum zu Raum verschieden. Bei 21 °C schaltet die Heizung ab. Ida notiert:\n\n> „T(x) = a + b · x. Dabei ist a der Raum, b ist warm und x ist die Zeit.“\n\na) Verbessere Idas Notiz. Gib zu jedem Buchstaben Bedeutung und Einheit an.\nb) Welcher Buchstabe ist die Variable, welche sind Parameter? Begründe.\nc) Für ein Gartenhaus im Winter ist a = −4 und b = 2,5. Welche Werte kann x dort annehmen?\nd) Kann a negativ sein? Und b?\n\nWenn dir etwas unklar ist, frag einfach nach, bevor du loslegst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Verbesserte Notiz:** T(x) = a + b · x\n\n- x: Heizdauer seit dem Einschalten, in Stunden (h)\n- T(x): Temperatur im Raum nach x Stunden, in °C\n- a: Anfangstemperatur des Raums beim Einschalten, in °C\n- b: Temperaturzunahme pro Stunde, in °C pro Stunde\n\n**b) Variable und Parameter:** x ist die Variable, weil sich die Zeit in *einem* Raum während des Heizens ändert (T(x) hängt davon ab). a und b sind Parameter, weil sie für einen Raum fest bleiben und nur von Raum zu Raum verschieden sind.\n\n**c) Gartenhaus:** T(x) = −4 + 2,5 · x. Die Heizung schaltet bei 21 °C ab:\n\n−4 + 2,5x = 21  \n2,5x = 25  \nx = 10\n\nAlso gilt **0 ≤ x ≤ 10** (in Stunden). Probe: −4 + 2,5 · 10 = 21. Nach dem Abschalten passt die Formel nicht mehr, weil der Raum dann nicht weiter wärmer wird.\n\n**d) Vorzeichen:**\n- a kann negativ sein, z. B. −4 °C im Gartenhaus im Winter.\n- b kann hier nicht negativ sein, weil der Raum beim Heizen wärmer wird. Also ist b > 0. Bei b < 0 würde er abkühlen, und bei b = 0 bliebe die Temperatur gleich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Deine Notiz ist eindeutig, und jeder Buchstabe hat eine Bedeutung und eine Einheit. Du hast Variable und Parameter am einzelnen Raum unterschieden. Besonders gut ist, dass du die Grenze x = 10 aus der Abschalttemperatur berechnet und erklärt hast, warum die Formel danach nicht mehr passt.\n\nEines fehlt mir noch: Bisher waren Gleichung und Buchstaben vorgegeben. Jetzt wählst du sie selbst.\n\n**Neue Aufgabe: Regentonnen**\n\nIn einer Gartenanlage stehen viele Regentonnen. Jede ist am Anfang unterschiedlich voll. Zum Gießen wird unten ein Hahn geöffnet, und dann läuft in jeder Minute gleich viel Wasser heraus. Wie viel, ist von Tonne zu Tonne verschieden. Der Hahn bleibt offen, bis höchstens die Tonne leer ist.\n\n1. Stelle **eine** Gleichung auf, mit der man für jede Tonne berechnen kann, wie viel Wasser noch darin ist. Wähle die Buchstaben selbst und gib Bedeutung, Einheit und Rolle an.\n2. Welche Werte sind für deine Buchstaben zulässig?\n3. Eine Tonne enthält am Anfang 180 Liter, und pro Minute laufen 12 Liter heraus. Welche Zeiten sind hier möglich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gleichung:** W(t) = a − d · t\n\n| Buchstabe | Bedeutung | Einheit | Rolle |\n|---|---|---|---|\n| t | Zeit seit dem Öffnen des Hahns | Minuten (min) | Variable |\n| W(t) | Wassermenge, die nach t Minuten noch in der Tonne ist | Liter (l) | hängt von t ab |\n| a | Wassermenge am Anfang | Liter (l) | Parameter |\n| d | Wassermenge, die pro Minute ausläuft | Liter pro Minute (l/min) | Parameter |\n\nt ist die Variable, weil sich die Zeit bei *einer* Tonne während des Auslaufens ändert. a und d bleiben bei dieser Tonne fest und sind nur von Tonne zu Tonne verschieden. Vor d·t steht ein Minus, weil das Wasser weniger wird.\n\n**2. Zulässige Werte:**\n- a ≥ 0: Eine Tonne kann nicht weniger als leer sein. Bei a = 0 läuft gar nichts.\n- d > 0: Bei offenem Hahn läuft Wasser heraus. d selbst ist positiv, das Abnehmen steckt schon im Minuszeichen.\n- 0 ≤ t ≤ a/d: Bei t = a/d ist die Tonne leer, denn a − d · (a/d) = 0.\n- W(t) liegt damit zwischen 0 und a.\n\n**3. Beispiel:** a = 180 und d = 12, also W(t) = 180 − 12t.\n\n180 − 12t = 0  \n12t = 180  \nt = 15\n\nMöglich sind also die Zeiten **0 min ≤ t ≤ 15 min**. Probe: 180 − 12 · 15 = 0. Danach würde die Formel negative Liter liefern, was nicht geht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Auch das stimmt vollständig.** Du hast die Buchstaben selbst sinnvoll gewählt und zu jedem Bedeutung, Einheit und Rolle angegeben. Stark ist die allgemeine Grenze 0 ≤ t ≤ a/d, die für jede Tonne gilt: Mit a = 180 und d = 12 ergibt sie genau deine 15 Minuten. Auch deine Begründung, dass d positiv ist, weil die Abnahme schon im Minuszeichen steckt, trifft den Punkt.\n\nNach meiner Bewertung beherrschst du das Lernziel „Variablen und Parameter definieren“, und es ist so gespeichert.\n\nAls Nächstes käme „Lineare Funktionen beschreiben“. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "670286aa-c29d-560c-8fca-755e35f5d437",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lineare Funktionen beschreiben\n\n**Die Idee an einem Beispiel**\n\nEin Elektrorad kommt mit 15 km Reichweite ans Ladegerät. Vier Stunden lang kommen pro Stunde 20 km dazu. Mit der Ladezeit x (in h) und der Reichweite y (in km) gilt **y = 20x + 15**.\n\n| x | 0 | 1 | 2 | 4 |\n|---|---|---|---|---|\n| y | 15 | 35 | 55 | 95 |\n\nEine Funktion der Form **y = mx + b** heißt linear.\n\n- **Steigung m = 20:** Geht x um 1 nach rechts, geht y um 20 nach oben. Deshalb liegen alle Punkte auf einer Geraden.\n- **y-Achsenabschnitt b = 15:** Das ist der Wert bei x = 0, also die Reichweite vor dem Laden.\n- **Negative Steigung:** Fährt das Rad danach und verliert pro Stunde 12 km, gilt y = −12x + 95, wobei x jetzt die Fahrzeit ist. Die Gerade fällt.\n- **Aus zwei Punkten:** Bei (2 | 44) und (5 | 98) wächst y um 54, aber auf **drei** Schritte verteilt. Also ist m = 54 : 3 = 18. Zwei Schritte zurück von x = 2 ergibt b = 44 − 2 · 18 = 8.\n\n**Jetzt du: Wo war der Wagen beim Start?**\n\nEin Wagen fährt acht Sekunden lang mit gleichbleibendem Tempo in dieselbe Richtung. Nach 2 s ist seine Markierung bei 26 cm, nach 6 s bei 10 cm. Robin zeichnet eine Gerade durch den Ursprung: „Bei null Sekunden muss der Wagen doch bei null Zentimetern sein.“\n\n1. Erstelle eine Wertetabelle für 0, 2, 4, 6 und 8 Sekunden.\n2. Gib eine Gleichung für den Ort in Abhängigkeit von der Zeit an.\n3. Zeichne oder beschreibe den Graphen.\n4. Erkläre an der Fahrt, was die Steigung und der Schnittpunkt mit der Ortsachse bedeuten.\n5. Hat Robin recht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "07196e72-ba47-54bf-a096-3a79bbb67e23"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wertetabelle**\n\nZwischen 2 s und 6 s ändert sich der Ort von 26 cm auf 10 cm, also um −16 cm in 4 s. Das sind −4 cm pro Sekunde. Bei 0 s war der Wagen 2 · 4 = 8 cm weiter, also bei 34 cm.\n\n| t in s | 0 | 2 | 4 | 6 | 8 |\n|---|---|---|---|---|---|\n| y in cm | 34 | 26 | 18 | 10 | 2 |\n\n**2. Gleichung**\n\ny = −4t + 34, für 0 ≤ t ≤ 8 (t in s, y in cm)\n\nProbe: −4 · 2 + 34 = 26 und −4 · 6 + 34 = 10. Beides passt.\n\n**3. Graph**\n\nIch habe auf Kästchenpapier gezeichnet: nach rechts die Zeit (1 cm ≙ 1 s), nach oben den Ort (1 cm ≙ 5 cm Fahrweg). Die Punkte (0|34), (2|26), (4|18), (6|10) und (8|2) liegen auf einer fallenden Geraden. Ich habe nur die Strecke von (0|34) bis (8|2) gezeichnet, weil die Fahrt 8 s dauert.\n\n**4. Bedeutung**\n\n- Die Steigung −4 heißt: Der Ort nimmt in jeder Sekunde um 4 cm ab. Der Wagen fährt also mit 4 cm/s in Richtung der Null-Marke.\n- Der Schnittpunkt mit der Ortsachse (0|34) heißt: Beim Start, bei 0 s, war die Markierung bei 34 cm.\n\n**5. Hat Robin recht?**\n\nNein. Die Zeit 0 s bedeutet nur, dass die Messung beginnt. Der Ort 0 cm ist eine Marke auf der Strecke, und der Wagen muss dort nicht starten. Eine Gerade durch den Ursprung passt auch nicht zu den Messwerten: Durch (0|0) und (2|26) wäre y = 13t, bei 6 s käme dann 78 cm heraus statt 10 cm.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alles stimmt.** Du hast die Steigung aus den beiden Messpunkten bestimmt und bist zum Start zurückgerechnet. Tabelle, Gleichung und Graph passen zusammen. Den Unterschied zwischen dem Zeitpunkt 0 s und der Marke 0 cm hast du klar erklärt, und deine Rechnung mit 78 cm statt 10 cm widerlegt Robin zusätzlich.\n\nNach meiner Bewertung beherrschst du das Lernziel „Lineare Funktionen beschreiben“, und es ist so gespeichert.\n\nVon dieser Einheit ist jetzt **1 Lernkarte fällig**. Möchtest du sie zuerst wiederholen? Danach käme „Parameter linearer Funktionen deuten“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2d75fd3f-c68b-4a11-89ae-19a30fefc47a"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Parameter linearer Funktionen deuten\n\n**Was eine Gerade erzählt**\n\nRegen läuft gleichmäßig in eine Tonne mit senkrechten Wänden. Die Gerade für die Wasserhöhe (in cm) über der Zeit (in h) beginnt bei (0 | 12) und geht durch (5 | 27).\n\n- **y-Achsenabschnitt 12:** So hoch stand das Wasser schon zur Zeit null.\n- **Steigung:** In 5 Stunden steigt das Wasser um 27 − 12 = 15 cm, also um **3 cm je Stunde**. Die Steigung ist die Änderung nach oben (Δy) geteilt durch den Schritt nach rechts (Δx).\n- **Vorzeichen:** Fällt die Gerade, ist die Steigung negativ, und die Größe nimmt ab.\n\n**Jetzt du: Mit dem Elektroauto unterwegs**\n\nEin Elektroauto fährt gleichmäßig auf der Autobahn. Das Display zeigt die Reichweite, also wie viele Kilometer der Akku noch schafft. Der Graph dazu ist eine Gerade. Nach rechts steht die Zeit in Minuten, nach oben die Reichweite in km. Die Gerade beginnt bei (0 | 300) und geht durch (40 | 220).\n\na) Gib den y-Achsenabschnitt an und sage, was er bedeutet.\nb) Lara sagt: „Die Steigung ist −80.“ Verbessere sie und erkläre, was die richtige Zahl über die Fahrt sagt.\nc) Danach fährt das Auto auf der Landstraße. Dort sinkt die Reichweite in 25 Minuten um 30 km. Welche Steigung hat dieses Stück? Fällt der Graph hier steiler oder flacher als vorher?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e09072f9-67d9-412c-b872-24ecbf329232"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Parameter linearer Funktionen deuten\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Wenn du magst, fang damit an. Oder wir steigen direkt ein:\n\n**Regen in der Tonne**\n\nVom Dach läuft Regen gleichmäßig in eine Tonne mit senkrechten Wänden. Der Graph für die Wasserhöhe ist eine Gerade:\n\n- nach rechts: die Zeit in Stunden\n- nach oben: die Wasserhöhe in cm\n- Die Gerade beginnt bei $(0 \\mid 12)$ und geht durch $(5 \\mid 27)$.\n\n**Was erzählt dir diese Gerade über die Tonne?** Was bedeutet die $12$? Und wie stark steigt das Wasser?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn dir „Steigung“ oder „y-Achsenabschnitt“ noch nichts sagen, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e09072f9-67d9-412c-b872-24ecbf329232"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die 12 bedeutet, dass am Anfang (bei Zeit 0) schon 12 cm Wasser in der Tonne standen. In 5 Stunden steigt es von 12 cm auf 27 cm, also um 15 cm, das sind 15 : 5 = 3 cm pro Stunde.",
+   "coach": [
+    "Genau richtig. Die $12$ ist der **$y$-Achsenabschnitt**, also der Stand zu Beginn. Die $3\\,\\mathrm{cm}$ pro Stunde sind die **Steigung**. Du hast auch sauber durch die $5$ Stunden geteilt, statt bei den $15\\,\\mathrm{cm}$ stehen zu bleiben.\n\nProbier das jetzt an einer neuen Situation aus:\n\n**Mit dem Elektroauto unterwegs**\n\nEin Elektroauto fährt gleichmäßig auf der Autobahn. Das Display zeigt die Reichweite, also wie viele Kilometer der Akku noch schafft. Der Graph dazu ist eine Gerade. Nach rechts steht die Zeit in Minuten, nach oben die Reichweite in $\\mathrm{km}$. Die Gerade beginnt bei $(0 \\mid 300)$ und geht durch $(40 \\mid 220)$.\n\n**a)** Gib den $y$-Achsenabschnitt an und sage, was er bedeutet.\n\n**b)** Lara sagt: „Die Steigung ist $-80$.“ Verbessere sie und erkläre, was die richtige Zahl über die Fahrt sagt.\n\n**c)** Danach fährt das Auto auf der Landstraße. Dort sinkt die Reichweite in $25$ Minuten um $30\\,\\mathrm{km}$. Welche Steigung hat dieses Stück? Fällt der Graph hier steiler oder flacher als vorher?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der y-Achsenabschnitt ist 300. Zu Beginn (bei 0 Minuten) zeigt das Display also 300 km Reichweite an.\n\n**b)** Die −80 ist nur die Änderung der Reichweite in 40 Minuten (220 − 300 = −80). Für die Steigung muss man noch durch die Zeit teilen: −80 : 40 = **−2**. Das heißt, die Reichweite sinkt jede Minute um 2 km. Das Minus zeigt, dass sie weniger wird.\nProbe: 300 − 2 · 40 = 220 ✓\n\n**c)** −30 : 25 = **−1,2**, also sinkt die Reichweite um 1,2 km pro Minute. Der Graph fällt hier **flacher** als vorher, weil pro Minute nur 1,2 km statt 2 km verloren gehen.",
+   "coach": [
+    "Alles richtig gelöst:\n\n- **a)** Du hast $300\\,\\mathrm{km}$ als Reichweite zu Beginn gedeutet.\n- **b)** Du hast Laras Fehler erkannt: $-80$ ist die Änderung in $40$ Minuten. Die Steigung ist $-2\\,\\mathrm{km}$ pro Minute, und deine Probe bestätigt das.\n- **c)** $-1{,}2\\,\\mathrm{km}$ pro Minute stimmt, und der Graph fällt flacher, weil pro Minute weniger Reichweite verloren geht.\n\n**„Parameter linearer Funktionen deuten“ hast du damit gemeistert, und das ist gespeichert.** ✅\n\nJetzt sind **2 Lernkarten fällig**, die kannst du als Nächstes üben. Danach käme „Funktionswerte linearer Funktionen berechnen und deuten“.\n\nIst es okay, so weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e09072f9-67d9-412c-b872-24ecbf329232"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet, **2 sind fällig**. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nSchreib mir danach einfach „weiter“, dann geht es mit „Funktionswerte linearer Funktionen berechnen und deuten“ weiter. Falls bei dir keine Karten erscheinen oder du sie überspringen möchtest, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 77,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionswerte linearer Funktionen berechnen und deuten\n\nVorhin hast du Steigung und Anfangswert gedeutet. Jetzt geht es darum, für eine bestimmte Stelle $x$ den Wert $y$ auszurechnen und zu sagen, was er bedeutet.\n\n**Wärme im Bohrloch**\n\nTief unter der Erde wird es immer wärmer. Für ein Bohrloch gilt:\n\n$$y = 3x + 9$$\n\n- $x$ ist die Tiefe in **hundert** Metern (von $0$ bis $30$).\n- $y$ ist die Temperatur in $^\\circ\\mathrm{C}$.\n\n**Wie warm ist es in $450$ Metern Tiefe? Und welcher Punkt auf der Geraden gehört dazu?**\n\nProbier es einfach aus. Achte dabei darauf, was du für $x$ einsetzt. Wenn du lieber zuerst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e09072f9-67d9-412c-b872-24ecbf329232"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "07196e72-ba47-54bf-a096-3a79bbb67e23"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "450 m sind 4,5 mal hundert Meter, also ist x = 4,5.\n\ny = 3 · 4,5 + 9 = 13,5 + 9 = **22,5**\n\nIn 450 m Tiefe sind es also 22,5 °C, und der Punkt auf der Geraden ist **(4,5 | 22,5)**.\n\nProbe: (22,5 − 9) : 3 = 4,5 ✓",
+   "coach": [
+    "Alles richtig: $x = 4{,}5$ passend eingesetzt, $22{,}5\\,^\\circ\\mathrm{C}$ berechnet und als Punkt $(4{,}5 \\mid 22{,}5)$ gedeutet. Die Rückwärtsprobe ist auch gut.\n\nJetzt ein Schritt weiter:\n\n**Freie Plätze am Morgen**\n\nVor einem Parkhaus zeigt eine Tafel die freien Plätze. An einem Werktag beschreibt die Gleichung $y = -1{,}5x + 240$ den Morgen ungefähr. Dabei ist $x$ die Zeit in Minuten nach 7 Uhr und $y$ die Anzahl der freien Plätze.\n\n**a)** Berechne den Funktionswert zu $x = 60$. Deute ihn im Parkhaus und als Punkt im Koordinatensystem.\n\n**b)** Nach $100$ Minuten zeigt die Tafel $100$ freie Plätze. Liegt der Punkt $(100 \\mid 100)$ auf der Geraden, darüber oder darunter? Was heißt das für das Parkhaus?\n\n**c)** Berechne den Wert zu $x = 200$. Was sagst du zu diesem Ergebnis?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** y = −1,5 · 60 + 240 = −90 + 240 = **150**\n60 Minuten nach 7 Uhr, also um 8 Uhr, sind noch ungefähr 150 Plätze frei. Als Punkt ist das **(60 | 150)**.\n\n**b)** Die Gerade hat bei x = 100 den Wert y = −1,5 · 100 + 240 = **90**. Die Tafel zeigt aber 100, und 100 > 90, also liegt der Punkt (100 | 100) **über** der Geraden.\nIm Parkhaus heißt das: Um 8:40 Uhr sind 10 Plätze mehr frei, als die Gleichung vorhersagt. Das geht, weil sie den Morgen nur ungefähr beschreibt.\n\n**c)** y = −1,5 · 200 + 240 = −300 + 240 = **−60**\nDas kann nicht sein, denn es gibt keine −60 freien Plätze. So weit passt die Gleichung also nicht mehr. Null Plätze sind es bei 240 : 1,5 = 160, also um 9:40 Uhr. Höchstens bis dahin ist das Modell sinnvoll.",
+   "coach": [
+    "Alles drei richtig und gut begründet:\n\n- **a)** $150$ berechnet, als freie Plätze um 8 Uhr und als Punkt $(60 \\mid 150)$ gedeutet.\n- **b)** Mit dem Geradenwert $90$ verglichen: Der Punkt liegt darüber, es sind $10$ Plätze mehr frei.\n- **c)** $-60$ berechnet und erkannt, dass es keine negativen Plätze gibt. Dass das Modell höchstens bis 9:40 Uhr sinnvoll ist, hast du sogar ungefragt ergänzt.\n\n**„Funktionswerte linearer Funktionen berechnen und deuten“ hast du damit gemeistert, und das ist gespeichert.** ✅\n\nAls Nächstes käme **„Kerzen im Brenntest“**. Das ist eine Prüfungsaufgabe: Du beschreibst brennende Kerzen mit Gleichungen, vergleichst Geraden und findest einen falschen Messwert. Du bearbeitest sie allein und gibst einmal alles zusammen ab.\n\nIst es okay, damit weiterzumachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e09072f9-67d9-412c-b872-24ecbf329232",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3bfd69da-fc04-525f-8392-11833cf162d9"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kerzen im Brenntest\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab. Du kannst alles als Text schicken, Stichworte genügen.\n\n---\n\nEine Werkstatt testet ihre Kerzensorten. Jede Kerze wird beim Brennen gleichmäßig kürzer, bis nichts mehr übrig ist. Die Sorten sind am Anfang verschieden hoch und werden verschieden schnell kürzer.\n\n**A.** Eine einzige Gleichung mit Buchstaben soll zu allen Sorten passen und die Höhe einer Kerze angeben. Stelle sie auf. Sage zu jedem Buchstaben, was er bedeutet, ob er Variable oder Parameter ist und welche Werte möglich sind.\n\n**B.** Für zwei Sorten sind die Graphen gezeichnet, mit der Zeit in Stunden nach rechts und der Höhe in $\\mathrm{cm}$ nach oben. Die Gerade von Rot beginnt bei $(0 \\mid 24)$ und geht durch $(6 \\mid 9)$. Die Gerade von Blau beginnt bei $(0 \\mid 18)$ und geht durch $(4 \\mid 6)$. Jonas sagt: „Rot liegt immer höher als Blau, also brennt Rot schneller ab.“ Was sagst du dazu? Gib von beiden Geraden die Steigung und den $y$-Achsenabschnitt an und erkläre, was die Zahlen über die Kerzen verraten.\n\n**C.** Eine gelbe Kerze ist am Anfang $20\\,\\mathrm{cm}$ hoch. Von den drei Messungen ist genau eine falsch aufgeschrieben.\n\n| Zeit in Stunden | Höhe in $\\mathrm{cm}$ |\n|---:|---:|\n| $2$ | $16{,}8$ |\n| $5$ | $12$ |\n| $9$ | $5{,}2$ |\n\nWelche ist es, und welche Höhe gehört dorthin? Zeige deine Rechnung. Wo liegt der falsche Punkt, wenn man ihn neben die richtige Gerade zeichnet?\n\n**D.** Eine neue Sorte soll nach fünf Stunden noch $14\\,\\mathrm{cm}$ hoch sein und danach noch genau zehn Stunden brennen. Beschreibe ihre Höhe mit einer Gleichung und mit einer Wertetabelle für vier verschiedene Zeiten. Von welchem Punkt bis zu welchem Punkt geht der Graph?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "07196e72-ba47-54bf-a096-3a79bbb67e23"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Allgemeine Gleichung**\n\nh = a − k · t (solange h ≥ 0)\n\n- **t**: Brenndauer in Stunden, **Variable**. Möglich sind Werte von 0 bis a : k, dann ist die Kerze abgebrannt.\n- **h**: Höhe der Kerze in cm, **Variable**. Sie liegt zwischen 0 und a.\n- **a**: Höhe am Anfang in cm, **Parameter** (für jede Sorte fest), a > 0.\n- **k**: um wie viele cm die Kerze pro Stunde kürzer wird, **Parameter**, k > 0.\n\n**B. Rot und Blau**\n\n- Rot: Steigung (9 − 24) : 6 = **−2,5**, y-Achsenabschnitt **24**, also h = 24 − 2,5t.\n- Blau: Steigung (6 − 18) : 4 = **−3**, y-Achsenabschnitt **18**, also h = 18 − 3t.\n\nRot ist am Anfang 24 cm hoch und wird pro Stunde 2,5 cm kürzer. Blau ist am Anfang 18 cm hoch und wird pro Stunde 3 cm kürzer.\n\nJonas hat damit recht, dass Rot höher liegt, solange noch eine der Kerzen brennt: Der Abstand ist (24 − 2,5t) − (18 − 3t) = 6 + 0,5t, also immer positiv (nach den 6 Stunden ist Blau weg und Rot noch da). Seine Folgerung ist aber falsch. Wie hoch eine Gerade liegt, sagt nichts darüber, wie schnell die Kerze abbrennt, dafür zählt die Steigung. **Blau brennt schneller ab**, weil 3 cm pro Stunde mehr sind als 2,5 cm. Blau ist nach 18 : 3 = 6 Stunden abgebrannt, Rot erst nach 24 : 2,5 = 9,6 Stunden.\n\n**C. Gelbe Kerze**\n\nIch rechne für jede Messung aus, wie viel pro Stunde abgebrannt ist (Start 20 cm):\n\n- (20 − 16,8) : 2 = 1,6\n- (20 − 12) : 5 = 1,6\n- (20 − 5,2) : 9 ≈ 1,64\n\nDie **Messung bei 9 Stunden** ist falsch, weil die anderen beiden zusammenpassen und genau eine falsch ist. Die richtige Gerade ist h = 20 − 1,6t.\nBei 9 Stunden: 20 − 1,6 · 9 = 20 − 14,4 = **5,6 cm**.\nDer falsche Punkt (9 | 5,2) liegt **0,4 cm unter** der richtigen Geraden.\n\n**D. Neue Sorte**\n\nNach 5 Stunden sind es 14 cm, und 10 Stunden später, also bei t = 15, sind es 0 cm.\nSteigung: (0 − 14) : 10 = −1,4\nAnfangshöhe: 14 + 5 · 1,4 = 21\n\n**h = 21 − 1,4t** (für t von 0 bis 15)\n\n| t in Stunden | 0 | 5 | 10 | 15 |\n|---|---|---|---|---|\n| h in cm | 21 | 14 | 7 | 0 |\n\nDer Graph ist eine Strecke von **(0 | 21)** bis **(15 | 0)**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Kerzen im Brenntest“ ist in meiner Bewertung gemeistert und gespeichert. ✅\n\n| Teil | Punkte | Das hat gezählt |\n|---|---|---|\n| **A** | 3 / 3 | Gleichung aufgestellt, Variablen und Parameter sauber getrennt, Wertebereiche und Brennende $t = a : k$ angegeben |\n| **B** | 3 / 3 | Steigungen $-2{,}5$ und $-3$ sowie die Anfangshöhen richtig gedeutet, Jonas’ Fehlschluss erklärt: Blau brennt schneller ab |\n| **C** | 3 / 3 | Messung bei $9$ Stunden als falsch erkannt, $5{,}6\\,\\mathrm{cm}$ berechnet, Punkt liegt unter der Geraden |\n| **D** | 3 / 3 | $h = 21 - 1{,}4t$, passende Wertetabelle und Graph von $(0 \\mid 21)$ bis $(15 \\mid 0)$ |\n\n**Vergleich mit der Musterlösung**\n- Deine Ergebnisse stimmen mit ihr überein.\n- **B:** Dein Term für den Abstand, $6 + 0{,}5t$, ist eine schöne Ergänzung. Er zeigt direkt, dass Rot höher bleibt.\n- **C:** Die Musterlösung bestimmt die Abnahme aus der ersten Messung und prüft damit die anderen. Du hast alle drei verglichen, was genauso richtig ist. So hängt das Ergebnis nicht davon ab, ob ausgerechnet die erste Messung stimmt.\n\nAls Nächstes käme **„Aufgabe 7 (Jahrgangsstufe 8, 6 BE)“**, wieder eine Prüfungsaufgabe: Du deutest eine lineare Funktion in einer Sachsituation und unterscheidest Steigung von Durchschnittskosten.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zu den Kerzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+      "expectedStateVersion": 82,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3bfd69da-fc04-525f-8392-11833cf162d9",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "07196e72-ba47-54bf-a096-3a79bbb67e23"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich lade gerade die nächste Prüfungsaufgabe. Sie ist bereit:\n\nDein aktives Lernziel: Aufgabe 7 (Jahrgangsstufe 8, 6 BE)\n\nDas ist eine Prüfungsaufgabe mit **maximal 6 Punkten**. Bearbeite sie allein und gib alle drei Teile zusammen ab.\n\n---\n\nFür Angebot A aus dem Kletterpark gilt $A(x) = 40 + 6x$.\n\nEine Schülerin sagt: „Der Preis pro Person ist immer $6\\,\\mathrm{EUR}$, weil die Steigung $6$ ist.“\n\n1. Erkläre das Missverständnis. (2 BE)\n2. Berechne die durchschnittlichen Kosten pro Person für $8$ und $20$ Personen. (2 BE)\n3. Vergleiche dein Ergebnis mit der Steigung und formuliere eine korrekte Aussage. (2 BE)"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "07196e72-ba47-54bf-a096-3a79bbb67e23"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "07196e72-ba47-54bf-a096-3a79bbb67e23"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "07196e72-ba47-54bf-a096-3a79bbb67e23"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "10a77422-6ceb-57ce-a90f-0ebc1179aaae",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.3
+   }
+  }
+ ]
+}

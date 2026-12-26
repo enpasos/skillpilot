@@ -1,0 +1,1407 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "b3055c75-cbfd-5e03-9634-2758f1bd2969",
+ "label": "area-ratios-of-similar-shapes",
+ "title": "Flächenverhältnisse ähnlicher Figuren",
+ "taskId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+ "contentSha256": "sha256:bfc3e44273b3258aee136eb2fdcea4b9ee94a26879f753fb6c5c6a29282b981c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 158,
+  "conversations": 21,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/manual/walk-manual-transcript-158.json",
+   "finalSha256": "sha256:e0a4a434160c3e14e18cf9cf7844e85463e45f23810979ab478bbd5e08d0a171",
+   "sha256": "sha256:de7e3e99ff9b20208fe9ac30e3d38b1c9a7c24c91c7979094c57ce59c66facbd",
+   "bytes": 580519,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 76,
+   "firstGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 75
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+     "completed": true,
+     "turn": 78,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24",
+     "completed": true,
+     "turn": 80,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+     "completed": true,
+     "turn": 86,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+     "completed": true,
+     "turn": 90,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 82,
+   "conversation": 11,
+   "stoppedAtGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 83,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:14611bdc8391c8c82e5d5e8b60f31bf2c03626a7b1fb95e8aee1e51da20995ee",
+    "rubricRevision": "sha256:0bf02782464c0348fbe6a7d9d12917e375000ff330a2b46b2509bb8ac4aad6cb",
+    "fingerprint": "sha256:a6f6b684018f80de1529b8e52f28c57e69f8b2773f82e04f796e0ee65e331ef0",
+    "passedAt": "2026-12-26T01:54:28.930310Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 91,
+   "taskCoverage": 1,
+   "handedInTurn": 92,
+   "evaluatedInTurn": 92,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 92,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 92,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:14611bdc8391c8c82e5d5e8b60f31bf2c03626a7b1fb95e8aee1e51da20995ee",
+    "rubricRevision": "sha256:0bf02782464c0348fbe6a7d9d12917e375000ff330a2b46b2509bb8ac4aad6cb",
+    "fingerprint": "sha256:a6f6b684018f80de1529b8e52f28c57e69f8b2773f82e04f796e0ee65e331ef0",
+    "passedAt": "2026-12-26T01:54:28.930310Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9809780d-c860-5a79-87ec-2a3479cc7f1f",
+   "toTitle": "Figureneigenschaften mit Winkeln und Ähnlichkeit begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 93,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 75,
+   "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 79,
+   "goalId": "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 81,
+   "goalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 88,
+   "goalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 93,
+   "goalId": "9809780d-c860-5a79-87ec-2a3479cc7f1f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:51:15.929Z",
+   "endedAt": "2026-12-26T01:52:41.286Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:52:41.798Z",
+   "endedAt": "2026-12-26T01:54:42.349Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5390691d-1b7c-5572-9589-a69c2bba9a27": "Eigenschaften ebener Figuren für Flächenberechnungen nutzen",
+  "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24": "Kongruenzbeziehungen ebener Figuren untersuchen",
+  "d6b74b15-1cbc-512b-a160-0f40aecafe8c": "Ähnlichkeitsbeziehungen ebener Figuren untersuchen",
+  "ef1524f1-0b2f-59f7-a001-5ab3e3dececb": "Eigenschaften geometrischer Figuren begründen",
+  "9e262dbe-3306-507a-ba7b-8b0153319122": "Das Segel am Modellfloß",
+  "9809780d-c860-5a79-87ec-2a3479cc7f1f": "Figureneigenschaften mit Winkeln und Ähnlichkeit begründen",
+  "670286aa-c29d-560c-8fca-755e35f5d437": "Variablen und Parameter definieren",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln"
+ },
+ "cost": {
+  "coachUsd": 0.9163,
+  "learnerUsd": 0.12,
+  "totalUsd": 1.0363
+ },
+ "startedAt": "2026-12-26T01:51:15.929Z",
+ "finishedAt": "2026-12-26T01:54:42.349Z",
+ "transcript": [
+  {
+   "index": 75,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften ebener Figuren für Flächenberechnungen nutzen\n\nOft sind nicht alle Längen angegeben, die du für einen Flächeninhalt brauchst. Die Form verrät sie dir aber, etwa durch Symmetrie, rechte Winkel oder parallele Seiten. Probier das hier aus:\n\n**Der Wimpel mit dem Einschnitt**\n\nEin Bootswimpel ist ein Rechteck, aus dem rechts ein Dreieck herausgeschnitten ist. Er ist symmetrisch zur waagerechten Mittellinie. Die obere Kante ist $50\\,\\mathrm{cm}$ lang und liegt $15\\,\\mathrm{cm}$ über der Mittellinie. Die Spitze des Einschnitts liegt auf der Mittellinie, $30\\,\\mathrm{cm}$ von der linken Kante entfernt. Jede schräge Schnittkante ist $25\\,\\mathrm{cm}$ lang.\n\n**Welche Längen brauchst du für den Flächeninhalt, die hier nicht stehen? Begründe sie mit der Form. Wie viel Stoff hat der Wimpel?**\n\nEine kleine Skizze auf Papier kann helfen. Du kannst auch erst nur deine Idee schicken, oder ich erkläre es dir vorher an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften ebener Figuren für Flächenberechnungen nutzen\n\nOft sind nicht alle Längen angegeben, die du für eine Fläche brauchst. Dann verrät dir die **Form** der Figur die fehlenden, zum Beispiel durch Symmetrie, parallele Seiten oder rechte Winkel. Probier das hier aus:\n\n**Der Wimpel mit dem Einschnitt**\n\nEin Bootswimpel ist ein Rechteck, aus dem rechts ein Dreieck herausgeschnitten ist. Er ist symmetrisch zur waagerechten Mittellinie.\n\n- Die obere Kante ist 50 cm lang und liegt 15 cm über der Mittellinie.\n- Die Spitze des Einschnitts liegt auf der Mittellinie, 30 cm von der linken Kante entfernt.\n- Jede schräge Schnittkante ist 25 cm lang.\n\n**Welche Längen brauchst du für den Flächeninhalt, die hier nicht stehen? Begründe sie mit der Form. Wie viel Stoff hat der Wimpel?**\n\nSchreib mir deinen Lösungsweg, auch wenn du nur eine erste Idee hast. Wenn dir das Thema noch neu ist, erkläre ich es dir gern zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich brauche drei Längen, die nicht direkt dastehen:\n\n1. **Höhe des Wimpels:** Er ist symmetrisch zur Mittellinie. Die obere Kante liegt 15 cm darüber, also liegt die untere 15 cm darunter. Die Höhe ist 2 · 15 cm = **30 cm**. Die untere Kante ist wegen der Symmetrie auch 50 cm lang.\n2. **Grundseite des Dreiecks:** Das ist die rechte Seite des Rechtecks, die herausgeschnitten wurde, also auch **30 cm**.\n3. **Tiefe des Einschnitts (Höhe des Dreiecks):** Die Spitze liegt 30 cm von links, das Rechteck ist 50 cm lang, also 50 cm − 30 cm = **20 cm**. Die Höhe läuft auf der Mittellinie und steht senkrecht auf der rechten Seite, weil das Rechteck rechte Winkel hat.\n\n**Probe mit der schrägen Kante (Pythagoras):** 20² + 15² = 400 + 225 = 625 = 25². Das passt.\n\n**Fläche:**\n- Rechteck: 50 cm · 30 cm = 1500 cm²\n- Dreieck: ½ · 30 cm · 20 cm = 300 cm²\n- Wimpel: 1500 cm² − 300 cm² = **1200 cm²**\n\nDer Wimpel hat also 1200 cm² Stoff.",
+   "coach": [
+    "**Alles richtig, und sehr sauber begründet.** Du hast die Höhe aus der Symmetrie und die Einschnitttiefe aus den rechten Winkeln erschlossen, nicht aus der schrägen Kante. Auch deine Probe mit Pythagoras passt.\n\nZum Lernziel gehört auch noch, fehlende Längen aus **parallelen Seiten** zu erschließen. Dazu eine neue Aufgabe:\n\n**Zwei Beete zwischen zwei Wegen**\n\nZwei gerade Wege verlaufen parallel. Dazwischen liegen zwei Beete.\n\n- **Beet 1** ist ein Parallelogramm. Eine 9 m lange Seite liegt am unteren Weg, die gegenüberliegende Seite am oberen Weg. Jede der beiden schrägen Seiten ist 10 m lang.\n- **Beet 2** ist ein Dreieck. Eine 6 m lange Seite liegt am unteren Weg, die dritte Ecke am oberen Weg.\n- An einer ganz anderen Stelle wurde der Abstand der Wege senkrecht gemessen: 8 m.\n\n**Wie groß sind die beiden Beete zusammen? Begründe, warum du die Höhen kennst, obwohl an den Beeten selbst keine gemessen wurde.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Höhen an den Beeten kenne ich, weil die Wege parallel sind: Parallele Geraden haben überall den gleichen senkrechten Abstand, hier 8 m.\n\n- **Beet 1 (Parallelogramm):** Die 9 m lange Seite liegt am unteren Weg, die Gegenseite am oberen. Die zugehörige Höhe ist der senkrechte Abstand der beiden Seiten, also h = 8 m.\n- **Beet 2 (Dreieck):** Die 6 m lange Seite liegt am unteren Weg, die dritte Ecke am oberen. Der senkrechte Abstand der Ecke zur Grundseite (oder ihrer Verlängerung) ist also auch h = 8 m.\n\n**Flächen:**\n- Beet 1: A = g · h = 9 m · 8 m = 72 m²\n- Beet 2: A = ½ · g · h = ½ · 6 m · 8 m = 24 m²\n- Zusammen: 72 m² + 24 m² = **96 m²**\n\nDie 10 m langen schrägen Seiten brauche ich nicht. Sie sind nicht die Höhe, weil sie nicht senkrecht zu den Wegen stehen. Zur Kontrolle: 10 m ist länger als 8 m, das passt, denn eine schräge Strecke zwischen den Wegen muss länger sein als die senkrechte.",
+   "coach": [
+    "**Stimmt genau: 96 m².** Du hast klar begründet, dass die parallelen Wege dir die Höhe von 8 m für beide Beete liefern und dass die 10 m langen schrägen Seiten keine Höhen sind.\n\nDamit ist **„Eigenschaften ebener Figuren für Flächenberechnungen nutzen“** aus meiner Sicht geschafft und gespeichert. Du hast Symmetrie, rechte Winkel und Parallelität selbstständig genutzt.\n\nAls Nächstes käme **„Kongruenzbeziehungen ebener Figuren untersuchen“**: Wann sind zwei Figuren deckungsgleich, und wie begründet man das?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Flächen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 4
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kongruenzbeziehungen ebener Figuren untersuchen\n\nZwei Figuren sind **kongruent**, wenn sie genau aufeinanderpassen, notfalls nach dem Verschieben, Drehen oder Umklappen. Bei Dreiecken musst du dafür nicht alles vergleichen: Die Kongruenzsätze sagen dir, welche Angaben reichen. Die kennst du schon, jetzt wendest du sie auf eine Figur an.\n\n**Ein Banner in drei Teilen**\n\nEin rechteckiges Banner ABCD ist unten, an der Seite AB, 80 cm lang. Es ist 60 cm hoch. E liegt auf der oberen Seite CD. Zwei Schnitte laufen von E nach A und nach B. So entstehen drei Dreiecke.\n\n**a)** Beim ersten Banner ist E die Mitte von CD. Welche beiden Dreiecke sind kongruent? Nenne den Kongruenzsatz und prüfe jede Voraussetzung. Was folgt für die Schnitte AE und BE?\n\n**b)** Beim zweiten Banner ist DE = 25 cm. Lian sagt: „Links und rechts ist ein rechter Winkel, und die Seiten AD und BC sind gleich lang. Also sind die beiden Dreiecke immer noch kongruent.“ Was antwortest du?\n\nSchreib mir deine Überlegungen. Wenn du lieber erst ein Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die beiden äußeren Dreiecke **ADE und BCE** sind kongruent, nach dem Kongruenzsatz **SWS**:\n\n- **Seite:** AD = BC = 60 cm, weil gegenüberliegende Seiten im Rechteck gleich lang sind.\n- **Winkel:** Bei D und bei C sind jeweils 90°, weil es ein Rechteck ist.\n- **Seite:** DE = CE = 40 cm, weil E die Mitte von CD ist (80 cm : 2).\n\nDer rechte Winkel liegt jeweils zwischen den beiden Seiten, also passt SWS.\n\n**Folgerung:** Entsprechende Seiten sind gleich lang, also ist **AE = BE**. Die beiden Schnitte sind gleich lang, und das Dreieck ABE ist gleichschenklig.\nKontrolle mit Pythagoras: AE = BE = √(40² + 60²) = √5200 ≈ 72,1 cm.\n\n**b)** Lian hat nicht recht. Ein rechter Winkel und eine gleich lange Seite reichen nicht, das sind nur zwei Angaben. Für SWS braucht man auch die zweite Seite am rechten Winkel, und die ist jetzt verschieden:\n\nDE = 25 cm, aber CE = 80 cm − 25 cm = 55 cm.\n\nMan könnte die Dreiecke auch nicht durch Drehen oder Umklappen zur Deckung bringen, weil die Seitenlängen nicht zusammenpassen:\n\n- ADE: 25 cm, 60 cm und AE = √(625 + 3600) = √4225 = 65 cm\n- BCE: 55 cm, 60 cm und BE = √(3025 + 3600) = √6625 ≈ 81,4 cm\n\nDie Dreiecke sind also **nicht kongruent**, und die Schnitte sind jetzt verschieden lang.",
+   "coach": [
+    "**Beides richtig.** In a) hast du alle drei Voraussetzungen für SWS einzeln begründet, auch dass der rechte Winkel zwischen den Seiten liegt, und daraus AE = BE gefolgert. In b) hast du Lians Fehler genau getroffen: Die zweite Seite am rechten Winkel stimmt nicht überein (25 cm gegen 55 cm).\n\nDamit ist **„Kongruenzbeziehungen ebener Figuren untersuchen“** aus meiner Sicht geschafft und gespeichert.\n\nAls Nächstes käme **„Ähnlichkeitsbeziehungen ebener Figuren untersuchen“**: Figuren mit gleicher Form, aber möglicherweise anderer Größe, und was das für Längen und Flächen bedeutet.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Kongruenz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b04bd2d6-21d4-5ac5-9a77-b5f950a41c24",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d6b74b15-1cbc-512b-a160-0f40aecafe8c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ähnlichkeitsbeziehungen ebener Figuren untersuchen\n\nZwei Figuren sind **ähnlich**, wenn sie dieselbe Form haben: Alle Winkel stimmen überein, und jede Länge wird mit demselben Faktor k multipliziert. Was das für die Fläche bedeutet, kannst du selbst untersuchen.\n\n**Vom Papiermuster zum Sonnensegel**\n\nFür ein dreieckiges Sonnensegel gibt es ein Papiermuster mit 30 cm Grundseite und 40 cm Höhe. Das fertige Segel ist dem Muster ähnlich und hat 240 cm Grundseite.\n\n**a)** Wie hoch ist das Segel?\n\n**b)** Pia sagt: „Achtmal so lang, also achtmal so viel Fläche.“ Was übersieht sie? Berechne den Flächeninhalt des Segels in m².\n\n**c)** Ein anderes ähnliches Segel hat 16-mal so viel Fläche wie das Muster. Wie lang ist seine Grundseite?\n\n**d)** Ein dreieckiger Stoffrest hat 90 cm Grundseite und 100 cm Höhe. Kann er dem Muster ähnlich sein, wenn beide Grundseiten zueinander gehören?\n\nBegründe deine Antworten kurz. Wenn du erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du wieder Zeit hast, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, dann geht es weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ähnlichkeitsbeziehungen ebener Figuren untersuchen\n\nEs geht darum, was mit Längen und Flächen passiert, wenn man eine Figur vergrößert, ohne ihre Form zu verändern.\n\n**Zum Einstieg:** Ein dreieckiger Wimpel hat eine 20 cm lange Grundseite. Du nähst einen größeren mit denselben Winkeln, seine Grundseite ist 30 cm lang.\n\n1. Eine andere Seite des kleinen Wimpels ist 26 cm lang. Wie lang ist die passende Seite beim großen?\n2. Was schätzt du: Braucht der große Wimpel genau anderthalbmal so viel Stoff, mehr oder weniger? Warum?\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht stimmen. Wenn dir „ähnlich“ noch nichts sagt, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Seiten werden alle im gleichen Verhältnis größer. Der Faktor ist 30 : 20 = 1,5, also ist die passende Seite 26 cm · 1,5 = 39 cm lang. Probe: 39 : 26 = 1,5, passt.\n\n2. Ich schätze, er braucht mehr als anderthalbmal so viel Stoff, weil nicht nur die Grundseite 1,5-mal so lang wird, sondern auch die Höhe. Dann wäre es vielleicht 1,5 · 1,5 = 2,25-mal so viel.",
+   "coach": [
+    "**1. Richtig.** Du hast den Faktor bestimmt, ihn auf die andere Seite angewendet und mit der Probe geprüft.\n\n**2. Auch deine Vermutung stimmt:** 2,25-mal so viel Stoff, und der Grund ist genau der, dass die Höhe mitwächst.\n\nJetzt kannst du aus der Vermutung eine Begründung machen.\n\n**Vom Papiermuster zum Sonnensegel**\n\nFür ein dreieckiges Sonnensegel gibt es ein Papiermuster mit 30 cm Grundseite und 40 cm Höhe. Das fertige Segel ist dem Muster ähnlich und hat 240 cm Grundseite.\n\na) Wie hoch ist das Segel?\n\nb) Pia sagt: „Achtmal so lang, also achtmal so viel Fläche.“ Was übersieht sie? Erkläre es an Grundseite und Höhe und berechne den Flächeninhalt des Segels in m².\n\nc) Ein anderes ähnliches Segel hat 16-mal so viel Fläche wie das Muster. Wie lang ist seine Grundseite?\n\nd) Ein dreieckiger Stoffrest hat 90 cm Grundseite und 100 cm Höhe. Kann er dem Muster ähnlich sein, wenn beide Grundseiten zueinander gehören?\n\nSchreib bei c) und d) kurz dazu, wie du darauf kommst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Längenfaktor ist 240 : 30 = 8. Die Höhe wächst genauso mit: 40 cm · 8 = **320 cm**.\n\n**b)** Pia übersieht, dass nicht nur die Grundseite achtmal so lang wird, sondern auch die Höhe. Bei A = ½ · g · h steckt der Faktor 8 also zweimal drin: ½ · (8 · 30) · (8 · 40) = 64 · (½ · 30 · 40). Die Fläche wird 64-mal so groß.\nMuster: ½ · 30 cm · 40 cm = 600 cm²\nSegel: ½ · 240 cm · 320 cm = 38 400 cm² = **3,84 m²**\nProbe: 600 · 64 = 38 400, passt.\n\n**c)** Der Flächenfaktor ist der Längenfaktor mal sich selbst. Gesucht ist also die Zahl, die mit sich selbst 16 ergibt, und das ist 4. Die Grundseite ist 30 cm · 4 = **120 cm**.\nProbe: Die Höhe ist dann 160 cm und die Fläche ½ · 120 · 160 = 9600 cm² = 16 · 600 cm².\n\n**d)** **Nein.** Bei den Grundseiten ist der Faktor 90 : 30 = 3, bei den Höhen 100 : 40 = 2,5. Bei ähnlichen Dreiecken müssten alle zusammengehörigen Längen, also auch die Höhen, denselben Faktor haben. Bei Faktor 3 müsste die Höhe 120 cm sein.",
+   "coach": [
+    "Alle vier Teile sind richtig. Besonders gut: Bei b) hast du allgemein begründet, warum der Faktor zweimal vorkommt, und bei d) beide Faktoren verglichen.\n\nEines fehlt noch: ähnliche Dreiecke, die **in derselben Figur** stecken.\n\n**Aufgabe:** Im Dreieck ABC liegt der Punkt D auf der Seite AB und der Punkt E auf der Seite AC. Die Strecke DE ist parallel zu BC. Es gilt:\n\n- AD = 6 cm\n- DB = 3 cm\n- DE = 8 cm\n- Das kleine Dreieck ADE hat einen Flächeninhalt von 20 cm².\n\na) Begründe, warum die Dreiecke ADE und ABC ähnlich sind.\n\nb) Wie lang ist BC?\n\nc) Wie groß ist der Flächeninhalt des Vierecks DBCE, also des Teils, der zwischen den beiden Parallelen liegt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Beide Dreiecke haben den Winkel bei A gemeinsam. Weil DE parallel zu BC ist, sind der Winkel bei D und der Winkel bei B gleich groß (Stufenwinkel an der Geraden AB). Genauso sind die Winkel bei E und C gleich groß (Stufenwinkel an der Geraden AC). Die Dreiecke haben also die gleichen Winkel und sind deshalb ähnlich.\n\n**b)** Zuerst brauche ich die ganze Seite: AB = AD + DB = 6 cm + 3 cm = 9 cm.\nDer Längenfaktor von ADE zu ABC ist 9 : 6 = 1,5.\nBC = 8 cm · 1,5 = **12 cm**\n(Der Faktor ist nicht 3 : 6, weil zur Seite AD die ganze Seite AB gehört und nicht nur DB.)\n\n**c)** Der Flächenfaktor ist 1,5 · 1,5 = 2,25.\nFläche von ABC: 20 cm² · 2,25 = 45 cm²\nDas Viereck ist das große Dreieck ohne das kleine: 45 cm² − 20 cm² = **25 cm²**\n\nProbe: Die Höhe von ADE auf DE ist 2 · 20 : 8 = 5 cm, die von ABC ist dann 7,5 cm. ½ · 12 · 7,5 = 45 cm², passt.",
+   "coach": [
+    "**Geschafft: „Ähnlichkeitsbeziehungen ebener Figuren untersuchen“ ist gemeistert und gespeichert.**\n\n- **Ähnlichkeit** hast du mit gleichen Winkeln an den Parallelen begründet.\n- **Längen** hast du sicher berechnet und dabei die zusammengehörigen Seiten gewählt: AB zu AD, nicht DB.\n- **Flächen** hast du mit dem quadrierten Faktor bestimmt, auch rückwärts, und die Fläche zwischen den Parallelen als Differenz berechnet.\n\nIn dieser Einheit ist außerdem 1 Lernkarte fällig. Die kommt als Nächstes, danach wäre „Eigenschaften geometrischer Figuren begründen“ dran.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zur Ähnlichkeit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6b74b15-1cbc-512b-a160-0f40aecafe8c",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ef1524f1-0b2f-59f7-a001-5ab3e3dececb"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Kartenübung zu Klasse 8 gestartet, mit 1 fälligen Karte. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit „Eigenschaften geometrischer Figuren begründen“ los. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 64,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften geometrischer Figuren begründen\n\nHier zeigst du, warum etwas bei **allen** Figuren einer Sorte gilt. Dein Ähnlichkeitsargument von eben mit den Stufenwinkeln war schon eine solche Begründung.\n\n**Zum Einstieg:** Ein Halstuch ist ein Dreieck ABC mit AC = BC. M ist die Mitte von AB.\n\n**Behauptung:** Bei jedem solchen Tuch steht die Strecke CM senkrecht auf AB.\n\nSamira sagt: „Ich habe bei meinem Tuch 90° gemessen, also stimmt es.“\n\n1. Warum reicht das nicht?\n2. Hast du eine Idee, wie man die Behauptung für alle solchen Tücher begründen kann? Tipp: Schau dir die beiden Teildreiecke AMC und BMC an.\n\nEine erste Idee in Stichworten genügt. Wenn du lieber zuerst ein fertiges Beispiel sehen möchtest, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ef1524f1-0b2f-59f7-a001-5ab3e3dececb"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Eine Messung zeigt nur, dass es bei Samiras Tuch ungefähr 90° sind. Messen ist nie ganz genau, und über alle anderen Tücher mit AC = BC sagt es nichts.\n\n2. Meine Idee: Die Dreiecke AMC und BMC sind kongruent (SSS), denn AC = BC ist vorausgesetzt, AM = BM, weil M die Mitte von AB ist, und CM haben beide gemeinsam. Dann sind auch die Winkel bei M gleich groß, also ∠AMC = ∠BMC. Beide zusammen ergeben den gestreckten Winkel 180°, weil M auf AB liegt. Also ist jeder 180° : 2 = 90°, und CM steht senkrecht auf AB.\n\nDas gilt für jedes solche Tuch, weil ich keine bestimmten Maße benutzt habe.",
+   "coach": [
+    "**Beides ist richtig.** Deine Begründung ist lückenlos: Jeder Schritt hat einen Grund, du setzt die Behauptung nirgends voraus, und deshalb gilt sie für alle solchen Tücher.\n\nJetzt eine Behauptung, bei der du den Weg selbst finden musst.\n\n**Aufgabe:** Ein Viereck ABCD ist ein Trapez: Die Seite AB ist parallel zur Seite CD. AB ist doppelt so lang wie CD. Die Diagonalen AC und BD schneiden sich im Punkt S.\n\n**Behauptung:** In jedem solchen Trapez ist AS doppelt so lang wie SC.\n\nBegründe das Schritt für Schritt und gib zu jedem Schritt den Grund an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Voraussetzung:** AB ist parallel zu CD, AB = 2 · CD, und S ist der Schnittpunkt der Diagonalen AC und BD.\n\nIch vergleiche die Dreiecke ABS und CDS.\n\n1. ∠SAB = ∠SCD, weil es Wechselwinkel an den Parallelen AB und CD mit der Geraden AC sind.\n2. ∠SBA = ∠SDC, weil es Wechselwinkel an denselben Parallelen mit der Geraden BD sind.\n3. ∠ASB = ∠CSD, weil es Scheitelwinkel sind. (Das bräuchte man nach 1 und 2 nicht mehr, wegen der Winkelsumme.)\n4. Also sind die Dreiecke ABS und CDS ähnlich, weil sie in den Winkeln übereinstimmen. Dabei gehört A zu C, B zu D und S zu S.\n5. Zu AB gehört deshalb die Seite CD. Der Längenfaktor von CDS zu ABS ist AB : CD = 2, weil AB = 2 · CD vorausgesetzt ist.\n6. Zu AS gehört die Seite CS, und bei ähnlichen Dreiecken haben alle zusammengehörigen Seiten denselben Faktor. Also ist **AS = 2 · SC**.\n\nDas gilt für jedes solche Trapez, weil ich keine bestimmten Längen oder Winkel benutzt habe. Nebenbei folgt genauso, dass BS = 2 · SD ist.",
+   "coach": [
+    "**Geschafft: „Eigenschaften geometrischer Figuren begründen“ ist gemeistert und gespeichert.**\n\n- Beim Halstuch hast du mit SSS die Kongruenz gezeigt und daraus den rechten Winkel gefolgert.\n- Beim Trapez hast du den Weg selbst gefunden: von den Parallelen über gleiche Winkel zur Ähnlichkeit und dann zum Faktor 2.\n- Dein Hinweis stimmt auch: Nach Schritt 1 und 2 reicht es schon für die Ähnlichkeit, der Scheitelwinkel ist nicht mehr nötig.\n\nAls Nächstes käme **„Das Segel am Modellfloß“**. Das ist die Abschlussprüfung dieser Einheit: Du berechnest Stoffmengen für Segel und begründest etwas zur Form. Du bearbeitest sie allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nIst es okay, damit weiterzumachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ef1524f1-0b2f-59f7-a001-5ab3e3dececb",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9e262dbe-3306-507a-ba7b-8b0153319122"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Segel am Modellfloß\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib alles auf einmal ab. Bis dahin prüfe und kommentiere ich nichts.\n\n---\n\nEine Gruppe baut Modellflöße. Jedes Segel ist ein Viereck ABCD und symmetrisch zum Mast AC, A ist oben. Der Querstab BD kreuzt den Mast in M.\n\n| Strecke | Länge |\n|---|---:|\n| AM | 30 cm |\n| MC | 75 cm |\n| BM | 40 cm |\n| AB | 50 cm |\n| BC | 85 cm |\n\n**A.** Wie viel Stoff hat ein Segel? Begründe jede Länge und jeden Winkel, die du zusätzlich zur Tabelle benutzt.\n\n**B.** Für zwei große Flöße näht die Gruppe zwei gleich große Segel, die den kleinen ähnlich sind. Zusammen brauchen die beiden genauso viel Stoff wie 18 kleine Segel. Wie lang ist der Mast AC bei einem großen Segel? Begründe in einem Satz.\n\n**C.** Kilian sagt: „Mast und Querstab teilen das kleine Segel in vier kongruente Dreiecke.“ Was stimmt daran, was nicht? Begründe beides kurz.\n\n**D.** Auf ein kleines Segel kommt ein Zierband. Es läuft parallel zum Querstab von P auf BC bis Q auf CD. Von C bis P sind es 17 cm. Wie lang ist das Band PQ? Begründe jeden Schritt, ohne zu messen.\n\n---\n\nDu kannst alles als Text abgeben, Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Stoffmenge**\n\n- **D und MD:** Das Segel ist symmetrisch zum Mast AC. Also ist D das Spiegelbild von B, und damit ist MD = BM = 40 cm. Der Querstab ist BD = 80 cm.\n- **Rechter Winkel bei M:** Beim Spiegeln an AC geht ∠AMB in ∠AMD über, also sind beide gleich groß. Zusammen sind sie 180°, weil B, M, D auf einer Geraden liegen. Also sind beide 90°. Zur Kontrolle mit der Umkehrung des Pythagoras: 30² + 40² = 2500 = 50² und 40² + 75² = 7225 = 85².\n- **Mast:** AC = AM + MC = 30 cm + 75 cm = 105 cm, weil M auf AC liegt.\n- **Fläche:** Die Dreiecke ABC und ADC haben die Grundseite AC und die Höhen BM und DM.\n  A = 2 · ½ · 105 cm · 40 cm = **4200 cm² = 0,42 m²**\n\n**B. Großes Segel**\n\nZwei große Segel brauchen so viel wie 18 kleine, also hat eines die 9-fache Fläche, der Längenfaktor ist deshalb 3 (denn 3 · 3 = 9), und der Mast ist AC = 3 · 105 cm = **315 cm**.\n\n**C. Kilians Behauptung**\n\n- **Richtig:** AMB ist kongruent zu AMD, und CMB ist kongruent zu CMD, weil sie jeweils Spiegelbilder an AC sind.\n- **Falsch:** Nicht alle vier sind kongruent. AMB hat ½ · 30 · 40 = 600 cm², CMB hat ½ · 75 · 40 = 1500 cm². Kongruente Dreiecke müssten gleich große Flächen haben.\n\nEs sind also zwei Paare kongruenter Dreiecke.\n\n**D. Zierband PQ**\n\n1. Die Dreiecke CPQ und CBD haben den Winkel bei C gemeinsam.\n2. PQ ist parallel zu BD. Deshalb ist ∠CPQ = ∠CBD (Stufenwinkel an der Geraden BC) und ∠CQP = ∠CDB (Stufenwinkel an der Geraden CD).\n3. Also sind die Dreiecke ähnlich, weil sie in den Winkeln übereinstimmen. Dabei gehört CP zu CB und PQ zu BD.\n4. Der Längenfaktor ist CP : CB = 17 : 85 = 1/5.\n5. PQ = 1/5 · BD = 1/5 · 80 cm = **16 cm**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** „Das Segel am Modellfloß“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A** Stoffmenge | 3 / 3 | Du hast MD mit der Symmetrie und den rechten Winkel mit Spiegelung und gestrecktem Winkel begründet. Die Fläche von 4200 cm² stimmt. |\n| **B** Großes Segel | 3 / 3 | Du bist von 18 kleinen Segeln auf den Flächenfaktor 9, den Längenfaktor 3 und den Mast von 315 cm gekommen. |\n| **C** Kilians Behauptung | 3 / 3 | Du hast beide kongruenten Paare genannt und mit den Flächen 600 cm² und 1500 cm² gezeigt, warum oben und unten nicht passen. |\n| **D** Zierband | 3 / 3 | Du hast die Ähnlichkeit mit Stufenwinkeln begründet, die ganze Seite CB verwendet und 16 cm erhalten. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr. In C vergleicht sie statt der Flächen die Seiten am rechten Winkel (30 cm gegen 75 cm), beides ist gleichwertig. Deine Pythagoras-Kontrolle in A ging über das Nötige hinaus und bestätigt den rechten Winkel zusätzlich.\n\nAls Nächstes käme **„Figureneigenschaften mit Winkeln und Ähnlichkeit begründen“**, ebenfalls eine Prüfungsaufgabe.\n\nIst es okay, damit weiterzumachen, oder hast du erst noch Fragen zum Segel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+      "expectedStateVersion": 68,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e262dbe-3306-507a-ba7b-8b0153319122",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Figureneigenschaften mit Winkeln und Ähnlichkeit begründen\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib alles auf einmal ab. Bis dahin prüfe und kommentiere ich nichts.\n\n---\n\nGegeben sind die Vierecke V mit den Ecken (0,0), (4,0), (4,3), (0,3) und W mit den Ecken (0,0), (8,0), (8,6), (0,6), jeweils in Umlaufrichtung.\n\n1. Begründe aus Seitenrichtungen und Winkeln, dass V ein Rechteck, aber kein Quadrat ist. **(4 BE)**\n2. Begründe mit einer konkreten Abbildung, dass V und W ähnlich sind. Entscheide, ob sie kongruent sind, und belege die Entscheidung durch Seitenlängen. **(5 BE)**\n3. Eine Person behauptet: „Bei Vierecken genügen vier gleich lange entsprechende Seiten immer für Kongruenz.“ Widerlege dies mit einem fachlichen Gegenbeispiel und benenne die fehlende Information. **(3 BE)**\n\n---\n\nDu kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9809780d-c860-5a79-87ec-2a3479cc7f1f",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9809780d-c860-5a79-87ec-2a3479cc7f1f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9809780d-c860-5a79-87ec-2a3479cc7f1f",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

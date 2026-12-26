@@ -2997,32 +2997,40 @@ public class LearnerServiceTest {
 
     @Test
     @Transactional
-    void coachStateKeepsSixRemainingReleasedJ8ExamTasksSelectable() {
+    void coachStateOffersTheClosingTasksOfYearEightOnceTheirGoalsArePassed() {
         selectCompletedCanonicalMathCrossStageCurriculum();
         masterMathematicsPrerequisitesOutsideScope(COMPOSITION_MERGED_DE_J8_SCOPE_ID);
         learnerService.setPlannedGoals(learnerId, Set.of(COMPOSITION_MERGED_DE_J8_SCOPE_ID));
+        String cylinderSurfaceTaskId = "3abdee3e-ba70-5680-a393-9afa1a397f5b";
+        // Closing tasks whose block teaches a goal that only later belonged to Year 8.
         Set<String> remainingExamTaskIds = Set.of(
-                J8_EXAM_TASK_1_ID,
-                J8_EXAM_TASK_2_ID,
-                J8_EXAM_TASK_4_ID,
-                J8_EXAM_TASK_5_ID,
-                J8_EXAM_TASK_6_ID,
-                J8_EXAM_TASK_8_ID);
-        Set<String> completedExamTaskIds = Set.of(J8_EXAM_TASK_3_ID, J8_EXAM_TASK_7_ID, J8_EXAM_TASK_9_ID);
-        Set<String> allExamTaskIds = new LinkedHashSet<>(remainingExamTaskIds);
-        allExamTaskIds.addAll(completedExamTaskIds);
+                "6cc7d5ed-9df5-5d12-8b00-d0bc03101e8b",
+                "6f068f99-ac51-545c-9a2d-7d35c04c24e2",
+                cylinderSurfaceTaskId,
+                "f9277795-521b-55fd-9eec-421d7b97e812",
+                "e0a8e145-2965-5bd5-9176-e9ab2145e2aa",
+                "c2cc22a6-6da2-5779-a877-b2a5555274bf",
+                "692df834-cd1a-5900-a8fa-d31431bc041b",
+                "5a6383cc-7349-56d9-925c-c74564ff95af",
+                "9f347d14-3d0f-56a2-a7f6-df0cb69e30ae");
+        // The earlier tasks left the course without a Land on 26 December 2026. Saved plans still know them.
+        Set<String> olderExamTaskIds = Set.of(
+                J8_EXAM_TASK_1_ID, J8_EXAM_TASK_2_ID, J8_EXAM_TASK_3_ID,
+                J8_EXAM_TASK_4_ID, J8_EXAM_TASK_5_ID, J8_EXAM_TASK_6_ID,
+                J8_EXAM_TASK_7_ID, J8_EXAM_TASK_8_ID, J8_EXAM_TASK_9_ID,
+                "e2174adb-545f-5119-8f23-45f67e358d70");
         Map<String, LearningGoal> canonicalGoals = landscapeService.getById(CANONICAL_MATH_LANDSCAPE_ID)
                 .getGoals().stream()
                 .collect(java.util.stream.Collectors.toMap(LearningGoal::getId, goal -> goal));
         Set<String> directExamRequirementIds = new LinkedHashSet<>();
-        allExamTaskIds.stream()
+        remainingExamTaskIds.stream()
                 .map(canonicalGoals::get)
                 .flatMap(goal -> goal.getRequires().stream())
                 .forEach(directExamRequirementIds::add);
         Set<String> previousJ8 = new LinkedHashSet<>();
         compositionViewService.formerSectionGoals(COMPOSITION_MERGED_DE_J8_SCOPE_ID, CANONICAL_MATH_LANDSCAPE_ID)
                 .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, previousJ8));
-        assertThat(previousJ8).hasSize(50).containsAll(allExamTaskIds).contains("e2174adb-545f-5119-8f23-45f67e358d70");
+        assertThat(previousJ8).hasSize(50).containsAll(olderExamTaskIds);
         Set<String> currentJ8 = new LinkedHashSet<>();
         for (String viewId : List.of(
                 "de-de-gym-math-gk",
@@ -3036,8 +3044,9 @@ public class LearnerServiceTest {
             compositionViewService.formerSectionGoals("composition:" + viewId + ":structure:j8", CANONICAL_MATH_LANDSCAPE_ID)
                     .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, former));
             assertThat(former).as(viewId).containsExactlyInAnyOrderElementsOf(previousJ8);
-            assertThat(sourceJ8AtomicGoalIds).as(viewId).hasSize(108)
-                    .containsAll(allExamTaskIds).contains("e2174adb-545f-5119-8f23-45f67e358d70");
+            assertThat(sourceJ8AtomicGoalIds).as(viewId).hasSize(90)
+                    .containsAll(remainingExamTaskIds)
+                    .doesNotContainAnyElementsOf(olderExamTaskIds);
             if (currentJ8.isEmpty()) currentJ8.addAll(sourceJ8AtomicGoalIds);
             assertThat(sourceJ8AtomicGoalIds).as(viewId).containsExactlyInAnyOrderElementsOf(currentJ8);
             assertThat(personalLearningScope(learnerRepository.findById(learnerId).orElseThrow())
@@ -3048,7 +3057,7 @@ public class LearnerServiceTest {
         Set<String> j8AtomicGoalIds = new LinkedHashSet<>();
         j8Scope.referencedGoalIds()
                 .forEach(goalId -> collectAtomicGoalIds(goalId, canonicalGoals, j8AtomicGoalIds));
-        // Of the 23 supplemental competencies in the previous J8, seven are now taught in J7.
+        // Of the 22 supplemental competencies in the previous J8, seven are now taught in J7.
         Set<String> earlierCompetencies = Set.of(
                 "15512e77-31e3-5222-8a6b-84791618e5ce",
                 "17c9e061-fe52-5553-be81-fec7a525fcbd",
@@ -3065,7 +3074,6 @@ public class LearnerServiceTest {
                 "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
                 "cf8c5677-f3c5-5563-8f0a-68443fbab7bf",
                 "e02c58a2-2a32-49bd-b110-7b307e0317fb",
-                "e2174adb-545f-5119-8f23-45f67e358d70",
                 "e42c208d-9555-43cc-92f5-5bb4c0688726",
                 "f17935b0-189f-5e0c-988d-ce508b710097",
                 "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
@@ -3074,20 +3082,20 @@ public class LearnerServiceTest {
                 "fa0b6b69-ce54-4711-90e6-26f27249cd71",
                 "fc34449a-fbf4-574c-884f-ecdf48b42d2e");
         assertThat(j8AtomicGoalIds).containsExactlyInAnyOrderElementsOf(currentJ8);
-        assertThat(earlierCompetencies).hasSize(23).doesNotContainAnyElementsOf(allExamTaskIds);
+        assertThat(earlierCompetencies).hasSize(22).doesNotContainAnyElementsOf(olderExamTaskIds);
         assertThat(previousJ8).containsAll(earlierCompetencies);
         Set<String> movedToJ7 = new LinkedHashSet<>(previousJ8);
         movedToJ7.removeAll(j8AtomicGoalIds);
+        movedToJ7.removeAll(olderExamTaskIds);
         assertThat(movedToJ7).hasSize(7).isSubsetOf(earlierCompetencies);
         assertThat(compositionViewService.resolveStructureReference(
                 "composition:merged:de-de-gym-math-lk+de-de-gym-math-gk:structure:j7").referencedGoalIds())
                 .containsAll(movedToJ7);
         Set<String> additionalCompetencyAtomicGoalIds = new LinkedHashSet<>(earlierCompetencies);
         additionalCompetencyAtomicGoalIds.removeAll(movedToJ7);
-        assertThat(additionalCompetencyAtomicGoalIds).hasSize(16).isSubsetOf(j8AtomicGoalIds);
+        assertThat(additionalCompetencyAtomicGoalIds).hasSize(15).isSubsetOf(j8AtomicGoalIds);
 
-        // The six unfinished exams must wait for these competencies, even when
-        // all other current J8 work (including newly placed tasks) is complete.
+        // These closing tasks must wait for the competencies, even when all other work of Year 8 is complete.
         Set<String> formerlyVisibleGoalIds = new LinkedHashSet<>(j8AtomicGoalIds);
         formerlyVisibleGoalIds.removeAll(additionalCompetencyAtomicGoalIds);
         assertThat(formerlyVisibleGoalIds)
@@ -3117,11 +3125,11 @@ public class LearnerServiceTest {
                 .map(goalId -> new Mastery(learner, goalId, 1.0))
                 .toList());
 
-        // Task 5 needs the cylinder mantle, which needs circumference. The former
+        // The task on surfaces needs the cylinder mantle, which needs circumference. The former
         // focus acquired circumference as a preparation. Both are now regular targets.
         String cylinderMantleId = "f65ab452-1884-57b0-9be3-c7d9e4944891";
         String circleCircumferenceId = "4dbb8e8e-c0b5-5d51-8897-0024d77e8602";
-        assertThat(canonicalGoals.get(J8_EXAM_TASK_5_ID).getRequires()).contains(cylinderMantleId);
+        assertThat(canonicalGoals.get(cylinderSurfaceTaskId).getRequires()).contains(cylinderMantleId);
         assertThat(canonicalGoals.get(cylinderMantleId).getRequires()).contains(circleCircumferenceId);
         assertThat(learnerService.getMastery(learnerId)).containsEntry(circleCircumferenceId, 1.0);
         PersonalCurriculumLearningScope learningScope = personalLearningScope(learner);
@@ -3142,7 +3150,7 @@ public class LearnerServiceTest {
                 .isEqualTo(coachState.goals().scope().total_atomic() - remainingExamTaskIds.size());
         assertThat(coachState.goals().scope().total_atomic()
                         - coachState.goals().scope().mastered_atomic())
-                .isEqualTo(6);
+                .isEqualTo(9);
         assertThat(coachState.stateMachine().requiredAction()).isEqualTo("setActiveGoal");
         assertThat(coachState.stateMachine().goalOptions())
                 .extracting(FrontierGoal::id)

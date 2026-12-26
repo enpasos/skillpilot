@@ -1,0 +1,1055 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "45cf59e0-6fb0-5472-86bd-347a1471a360",
+ "label": "volumes-of-prisms-and-cylinders",
+ "title": "Volumen von Prismen und Zylindern",
+ "taskId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+ "contentSha256": "sha256:511e93aa789f84b4843383317995bf69406ffa491cb4035fc451f16fbc52bf46",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 158,
+  "conversations": 21,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/manual/walk-manual-transcript-158.json",
+   "finalSha256": "sha256:e0a4a434160c3e14e18cf9cf7844e85463e45f23810979ab478bbd5e08d0a171",
+   "sha256": "sha256:de7e3e99ff9b20208fe9ac30e3d38b1c9a7c24c91c7979094c57ce59c66facbd",
+   "bytes": 580519,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 65,
+   "firstGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+     "completed": true,
+     "turn": 67,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+     "completed": true,
+     "turn": 72,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 70,
+   "conversation": 9,
+   "stoppedAtGoalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 71,
+   "newLearningSession": true,
+   "resumedAtGoalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:74f6a90b1905e02a0125a7c5c49a14fbd869248e213e1aa047c6f5826a5e900e",
+    "rubricRevision": "sha256:87b304fe468b54afea697da95583f4e6b5e71ec1e50098a446716b5a5ddb1ec9",
+    "fingerprint": "sha256:e783f0ae5573abfe07d3b36136da36b450189a48090df213352451e16394a74a",
+    "passedAt": "2026-12-26T01:50:58.767294Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 73,
+   "taskCoverage": 1,
+   "handedInTurn": 74,
+   "evaluatedInTurn": 74,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 74,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 74,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:74f6a90b1905e02a0125a7c5c49a14fbd869248e213e1aa047c6f5826a5e900e",
+    "rubricRevision": "sha256:87b304fe468b54afea697da95583f4e6b5e71ec1e50098a446716b5a5ddb1ec9",
+    "fingerprint": "sha256:e783f0ae5573abfe07d3b36136da36b450189a48090df213352451e16394a74a",
+    "passedAt": "2026-12-26T01:50:58.767294Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+   "toTitle": "Eigenschaften ebener Figuren für Flächenberechnungen nutzen",
+   "to": {
+    "block": "area-ratios-of-similar-shapes",
+    "unitId": "b3055c75-cbfd-5e03-9634-2758f1bd2969"
+   },
+   "turn": 75,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 69,
+   "goalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 73,
+   "goalId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 75,
+   "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:49:06.581Z",
+   "endedAt": "2026-12-26T01:50:05.726Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:50:06.249Z",
+   "endedAt": "2026-12-26T01:51:15.436Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "68fb0e78-34f2-5572-8db6-e7f5ebcff70f": "Volumen gerader Prismen berechnen",
+  "415bd48b-8a76-4d4f-bfdd-d085573e7ac3": "Volumen von Zylindern berechnen",
+  "3df2501b-6e45-5c53-be45-42934dd9aea0": "Gips für ein Schwungrad",
+  "5390691d-1b7c-5572-9589-a69c2bba9a27": "Eigenschaften ebener Figuren für Flächenberechnungen nutzen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "670286aa-c29d-560c-8fca-755e35f5d437": "Variablen und Parameter definieren"
+ },
+ "cost": {
+  "coachUsd": 0.6415,
+  "learnerUsd": 0.0627,
+  "totalUsd": 0.7042
+ },
+ "startedAt": "2026-12-26T01:49:06.581Z",
+ "finishedAt": "2026-12-26T01:51:15.436Z",
+ "transcript": [
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen gerader Prismen berechnen\n\nDu kennst jetzt die Oberfläche solcher Körper. Nun geht es darum, **wie viel hineinpasst** und warum man das mit „Grundfläche mal Höhe“ berechnen kann. Probier es an diesem Beispiel:\n\n**Schachtel für ein Tortenstück**\n\nEine Schachtel für ein Tortenstück hat senkrechte Wände. Ihr Boden ist ein Dreieck. Die Seite für den Tortenrand ist $12\\,\\mathrm{cm}$ lang, und die Spitze gegenüber ist $15\\,\\mathrm{cm}$ von dieser Seite entfernt. Die Schachtel ist $8\\,\\mathrm{cm}$ hoch.\n\n1. Erkläre mit **Schichten**, wie viele Kubikzentimeter hineinpassen.\n2. Reicht der Platz für $750\\,\\mathrm{ml}$ Creme?\n3. Eine andere Schachtel ist auch $8\\,\\mathrm{cm}$ hoch und fasst $1200\\,\\mathrm{cm}^3$. Wie groß ist ihr Boden?\n\nSchreib deine Ideen ruhig auf, auch wenn du noch unsicher bist. Wenn du zuerst eine Erklärung zu den Schichten möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "415bd48b-8a76-4d4f-bfdd-d085573e7ac3"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volumen gerader Prismen berechnen\n\nWie viel Luft ist eigentlich in einem Zelt? Stell dir eines vor, das vorn und hinten das gleiche Dreieck hat:\n\n- Das Dreieck ist unten **3 m breit** und **2 m hoch**.\n- Von vorn bis hinten ist das Zelt **4 m lang**.\n\nDenk dir das Zelt nun von vorn nach hinten in **1 m dicke Scheiben** geschnitten.\n\n**Was meinst du: Wie viele Kubikmeter Luft stecken in einer Scheibe, und wie viele im ganzen Zelt? Wie kommst du darauf?**\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir es zusammen Schritt für Schritt durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "415bd48b-8a76-4d4f-bfdd-d085573e7ac3"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Eine Scheibe hat 3 m³ Luft, das ganze Zelt 12 m³.\n\nDie Dreiecksfläche ist (3 m · 2 m) : 2 = 3 m². Eine 1 m dicke Scheibe hat also 3 m² · 1 m = 3 m³. Das Zelt besteht aus 4 solchen Scheiben, also 4 · 3 m³ = 12 m³.\n\nKurz geprüft: Ein Quader mit 3 m · 2 m · 4 m hätte 24 m³, und das Dreieck ist halb so groß wie das Rechteck, also passt die Hälfte, 12 m³.",
+   "coach": [
+    "Richtig, **12 m³**. Du hast erst die Dreiecksfläche bestimmt, dann eine Scheibe und dann alle vier. Dein Vergleich mit dem Quader ist eine gute zweite Kontrolle.\n\nJetzt eine neue Situation, die du allein löst:\n\n**Schachtel für ein Tortenstück**\n\nEine Schachtel für ein Tortenstück hat senkrechte Wände. Ihr Boden ist ein Dreieck. Die Seite für den Tortenrand ist 12 cm lang, und die Spitze gegenüber ist 15 cm von dieser Seite entfernt. Die Schachtel ist 8 cm hoch.\n\n1. Erkläre mit Schichten, wie viele Kubikzentimeter hineinpassen.\n2. Reicht der Platz für 750 ml Creme?\n3. Eine andere Schachtel ist auch 8 cm hoch und fasst 1200 cm³. Wie groß ist ihr Boden?\n\nUnd noch eine Frage zum Weiterdenken: Du kennst jetzt die Rechnung für das Zelt und die Schachtel. **Wie lautet die Regel für *jedes* gerade Prisma, und warum gilt sie?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumen der Schachtel**\n\nDer Boden ist ein Dreieck: (12 cm · 15 cm) : 2 = 90 cm².\nEine 1 cm hohe Schicht fasst also 90 cm³. Die Schachtel ist 8 cm hoch, das sind 8 solche Schichten: 8 · 90 cm³ = **720 cm³**.\n\n**2. Passen 750 ml Creme hinein?**\n\n1 ml = 1 cm³, also sind 750 ml = 750 cm³. Das ist mehr als 720 cm³. **Nein, der Platz reicht nicht**, 30 ml bleiben übrig.\n\n**3. Boden der anderen Schachtel**\n\nJede 1 cm hohe Schicht ist gleich groß, und es sind 8 Schichten: 1200 cm³ : 8 cm = **150 cm²**.\nProbe: 150 cm² · 8 cm = 1200 cm³.\nWelche Form der Boden hat, kann man daraus nicht sagen, nur seinen Flächeninhalt.\n\n**Regel für jedes gerade Prisma**\n\nVolumen = Grundfläche · Höhe, also V = G · h.\n\nSie gilt, weil man ein gerades Prisma parallel zur Grundfläche in Schichten schneiden kann, die alle genau so aussehen wie die Grundfläche. Eine Schicht von 1 cm Höhe hat so viele cm³, wie die Grundfläche cm² hat. Bei h cm Höhe liegen h solche Schichten übereinander. Das klappt auch bei Höhen wie 2,5 cm, dann nimmt man eben noch eine halbe Schicht dazu.\n\nBeim Zelt liegt das Prisma auf der Seite: Die Grundfläche ist das Dreieck vorn, und die „Höhe“ sind die 4 m Länge.",
+   "coach": [
+    "Alles richtig:\n\n- **Schachtel:** Du hast aus der Grundfläche von 90 cm² und 8 Schichten die 720 cm³ erklärt. Die 750 ml passen nicht hinein, 30 ml Creme bleiben übrig.\n- **Rückwärts:** Die 150 cm² stimmen samt Probe. Gut bemerkt, dass die Form des Bodens damit noch offen ist.\n- **Regel:** V = G · h hast du mit den gleichen Schichten begründet und beim liegenden Zelt die 4 m als Körperhöhe erkannt.\n\nAus meiner Sicht beherrschst du das Lernziel **„Volumen gerader Prismen berechnen“**, und das ist jetzt gespeichert.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre **Volumen von Zylindern berechnen** das nächste Thema. **Ist es okay, mit der Karte weiterzumachen, oder möchtest du noch bei den Prismen bleiben und etwas fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "415bd48b-8a76-4d4f-bfdd-d085573e7ac3"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht bereit. Beantworte sie dort und bewerte dich selbst. Wenn du fertig bist, schreib einfach **„weiter“**, dann geht es mit den Zylindern los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 53,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Zylindern berechnen\n\nDeine Schichten-Idee von den Prismen kannst du hier gut gebrauchen. Stell dir eine runde Konservendose vor:\n\n- Sie ist **10 cm breit** (Durchmesser).\n- Sie ist **12 cm hoch**.\n\n**Wie viel passt ungefähr hinein? Überlege zuerst, wie viele Kubikzentimeter in eine 1 cm hohe Schicht passen, und rechne dann die ganze Dose aus.** Du darfst mit π ≈ 3,14 rechnen. Schreib dazu, warum dein Ergebnis sinnvoll sein kann.\n\nEine erste Idee reicht. Wenn du beim runden Boden unsicher bist, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "415bd48b-8a76-4d4f-bfdd-d085573e7ac3"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5390691d-1b7c-5572-9589-a69c2bba9a27"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Volumen von Zylindern berechnen\n\nDie Leitfrage: **Wie viel passt in ein rundes Gefäß, und wie prüfst du, ob dein Ergebnis stimmen kann?** Probier es an dieser Aufgabe aus. Die Tonne ist rund, also ein Zylinder.\n\n**Wasser in der Regentonne**\n\nEine Regentonne hat eine senkrechte Wand. Innen ist sie $60\\,\\mathrm{cm}$ breit und $90\\,\\mathrm{cm}$ hoch.\n\n1. Wie viele Liter passen hinein?\n2. Prüfe dein Ergebnis mit einem Quader, in den die Tonne genau passt.\n3. Nach einem Regen sind $113{,}04$ Liter in der Tonne. Wie hoch steht das Wasser?\n\nSchreib deinen Rechenweg mit auf. Du kannst auch erst nur deine Idee zum Anfang schicken. Wenn dir Zylinder noch neu sind, sag einfach „Erklär mir das zuerst“, dann zeige ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5390691d-1b7c-5572-9589-a69c2bba9a27"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Volumen**\n\nDie Breite innen ist der Durchmesser, also ist r = 30 cm = 3 dm und h = 90 cm = 9 dm. 1 dm³ ist 1 Liter.\n\nV = π · r² · h = π · (3 dm)² · 9 dm = 81π dm³ ≈ 254,5 dm³\n\nEs passen also etwa **254 Liter** hinein.\n\n**2. Prüfung mit dem Quader**\n\nDer Quader, in den die Tonne genau passt, ist 6 dm breit, 6 dm tief und 9 dm hoch:\n\nV = 6 · 6 · 9 = 324 Liter\n\nDie Tonne muss weniger fassen, weil die Ecken fehlen. Der Kreis füllt vom Quadrat π/4, also ungefähr 0,785. 324 · 0,785 ≈ 254. Das passt.\n\n**3. Wasserhöhe**\n\nV = G · h, also h = V : G\n\nMit π ≈ 3,14 ist G = 3,14 · 9 = 28,26 dm²\n\nh = 113,04 : 28,26 = 4 dm\n\nDas Wasser steht **40 cm** hoch.\n\nProbe: 28,26 · 4 = 113,04. Außerdem sind 40 cm weniger als 90 cm, das kann also stimmen.",
+   "coach": [
+    "**Alles richtig. Aus meiner Sicht kannst du „Volumen von Zylindern berechnen“, und das ist jetzt gespeichert.**\n\n- **Volumen:** Du hast die 60 cm richtig als Durchmesser erkannt. Mit Dezimetern kommst du direkt auf Liter: $81\\pi \\approx 254{,}5$ Liter.\n- **Kontrolle:** Dein Vergleich mit dem Quader (324 Liter) ist gut begründet, weil du auch den Faktor $\\frac{\\pi}{4}$ erklärt hast.\n- **Rückwärts:** $h = V : G = 4\\,\\mathrm{dm} = 40\\,\\mathrm{cm}$ stimmt, samt Probe.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Gips für ein Schwungrad“** vor, den Abschluss dieser Einheit. Dabei planst du, wie viel Gips die Teile eines Modells brauchen, und prüfst zwei Behauptungen. Du bearbeitest sie allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Zylinder bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "415bd48b-8a76-4d4f-bfdd-d085573e7ac3",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3df2501b-6e45-5c53-be45-42934dd9aea0"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gips für ein Schwungrad\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Antwort ab. Bewertet wird erst danach.\n\n---\n\nEine Gruppe gießt die Teile für das Modell eines Schwungrads aus Gips.\n\n**A.** Der Sockel ist von vorn ein Trapez: unten $50\\,\\mathrm{cm}$ und oben $30\\,\\mathrm{cm}$ breit, $20\\,\\mathrm{cm}$ hoch, mit rund $22\\,\\mathrm{cm}$ langen schrägen Kanten. Von vorn bis hinten ist er $15\\,\\mathrm{cm}$ tief und überall gleich geformt. Reichen $10$ Liter Gipsbrei?\n\n**B.** Eine Säule hat senkrechte Wände und ist $25\\,\\mathrm{cm}$ hoch. Ihre Grundfläche ist ein Fünfeck mit $60\\,\\mathrm{cm}^2$ Flächeninhalt. Mara sagt: „Das Volumen kann man nicht berechnen. In ein Fünfeck passen ja keine ganzen Würfel.“ Was antwortest du ihr zu den Würfeln? Erkläre ihr das Volumen mit Schichten und gib es an.\n\n**C.** In einem runden Eimer mit senkrechter Wand und $10\\,\\mathrm{cm}$ Radius steht Gipsbrei $30\\,\\mathrm{cm}$ hoch. Er wird ganz in eine Form mit senkrechten Wänden gegossen. Ihr Boden ist ein Dreieck mit einem rechten Winkel. Die Seiten am rechten Winkel sind $50\\,\\mathrm{cm}$ und $24\\,\\mathrm{cm}$ lang. Wie hoch steht der Gipsbrei dort? Runde auf ganze Zentimeter.\n\n**D.** Das Schwungrad ist eine runde Scheibe mit $15\\,\\mathrm{cm}$ Radius und $4\\,\\mathrm{cm}$ Dicke. Ein größeres Rad soll $30\\,\\mathrm{cm}$ Radius haben und genauso dick sein. Jonas sagt: „Doppelter Radius, also doppelt so viel Gips.“ Stimmt das? Begründe. Wie viele Liter Gipsbrei braucht das größere Rad?\n\nRechne mit $\\pi\\approx3{,}14$. Zeige zu jeder Antwort deine Rechnung oder deinen Grund. Stichworte genügen. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5390691d-1b7c-5572-9589-a69c2bba9a27"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Sockel**\n\nDer Sockel ist ein liegendes Prisma. Die Grundfläche ist das Trapez vorn, die Körperhöhe ist die Tiefe von 15 cm.\n\n- G = (50 cm + 30 cm) : 2 · 20 cm = 800 cm²\n- V = 800 cm² · 15 cm = 12 000 cm³ = 12 Liter\n\n**Nein, 10 Liter reichen nicht**, es fehlen 2 Liter. Die 22 cm langen schrägen Kanten braucht man für das Volumen nicht.\n\n**B. Säule mit Fünfeck**\n\nZu den Würfeln: Es müssen keine ganzen Würfel hineinpassen. Man darf die 1-cm³-Würfel zerschneiden und die Stücke in die schrägen Ecken legen. Die Teile zählen zusammen.\n\nSchichten: Die unterste Schicht ist 1 cm hoch. Weil die Grundfläche 60 cm² groß ist, hat diese Schicht 60 cm³. Die Wände sind senkrecht, also sind alle Schichten gleich. Bei 25 cm Höhe sind es 25 Schichten.\n\nV = 60 cm² · 25 cm = **1500 cm³ = 1,5 Liter**\n\n**C. Umgießen**\n\nEimer (Zylinder): V = π · r² · h = 3,14 · (10 cm)² · 30 cm = 9420 cm³\n\nDreiecksboden: Die beiden Seiten am rechten Winkel sind Grundseite und Höhe, also G = 50 cm · 24 cm : 2 = 600 cm²\n\nDie Menge bleibt beim Umgießen gleich: h = V : G = 9420 cm³ : 600 cm² = 15,7 cm\n\nDer Gipsbrei steht **etwa 16 cm** hoch.\n\nProbe: 600 · 15,7 = 9420\n\n**D. Schwungrad**\n\n**Jonas hat nicht recht.** Der Radius wird in V = π · r² · h quadriert. Bei doppeltem Radius und gleicher Dicke wird die Grundfläche 2 · 2 = 4-mal so groß, also braucht man viermal so viel Gips.\n\n- Kleines Rad: 3,14 · 15² · 4 = 2826 cm³\n- Großes Rad: 3,14 · 30² · 4 = 11 304 cm³\n- Vergleich: 11 304 : 2826 = 4\n\nDas größere Rad braucht **etwa 11,3 Liter** Gipsbrei.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden. „Gips für ein Schwungrad“ kannst du aus meiner Sicht, und das ist jetzt gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Sockel** | 3 / 3 | Trapez als Grundfläche und 15 cm als Körperhöhe, 12 Liter, also reichen 10 Liter nicht. |\n| **B. Säule** | 3 / 3 | Würfel dürfen zerschnitten werden, 25 gleiche Schichten zu je 60 cm³, zusammen 1500 cm³. |\n| **C. Umgießen** | 3 / 3 | 9420 cm³ im Eimer, durch 600 cm² geteilt, gerundet 16 cm. |\n| **D. Schwungrad** | 3 / 3 | Jonas widerlegt, weil der Radius quadriert wird (vierfaches Volumen), rund 11,3 Liter. |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen im Kern damit überein. Bei C zählt sie Schichten: 15 Schichten sind 9000 cm³, 16 Schichten sind 9600 cm³, und 9420 cm³ liegt näher an 9600 cm³. Du hast direkt geteilt, das ist genauso gut.\n\nAls Nächstes würde ich **„Eigenschaften ebener Figuren für Flächenberechnungen nutzen“** vorschlagen. Dabei erschließt du fehlende Längen aus Parallelität, rechten Winkeln und Symmetrie und berechnest damit Flächeninhalte.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+      "expectedStateVersion": 57,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3df2501b-6e45-5c53-be45-42934dd9aea0",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5390691d-1b7c-5572-9589-a69c2bba9a27"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften ebener Figuren für Flächenberechnungen nutzen\n\nOft sind nicht alle Längen angegeben, die du für einen Flächeninhalt brauchst. Die Form verrät sie dir aber, etwa durch Symmetrie, rechte Winkel oder parallele Seiten. Probier das hier aus:\n\n**Der Wimpel mit dem Einschnitt**\n\nEin Bootswimpel ist ein Rechteck, aus dem rechts ein Dreieck herausgeschnitten ist. Er ist symmetrisch zur waagerechten Mittellinie. Die obere Kante ist $50\\,\\mathrm{cm}$ lang und liegt $15\\,\\mathrm{cm}$ über der Mittellinie. Die Spitze des Einschnitts liegt auf der Mittellinie, $30\\,\\mathrm{cm}$ von der linken Kante entfernt. Jede schräge Schnittkante ist $25\\,\\mathrm{cm}$ lang.\n\n**Welche Längen brauchst du für den Flächeninhalt, die hier nicht stehen? Begründe sie mit der Form. Wie viel Stoff hat der Wimpel?**\n\nEine kleine Skizze auf Papier kann helfen. Du kannst auch erst nur deine Idee schicken, oder ich erkläre es dir vorher an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "670286aa-c29d-560c-8fca-755e35f5d437"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5390691d-1b7c-5572-9589-a69c2bba9a27",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.6
+   }
+  }
+ ]
+}

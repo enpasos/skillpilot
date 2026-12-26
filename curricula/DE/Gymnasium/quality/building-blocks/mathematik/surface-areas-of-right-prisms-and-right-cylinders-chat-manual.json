@@ -1,0 +1,1032 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "5412b2ff-25d0-5741-a8ab-c4f325ae1f7b",
+ "label": "surface-areas-of-right-prisms-and-right-cylinders",
+ "title": "Oberflächen von geraden Prismen und Zylindern",
+ "taskId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+ "contentSha256": "sha256:9341aae4954382d501f1de82a585546f99444b232d07fb78917b523de4837b89",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendBuild": "ea795a1be026a670b1c8b0370cf164cad5a4ba06",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:41280685034ac758de4d267958b5f641e912c9058fa9023eb19e4c9cfd90a97d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:31c3e2f41f9456a07ebfbf3d7814ccd1751ca32197f98da3c79f6ef745373371",
+    "scripts/claude_plugin_e2e.mjs": "sha256:67c19cfcf7eb164c0cb74a465a4e31095202e9b91d583886843f7dffd4eb677d",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:caa6c1d46389ad11f7b612e441b23dadb8c89980a429acc95bd0b2768cf81226",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fb7aeee99f3e3138ac643f4739fe95220722f33bfa7641d85560436b86b0460e"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 22,
+  "sequence": [
+   "perimeter-and-area-of-parts-of-a-circle",
+   "what-makes-a-relation-a-function",
+   "constructing-tangents-to-a-circle",
+   "surface-areas-of-right-prisms-and-right-cylinders",
+   "volumes-of-prisms-and-cylinders",
+   "area-ratios-of-similar-shapes",
+   "initial-value-and-gradient-of-a-linear-function",
+   "finding-a-straight-line-from-two-measurements",
+   "locating-x-intercepts-and-intersections-of-straight-lines",
+   "two-linear-equations-in-two-unknowns"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 158,
+  "conversations": 21,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-8/manual/walk-manual-transcript-158.json",
+   "finalSha256": "sha256:e0a4a434160c3e14e18cf9cf7844e85463e45f23810979ab478bbd5e08d0a171",
+   "sha256": "sha256:de7e3e99ff9b20208fe9ac30e3d38b1c9a7c24c91c7979094c57ce59c66facbd",
+   "bytes": 580519,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 99,
+  "restoredOpenings": [
+   "65365dce-f33f-49d8-9516-42f75883aa86"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 55,
+   "firstGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 54
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f1348d40-3872-5e44-8892-3600c811796f",
+     "completed": true,
+     "turn": 56,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+     "completed": true,
+     "turn": 60,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 58,
+   "conversation": 7,
+   "stoppedAtGoalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 59,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7788037be07b327c20ed72237096642eac13a3a45cfd585714a2ddc223654722",
+    "rubricRevision": "sha256:ffdb74b5cb77d1ff7d69151b431f219314feed5397f1761141012f87180ae1b6",
+    "fingerprint": "sha256:28663bb1cd78b949738f1da9744e0d98402724da36b3df9bfe0ef6dc7e622566",
+    "passedAt": "2026-12-26T01:48:49.508930Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 62,
+   "taskCoverage": 1,
+   "handedInTurn": 63,
+   "evaluatedInTurn": 63,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 63,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 63,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7788037be07b327c20ed72237096642eac13a3a45cfd585714a2ddc223654722",
+    "rubricRevision": "sha256:ffdb74b5cb77d1ff7d69151b431f219314feed5397f1761141012f87180ae1b6",
+    "fingerprint": "sha256:28663bb1cd78b949738f1da9744e0d98402724da36b3df9bfe0ef6dc7e622566",
+    "passedAt": "2026-12-26T01:48:49.508930Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+   "toTitle": "Volumen gerader Prismen berechnen",
+   "to": {
+    "block": "volumes-of-prisms-and-cylinders",
+    "unitId": "45cf59e0-6fb0-5472-86bd-347a1471a360"
+   },
+   "turn": 64,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 54,
+   "goalId": "f1348d40-3872-5e44-8892-3600c811796f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-26T01:47:08.363Z",
+   "endedAt": "2026-12-26T01:47:46.650Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-26T01:47:47.153Z",
+   "endedAt": "2026-12-26T01:49:06.050Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f1348d40-3872-5e44-8892-3600c811796f": "Oberflächeninhalt gerader Prismen berechnen",
+  "f65ab452-1884-57b0-9be3-c7d9e4944891": "Zylindermantel aus dem Kreisumfang herleiten",
+  "3abdee3e-ba70-5680-a393-9afa1a397f5b": "Blech für Regenbehälter",
+  "68fb0e78-34f2-5572-8db6-e7f5ebcff70f": "Volumen gerader Prismen berechnen",
+  "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a": "Lernkarten - Sek I Kernformeln",
+  "415bd48b-8a76-4d4f-bfdd-d085573e7ac3": "Volumen von Zylindern berechnen"
+ },
+ "cost": {
+  "coachUsd": 0.6279,
+  "learnerUsd": 0.0545,
+  "totalUsd": 0.6824
+ },
+ "startedAt": "2026-12-26T01:47:08.363Z",
+ "finishedAt": "2026-12-26T01:49:06.050Z",
+ "transcript": [
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Oberflächeninhalt gerader Prismen berechnen\n\n**Worum geht's?** Ein Zelt ist ringsum geschlossen und hat auch einen Boden. Vorn und hinten ist es ein Dreieck, 160 cm breit und 150 cm hoch. Die beiden schrägen Kanten sind je 170 cm lang. Von vorn bis hinten misst es 200 cm.\n\n**Wie viel Stoff braucht man dafür?** (Nähte zählen nicht mit.)\n\nDas Zelt ist ein **gerades Prisma**, das auf der Seite liegt.\n\n**Deine erste Idee:** Aus welchen Flächen besteht das Zelt, welche Maße haben sie, und wie würdest du daraus den Stoffbedarf bestimmen?\n\nDu darfst einfach losrechnen oder nur deinen Plan beschreiben. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f1348d40-3872-5e44-8892-3600c811796f",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f65ab452-1884-57b0-9be3-c7d9e4944891"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1348d40-3872-5e44-8892-3600c811796f",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Oberflächeninhalt gerader Prismen berechnen\n\nDie Frage dahinter ist ganz praktisch: Wie viel Material braucht man, um einen solchen Körper rundum zu verkleiden? Probier es an diesem Beispiel aus.\n\n**Pappe für eine Tortenschachtel**\n\nEine geschlossene Tortenschachtel hat als Boden ein Sechseck. Alle sechs Seiten sind 16 cm lang, und die Wände stehen senkrecht. Eine Linie von Ecke zu Ecke durch die Mitte teilt den Boden in zwei gleiche Trapeze. Sie ist 32 cm lang, und jedes Trapez ist rund 14 cm hoch. Die Schachtel ist 10 cm hoch.\n\n1. Welche Flächen hat die Schachtel außen?\n2. Wie viel Pappe ist das zusammen?\n3. Was ist in deiner Zahl noch nicht enthalten, wenn man die Schachtel wirklich bastelt?\n\nSchreib deinen Rechenweg mit auf, auch wenn du noch nicht ganz sicher bist. Wenn dir das Thema neu ist, sag Bescheid. Dann erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f65ab452-1884-57b0-9be3-c7d9e4944891"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1348d40-3872-5e44-8892-3600c811796f",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Flächen:** Die Schachtel hat außen 8 Flächen: den Boden und den Deckel (zwei gleiche Sechsecke) und 6 gleiche Rechtecke als Wände, jedes 16 cm breit und 10 cm hoch.\n\n**2. Pappe:**\n- Ein Trapez: (32 cm + 16 cm) : 2 · 14 cm = 336 cm²\n- Ein Sechseck (2 Trapeze): 2 · 336 cm² = 672 cm²\n- Boden und Deckel: 2 · 672 cm² = 1344 cm²\n- Wände: 6 · 16 cm · 10 cm = 960 cm²\n- Zusammen: 1344 cm² + 960 cm² = **2304 cm²**\n\nProbe für die Wände: Umfang mal Höhe ist 96 cm · 10 cm = 960 cm². Das passt. Weil die 14 cm gerundet sind, ist das Ergebnis nur ungefähr richtig.\n\n**3. Was noch fehlt:** Die Klebelaschen, mit denen man die Teile zusammenklebt, und der Verschnitt, also die Reste, die beim Ausschneiden aus dem Pappbogen übrig bleiben. Wenn der Deckel zum Abnehmen sein soll, braucht er außerdem noch einen Rand.",
+   "coach": [
+    "Das ist vollständig richtig: **2304 cm²**.\n\n- Du hast alle 8 Flächen erfasst, keine vergessen und keine doppelt gezählt.\n- Deine Probe mit Umfang mal Höhe bestätigt die 960 cm² für die Wände auf einem zweiten Weg.\n- Du hast erkannt, dass das Ergebnis wegen der gerundeten 14 cm nur ungefähr stimmt.\n- Auch die Deutung passt: Für das Basteln braucht man wegen Klebelaschen und Verschnitt mehr Pappe als berechnet.\n\nDamit ist **„Oberflächeninhalt gerader Prismen berechnen“** aus meiner Sicht geschafft und gespeichert.\n\nAls Nächstes käme **„Zylindermantel aus dem Kreisumfang herleiten“**. Da geht es um runde Schachteln, und deine Idee „Umfang mal Höhe“ hilft dir dort weiter. Wollen wir damit weitermachen, oder hast du noch Fragen zum Prisma?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f1348d40-3872-5e44-8892-3600c811796f",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f1348d40-3872-5e44-8892-3600c811796f",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f65ab452-1884-57b0-9be3-c7d9e4944891"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zylindermantel aus dem Kreisumfang herleiten\n\nBeim Prisma bestanden die Wände aus Rechtecken. Die spannende Frage ist jetzt, was aus einer runden Wand wird.\n\n**Papier um die Garnrolle**\n\nUm eine Garnrolle kommt eine Hülle aus Papier, genau einmal herum und ohne Überlappung. Die Rolle hat den Radius 2 cm und ist 8 cm hoch.\n\n1. Welche Form hat das Papier, wenn es flach liegt?\n2. Begründe, wie lang seine Seiten sind.\n3. Berechne seinen Flächeninhalt.\n4. Eine zweite Rolle ist doppelt so dick, aber nur halb so hoch. Braucht ihre Hülle mehr Papier?\n\nErkläre bei Nummer 2 in eigenen Worten, *warum* jede Seite so lang ist. Wenn du lieber erst eine Erklärung an einem anderen Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "68fb0e78-34f2-5572-8db6-e7f5ebcff70f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Prisma ist geschafft und gespeichert. Beim Zylindermantel kannst du später wieder einsteigen, die Aufgabe mit der Garnrolle ist noch offen.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zylindermantel aus dem Kreisumfang herleiten\n\nDenk an eine Konservendose mit Etikett. Hier geht es darum, warum man aus der gewölbten Wand, dem **Mantel**, ein flaches Stück machen kann und wie man dessen Fläche berechnet. Probier es an diesem Beispiel:\n\n**Papier um die Garnrolle**\n\nUm eine Garnrolle kommt eine Hülle aus Papier, genau einmal herum und ohne Überlappung. Die Rolle hat den Radius $2\\,\\mathrm{cm}$ und ist $8\\,\\mathrm{cm}$ hoch.\n\n1. Welche Form hat das Papier, wenn es flach liegt?\n2. Wie lang sind seine Seiten, und **warum**?\n3. Wie groß ist sein Flächeninhalt?\n4. Eine zweite Rolle ist doppelt so dick, aber nur halb so hoch. Braucht ihre Hülle mehr Papier? Begründe.\n\nSchreib einfach deine Ideen auf, auch wenn du noch unsicher bist. Wenn du lieber zuerst eine Erklärung mit einem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "68fb0e78-34f2-5572-8db6-e7f5ebcff70f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Flach liegt das Papier als **Rechteck** da, weil man die Hülle einmal senkrecht aufschneiden und abrollen kann.\n\n2. Die eine Seite ist die Höhe der Rolle, also 8 cm. Die andere Seite geht genau einmal um den Kreis herum, deshalb ist sie so lang wie der Kreisumfang:\nu = 2 · π · r = 2 · π · 2 cm = 4π cm ≈ 12,57 cm\n\n3. A = u · h = 4π cm · 8 cm = 32π cm² ≈ 100,5 cm²\n\n4. Doppelt so dick heißt r = 4 cm, halb so hoch heißt h = 4 cm.\nu = 2 · π · 4 cm = 8π cm\nA = 8π cm · 4 cm = 32π cm²\nSie braucht also **gleich viel** Papier, nicht mehr. Die eine Seite vom Rechteck wird doppelt so lang und die andere halb so lang, deshalb bleibt die Fläche gleich.",
+   "coach": [
+    "**Alles richtig, sehr gut gemacht!**\n\n- Du hast **begründet**, warum die Seiten des Rechtecks die Höhe und der Kreisumfang sind.\n- Daraus hast du die Fläche richtig berechnet: A = u · h = 32π cm² ≈ 100,5 cm². Allgemein ist das die Mantelformel **M = 2πr · h**.\n- Besonders schön ist dein Vergleich in Teil 4: Die eine Seite wird doppelt so lang, die andere halb so lang, also bleibt die Fläche gleich.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert. ✅\n\nJetzt ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme als Nächstes die Prüfungsaufgabe **„Blech für Regenbehälter“**.\n\nWollen wir mit der Lernkarte weitermachen, oder möchtest du noch bei Fragen zum Zylindermantel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f65ab452-1884-57b0-9be3-c7d9e4944891",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3abdee3e-ba70-5680-a393-9afa1a397f5b"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist in der Kartenansicht bereit. Beantworte sie dort und bewerte, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib einfach **„weiter“**, dann geht es mit der Prüfungsaufgabe „Blech für Regenbehälter“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "4eefbd04-9e49-41ea-a087-9ad6ac71ec5a",
+      "practiceScopeId": "math-layout-seki-j8",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Blech für Regenbehälter\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **in einer Abgabe** ab. Vorher gibt es keine Hinweise und keine Zwischenkontrolle. Die Bewertung folgt nach der Abgabe.\n\n---\n\nEine Werkstatt baut Regenbehälter aus Blech, geschlossen und mit senkrechten Wänden.\n\n**A.** Der Boden des ersten ist ein Quadrat mit $80\\,\\mathrm{cm}$ langen Seiten, dem eine Ecke fehlt. Dort ist ein Dreieck mit $30\\,\\mathrm{cm}$ und $40\\,\\mathrm{cm}$ langen Seiten am rechten Winkel abgeschnitten, und die Schnittkante ist $50\\,\\mathrm{cm}$ lang. Reichen $3{,}5\\,\\mathrm{m}^2$ Blech für einen $90\\,\\mathrm{cm}$ hohen Behälter? Zeige, welche Flächen du gezählt hast.\n\n**B.** Für den Mantel einer runden Tonne wurden $25\\,120\\,\\mathrm{cm}^2$ Blech gebraucht. Sie ist $80\\,\\mathrm{cm}$ hoch. Wie breit ist sie? Erkläre deinen Weg.\n\n**C.** Für eine andere runde Tonne legt Samira zwei Kreise mit $35\\,\\mathrm{cm}$ Radius und ein Rechteck bereit, $140\\,\\mathrm{cm}$ lang und $55\\,\\mathrm{cm}$ hoch. Sie sagt: „Vorn $70\\,\\mathrm{cm}$ und hinten $70\\,\\mathrm{cm}$, das reicht einmal herum.“ Passt das Rechteck? Begründe. Wie viel Blech braucht die ganze Tonne wirklich?\n\n**D.** Eine runde Tonne ist $60\\,\\mathrm{cm}$ breit. Eine zweite ist genauso hoch, aber ihr Boden ist ein Quadrat. Für die Wände brauchen beide gleich viel Blech. Wie lang ist eine Seite des Quadrats? Begründe, warum du die Höhe nicht kennen musst.\n\nRechne mit $\\pi\\approx3{,}14$ und ohne Überlappungen. Rechnungen und Stichworte genügen. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3abdee3e-ba70-5680-a393-9afa1a397f5b"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "68fb0e78-34f2-5572-8db6-e7f5ebcff70f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Behälter mit abgeschnittener Ecke**\n\nIch habe Boden, Deckel (der Behälter ist geschlossen) und alle fünf Seitenwände gezählt.\n\n- Boden: Quadrat minus Dreieck: 80 · 80 − (30 · 40) : 2 = 6400 − 600 = 5800 cm²\n- Deckel: auch 5800 cm²\n- Kanten des Bodens: 80 cm, 80 cm, 80 − 30 = 50 cm, 80 − 40 = 40 cm und die Schnittkante 50 cm\n- Umfang: 80 + 80 + 50 + 40 + 50 = 300 cm\n- Wände: 300 cm · 90 cm = 27 000 cm²\n- Gesamt: 2 · 5800 + 27 000 = 38 600 cm² = 3,86 m²\n\n**Nein, 3,5 m² reichen nicht.** Es fehlen 0,36 m².\n\n**B. Breite der Tonne**\n\nDer Mantel ist abgerollt ein Rechteck mit den Seiten Umfang u und Höhe h.\n\n- u = M : h = 25 120 cm² : 80 cm = 314 cm\n- Aus u = π · d folgt d = u : π = 314 cm : 3,14 = 100 cm\n\n**Die Tonne ist 100 cm breit.**\n\n**C. Samiras Tonne**\n\n- Umfang: u = 2 · 3,14 · 35 cm = 219,8 cm\n- Das Rechteck ist nur 140 cm lang. **Es passt nicht**, es fehlen 79,8 cm.\n- Samiras Fehler: 70 cm ist der Durchmesser, also der gerade Weg quer durch den Kreis. Vorn herum geht man aber im Bogen, das ist ein halber Umfang von 109,9 cm, hinten genauso.\n\nBlech für die ganze Tonne (Höhe 55 cm):\n\n- zwei Kreise: 2 · 3,14 · (35 cm)² = 2 · 3846,5 cm² = 7693 cm²\n- Mantel: 219,8 cm · 55 cm = 12 089 cm²\n- Gesamt: 7693 + 12 089 = **19 782 cm² ≈ 1,98 m²**\n\n**D. Runde und quadratische Tonne**\n\n- Wände rund: u · h\n- Wände quadratisch: 4 · a · h\n- Gleich viel Blech: u · h = 4 · a · h. Beide Seiten durch h teilen (h ist nicht 0): u = 4 · a\n\nDie Höhe muss ich also nicht kennen, weil sie bei beiden gleich ist und sich herauskürzt. Nur die Umfänge müssen gleich sein.\n\n- u = 3,14 · 60 cm = 188,4 cm\n- a = 188,4 cm : 4 = **47,1 cm**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden, eine starke Leistung!** 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast alle sieben Flächen gezählt, auch die Wand an der Schnittkante. Du kommst auf 3,86 m² und entscheidest richtig, dass 3,5 m² nicht reichen. |\n| **B** | 3 / 3 | Du hast den Mantel als Rechteck gedeutet, über den Umfang 314 cm gerechnet und daraus die Breite 100 cm bestimmt. |\n| **C** | 3 / 3 | Du hast erklärt, dass 70 cm der gerade Weg quer durch den Kreis ist, der Mantel aber im Bogen außen herum läuft. Die 19 782 cm² stimmen. |\n| **D** | 3 / 3 | Du hast allgemein mit h gezeigt, dass sich die Höhe herauskürzt, und a = 47,1 cm richtig berechnet. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In D begründet sie in Worten: Bei gleicher Fläche und gleicher Höhe sind auch die Umfänge gleich. Du hast dasselbe mit der Gleichung u · h = 4 · a · h gezeigt.\n\nNach meiner Einschätzung ist diese Prüfungsaufgabe gemeistert, und das ist gespeichert. ✅\n\nAls Nächstes käme **„Volumen gerader Prismen berechnen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+      "expectedStateVersion": 50,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3abdee3e-ba70-5680-a393-9afa1a397f5b",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "68fb0e78-34f2-5572-8db6-e7f5ebcff70f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Volumen gerader Prismen berechnen\n\nDu kennst jetzt die Oberfläche solcher Körper. Nun geht es darum, **wie viel hineinpasst** und warum man das mit „Grundfläche mal Höhe“ berechnen kann. Probier es an diesem Beispiel:\n\n**Schachtel für ein Tortenstück**\n\nEine Schachtel für ein Tortenstück hat senkrechte Wände. Ihr Boden ist ein Dreieck. Die Seite für den Tortenrand ist $12\\,\\mathrm{cm}$ lang, und die Spitze gegenüber ist $15\\,\\mathrm{cm}$ von dieser Seite entfernt. Die Schachtel ist $8\\,\\mathrm{cm}$ hoch.\n\n1. Erkläre mit **Schichten**, wie viele Kubikzentimeter hineinpassen.\n2. Reicht der Platz für $750\\,\\mathrm{ml}$ Creme?\n3. Eine andere Schachtel ist auch $8\\,\\mathrm{cm}$ hoch und fasst $1200\\,\\mathrm{cm}^3$. Wie groß ist ihr Boden?\n\nSchreib deine Ideen ruhig auf, auch wenn du noch unsicher bist. Wenn du zuerst eine Erklärung zu den Schichten möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "415bd48b-8a76-4d4f-bfdd-d085573e7ac3"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68fb0e78-34f2-5572-8db6-e7f5ebcff70f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.1
+   }
+  }
+ ]
+}
